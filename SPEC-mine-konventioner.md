@@ -1,4 +1,4 @@
-Franks valg er truffet 1. december 2026 ("som anbefalet", Afklaret). Session 1 er gjort på grenen `mine-konventioner` (`a9fe18f`); session 2 er den næste.
+Franks valg er truffet 1. december 2026 ("som anbefalet", Afklaret). Session 1 (`a9fe18f`) og session 2 er gjort på grenen `mine-konventioner`; det næste er mock-up'en i rådgiverchatten og derefter session 3.
 
 # SPEC-mine-konventioner
 
@@ -237,3 +237,38 @@ Tallene i Multi-svarets regler er grænserne under "Grænser, som kilderne ikke 
 12. Kørt med Python 3.14 og Node 24 (specen nævner Node 22). Sprogtestene læser kun filer, git kender, så skabelonerne er tjekket med `tjek_fagord.py`, `tjek_bydeform.py` og `tjek_sprog.py`, efter de var lagt i git.
 
 **Tokenforbrug i session 1** (36 svar, 18:12–18:36 UTC, målt før den sidste commit): nye input 74 · skrevet til cachen 222.376 · læst fra cachen 5.829.011 · output 139.181; i alt 6.190.642.
+
+### Session 2 (1. december 2026, Opus)
+
+Bygget på grenen `mine-konventioner`. Trin 1 (`26a461a`, røde): Stayman-skabelonens 2♣ peger på åbners svar med `naeste`, `tools/fixtures/mine/ugyldig-naeste-forloeb.json` (en `naeste`, hvis forløb ikke følger), `egen-transfer.json` som transferkortet, den nye `stayman-54.json` og accepttest 1 og 6 efter punkt 7 og 11. Trin 2: `assets/mine/format.js`, `regler.js`, `haender.js` og `huljaeger.js` efter kontrakten øverst i `tools/tjek_mine_konventioner.py` og enhedstesten `tools/mine_konventioner.test.mjs`.
+
+**Status:** `python3 tools/tjek_mine_konventioner.py` giver 1–7 grønne og 9 rød alene på `SIDER` ("mine-konventioner.html står ikke i SIDER i tools/tjek_sidefod.mjs"); resten af 9 er grønt. `node --test tools/mine_konventioner.test.mjs` er grøn (9 tests), og `tjek_konventionskort.py`, `tjek_fagord.py`, `tjek_bydeform.py` og `tjek_sprog.py` er grønne med modulerne i git. Prøvet modsat: med rækkefølgen i systemet vendt om i `afproevSystem` er accepttest 6 rød.
+
+**Ydelsen i Node** (Node 24.18 på Franks computer; specen nævner Node 22). 50.000 hænder pr. situation med frøet 20261201, median af fem kørsler med `afproev` på én situation ad gangen:
+
+| Situation | Tid | Hænder / forsøg | Melding · hul · uden for |
+| --- | --- | --- | --- |
+| Stayman, svar | 30 ms | 50.000 / 50.000 | 45,1 % · 4,0 % · 50,8 % |
+| Stayman, åbners svar | 267 ms | 48.826 / 1.000.000 (grænsen nået) | 100 % · 0 % · 0 % |
+| Multi 2♦, åbning | 16 ms | 50.000 / 50.000 | 6,9 % · 0,9 % · 92,3 % |
+| Multi 2♦, svar | 27 ms | 50.000 / 50.000 | 100 % · 1 hånd · 0 % |
+
+Accepttest 7 måler Multi-svaret til 35–37 ms med Node-delens egen tidtagning. Den største hulklasse i Stayman-svaret er "5-4-3-1 med 5 ♣ og 4 ♦, 8–10 hp" (0,33 %); Multi-svarets ene hul er 6-6 i minorerne med 16–18 hp. Ingen af skabelonernes regler er døde.
+
+#### Det, session 2 har måttet afgøre
+
+1. **Multi-skabelonens 2♦ peger også videre med `naeste`** (til svaret), af samme grund som Staymans 2♣ i punkt 7: svaret er makkers næste situation, og forløbet følger. Svarets forudsætning er stadig `null`, fordi der ikke er nogen regel med samme hånd to situationer oppe.
+2. **Valideringen af `naeste`:** situationens forløb skal være det forrige forløb, hvor "?" er erstattet af reglens melding, med Dig og Makker byttet om, derefter en lovlig melding fra Modstander og til sidst "?" hos den samme spiller som før. `naesteForloeb(forloeb, bud, modpart)` i `format.js` laver forløbet, så "+ Næste runde" i session 3 bruger samme regel som valideringen.
+3. **Den arvede forudsætning** står i `forudsaetning(konvention, id)` i `regler.js`: situationens egen forudsætning og de hænder, der i situationen to oppe ender ved reglen, dvs. den situations egen (arvede) forudsætning, ikke uden for, ingen regel over den og reglens `hvis`. Huljægeren deler hænderne efter den. En regel uden betingelser (`hvis: null`) springes over i arven, så en ufærdig regel ikke giver en situation uden hænder. I Stayman arver åbners svar intet (1NT er ikke i konventionen), og forudsætningen er 15–17 hp og jævn som skrevet.
+4. **En tiende fejlkode, `vaerdi`:** et kendt felt med en værdi, formatet ikke kan bruge, fx `"hp": 8`, en ukendt farve eller et meldeforløb, der ikke er [spiller, melding]. Specens ni koder er uændrede. Hver fejl har også `sti` (fx `situationer[0].regler[1].hvis.hp`), som editoren kan pege på.
+5. **X og XX valideres under `melding`:** X er kun lovlig mod modpartens bud og XX kun efter modpartens X af vores bud. Et "?" midt i forløbet er en ulovlig melding.
+6. **Systemer med forskellige forudsætninger** for samme forløb: hænderne deles, når mindst én konventions forudsætning holder, og en konvention, hvis forudsætning ikke holder for hånden, behandles som "uden for" for den hånd. Konventioner i systemet, der ikke findes, står i resultatets `mangler`.
+7. **`bevidst`:** `{ "hul": { "hp": [8, 10], "moenster": "5-4-3-1", "lange": { "D": 5, "C": 4 } } }` markerer en hulklasse og `{ "overlap": ["2♣", "2♥"] }` overlappet mellem to meldinger. Bevidste hulklasser står i `hulBevidst` og tæller ikke med blandt de fem største; bevidste overlap har `bevidst: true`. Dækningen er den samme. Skabelonerne har stadig `bevidst: []`: punkt 10 er læst sådan, at Multi-åbningens huller bliver huller, men de er ikke markeret, fordi de fordeler sig på mange hulklasser (to hp-bånd og mange mønstre).
+8. **Resultatets felter ud over kontrakten:** `rolle`, `konventioner` (også for én konvention), `forudsaetning` (den, hænderne er delt efter), `advarsel` (grænsen er nået med under 10.000 hænder, punkt 8), pr. regel `navn`, `viser`, `kunstig`, `udfyldt` (`false` ved `hvis: null`, "mangler betingelser") og `tagesAf` for alle regler, pr. overlap `bud` og `bevidst`, pr. hulklasse `tekstEn` og `bevidst`, og `hulAndreKlasser` og `hulBevidst`; i et system også `system` og `mangler`. Hulklassens tekst er fx "5-4-3-1 med 5 ♣ og 4 ♦, 8–10 hp" (engelsk "… with 5 ♣ and 4 ♦, 8–10 HCP").
+9. **Kortgiveren:** `mulberry32` og `int` med afvisning som `src/engine/rng.ts` i Fordelingstræneren og Fisher–Yates over bunkens første 13 pladser, som blandes videre fra hånd til hånd (ét forsøg er én hånd). Hænderne er ikke de samme som Fordelingstrænerens `deal(seed)`, men samme frø giver altid de samme hænder.
+10. **Uden at låse siden:** huljægeren arbejder i bidder på ca. 12 ms og venter med `setImmediate` i Node og `MessageChannel` i browseren; `fremdrift` og `signal` (afbrydelse) kan gives med. En worker var ikke nødvendig.
+11. **`evaluer` kompilerer en situation én gang pr. objekt.** Siden ændrer derfor ikke en situation, efter den er evalueret, men giver en ny kopi; huljægeren kompilerer forfra ved hver afprøvning.
+12. **`stayman-54.json` hedder "Stayman med 5-4"**, så overlappets to navne er forskellige, og har åbners svar med, så 2♣'s `naeste` er gyldig. I `egen-transfer.json` meldes 2♥ med lige lange majorer (tilføjelse fra session 1; kortet nævner det ikke).
+13. **Enhedstesten** `tools/mine_konventioner.test.mjs` dækker det, accepttestene ikke rører: arven i en tredje runde, X og XX, `vaerdi` og `graenser`, `hvis: null` og `{}`, `bevidst`, hulklassens tekst på begge sprog og afbrydelse. `SYSTEM.md` og README venter til session 4 som i Trin.
+
+**Tokenforbrug i session 2** (40 svar, 19:46–20:05 UTC, målt før den sidste commit): nye input 82 · skrevet til cachen 210.104 · læst fra cachen 6.828.490 · output 109.113; i alt 7.147.789.
