@@ -1,4 +1,4 @@
-Udkast – venter på Franks svar på de åbne valg (Afklaret, punkt 1–6).
+Franks valg er truffet 1. december 2026 ("som anbefalet", Afklaret). Session 1 er gjort på grenen `mine-konventioner` (`a9fe18f`); session 2 er den næste.
 
 # SPEC-mine-konventioner
 
@@ -31,7 +31,7 @@ Udkast – venter på Franks svar på de åbne valg (Afklaret, punkt 1–6).
 | Konvention | En navngivet samling situationer, fx "Stayman". |
 | Situation (node) | Et meldeforløb, der ender med "?", hvem der melder, og en ordnet liste regler. |
 | Regel | En melding (`bud`), hvad den viser (`viser`), om den er kunstig, og betingelser. Reglerne prøves oppefra, og den første, der passer, gælder. |
-| Forudsætning | Det, hånden allerede har vist med egne meldinger i forløbet. Hænder uden for forudsætningen deles ikke. I en situation, der nås via en egen regel (`naeste`), er forudsætningen den regels betingelser. |
+| Forudsætning | Det, hånden allerede har vist med egne meldinger i forløbet. Hænder uden for forudsætningen deles ikke. Den arves fra den samme hånds sidste regel i træet (to situationer oppe via `naeste`); findes den ikke i konventionen, fx 1NT i Stayman, skrives den med hånden. |
 | Uden for | Håndtyper, konventionen bevidst ikke dækker, fx "5+ i major meldes med transfer". De tæller ikke som huller, men vises for sig. |
 | Hul | En hånd, der opfylder forudsætningen, ikke er "uden for" og ikke passer til nogen regel. |
 | Overlap | En hånd, der passer til to eller flere regler. Den øverste vinder. |
@@ -89,7 +89,7 @@ Grupper kan indlejres (`enten` og `ikke` i en gruppe). Editoren viser højst to 
 
 **Modparten.** Modpartens meldinger er faste dele af meldeforløbet, fx `1NT – (2♥) – ?` eller `2♦ – (X) – ?`, og en situation med indmelding er bare en anden situation med sit eget forløb. Modparten vælger aldrig selv at melde ind, og modpartens hænder deles ikke.
 
-**Meldetræet.** En regel kan pege på en situation med `naeste`. Valideringen tjekker, at den situations meldeforløb er det forrige forløb med reglens melding og et pas (eller en fast melding fra modparten) og en ny "?". Editoren laver det selv med "+ Næste runde".
+**Meldetræet.** En regel kan pege på den næste situation i træet med `naeste`; det er normalt makkers tur. Valideringen tjekker, at den situations meldeforløb er det forrige forløb, hvor "?" er erstattet af reglens melding, efterfulgt af modpartens melding (pas eller en fast melding) og en ny "?", og at Dig og Makker har byttet plads. Forudsætningen i en situation arves fra den samme hånds regel to situationer oppe (Begreberne). Editoren laver det selv med "+ Næste runde".
 
 **Validering** (`assets/mine/format.js`) afviser med en dansk og en engelsk fejltekst: ukendt `skabelon`; manglende eller dobbelt `id`; ulovlig melding; melding, der ikke er højere end den sidste i forløbet; to regler med samme melding i én situation; ukendt led; grænser med min over max; `naeste` til en situation, der ikke findes eller ikke følger forløbet; et meldeforløb uden "?" til sidst.
 
@@ -97,7 +97,7 @@ Grupper kan indlejres (`enten` og `ikke` i en gruppe). Editoren viser højst to 
 
 ## Huljægeren
 
-**Hænderne.** 50.000 hænder à 13 tilfældige kort af 52 med en fast frøværdi (mulberry32 som i Fordelingstræneren), så samme regler giver samme resultat, og en rettelse afprøves på de samme hænder som før. Frøet står i resultatet. Hænder uden for forudsætningen springes over og trækkes om, højst 1.000.000 forsøg; når forudsætningen er så snæver, at grænsen nås, siger resultatet det. Makkers og modpartens kort ignoreres (Afgrænsning).
+**Hænderne.** 50.000 hænder à 13 tilfældige kort af 52 med en fast frøværdi (mulberry32 som i Fordelingstræneren), så samme regler giver samme resultat, og en rettelse afprøves på de samme hænder som før. Frøet står i resultatet. Hænder uden for forudsætningen springes over og trækkes om, højst 1.000.000 forsøg. Nås grænsen, afprøves de hænder, der er fundet, og resultatet siger det som oplysning, fx "Afprøvet på 48.800 hænder (forudsætningen er snæver)". En advarsel vises først under 10.000 hænder. Makkers og modpartens kort ignoreres (Afgrænsning).
 
 **Resultatet pr. situation:**
 1. **Dækning:** andelen, der har en melding, er hul og er "uden for".
@@ -106,7 +106,7 @@ Grupper kan indlejres (`enten` og `ikke` i en gruppe). Editoren viser højst to 
 4. **Overlap:** for hvert par regler, der begge passer: andelen og et eksempel og hvilken der vinder.
 5. **Bevidst:** et hul i en klasse eller et overlap kan markeres som bevidst (`bevidst` i situationen) og vises derefter nederst i en lukket liste.
 
-**System.** Køres huljægeren på et system, lægges situationer med samme meldeforløb sammen i konventionernes rækkefølge: alle regler fra den øverste konvention i systemet kommer før reglerne fra den næste, så den øverste vinder, når to konventioner passer til samme hånd. En hånd, som én konvention har "uden for", men som en anden dækker, er dækket. En hånd, som er "uden for" i alle, vises som "uden for dit system". Overlap mellem regler fra to konventioner nævner begge konventioners navn.
+**System.** Køres huljægeren på et system, lægges situationer med samme meldeforløb sammen i konventionernes rækkefølge: alle regler fra den øverste konvention i systemet kommer før reglerne fra den næste, så den øverste vinder, når to konventioner passer til samme hånd. Hver konventions "uden for" gælder kun dens egne regler: en hånd, der er uden for i den øverste konvention, går videre til den næste, og en hånd, som én konvention har "uden for", men som en anden dækker, er dækket. En hånd, som er "uden for" i alle, vises som "uden for dit system". Overlap mellem regler fra to konventioner nævner begge konventioners navn.
 
 **Ydelse.** 50.000 hænder for én situation tager under 2 s i Node 22 på Franks computer. Arbejdet kører uden at låse siden (opdelt i bidder eller i en worker).
 
@@ -130,7 +130,7 @@ Accepttestene skrives først og skal være røde, før byggeriet begynder. `pyth
 3. **Evaluatoren mod Python på tilfældige hænder:** 50.000 hænder med frøet 20261201 for de fire situationer. Hvor klassifikatoren i `dealer/stayman.py` og `dealer/multi_2ru.py` giver en melding, giver skabelonen den samme. Hvor klassifikatoren giver `None`, giver skabelonen "hul" eller "uden for".
 4. **Huljægeren finder de kendte huller:** i Stayman-svaret er hullerne netop de ujævne hænder uden 4-farve i major inden for klassifikatorens grænser, og i Multi-svaret netop hænderne med to lige lange minorer, der begge opfylder 3♣/3♦-reglen. Andelene regnes uafhængigt i Python på de samme hænder og skal være ens.
 5. **Overlap og døde regler:** `tools/fixtures/mine/overlap.json` (svar på 1NT med Stayman over overføringerne og en 3NT-regel, som reglerne over tager helt) giver de overlap og den døde regel, som en uafhængig optælling i Python giver, med samme andele.
-6. **Systemet:** et system med `egen-stayman` og `tools/fixtures/mine/egen-transfer.json` lægger svarsituationen sammen; 5+ i major er ikke længere "uden for", et overlap mellem de to konventioner nævner begge navne, og når rækkefølgen i systemet byttes om, vinder den anden konvention.
+6. **Systemet:** et system med `tools/fixtures/mine/stayman-54.json` (Stayman uden "uden for 5+ i major", som mange spiller med 5-4 i majorerne) og `tools/fixtures/mine/egen-transfer.json` (som transferkortet) lægger svarsituationen sammen; en hånd med 5♠, 4♥ og 8+ hp passer til både 2♣ og 2♥, overlappet nævner begge konventioners navn, den øverste konvention vinder, og når rækkefølgen byttes om, vinder den anden. Et system med skabelonen `stayman.json` og `egen-transfer.json` viser, at 5+ i major ikke længere er "uden for".
 7. **Hulklasserne og ydelsen:** den største hulklasse i Stayman-svaret og dens andel er som i Python; 50.000 hænder i Multi-svaret tager under 2 s i Node.
 8. **Siden i Chrome** (headless som de andre `.mjs`-tjek): "Kopiér fra konventionskort" med `stayman` giver situationerne og meldingerne fra kortet; betingelser kan sættes på og "Gem og afprøv" viser huljægerens resultat; en genindlæsning beholder konventionen; "Gem som fil" og "Hent fra fil" giver samme JSON; et system kan oprettes og afprøves; ingen vandret scroll ved 320, 390 og 1280 px, åben og lukket, på dansk og engelsk.
 9. **Det eksisterende er uændret:** `tjek_konventionskort.py`, `tjek_fagord.py`, `tjek_bydeform.py`, `tjek_sprog.py` og `tjek_sidefod.mjs` (med den nye side i `SIDER`) er grønne, og `pools/`, `dealer/`, `data/kort/` og `traener.html` er uændrede mod tagget. Ændrer indgangen en side med pixeltest, gælder Overdragelsens regel om siden før fra commit H.
@@ -160,6 +160,22 @@ Tag `v-foer-mine-konventioner` på `main` og grenen `mine-konventioner`. Hver se
 6. **Navnet:** "Mine konventioner" (engelsk "My conventions").
 
 Præciseret 1. dec. efter Franks anden rådgivers gennemlæsning: pas er en regel som alle andre (intet underforstået pas); den øverste konvention i et system vinder; 50.000 hænder i stedet for 10.000; leddet `enAf`; modpartens meldinger er faste dele af forløbet, og modparten melder aldrig selv ind.
+
+### Franks valg (1. december 2026)
+
+Frank svarede "som anbefalet" på punkt 1–6 ovenfor og på rådgiverens svar på session 1's spørgsmål:
+
+1. Accepttesten bruger Stayman og Multi 2♦ (åbningen og svaret).
+2. Leddene som i tabellen, med `enAf`; zone, relative farver og nøglekort venter.
+3. Indgangen er kun et kort på "Mine makkeraftaler"; topbjælken og sidefoden ændres ikke.
+4. Hulklasserne efter hp-bånd og fordelingsmønster.
+5. Mock-up i rådgiverchatten før session 3.
+6. Navnet er "Mine konventioner" (engelsk "My conventions").
+7. **`naeste`** (session 1, punkt 2): peger på den næste situation i træet, normalt makkers; reglen står under Meldetræet. Forudsætningen arves fra den samme hånds regel to situationer oppe og skrives ellers med hånden. Stayman-skabelonen bruger `naeste` fra 2♣ til åbners svar (åbners forudsætning 15–17 og jævn skrives med hånden). Accepttest 1 får en ugyldig fil, hvor `naeste` peger på en situation, der findes, men hvis forløb ikke følger.
+8. **Grænsen på 1.000.000 forsøg** (punkt 7) bliver; teksten er en oplysning, ikke en fejl, og en advarsel vises først under 10.000 hænder.
+9. **"Uden for" prøves før reglerne** (punkt 1): som session 1 har bygget det. Et manglende `hvis` (`null`) betyder "ikke udfyldt" og passer ingen hånd; `hvis: {}` passer alle hænder og bruges til en sidste regel for resten (fx Multis 2♥). Editoren viser en regel uden `hvis` som "mangler betingelser".
+10. **Multi-åbningens huller** (punkt 3): bevidst; de er kortets åbne spørgsmål.
+11. **Systemtesten** (punkt 5): `egen-transfer.json` føres tilbage til transferkortet, og overlappet i accepttest 6 kommer fra den nye fixture `stayman-54.json` (se accepttesten). Session 2 retter skabelonen, fixtures og testen efter punkt 7 og 11, før modulerne bygges, og testene skal være røde igen, før byggeriet begynder.
 
 ### Session 1 (1. december 2026, Opus)
 
