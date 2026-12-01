@@ -1,0 +1,223 @@
+Udkast – venter på Franks svar på de åbne valg (Afklaret, punkt 1–6).
+
+# SPEC-mine-konventioner
+
+1. december 2026 · Frank og rådgiveren · opgave K i `PLAN-aabne-opgaver.md`. Byggeriet efter specen er opgave M.
+
+**Mine konventioner** er et nyt spor i Konventionstræner, hvor man selv beskriver en konvention som regler, og hvor appen afprøver reglerne på tusindvis af hænder (huljægeren). Første version er bevidst lille: regelsproget, editoren, systemet og huljægeren. At træne mod egne regler og at dele med makker kommer i opgave N, og Meldebordet i opgave O. Formatet skal allerede nu kunne bære dem.
+
+**Beslutninger, der gælder** (planens beslutning 3 og Franks valg 26. nov.): "system" er med i første version; huljægeren kører ved "Gem og afprøv", ikke ved hver ændring; Gazzilli bruges ikke som accepttest, men konventioner, der allerede findes i Konventionstræner.
+
+## Afgrænsning
+
+**Med i første version:**
+- regelsproget (`minekonv/1`) og systemformatet (`minsystem/1`) med validering;
+- en evaluator, der giver den melding, reglerne siger, for en given hånd i en given situation;
+- huljægeren: huller, overlap, døde regler og dækning pr. regel på 50.000 hænder;
+- siden `mine-konventioner.html`: oversigt, editor, system, huljægerens resultat, gem i browseren, eksport og import som fil;
+- to skabeloner, der også er accepttestens data: Stayman og Multi 2♦ (åbningen og svaret).
+
+**Ikke med** (senere opgaver eller senere versioner):
+- træning mod egne regler og deling via link (N); Meldebordet (O);
+- modpartens og makkers hænder: kun hånden, der melder, deles og vurderes; meldeforløbet er fast tekst;
+- zone, relative farver ("den anden major", "din korte farve"), nøglekort og trumfdame;
+- huljæger ved hver ændring;
+- ændringer i `traener.html`, puljerne, `dealer/` og konventionskortene.
+
+## Begreberne
+
+| Begreb | Betydning |
+| --- | --- |
+| Konvention | En navngivet samling situationer, fx "Stayman". |
+| Situation (node) | Et meldeforløb, der ender med "?", hvem der melder, og en ordnet liste regler. |
+| Regel | En melding (`bud`), hvad den viser (`viser`), om den er kunstig, og betingelser. Reglerne prøves oppefra, og den første, der passer, gælder. |
+| Forudsætning | Det, hånden allerede har vist med egne meldinger i forløbet. Hænder uden for forudsætningen deles ikke. I en situation, der nås via en egen regel (`naeste`), er forudsætningen den regels betingelser. |
+| Uden for | Håndtyper, konventionen bevidst ikke dækker, fx "5+ i major meldes med transfer". De tæller ikke som huller, men vises for sig. |
+| Hul | En hånd, der opfylder forudsætningen, ikke er "uden for" og ikke passer til nogen regel. |
+| Overlap | En hånd, der passer til to eller flere regler. Den øverste vinder. |
+| Død regel | En regel, som ingen af de 50.000 hænder ender ved, fordi reglerne over den tager dem alle. |
+| System | En navngivet liste egne konventioner. Situationer med samme meldeforløb lægges sammen i konventionernes rækkefølge, og den øverste konvention vinder. |
+
+## Regelsproget `minekonv/1`
+
+En konvention er én JSON-fil (og ét objekt i browserens lager):
+
+```json
+{
+ "skabelon": "minekonv/1",
+ "id": "egen-stayman",
+ "navn": "Stayman",
+ "noter": "",
+ "kilde": { "kort": "stayman" },
+ "situationer": [
+  {
+   "id": "svar",
+   "auction": [["Makker", "1NT"], ["Modstander", "Pas"], ["Dig", "?"]],
+   "rolle": "Svarer",
+   "forudsaetning": null,
+   "udenFor": { "enten": [ { "S": [5, null] }, { "H": [5, null] }, { "hp": [16, null] } ] },
+   "regler": [
+    { "bud": "2♣", "viser": "Stayman", "kunstig": true, "naeste": null,
+      "hvis": { "hp": [8, null], "enAf": { "farver": ["H", "S"], "laengde": [4, 4] } } },
+    { "bud": "Pas", "viser": "For svag", "hvis": { "hp": [null, 7] } }
+   ],
+   "bevidst": []
+  }
+ ]
+}
+```
+
+**Betingelser.** En gruppe er et objekt, hvor alle led skal holde. `{ "enten": [gruppe, …] }` holder, når mindst én gruppe holder. `{ "ikke": gruppe }` holder, når gruppen ikke holder. `null` betyder ingen grænse. Leddene i første version:
+
+| Led | Eksempel | Betydning |
+| --- | --- | --- |
+| `hp` | `[8, null]` | Honnørpoint 4-3-2-1. |
+| `sp` | `[10, 12]` | Hp + kortfarvepoint 5/3/1 for alle korte farver, som `sp_of` i `dealer/core.py`. |
+| `S`, `H`, `D`, `C` | `[4, 4]` | Længden i farven. |
+| `jaevn` | `true` | 4-3-3-3, 4-4-3-2 eller 5-3-3-2 (som `BALANCED` i `dealer/stayman.py`). `false` er alle andre. |
+| `esser` | `[0, 1]` | Antal esser. |
+| `kontroller` | `[3, null]` | Es = 2, konge = 1. |
+| `honnoer` | `{ "farve": "H", "kort": ["E"] }` | Hånden har alle de nævnte kort i farven. |
+| `toppe` | `{ "farve": "D", "af": 3, "min": 2 }` | Mindst `min` af de `af` øverste honnører (3 = E K D, 4 = også B), som `toppe` i `dealer/multi_2ru.py`. |
+| `stop` | `{ "farve": "S" }` | E; K + 1 kort; D + 2 kort; B + 3 kort. |
+| `enAf` | `{ "farver": ["H", "S"], "laengde": [4, null] }` | Mindst én af farverne har længden, fx "mindst én 4-farve i major". |
+| `laengere` | `{ "farve": "D", "end": "C", "lige": false }` | Farven er længere end den anden (med `lige: true` mindst lige så lang). |
+
+**Pas er en regel som alle andre.** Der findes intet underforstået pas: en hånd, der ikke passer til nogen regel, er et hul. En svag hånd skal derfor have sin egen regel, fx `{ "bud": "Pas", "hvis": { "hp": [null, 7] } }`.
+
+Grupper kan indlejres (`enten` og `ikke` i en gruppe). Editoren viser højst to niveauer; dybere indlejring kan importeres og vises som tekst.
+
+**Modparten.** Modpartens meldinger er faste dele af meldeforløbet, fx `1NT – (2♥) – ?` eller `2♦ – (X) – ?`, og en situation med indmelding er bare en anden situation med sit eget forløb. Modparten vælger aldrig selv at melde ind, og modpartens hænder deles ikke.
+
+**Meldetræet.** En regel kan pege på en situation med `naeste`. Valideringen tjekker, at den situations meldeforløb er det forrige forløb med reglens melding og et pas (eller en fast melding fra modparten) og en ny "?". Editoren laver det selv med "+ Næste runde".
+
+**Validering** (`assets/mine/format.js`) afviser med en dansk og en engelsk fejltekst: ukendt `skabelon`; manglende eller dobbelt `id`; ulovlig melding; melding, der ikke er højere end den sidste i forløbet; to regler med samme melding i én situation; ukendt led; grænser med min over max; `naeste` til en situation, der ikke findes eller ikke følger forløbet; et meldeforløb uden "?" til sidst.
+
+**Kopiér fra konventionskort.** Et kort i `data/kort/` giver en konvention med kortets `situation` og hver `fortsaettelser` som situationer og hver melding som en regel med `bud` og `viser`, men uden betingelser. Huljægeren viser så 100 % huller, indtil betingelserne er skrevet ind. `kilde.kort` husker, hvilket kort der blev kopieret.
+
+## Huljægeren
+
+**Hænderne.** 50.000 hænder à 13 tilfældige kort af 52 med en fast frøværdi (mulberry32 som i Fordelingstræneren), så samme regler giver samme resultat, og en rettelse afprøves på de samme hænder som før. Frøet står i resultatet. Hænder uden for forudsætningen springes over og trækkes om, højst 1.000.000 forsøg; når forudsætningen er så snæver, at grænsen nås, siger resultatet det. Makkers og modpartens kort ignoreres (Afgrænsning).
+
+**Resultatet pr. situation:**
+1. **Dækning:** andelen, der har en melding, er hul og er "uden for".
+2. **Pr. regel:** andelen, der ender ved reglen. 0 % er en død regel med navnet på de regler over den, der tager hænderne.
+3. **Huller i klasser:** hullerne grupperes efter hp-bånd (0–4, 5–7, 8–10, 11–12, 13–15, 16–18, 19+) og fordelingsmønster med de lange farver nævnt (fx "5-4-2-2 med 5 ♦ og 4 ♣"). De fem største klasser vises med andel og et eksempel; resten samles i "andre".
+4. **Overlap:** for hvert par regler, der begge passer: andelen og et eksempel og hvilken der vinder.
+5. **Bevidst:** et hul i en klasse eller et overlap kan markeres som bevidst (`bevidst` i situationen) og vises derefter nederst i en lukket liste.
+
+**System.** Køres huljægeren på et system, lægges situationer med samme meldeforløb sammen i konventionernes rækkefølge: alle regler fra den øverste konvention i systemet kommer før reglerne fra den næste, så den øverste vinder, når to konventioner passer til samme hånd. En hånd, som én konvention har "uden for", men som en anden dækker, er dækket. En hånd, som er "uden for" i alle, vises som "uden for dit system". Overlap mellem regler fra to konventioner nævner begge konventioners navn.
+
+**Ydelse.** 50.000 hænder for én situation tager under 2 s i Node 22 på Franks computer. Arbejdet kører uden at låse siden (opdelt i bidder eller i en worker).
+
+## Siden `mine-konventioner.html`
+
+- **Oversigt:** egne konventioner og systemer som kort med "Ny konvention", "Kopiér fra konventionskort", "Kopiér skabelon" (Stayman og Multi 2♦), "Nyt system", "Gem som fil" og "Hent fra fil".
+- **Editor:** navn og noter; situationerne som en liste; pr. situation meldeforløbet (meldeboks som i træneren), rolle, forudsætning, "Uden for" og reglerne med op/ned, "+ Tilføj regel", "+ Næste runde" og betingelserne som chips ("+ hp", "+ længde", "+ jævn", "+ esser", "+ kontroller", "+ honnør", "+ toppe", "+ stop", "+ længere end", "+ enten … eller", "+ ikke").
+- **Gem og afprøv:** gemmer og kører huljægeren for alle situationer; resultatet vises under editoren og kan foldes sammen pr. situation.
+- **System:** navn og en ordnet liste med egne konventioner; "Afprøv systemet".
+- **Lagring:** `localStorage`-nøglen `mine-konventioner:v1` med `{ "konventioner": [...], "systemer": [...] }`. Læsning og skrivning står i `try/catch`; uden lager virker siden for den åbne fane og siger det. "Gem som fil" giver én JSON-fil med begge dele; "Hent fra fil" validerer og spørger ved samme `id`.
+- **Sprog:** siden følger `assets/lang.js` (dansk og engelsk). Brugerens egne tekster oversættes ikke.
+- **Indgang:** se Afklaret, punkt 3.
+- **Opbygning:** siden bruger `assets/site.css`, topbjælken og `assets/footer.js` som de andre sider. Logikken står i `assets/mine/` som ES-moduler, der også kan køres i Node: `format.js`, `regler.js` (evaluator), `haender.js` (deling og frø), `huljaeger.js` og `side.js`. Skabelonerne står i `data/mine-skabeloner/`.
+
+## Accepttest
+
+Accepttestene skrives først og skal være røde, før byggeriet begynder. `python3 tools/tjek_mine_konventioner.py` kører 1–7 (den kalder Node for JS-delen); `node tools/tjek_mine_konventioner_side.mjs` kører 8.
+
+1. **Formatet:** `data/mine-skabeloner/stayman.json` og `multi-2ru.json` validerer; ni ugyldige filer i `tools/fixtures/mine/` (én pr. fejltype under Validering) afvises med den forventede fejl.
+2. **Evaluatoren mod puljerne:** for hver hånd i `pools/stayman.json` (begge situationer) og i `pools/multi-2ru.json` (situationerne `aabning` og `svar`) giver skabelonen samme melding som `correct`. 100 %, ingen undtagelser.
+3. **Evaluatoren mod Python på tilfældige hænder:** 50.000 hænder med frøet 20261201 for de fire situationer. Hvor klassifikatoren i `dealer/stayman.py` og `dealer/multi_2ru.py` giver en melding, giver skabelonen den samme. Hvor klassifikatoren giver `None`, giver skabelonen "hul" eller "uden for".
+4. **Huljægeren finder de kendte huller:** i Stayman-svaret er hullerne netop de ujævne hænder uden 4-farve i major inden for klassifikatorens grænser, og i Multi-svaret netop hænderne med to lige lange minorer, der begge opfylder 3♣/3♦-reglen. Andelene regnes uafhængigt i Python på de samme hænder og skal være ens.
+5. **Overlap og døde regler:** `tools/fixtures/mine/overlap.json` (svar på 1NT med Stayman over overføringerne og en 3NT-regel, som reglerne over tager helt) giver de overlap og den døde regel, som en uafhængig optælling i Python giver, med samme andele.
+6. **Systemet:** et system med `egen-stayman` og `tools/fixtures/mine/egen-transfer.json` lægger svarsituationen sammen; 5+ i major er ikke længere "uden for", et overlap mellem de to konventioner nævner begge navne, og når rækkefølgen i systemet byttes om, vinder den anden konvention.
+7. **Hulklasserne og ydelsen:** den største hulklasse i Stayman-svaret og dens andel er som i Python; 50.000 hænder i Multi-svaret tager under 2 s i Node.
+8. **Siden i Chrome** (headless som de andre `.mjs`-tjek): "Kopiér fra konventionskort" med `stayman` giver situationerne og meldingerne fra kortet; betingelser kan sættes på og "Gem og afprøv" viser huljægerens resultat; en genindlæsning beholder konventionen; "Gem som fil" og "Hent fra fil" giver samme JSON; et system kan oprettes og afprøves; ingen vandret scroll ved 320, 390 og 1280 px, åben og lukket, på dansk og engelsk.
+9. **Det eksisterende er uændret:** `tjek_konventionskort.py`, `tjek_fagord.py`, `tjek_bydeform.py`, `tjek_sprog.py` og `tjek_sidefod.mjs` (med den nye side i `SIDER`) er grønne, og `pools/`, `dealer/`, `data/kort/` og `traener.html` er uændrede mod tagget. Ændrer indgangen en side med pixeltest, gælder Overdragelsens regel om siden før fra commit H.
+
+## Trin
+
+Tag `v-foer-mine-konventioner` på `main` og grenen `mine-konventioner`. Hver session i en frisk Claude Code-session med denne spec; tokenforbruget i fire tal under Afklaret.
+
+| Session | Model | Indhold |
+| --- | --- | --- |
+| 1 | Opus, high | Skabelonerne `stayman.json` og `multi-2ru.json` skrives ud fra `dealer/` (bridgen), fixtures og accepttest 1–7 og 9. Røde, fordi `assets/mine/` ikke findes. "Tekster til gennemgang" med skabelonernes `viser`. |
+| 2 | Opus, high | `format.js`, `regler.js`, `haender.js` og `huljaeger.js`. Accepttest 1–7 grønne. |
+| – | Rådgiverchatten | Mock-up af siden; Frank vælger (som ved Modspil v2). Kopien i `docs/specs/design/mine-konventioner/`. |
+| 3 | Opus, high | Accepttest 8 først (rød), derefter siden efter mock-up'en. |
+| 4 | Sonnet, medium | Hele suiten, sprog- og stavekontrol, skærmbilleder ved 320, 390 og 1280 px, `SYSTEM.md` og README. Stop før fletning. |
+| Afslutning | Sonnet, medium | Efter Franks "godkendt": flet, push, live-tjek, arkivér specen, slet grenen. |
+
+## Afklaret
+
+Åbne valg til Frank (rådgiverens anbefaling står først):
+
+1. **Accepttestens konventioner:** Stayman (svar og åbners svar) og Multi 2♦ (åbningen og svaret). Stayman er enkel, Multi kræver "enten … eller", "ikke", "længere end" og "toppe", og dens kendte hul (lige lange minorer) prøver huljægeren.
+2. **Leddene i første version:** som i tabellen. Zone, relative farver og nøglekort venter.
+3. **Indgangen:** et kort øverst på "Mine makkeraftaler" og en linje i `viden/` eller på forsiden af Konventionstræner? Anbefaling: kun "Mine makkeraftaler" i første version, så topbjælken, sidefoden og pixeltestene er uændrede.
+4. **Hulklasserne:** hp-bånd og fordelingsmønster som ovenfor.
+5. **Mock-up før session 3:** ja.
+6. **Navnet:** "Mine konventioner" (engelsk "My conventions").
+
+Præciseret 1. dec. efter Franks anden rådgivers gennemlæsning: pas er en regel som alle andre (intet underforstået pas); den øverste konvention i et system vinder; 50.000 hænder i stedet for 10.000; leddet `enAf`; modpartens meldinger er faste dele af forløbet, og modparten melder aldrig selv ind.
+
+### Session 1 (1. december 2026, Opus)
+
+Bygget på grenen `mine-konventioner` (før: tagget `v-foer-mine-konventioner` på `322da71`): `data/mine-skabeloner/stayman.json` og `multi-2ru.json`, de ni ugyldige filer og `overlap.json` og `egen-transfer.json` i `tools/fixtures/mine/` og accepttest 1–7 og 9 i `tools/tjek_mine_konventioner.py` med Node-delen `tools/tjek_mine_konventioner.mjs`.
+
+**Status: rød som ventet.** `python3 tools/tjek_mine_konventioner.py` giver 1–7 røde ("assets/mine/ mangler format.js, regler.js, haender.js, huljaeger.js") og 9 rød, alene fordi `mine-konventioner.html` ikke står i `SIDER` i `tools/tjek_sidefod.mjs`; resten af 9 er grønt. Testens egne Python-dele er grønne: skabelonerne validerer, de ni ugyldige filer giver hver netop deres fejl, og skabelonerne giver puljernes `correct` og klassifikatorernes melding på 50.000 hænder i hver af de fire situationer. Testlogikken er prøvet mod en midlertidig attrap af JS-delen, som ikke er i repoet: med en evaluator efter kontrakten er 1–7 grønne, og med reglerne prøvet før "uden for" er punkt 3 rødt. `python3 tools/tjek_mine_konventioner.py 3 4` kører kun de nævnte punkter.
+
+#### Tekster til gennemgang
+
+Skabelonernes `viser`. Kilden er konventionskortet (`data/kort/`) eller klassifikatoren i `dealer/`; mine egne begrundelser er markeret "(tilføjelse)". "Hvornår" er reglens betingelser sagt med ord.
+
+| Skabelon og situation | Melding | Viser | Hvornår | Kilde |
+| --- | --- | --- | --- | --- |
+| Stayman, svar (1NT – pas – ?) | Pas | For svag til Stayman | 0–7 hp med en 4-farve i major eller jævn | kortet |
+| | 2♣ | Stayman: mindst én 4-farve i major | 8+ hp og en 4-farve i major | kortet |
+| | 2NT | Jævn uden 4-farve i major, naturlig invit | 8–9 hp, jævn, højst 3 i hver major | kortet |
+| | 3NT | Jævn uden 4-farve i major, slutmelding | 10–15 hp, jævn, højst 3 i hver major | kortet (10+ hp), `dealer/stayman.py` (10–15) |
+| | uden for | – | 5+ i en major, 6+ i en minor, en renonce eller 16+ hp | `dealer/stayman.py` |
+| Stayman, åbners svar (1NT – pas – 2♣ – pas – ?); forudsætning 15–17 hp og jævn | 2♦ | Ingen 4-farve i major | højst 3 i hver major | kortet |
+| | 2♥ | 4 eller 5 hjerter – med begge majorer meldes 2♥ først | 4+ hjerter | kortet |
+| | 2♠ | 4 eller 5 spar, ikke 4 hjerter | 4+ spar og højst 3 hjerter | kortet |
+| Multi 2♦, åbning (?) | Pas | Seksfarve i major, men under 5 hp: for svag til Multi 2♦ | 0–4 hp | `dealer/multi_2ru.py`, omskrevet |
+| | 1♥ | Seksfarve i hjerter og 11–15 hp: for stærk til Multi 2♦ | 6 hjerter og 11–15 hp | `dealer/multi_2ru.py` |
+| | 1♠ | Seksfarve i spar og 11–15 hp: for stærk til Multi 2♦ | 6 spar og 11–15 hp | `dealer/multi_2ru.py` |
+| | 2♦ | Seksfarve i hjerter eller spar. Ingen firfarve i den anden major og højst ét es. | 5–10 hp, højst ét es, 6 i en major og højst 3 i den anden | kortet |
+| | uden for | – | ingen seksfarve i major, seksfarve i begge majorer eller 16+ hp | `dealer/multi_2ru.py`; at 5–10 hp med to esser eller en firfarve i den anden major er huller og ikke uden for (tilføjelse, punkt 3 nedenfor) |
+| Multi 2♦, svar (2♦ – pas – ?); prøves i denne rækkefølge | 4♥ / 4♠ | Egen farve, og åbner passer | 7+ i majoren med 2 af de 3 øverste og 10+ hp | kortet |
+| | 3♣ / 3♦ | Egen farve, krav | 6+ i minoren med 2 af de 3 øverste, 13+ hp og ikke 3+ i begge majorer; med to gode minorer den længste | kortet |
+| | 2NT | Spørger om styrken | 16+ hp, ikke hullet | kortet |
+| | 4♦ | Åbner melder sin farve | 3+ i begge majorer og 13–15 hp | kortet |
+| | 2♠ | Invit med hjerter: åbner passer med spar | 3+ hjerter og 11–12 hp | kortet |
+| | 3♠ | Pas eller ret: spærremelding i makkers farve | 4+ i begge majorer og 6–10 hp | kortet |
+| | 3♥ | Pas eller ret: spærremelding i makkers farve | 3+ i begge majorer og 6–10 hp | kortet |
+| | 2♥ | Søger farven (pas eller ret): åbner passer med hjerter og melder 2♠ med spar | resten under 16 hp, ikke hullet | kortet |
+
+Tallene i Multi-svarets regler er grænserne under "Grænser, som kilderne ikke giver tal for" i `dealer/multi_2ru.py`.
+
+**Noter** (feltet `noter`):
+- Stayman: "1NT er 15–17 hp og kan rumme en 5-farve i major. Stayman kræver 8+ hp, og 3NT er 10–15 hp. Med begge majorer svarer åbner 2♥. Svarers hænder med 5+ i major (transfer), 6+ i minor, en renonce eller 16+ hp er uden for." (`dealer/stayman.py`) "En ujævn hånd uden 4-farve i major har ingen melding her og står som hul." (tilføjelse)
+- Multi 2♦: "2♦ viser en seksfarve i hjerter eller spar, 5–10 hp, ingen firfarve i den anden major og højst ét es (Jyderup Bridgeklubs ark). Svarets regler prøves oppefra i samme rækkefølge som i træneren: 4♥/4♠, 3♣/3♦, 2NT, 4♦, 2♠, 3♠, 3♥ og til sidst 2♥. Tallene i svarets regler er trænerens grænser, hvor kilderne ikke giver tal. 4♣ og 3NT som svar er ikke med." (`dealer/multi_2ru.py`) "Åbningshænder med 5–10 hp og to esser eller en firfarve i den anden major står som huller (kortets åbne spørgsmål), og det samme gør svarhænder med to lige lange gode minorer og 13+ hp." (tilføjelse)
+
+**Kunstig** (tilføjelse; kortet nævner kun, at Multi 2♦ alerteres): `kunstig: true` på Staymans 2♣, åbners 2♦, Multi 2♦ og svarene 2NT, 4♦, 2♠ og 2♥; de øvrige er naturlige.
+
+**Dækning på testens egne 50.000 hænder** (Python, frø 20261201; huljægeren deler sine egne hænder, så dens tal bliver lidt anderledes): Stayman-svaret 45,6 % melding, 4,0 % huller og 50,4 % uden for, og den største hulklasse er 8–10 hp, 5-4-3-1 med 5 ♦ og 4 ♣ (0,29 %). Åbners svar 48.780 hænder (grænsen nået, punkt 7 nedenfor) og ingen huller. Multi-åbningen 6,8 % melding, 0,8 % huller og 92,3 % uden for. Multi-svaret 0,01 % huller (fem hænder, alle 6-6 i minorerne) og intet uden for.
+
+#### Det, session 1 har måttet afgøre
+
+1. **"Uden for" prøves før reglerne.** En hånd, der er uden for, får ingen melding, selv om en regel passer. Specens eksempel har 5+ i major under `udenFor` og ikke i 2♣-reglen, og kun sådan giver skabelonen klassifikatorens svar. I et system gælder hver konventions `udenFor` kun dens egne regler. `forudsaetning: null` holder altid, `udenFor: null` rammer ingen hånd, og en regel med `hvis: null` passer ingen hånd, så "Kopiér fra konventionskort" giver 100 % huller som i specen; `{}` holder altid.
+2. **`naeste` er `null` i begge skabeloner.** Specens regel for `naeste` (forrige forløb + reglens melding + pas + ny "?") giver en situation, hvor det er makkers tur, mens forudsætningen i en situation nået via `naeste` skal være reglens betingelser, altså samme hånd. Åbners svar på 2♣ og Multi-svaret vurderer en anden hånd end situationen før, så de har hver sin forudsætning i stedet. Før session 2 skal det afklares, hvad valideringen af `naeste` præcis tjekker; `ugyldig-naeste.json` tester kun en situation, der ikke findes.
+3. **Hvor klassifikatoren giver None: uden for eller hul.** Stayman-svaret: klassifikatorens grænser (5+ i major, 6+ i minor, renonce, 16+ hp) er uden for, og de ujævne hænder uden 4-farve i major er huller (accepttest 4), også de svage, fordi klassifikatoren ikke melder pas med dem. Pas-reglen dækker derfor kun 0–7 hp med en 4-farve i major eller en jævn hånd. Multi-åbningen: ingen seksfarve i major, seksfarve i begge majorer og 16+ hp er uden for, mens 5–10 hp med to esser eller 4+ i den anden major er huller, fordi kortet har dem som åbent spørgsmål. Multi-svaret har intet uden for.
+4. **Multi-svarets 2NT og 2♥ udelukker hullet med `ikke`.** Klassifikatoren stopper ved to lige lange gode minorer og giver None; uden `ikke` ville 2NT (16+ hp) og 2♥ (resten) tage hænderne.
+5. **Ét led af hver slags pr. gruppe.** En JSON-gruppe kan ikke have to `toppe`, så "begge minorer gode" står som `toppe` plus en `enten` med ét alternativ. Et led `og` (en liste grupper, der alle skal holde) ville gøre det pænere; skabelonerne virker uden.
+6. **Testens kontrakt med modulerne** står øverst i `tools/tjek_mine_konventioner.py`: funktionerne (`valider`, `evaluer`, `delHaender`, `afproev`, `afproevSystem`), udfaldene (`forudsaetning`, `udenFor`, `melding`, `hul`), fejlkoderne (`skabelon`, `id`, `melding`, `ikke-hoejere`, `samme-melding`, `ukendt-led`, `graenser`, `naeste`, `uden-spoergsmaal`) og resultatets felter. Systemformatet er `{ "skabelon": "minsystem/1", "id", "navn", "konventioner": [id, …] }`. I hulklasserne er de lange farver dem med 4+ kort; alle andele er af alle situationens hænder; overlap tælles kun for hænder, der ikke er uden for.
+7. **Grænsen på 1.000.000 forsøg nås i åbners svar på Stayman.** 15–17 hp og jævn er ca. 4,9 % af hænderne, så 50.000 hænder kræver i snit ca. 1.027.000 forsøg, og huljægeren får ca. 48.800 hænder og siger, at grænsen er nået. Testen kræver kun, at resultatet siger det. Frank vælger, om det er i orden, eller om grænsen skal hæves (fx til 2.000.000).
+8. **`egen-transfer.json`:** 2♠ er både 6+ klør og den jævne invit med 8–9 hp (transferkortet har kun klør). Med Stayman-skabelonens `udenFor` har en ren transferkonvention ingen hænder fælles med Stayman, og accepttest 6 kræver et overlap mellem dem.
+9. **Skabelonernes `id` og sprog:** `egen-stayman` (som i specens eksempel) og `egen-multi-2ru`. `viser` og `noter` er kun på dansk: de bliver brugerens egne tekster, når de kopieres, og de oversættes ikke.
+10. **Multi-hullet er sjældent:** ca. 0,01 % af hænderne, så accepttest 4 tjekker det også med fem konstruerede hænder omkring hullet.
+11. **Specen står stadig som udkast** med Afklaret 1–6 som åbne valg. Session 1 følger anbefalingerne i 1, 2 og 4, som er dem, den bygger på; 3, 5 og 6 rører ikke session 1. Accepttest 9's regel om sider med pixeltest kan først tjekkes, når indgangen (punkt 3) er valgt.
+12. Kørt med Python 3.14 og Node 24 (specen nævner Node 22). Sprogtestene læser kun filer, git kender, så skabelonerne er tjekket med `tjek_fagord.py`, `tjek_bydeform.py` og `tjek_sprog.py`, efter de var lagt i git.
+
+**Tokenforbrug i session 1** (36 svar, 18:12–18:36 UTC, målt før den sidste commit): nye input 74 · skrevet til cachen 222.376 · læst fra cachen 5.829.011 · output 139.181; i alt 6.190.642.
