@@ -1,0 +1,47 @@
+{
+ "skabelon": "minekonv/1",
+ "id": "egen-stayman-54",
+ "navn": "Stayman med 5-4",
+ "noter": "Accepttest 6: som skabelonen stayman.json, men 5+ i major er ikke uden for, som mange spiller med 5-4 i majorerne. 2♣ viser 8+ hp og en 4-farve i major, også ved siden af en 5-farve i den anden major, så 5♠ og 4♥ med 8+ hp passer til både 2♣ her og 2♥ i Transfer. En 5-farve i major uden en 4-farve i den anden major har ingen melding her, når den ikke er svag og jævn.",
+ "kilde": { "kort": "stayman" },
+ "situationer": [
+  {
+   "id": "svar",
+   "auction": [["Makker", "1NT"], ["Modstander", "Pas"], ["Dig", "?"]],
+   "rolle": "Svarer",
+   "forudsaetning": null,
+   "udenFor": { "enten": [
+    { "D": [6, null] }, { "C": [6, null] },
+    { "S": [0, 0] }, { "H": [0, 0] }, { "D": [0, 0] }, { "C": [0, 0] },
+    { "hp": [16, null] }
+   ] },
+   "regler": [
+    { "bud": "Pas", "viser": "For svag til Stayman", "kunstig": false, "naeste": null,
+      "hvis": { "hp": [null, 7], "enten": [ { "enAf": { "farver": ["H", "S"], "laengde": [4, 4] } }, { "jaevn": true } ] } },
+    { "bud": "2♣", "viser": "Stayman: mindst én 4-farve i major", "kunstig": true, "naeste": "aabner",
+      "hvis": { "hp": [8, null], "enAf": { "farver": ["H", "S"], "laengde": [4, 4] } } },
+    { "bud": "2NT", "viser": "Jævn uden 4-farve i major, naturlig invit", "kunstig": false, "naeste": null,
+      "hvis": { "hp": [8, 9], "jaevn": true, "H": [null, 3], "S": [null, 3] } },
+    { "bud": "3NT", "viser": "Jævn uden 4-farve i major, slutmelding", "kunstig": false, "naeste": null,
+      "hvis": { "hp": [10, 15], "jaevn": true, "H": [null, 3], "S": [null, 3] } }
+   ],
+   "bevidst": []
+  },
+  {
+   "id": "aabner",
+   "auction": [["Dig", "1NT"], ["Modstander", "Pas"], ["Makker", "2♣"], ["Modstander", "Pas"], ["Dig", "?"]],
+   "rolle": "Åbner",
+   "forudsaetning": { "hp": [15, 17], "jaevn": true },
+   "udenFor": null,
+   "regler": [
+    { "bud": "2♦", "viser": "Ingen 4-farve i major", "kunstig": true, "naeste": null,
+      "hvis": { "H": [null, 3], "S": [null, 3] } },
+    { "bud": "2♥", "viser": "4 eller 5 hjerter – med begge majorer meldes 2♥ først", "kunstig": false, "naeste": null,
+      "hvis": { "H": [4, null] } },
+    { "bud": "2♠", "viser": "4 eller 5 spar, ikke 4 hjerter", "kunstig": false, "naeste": null,
+      "hvis": { "S": [4, null], "H": [null, 3] } }
+   ],
+   "bevidst": []
+  }
+ ]
+}

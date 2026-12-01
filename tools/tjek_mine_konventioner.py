@@ -3,8 +3,10 @@ node tools/tjek_mine_konventioner_side.mjs.
 
 Kør fra repoets rod:  python3 tools/tjek_mine_konventioner.py
 
-1. Formatet: data/mine-skabeloner/stayman.json og multi-2ru.json validerer, og de ni ugyldige filer
-   tools/fixtures/mine/ugyldig-<kode>.json afvises med netop den kode (og en dansk og en engelsk fejltekst).
+1. Formatet: data/mine-skabeloner/stayman.json og multi-2ru.json validerer, og de ti ugyldige filer
+   tools/fixtures/mine/ugyldig-*.json afvises med netop deres kode (og en dansk og en engelsk fejltekst): én pr. fejltype
+   (ugyldig-<kode>.json) og ugyldig-naeste-forloeb.json, hvor naeste peger på en situation, der findes, men hvis forløb
+   ikke følger.
 2. Evaluatoren mod puljerne: hver hånd i pools/stayman.json og i pools/multi-2ru.json (aabning og svar) får puljens
    correct.
 3. Evaluatoren mod Python: 50.000 hænder med frøet 20261201 i hver af de fire situationer. Hvor klassifikatoren i
@@ -17,9 +19,10 @@ Kør fra repoets rod:  python3 tools/tjek_mine_konventioner.py
    det tjekkes også med konstruerede hænder.
 5. Overlap og døde regler: tools/fixtures/mine/overlap.json giver de overlap og den døde regel (3NT), som Pythons egen
    optælling giver, med samme andele.
-6. Systemet: egen-stayman og tools/fixtures/mine/egen-transfer.json lægger svaret på 1NT sammen; 5+ i major er ikke
-   længere uden for, overlappet mellem Staymans 2NT og Transfers 2♠ nævner begge navne, og når rækkefølgen byttes om,
-   vinder Transfer.
+6. Systemet: tools/fixtures/mine/stayman-54.json (Stayman uden "uden for 5+ i major") og egen-transfer.json (som
+   transferkortet) lægger svaret på 1NT sammen; en hånd med 5♠, 4♥ og 8+ hp passer til både 2♣ og 2♥, overlappet
+   nævner begge konventioners navn, den øverste konvention vinder, og når rækkefølgen byttes om, vinder den anden.
+   Skabelonen stayman.json med egen-transfer.json viser, at 5+ i major ikke længere er uden for.
 7. Hulklasserne og ydelsen: den største hulklasse i Stayman-svaret og dens andel er som i Python, og 50.000 hænder i
    Multi-svaret tager under 2 s i Node.
 9. Det eksisterende er uændret: tjek_konventionskort.py, tjek_fagord.py, tjek_bydeform.py, tjek_sprog.py og
@@ -35,7 +38,8 @@ dem):
   format.js     valider(objekt) → liste med fejl { kode, da, en }; tom, når objektet er gyldigt. Gælder minekonv/1 (en
                 konvention) og minsystem/1 (et system: { skabelon, id, navn, konventioner: [id, …] }). Koderne for
                 specens ni fejltyper: skabelon, id, melding, ikke-hoejere, samme-melding, ukendt-led, graenser, naeste
-                og uden-spoergsmaal.
+                og uden-spoergsmaal. naeste er også fejl, når situationens forløb ikke er det forrige forløb, hvor "?" er
+                erstattet af reglens melding, med Dig og Makker byttet om, en melding fra Modstander og en ny "?".
   regler.js     evaluer(situation, haand) → { udfald, bud, regel }. udfald er "forudsaetning" (forudsætningen holder
                 ikke), "udenFor", "melding" (bud og regel = den første regel, der passer, og dens indeks) eller "hul".
                 Uden for prøves før reglerne: en hånd, der er uden for, får ingen melding, selv om en regel passer.
@@ -85,8 +89,11 @@ FROE = 20261201
 ANTAL = 50_000
 MAKS = 1_000_000
 TID_MS = 2000
-UGYLDIGE = ['skabelon', 'id', 'melding', 'ikke-hoejere', 'samme-melding', 'ukendt-led', 'graenser', 'naeste',
-            'uden-spoergsmaal']
+KODER = ['skabelon', 'id', 'melding', 'ikke-hoejere', 'samme-melding', 'ukendt-led', 'graenser', 'naeste',
+         'uden-spoergsmaal']
+# (filnavn uden .json, den forventede kode): én fil pr. fejltype og en for naeste, hvis forløb ikke følger (punkt 7)
+UGYLDIGE = [(f'ugyldig-{k}', k) for k in KODER] + [('ugyldig-naeste-forloeb', 'naeste')]
+MAKKERBYT = {'Dig': 'Makker', 'Makker': 'Dig'}
 SVAR_1NT = [['Makker', '1NT'], ['Modstander', 'Pas'], ['Dig', '?']]
 FREDET = ['pools', 'dealer', 'data/kort', 'traener.html']
 
@@ -245,6 +252,17 @@ def rang(bud):
     return (int(m.group(1)), STRAIN.index(m.group(2))) if m else None
 
 
+def foelger(fra, bud, til):
+    """naeste (Meldetræet): til er fra, hvor "?" er erstattet af bud, med Dig og Makker byttet om, efterfulgt af en
+    melding fra Modstander og en ny "?"."""
+    if not fra or len(til) != len(fra) + 2:
+        return False
+    byt = lambda p: MAKKERBYT.get(p, p)  # noqa: E731
+    forventet = [[byt(p), m] for p, m in fra[:-1]] + [[byt(fra[-1][0]), bud]]
+    return (list(map(list, til[:len(fra)])) == forventet and til[len(fra)][0] == 'Modstander'
+            and rang(til[len(fra)][1]) is not None and list(til[-1]) == [fra[-1][0], '?'])
+
+
 def tjek_gruppe(g, koder):
     if g is None:
         return
@@ -271,6 +289,7 @@ def py_valider(k):
     if k.get('skabelon') != 'minekonv/1':
         koder.add('skabelon')
     sids = [s.get('id') for s in k.get('situationer', [])]
+    efter_id = {s.get('id'): s for s in k.get('situationer', [])}
     if not k.get('id') or not all(sids) or len(set(sids)) != len(sids):
         koder.add('id')
     for s in k.get('situationer', []):
@@ -297,7 +316,8 @@ def py_valider(k):
                 koder.add('samme-melding')
             set_.add(regel.get('bud'))
             tjek_gruppe(regel.get('hvis'), koder)
-            if regel.get('naeste') is not None and regel['naeste'] not in sids:
+            n = regel.get('naeste')
+            if n is not None and (n not in efter_id or not foelger(auc, regel.get('bud'), efter_id[n].get('auction') or [])):
                 koder.add('naeste')
         tjek_gruppe(s.get('forudsaetning'), koder)
         tjek_gruppe(s.get('udenFor'), koder)
@@ -514,32 +534,35 @@ MULTI_KONSTRUEREDE = [
 def punkt1(fejl):
     filer = {'skabelon stayman.json': stayman(), 'skabelon multi-2ru.json': multi(),
              'fixture overlap.json': laes(FIXTURES / 'overlap.json'),
+             'fixture stayman-54.json': laes(FIXTURES / 'stayman-54.json'),
              'fixture egen-transfer.json': laes(FIXTURES / 'egen-transfer.json')}
-    ugyldige = {kode: laes(FIXTURES / f'ugyldig-{kode}.json') for kode in UGYLDIGE}
+    ugyldige = {fil: (kode, laes(FIXTURES / f'{fil}.json')) for fil, kode in UGYLDIGE}
     for navn, k in filer.items():
         if py_valider(k):
             fejl.append(f'{navn}: testens egen validering giver {sorted(py_valider(k))}')
-    for kode, k in ugyldige.items():
+    for fil, (kode, k) in ugyldige.items():
         if py_valider(k) != {kode}:
-            fejl.append(f'ugyldig-{kode}.json: testens egen validering giver {sorted(py_valider(k))}, ventet [{kode!r}]')
+            fejl.append(f'{fil}.json: testens egen validering giver {sorted(py_valider(k))}, ventet [{kode!r}]')
+    if sit(filer['skabelon stayman.json'], 'svar')['regler'][1].get('naeste') != 'aabner':
+        fejl.append('stayman.json: 2♣ skal pege på åbners svar med naeste (Franks valg, punkt 7)')
     if {s['id'] for s in filer['skabelon stayman.json']['situationer']} != {'svar', 'aabner'}:
         fejl.append('stayman.json skal have situationerne svar og aabner')
     if {s['id'] for s in filer['skabelon multi-2ru.json']['situationer']} != {'aabning', 'svar'}:
         fejl.append('multi-2ru.json skal have situationerne aabning og svar')
     system = {'skabelon': 'minsystem/1', 'id': 'test-system', 'navn': 'Stayman og Transfer',
-              'konventioner': ['egen-stayman', 'egen-transfer']}
-    svar = node([{'op': 'valider', 'objekt': k} for k in [*filer.values(), system, *ugyldige.values()]])
+              'konventioner': ['egen-stayman-54', 'egen-transfer']}
+    svar = node([{'op': 'valider', 'objekt': k} for k in [*filer.values(), system, *(k for _, k in ugyldige.values())]])
     for navn, s in zip([*filer, 'systemet'], svar):
         if s:
             fejl.append(f'{navn} afvises: {[e.get("kode") for e in s]}')
-    for kode, s in zip(ugyldige, svar[len(filer) + 1:]):
+    for (fil, (kode, _)), s in zip(ugyldige.items(), svar[len(filer) + 1:]):
         koder = {e.get('kode') for e in s}
         if koder != {kode}:
-            fejl.append(f'ugyldig-{kode}.json giver {sorted(map(str, koder)) or "ingen fejl"}, ventet [{kode!r}]')
+            fejl.append(f'{fil}.json giver {sorted(map(str, koder)) or "ingen fejl"}, ventet [{kode!r}]')
         for e in s:
             if not (isinstance(e.get('da'), str) and e['da'].strip() and isinstance(e.get('en'), str) and e['en'].strip()
                     and e['da'] != e['en']):
-                fejl.append(f'ugyldig-{kode}.json: fejlen {e} mangler en dansk og en engelsk tekst')
+                fejl.append(f'{fil}.json: fejlen {e} mangler en dansk og en engelsk tekst')
     return fejl
 
 
@@ -698,15 +721,32 @@ def punkt5(fejl):
     return fejl
 
 
+# 5♠ og 4♥ med 12 hp (spar.hjerter.ruder.klør): Staymans 2♣ med 5-4 og Transfers 2♥
+FEM_FIRE = 'KD432.E432.K2.32'
+
+
 def punkt6(fejl):
-    st, tr = stayman(), laes(FIXTURES / 'egen-transfer.json')
+    st, s54, tr = stayman(), laes(FIXTURES / 'stayman-54.json'), laes(FIXTURES / 'egen-transfer.json')
     xs = js_xs()
-    system = {'skabelon': 'minsystem/1', 'id': 'test-system', 'navn': 'Stayman og Transfer',
-              'konventioner': ['egen-stayman', 'egen-transfer']}
-    omvendt = {**system, 'konventioner': ['egen-transfer', 'egen-stayman']}
-    svar = node([{'op': 'afproevSystem', 'system': system, 'konventioner': [st, tr], 'froe': FROE, 'antal': ANTAL},
-                 {'op': 'afproevSystem', 'system': omvendt, 'konventioner': [st, tr], 'froe': FROE, 'antal': ANTAL}])
-    for orden, res in zip(([st, tr], [tr, st]), svar):
+    s54_svar, tr_svar = sit(s54, 'svar'), sit(tr, 'svar')
+    r2c = next(r for r in s54_svar['regler'] if r['bud'] == '2♣')
+    r2h = next(r for r in tr_svar['regler'] if r['bud'] == '2♥')
+    # fixturernes påstand i Python: 5♠, 4♥ og 8+ hp passer til både 2♣ og 2♥, når hånden ikke er uden for
+    femfire = [x for x in xs if x.L['S'] == 5 and x.L['H'] == 4 and x.hp >= 8 and not uden_for(s54_svar, x)]
+    for x in [Haand(fra_tekst(FEM_FIRE)), *femfire]:
+        if not (passer(r2c, x) and passer(r2h, x) and not uden_for(s54_svar, x) and not uden_for(tr_svar, x)):
+            fejl.append(f'fixturerne: {vis(x.h)} ({x.hp} hp) passer ikke til både 2♣ i {s54["navn"]} og 2♥ i {tr["navn"]}')
+            break
+    if not femfire:
+        fejl.append('fixturerne: ingen af hænderne har 5♠, 4♥ og 8+ hp')
+
+    def system(*ks):
+        return {'skabelon': 'minsystem/1', 'id': 'test-system', 'navn': ' og '.join(k['navn'] for k in ks),
+                'konventioner': [k['id'] for k in ks]}
+    ordner = ([s54, tr], [tr, s54], [st, tr])
+    svar = node([{'op': 'afproevSystem', 'system': system(*o), 'konventioner': [st, s54, tr], 'froe': FROE, 'antal': ANTAL}
+                 for o in ordner])
+    for orden, res in zip(ordner, svar):
         hvor = 'systemet ' + ' + '.join(k['navn'] for k in orden)
         dele = [(k['navn'], k['id'], sit(k, 'svar')) for k in orden]
         py = analyse(dele, xs)
@@ -719,38 +759,42 @@ def punkt6(fejl):
             fejl.append(f'{hvor}: konventioner {r.get("konventioner")}, ventet {[k["id"] for k in orden]}')
         fejl += sammenlign(r, py, hvor)
         fejl += tjek_eksempler(r, dele, hvor)
-        # 5+ i major er dækket af Transfer, og det, der er uden for, er mindre end i Stayman alene
-        major5 = [x for x in xs if x.L['H'] >= 5 or x.L['S'] >= 5]
-        ikke_daekket = [x for x in major5 if not any(passer(rr, x) and not uden_for(s, x) for _, _, s in dele for rr in s['regler'])]
-        if not major5 or ikke_daekket:
-            fejl.append(f'{hvor}: {len(ikke_daekket)} af {len(major5)} hænder med 5+ i major har ingen melding i Python')
-        alene = resultat(js_afproev(st), 'svar')['daekning'].get('udenFor')
-        if not (isinstance(alene, (int, float)) and r['daekning'].get('udenFor', 1) < alene - len(major5) / len(xs) + 1e-9):
-            fejl.append(f'{hvor}: uden for er {r["daekning"].get("udenFor")}, Stayman alene {alene}; 5+ i major er '
-                        f'{len(major5) / len(xs)} af hænderne')
-        # overlappet mellem Staymans 2NT og Transfers 2♠ nævner begge og vindes af den øverste
-        idx = {(rr.get('konvention'), rr['bud']): i for i, rr in enumerate(r['regler'])}
-        a, b = idx.get(('egen-stayman', '2NT')), idx.get(('egen-transfer', '2♠'))
-        o = next((o for o in r.get('overlap', []) if a is not None and b is not None and sorted(o['regler']) == sorted([a, b])), None)
-        if o is None:
-            fejl.append(f'{hvor}: intet overlap mellem Staymans 2NT og Transfers 2♠')
-            continue
-        if sorted(o.get('konventioner') or []) != ['Stayman', 'Transfer']:
-            fejl.append(f'{hvor}: overlappet 2NT/2♠ nævner {o.get("konventioner")}')
-        oeverst = orden[0]['id']
-        ventet = a if oeverst == 'egen-stayman' else b
-        if o.get('vinder') != ventet:
-            fejl.append(f'{hvor}: overlappet 2NT/2♠ vindes af {r["regler"][o.get("vinder")]["bud"] if isinstance(o.get("vinder"), int) else o.get("vinder")}, '
-                        f'ventet {r["regler"][ventet]["bud"]}')
-        if oeverst == 'egen-transfer' and not (r['regler'][a].get('doed') and r['regler'][a].get('tagesAf') == [b]):
-            fejl.append(f'{hvor}: Staymans 2NT skal være død og tages af Transfers 2♠ ({r["regler"][a]})')
-        # åbners svar findes kun i Stayman og står for sig
+        # åbners svar findes kun i Stayman-konventionen og står for sig
+        stay = next(k for k in orden if k['id'] != tr['id'])
         try:
-            ra = resultat(res, auction=sit(st, 'aabner')['auction'])
-            if ra.get('konventioner') != ['egen-stayman']:
-                fejl.append(f'{hvor}: åbners svar har konventioner {ra.get("konventioner")}')
+            ra = resultat(res, auction=sit(stay, 'aabner')['auction'])
+            if ra.get('konventioner') != [stay['id']]:
+                fejl.append(f'{hvor}: åbners svar har konventioner {ra.get("konventioner")}, ventet {[stay["id"]]}')
         except KeyError as e:
             fejl.append(f'{hvor}: {e}')
+        if stay is st:
+            # 5+ i major er dækket af Transfer, og det, der er uden for, er mindre end i Stayman alene
+            major5 = [x for x in xs if x.L['H'] >= 5 or x.L['S'] >= 5]
+            ikke_daekket = [x for x in major5 if not any(passer(rr, x) and not uden_for(s, x) for _, _, s in dele for rr in s['regler'])]
+            if not major5 or ikke_daekket:
+                fejl.append(f'{hvor}: {len(ikke_daekket)} af {len(major5)} hænder med 5+ i major har ingen melding i Python')
+            alene = resultat(js_afproev(st), 'svar')['daekning'].get('udenFor')
+            if not (isinstance(alene, (int, float)) and r['daekning'].get('udenFor', 1) < alene - len(major5) / len(xs) + 1e-9):
+                fejl.append(f'{hvor}: uden for er {r["daekning"].get("udenFor")}, Stayman alene {alene}; 5+ i major er '
+                            f'{len(major5) / len(xs)} af hænderne')
+            continue
+        # overlappet mellem 2♣ i Stayman med 5-4 og 2♥ i Transfer nævner begge og vindes af den øverste konvention
+        idx = {(rr.get('konvention'), rr['bud']): i for i, rr in enumerate(r['regler'])}
+        a, b = idx.get((s54['id'], '2♣')), idx.get((tr['id'], '2♥'))
+        o = next((o for o in r.get('overlap', []) if a is not None and b is not None and sorted(o['regler']) == sorted([a, b])), None)
+        if o is None:
+            fejl.append(f'{hvor}: intet overlap mellem 2♣ i {s54["navn"]} og 2♥ i {tr["navn"]}')
+            continue
+        if sorted(o.get('konventioner') or []) != sorted([s54['navn'], tr['navn']]):
+            fejl.append(f'{hvor}: overlappet 2♣/2♥ nævner {o.get("konventioner")}')
+        ventet = a if orden[0] is s54 else b
+        if o.get('vinder') != ventet:
+            v = o.get('vinder')
+            fejl.append(f'{hvor}: overlappet 2♣/2♥ vindes af {r["regler"][v]["bud"] if isinstance(v, int) else v}, '
+                        f'ventet {r["regler"][ventet]["bud"]}')
+        if not ens(o.get('andel'), sum(1 for x in xs if passer(r2c, x) and passer(r2h, x)
+                                       and not uden_for(s54_svar, x) and not uden_for(tr_svar, x)) / len(xs)):
+            fejl.append(f'{hvor}: overlappet 2♣/2♥ har andelen {o.get("andel")}')
     return fejl
 
 
