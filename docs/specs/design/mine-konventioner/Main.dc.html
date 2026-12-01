@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>Mine konventioner – editor og huljæger</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/subtlegradient/components/bundle.css">
+<script src="ds/subtlegradient/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Manrope:wght@800&amp;display=swap">
+<style>
+:root{--primary:#ff9f4a;--on-primary:#1a1a1a;--primary-active:#ffc48f;--primary-pale:#fff1e3;--ink:#1a1a1a;--body:#4a4a4a;--mute:#8a8a8a;--canvas:#fff;--canvas-soft:#f2f3f4;--positive:#2ead4b;--positive-deep:#054d28;--warning:#ffd11a;--warning-content:#4a3b1c;--negative:#d03238;--negative-deep:#a72027;--negative-bg:#320707;--suit-black:#1a1a1a;--suit-red:#c62828;--call-double:#c62828;--call-redouble:#1d4ed8;--call-text:#fff;--table:#1f5c4a;--table-text:#fff;--font-sans:Inter,system-ui,sans-serif;--font-display:Manrope,Inter,system-ui,sans-serif;--space-xxs:2px;--space-xs:4px;--space-sm:8px;--space-md:12px;--space-lg:16px;--space-xl:24px;--space-2xl:32px;--space-3xl:48px;--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:24px;--radius-pill:9999px;--radius-full:9999px}
+body{margin:0}
+a{color:#1a1a1a}a:hover{color:#0f0f0f}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #f2f3f4; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 24px;">
+  <header style="background: #1a1a1a; color: #f2f3f4; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; font-size: 14px; line-height: 20px;">
+    <span style="font-weight: 600;"><span style="color: #ff9f4a; font-family: Manrope, Inter, sans-serif; font-weight: 800;">7NT</span> Konventionstræner</span>
+    <nav aria-label="Hovedmenu" style="display: flex; gap: 20px; flex-wrap: wrap;"><a href="#" style="color: #f2f3f4; text-decoration: none;">Træn</a><a href="#" style="color: #f2f3f4; text-decoration: none;">Viden</a><a href="#" style="color: #ffc48f; text-decoration: none; font-weight: 600;">Mine makkeraftaler</a></nav>
+  </header>
+
+  <main style="max-width: 1180px; margin: 0 auto; padding: 32px 24px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between;">
+      <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0;">
+        <p style="margin: 0; font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: #4a4a4a; font-weight: 600;"><a href="#" style="color: #4a4a4a;">Konventionstræner</a> › <a href="#" style="color: #4a4a4a;">Mine konventioner</a></p>
+        <h1 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 40px; line-height: 44px;">Stayman</h1>
+        <p style="margin: 0; color: #4a4a4a; font-size: 14px; line-height: 20px;">Kopieret fra skabelonen Stayman · 2 situationer · gemt i denne browser</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <x-import component-from-global-scope="SubtleGradient.Button" variant="tertiary">Gem som fil</x-import>
+        <x-import component-from-global-scope="SubtleGradient.Button" variant="primary">Gem og afprøv</x-import>
+      </div>
+    </div>
+
+    <details style="background: #fff1e3; border-radius: 16px; padding: 12px 20px;">
+      <summary style="cursor: pointer; font-weight: 600; font-size: 15px;">ⓘ Sådan bruges editoren</summary>
+      <p style="margin: 8px 0 0; font-size: 14px; line-height: 20px;">Reglerne prøves oppefra, og den første, der passer, gælder. En regel får betingelser med knapperne + hp, + længde osv.; enten … eller giver flere håndtyper til samme melding. Næste runde laver makkers situation efter meldingen. Gem og afprøv viser bagefter hullerne og overlappene under editoren.</p>
+    </details>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start;">
+      <nav aria-label="Situationer" style="flex: 1 1 220px; max-width: 280px; display: flex; flex-direction: column; gap: 4px; background: #fff; border-radius: 24px; padding: 16px;">
+        <p style="margin: 0 8px 8px; font-size: 12px; line-height: 16px; color: #4a4a4a; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;">Situationer</p>
+        <a href="#" aria-current="page" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; background: #fff1e3; box-shadow: inset 3px 0 0 #ff9f4a; text-decoration: none;"><span style="font-weight: 600; font-size: 14px;">Svar på 1NT</span><span style="font-size: 12px; line-height: 16px; color: #4a4a4a;">1NT – Pas – ? · 4 regler · 4,0 % huller</span></a>
+        <a href="#" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; text-decoration: none;"><span style="font-weight: 600; font-size: 14px;">Åbner efter 2♣</span><span style="font-size: 12px; line-height: 16px; color: #4a4a4a;">… 2♣ – Pas – ? · 3 regler · ingen huller</span></a>
+        <button type="button" style="margin-top: 8px; text-align: left; padding: 10px 12px; border-radius: 8px; border: 1px dashed #8a8a8a; background: transparent; font: inherit; font-size: 14px; color: #1a1a1a; cursor: pointer;">+ Ny situation</button>
+      </nav>
+
+      <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
+        <section aria-labelledby="sit" style="background: #fff; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 20px;">
+          <div style="display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-start;">
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <h2 id="sit" style="margin: 0; font-size: 24px; line-height: 31px; font-weight: 600;">Svar på 1NT</h2>
+              <x-import component-from-global-scope="SubtleGradient.Auction" calls="{{auction}}" dealer="N" open="{{yes}}"></x-import>
+            </div>
+            <dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 14px; line-height: 20px;">
+              <dt style="color: #4a4a4a;">Rolle</dt><dd style="margin: 0; font-weight: 600;">Svarer</dd>
+              <dt style="color: #4a4a4a;">Forudsætning</dt><dd style="margin: 0;">Ingen – hånden har ikke meldt</dd>
+            </dl>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px; background: #f2f3f4; border-radius: 16px; padding: 16px;">
+            <p style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600;">Uden for konventionen <span style="font-weight: 400; color: #4a4a4a;">– meldes med en anden konvention og tæller ikke som huller</span></p>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+              <sc-for list="{{udenfor}}" as="c" hint-placeholder-count="6"><span style="padding: 4px 12px; border-radius: 9999px; background: #fff; border: 1px solid rgba(26,26,26,.12); font-size: 14px; line-height: 20px;"><x-import component-from-global-scope="SubtleGradient.SuitText">{{c}}</x-import></span></sc-for>
+              <button type="button" style="padding: 4px 12px; border-radius: 9999px; border: 1px dashed #8a8a8a; background: transparent; font: inherit; font-size: 14px; line-height: 20px; color: #4a4a4a; cursor: pointer;">+ Tilføj</button>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <p style="margin: 0; font-size: 14px; line-height: 20px; color: #4a4a4a;">Reglerne prøves oppefra. Den første, der passer, gælder. En hånd, der ikke passer til nogen regel, er et hul.</p>
+            <sc-for list="{{regler}}" as="r" hint-placeholder-count="4">
+              <div style="display: grid; grid-template-columns: 28px 64px minmax(0, 1fr) auto; gap: 8px 12px; align-items: start; padding: 12px; border-radius: 16px; border: {{r.ramme}}; background: {{r.bg}};">
+                <span style="color: #4a4a4a; font-variant-numeric: tabular-nums; padding-top: 4px;">{{r.nr}}</span>
+                <span style="padding-top: 2px;"><x-import component-from-global-scope="SubtleGradient.Call" call="{{r.bud}}" alert="{{r.kunstig}}"></x-import></span>
+                <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0;">
+                  <span style="font-weight: 600;"><x-import component-from-global-scope="SubtleGradient.SuitText">{{r.viser}}</x-import></span>
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                    <sc-for list="{{r.betingelser}}" as="b" hint-placeholder-count="2"><span style="padding: 2px 10px; border-radius: 9999px; background: #f2f3f4; font-size: 13px; line-height: 20px;"><x-import component-from-global-scope="SubtleGradient.SuitText">{{b}}</x-import></span></sc-for>
+                  </div>
+                  <sc-if value="{{r.aaben}}" hint-placeholder-val="{{false}}">
+                    <div style="display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px;">
+                      <sc-for list="{{led}}" as="l" hint-placeholder-count="8"><button type="button" style="padding: 2px 10px; border-radius: 9999px; border: 1px dashed #8a8a8a; background: #fff; font: inherit; font-size: 13px; line-height: 20px; color: #1a1a1a; cursor: pointer;">{{l}}</button></sc-for>
+                    </div>
+                    <p style="margin: 0; font-size: 13px; line-height: 18px; color: #4a4a4a;">Næste runde: <a href="#">Åbner efter 2♣</a> · Kunstig: alerteres</p>
+                  </sc-if>
+                </div>
+                <div style="display: flex; gap: 4px;">
+                  <button type="button" aria-label="Flyt op" style="width: 36px; height: 36px; border-radius: 9999px; border: 1px solid #f2f3f4; background: #fff; cursor: pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+                  <button type="button" aria-label="Flyt ned" style="width: 36px; height: 36px; border-radius: 9999px; border: 1px solid #f2f3f4; background: #fff; cursor: pointer;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                </div>
+              </div>
+            </sc-for>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <x-import component-from-global-scope="SubtleGradient.Button" variant="secondary">+ Tilføj regel</x-import>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="hj" style="background: #fff; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 20px;">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between;">
+            <h2 id="hj" style="margin: 0; font-size: 24px; line-height: 31px; font-weight: 600;">Huljægeren · Svar på 1NT</h2>
+            <span style="font-size: 13px; color: #4a4a4a;">Afprøvet på 50.000 hænder · frø 20261201</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;">
+            <div style="background: #f2f3f4; border-radius: 16px; padding: 16px; display: flex; flex-direction: column;"><span style="font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 40px;">45,1 %</span><span style="font-size: 14px; color: #4a4a4a;">har en melding</span></div>
+            <div style="background: #fff1e3; border-radius: 16px; padding: 16px; display: flex; flex-direction: column;"><span style="font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 40px; color: #a72027;">4,0 %</span><span style="font-size: 14px; color: #4a4a4a;">huller – ingen regel passer</span></div>
+            <div style="background: #f2f3f4; border-radius: 16px; padding: 16px; display: flex; flex-direction: column;"><span style="font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 32px; line-height: 40px;">50,8 %</span><span style="font-size: 14px; color: #4a4a4a;">uden for konventionen</span></div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <h3 style="margin: 0; font-size: 16px; font-weight: 600;">Hænder pr. regel</h3>
+            <sc-for list="{{fordeling}}" as="f" hint-placeholder-count="4">
+              <div style="display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; gap: 12px; align-items: center;">
+                <x-import component-from-global-scope="SubtleGradient.Call" call="{{f.bud}}"></x-import>
+                <div style="height: 12px; background: #f2f3f4; border-radius: 9999px; overflow: hidden;"><div style="height: 12px; width: {{f.bredde}}; background: #ff9f4a; border-radius: 9999px;"></div></div>
+                <span style="font-size: 14px; text-align: right; font-variant-numeric: tabular-nums;">{{f.pct}}</span>
+              </div>
+            </sc-for>
+            <p style="margin: 0; font-size: 13px; color: #4a4a4a;">Ingen døde regler · ingen overlap</p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <h3 style="margin: 0; font-size: 16px; font-weight: 600;">Hullerne, største klasser først</h3>
+            <sc-for list="{{huller}}" as="h" hint-placeholder-count="5">
+              <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: 16px; border: 1px dashed #b86700; background: #fffaf3;">
+                <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
+                  <span style="font-weight: 600; font-size: 14px;"><x-import component-from-global-scope="SubtleGradient.SuitText">{{h.tekst}}</x-import> · {{h.pct}}</span>
+                  <span style="font-size: 14px; color: #4a4a4a;">Fx <x-import component-from-global-scope="SubtleGradient.SuitText">{{h.haand}}</x-import></span>
+                </div>
+                <button type="button" style="padding: 6px 14px; border-radius: 24px; border: 1px solid #1a1a1a; background: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;">Markér som bevidst</button>
+              </div>
+            </sc-for>
+            <p style="margin: 0; font-size: 13px; color: #4a4a4a;">Andre huller: 2,8 % fordelt på 20 klasser · Vis alle</p>
+          </div>
+
+          <details style="border-top: 1px solid #f2f3f4; padding-top: 16px;">
+            <summary style="cursor: pointer; font-weight: 600;">Åbner efter 2♣ · 100 % har en melding</summary>
+            <p style="margin: 8px 0 0; font-size: 14px; color: #4a4a4a;">Afprøvet på 48.826 hænder (forudsætningen 15–17 hp og jævn er snæver). 2♦ 34,6 % · 2♥ 36,4 % · 2♠ 29,0 %.</p>
+          </details>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2050}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const max = 20.6;
+    const fordeling = [['Pas', 14.5], ['2♣', 20.6], ['2NT', 2.9], ['3NT', 7.1]].map(([bud, p]) => ({ bud, pct: String(p).replace('.', ',') + ' %', bredde: Math.round(p / max * 100) + '%' }));
+    const regel = (nr, bud, viser, betingelser, extra) => Object.assign({ nr, bud, viser, betingelser, kunstig: false, aaben: false, ramme: '1px solid rgba(26,26,26,.12)', bg: '#fff' }, extra || {});
+    return {
+      yes: true,
+      auction: ['1NT', 'Pas'],
+      udenfor: ['5+ ♠', '5+ ♥', '6+ ♦', '6+ ♣', 'renonce', '16+ hp'],
+      led: ['+ hp', '+ længde', '+ én af farverne', '+ jævn', '+ esser', '+ kontroller', '+ honnør', '+ toppe', '+ stop', '+ længere end', '+ enten … eller', '+ ikke'],
+      regler: [
+        regel('1', 'Pas', 'For svag til Stayman', ['0–7 hp', 'enten: 4 i ♥ eller ♠', 'eller: jævn']),
+        regel('2', '2♣', 'Stayman: mindst én 4-farve i major', ['8+ hp', '4 i ♥ eller ♠ (én af farverne)'], { kunstig: true, aaben: true, ramme: '2px solid #1a1a1a', bg: '#fff1e3' }),
+        regel('3', '2NT', 'Jævn uden 4-farve i major, naturlig invit', ['8–9 hp', 'jævn', 'højst 3 ♥', 'højst 3 ♠']),
+        regel('4', '3NT', 'Jævn uden 4-farve i major, slutmelding', ['10–15 hp', 'jævn', 'højst 3 ♥', 'højst 3 ♠'])
+      ],
+      fordeling,
+      huller: [
+        { tekst: '5-4-3-1 med 5 ♣ og 4 ♦, 8–10 hp', pct: '0,33 %', haand: '♠ K98 ♥ D ♦ D987 ♣ B9653' },
+        { tekst: '5-4-3-1 med 5 ♦ og 4 ♣, 8–10 hp', pct: '0,26 %', haand: '♠ 832 ♥ 2 ♦ EB1073 ♣ K765' },
+        { tekst: '5-4-2-2 med 5 ♣ og 4 ♦, 8–10 hp', pct: '0,23 %', haand: '♠ K10 ♥ 85 ♦ 9842 ♣ EB862' },
+        { tekst: '5-4-2-2 med 5 ♦ og 4 ♣, 8–10 hp', pct: '0,23 %', haand: '♠ 85 ♥ 63 ♦ EB854 ♣ E832' },
+        { tekst: '5-4-3-1 med 5 ♦ og 4 ♣, 5–7 hp', pct: '0,22 %', haand: '♠ D82 ♥ 7 ♦ KD1093 ♣ 9652' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

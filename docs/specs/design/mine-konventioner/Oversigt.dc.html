@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>Mine konventioner – oversigt</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/subtlegradient/components/bundle.css">
+<script src="ds/subtlegradient/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Manrope:wght@800&amp;display=swap">
+<style>
+:root{--primary:#ff9f4a;--on-primary:#1a1a1a;--primary-active:#ffc48f;--primary-pale:#fff1e3;--ink:#1a1a1a;--body:#4a4a4a;--mute:#8a8a8a;--canvas:#fff;--canvas-soft:#f2f3f4;--positive:#2ead4b;--positive-deep:#054d28;--warning:#ffd11a;--warning-content:#4a3b1c;--negative:#d03238;--negative-deep:#a72027;--negative-bg:#320707;--suit-black:#1a1a1a;--suit-red:#c62828;--call-double:#c62828;--call-redouble:#1d4ed8;--call-text:#fff;--table:#1f5c4a;--table-text:#fff;--font-sans:Inter,system-ui,sans-serif;--font-display:Manrope,Inter,system-ui,sans-serif;--space-xxs:2px;--space-xs:4px;--space-sm:8px;--space-md:12px;--space-lg:16px;--space-xl:24px;--space-2xl:32px;--space-3xl:48px;--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:24px;--radius-pill:9999px;--radius-full:9999px}
+body{margin:0}
+a{color:#1a1a1a}a:hover{color:#0f0f0f}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #f2f3f4; color: #1a1a1a; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 24px;">
+  <header style="background: #1a1a1a; color: #f2f3f4; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; font-size: 14px; line-height: 20px;">
+    <span style="font-weight: 600;"><span style="color: #ff9f4a; font-family: Manrope, Inter, sans-serif; font-weight: 800;">7NT</span> Konventionstræner</span>
+    <nav aria-label="Hovedmenu" style="display: flex; gap: 20px; flex-wrap: wrap;"><a href="#" style="color: #f2f3f4; text-decoration: none;">Træn</a><a href="#" style="color: #f2f3f4; text-decoration: none;">Viden</a><a href="#" style="color: #ffc48f; text-decoration: none; font-weight: 600;">Mine makkeraftaler</a></nav>
+  </header>
+
+  <main style="max-width: 1180px; margin: 0 auto; padding: 32px 24px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px;">
+    <div style="display: flex; flex-direction: column; gap: 6px; max-width: 720px;">
+      <p style="margin: 0; font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: #4a4a4a; font-weight: 600;"><a href="#" style="color: #4a4a4a;">Konventionstræner</a> › Mine konventioner</p>
+      <h1 style="margin: 0; font-family: Manrope, Inter, sans-serif; font-weight: 800; font-size: 40px; line-height: 44px;">Mine konventioner</h1>
+      <p style="margin: 0; color: #4a4a4a; font-size: 18px; line-height: 28px;">Konventionen beskrives som regler, og huljægeren afprøver dem på 50.000 hænder. Alt gemmes i denne browser og kan gemmes som fil.</p>
+    </div>
+
+    <details open style="background: #fff1e3; border-radius: 24px; padding: 20px 24px;">
+      <summary style="cursor: pointer; font-weight: 600; font-size: 18px; line-height: 28px;">ⓘ Sådan bruges Mine konventioner</summary>
+      <ol style="margin: 12px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 22px;">
+        <li><strong>En konvention er regler.</strong> Hver situation er et meldeforløb, fx 1NT – Pas – ?, og en liste regler: en melding og de hænder, den viser (hp, længder, jævn, honnører …).</li>
+        <li><strong>Rækkefølgen afgør.</strong> Reglerne prøves oppefra, og den første, der passer, gælder. Pas er en regel som alle andre.</li>
+        <li><strong>Uden for</strong> er hænder, der meldes med en anden konvention, fx 5+ i major med transfer. De tæller ikke som huller.</li>
+        <li><strong>Gem og afprøv</strong> deler 50.000 tilfældige hænder og viser huller (hænder uden melding), overlap (hænder, der passer til flere regler) og døde regler.</li>
+        <li><strong>Et system</strong> samler flere konventioner, fx Stayman og transfer, og viser, hvor de støder sammen.</li>
+      </ol>
+      <p style="margin: 12px 0 0; font-size: 14px; line-height: 20px; color: #4a4a4a;">Kopiér skabelon er et godt sted at starte. Alt gemmes kun i denne browser og sendes ingen steder hen; Gem som fil tager det med til en anden computer eller til makker.</p>
+    </details>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      <x-import component-from-global-scope="SubtleGradient.Button" variant="primary">Ny konvention</x-import>
+      <x-import component-from-global-scope="SubtleGradient.Button" variant="secondary">Kopiér fra konventionskort</x-import>
+      <x-import component-from-global-scope="SubtleGradient.Button" variant="secondary">Kopiér skabelon</x-import>
+      <x-import component-from-global-scope="SubtleGradient.Button" variant="tertiary">Hent fra fil</x-import>
+    </div>
+
+    <section aria-labelledby="k" style="display: flex; flex-direction: column; gap: 12px;">
+      <h2 id="k" style="margin: 0; font-size: 24px; line-height: 31px; font-weight: 600;">Konventioner</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;">
+        <sc-for list="{{konventioner}}" as="k" hint-placeholder-count="3">
+          <a href="#" style="background: #fff; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #1a1a1a;">
+            <span style="font-size: 12px; line-height: 16px; color: #4a4a4a;">{{k.kilde}}</span>
+            <span style="font-size: 20px; line-height: 28px; font-weight: 600;">{{k.navn}}</span>
+            <span style="font-size: 14px; line-height: 20px; color: #4a4a4a;"><x-import component-from-global-scope="SubtleGradient.SuitText">{{k.info}}</x-import></span>
+            <span style="display: flex; gap: 6px; flex-wrap: wrap;"><x-import component-from-global-scope="SubtleGradient.Badge" tone="{{k.tone}}">{{k.status}}</x-import></span>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+
+    <section aria-labelledby="s" style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
+        <h2 id="s" style="margin: 0; font-size: 24px; line-height: 31px; font-weight: 600;">Systemer</h2>
+        <x-import component-from-global-scope="SubtleGradient.Button" variant="secondary">Nyt system</x-import>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;">
+        <a href="#" style="background: #fff; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #1a1a1a;">
+          <span style="font-size: 20px; line-height: 28px; font-weight: 600;">Svar på 1NT</span>
+          <span style="font-size: 14px; line-height: 20px; color: #4a4a4a;">1. Stayman med 5-4 · 2. Transfer</span>
+          <span style="display: flex; gap: 6px; flex-wrap: wrap;"><x-import component-from-global-scope="SubtleGradient.Badge" tone="warning">4 overlap</x-import><x-import component-from-global-scope="SubtleGradient.Badge" tone="neutral">4,0 % huller</x-import></span>
+        </a>
+      </div>
+    </section>
+
+    <p style="margin: 0; font-size: 14px; line-height: 20px; color: #4a4a4a;">Gem som fil: én fil med alle konventioner og systemer · Træning mod egne regler og deling med makker kommer senere.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      konventioner: [
+        { navn: 'Stayman', kilde: 'Skabelon · afprøvet 1. dec.', info: '2 situationer · 1NT – Pas – ? og åbners svar på 2♣', status: '4,0 % huller', tone: 'warning' },
+        { navn: 'Stayman med 5-4', kilde: 'Egen · afprøvet 1. dec.', info: '1 situation · 2♣ også med 5-4 i majorerne', status: '4,0 % huller', tone: 'warning' },
+        { navn: 'Transfer', kilde: 'Fra konventionskortet Transfer', info: '1 situation · 2♦, 2♥, 2♠ og 3♣', status: 'Ikke afprøvet', tone: 'neutral' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

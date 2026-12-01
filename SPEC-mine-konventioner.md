@@ -118,7 +118,9 @@ Grupper kan indlejres (`enten` og `ikke` i en gruppe). Editoren viser højst to 
 - **System:** navn og en ordnet liste med egne konventioner; "Afprøv systemet".
 - **Lagring:** `localStorage`-nøglen `mine-konventioner:v1` med `{ "konventioner": [...], "systemer": [...] }`. Læsning og skrivning står i `try/catch`; uden lager virker siden for den åbne fane og siger det. "Gem som fil" giver én JSON-fil med begge dele; "Hent fra fil" validerer og spørger ved samme `id`.
 - **Sprog:** siden følger `assets/lang.js` (dansk og engelsk). Brugerens egne tekster oversættes ikke.
-- **Indgang:** se Afklaret, punkt 3.
+- **Indgang:** et kort på Konventionstræners forside (`index.html`) og et link fra "Mine makkeraftaler"; brødkrummen er "Konventionstræner › Mine konventioner". Siden er for alle besøgende, ikke kun Franks makkerskaber (Afklaret, punkt 12).
+- **Info-boksen** "ⓘ Sådan bruges Mine konventioner" står øverst på oversigten med fem punkter og en linje om lagringen; den er åben ved første besøg og derefter lukket, og valget huskes i `localStorage` (`mine-konventioner:info`). Editoren har en kortere boks, "ⓘ Sådan bruges editoren", der er lukket fra start. Teksterne er Franks; mock-up'ens tekster er rådgiverens forslag (Afklaret, punkt 13).
+- **Layoutet** følger mock-up'en i `docs/specs/design/mine-konventioner/` (Afklaret, punkt 14).
 - **Opbygning:** siden bruger `assets/site.css`, topbjælken og `assets/footer.js` som de andre sider. Logikken står i `assets/mine/` som ES-moduler, der også kan køres i Node: `format.js`, `regler.js` (evaluator), `haender.js` (deling og frø), `huljaeger.js` og `side.js`. Skabelonerne står i `data/mine-skabeloner/`.
 
 ## Accepttest
@@ -132,7 +134,7 @@ Accepttestene skrives først og skal være røde, før byggeriet begynder. `pyth
 5. **Overlap og døde regler:** `tools/fixtures/mine/overlap.json` (svar på 1NT med Stayman over overføringerne og en 3NT-regel, som reglerne over tager helt) giver de overlap og den døde regel, som en uafhængig optælling i Python giver, med samme andele.
 6. **Systemet:** et system med `tools/fixtures/mine/stayman-54.json` (Stayman uden "uden for 5+ i major", som mange spiller med 5-4 i majorerne) og `tools/fixtures/mine/egen-transfer.json` (som transferkortet) lægger svarsituationen sammen; en hånd med 5♠, 4♥ og 8+ hp passer til både 2♣ og 2♥, overlappet nævner begge konventioners navn, den øverste konvention vinder, og når rækkefølgen byttes om, vinder den anden. Et system med skabelonen `stayman.json` og `egen-transfer.json` viser, at 5+ i major ikke længere er "uden for".
 7. **Hulklasserne og ydelsen:** den største hulklasse i Stayman-svaret og dens andel er som i Python; 50.000 hænder i Multi-svaret tager under 2 s i Node.
-8. **Siden i Chrome** (headless som de andre `.mjs`-tjek): "Kopiér fra konventionskort" med `stayman` giver situationerne og meldingerne fra kortet; betingelser kan sættes på og "Gem og afprøv" viser huljægerens resultat; en genindlæsning beholder konventionen; "Gem som fil" og "Hent fra fil" giver samme JSON; et system kan oprettes og afprøves; ingen vandret scroll ved 320, 390 og 1280 px, åben og lukket, på dansk og engelsk.
+8. **Siden i Chrome** (headless som de andre `.mjs`-tjek): "Kopiér fra konventionskort" med `stayman` giver situationerne og meldingerne fra kortet; betingelser kan sættes på og "Gem og afprøv" viser huljægerens resultat; en genindlæsning beholder konventionen; "Gem som fil" og "Hent fra fil" giver samme JSON; et system kan oprettes og afprøves; ingen vandret scroll ved 320, 390 og 1280 px, åben og lukket, på dansk og engelsk; kortet på `index.html` og linket på `makkeraftaler.html` fører til siden; info-boksen er åben ved første besøg og lukket efter en genindlæsning, når den er lukket.
 9. **Det eksisterende er uændret:** `tjek_konventionskort.py`, `tjek_fagord.py`, `tjek_bydeform.py`, `tjek_sprog.py` og `tjek_sidefod.mjs` (med den nye side i `SIDER`) er grønne, og `pools/`, `dealer/`, `data/kort/` og `traener.html` er uændrede mod tagget. Ændrer indgangen en side med pixeltest, gælder Overdragelsens regel om siden før fra commit H.
 
 ## Trin
@@ -176,6 +178,12 @@ Frank svarede "som anbefalet" på punkt 1–6 ovenfor og på rådgiverens svar p
 9. **"Uden for" prøves før reglerne** (punkt 1): som session 1 har bygget det. Et manglende `hvis` (`null`) betyder "ikke udfyldt" og passer ingen hånd; `hvis: {}` passer alle hænder og bruges til en sidste regel for resten (fx Multis 2♥). Editoren viser en regel uden `hvis` som "mangler betingelser".
 10. **Multi-åbningens huller** (punkt 3): bevidst; de er kortets åbne spørgsmål.
 11. **Systemtesten** (punkt 5): `egen-transfer.json` føres tilbage til transferkortet, og overlappet i accepttest 6 kommer fra den nye fixture `stayman-54.json` (se accepttesten). Session 2 retter skabelonen, fixtures og testen efter punkt 7 og 11, før modulerne bygges, og testene skal være røde igen, før byggeriet begynder.
+
+**Franks valg efter mock-up'en (1. december 2026):**
+
+12. **For alle på sitet:** punkt 3 er ændret. Indgangen er et kort på Konventionstræners forside og et link fra "Mine makkeraftaler"; brødkrummen er "Konventionstræner › Mine konventioner". Topbjælken og sidefoden ændres stadig ikke.
+13. **Info-boksen:** som i mock-up'en, åben ved første besøg og derefter lukket (huskes i browseren); en kortere, lukket boks i editoren. Teksterne står i "Tekster til gennemgang" i session 3, og Frank godkender dem før fletning.
+14. **Layoutet som mock-up'en** ("Mine konventioner – mockup", Claude-artefakt; kopien i `docs/specs/design/mine-konventioner/`): editor og huljægerens resultat på samme side med resultatet under editoren; situationerne i en liste til venstre (over editoren på en smal skærm); betingelserne som mærker med "+ hp", "+ længde" osv.; "Hænder pr. regel" som søjler under resultatet, uden procenter i editoren.
 
 ### Session 1 (1. december 2026, Opus)
 
