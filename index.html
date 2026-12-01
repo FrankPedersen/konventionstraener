@@ -10,6 +10,18 @@
 <link rel="stylesheet" href="assets/fonts/symboler.css">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/lang.js"></script>
+<style>
+  /* Kortet til Mine konventioner (SPEC-mine-konventioner.md, Franks valg 12) */
+  .egne{ display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"maerke pil" "titel pil" "linje pil"; gap:var(--sg-space-xs) var(--sg-space-lg);
+    align-items:center; padding:var(--sg-space-xl); border-radius:var(--sg-radius-xl); background:var(--sg-canvas); color:var(--sg-ink); text-decoration:none;
+    box-shadow:inset 4px 0 0 var(--sg-primary); transition:box-shadow .12s ease; }
+  a.egne:hover{ box-shadow:inset 4px 0 0 var(--sg-primary), inset 0 0 0 1px var(--sg-ink); color:var(--sg-ink); text-decoration:none; }
+  .egne-maerke{ grid-area:maerke; font-size:.75rem; line-height:1rem; font-weight:600; color:var(--sg-body); }
+  .egne-titel{ grid-area:titel; font-size:1.25rem; line-height:1.75rem; font-weight:600; letter-spacing:-.01em; }
+  .egne-linje{ grid-area:linje; font-size:.875rem; line-height:1.25rem; color:var(--sg-body); }
+  .egne-pil{ grid-area:pil; font-size:1.25rem; line-height:1; }
+  @media (max-width:600px){ .egne{ padding:var(--sg-space-lg); } }
+</style>
 </head>
 <body>
 <header id="topbjaelke" data-aktiv="traen" data-sprog data-traen="#traen"></header>
@@ -29,6 +41,13 @@
       <input id="sog" type="search" placeholder="Stayman, Bergen, 2♣ …" autocomplete="off" spellcheck="false">
     </div>
   </section>
+
+  <a class="egne" href="mine-konventioner.html">
+    <span class="egne-maerke" data-en="Your own rules">Dine egne regler</span>
+    <span class="egne-titel" data-en="My conventions">Mine konventioner</span>
+    <span class="egne-linje" data-en="Your own conventions described as rules. The hole hunter tests them on 50,000 hands and finds holes, overlaps and dead rules.">Egne konventioner beskrevet som regler. Huljægeren afprøver dem på 50.000 hænder og finder huller, overlap og døde regler.</span>
+    <span class="egne-pil" aria-hidden="true">→</span>
+  </a>
 
   <section class="senest" id="senest" aria-labelledby="senest-titel" hidden>
     <h2 id="senest-titel" data-en="Recently practised">Senest trænet</h2>

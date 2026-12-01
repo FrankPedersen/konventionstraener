@@ -130,7 +130,8 @@ def dansk_tekst():
     ud = []
     for f in filer():
         sti = ROD / f
-        if f.startswith(('_design/', 'tools/')) or not sti.exists():
+        # Kopierne af mock-ups i docs/specs/design/ er tegninger som _design/ og udgives ikke.
+        if f.startswith(('_design/', 'tools/', 'docs/specs/design/')) or not sti.exists():
             continue
         if f.endswith('.html') or (f.startswith('assets/') and f.endswith('.js')):
             ud.append((f, dansk_side(sti.read_text(encoding='utf-8'))))

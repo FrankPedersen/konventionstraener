@@ -351,6 +351,7 @@ try {
   await klik(`a.sit[data-sit="${sid[1]}"]`);
   await venterPå(`!!document.querySelector('[data-situation="${sid[1]}"]')`, 5000, 'den anden situation');
   const fu = '[data-del="forudsaetning"]';
+  await klik(`${fu} [data-handling="vis-led"]`);
   await led(fu, 1, 'hp', [['[data-felt="min"]', 15], ['[data-felt="max"]', 17]]);
   await led(fu, 1, 'jaevn', [['[data-felt="jaevn"]', 'true']]);
   await åbnRegel(0);
@@ -497,12 +498,16 @@ try {
           await klik('.regel[data-regel="1"] .betingelse[data-led="enAf"]');
           await klik('[data-handling="ret-forloeb"]');
           await foldUd(true);
+          tjek(await kør(`document.querySelectorAll('.regel .regel, .regel .knapper .regel').length === 0 && document.querySelectorAll('.regler > .regel').length === document.querySelectorAll('.regel').length`),
+            `Editoren med en åben regel: reglerne står ved siden af hinanden, ikke inden i hinanden (${lang})`);
         }
         for (const b of [1280, 390, 320]) {
           await størrelse(b, 800);
           await vent(150);
           const ud = await udenScroll();
-          tjek(ud <= 0, `${navn} ved ${b} px, ${åben ? 'åben' : 'lukket'}, ${lang === 'da' ? 'dansk' : 'engelsk'}: ingen vandret scroll`, `${ud} px`);
+          const hvem = ud > 0 ? await kør(`(() => { const w = document.documentElement.clientWidth; return [...document.querySelectorAll('body *')]
+            .filter((e) => e.getBoundingClientRect().right > w + 0.5).slice(-4).map((e) => \`\${e.tagName.toLowerCase()}.\${e.className} "\${(e.textContent || '').trim().slice(0, 30)}"\`).join(' | '); })()`) : '';
+          tjek(ud <= 0, `${navn} ved ${b} px, ${åben ? 'åben' : 'lukket'}, ${lang === 'da' ? 'dansk' : 'engelsk'}: ingen vandret scroll`, `${ud} px: ${hvem}`);
         }
       }
     }
