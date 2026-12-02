@@ -1,0 +1,71 @@
+{
+ "skabelon": "minekonv/1",
+ "id": "egen-multi-2ru",
+ "navn": "Multi 2♦",
+ "noter": "2♦ viser en seksfarve i hjerter eller spar, 5–10 hp, ingen firfarve i den anden major og højst ét es (Jyderup Bridgeklubs ark). Svarets regler prøves oppefra i samme rækkefølge som i træneren: 4♥/4♠, 3♣/3♦, 2NT, 4♦, 2♠, 3♠, 3♥ og til sidst 2♥. Tallene i svarets regler er trænerens grænser, hvor kilderne ikke giver tal. 4♣ og 3NT som svar er ikke med. Åbningshænder med 5–10 hp og to esser eller en firfarve i den anden major står som huller (kortets åbne spørgsmål), og det samme gør svarhænder med to lige lange gode minorer og 13+ hp.",
+ "kilde": { "kort": "multi-2ru" },
+ "situationer": [
+  {
+   "id": "aabning",
+   "auction": [["Dig", "?"]],
+   "rolle": "Åbner",
+   "forudsaetning": null,
+   "udenFor": { "enten": [
+    { "ikke": { "enAf": { "farver": ["H", "S"], "laengde": [6, 6] } } },
+    { "H": [6, 6], "S": [6, 6] },
+    { "hp": [16, null] }
+   ] },
+   "regler": [
+    { "bud": "Pas", "viser": "Seksfarve i major, men under 5 hp: for svag til Multi 2♦", "kunstig": false, "naeste": null,
+      "hvis": { "hp": [null, 4] } },
+    { "bud": "1♥", "viser": "Seksfarve i hjerter og 11–15 hp: for stærk til Multi 2♦", "kunstig": false, "naeste": null,
+      "hvis": { "H": [6, 6], "hp": [11, 15] } },
+    { "bud": "1♠", "viser": "Seksfarve i spar og 11–15 hp: for stærk til Multi 2♦", "kunstig": false, "naeste": null,
+      "hvis": { "S": [6, 6], "hp": [11, 15] } },
+    { "bud": "2♦", "viser": "Seksfarve i hjerter eller spar. Ingen firfarve i den anden major og højst ét es.", "kunstig": true, "naeste": "svar",
+      "hvis": { "hp": [5, 10], "esser": [0, 1], "enten": [ { "H": [6, 6], "S": [null, 3] }, { "S": [6, 6], "H": [null, 3] } ] } }
+   ],
+   "bevidst": []
+  },
+  {
+   "id": "svar",
+   "auction": [["Makker", "2♦"], ["Modstander", "Pas"], ["Dig", "?"]],
+   "rolle": "Svarer",
+   "forudsaetning": null,
+   "udenFor": null,
+   "regler": [
+    { "bud": "4♥", "viser": "Egen farve, og åbner passer", "kunstig": false, "naeste": null,
+      "hvis": { "H": [7, null], "toppe": { "farve": "H", "af": 3, "min": 2 }, "hp": [10, null] } },
+    { "bud": "4♠", "viser": "Egen farve, og åbner passer", "kunstig": false, "naeste": null,
+      "hvis": { "S": [7, null], "toppe": { "farve": "S", "af": 3, "min": 2 }, "hp": [10, null] } },
+    { "bud": "3♣", "viser": "Egen farve, krav", "kunstig": false, "naeste": null,
+      "hvis": { "C": [6, null], "toppe": { "farve": "C", "af": 3, "min": 2 }, "hp": [13, null],
+                "ikke": { "H": [3, null], "S": [3, null] },
+                "enten": [ { "ikke": { "D": [6, null], "toppe": { "farve": "D", "af": 3, "min": 2 } } },
+                           { "laengere": { "farve": "C", "end": "D", "lige": false } } ] } },
+    { "bud": "3♦", "viser": "Egen farve, krav", "kunstig": false, "naeste": null,
+      "hvis": { "D": [6, null], "toppe": { "farve": "D", "af": 3, "min": 2 }, "hp": [13, null],
+                "ikke": { "H": [3, null], "S": [3, null] },
+                "enten": [ { "ikke": { "C": [6, null], "toppe": { "farve": "C", "af": 3, "min": 2 } } },
+                           { "laengere": { "farve": "D", "end": "C", "lige": false } } ] } },
+    { "bud": "2NT", "viser": "Spørger om styrken", "kunstig": true, "naeste": null,
+      "hvis": { "hp": [16, null],
+                "ikke": { "C": [6, 6], "D": [6, 6], "toppe": { "farve": "C", "af": 3, "min": 2 },
+                          "enten": [ { "toppe": { "farve": "D", "af": 3, "min": 2 } } ] } } },
+    { "bud": "4♦", "viser": "Åbner melder sin farve", "kunstig": true, "naeste": null,
+      "hvis": { "H": [3, null], "S": [3, null], "hp": [13, 15] } },
+    { "bud": "2♠", "viser": "Invit med hjerter: åbner passer med spar", "kunstig": true, "naeste": null,
+      "hvis": { "H": [3, null], "hp": [11, 12] } },
+    { "bud": "3♠", "viser": "Pas eller ret: spærremelding i makkers farve", "kunstig": false, "naeste": null,
+      "hvis": { "H": [4, null], "S": [4, null], "hp": [6, 10] } },
+    { "bud": "3♥", "viser": "Pas eller ret: spærremelding i makkers farve", "kunstig": false, "naeste": null,
+      "hvis": { "H": [3, null], "S": [3, null], "hp": [6, 10] } },
+    { "bud": "2♥", "viser": "Søger farven (pas eller ret): åbner passer med hjerter og melder 2♠ med spar", "kunstig": true, "naeste": null,
+      "hvis": { "hp": [null, 15],
+                "ikke": { "C": [6, 6], "D": [6, 6], "hp": [13, null], "toppe": { "farve": "C", "af": 3, "min": 2 },
+                          "enten": [ { "toppe": { "farve": "D", "af": 3, "min": 2 } } ] } } }
+   ],
+   "bevidst": []
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "skabelon": "minekonv/1",
+ "id": "egen-transfer",
+ "navn": "Transfer",
+ "noter": "Accepttest 6: som transferkortet (data/kort/transfer.json). 2♦ og 2♥ er transfer til hjerter og spar, 2♠ og 3♣ minortransfer til klør og ruder. Med lige lange majorer meldes 2♥ (tilføjelse; kortet nævner det ikke). Hænder uden 5-farve i major og uden 6-farve i minor er uden for.",
+ "kilde": { "kort": "transfer" },
+ "situationer": [
+  {
+   "id": "svar",
+   "auction": [["Makker", "1NT"], ["Modstander", "Pas"], ["Dig", "?"]],
+   "rolle": "Svarer",
+   "forudsaetning": null,
+   "udenFor": { "ikke": { "enten": [
+    { "enAf": { "farver": ["H", "S"], "laengde": [5, null] } },
+    { "C": [6, null] },
+    { "D": [6, null] }
+   ] } },
+   "regler": [
+    { "bud": "2♦", "viser": "Transfer til hjerter: 5+ hjerter", "kunstig": true, "naeste": null,
+      "hvis": { "H": [5, null], "laengere": { "farve": "H", "end": "S", "lige": false } } },
+    { "bud": "2♥", "viser": "Transfer til spar: 5+ spar", "kunstig": true, "naeste": null,
+      "hvis": { "S": [5, null], "laengere": { "farve": "S", "end": "H", "lige": true } } },
+    { "bud": "2♠", "viser": "Minortransfer til klør: 6+ klør", "kunstig": true, "naeste": null,
+      "hvis": { "C": [6, null] } },
+    { "bud": "3♣", "viser": "Minortransfer til ruder: 6+ ruder", "kunstig": true, "naeste": null,
+      "hvis": { "D": [6, null] } }
+   ],
+   "bevidst": []
+  }
+ ]
+}

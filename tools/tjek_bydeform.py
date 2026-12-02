@@ -62,6 +62,11 @@ UNDTAGELSER = [
     'Giv markering',
     'Læs markering',
     re.compile(r'^Svar på 4NT\b'),
+    # Mine konventioner (SPEC-mine-konventioner.md): knapperne og feltet Noter (navneordet)
+    'Kopiér', 'Kopiér fra konventionskort', 'Kopiér skabelon', 'Hent fra fil', 'Gem som fil', 'Gem og afprøv', 'Annullér',
+    'Afbryd', 'Erstat', 'Behold begge', 'Fjern', 'Fjern alternativet', 'Fjern markeringen', 'Fjern fra systemet', 'Luk', 'Ryd',
+    'Ret meldeforløbet', 'Markér som bevidst', 'Flyt op', 'Flyt ned', 'Noter',
+    re.compile(r'^Slet (reglen|situationen|konventionen|systemet)$'),
 ]
 
 # Sætninger, der begynder med et af ordene, men ikke er bydeform: "spring" og "hold" som navneord.

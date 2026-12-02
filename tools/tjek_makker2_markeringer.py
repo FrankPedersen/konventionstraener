@@ -115,7 +115,9 @@ if række:
         tjek(celler[0][2] == 'Lavt kort = kald; antal efter konge-udspil og ved ny farve', f'Makker 1: {celler[0][2]}')
         tjek(celler[1][2] == 'Lavt kort = kald; antal, når attitude er kendt, eller spilfører angriber farven', f'Makker 2: {celler[1][2]}')
 uden_række = lambda s: re.sub(r'<tr><td data-en="Signals">Markering</td>.*?</tr>', '', s, flags=re.S)
-tjek(uden_række(AFTALER) == uden_række(AFTALER_FOER), 'Mine makkeraftaler er ændret uden for rækken Markering')
+# Linket til Mine konventioner kom senere (SPEC-mine-konventioner.md, Franks valg 12) og tæller ikke som en ændring her.
+uden_mine = lambda s: re.sub(r'\s*<p class="small" id="mineLink"[^>]*>.*?</p>', '', s, flags=re.S)
+tjek(uden_række(uden_mine(AFTALER)) == uden_række(AFTALER_FOER), 'Mine makkeraftaler er ændret uden for rækken Markering')
 
 if fejl:
     print(f'{len(fejl)} fejl:')
