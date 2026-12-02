@@ -1,4 +1,4 @@
-Franks valg er truffet 1. december 2026 ("som anbefalet", Afklaret, og punkt 12–14 efter mock-up'en). Session 1 (`a9fe18f`), session 2 (`2a41abc`) og session 3 (`695a188`) er gjort på grenen `mine-konventioner`. Session 4 (hele suiten, skærmbilleder, `SYSTEM.md` og README) er gjort 1. december 2026; Frank godkender "Tekster til gennemgang" fra session 1 og 3 før fletning, og så følger afslutningen.
+Godkendt af Frank 2. december 2026 og udgivet samme dag (`76a38a1`); grenen er slettet, og `main` før er tagget `v-foer-mine-konventioner`.
 
 # SPEC-mine-konventioner
 
@@ -475,3 +475,9 @@ Franks svar 2. december: "Tekster til gennemgang" er godkendt uden rettelser, og
 1. **Det engelske navn** er rettet i `assets/mine/side.js` (overskriften "Gap finder", teksten under overskriften og fejlteksten) og i kortet på `index.html`, og i tabellerne ovenfor.
 2. **Listen "Konventioner i rækkefølge"** på systemsiden brækkede navnene midt i ordet ("Stayma|n med 5-4", "Transfe|r"), fordi navnet havde `overflow-wrap:anywhere` og delte en smal linje med tre knapper. Navnet står nu med `overflow-wrap:break-word`, og knapperne ligger i `.sys-knapper` på en linje for sig under navnet.
 3. **Accepttest 8** har fået to tjek pr. bredde (320, 390 og 1280 px) på begge sprog: navnene i listen brækker ikke midt i et ord, og de tre knapper står på én linje under navnet. Begge var røde mod koden før rettelsen. Testen har nu 130 tjek, og resten af suiten er grøn.
+
+### Afslutning (2. december 2026, Sonnet)
+
+Frank godkendte teksterne og fletningen 2. december. Grenen er flettet med `--no-ff` som `76a38a1` og pushet sammen med tagget `v-foer-mine-konventioner` (`322da71`). `tjek_mine_konventioner.py` er grøn på `main`, og siden er live på www.kontraktbridge.dk/konventionstraener/mine-konventioner.html: `tjek_sidefod.mjs --live` er i orden (siden er med i `SIDER`), siden er set på engelsk (overskriften "My conventions", "the Gap finder" i teksten, skabelonerne hentes), og kortet på forsiden, linket på Mine makkeraftaler og `data/mine-skabeloner/stayman.json` findes på sitet. Specen er flyttet til `docs/specs/`, og grenen `mine-konventioner` er slettet lokalt og på GitHub.
+
+**Tokenforbrug i rettelsen og afslutningen** (29 svar, 05:45–17:19 UTC 2. dec., målt før den sidste commit): nye input 64 · skrevet til cachen 120.270 · læst fra cachen 3.645.489 · output 16.076; i alt 3.781.899.
