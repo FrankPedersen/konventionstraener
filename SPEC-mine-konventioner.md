@@ -1,4 +1,4 @@
-Franks valg er truffet 1. december 2026 ("som anbefalet", Afklaret, og punkt 12–14 efter mock-up'en). Session 1 (`a9fe18f`), session 2 (`2a41abc`) og session 3 (`695a188`) er gjort på grenen `mine-konventioner`; det næste er session 4 (hele suiten, skærmbilleder, `SYSTEM.md` og README), og Frank godkender "Tekster til gennemgang" fra session 1 og 3 før fletning.
+Franks valg er truffet 1. december 2026 ("som anbefalet", Afklaret, og punkt 12–14 efter mock-up'en). Session 1 (`a9fe18f`), session 2 (`2a41abc`) og session 3 (`695a188`) er gjort på grenen `mine-konventioner`. Session 4 (hele suiten, skærmbilleder, `SYSTEM.md` og README) er gjort 1. december 2026; Frank godkender "Tekster til gennemgang" fra session 1 og 3 før fletning, og så følger afslutningen.
 
 # SPEC-mine-konventioner
 
@@ -453,3 +453,17 @@ Alle sidens tekster på dansk og engelsk. Kilden er mock-up'en (Oversigt, Main e
 | Resultatet | 1NT – Pas – ? (Stayman med 5-4 og Transfer) · 2♣ Stayman med 5-4 vinder over 2♥ Transfer | … · 2♣ Stayman med 5-4 beats 2♥ Transfer | mock-up |
 
 **Tokenforbrug i session 3** (96 svar, 20:23–21:17 UTC, målt før den sidste commit): nye input 198 · skrevet til cachen 467.946 · læst fra cachen 32.766.064 · output 287.437; i alt 33.521.645. Det er knap fem gange session 2; det meste er cachelæsning i en lang session med mange kørsler af testen i Chrome.
+
+### Session 4 (1. december 2026, Sonnet)
+
+Bygget på grenen `mine-konventioner`: ingen kode er ændret; specen, `SYSTEM.md` og `docs/specs/README.md` er opdateret, og skærmbillederne ligger i `skaermbilleder\mine-konventioner\` uden for repoet (`oversigt-`, `editor-` og `system-` ved 320, 390 og 1280 px, alle på dansk).
+
+**Status: grøn.** Hele suiten er kørt i forgrunden mod grenen: `tjek_mine_konventioner.py` (8 af 8 punkter), `tjek_mine_konventioner_side.mjs` (alt i orden), enhedstesten (9 af 9), `tjek_konventionskort.py` (58 kort), `tjek_fagord.py`, `tjek_bydeform.py`, `tjek_sprog.py` (10 tests), `sprogtjek.py` (ingen ukendte ord) og `tjek_sidefod.mjs`. `tjek_viden_320.mjs` giver 965 tjek i orden og `tjek_crowhurst_390.mjs` 712 (begge med støj-linjer inden for loftet), og `pools/`, `dealer/`, `data/kort/` og `traener.html` er uændrede.
+
+#### Det, session 4 har måttet afgøre
+
+1. **Opgavens pladsholdere var ikke udfyldt.** Franks tekstrettelser stod som "[indsæt dine rettelser, eller skriv "ingen"]", og det engelske navn som "[Gap finder / the hole hunter]". Teksterne er derfor ikke ændret, og navnet er "the hole hunter" som i punkt 19. "Tekster til gennemgang" (session 1 og 3) er uændrede og **ikke godkendt endnu**: Frank skriver sine rettelser her, før fletningen, eller svarer "ingen".
+2. **Skærmbillederne er taget med eksempeldata**: Stayman og Multi 2♦ fra skabelonerne, fixturerne `stayman-54.json` og `egen-transfer.json` og et system med de to sidste, alle afprøvet på 50.000 hænder, så oversigtens mærker ("4,0 % huller", "21 overlap", "afprøvet 1. dec.") er med. Oversigten er taget som ved første besøg, med info-boksen åben; editoren viser Stayman-svaret med huljægerens resultat, og systemet viser overlappene.
+3. **Pixeltestene** tager over ti minutter hver; første kørsel af begge blev afbrudt af værktøjets timeout (ikke af testene) og er kørt igen alene uden grænse.
+
+**Tokenforbrug i session 4** (30 svar, 21:21 UTC 1. dec. – 05:45 UTC 2. dec., målt før den sidste commit): nye input 58 · skrevet til cachen 163.430 · læst fra cachen 2.139.597 · output 14.614; i alt 2.317.699.
