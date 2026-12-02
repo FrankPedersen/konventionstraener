@@ -508,6 +508,21 @@ try {
           const hvem = ud > 0 ? await kør(`(() => { const w = document.documentElement.clientWidth; return [...document.querySelectorAll('body *')]
             .filter((e) => e.getBoundingClientRect().right > w + 0.5).slice(-4).map((e) => \`\${e.tagName.toLowerCase()}.\${e.className} "\${(e.textContent || '').trim().slice(0, 30)}"\`).join(' | '); })()`) : '';
           tjek(ud <= 0, `${navn} ved ${b} px, ${åben ? 'åben' : 'lukket'}, ${lang === 'da' ? 'dansk' : 'engelsk'}: ingen vandret scroll`, `${ud} px: ${hvem}`);
+          if (navn === 'system') {
+            // Listen "Konventioner i rækkefølge": navnet brækker kun mellem ordene, og knapperne står under navnet.
+            const liste = await kør(`(() => [...document.querySelectorAll('.sys-konv')].map((r) => {
+              const n = r.querySelector('.navn'); const nb = n.getBoundingClientRect();
+              const ord = [];
+              const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+              for (let x = w.nextNode(); x; x = w.nextNode()) {
+                for (const m of x.data.matchAll(/\\S+/g)) { const g = document.createRange(); g.setStart(x, m.index); g.setEnd(x, m.index + m[0].length); if (g.getClientRects().length > 1) ord.push(m[0]); }
+              }
+              const knapper = [...r.querySelectorAll('.sys-knapper .rund')].map((k) => k.getBoundingClientRect());
+              return { navn: n.textContent.trim(), ord, underNavn: knapper.length === 3 && knapper.every((k) => k.top >= nb.bottom - 1), ens: new Set(knapper.map((k) => Math.round(k.top))).size === 1 };
+            }))()`);
+            tjek(liste.length >= 2 && liste.every((x) => x.ord.length === 0), `system ved ${b} px, ${lang === 'da' ? 'dansk' : 'engelsk'}: navnene i listen brækker ikke midt i et ord`, str(liste.filter((x) => x.ord.length)));
+            tjek(liste.every((x) => x.underNavn && x.ens), `system ved ${b} px, ${lang === 'da' ? 'dansk' : 'engelsk'}: knapperne står på en linje under navnet`, str(liste));
+          }
         }
       }
     }

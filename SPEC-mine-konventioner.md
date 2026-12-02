@@ -307,7 +307,7 @@ Bygget på grenen `mine-konventioner`: specen og mock-up-kopien (`3baa543`); acc
 16. **Indgangen:** kortet står på forsiden lige under søgningen, og linket på Mine makkeraftaler under hoplisten. Topbjælken har `data-aktiv="traen"` som `modspilsaftaler.html`; topbjælken og sidefoden er uændrede. Ingen af de to sider har en pixeltest. `tjek_makker2_markeringer.py` sammenligner Mine makkeraftaler med tagget `v-foer-makker2-markeringer` og springer nu afsnittet med linket over, som Overdragelsens regel om ældre accepttests, der sammenligner med et tag.
 17. **Sprogtestene:** knapperne i bydeform og feltet "Noter" (navneordet) står på `UNDTAGELSER` i `tjek_bydeform.py`. Fagordstesten og stavekontrollen springer `docs/specs/design/` over som `_design/`: mock-up-kopien er en tegning, udgives ikke og gav kode som `pct` og `rgba` i stavekontrollen. `tools/ordliste.txt` har fået JavaScript, minekonv, minsystem, osv og overlappene.
 18. **Mock-up'ens tekster er ændret fire steder** (tabellen nedenfor): forudsætningen "Ingen – hånden har ikke meldt" er "Ingen – alle hænder deles." (feltet bruges også, når hånden har meldt); "Overlap mellem konventionerne" er "Overlap mellem reglerne" med "Hænderne passer til to regler. …" (listen har også overlap inden for én konvention); "Kunstig: alerteres" er et afkrydsningsfelt "Kunstig (alerteres)"; og knapnavnene i info-boksenes løbende tekst står med fed, så de ikke læses som bydeform.
-19. **Det engelske navn på huljægeren** er "the hole hunter" (Frank vælger).
+19. **Det engelske navn på huljægeren** er "Gap finder" (Franks valg 2. december 2026; dansk uændret "huljægeren"). Session 3 havde "the hole hunter" som forslag.
 
 #### Tekster til gennemgang
 
@@ -319,7 +319,7 @@ Alle sidens tekster på dansk og engelsk. Kilden er mock-up'en (Oversigt, Main e
 | --- | --- | --- | --- |
 | Forsiden, kortet | Dine egne regler | Your own rules | (tilføjelse) |
 | | Mine konventioner | My conventions | specen |
-| | Egne konventioner beskrevet som regler. Huljægeren afprøver dem på 50.000 hænder og finder huller, overlap og døde regler. | Your own conventions described as rules. The hole hunter tests them on 50,000 hands and finds holes, overlaps and dead rules. | (tilføjelse) |
+| | Egne konventioner beskrevet som regler. Huljægeren afprøver dem på 50.000 hænder og finder huller, overlap og døde regler. | Your own conventions described as rules. The Gap finder tests them on 50,000 hands and finds holes, overlaps and dead rules. | (tilføjelse) |
 | Mine makkeraftaler | Egne konventioner kan beskrives som regler og afprøves under Mine konventioner. | Your own conventions can be described as rules and tested under My conventions. | (tilføjelse) |
 | Fanen | Mine konventioner — Konventionstræner; Stayman — Mine konventioner — Konventionstræner | My conventions — Convention trainer | (tilføjelse) |
 | Beskrivelsen (meta) | Egne konventioner beskrevet som regler og afprøvet på 50.000 hænder: huljægeren finder huller, overlap og døde regler. | – | (tilføjelse) |
@@ -333,7 +333,7 @@ Alle sidens tekster på dansk og engelsk. Kilden er mock-up'en (Oversigt, Main e
 | Sted | Dansk | Engelsk | Kilde |
 | --- | --- | --- | --- |
 | Overskrift | Mine konventioner | My conventions | mock-up |
-| Under | Konventionen beskrives som regler, og huljægeren afprøver dem på 50.000 hænder. Alt gemmes i denne browser og kan gemmes som fil. | The convention is described as rules, and the hole hunter tests them on 50,000 hands. Everything is stored in this browser and can be saved as a file. | mock-up |
+| Under | Konventionen beskrives som regler, og huljægeren afprøver dem på 50.000 hænder. Alt gemmes i denne browser og kan gemmes som fil. | The convention is described as rules, and the Gap finder tests them on 50,000 hands. Everything is stored in this browser and can be saved as a file. | mock-up |
 | Info-boksen | ⓘ Sådan bruges Mine konventioner | ⓘ How to use My conventions | mock-up |
 | 1 | **En konvention er regler.** Hver situation er et meldeforløb, fx 1NT – Pas – ?, og en liste regler: en melding og de hænder, den viser (hp, længder, jævn, honnører …). | **A convention is rules.** Each situation is an auction, e.g. 1NT – Pass – ?, and a list of rules: a call and the hands it shows (HCP, lengths, balanced, honours …). | mock-up |
 | 2 | **Rækkefølgen afgør.** Reglerne prøves oppefra, og den første, der passer, gælder. Pas er en regel som alle andre. | **The order decides.** The rules are tried from the top, and the first one that fits applies. Pass is a rule like any other. | mock-up |
@@ -343,7 +343,7 @@ Alle sidens tekster på dansk og engelsk. Kilden er mock-up'en (Oversigt, Main e
 | Linjen | **Kopiér skabelon** er et godt sted at starte. Alt gemmes kun i denne browser og sendes ingen steder hen; **Gem som fil** tager det med til en anden computer eller til makker. | **Copy template** is a good place to start. Everything is stored only in this browser and sent nowhere; **Save as file** takes it to another computer or to partner. | mock-up (fed tilføjet) |
 | Knapperne | Ny konvention · Kopiér fra konventionskort · Kopiér skabelon · Hent fra fil · Gem som fil · Nyt system | New convention · Copy from convention card · Copy template · Load from file · Save as file · New system | mock-up og specen |
 | Valget af kort | Konventionskort · Henter kortene … · Kopiér · Annullér | Convention card · Loading the cards … · Copy · Cancel | (tilføjelse) |
-| | Kortets situationer og meldinger kopieres uden betingelser, så huljægeren viser 100 % huller, indtil betingelserne er skrevet ind. | The situations and calls of the card are copied without conditions, so the hole hunter shows 100% holes until the conditions are filled in. | specen, omskrevet |
+| | Kortets situationer og meldinger kopieres uden betingelser, så huljægeren viser 100 % huller, indtil betingelserne er skrevet ind. | The situations and calls of the card are copied without conditions, so the Gap finder shows 100% holes until the conditions are filled in. | specen, omskrevet |
 | | Konventionskortene kunne ikke hentes. Siden skal åbnes via GitHub Pages eller en lokal webserver. | The convention cards could not be loaded. The page must be opened via GitHub Pages or a local web server. | (tilføjelse), som forsiden |
 | Valget af skabelon | Skabelon · Stayman · Multi 2♦ | Template | (tilføjelse) |
 | | Skabelonerne har betingelser på alle regler og er afprøvet mod trænerens puljer. | The templates have conditions on every rule and are tested against the trainer pools. | (tilføjelse) |
@@ -415,7 +415,7 @@ Alle sidens tekster på dansk og engelsk. Kilden er mock-up'en (Oversigt, Main e
 
 | Sted | Dansk | Engelsk | Kilde |
 | --- | --- | --- | --- |
-| Overskrift | Huljægeren · Afprøvet 1. dec. | The hole hunter · Tested 1 Dec | mock-up; datoen (tilføjelse) |
+| Overskrift | Huljægeren · Afprøvet 1. dec. | Gap finder · Tested 1 Dec | mock-up; datoen (tilføjelse) |
 | Før første afprøvning | Resultatet kommer her efter **Gem og afprøv**: 50.000 tilfældige hænder pr. situation. | The result appears here after **Save and test**: 50,000 random hands per situation. | (tilføjelse) |
 | | Resultatet kommer her efter **Afprøv systemet**: 50.000 tilfældige hænder pr. meldeforløb. | … after **Test the system**: 50,000 random hands per auction. | (tilføjelse) |
 | Undervejs | Afprøver … · Afprøver 2 af 2 … · Afbryd | Testing … · Testing 2 of 2 … · Stop | (tilføjelse) |
@@ -440,7 +440,7 @@ Alle sidens tekster på dansk og engelsk. Kilden er mock-up'en (Oversigt, Main e
 | | Ikke med, fordi de ikke findes længere: egen-transfer. | Not included because they no longer exist: … | (tilføjelse) |
 | Fejl | Konventionen har fejl, der rettes først (listen står øverst). | The convention has errors that must be fixed first (the list is at the top). | (tilføjelse) |
 | | Konventionerne har fejl, der rettes først: … | The conventions have errors that must be fixed first: … | (tilføjelse) |
-| | Huljægeren stoppede med en fejl: … | The hole hunter stopped with an error: … | (tilføjelse) |
+| | Huljægeren stoppede med en fejl: … | The Gap finder stopped with an error: … | (tilføjelse) |
 
 **Systemet**
 
@@ -467,3 +467,11 @@ Bygget på grenen `mine-konventioner`: ingen kode er ændret; specen, `SYSTEM.md
 3. **Pixeltestene** tager over ti minutter hver; første kørsel af begge blev afbrudt af værktøjets timeout (ikke af testene) og er kørt igen alene uden grænse.
 
 **Tokenforbrug i session 4** (30 svar, 21:21 UTC 1. dec. – 05:45 UTC 2. dec., målt før den sidste commit): nye input 58 · skrevet til cachen 163.430 · læst fra cachen 2.139.597 · output 14.614; i alt 2.317.699.
+
+### Rettelse før godkendelse (2. december 2026, Sonnet)
+
+Franks svar 2. december: "Tekster til gennemgang" er godkendt uden rettelser, og det engelske navn er "Gap finder".
+
+1. **Det engelske navn** er rettet i `assets/mine/side.js` (overskriften "Gap finder", teksten under overskriften og fejlteksten) og i kortet på `index.html`, og i tabellerne ovenfor.
+2. **Listen "Konventioner i rækkefølge"** på systemsiden brækkede navnene midt i ordet ("Stayma|n med 5-4", "Transfe|r"), fordi navnet havde `overflow-wrap:anywhere` og delte en smal linje med tre knapper. Navnet står nu med `overflow-wrap:break-word`, og knapperne ligger i `.sys-knapper` på en linje for sig under navnet.
+3. **Accepttest 8** har fået to tjek pr. bredde (320, 390 og 1280 px) på begge sprog: navnene i listen brækker ikke midt i et ord, og de tre knapper står på én linje under navnet. Begge var røde mod koden før rettelsen. Testen har nu 130 tjek, og resten af suiten er grøn.

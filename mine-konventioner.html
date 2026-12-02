@@ -236,9 +236,10 @@
   .sys-venstre{ flex:1 1 280px; max-width:340px; gap:var(--sg-space-md); }
   @media (max-width:880px){ .sys-venstre{ max-width:none; flex-basis:100%; } }
   .sys-hoejre{ flex:999 1 560px; min-width:0; }
-  .sys-konv{ display:flex; align-items:center; gap:10px; padding:10px var(--sg-space-md); border-radius:var(--sg-radius-md); background:var(--sg-canvas-soft); min-width:0; }
+  .sys-konv{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; padding:10px var(--sg-space-md); border-radius:var(--sg-radius-md); background:var(--sg-canvas-soft); min-width:0; }
   .sys-konv .nr{ color:var(--sg-body); width:1rem; flex:none; }
-  .sys-konv .navn{ flex:1; min-width:0; font-weight:600; font-size:.875rem; overflow-wrap:anywhere; }
+  .sys-konv .navn{ flex:1; min-width:0; font-weight:600; font-size:.875rem; overflow-wrap:break-word; }
+  .sys-konv .sys-knapper{ flex:0 0 100%; display:flex; gap:10px; padding-left:calc(1rem + 10px); }
   .sys-konv .rund{ width:32px; height:32px; flex:none; }
   .sys-tilfoej{ display:flex; flex-wrap:wrap; gap:var(--sg-space-sm); align-items:center; }
   .sys-tilfoej select{ flex:1 1 10rem; }

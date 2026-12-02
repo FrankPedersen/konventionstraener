@@ -503,7 +503,7 @@ function oversigtHtml() {
       <div class="knapper"><button type="button" class="knap lille" id="kortKopier" data-handling="kopier-kort"${kortListe?.length ? '' : ' disabled'}>${T('Kopiér', 'Copy')}</button>
         <button type="button" class="knap lille tertiaer" data-handling="vis-kort">${T('Annullér', 'Cancel')}</button></div>
       <p class="res-note">${kortFejl ? T('Konventionskortene kunne ikke hentes. Siden skal åbnes via GitHub Pages eller en lokal webserver.', 'The convention cards could not be loaded. The page must be opened via GitHub Pages or a local web server.')
-    : T('Kortets situationer og meldinger kopieres uden betingelser, så huljægeren viser 100 % huller, indtil betingelserne er skrevet ind.', 'The situations and calls of the card are copied without conditions, so the hole hunter shows 100% holes until the conditions are filled in.')}</p>
+    : T('Kortets situationer og meldinger kopieres uden betingelser, så huljægeren viser 100 % huller, indtil betingelserne er skrevet ind.', 'The situations and calls of the card are copied without conditions, so the Gap finder shows 100% holes until the conditions are filled in.')}</p>
     </div>` : '';
   const skabelonValg = ui.valg.skabelon ? `<div class="valg" id="valgSkabelon">
       <label>${T('Skabelon', 'Template')}<select id="skabelonValg" data-felt="skabelonValg">${SKABELONER.map((id) => `<option value="${id}"${id === ui.skabelonValgt ? ' selected' : ''}>${id === 'stayman' ? 'Stayman' : 'Multi 2♦'}</option>`).join('')}</select></label>
@@ -516,7 +516,7 @@ function oversigtHtml() {
       <p class="eyebrow"><a href="index.html">Konventionstræner</a> › ${T('Mine konventioner', 'My conventions')}</p>
       <h1>${T('Mine konventioner', 'My conventions')}</h1>
       <p class="deck">${T('Konventionen beskrives som regler, og huljægeren afprøver dem på 50.000 hænder. Alt gemmes i denne browser og kan gemmes som fil.',
-    'The convention is described as rules, and the hole hunter tests them on 50,000 hands. Everything is stored in this browser and can be saved as a file.')}</p>
+    'The convention is described as rules, and the Gap finder tests them on 50,000 hands. Everything is stored in this browser and can be saved as a file.')}</p>
     </div></div>
     ${lagerBesked()}
     ${infoHtml()}
@@ -906,7 +906,7 @@ function resultatHtml(noegle, { konvention = null, system = null, aktivSit = nul
     indhold = foraeldet + mangler + res.res.situationer.map((r, idx) => resSitHtml(r, idx, { konvention, system, aktivSit, froe: res.res.froe })).join('');
   }
   return `<section class="panel" id="resultat" data-status="${status}" aria-labelledby="resTitel">
-    <div class="res-hoved"><h2 id="resTitel">${T('Huljægeren', 'The hole hunter')}</h2>${res && status === 'faerdig' ? `<span class="res-note">${T('Afprøvet', 'Tested')} ${datoTekst(res.dato)}</span>` : ''}</div>
+    <div class="res-hoved"><h2 id="resTitel">${T('Huljægeren', 'Gap finder')}</h2>${res && status === 'faerdig' ? `<span class="res-note">${T('Afprøvet', 'Tested')} ${datoTekst(res.dato)}</span>` : ''}</div>
     ${indhold}
   </section>`;
 }
@@ -989,9 +989,10 @@ function systemHtml(sys) {
     const k = data.konventioner.find((x) => x.id === id);
     return `<div class="sys-konv" data-i="${i}" data-konvention="${esc(id)}"><span class="nr">${i + 1}</span>
           <span class="navn">${k ? `<a href="${konvLink(k.id)}">${suits(k.navn || k.id)}</a>` : `${esc(id)} (${T('findes ikke', 'missing')})`}</span>
+          <span class="sys-knapper">
           <button type="button" class="rund" data-handling="flyt-op" aria-label="${T('Flyt op', 'Move up')}"${i === 0 ? ' disabled' : ''}>${knapSvg(true)}</button>
           <button type="button" class="rund" data-handling="flyt-ned" aria-label="${T('Flyt ned', 'Move down')}"${i === ids.length - 1 ? ' disabled' : ''}>${knapSvg(false)}</button>
-          <button type="button" class="rund" data-handling="fjern-fra-system" aria-label="${T('Fjern fra systemet', 'Remove from the system')}">×</button></div>`;
+          <button type="button" class="rund" data-handling="fjern-fra-system" aria-label="${T('Fjern fra systemet', 'Remove from the system')}">×</button></span></div>`;
   }).join('') || `<p class="res-note">${T('Systemet har ingen konventioner endnu.', 'The system has no conventions yet.')}</p>`}
         ${rest.length ? `<div class="sys-tilfoej"><select id="tilfoejKonvention" data-felt="tilfoejKonvention" aria-label="${T('Konvention', 'Convention')}">${rest.map((k) => `<option value="${esc(k.id)}"${k.id === ui.sysValgt ? ' selected' : ''}>${esc(k.navn || k.id)}</option>`).join('')}</select>
           <button type="button" class="stiplet" id="tilfoejKonventionKnap" data-handling="tilfoej-konvention">${T('+ Tilføj konvention', '+ Add convention')}</button></div>`
@@ -1260,7 +1261,7 @@ async function koer(noegle, hash, fn) {
   } catch (e) {
     if (ctrl.signal.aborted) return;
     koersel = null;
-    ui.resFejl = { noegle, html: T(`Huljægeren stoppede med en fejl: ${esc(e.message)}`, `The hole hunter stopped with an error: ${esc(e.message)}`) };
+    ui.resFejl = { noegle, html: T(`Huljægeren stoppede med en fejl: ${esc(e.message)}`, `The Gap finder stopped with an error: ${esc(e.message)}`) };
     tegn();
   }
 }
