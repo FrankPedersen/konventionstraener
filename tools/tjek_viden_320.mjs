@@ -209,6 +209,9 @@ async function fane(bredde, højde = 800) {
     },
     // Hele siden i bidder, så lange sider ikke rammer browserens grænse for et skærmbillede.
     async billeder() {
+      // Topbjælken, den lokale række og sidefoden er ændret med vilje (../SPEC-navigation-og-layout.md, del 2b) og
+      // tæller ikke med; tjek_sidefod.mjs og Forsides tjek_topbjaelke.mjs tjekker dem.
+      await kør(`document.head.insertAdjacentHTML('beforeend', '<style>#topbjaelke, #lokalraekke, #sidefod { display: none !important; }</style>')`);
       await kør('window.scrollTo(0, 0)');
       await vent(60);
       const h = await kør('Math.max(document.documentElement.scrollHeight, innerHeight)');

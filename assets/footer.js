@@ -4,15 +4,13 @@
    Om mig og kontakt har sin egen side på www.kontraktbridge.dk/om-mig/; sidefoden har kun knappen dertil (SPEC-om-mig.md).
    Den er ens med forsidens kompakte sidefod (SPEC-sidefod.md): kolonnerne Trænere og Opslag og ©-linjen, med målene fra SPEC-ny-forside.md.
    Sproget følger lang.js; sider uden lang.js (systemdokumenterne) er på dansk.
-   Linket til Konventionstræner regnes relativt ud fra scriptets egen adresse (assets/footer.js eller ../assets/footer.js),
-   links til de andre trænere skrives med / foran, fordi siderne ligger på www.kontraktbridge.dk. */
+   Listerne er de fælles fra data/topbjaelke.json i samme rækkefølge (../SPEC-navigation-og-layout.md, Menuens og sidefodens
+   indhold); adresserne skrives med / foran, fordi siderne ligger på www.kontraktbridge.dk. */
 (function () {
   var el = document.getElementById('sidefod');
-  var me = document.currentScript;
-  if (!el || !me) return;
+  if (!el) return;
   var EN = window.LANG === 'en';
   function t(da, en) { return EN ? en : da; }
-  var root = (me.getAttribute('src') || '').replace(/assets\/footer\.js.*$/, '');
 
   // Reglerne har #sidefod foran, så systemdokumenternes egne regler for h2, p, ul, li og a ikke slår igennem.
   // Målene er forsidens (SPEC-ny-forside.md, Afklaret); grænsen er 1000 px.
@@ -77,12 +75,14 @@
     + '</div>'
     + '<div class="sf-kolonner">'
     +   kolonne('traenere', 'Trænere', 'Trainers',
-          link(root || './', 'Konventionstræner', 'Convention trainer')
+          link('/konventionstraener/', 'Konventionstræner', 'Convention trainer')
         + link('/fordelingstraeneren/#fordeling', 'Fordeling', 'Distribution')
         + link('/fordelingstraeneren/#pointregnskab', 'Pointregnskab', 'Point count')
         + link('/fordelingstraeneren/#farvebehandling', 'Farvebehandling', 'Suit combinations')
+        + link('/fordelingstraeneren/#spilplan', 'Spilplan', 'Game plan')
         + link('/fordelingstraeneren/#haandevaluering', 'Håndevaluering', 'Hand evaluation')
-        + link('/fordelingstraeneren/#modspil', 'Modspil', 'Defence'))
+        + link('/fordelingstraeneren/#modspil', 'Modspil', 'Defence')
+        + link('/postmortem/', 'Post Mortem', 'Post Mortem'))
     +   kolonne('opslag', 'Opslag', 'Reference',
           link('/fordelingstraeneren/#analyse', 'Analyse', 'Analysis')
         + link('/ordbog/', 'Bridgeordbog', 'Bridge dictionary')

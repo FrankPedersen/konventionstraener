@@ -13,6 +13,8 @@ import { tmpdir } from 'node:os';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { TRIN, erStøj } from './pixelstoej.mjs';
+
 const ROD = fileURLToPath(new URL('..', import.meta.url));
 const TAG = 'v-foer-bred-layout';
 const SIDE = 'multi-svar-traener.html';
@@ -106,8 +108,9 @@ async function fane(bredde, højde = 900) {
     // Et svar (den sidste mulige melding i meldekassen) viser forklaringen og Næste hånd.
     svar: () => kør(`(() => { const c = [...document.querySelectorAll('#box .cell:not(:disabled)')]; c[c.length - 1]?.click(); return c.length; })()`),
     async billede() {
-      // Sidefoden er ændret med vilje siden referencen (SPEC-sidefod.md), så den tæller ikke med; tools/tjek_sidefod.mjs tjekker den.
-      await kør(`window.scrollTo(0, 0); document.head.insertAdjacentHTML('beforeend', '<style>#sidefod { display: none !important; }</style>')`);
+      // Topbjælken, den lokale række og sidefoden er ændret med vilje siden referencen (SPEC-sidefod.md og
+      // ../SPEC-navigation-og-layout.md), så de tæller ikke med; tjek_sidefod.mjs og Forsides tjek_topbjaelke.mjs tjekker dem.
+      await kør(`window.scrollTo(0, 0); document.head.insertAdjacentHTML('beforeend', '<style>#topbjaelke, #lokalraekke, #sidefod { display: none !important; }</style>')`);
       await vent(200);
       const h = await kør('Math.max(document.documentElement.scrollHeight, innerHeight)');
       const r = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: bredde, height: h, scale: 1 } });
@@ -125,9 +128,9 @@ async function forskel(a, b, side) {
     const px = (i) => { const c = new OffscreenCanvas(i.width, i.height); const g = c.getContext('2d'); g.drawImage(i, 0, 0); return g.getImageData(0, 0, i.width, i.height).data; };
     const p = px(x), q = px(y);
     let n = 0;
-    for (let k = 0; k < p.length; k += 4) if (p[k] !== q[k] || p[k + 1] !== q[k + 1] || p[k + 2] !== q[k + 2]) n++;
-    return n ? n + ' pixels er forskellige' : '';
-  })()`);
+    for (let k = 0; k < p.length; k += 4) if (Math.max(Math.abs(p[k] - q[k]), Math.abs(p[k + 1] - q[k + 1]), Math.abs(p[k + 2] - q[k + 2])) > ${TRIN}) n++;
+    return n;
+  })()`).then((d) => (typeof d === 'string' ? d : erStøj(d) ? '' : `${d} pixels er forskellige`));
 }
 
 try {

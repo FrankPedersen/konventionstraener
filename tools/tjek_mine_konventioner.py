@@ -80,6 +80,9 @@ sys.path.insert(0, str(ROD))
 from dealer import multi_2ru as d_multi  # noqa: E402
 from dealer import stayman as d_stayman  # noqa: E402
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from uden_bjaelke import uden_bjaelke  # noqa: E402
+
 TAG = 'v-foer-mine-konventioner'
 SKABELONER = ROD / 'data' / 'mine-skabeloner'
 FIXTURES = ROD / 'tools' / 'fixtures' / 'mine'
@@ -857,6 +860,11 @@ def punkt9(fejl):
     if r.returncode:
         fejl.append(f'git diff mod {TAG} fejlede: {r.stderr.strip()}')
     aendret = r.stdout.split() + u.stdout.split()
+    # traener.html har siden fået den fælles topbjælke og den lokale række; resten af siden er stadig fredet.
+    if 'traener.html' in aendret:
+        foer = subprocess.run(['git', 'show', f'{TAG}:traener.html'], cwd=ROD, capture_output=True, text=True, encoding='utf-8').stdout
+        if uden_bjaelke((ROD / 'traener.html').read_text(encoding='utf-8')) == uden_bjaelke(foer):
+            aendret.remove('traener.html')
     if aendret:
         fejl.append(f'ændret siden {TAG}: {", ".join(aendret)}')
     return fejl

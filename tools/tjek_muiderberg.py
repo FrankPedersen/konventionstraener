@@ -43,6 +43,8 @@ import tempfile
 sys.stdout.reconfigure(encoding='utf-8')
 ROD = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROD))
+sys.path.insert(0, str(ROD / 'tools'))
+from uden_bjaelke import uden_bjaelke  # noqa: E402
 
 TAG = 'v-foer-muiderberg'
 ID = 'muiderberg'
@@ -467,6 +469,9 @@ def punkt5():
         fejl.append(f'data/konventioner.json: de øvrige poster er ændret: {", ".join(aendret) or "rækkefølgen"}')
     r = subprocess.run(['git', 'diff', '--name-only', TAG, '--', *FREDET], cwd=ROD, capture_output=True, text=True)
     for f in r.stdout.split():
+        # Siderne har siden fået den fælles topbjælke og den lokale række; ændringer kun dér tæller ikke.
+        if f.endswith('.html') and uden_bjaelke((ROD / f).read_text(encoding='utf-8')) == uden_bjaelke(git_show(f)):
+            continue
         fejl.append(f'{f} er ændret, men specen tillader intet der')
     return fejl
 

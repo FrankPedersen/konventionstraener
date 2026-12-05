@@ -212,7 +212,7 @@
   /* Topbjælken og sidefoden (SPEC-traen-side.md): siden står i en kolonne under den fuldbrede topbjælke,
      og sidefoden står under træneren */
   body{ flex-direction:column; justify-content:flex-start; align-items:center; padding:0 0 calc(48px + env(safe-area-inset-bottom, 0px)); }
-  #topbjaelke, #sidefod{ align-self:stretch; }
+  #topbjaelke, #lokalraekke, #sidefod{ align-self:stretch; }
   .wrap{ box-sizing:border-box; padding:28px 14px 0; }
 
   /* Bredt layout fra 1000 px (SPEC-bred-layout.md, bud A · Bordet til venstre, opgaven til højre): højst 1120 px med
@@ -228,10 +228,13 @@
     .table > .done{ grid-column:1 / -1; }
   }
 </style>
+<link rel="stylesheet" href="assets/topbjaelke.css">
 </head>
 <body>
-<header id="topbjaelke" data-aktiv="traen" data-sprog></header>
-<script src="assets/topbar.js"></script>
+<header id="topbjaelke" data-sektion="konventionstraener" data-under data-sprog></header>
+<script src="assets/topbjaelke.js"></script>
+<div id="lokalraekke" data-aktiv="traen"></div>
+<script src="assets/lokalraekke.js"></script>
 <div class="wrap">
 
   <div class="brand"><span class="name" data-en="Bridge system">Bridgesystem</span><span class="part" data-en="Multi defence · version 1.7">Multiforsvar · version 1.7</span></div>

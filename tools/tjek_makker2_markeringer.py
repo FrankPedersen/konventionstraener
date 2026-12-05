@@ -14,6 +14,8 @@ import re
 import subprocess
 import sys
 
+from uden_bjaelke import uden_bjaelke
+
 sys.stdout.reconfigure(encoding='utf-8')
 ROD = pathlib.Path(__file__).resolve().parent.parent
 TAG = 'v-foer-makker2-markeringer'
@@ -98,7 +100,7 @@ tjek(forventet.index(gammel_2s) < forventet.index('id="afsnit-b3"') < forventet.
      < forventet.rindex(gammel_2s), 'Multi-svaret 2♠ står i B2 og B4')
 forventet = forventet.replace(gammel_2s, 'Pas eller ret den anden vej, med hjertertolerance: pas med spar, ret til\n'
                               '3<span style="color:#c62828">♥</span> med hjerter.</td>')
-tjek(DOK.replace('\r\n', '\n') == forventet, 'dokumentet er ændret ud over de aftalte rettelser')
+tjek(uden_bjaelke(DOK) == uden_bjaelke(forventet),'dokumentet er ændret ud over de aftalte rettelser')
 tjek(afsnit(DOK, 'afsnit-20', 'bilag-a') == afsnit(FOER, 'afsnit-20', 'bilag-a'), 'Lavinthal (afsnit 20) er ændret')
 
 # 6. Mine makkeraftaler: rækken Markering
@@ -117,7 +119,7 @@ if række:
 uden_række = lambda s: re.sub(r'<tr><td data-en="Signals">Markering</td>.*?</tr>', '', s, flags=re.S)
 # Linket til Mine konventioner kom senere (SPEC-mine-konventioner.md, Franks valg 12) og tæller ikke som en ændring her.
 uden_mine = lambda s: re.sub(r'\s*<p class="small" id="mineLink"[^>]*>.*?</p>', '', s, flags=re.S)
-tjek(uden_række(uden_mine(AFTALER)) == uden_række(AFTALER_FOER), 'Mine makkeraftaler er ændret uden for rækken Markering')
+tjek(uden_række(uden_mine(uden_bjaelke(AFTALER))) == uden_række(uden_bjaelke(AFTALER_FOER)),'Mine makkeraftaler er ændret uden for rækken Markering')
 
 if fejl:
     print(f'{len(fejl)} fejl:')
