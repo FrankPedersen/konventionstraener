@@ -108,20 +108,17 @@ const MÅL = `(() => {
     tekst: t(f),
   };
 })()`;
-// Modspil står under Trænere efter Håndevaluering (Franks svar 21. november 2026, SPEC-multi-2ru.md).
-const KOLONNER_DA = (rod) => JSON.stringify([
-  { titel: 'Trænere', links: [['Konventionstræner', rod], ['Fordeling', '/fordelingstraeneren/#fordeling'], ['Pointregnskab', '/fordelingstraeneren/#pointregnskab'], ['Farvebehandling', '/fordelingstraeneren/#farvebehandling'], ['Håndevaluering', '/fordelingstraeneren/#haandevaluering'], ['Modspil', '/fordelingstraeneren/#modspil']] },
-  { titel: 'Opslag', links: [['Analyse', '/fordelingstraeneren/#analyse'], ['Bridgeordbog', '/ordbog/'], ['Scoring i bridge', '/scoring/']] },
-]);
+// Den fælles liste fra data/topbjaelke.json (../SPEC-navigation-og-layout.md, Menuens og sidefodens indhold).
+const FAELLES = JSON.parse(readFileSync(join(ROD, 'data', 'topbjaelke.json'), 'utf8'));
+const KOLONNER = (lang) => ['traenere', 'opslag'].map((g) => ({ titel: FAELLES.grupper[g][lang], links: FAELLES[g].map((p) => [p.navn[lang], p.href]) }));
 
 try {
   for (const side of SIDER) {
-    const rod = side.startsWith('viden/') ? '../' : './';
     for (const bredde of [1280, 390]) {
       await åbn(side, bredde);
       const f = await kør(MÅL);
       const hvor = `${side} ved ${bredde} px`;
-      tjek(JSON.stringify(f.kolonner) === KOLONNER_DA(rod), `${hvor}: Trænere og Opslag i rigtig rækkefølge`, JSON.stringify(f.kolonner));
+      tjek(JSON.stringify(f.kolonner) === JSON.stringify(KOLONNER('da')), `${hvor}: Trænere og Opslag i rigtig rækkefølge`, JSON.stringify(f.kolonner));
       tjek(f.skrift === '14px/20px' && f.titel === '11px/16px' && f.hjørne === '20px', `${hvor}: 14/20 px, titler 11/16 px og hjørner 20 px`, JSON.stringify([f.skrift, f.titel, f.hjørne]));
       tjek(!/Aftaler og notater|Om mig\b(?! og kontakt)|Skriv til mig/.test(f.tekst), `${hvor}: Om mig, Kontakt og Aftaler og notater er væk`, f.tekst.slice(0, 120));
       if (bredde === 1280) {
@@ -157,7 +154,7 @@ try {
   await vent(900);
   if (LIVE) for (let i = 0; i < 100 && (await kør('document.readyState')) !== 'complete'; i++) await vent(100);
   const en = await kør(MÅL);
-  tjek(JSON.stringify(en.kolonner.map((k) => [k.titel, k.links.map((l) => l[0])])) === JSON.stringify([['Trainers', ['Convention trainer', 'Distribution', 'Point count', 'Suit combinations', 'Hand evaluation', 'Defence']], ['Reference', ['Analysis', 'Bridge dictionary', 'Scoring in bridge']]]), 'Engelsk: kolonnerne', JSON.stringify(en.kolonner));
+  tjek(JSON.stringify(en.kolonner) === JSON.stringify(KOLONNER('en')), 'Engelsk: kolonnerne', JSON.stringify(en.kolonner));
   tjek(/Free bridge training in the browser\. Made by Frank Pedersen\./.test(en.tekst) && en.knap === 'About me and contact →', 'Engelsk: linjen og knappen', en.tekst.slice(0, 120));
 
   // Skærmbillederne: kun sidefoden.
