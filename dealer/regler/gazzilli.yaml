@@ -1,0 +1,265 @@
+Gazzilli (Aggarwal-struktur)
+beskrivelse: Kunstigt 2♣-genmeld efter 1♥/1♠ – 1♠/1NT for at adskille 11-15 HP enfarvede fra 16+ HP stærke hænder.
+
+# Franks regelfil (dansk betingelsessprog), ordret. Felterne `viser` og `viser_en` er tilføjet til træneren
+# (bonusspørgsmålene og forklaringerne) og må rettes af Frank.
+
+situationer:
+  # =========================================================
+  # DEL 1: EFTER 1♥ - 1♠ - ?
+  # =========================================================
+  - id: gazz_1hj_1sp_aabner
+    forloeb: "1♥ - 1♠ - ?"
+    forudsaetning: "hp >= 11 og hjerter >= 5"
+    uden_for:
+      - "jævn og hp >= 15 og hp <= 17"
+    regler:
+      # 1. Stærke hænder (16+ HP) - direkte specialmeldinger eller 2♣ Gazzilli
+      - melding: "4♣"
+        betingelse: "hp >= 16 og hjerter >= 6 og spar >= 4 og kloer == 0"
+      - melding: "4♦"
+        betingelse: "hp >= 16 og hjerter >= 6 og spar >= 4 og ruder == 0"
+      - melding: "3NT"
+        betingelse: "hp >= 16 og hjerter >= 6 og spar >= 4"
+      - melding: "3♣"
+        betingelse: "hp >= 16 og hjerter >= 5 og kloer >= 5"
+      - melding: "3♦"
+        betingelse: "hp >= 16 og hjerter >= 5 og ruder >= 5"
+      - melding: "2NT"
+        betingelse: "hp >= 16 og hjerter >= 6 og (ruder >= 4 eller kloer >= 4)"
+      - melding: "2♣"
+        betingelse: "hp >= 16"
+        naeste: "gazz_1hj_1sp_2kl_svarer"
+        viser: "Gazzilli: 16+ hp, stærk hånd uden en bedre specialmelding"
+        viser_en: "Gazzilli: 16+ HCP, a strong hand without a better special bid"
+
+      # 2. Normal styrke (11-15 HP)
+      - melding: "3♠"
+        betingelse: "hp >= 14 og hp <= 15 og spar >= 4"
+      - melding: "2♠"
+        betingelse: "hp <= 15 og spar >= 3"
+      - melding: "3♥"
+        betingelse: "hp >= 14 og hp <= 15 og hjerter >= 6"
+      - melding: "2♦"
+        betingelse: "hp <= 15 og ruder >= 4"
+      - melding: "2♥"
+        betingelse: "hp <= 15 og kloer >= 4"
+      - melding: "2♣"
+        betingelse: "hp <= 15 og hjerter >= 6"
+        naeste: "gazz_1hj_1sp_2kl_svarer"
+        viser: "Gazzilli: 11–15 hp og en enfarvet hånd med 6+ hjerter"
+        viser_en: "Gazzilli: 11–15 HCP and a one-suiter with 6+ hearts"
+      - melding: "1NT"
+        betingelse: "hp >= 12 og hp <= 14 og jævn"
+      - melding: "2♥"
+        betingelse: "hp <= 15"
+
+  - id: gazz_1hj_1sp_2kl_svarer
+    forloeb: "1♥ - 1♠ - 2♣ - ?"
+    forudsaetning: "hp >= 6 og spar >= 4"
+    regler:
+      # 8+ HP -> kunstigt 2♦ relæ (GF over for 16+)
+      - melding: "2♦"
+        betingelse: "hp >= 8"
+        naeste: "gazz_1hj_1sp_2kl_2ru_aabner"
+        viser: "Kunstigt relæ: 8+ hp, beder åbner beskrive sin hånd"
+        viser_en: "Artificial relay: 8+ HCP, asks opener to describe the hand"
+
+      # 6-7 HP (svag hånd)
+      - melding: "2NT"
+        betingelse: "hp <= 7 og hjerter <= 1 og ruder >= 4 og kloer >= 4"
+      - melding: "3♣"
+        betingelse: "hp <= 7 og kloer >= 6"
+      - melding: "3♦"
+        betingelse: "hp <= 7 og ruder >= 6"
+      - melding: "2♠"
+        betingelse: "hp <= 7 og spar >= 5 og hjerter <= 1"
+      - melding: "2♥"
+        betingelse: "hp <= 7"
+
+  - id: gazz_1hj_1sp_2kl_2ru_aabner
+    forloeb: "1♥ - 1♠ - 2♣ - 2♦ - ?"
+    forudsaetning: "hp >= 11 og hjerter >= 5"
+    regler:
+      # 11-15 HP enfarvet 6+ hjerter
+      - melding: "2♥"
+        betingelse: "hp <= 15"
+
+      # 16+ HP med 3+ sparstøtte
+      - melding: "2♠"
+        betingelse: "hp >= 16 og spar >= 3"
+
+      # 18+ HP uden 3-korts spar
+      - melding: "2NT"
+        betingelse: "hp >= 18 og spar <= 2"
+
+      # 16-17 HP uden 3-korts spar
+      - melding: "3♣"
+        betingelse: "hp >= 16 og hp <= 17 og kloer >= 4"
+      - melding: "3♦"
+        betingelse: "hp >= 16 og hp <= 17 og ruder >= 4"
+      - melding: "3♥"
+        betingelse: "hp >= 16 og hp <= 17 og hjerter >= 6"
+      - melding: "3NT"
+        betingelse: "hp >= 16 og hp <= 17"
+
+  # =========================================================
+  # DEL 2: EFTER 1♥ - 1NT - ?
+  # =========================================================
+  - id: gazz_1hj_1nt_aabner
+    forloeb: "1♥ - 1NT - ?"
+    forudsaetning: "hp >= 11 og hjerter >= 5"
+    uden_for:
+      - "jævn og hp >= 15 og hp <= 17"
+    regler:
+      # Stærke & specielle tofarvede hænder
+      - melding: "2♠"
+        betingelse: "(enten (hp >= 18 og (ruder >= 5 eller kloer >= 5)) eller (hp >= 12 og hp <= 17 og hjerter >= 6 og spar >= 5))"
+      - melding: "3♣"
+        betingelse: "hp >= 16 og hp <= 17 og kloer >= 5"
+      - melding: "3♦"
+        betingelse: "hp >= 16 og hp <= 17 og ruder >= 5"
+      - melding: "2NT"
+        betingelse: "hp >= 16 og hjerter >= 6 og (ruder >= 4 eller kloer >= 4)"
+      - melding: "2♣"
+        betingelse: "hp >= 16"
+        naeste: "gazz_1hj_1nt_2kl_svarer"
+        viser: "Gazzilli: 16+ hp, stærk hånd uden en bedre specialmelding"
+        viser_en: "Gazzilli: 16+ HCP, a strong hand without a better special bid"
+
+      # 11-15 HP normal styrke
+      - melding: "3♥"
+        betingelse: "hp >= 14 og hp <= 15 og hjerter >= 6"
+      - melding: "2♦"
+        betingelse: "hp <= 15 og ruder >= 4"
+      - melding: "2♥"
+        betingelse: "hp <= 15 og kloer >= 3"
+      - melding: "2♣"
+        betingelse: "hp <= 15 og hjerter >= 6"
+        naeste: "gazz_1hj_1nt_2kl_svarer"
+        viser: "Gazzilli: 11–15 hp og en enfarvet hånd med 6+ hjerter"
+        viser_en: "Gazzilli: 11–15 HCP and a one-suiter with 6+ hearts"
+      - melding: "2♦"
+        betingelse: "hp <= 15 og ruder >= 3"
+      - melding: "2♥"
+        betingelse: "hp <= 15"
+
+  - id: gazz_1hj_1nt_2kl_svarer
+    forloeb: "1♥ - 1NT - 2♣ - ?"
+    forudsaetning: "hp >= 6 og hp <= 11 og spar <= 3"
+    regler:
+      - melding: "2♦"
+        betingelse: "hp >= 8"
+        naeste: "gazz_1hj_1nt_2kl_2ru_aabner"
+        viser: "Kunstigt relæ: 8+ hp, beder åbner beskrive sin hånd"
+        viser_en: "Artificial relay: 8+ HCP, asks opener to describe the hand"
+      - melding: "2NT"
+        betingelse: "hp <= 7 og ruder >= 4 og kloer >= 4"
+      - melding: "3♣"
+        betingelse: "hp <= 7 og kloer >= 6"
+      - melding: "3♦"
+        betingelse: "hp <= 7 og ruder >= 6"
+      - melding: "2♥"
+        betingelse: "hp <= 7"
+
+  - id: gazz_1hj_1nt_2kl_2ru_aabner
+    forloeb: "1♥ - 1NT - 2♣ - 2♦ - ?"
+    forudsaetning: "hp >= 11 og hjerter >= 5"
+    regler:
+      - melding: "2♥"
+        betingelse: "hp <= 15"
+      - melding: "2♠"
+        betingelse: "hp >= 16 og spar >= 4"
+      - melding: "2NT"
+        betingelse: "hp >= 18 og spar <= 3"
+      - melding: "3♣"
+        betingelse: "hp >= 16 og hp <= 17 og kloer >= 4"
+      - melding: "3♦"
+        betingelse: "hp >= 16 og hp <= 17 og ruder >= 4"
+      - melding: "3♥"
+        betingelse: "hp >= 16 og hp <= 17 og hjerter >= 6"
+      - melding: "3NT"
+        betingelse: "hp >= 16 og hp <= 17"
+
+  # =========================================================
+  # DEL 3: EFTER 1♠ - 1NT - ?
+  # =========================================================
+  - id: gazz_1sp_1nt_aabner
+    forloeb: "1♠ - 1NT - ?"
+    forudsaetning: "hp >= 11 og spar >= 5"
+    uden_for:
+      - "jævn og hp >= 15 og hp <= 17"
+    regler:
+      - melding: "3♣"
+        betingelse: "hp >= 18 og (hjerter >= 5 eller ruder >= 5 eller kloer >= 5)"
+      - melding: "3♦"
+        betingelse: "hp >= 16 og hp <= 17 og ruder >= 5"
+      - melding: "3♥"
+        betingelse: "hp >= 16 og hp <= 17 og hjerter >= 5"
+      - melding: "2NT"
+        betingelse: "hp >= 16 og spar >= 6 og (ruder >= 4 eller kloer >= 4)"
+      - melding: "2♣"
+        betingelse: "hp >= 16"
+        naeste: "gazz_1sp_1nt_2kl_svarer"
+        viser: "Gazzilli: 16+ hp, stærk hånd uden en bedre specialmelding"
+        viser_en: "Gazzilli: 16+ HCP, a strong hand without a better special bid"
+
+      # 11-15 HP normal styrke
+      - melding: "2♥"
+        betingelse: "hp <= 15 og hjerter >= 4"
+      - melding: "3♠"
+        betingelse: "hp >= 14 og hp <= 15 og spar >= 6"
+      - melding: "2♦"
+        betingelse: "hp <= 15 og ruder >= 4"
+      - melding: "2♠"
+        betingelse: "hp <= 15 og kloer >= 3"
+      - melding: "2♣"
+        betingelse: "hp <= 15 og spar >= 6"
+        naeste: "gazz_1sp_1nt_2kl_svarer"
+        viser: "Gazzilli: 11–15 hp og en enfarvet hånd med 6+ spar"
+        viser_en: "Gazzilli: 11–15 HCP and a one-suiter with 6+ spades"
+      - melding: "2♦"
+        betingelse: "hp <= 15 og ruder >= 3"
+      - melding: "2♠"
+        betingelse: "hp <= 15"
+
+  - id: gazz_1sp_1nt_2kl_svarer
+    forloeb: "1♠ - 1NT - 2♣ - ?"
+    forudsaetning: "hp >= 6 og hp <= 11"
+    regler:
+      - melding: "2♦"
+        betingelse: "hp >= 8"
+        naeste: "gazz_1sp_1nt_2kl_2ru_aabner"
+        viser: "Kunstigt relæ: 8+ hp, beder åbner beskrive sin hånd"
+        viser_en: "Artificial relay: 8+ HCP, asks opener to describe the hand"
+      - melding: "2♥"
+        betingelse: "hp <= 7 og hjerter >= 5"
+      - melding: "2NT"
+        betingelse: "hp <= 7 og ruder >= 4 og kloer >= 4"
+      - melding: "3♣"
+        betingelse: "hp <= 7 og kloer >= 6"
+      - melding: "3♦"
+        betingelse: "hp <= 7 og ruder >= 6"
+      - melding: "2♠"
+        betingelse: "hp <= 7"
+
+  - id: gazz_1sp_1nt_2kl_2ru_aabner
+    forloeb: "1♠ - 1NT - 2♣ - 2♦ - ?"
+    forudsaetning: "hp >= 11 og spar >= 5"
+    regler:
+      - melding: "2♠"
+        betingelse: "hp <= 15"
+      - melding: "2♥"
+        betingelse: "hp >= 16 og hjerter >= 3"
+      - melding: "2NT"
+        betingelse: "hp >= 18 og hjerter <= 2"
+      - melding: "3♣"
+        betingelse: "hp >= 16 og hp <= 17 og kloer >= 4"
+      - melding: "3♦"
+        betingelse: "hp >= 16 og hp <= 17 og ruder >= 4"
+      - melding: "3♥"
+        betingelse: "hp >= 16 og hp <= 17 og hjerter >= 4"
+      - melding: "3♠"
+        betingelse: "hp >= 16 og hp <= 17 og spar >= 6"
+      - melding: "3NT"
+        betingelse: "hp >= 16 og hp <= 17"

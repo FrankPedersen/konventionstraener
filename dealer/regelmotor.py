@@ -341,7 +341,7 @@ class Konvention:
         # Indmelderens hånd har valgt forgængerens regel to situationer oppe, hvis forgængeren er svarerens;
         # ellers er forgængeren en Indmelder-situation, og hånden skal have valgt dens regel.
         for pid, regel in fg:
-            if self.rolle(pid) == 'Indmelder':
+            if self.rolle(pid) != 'Svarer':
                 m, r = self.svar(pid, h)
                 if r is regel and self.naar_frem(pid, h):
                     return True
