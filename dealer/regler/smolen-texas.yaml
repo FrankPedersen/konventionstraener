@@ -1,0 +1,186 @@
+konvention: Smolen & Texas Transfer
+beskrivelse: Udbygning af 1NT-systemet med Smolen (5-4 i major, udgangskrav) og Texas Transfer (6+ major, direkte udgang på stærk hånd).
+
+# Franks regelfil (dansk betingelsessprog), ordret. Felterne `viser` og `viser_en` er tilføjet til træneren
+# (bonusspørgsmålene og forklaringerne) og må rettes af Frank. De to regler, der står under "TILFØJET", er Claudes
+# forslag til at lukke et hul i situation 1 (godkendt af Frank) og er ikke Franks egne; reglen 0 er Franks svar om 6-4 i major.
+
+situationer:
+  # =========================================================
+  # 1. SVARERS FØRSTE MELDING OVER 1NT (1NT - Pas - ?)
+  # =========================================================
+  - id: svarer_over_1nt_smolen_texas
+    forloeb: "1NT - Pas - ?"
+    forudsaetning: "hp >= 0"
+    uden_for:
+      # Hænder uden 4+ major eller 6+ major (fx jævne hænder og minorhænder)
+      - "spar <= 3 og hjerter <= 3"
+      - "hp <= 7 og spar <= 4 og hjerter <= 4"
+      - "hp >= 8 og hp <= 9 og spar <= 4 og hjerter <= 4"
+    regler:
+      # 0. TILFØJET efter Franks svar: 6-4 i major med 10+ HP starter med Stayman, så et 4-4-fit i den korte major ikke misses
+      - melding: "2♣"
+        betingelse: "hp >= 10 og ((spar >= 6 og hjerter == 4) eller (hjerter >= 6 og spar == 4))"
+        naeste: "aabner_efter_stayman_smolen"
+        viser: "Stayman med 6-4 i major og 10+ hp: finder et 4-4-fit i den korte major, ellers Smolen"
+        viser_en: "Stayman with 6-4 in the majors and 10+ HCP: finds a 4-4 fit in the shorter major, otherwise Smolen"
+
+      # 1. Texas Transfer (6+ major, 10-14 HP, direkte udgang uden sleminteresse)
+      - melding: "4♦"
+        betingelse: "hp >= 10 og hp <= 14 og hjerter >= 6"
+        naeste: "aabner_efter_texas_4ru"
+        viser: "Texas Transfer: 6+ hjerter og 10–14 hp, direkte udgang – makker melder 4♥"
+        viser_en: "Texas Transfer: 6+ hearts and 10–14 HCP, straight to game – partner bids 4♥"
+      - melding: "4♥"
+        betingelse: "hp >= 10 og hp <= 14 og spar >= 6"
+        naeste: "aabner_efter_texas_4hj"
+        viser: "Texas Transfer: 6+ spar og 10–14 hp, direkte udgang – makker melder 4♠"
+        viser_en: "Texas Transfer: 6+ spades and 10–14 HCP, straight to game – partner bids 4♠"
+
+      # 2. 6+ major med sleminteresse (15+ HP) -> Jacoby Transfer først
+      - melding: "2♦"
+        betingelse: "hp >= 15 og hjerter >= 6"
+        viser: "Jacoby-transfer til hjerter: 6+ hjerter og 15+ hp, sleminteresse"
+        viser_en: "Jacoby transfer to hearts: 6+ hearts and 15+ HCP, slam interest"
+      - melding: "2♥"
+        betingelse: "hp >= 15 og spar >= 6"
+        viser: "Jacoby-transfer til spar: 6+ spar og 15+ hp, sleminteresse"
+        viser_en: "Jacoby transfer to spades: 6+ spades and 15+ HCP, slam interest"
+
+      # 3. 5-5 i major (10+ HP) -> Jacoby Transfer til spar (2♥) først
+      - melding: "2♥"
+        betingelse: "hp >= 10 og spar >= 5 og hjerter >= 5"
+        viser: "Jacoby-transfer til spar med 5-5 i major og 10+ hp"
+        viser_en: "Jacoby transfer to spades with 5-5 in the majors and 10+ HCP"
+
+      # 4. Smolen-forberedelse: 5-4 i major og udgangskrav (10+ HP) -> start med Stayman 2♣
+      - melding: "2♣"
+        betingelse: "hp >= 10 og ((spar >= 5 og hjerter == 4) eller (hjerter >= 5 og spar == 4))"
+        naeste: "aabner_efter_stayman_smolen"
+        viser: "Stayman med 5-4 i major og 10+ hp: forbereder Smolen"
+        viser_en: "Stayman with 5-4 in the majors and 10+ HCP: prepares Smolen"
+
+      # 5. Øvrige 5+ major (0-9 HP) -> almindelig Jacoby Transfer
+      - melding: "2♥"
+        betingelse: "hp <= 9 og spar >= 5"
+        viser: "Jacoby-transfer til spar: 5+ spar og højst 9 hp"
+        viser_en: "Jacoby transfer to spades: 5+ spades and at most 9 HCP"
+      - melding: "2♦"
+        betingelse: "hp <= 9 og hjerter >= 5"
+        viser: "Jacoby-transfer til hjerter: 5+ hjerter og højst 9 hp"
+        viser_en: "Jacoby transfer to hearts: 5+ hearts and at most 9 HCP"
+
+      # 6. Almindelig Stayman (8+ HP med mindst én 4-farve i major, uden 5-farve)
+      - melding: "2♣"
+        betingelse: "hp >= 8 og (spar == 4 eller hjerter == 4)"
+        naeste: "aabner_efter_stayman_smolen"
+        viser: "Stayman: en 4-farve i major og 8+ hp"
+        viser_en: "Stayman: a four-card major and 8+ HCP"
+
+      # TILFØJET (ikke Franks): 5-farve i major med 10+ hp og højst 3 i den anden major har ingen regel ovenfor
+      # (reglerne 1-4 kræver 6+, 5-5 eller 5-4, regel 5 højst 9 hp). Jacoby-transfer, så åbner vælger spil.
+      - melding: "2♥"
+        betingelse: "hp >= 10 og spar == 5 og hjerter <= 3"
+        viser: "Jacoby-transfer til spar: 5 spar og 10+ hp, ingen 4-farve i hjerter"
+        viser_en: "Jacoby transfer to spades: 5 spades and 10+ HCP, no four-card heart suit"
+      - melding: "2♦"
+        betingelse: "hp >= 10 og hjerter == 5 og spar <= 3"
+        viser: "Jacoby-transfer til hjerter: 5 hjerter og 10+ hp, ingen 4-farve i spar"
+        viser_en: "Jacoby transfer to hearts: 5 hearts and 10+ HCP, no four-card spade suit"
+
+  # =========================================================
+  # 2. TEXAS TRANSFER FULDFØRELSE (1NT - Pas - 4♦/4♥ - Pas - ?)
+  # =========================================================
+  - id: aabner_efter_texas_4ru
+    forloeb: "1NT - Pas - 4♦ - Pas - ?"
+    forudsaetning: "hp >= 15 og hp <= 17 og jævn"
+    regler:
+      - melding: "4♥"
+        betingelse: "hp >= 15"
+        viser: "Fuldfører Texas Transfer: 4♥ er sluttkontrakten"
+        viser_en: "Completes the Texas Transfer: 4♥ is the final contract"
+
+  - id: aabner_efter_texas_4hj
+    forloeb: "1NT - Pas - 4♥ - Pas - ?"
+    forudsaetning: "hp >= 15 og hp <= 17 og jævn"
+    regler:
+      - melding: "4♠"
+        betingelse: "hp >= 15"
+        viser: "Fuldfører Texas Transfer: 4♠ er sluttkontrakten"
+        viser_en: "Completes the Texas Transfer: 4♠ is the final contract"
+
+  # =========================================================
+  # 3. STAYMAN -> SMOLEN (1NT - Pas - 2♣ - Pas - ?)
+  # =========================================================
+  - id: aabner_efter_stayman_smolen
+    forloeb: "1NT - Pas - 2♣ - Pas - ?"
+    forudsaetning: "hp >= 15 og hp <= 17 og jævn"
+    regler:
+      - melding: "2♥"
+        betingelse: "hjerter >= 4"
+        viser: "4 eller 5 hjerter (med begge majorer meldes hjerter først)"
+        viser_en: "Four or five hearts (with both majors, hearts first)"
+      - melding: "2♠"
+        betingelse: "spar >= 4"
+        viser: "4 eller 5 spar, ikke 4 hjerter"
+        viser_en: "Four or five spades, not four hearts"
+      - melding: "2♦"
+        betingelse: "hp >= 15"
+        naeste: "svarer_smolen_efter_2ru"
+        viser: "Ingen 4-farve i major"
+        viser_en: "No four-card major"
+
+  - id: svarer_smolen_efter_2ru
+    forloeb: "1NT - Pas - 2♣ - Pas - 2♦ - Pas - ?"
+    forudsaetning: "hp >= 8 og (spar >= 4 eller hjerter >= 4)"
+    regler:
+      # Smolen-spring (10+ HP, 5-4 i major): spring i den KORTE major (4-farven)!
+      - melding: "3♥"
+        betingelse: "hp >= 10 og spar >= 5 og hjerter == 4"
+        naeste: "aabner_efter_smolen_3hj"
+        viser: "Smolen: 5+ spar og 4 hjerter, 10+ hp, udgangskrav"
+        viser_en: "Smolen: 5+ spades and 4 hearts, 10+ HCP, game forcing"
+      - melding: "3♠"
+        betingelse: "hp >= 10 og hjerter >= 5 og spar == 4"
+        naeste: "aabner_efter_smolen_3sp"
+        viser: "Smolen: 5+ hjerter og 4 spar, 10+ hp, udgangskrav"
+        viser_en: "Smolen: 5+ hearts and 4 spades, 10+ HCP, game forcing"
+
+      # Almindelig Stayman-opfølgning (uden 5-4 i major)
+      - melding: "3NT"
+        betingelse: "hp >= 10"
+        viser: "Udgang i sans: 10+ hp uden 5-4 i major"
+        viser_en: "Game in notrump: 10+ HCP without 5-4 in the majors"
+
+  # =========================================================
+  # 4. ÅBNERS VALG EFTER SMOLEN (3♥ / 3♠)
+  # =========================================================
+  - id: aabner_efter_smolen_3hj
+    forloeb: "1NT - Pas - 2♣ - Pas - 2♦ - Pas - 3♥ - Pas - ?"
+    forudsaetning: "hp >= 15 og hp <= 17 og jævn og spar <= 3 og hjerter <= 3"
+    regler:
+      # 3♥ viser 5♠ og 4♥ -> med 3-korts spar melder åbner 4♠ (5-3 fit på stærk hånd)
+      - melding: "4♠"
+        betingelse: "spar == 3"
+        viser: "3 spar og 5-3-fit: udgang i spar"
+        viser_en: "Three spades and a 5-3 fit: game in spades"
+      # Med 2-korts spar melder åbner 3NT
+      - melding: "3NT"
+        betingelse: "spar <= 2"
+        viser: "Højst 2 spar – også med 3 hjerter: intet fit i spar, og et 4-3-fit i hjerter undgås, så 3NT"
+        viser_en: "At most two spades – also with three hearts: no spade fit, and a 4-3 heart fit is avoided, so 3NT"
+
+  - id: aabner_efter_smolen_3sp
+    forloeb: "1NT - Pas - 2♣ - Pas - 2♦ - Pas - 3♠ - Pas - ?"
+    forudsaetning: "hp >= 15 og hp <= 17 og jævn og spar <= 3 og hjerter <= 3"
+    regler:
+      # 3♠ viser 5♥ og 4♠ -> med 3-korts hjerter melder åbner 4♥ (5-3 fit på stærk hånd)
+      - melding: "4♥"
+        betingelse: "hjerter == 3"
+        viser: "3 hjerter og 5-3-fit: udgang i hjerter"
+        viser_en: "Three hearts and a 5-3 fit: game in hearts"
+      # Med 2-korts hjerter melder åbner 3NT
+      - melding: "3NT"
+        betingelse: "hjerter <= 2"
+        viser: "Højst 2 hjerter – også med 3 spar: intet fit i hjerter, og et 4-3-fit i spar undgås, så 3NT"
+        viser_en: "At most two hearts – also with three spades: no heart fit, and a 4-3 spade fit is avoided, so 3NT"

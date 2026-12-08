@@ -264,11 +264,14 @@ def betingelse(tekst):
 # --- Konventionen -----------------------------------------------------------------------------------------------
 
 class Konvention:
-    def __init__(self, tekst, roller=None, kaede=True):
+    def __init__(self, tekst, roller=None, kaede=True, ejer_kaede=False):
         """roller: valgfri {situation: rolle}, når rollen ikke følger Brozels mønster (1NT først, Indmelder på 2. plads).
-        kaede=False: situationerne er uafhængige hænder (hver situation er en ny hånd, kun forudsætningen afgør, om den kan stå dér)."""
+        kaede=False: situationerne er uafhængige hænder (hver situation er en ny hånd, kun forudsætningen afgør, om den kan stå dér).
+        ejer_kaede=True: rollen er hånden (Åbner/Svarer), og kæden følges for alle roller, også Svarer, når samme hånd har meldt
+        før i forløbet (fx svarers Stayman, åbners 2♦, svarers Smolen-spring)."""
         self.roller = roller or {}
         self.kaede = kaede
+        self.ejer_kaede = ejer_kaede
         self.titel, rod = parse_yaml(tekst)
         if rod.get('konvention'):
             self.titel = rod['konvention']
@@ -333,7 +336,11 @@ class Konvention:
         s = self.situationer[sid]
         if s['forudsaetning_f'] and not s['forudsaetning_f'](h):
             return False
-        if not self.kaede or self.rolle(sid) == 'Svarer':
+        if not self.kaede:
+            return True
+        if self.ejer_kaede:
+            return self._naar_frem_ejer(sid, h)
+        if self.rolle(sid) == 'Svarer':
             return True
         fg = self.forgaengere(sid)
         if not fg:
@@ -350,6 +357,26 @@ class Konvention:
                     m, r = self.svar(oid, h)
                     if r is oregel and self.naar_frem(oid, h):
                         return True
+        return False
+
+
+    def _naar_frem_ejer(self, sid, h):
+        """Kæden, når rollen er hånden: forgængeren er (næsten altid) makkers situation, så hånden skal have valgt reglen
+        i situationen to skridt tilbage. Findes den ikke, har hånden ikke meldt før (kun 1NT og pas), og den kan stå her."""
+        fg = self.forgaengere(sid)
+        if not fg:
+            return True
+        for pid, regel in fg:
+            if self.rolle(pid) == self.rolle(sid):
+                kandidater = [(pid, regel)]
+            else:
+                kandidater = self.forgaengere(pid)
+                if not kandidater:
+                    return True
+            for oid, oregel in kandidater:
+                m, r = self.svar(oid, h)
+                if r is oregel and self.naar_frem(oid, h):
+                    return True
         return False
 
 
