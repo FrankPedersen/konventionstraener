@@ -1,0 +1,332 @@
+Trelde-spørgemeldinger (Alfa, Beta og Gamma)
+beskrivelse: Spørgemeldinger efter en fastlagt trumffarve: Alfa (kontrol i en sidefarve og esser, trumf konge tæller som es), Beta (opfølgning i samme sidefarve efter 1. trin) og Gamma (trumflængde og tophonnører).
+
+# Regelfilen er bygget af specifikationen "Trelde-spørgemeldinger" (Franks tabeller for Alfa, Beta og Gamma). Situationens `trumf:` og
+# `alfa:` er farvenavne, som betingelserne bruger som `trumf` og `alfa`. Svarskridtene (trin) er de næste bud over spørgemeldingen i
+# rækkefølgen klør, ruder, hjerter, spar, sans; trumffarven er et almindeligt trin og aldrig et stop. Rollen er altid den, der svarer på
+# spørgemeldingen ("Dig"); spørgeren er makker. Styrke og trumflængde hos svareren står ikke i specifikationen og står i `forudsaetning`
+# som et skøn (se pull requesten). Felterne `viser` og `viser_en` er tilføjet til træneren.
+
+situationer:
+
+  # Alfa 3♠ efter 1♥ – 3♥
+  - id: alfa_1hj_3sp
+    forloeb: "1♥ - Pas - 3♥ - Pas - 3♠ - Pas - ?"
+    trumf: hjerter
+    alfa: spar
+    forudsaetning: "hp >= 6 og hp <= 15 og trumf >= 3"
+    regler:
+      - melding: "3NT"
+        betingelse: "kontrol(alfa) == 0"
+        naeste: "beta_1hj"
+        viser: "1. trin: ingen kontrol i spar (2+ små, dame x x eller knægt x x); alle antal esser"
+        viser_en: "Step 1: no control in spades (2+ small cards, Q x x or J x x); any number of aces"
+      - melding: "4♣"
+        betingelse: "kontrol(alfa) == 2 og noeglekort(trumf) <= 1"
+        viser: "2. trin: 2. kontrol i spar (konge eller singleton) og 0 eller 1 es"
+        viser_en: "Step 2: 2nd control in spades (king or singleton) and 0 or 1 aces"
+      - melding: "4♦"
+        betingelse: "kontrol(alfa) == 2 og noeglekort(trumf) >= 2"
+        naeste: "gamma_1hj"
+        viser: "3. trin: 2. kontrol i spar (konge eller singleton) og 2 eller flere esser"
+        viser_en: "Step 3: 2nd control in spades (king or singleton) and 2 or more aces"
+      - melding: "4♥"
+        betingelse: "kontrol(alfa) == 1 og noeglekort(trumf) <= 1"
+        viser: "4. trin: 1. kontrol i spar (es eller renonce) og 0 eller 1 es (trumffarven er et trin, ikke et stop)"
+        viser_en: "Step 4: 1st control in spades (ace or void) and 0 or 1 aces (the trump suit is a step, not a stop)"
+      - melding: "4♠"
+        betingelse: "kontrol(alfa) == 1 og noeglekort(trumf) == 2"
+        viser: "5. trin: 1. kontrol i spar (es eller renonce) og 2 esser"
+        viser_en: "Step 5: 1st control in spades (ace or void) and 2 aces"
+      - melding: "4NT"
+        betingelse: "kontrol(alfa) == 1 og noeglekort(trumf) >= 3"
+        viser: "6. trin: 1. kontrol i spar (es eller renonce) og 3 eller flere esser"
+        viser_en: "Step 6: 1st control in spades (ace or void) and 3 or more aces"
+
+  # Alfa 4♣ efter 1♥ – 3♥
+  - id: alfa_1hj_4kl
+    forloeb: "1♥ - Pas - 3♥ - Pas - 4♣ - Pas - ?"
+    trumf: hjerter
+    alfa: kloer
+    forudsaetning: "hp >= 6 og hp <= 15 og trumf >= 3"
+    regler:
+      - melding: "4♦"
+        betingelse: "kontrol(alfa) == 0"
+        viser: "1. trin: ingen kontrol i klør (2+ små, dame x x eller knægt x x); alle antal esser"
+        viser_en: "Step 1: no control in clubs (2+ small cards, Q x x or J x x); any number of aces"
+      - melding: "4♥"
+        betingelse: "kontrol(alfa) == 2 og noeglekort(trumf) <= 1"
+        viser: "2. trin: 2. kontrol i klør (konge eller singleton) og 0 eller 1 es (trumffarven er et trin, ikke et stop)"
+        viser_en: "Step 2: 2nd control in clubs (king or singleton) and 0 or 1 aces (the trump suit is a step, not a stop)"
+      - melding: "4♠"
+        betingelse: "kontrol(alfa) == 2 og noeglekort(trumf) >= 2"
+        viser: "3. trin: 2. kontrol i klør (konge eller singleton) og 2 eller flere esser"
+        viser_en: "Step 3: 2nd control in clubs (king or singleton) and 2 or more aces"
+      - melding: "4NT"
+        betingelse: "kontrol(alfa) == 1 og noeglekort(trumf) <= 1"
+        viser: "4. trin: 1. kontrol i klør (es eller renonce) og 0 eller 1 es"
+        viser_en: "Step 4: 1st control in clubs (ace or void) and 0 or 1 aces"
+      - melding: "5♣"
+        betingelse: "kontrol(alfa) == 1 og noeglekort(trumf) == 2"
+        viser: "5. trin: 1. kontrol i klør (es eller renonce) og 2 esser"
+        viser_en: "Step 5: 1st control in clubs (ace or void) and 2 aces"
+      - melding: "5♦"
+        betingelse: "kontrol(alfa) == 1 og noeglekort(trumf) >= 3"
+        viser: "6. trin: 1. kontrol i klør (es eller renonce) og 3 eller flere esser"
+        viser_en: "Step 6: 1st control in clubs (ace or void) and 3 or more aces"
+
+  # Alfa 4♦ efter 1♥ – 3♥
+  - id: alfa_1hj_4ru
+    forloeb: "1♥ - Pas - 3♥ - Pas - 4♦ - Pas - ?"
+    trumf: hjerter
+    alfa: ruder
+    forudsaetning: "hp >= 6 og hp <= 15 og trumf >= 3"
+    regler:
+      - melding: "4♥"
+        betingelse: "kontrol(alfa) == 0"
+        viser: "1. trin: ingen kontrol i ruder (2+ små, dame x x eller knægt x x); alle antal esser (trumffarven er et trin, ikke et stop)"
+        viser_en: "Step 1: no control in diamonds (2+ small cards, Q x x or J x x); any number of aces (the trump suit is a step, not a stop)"
+      - melding: "4♠"
+        betingelse: "kontrol(alfa) == 2 og noeglekort(trumf) <= 1"
+        viser: "2. trin: 2. kontrol i ruder (konge eller singleton) og 0 eller 1 es"
+        viser_en: "Step 2: 2nd control in diamonds (king or singleton) and 0 or 1 aces"
+      - melding: "4NT"
+        betingelse: "kontrol(alfa) == 2 og noeglekort(trumf) >= 2"
+        viser: "3. trin: 2. kontrol i ruder (konge eller singleton) og 2 eller flere esser"
+        viser_en: "Step 3: 2nd control in diamonds (king or singleton) and 2 or more aces"
+      - melding: "5♣"
+        betingelse: "kontrol(alfa) == 1 og noeglekort(trumf) <= 1"
+        viser: "4. trin: 1. kontrol i ruder (es eller renonce) og 0 eller 1 es"
+        viser_en: "Step 4: 1st control in diamonds (ace or void) and 0 or 1 aces"
+      - melding: "5♦"
+        betingelse: "kontrol(alfa) == 1 og noeglekort(trumf) == 2"
+        viser: "5. trin: 1. kontrol i ruder (es eller renonce) og 2 esser"
+        viser_en: "Step 5: 1st control in diamonds (ace or void) and 2 aces"
+      - melding: "5♥"
+        betingelse: "kontrol(alfa) == 1 og noeglekort(trumf) >= 3"
+        viser: "6. trin: 1. kontrol i ruder (es eller renonce) og 3 eller flere esser (trumffarven er et trin, ikke et stop)"
+        viser_en: "Step 6: 1st control in diamonds (ace or void) and 3 or more aces (the trump suit is a step, not a stop)"
+
+  # Alfa 4♣ efter 1♠ – 3♠
+  - id: alfa_1sp_4kl
+    forloeb: "1♠ - Pas - 3♠ - Pas - 4♣ - Pas - ?"
+    trumf: spar
+    alfa: kloer
+    forudsaetning: "hp >= 6 og hp <= 15 og trumf >= 3"
+    regler:
+      - melding: "4♦"
+        betingelse: "kontrol(alfa) == 0"
+        naeste: "beta_1sp"
+        viser: "1. trin: ingen kontrol i klør (2+ små, dame x x eller knægt x x); alle antal esser"
+        viser_en: "Step 1: no control in clubs (2+ small cards, Q x x or J x x); any number of aces"
+      - melding: "4♥"
+        betingelse: "kontrol(alfa) == 2 og noeglekort(trumf) <= 1"
+        viser: "2. trin: 2. kontrol i klør (konge eller singleton) og 0 eller 1 es"
+        viser_en: "Step 2: 2nd control in clubs (king or singleton) and 0 or 1 aces"
+      - melding: "4♠"
+        betingelse: "kontrol(alfa) == 2 og noeglekort(trumf) >= 2"
+        viser: "3. trin: 2. kontrol i klør (konge eller singleton) og 2 eller flere esser (trumffarven er et trin, ikke et stop)"
+        viser_en: "Step 3: 2nd control in clubs (king or singleton) and 2 or more aces (the trump suit is a step, not a stop)"
+      - melding: "4NT"
+        betingelse: "kontrol(alfa) == 1 og noeglekort(trumf) <= 1"
+        viser: "4. trin: 1. kontrol i klør (es eller renonce) og 0 eller 1 es"
+        viser_en: "Step 4: 1st control in clubs (ace or void) and 0 or 1 aces"
+      - melding: "5♣"
+        betingelse: "kontrol(alfa) == 1 og noeglekort(trumf) == 2"
+        viser: "5. trin: 1. kontrol i klør (es eller renonce) og 2 esser"
+        viser_en: "Step 5: 1st control in clubs (ace or void) and 2 aces"
+      - melding: "5♦"
+        betingelse: "kontrol(alfa) == 1 og noeglekort(trumf) >= 3"
+        viser: "6. trin: 1. kontrol i klør (es eller renonce) og 3 eller flere esser"
+        viser_en: "Step 6: 1st control in clubs (ace or void) and 3 or more aces"
+
+  # Alfa 4♦ efter 1♠ – 3♠
+  - id: alfa_1sp_4ru
+    forloeb: "1♠ - Pas - 3♠ - Pas - 4♦ - Pas - ?"
+    trumf: spar
+    alfa: ruder
+    forudsaetning: "hp >= 6 og hp <= 15 og trumf >= 3"
+    regler:
+      - melding: "4♥"
+        betingelse: "kontrol(alfa) == 0"
+        naeste: "gamma_1sp"
+        viser: "1. trin: ingen kontrol i ruder (2+ små, dame x x eller knægt x x); alle antal esser"
+        viser_en: "Step 1: no control in diamonds (2+ small cards, Q x x or J x x); any number of aces"
+      - melding: "4♠"
+        betingelse: "kontrol(alfa) == 2 og noeglekort(trumf) <= 1"
+        viser: "2. trin: 2. kontrol i ruder (konge eller singleton) og 0 eller 1 es (trumffarven er et trin, ikke et stop)"
+        viser_en: "Step 2: 2nd control in diamonds (king or singleton) and 0 or 1 aces (the trump suit is a step, not a stop)"
+      - melding: "4NT"
+        betingelse: "kontrol(alfa) == 2 og noeglekort(trumf) >= 2"
+        viser: "3. trin: 2. kontrol i ruder (konge eller singleton) og 2 eller flere esser"
+        viser_en: "Step 3: 2nd control in diamonds (king or singleton) and 2 or more aces"
+      - melding: "5♣"
+        betingelse: "kontrol(alfa) == 1 og noeglekort(trumf) <= 1"
+        viser: "4. trin: 1. kontrol i ruder (es eller renonce) og 0 eller 1 es"
+        viser_en: "Step 4: 1st control in diamonds (ace or void) and 0 or 1 aces"
+      - melding: "5♦"
+        betingelse: "kontrol(alfa) == 1 og noeglekort(trumf) == 2"
+        viser: "5. trin: 1. kontrol i ruder (es eller renonce) og 2 esser"
+        viser_en: "Step 5: 1st control in diamonds (ace or void) and 2 aces"
+      - melding: "5♥"
+        betingelse: "kontrol(alfa) == 1 og noeglekort(trumf) >= 3"
+        viser: "6. trin: 1. kontrol i ruder (es eller renonce) og 3 eller flere esser"
+        viser_en: "Step 6: 1st control in diamonds (ace or void) and 3 or more aces"
+
+  # Spring-Alfa 4♣ efter 1♦ – 1♠
+  - id: alfa_spring_1ru_1sp_4kl
+    forloeb: "1♦ - Pas - 1♠ - Pas - 4♣ - Pas - ?"
+    trumf: spar
+    alfa: kloer
+    forudsaetning: "hp >= 6 og hp <= 15 og trumf >= 4"
+    regler:
+      - melding: "4♦"
+        betingelse: "kontrol(alfa) == 0"
+        viser: "1. trin: ingen kontrol i klør (2+ små, dame x x eller knægt x x); alle antal esser"
+        viser_en: "Step 1: no control in clubs (2+ small cards, Q x x or J x x); any number of aces"
+      - melding: "4♥"
+        betingelse: "kontrol(alfa) == 2 og noeglekort(trumf) <= 1"
+        viser: "2. trin: 2. kontrol i klør (konge eller singleton) og 0 eller 1 es"
+        viser_en: "Step 2: 2nd control in clubs (king or singleton) and 0 or 1 aces"
+      - melding: "4♠"
+        betingelse: "kontrol(alfa) == 2 og noeglekort(trumf) >= 2"
+        viser: "3. trin: 2. kontrol i klør (konge eller singleton) og 2 eller flere esser (trumffarven er et trin, ikke et stop)"
+        viser_en: "Step 3: 2nd control in clubs (king or singleton) and 2 or more aces (the trump suit is a step, not a stop)"
+      - melding: "4NT"
+        betingelse: "kontrol(alfa) == 1 og noeglekort(trumf) <= 1"
+        viser: "4. trin: 1. kontrol i klør (es eller renonce) og 0 eller 1 es"
+        viser_en: "Step 4: 1st control in clubs (ace or void) and 0 or 1 aces"
+      - melding: "5♣"
+        betingelse: "kontrol(alfa) == 1 og noeglekort(trumf) == 2"
+        viser: "5. trin: 1. kontrol i klør (es eller renonce) og 2 esser"
+        viser_en: "Step 5: 1st control in clubs (ace or void) and 2 aces"
+      - melding: "5♦"
+        betingelse: "kontrol(alfa) == 1 og noeglekort(trumf) >= 3"
+        viser: "6. trin: 1. kontrol i klør (es eller renonce) og 3 eller flere esser"
+        viser_en: "Step 6: 1st control in clubs (ace or void) and 3 or more aces"
+
+  # Spring-Alfa 3♠ efter 1♣ – 1♥
+  - id: alfa_spring_1kl_1hj_3sp
+    forloeb: "1♣ - Pas - 1♥ - Pas - 3♠ - Pas - ?"
+    trumf: hjerter
+    alfa: spar
+    forudsaetning: "hp >= 6 og hp <= 15 og trumf >= 4"
+    regler:
+      - melding: "3NT"
+        betingelse: "kontrol(alfa) == 0"
+        viser: "1. trin: ingen kontrol i spar (2+ små, dame x x eller knægt x x); alle antal esser"
+        viser_en: "Step 1: no control in spades (2+ small cards, Q x x or J x x); any number of aces"
+      - melding: "4♣"
+        betingelse: "kontrol(alfa) == 2 og noeglekort(trumf) <= 1"
+        viser: "2. trin: 2. kontrol i spar (konge eller singleton) og 0 eller 1 es"
+        viser_en: "Step 2: 2nd control in spades (king or singleton) and 0 or 1 aces"
+      - melding: "4♦"
+        betingelse: "kontrol(alfa) == 2 og noeglekort(trumf) >= 2"
+        viser: "3. trin: 2. kontrol i spar (konge eller singleton) og 2 eller flere esser"
+        viser_en: "Step 3: 2nd control in spades (king or singleton) and 2 or more aces"
+      - melding: "4♥"
+        betingelse: "kontrol(alfa) == 1 og noeglekort(trumf) <= 1"
+        viser: "4. trin: 1. kontrol i spar (es eller renonce) og 0 eller 1 es (trumffarven er et trin, ikke et stop)"
+        viser_en: "Step 4: 1st control in spades (ace or void) and 0 or 1 aces (the trump suit is a step, not a stop)"
+      - melding: "4♠"
+        betingelse: "kontrol(alfa) == 1 og noeglekort(trumf) == 2"
+        viser: "5. trin: 1. kontrol i spar (es eller renonce) og 2 esser"
+        viser_en: "Step 5: 1st control in spades (ace or void) and 2 aces"
+      - melding: "4NT"
+        betingelse: "kontrol(alfa) == 1 og noeglekort(trumf) >= 3"
+        viser: "6. trin: 1. kontrol i spar (es eller renonce) og 3 eller flere esser"
+        viser_en: "Step 6: 1st control in spades (ace or void) and 3 or more aces"
+
+  # Beta: spørgeren gentager Alfa-farven (4♠) efter 1. trin
+  - id: beta_1hj
+    forloeb: "1♥ - Pas - 3♥ - Pas - 3♠ - Pas - 3NT - Pas - 4♠ - Pas - ?"
+    trumf: hjerter
+    alfa: spar
+    forudsaetning: "hp >= 6 og hp <= 15 og trumf >= 3"
+    regler:
+      - melding: "4NT"
+        betingelse: "kontrol(alfa) == 0 og trekontrol(alfa) == 0"
+        viser: "1. trin: ingen kontrol i spar (3+ små kort uden dame); farven er helt åben"
+        viser_en: "Step 1: no control in spades (3+ small cards without the queen); the suit is wide open"
+      - melding: "5♣"
+        betingelse: "trekontrol(alfa) == 1"
+        viser: "2. trin: 3. omgangs kontrol i spar (dame x x eller dobbeltton)"
+        viser_en: "Step 2: 3rd-round control in spades (Q x x or a doubleton)"
+      - melding: "5♦"
+        betingelse: "kontrol(alfa) == 2"
+        viser: "3. trin: 2. omgangs kontrol i spar (konge x eller singleton) – kan ikke forekomme efter 1. trin på Alfa, som allerede har nægtet den"
+        viser_en: "Step 3: 2nd-round control in spades (K x or a singleton) – cannot occur after step 1 on Alfa, which already denied it"
+
+  # Beta: spørgeren gentager Alfa-farven (5♣) efter 1. trin
+  - id: beta_1sp
+    forloeb: "1♠ - Pas - 3♠ - Pas - 4♣ - Pas - 4♦ - Pas - 5♣ - Pas - ?"
+    trumf: spar
+    alfa: kloer
+    forudsaetning: "hp >= 6 og hp <= 15 og trumf >= 3"
+    regler:
+      - melding: "5♦"
+        betingelse: "kontrol(alfa) == 0 og trekontrol(alfa) == 0"
+        viser: "1. trin: ingen kontrol i klør (3+ små kort uden dame); farven er helt åben"
+        viser_en: "Step 1: no control in clubs (3+ small cards without the queen); the suit is wide open"
+      - melding: "5♥"
+        betingelse: "trekontrol(alfa) == 1"
+        viser: "2. trin: 3. omgangs kontrol i klør (dame x x eller dobbeltton)"
+        viser_en: "Step 2: 3rd-round control in clubs (Q x x or a doubleton)"
+      - melding: "5♠"
+        betingelse: "kontrol(alfa) == 2"
+        viser: "3. trin: 2. omgangs kontrol i klør (konge x eller singleton) – kan ikke forekomme efter 1. trin på Alfa, som allerede har nægtet den"
+        viser_en: "Step 3: 2nd-round control in clubs (K x or a singleton) – cannot occur after step 1 on Alfa, which already denied it"
+
+  # Gamma: spørgeren melder trumffarven (4♥); efter Alfa 3♠ og svaret 4♦ (3. trin)
+  - id: gamma_1hj
+    forloeb: "1♥ - Pas - 3♥ - Pas - 3♠ - Pas - 4♦ - Pas - 4♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 6 og hp <= 15 og trumf >= 3"
+    regler:
+      - melding: "4♠"
+        betingelse: "trumftoppe(trumf) == 0"
+        viser: "1. trin: ingen tophonnør (E, K, D) i trumf, uanset længde"
+        viser_en: "Step 1: no top honour (A, K, Q) in trumps, any length"
+      - melding: "4NT"
+        betingelse: "trumftoppe(trumf) == 1"
+        viser: "2. trin: 1 tophonnør (E, K eller D) i trumf"
+        viser_en: "Step 2: one top honour (A, K or Q) in trumps"
+      - melding: "5♣"
+        betingelse: "trumftoppe(trumf) == 2 og trumf <= 4"
+        viser: "3. trin: 2 tophonnører i trumf med 3- eller 4-korts støtte"
+        viser_en: "Step 3: two top honours in trumps with 3 or 4 trumps"
+      - melding: "5♦"
+        betingelse: "trumftoppe(trumf) == 2 og trumf >= 5"
+        viser: "4. trin: 2 tophonnører i trumf med 5+ korts støtte"
+        viser_en: "Step 4: two top honours in trumps with 5+ trumps"
+      - melding: "5♥"
+        betingelse: "trumftoppe(trumf) == 3"
+        viser: "5. trin: alle 3 tophonnører (E K D) i trumf (trumffarven er et trin, ikke et stop)"
+        viser_en: "Step 5: all three top honours (A K Q) in trumps (the trump suit is a step, not a stop)"
+
+  # Gamma: spørgeren melder trumffarven (4♠); efter Alfa 4♦ og svaret 4♥ (1. trin)
+  - id: gamma_1sp
+    forloeb: "1♠ - Pas - 3♠ - Pas - 4♦ - Pas - 4♥ - Pas - 4♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 6 og hp <= 15 og trumf >= 3"
+    regler:
+      - melding: "4NT"
+        betingelse: "trumftoppe(trumf) == 0"
+        viser: "1. trin: ingen tophonnør (E, K, D) i trumf, uanset længde"
+        viser_en: "Step 1: no top honour (A, K, Q) in trumps, any length"
+      - melding: "5♣"
+        betingelse: "trumftoppe(trumf) == 1"
+        viser: "2. trin: 1 tophonnør (E, K eller D) i trumf"
+        viser_en: "Step 2: one top honour (A, K or Q) in trumps"
+      - melding: "5♦"
+        betingelse: "trumftoppe(trumf) == 2 og trumf <= 4"
+        viser: "3. trin: 2 tophonnører i trumf med 3- eller 4-korts støtte"
+        viser_en: "Step 3: two top honours in trumps with 3 or 4 trumps"
+      - melding: "5♥"
+        betingelse: "trumftoppe(trumf) == 2 og trumf >= 5"
+        viser: "4. trin: 2 tophonnører i trumf med 5+ korts støtte"
+        viser_en: "Step 4: two top honours in trumps with 5+ trumps"
+      - melding: "5♠"
+        betingelse: "trumftoppe(trumf) == 3"
+        viser: "5. trin: alle 3 tophonnører (E K D) i trumf (trumffarven er et trin, ikke et stop)"
+        viser_en: "Step 5: all three top honours (A K Q) in trumps (the trump suit is a step, not a stop)"
