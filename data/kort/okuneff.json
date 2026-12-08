@@ -48,9 +48,14 @@
    "gruppe": "Svaret"
   },
   {
-   "bud": "2NT / 3NT",
+   "bud": "2NT",
    "noegle": "brun",
-   "viser": "Sikkert hold i fjendens farve (fx Ex eller KDx). 2NT er krav med minimum; 3NT viser jævn udgangshånd."
+   "viser": "Sikkert hold i fjendens farve (fx Ex eller KDx) med minimum: 6–9 hp som svarer, 12–14 hp som åbner."
+  },
+  {
+   "bud": "3NT",
+   "noegle": "brun",
+   "viser": "Sikkert hold i fjendens farve (fx Ex eller KDx) med maksimum: 10–12 hp som svarer, 15–17 hp som åbner."
   },
   {
    "bud": "Billigste umeldte farve",
@@ -157,17 +162,17 @@
     {
      "bud": "3♥",
      "noegle": "gul",
-     "viser": "5+ hjerter, uden hold og medhold i spar"
+     "viser": "5+ hjerter, benægter hold og medhold i spar"
     },
     {
      "bud": "3♦",
      "noegle": "gul",
-     "viser": "3+ ruder, uden hold og medhold i spar"
+     "viser": "3+ ruder, benægter hold og medhold i spar"
     },
     {
      "bud": "3♥",
      "noegle": "gul",
-     "viser": "Hjerter, uden hold og medhold i spar"
+     "viser": "Benægter hold og medhold i spar (nødmelding)"
     }
    ]
   },
@@ -191,7 +196,7 @@
     {
      "bud": "3NT",
      "noegle": "brun",
-     "viser": "13–15 hp og sikkert hold i spar"
+     "viser": "13+ hp og sikkert hold i spar"
     },
     {
      "bud": "2♠",
@@ -243,22 +248,22 @@
     {
      "bud": "3♥",
      "noegle": "gul",
-     "viser": "4+ hjerter, uden hold og medhold i spar"
+     "viser": "4+ hjerter, benægter hold og medhold i spar"
     },
     {
      "bud": "3♣",
      "noegle": "gul",
-     "viser": "5+ klør, uden hold og medhold i spar"
+     "viser": "5+ klør, benægter hold og medhold i spar"
     },
     {
      "bud": "3♦",
      "noegle": "gul",
-     "viser": "4+ ruder, uden hold og medhold i spar"
+     "viser": "4+ ruder, benægter hold og medhold i spar"
     },
     {
      "bud": "3♣",
      "noegle": "gul",
-     "viser": "Klør, uden hold og medhold i spar"
+     "viser": "Benægter hold og medhold i spar (nødmelding)"
     }
    ]
   },
@@ -303,17 +308,17 @@
     {
      "bud": "3♥",
      "noegle": "gron",
-     "viser": "5+ hjerter, uden hold i ruder"
+     "viser": "5+ hjerter, benægter hold i ruder"
     },
     {
      "bud": "4♣",
      "noegle": "gron",
-     "viser": "4+ klør, uden hold i ruder"
+     "viser": "4+ klør, benægter hold i ruder"
     },
     {
      "bud": "3♥",
      "noegle": "gron",
-     "viser": "Hjerter, uden hold i ruder"
+     "viser": "Benægter hold i ruder (nødmelding)"
     }
    ]
   }
@@ -345,25 +350,25 @@
    ],
    "haand": {
     "S": [
-     2
+     8
     ],
     "H": [
-     14,
-     10,
-     2
+     13,
+     12,
+     5
     ],
     "D": [
      14,
      13,
      11,
-     7
+     9,
+     7,
+     2
     ],
     "C": [
      14,
      12,
-     11,
-     4,
-     2
+     6
     ]
    },
    "svar": "2♠",
@@ -394,143 +399,141 @@
    ],
    "haand": {
     "S": [
+     13,
+     11
+    ],
+    "H": [],
+    "D": [
      14,
      13,
+     12,
+     8
+    ],
+    "C": [
+     14,
+     13,
+     12,
+     10,
+     8,
+     5,
+     2
+    ]
+   },
+   "svar": "3NT",
+   "forklaring": "22 hp: 3NT – 20+ hp og sikkert hold i spar."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "1♠"
+    ],
+    [
+     "Makker",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     8,
+     7,
+     5,
+     4
+    ],
+    "H": [
+     13,
+     12,
+     7,
+     6,
+     4
+    ],
+    "D": [],
+    "C": [
+     12,
+     11,
+     2
+    ]
+   },
+   "svar": "3NT",
+   "forklaring": "12 hp: 3NT – sikkert hold i spar og 10–12 hp."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "1♠"
+    ],
+    [
+     "Makker",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12,
      11
     ],
     "H": [
      14,
+     11,
+     10,
+     9,
      7,
-     6
-    ],
-    "D": [
-     14,
-     13,
-     12,
      5,
-     3,
-     2
-    ],
-    "C": [
-     3
-    ]
-   },
-   "svar": "3NT",
-   "forklaring": "21 hp: 3NT – 20+ hp og sikkert hold i spar."
-  },
-  {
-   "auction": [
-    [
-     "Makker",
-     "1♦"
-    ],
-    [
-     "Modstander",
-     "Pas"
-    ],
-    [
-     "Dig",
-     "1♥"
-    ],
-    [
-     "Modstander",
-     "1♠"
-    ],
-    [
-     "Makker",
-     "2♠"
-    ],
-    [
-     "Modstander",
-     "Pas"
-    ],
-    [
-     "Dig",
-     "?"
-    ]
-   ],
-   "haand": {
-    "S": [
-     13,
-     12,
-     7
-    ],
-    "H": [
-     11,
-     10,
-     7,
-     5
-    ],
-    "D": [
-     13,
-     10,
-     7,
-     3
-    ],
-    "C": [
-     11,
-     9
-    ]
-   },
-   "svar": "3NT",
-   "forklaring": "10 hp: 3NT – sikkert hold i spar og 10–12 hp."
-  },
-  {
-   "auction": [
-    [
-     "Makker",
-     "1♦"
-    ],
-    [
-     "Modstander",
-     "Pas"
-    ],
-    [
-     "Dig",
-     "1♥"
-    ],
-    [
-     "Modstander",
-     "1♠"
-    ],
-    [
-     "Makker",
-     "2♠"
-    ],
-    [
-     "Modstander",
-     "Pas"
-    ],
-    [
-     "Dig",
-     "?"
-    ]
-   ],
-   "haand": {
-    "S": [
-     12,
-     4
-    ],
-    "H": [
-     13,
-     12,
-     10,
      4
     ],
     "D": [
-     13,
-     7,
-     2
+     11
     ],
     "C": [
+     13,
      10,
-     8,
-     5,
      2
     ]
    },
    "svar": "3♣",
-   "forklaring": "10 hp: 3♣ – medhold i spar (billigste umeldte farve)."
+   "forklaring": "12 hp: 3♣ – medhold i spar (billigste umeldte farve)."
   },
   {
    "auction": [
@@ -565,29 +568,29 @@
    ],
    "haand": {
     "S": [
-     11,
-     9,
-     6
+     7
     ],
     "H": [
-     12,
-     9,
+     13,
      7,
      6,
-     2
+     4,
+     3
     ],
     "D": [
-     14
+     14,
+     3,
+     2
     ],
     "C": [
-     14,
+     13,
      10,
-     8,
-     3
+     7,
+     5
     ]
    },
    "svar": "3♥",
-   "forklaring": "11 hp: 3♥ – 5+ hjerter, uden hold og medhold i spar."
+   "forklaring": "10 hp: 3♥ – 5+ hjerter, benægter hold og medhold i spar."
   },
   {
    "auction": [
@@ -606,77 +609,78 @@
    ],
    "haand": {
     "S": [
-     12,
-     8
+     10,
+     9,
+     8,
+     4
     ],
     "H": [
      14,
      12,
-     5,
-     3
+     5
     ],
     "D": [
-     8,
-     7
+     14,
+     7,
+     5,
+     4
     ],
     "C": [
-     14,
      13,
+     12
+    ]
+   },
+   "svar": "2♠",
+   "forklaring": "15 hp: 2♠ – 13+ hp uden sikkert hold i spar: Okuneff, spørger åbner om hold eller medhold."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "1♠"
+    ],
+    [
+     "Makker",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
      12,
+     11
+    ],
+    "H": [
+     14,
+     12,
+     9,
+     7
+    ],
+    "D": [
+     13,
+     11,
+     6,
+     2
+    ],
+    "C": [
+     8,
      4,
      3
     ]
    },
-   "svar": "2♠",
-   "forklaring": "17 hp: 2♠ – 13+ hp uden sikkert hold i spar: Okuneff, spørger åbner om hold eller medhold."
-  },
-  {
-   "auction": [
-    [
-     "Dig",
-     "1♣"
-    ],
-    [
-     "Modstander",
-     "1♠"
-    ],
-    [
-     "Makker",
-     "2♠"
-    ],
-    [
-     "Modstander",
-     "Pas"
-    ],
-    [
-     "Dig",
-     "?"
-    ]
-   ],
-   "haand": {
-    "S": [],
-    "H": [
-     8,
-     2
-    ],
-    "D": [
-     14,
-     13,
-     11,
-     10,
-     9,
-     8,
-     5
-    ],
-    "C": [
-     13,
-     11,
-     10,
-     3
-    ]
-   },
    "svar": "3♦",
-   "forklaring": "12 hp: 3♦ – 4+ ruder, uden hold og medhold i spar."
+   "forklaring": "13 hp: 3♦ – medhold i spar (billigste umeldte farve)."
   },
   {
    "auction": [
@@ -703,25 +707,25 @@
    ],
    "haand": {
     "S": [
+     13,
+     12,
+     6,
+     3
+    ],
+    "H": [
+     7,
+     3
+    ],
+    "D": [
      14,
      12,
      10,
-     8
-    ],
-    "H": [
-     14,
-     5
-    ],
-    "D": [
-     11,
-     10,
-     9,
-     8
+     6
     ],
     "C": [
      12,
-     7,
-     5
+     8,
+     4
     ]
    },
    "svar": "2NT",
@@ -760,25 +764,25 @@
    ],
    "haand": {
     "S": [
-     11
-    ],
-    "H": [
-     14,
-     13,
-     6,
-     4
-    ],
-    "D": [
      13,
      11,
      9,
      6,
      5,
-     3
+     2
     ],
-    "C": [
+    "H": [
+     14,
+     8,
+     6,
      5,
      4
+    ],
+    "D": [
+     14
+    ],
+    "C": [
+     7
     ]
    },
    "svar": "3NT",
@@ -818,27 +822,28 @@
    "haand": {
     "S": [
      14,
-     9,
-     6,
-     2
-    ],
-    "H": [
      12,
-     10,
-     9,
      6
     ],
-    "D": [],
+    "H": [
+     10,
+     9,
+     7,
+     2
+    ],
+    "D": [
+     4
+    ],
     "C": [
+     14,
      12,
      10,
-     7,
-     4,
-     2
+     6,
+     4
     ]
    },
    "svar": "4♣",
-   "forklaring": "8 hp: 4♣ – 4+ klør, uden hold i ruder."
+   "forklaring": "12 hp: 4♣ – 4+ klør, benægter hold i ruder."
   }
  ],
  "faldgruber": [
