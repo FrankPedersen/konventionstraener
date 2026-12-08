@@ -264,8 +264,14 @@ def betingelse(tekst):
 # --- Konventionen -----------------------------------------------------------------------------------------------
 
 class Konvention:
-    def __init__(self, tekst):
+    def __init__(self, tekst, roller=None, kaede=True):
+        """roller: valgfri {situation: rolle}, når rollen ikke følger Brozels mønster (1NT først, Indmelder på 2. plads).
+        kaede=False: situationerne er uafhængige hænder (hver situation er en ny hånd, kun forudsætningen afgør, om den kan stå dér)."""
+        self.roller = roller or {}
+        self.kaede = kaede
         self.titel, rod = parse_yaml(tekst)
+        if rod.get('konvention'):
+            self.titel = rod['konvention']
         self.beskrivelse = rod.get('beskrivelse')
         self.situationer = {}
         self.raekkefoelge = []
@@ -285,6 +291,8 @@ class Konvention:
 
     def rolle(self, sid):
         """'Indmelder' (modstandernes 1NT lå først, og det er den første indmelders tur) eller 'Svarer'."""
+        if sid in self.roller:
+            return self.roller[sid]
         i = len(self.forloeb(sid)) - 1
         return 'Indmelder' if i % 4 == 1 else 'Svarer'
 
@@ -325,7 +333,7 @@ class Konvention:
         s = self.situationer[sid]
         if s['forudsaetning_f'] and not s['forudsaetning_f'](h):
             return False
-        if self.rolle(sid) == 'Svarer':
+        if not self.kaede or self.rolle(sid) == 'Svarer':
             return True
         fg = self.forgaengere(sid)
         if not fg:
@@ -345,9 +353,9 @@ class Konvention:
         return False
 
 
-def laes(sti):
+def laes(sti, **valg):
     with open(sti, encoding='utf-8') as f:
-        return Konvention(f.read())
+        return Konvention(f.read(), **valg)
 
 
 # --- Hænder -----------------------------------------------------------------------------------------------------

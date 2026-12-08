@@ -1,0 +1,135 @@
+konvention: Okuneff (Holdspørgsmål i fjendens farve)
+beskrivelse: Overmelding i fjendens farve under 3NT for at undersøge sikkert hold eller medhold.
+
+# Franks regelfil (dansk betingelsessprog), ordret. Felterne `viser` og `viser_en` er tilføjet til træneren
+# (bonusspørgsmålene og forklaringerne) og må rettes af Frank.
+
+situationer:
+  # =========================================================
+  # SCENARIE A: ÅBNER SPØRGER (1♦ - Pas - 1♥ - 1♠ - ?)
+  # =========================================================
+  - id: aabner_spoerger_sparhold
+    forloeb: "1♦ - Pas - 1♥ - 1♠ - ?"
+    forudsaetning: "hp >= 12 og ruder >= 4"
+    uden_for:
+      - "hp <= 17"
+      - "hjerter >= 4"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 20 og stop(spar)"
+        viser: "20+ hp og sikkert hold i spar"
+        viser_en: "20+ HCP and a sure stopper in spades"
+      - melding: "2NT"
+        betingelse: "hp >= 18 og hp <= 19 og stop(spar)"
+        viser: "18–19 hp og sikkert hold i spar"
+        viser_en: "18–19 HCP and a sure stopper in spades"
+      - melding: "2♠"
+        betingelse: "hp >= 18 og ikke stop(spar)"
+        naeste: "svarer_viser_sparhold"
+        viser: "18+ hp uden sikkert hold i spar: Okuneff, spørger makker om hold eller medhold"
+        viser_en: "18+ HCP without a sure stopper in spades: Okuneff, asks partner for a stopper or half-stopper"
+
+  - id: svarer_viser_sparhold
+    forloeb: "1♦ - Pas - 1♥ - 1♠ - 2♠ - Pas - ?"
+    forudsaetning: "hp >= 6 og hp <= 12 og hjerter >= 4"
+    regler:
+      - melding: "3NT"
+        betingelse: "stop(spar) og hp >= 10"
+        viser: "Sikkert hold i spar og 10–12 hp"
+        viser_en: "A sure stopper in spades and 10–12 HCP"
+      - melding: "2NT"
+        betingelse: "stop(spar) og hp <= 9"
+        viser: "Sikkert hold i spar og højst 9 hp"
+        viser_en: "A sure stopper in spades and at most 9 HCP"
+      - melding: "3♣"
+        betingelse: "ikke stop(spar) og ((spar == 2 og toppe(spar) >= 1) eller (spar >= 3 og toppe(spar) >= 1))"
+        viser: "Medhold i spar (billigste umeldte farve)"
+        viser_en: "A half-stopper in spades (cheapest unbid suit)"
+      - melding: "3♥"
+        betingelse: "hjerter >= 5"
+        viser: "5+ hjerter, uden hold og medhold i spar"
+        viser_en: "5+ hearts, no stopper or half-stopper in spades"
+      - melding: "3♦"
+        betingelse: "ruder >= 3"
+        viser: "3+ ruder, uden hold og medhold i spar"
+        viser_en: "3+ diamonds, no stopper or half-stopper in spades"
+      - melding: "3♥"
+        betingelse: "hp >= 0"
+        viser: "Hjerter, uden hold og medhold i spar"
+        viser_en: "Hearts, no stopper or half-stopper in spades"
+
+  # =========================================================
+  # SCENARIE B: SVARER SPØRGER (1♣ - 1♠ - ?)
+  # =========================================================
+  - id: svarer_spoerger_sparhold
+    forloeb: "1♣ - 1♠ - ?"
+    uden_for:
+      - "hp <= 12"
+      - "hjerter >= 5"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 13 og hp <= 15 og stop(spar)"
+        viser: "13–15 hp og sikkert hold i spar"
+        viser_en: "13–15 HCP and a sure stopper in spades"
+      - melding: "2♠"
+        betingelse: "hp >= 13 og ikke stop(spar)"
+        naeste: "aabner_viser_sparhold"
+        viser: "13+ hp uden sikkert hold i spar: Okuneff, spørger åbner om hold eller medhold"
+        viser_en: "13+ HCP without a sure stopper in spades: Okuneff, asks the opener for a stopper or half-stopper"
+
+  - id: aabner_viser_sparhold
+    forloeb: "1♣ - 1♠ - 2♠ - Pas - ?"
+    forudsaetning: "hp >= 12 og hp <= 17 og kloer >= 3"
+    regler:
+      - melding: "3NT"
+        betingelse: "stop(spar) og hp >= 15"
+        viser: "Sikkert hold i spar og 15–17 hp"
+        viser_en: "A sure stopper in spades and 15–17 HCP"
+      - melding: "2NT"
+        betingelse: "stop(spar) og hp <= 14"
+        viser: "Sikkert hold i spar og højst 14 hp"
+        viser_en: "A sure stopper in spades and at most 14 HCP"
+      - melding: "3♦"
+        betingelse: "ikke stop(spar) og ((spar == 2 og toppe(spar) >= 1) eller (spar >= 3 og toppe(spar) >= 1))"
+        viser: "Medhold i spar (billigste umeldte farve)"
+        viser_en: "A half-stopper in spades (cheapest unbid suit)"
+      - melding: "3♥"
+        betingelse: "hjerter >= 4"
+        viser: "4+ hjerter, uden hold og medhold i spar"
+        viser_en: "4+ hearts, no stopper or half-stopper in spades"
+      - melding: "3♣"
+        betingelse: "kloer >= 5"
+        viser: "5+ klør, uden hold og medhold i spar"
+        viser_en: "5+ clubs, no stopper or half-stopper in spades"
+      - melding: "3♦"
+        betingelse: "ruder >= 4"
+        viser: "4+ ruder, uden hold og medhold i spar"
+        viser_en: "4+ diamonds, no stopper or half-stopper in spades"
+      - melding: "3♣"
+        betingelse: "hp >= 0"
+        viser: "Klør, uden hold og medhold i spar"
+        viser_en: "Clubs, no stopper or half-stopper in spades"
+
+  # =========================================================
+  # SCENARIE C: ALLE FARVER INDE (1♣ - Pas - 1♥ - 2♦ - 3♦ - Pas - ?)
+  # =========================================================
+  - id: svarer_efter_3ru_okuneff
+    forloeb: "1♣ - Pas - 1♥ - 2♦ - 3♦ - Pas - ?"
+    forudsaetning: "hp >= 6 og hp <= 12 og hjerter >= 4"
+    regler:
+      - melding: "3NT"
+        betingelse: "stop(ruder)"
+        viser: "Sikkert hold i ruder"
+        viser_en: "A sure stopper in diamonds"
+      - melding: "3♥"
+        betingelse: "hjerter >= 5"
+        viser: "5+ hjerter, uden hold i ruder"
+        viser_en: "5+ hearts, no stopper in diamonds"
+      - melding: "4♣"
+        betingelse: "kloer >= 4"
+        viser: "4+ klør, uden hold i ruder"
+        viser_en: "4+ clubs, no stopper in diamonds"
+      - melding: "3♥"
+        betingelse: "hp >= 0"
+        viser: "Hjerter, uden hold i ruder"
+        viser_en: "Hearts, no stopper in diamonds"
