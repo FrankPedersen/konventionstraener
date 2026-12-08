@@ -3,7 +3,7 @@ beskrivelse: Udbygning af 1NT-systemet med Smolen (5-4 i major, udgangskrav) og 
 
 # Franks regelfil (dansk betingelsessprog), ordret. Felterne `viser` og `viser_en` er tilføjet til træneren
 # (bonusspørgsmålene og forklaringerne) og må rettes af Frank. De to regler, der står under "TILFØJET", er Claudes
-# forslag til at lukke et hul i situation 1 og er ikke Franks: se spørgsmål 1 i pull requestens beskrivelse.
+# forslag til at lukke et hul i situation 1 (godkendt af Frank) og er ikke Franks egne; reglen 0 er Franks svar om 6-4 i major.
 
 situationer:
   # =========================================================
@@ -18,6 +18,13 @@ situationer:
       - "hp <= 7 og spar <= 4 og hjerter <= 4"
       - "hp >= 8 og hp <= 9 og spar <= 4 og hjerter <= 4"
     regler:
+      # 0. TILFØJET efter Franks svar: 6-4 i major med 10+ HP starter med Stayman, så et 4-4-fit i den korte major ikke misses
+      - melding: "2♣"
+        betingelse: "hp >= 10 og ((spar >= 6 og hjerter == 4) eller (hjerter >= 6 og spar == 4))"
+        naeste: "aabner_efter_stayman_smolen"
+        viser: "Stayman med 6-4 i major og 10+ hp: finder et 4-4-fit i den korte major, ellers Smolen"
+        viser_en: "Stayman with 6-4 in the majors and 10+ HCP: finds a 4-4 fit in the shorter major, otherwise Smolen"
+
       # 1. Texas Transfer (6+ major, 10-14 HP, direkte udgang uden sleminteresse)
       - melding: "4♦"
         betingelse: "hp >= 10 og hp <= 14 og hjerter >= 6"
@@ -69,10 +76,6 @@ situationer:
         naeste: "aabner_efter_stayman_smolen"
         viser: "Stayman: en 4-farve i major og 8+ hp"
         viser_en: "Stayman: a four-card major and 8+ HCP"
-
-      # 7. Opsamlingsregel (svage hænder under 8 HP uden 5-farve i major)
-      - melding: "Pas"
-        betingelse: "hp <= 7"
 
       # TILFØJET (ikke Franks): 5-farve i major med 10+ hp og højst 3 i den anden major har ingen regel ovenfor
       # (reglerne 1-4 kræver 6+, 5-5 eller 5-4, regel 5 højst 9 hp). Jacoby-transfer, så åbner vælger spil.
@@ -135,23 +138,19 @@ situationer:
       - melding: "3♥"
         betingelse: "hp >= 10 og spar >= 5 og hjerter == 4"
         naeste: "aabner_efter_smolen_3hj"
-        viser: "Smolen: 5 spar og 4 hjerter, 10+ hp, udgangskrav"
-        viser_en: "Smolen: 5 spades and 4 hearts, 10+ HCP, game forcing"
+        viser: "Smolen: 5+ spar og 4 hjerter, 10+ hp, udgangskrav"
+        viser_en: "Smolen: 5+ spades and 4 hearts, 10+ HCP, game forcing"
       - melding: "3♠"
         betingelse: "hp >= 10 og hjerter >= 5 og spar == 4"
         naeste: "aabner_efter_smolen_3sp"
-        viser: "Smolen: 5 hjerter og 4 spar, 10+ hp, udgangskrav"
-        viser_en: "Smolen: 5 hearts and 4 spades, 10+ HCP, game forcing"
+        viser: "Smolen: 5+ hjerter og 4 spar, 10+ hp, udgangskrav"
+        viser_en: "Smolen: 5+ hearts and 4 spades, 10+ HCP, game forcing"
 
       # Almindelig Stayman-opfølgning (uden 5-4 i major)
       - melding: "3NT"
         betingelse: "hp >= 10"
         viser: "Udgang i sans: 10+ hp uden 5-4 i major"
         viser_en: "Game in notrump: 10+ HCP without 5-4 in the majors"
-      - melding: "2NT"
-        betingelse: "hp >= 8 og hp <= 9"
-        viser: "Naturlig invit: 8–9 hp"
-        viser_en: "Natural invitation: 8–9 HCP"
 
   # =========================================================
   # 4. ÅBNERS VALG EFTER SMOLEN (3♥ / 3♠)
@@ -168,8 +167,8 @@ situationer:
       # Med 2-korts spar melder åbner 3NT
       - melding: "3NT"
         betingelse: "spar <= 2"
-        viser: "Højst 2 spar, intet fit: 3NT"
-        viser_en: "At most two spades, no fit: 3NT"
+        viser: "Højst 2 spar – også med 3 hjerter: intet fit i spar, og et 4-3-fit i hjerter undgås, så 3NT"
+        viser_en: "At most two spades – also with three hearts: no spade fit, and a 4-3 heart fit is avoided, so 3NT"
 
   - id: aabner_efter_smolen_3sp
     forloeb: "1NT - Pas - 2♣ - Pas - 2♦ - Pas - 3♠ - Pas - ?"
@@ -183,5 +182,5 @@ situationer:
       # Med 2-korts hjerter melder åbner 3NT
       - melding: "3NT"
         betingelse: "hjerter <= 2"
-        viser: "Højst 2 hjerter, intet fit: 3NT"
-        viser_en: "At most two hearts, no fit: 3NT"
+        viser: "Højst 2 hjerter – også med 3 spar: intet fit i hjerter, og et 4-3-fit i spar undgås, så 3NT"
+        viser_en: "At most two hearts – also with three spades: no heart fit, and a 4-3 spade fit is avoided, so 3NT"

@@ -94,6 +94,13 @@ FEMFARVE = hand([14, 13, 9, 7, 4], [8, 5, 3], [12, 6, 2], [13, 3])            # 
 skal(R.Haand(FEMFARVE).hp == 12 and K.svar('svarer_over_1nt_smolen_texas', FEMFARVE)[0] == '2♥',
      '5 spar, højst 3 hjerter og 10+ hp skal melde Jacoby 2♥ (den tilføjede regel)')
 
+SEKS_FIRE = hand([14, 13, 9, 7, 5, 4], [13, 8, 5, 3], [12, 2], [8])         # 6♠ 4♥, 12 hp
+skal(R.Haand(SEKS_FIRE).hp == 12 and K.svar('svarer_over_1nt_smolen_texas', SEKS_FIRE)[0] == '2♣',
+     '6-4 i major med 10+ hp skal melde Stayman 2♣ (ikke Texas 4♥)')
+skal(K.svar('svarer_smolen_efter_2ru', SEKS_FIRE)[0] == '3♥', '6♠ + 4♥ skal efter 2♣ – 2♦ melde Smolen 3♥')
+skal(not any(r['melding'] in ('Pas', '2NT') for sid in ('svarer_over_1nt_smolen_texas', 'svarer_smolen_efter_2ru')
+             for r in K.situationer[sid]['regler']), 'Reglerne Pas og 2NT skal være slettet')
+
 # --- Puljen -------------------------------------------------------------------------------------------------------
 sti = os.path.join(ROD, 'pools', 'smolen-texas.json')
 skal(os.path.exists(sti), 'pools/smolen-texas.json findes ikke – kør python3 build_pools.py smolen-texas')

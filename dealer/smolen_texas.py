@@ -158,22 +158,20 @@ BONUS = {
          "2♦ is the artificial answer without a four-card major. Responder can now bid Smolen with 5-4 in the majors and game-forcing values.")),
     'aabner_efter_smolen_3hj': _spoergsmaal(
         ("Hvad viser makkers 3♥ efter 1NT – 2♣ – 2♦?", "What does partner's 3♥ show after 1NT – 2♣ – 2♦?"),
-        ("Smolen: 5 spar og 4 hjerter, udgangskrav", "Smolen: 5 spades and 4 hearts, game forcing"),
+        ("Smolen: 5+ spar og 4 hjerter, udgangskrav", "Smolen: 5+ spades and 4 hearts, game forcing"),
         [("5 hjerter og 4 spar", "Five hearts and four spades"), ("Naturligt: 6+ hjerter, invit", "Natural: 6+ hearts, invitational")],
         ("Smolen springer i den korte major: 3♥ viser 5 spar og 4 hjerter, så åbner kan vælge 4♠ med 3 spar.",
          "Smolen jumps in the shorter major: 3♥ shows 5 spades and 4 hearts, so opener can choose 4♠ with three spades.")),
     'aabner_efter_smolen_3sp': _spoergsmaal(
         ("Hvad viser makkers 3♠ efter 1NT – 2♣ – 2♦?", "What does partner's 3♠ show after 1NT – 2♣ – 2♦?"),
-        ("Smolen: 5 hjerter og 4 spar, udgangskrav", "Smolen: 5 hearts and 4 spades, game forcing"),
+        ("Smolen: 5+ hjerter og 4 spar, udgangskrav", "Smolen: 5+ hearts and 4 spades, game forcing"),
         [("5 spar og 4 hjerter", "Five spades and four hearts"), ("Naturligt: 6+ spar, invit", "Natural: 6+ spades, invitational")],
         ("Smolen springer i den korte major: 3♠ viser 5 hjerter og 4 spar, så åbner kan vælge 4♥ med 3 hjerter.",
          "Smolen jumps in the shorter major: 3♠ shows 5 hearts and 4 spades, so opener can choose 4♥ with three hearts.")),
 }
 
-# Regler, der aldrig er den første, der passer (`uden_for` tager hånden, eller en tidligere regel gør). De kommer ikke i
-# puljen; tools/tjek_smolen_texas.py --huller kontrollerer, at listen stadig passer, og spørgsmålene til Frank står i
-# pull requestens beskrivelse.
-DOEDE = {('svarer_over_1nt_smolen_texas', 'Pas'), ('svarer_smolen_efter_2ru', '2NT')}
+# Ingen døde regler (Franks svar 8. december 2026: Pas og 2NT er slettet). tools/tjek_smolen_texas.py --huller kontrollerer det.
+DOEDE = set()
 
 def regel_sampler(sid, melding):
     """Trækker hånden til en tilfældig af de regler, der giver meldingen, så også de sjældne regler (fx 5-5 i major) kommer

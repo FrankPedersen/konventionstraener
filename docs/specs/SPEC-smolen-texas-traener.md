@@ -8,12 +8,12 @@ En træner for **Smolen & Texas Transfer**, bygget på samme måde som Brozel, O
 
 | Sted | Ændring |
 | --- | --- |
-| `dealer/regler/smolen-texas.yaml` (ny) | Franks syv situationer, ordret, med `viser`/`viser_en` tilføjet; to regler i situation 1 er tilføjet af Claude og markeret `TILFØJET` |
+| `dealer/regler/smolen-texas.yaml` (ny) | Franks syv situationer, ordret, med `viser`/`viser_en` tilføjet; to regler i situation 1 og regel 0 (6-4 i major) er tilføjet og markeret `TILFØJET` |
 | `dealer/smolen_texas.py` (ny) | situationer, meldeknapper, forklaringer, bonusspørgsmål og `export_pool` |
 | `dealer/regelmotor.py` | ny valgmulighed `ejer_kaede`: kæden følges også for Svarer, når samme hånd har meldt før (Stayman → Smolen-spring); Brozel, Okuneff og Gazzilli er uændrede |
 | `build_pools.py`, `pools/smolen-texas.json` | `smolen-texas` i `CONVENTIONS`; pulje genereret med `python3 build_pools.py smolen-texas` |
 | `data/konventioner.json` | ny post `smolen-texas` (system `generel`, emne `svar-1nt`) |
-| `data/kort/smolen-texas.json`, `data/kort/index.json` | konventionskortet (kun dansk) |
+| `data/kort/smolen-texas.json`, `data/kort/index.json`, `data/kort/transfer.json` | konventionskortet (kun dansk) og en note om Texas på Transfer-kortet |
 | `tools/tjek_smolen_texas.py` (ny) | accepttest; `--huller` skriver hullerne og de døde regler |
 | `tools/tjek_viden_320.mjs` | 61 → 62 kort |
 
@@ -21,12 +21,13 @@ En træner for **Smolen & Texas Transfer**, bygget på samme måde som Brozel, O
 
 Syv situationer: svarers første melding over 1NT, åbners fuldførelse af Texas (4♦ og 4♥), åbners svar på Stayman, svarers Smolen-spring efter 2♦ og åbners valg efter 3♥ og 3♠. Meldeforløbet er uforstyrret (modstanderne passer). Hver hånd følger kæden: Smolen-springet kræver, at hånden har meldt Stayman 2♣, og åbners valg efter Smolen kræver, at hånden har svaret 2♦ på Stayman.
 
-## Afklaret
+## Afklaret (Franks svar 8. december 2026)
 
 1. Rollen i træneren er Åbner eller Svarer efter, hvem der skal melde.
-2. Hullerne er 0 % i alle syv situationer (200.000 hænder pr. situation).
-3. Uden de to tilføjede regler havde situation 1 huller på 10,1 % af alle hænder (18,7 % af de hænder, der ikke er `uden_for`): 5-farve i major med 10+ hp og højst 3 i den anden major.
-
-## Fund i reglerne (spørgsmål til Frank)
-
-Se pull requestens beskrivelse: to døde regler (`Pas` i situation 1, `2NT` efter 2♦), hul for 5-3-hænder med 10+ hp, og de manglende fortsættelser.
+2. Hullerne er 0 % og de døde regler 0 i alle syv situationer (200.000 hænder pr. situation).
+3. 5-farve i major med 10+ hp og højst 3 i den anden major melder Jacoby-transfer (2♦/2♥); reglen er tilføjet, fordi situation 1 ellers havde huller på 10,1 % af alle hænder.
+4. `uden_for` er bevaret; de ubrugte regler `Pas` og `2NT` er slettet.
+5. 6-4 i major med 10+ hp starter med Stayman 2♣ før Texas (regel 0), så et 4-4-fit i den korte major ikke misses.
+6. Åbner melder 3NT med højst 2 kort i svarers 5-farve, også med 3 kort i svarers 4-farve (4-3-fit undgås); står i `viser`-teksten.
+7. Ingen fortsættelser efter 2♣–2♥/2♠ eller almindelig Jacoby i denne træner.
+8. Én træner og ét kort; kortet `transfer` har en note om Texas Transfer.
