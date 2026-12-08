@@ -21,7 +21,7 @@ Med efter Franks svar 8. december: konventionskortet `data/kort/brozel.json` (p�
 
 ## Situationerne
 
-De tretten situationer i regelfilen er alle med. Rollen følger meldeforløbet: "Indmelder" er hånden, der melder over 1NT (også senere i forløbet, fx efter makkers relæ), "Svarer" er makkers hånd efter indmeldingen. En Indmelder-hånd kommer kun i en senere situation, hvis den også ville have valgt meldingerne, der fører dertil (fx 1NT-D-Pas-2♣-Pas-? kun for hænder, der giver D i første omgang). Hænder `uden_for`, og hænder uden en passende regel (huller), kommer ikke i puljen. Dobl hedder `X` i træneren som i Multiforsvar.
+De seksten situationer i regelfilen er alle med. Rollen følger meldeforløbet: "Indmelder" er hånden, der melder over 1NT (også senere i forløbet, fx efter makkers relæ), "Svarer" er makkers hånd efter indmeldingen. En Indmelder-hånd kommer kun i en senere situation, hvis den også ville have valgt meldingerne, der fører dertil (fx 1NT-D-Pas-2♣-Pas-? kun for hænder, der giver D i første omgang). Hænder `uden_for`, og hænder uden en passende regel (huller), kommer ikke i puljen. Dobl hedder `X` i træneren som i Multiforsvar.
 
 ## Afklaret
 
@@ -32,10 +32,15 @@ De tretten situationer i regelfilen er alle med. Rollen følger meldeforløbet: 
    - **Opsamling hos makker efter 2♣, 2♦, 2♥ og 2♠:** 10–12 hp uden fit og uden hold til 3NT melder 2NT (invit); 13+ hp melder egen længste nye farve på 5+ kort og ellers 2NT. Efter 2♠ melder også 10–12 hp med 2 spar 2NT, og indmelderen svarer med sin minor.
    - **Efter 3♣–3♠:** 0–10 hp melder billigste 4-farve blandt de tre viste farver, ellers billigste 3-farve (billigste trin, så 4-trin efter 3♠), og som sidste udvej billigste viste farve. 11+ hp melder 4♠/4♥ i bedste 4-4 majorfit (ved lige længde spar), 3NT med hold i den korte farve eller 5♦/5♣ med 4+ kort og to af de tre øverste honnører i minoren.
    - Tolkninger, Frank må rette: "dobbelt hold" er `stop(farve)`; "stærk minorstøtte" er 4+ kort og `toppe >= 2`; 5♦/5♣ kommer efter 3NT.
-4. **Fund, der stadig står:**
+4. **Franks sidste regler (8. december, senere):**
+   - **Efter 3♣–3♠ med 11+ hp** uden majorfit, hold og stærk minorstøtte: billigste viste farve med 3+ kort på 4-trinnet (og som sidste udvej billigste viste farve).
+   - **Efter 2NT (begge minorer)** uden 4-farve i minor: 11–13 hp melder 3♣ (klør mindst lige så lang som ruder) ellers 3♦; 14+ hp melder 3♥ eller 3♠ med hold i den major (holdspørgsmål) og ellers 4♣.
+   - **Indmelderens genmelding efter 2NT-invit** (tre nye situationer, `indmeld_efter_2nt_invit_kl/ru/hj`): højst 10 hp melder den længste af de to viste farver på 3-trinnet (ved lige længde hjerter); 13+ hp, eller 11–12 hp med hold i de to umeldte farver, melder 3NT; 11–12 hp uden hold melder egen 5-farve på 3-trinnet. Tolkninger: minimum læses som højst 10 hp, så 5-5-hænder med 6–7 hp også er dækket; ved 11–12 hp uden hold og uden 5-farve meldes den længste viste farve.
+   - Alle huller i `python3 tools/tjek_brozel.py --huller` er nu 0,0 % på 200.000 hænder.
+5. **Fund, der stadig står:**
    - `forudsaetning: hp >= 10` på relæet udelukker ingen hænder (alle D-hænder har 10+ hp).
    - Forudsætningen på `indmeld_efter_2nt_minor` er svagere end vejen dertil; træneren bruger vejen.
-   - 2NT efter 2♣/2♦/2♥ er nu invit, men indmelderens svar (pas med minimum, udgang eller ny farve med maksimum) er ikke skrevet som regler; tallene mangler.
-   - Huller, målt på 200.000 hænder (`python3 tools/tjek_brozel.py --huller`): efter 2♣–2♠ 0 %; efter 2NT 6,7 % (11–12 hp uden 4-kort i en minor; ingen regel givet); efter 3♣–3♠ 0,7–1,7 % (11+ hp uden majorfit, hold eller stærk minorstøtte). Hullerne kommer ikke i puljen.
-5. **Fordeling af hænderne:** en tredjedel er ægte tilfældige hænder, resten trækkes med jævnt fordelte fordelinger (højst 7 i en farve) og flere hænder på 8–17 hp, så de sjældne trefarvede og tofarvede hænder kommer med. 7 hænder pr. melding plus andel af 100 ekstra, som de øvrige puljer.
-6. **Ordbogen, ⓘ-teksterne og beskrivelserne er Franks tekst.** `beskrivelse` og `viser` i posten og regelfilen er forslag.
+   - 2NT efter 2♣/2♦/2♥ betyder både invit (10–12 hp) og krav (13+ hp uden 5-farve), men indmelderens svar skelner ikke; ved krav passer et afmeldingsbud ikke.
+   - Efter 2♠ er 2NT også relæ med 2 spar og 10–12 hp; indmelderen svarer med sin minor.
+6. **Fordeling af hænderne:** en tredjedel er ægte tilfældige hænder, resten trækkes med jævnt fordelte fordelinger (højst 7 i en farve) og flere hænder på 8–17 hp, så de sjældne trefarvede og tofarvede hænder kommer med. 7 hænder pr. melding plus andel af 100 ekstra, som de øvrige puljer.
+7. **Ordbogen, ⓘ-teksterne og beskrivelserne er Franks tekst.** `beskrivelse` og `viser` i posten og regelfilen er forslag.

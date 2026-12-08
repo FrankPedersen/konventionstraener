@@ -52,11 +52,11 @@ for dårlig in ("hp >=", "bridge >= 3", "hp >= 8 og (spar >= 4", "spar længere 
 # --- Regelfilen ---------------------------------------------------------------------------------------------------
 K = R.laes(os.path.join(ROD, 'dealer', 'regler', 'brozel.yaml'))
 skal(K.titel == 'Brozel (Forsvar mod 1NT)', f'Titlen blev {K.titel!r}')
-skal(len(K.situationer) == 13, f'Regelfilen har {len(K.situationer)} situationer, ikke 13')
+skal(len(K.situationer) == 16, f'Regelfilen har {len(K.situationer)} situationer, ikke 16')
 skal(not K.manglende_mål(), f'Løse naeste-henvisninger: {K.manglende_mål()}')
-skal([K.rolle(s) for s in K.raekkefoelge] == ['Indmelder', 'Svarer', 'Indmelder', 'Svarer', 'Svarer', 'Svarer', 'Svarer',
-                                               'Indmelder', 'Svarer', 'Svarer', 'Svarer', 'Svarer', 'Svarer'],
-     'Rollerne i situationerne blev forkerte')
+ROLLER = ['Indmelder', 'Svarer', 'Indmelder', 'Svarer', 'Svarer', 'Svarer', 'Svarer', 'Indmelder', 'Svarer',
+          'Svarer', 'Svarer', 'Svarer', 'Svarer', 'Indmelder', 'Indmelder', 'Indmelder']
+skal([K.rolle(s) for s in K.raekkefoelge] == ROLLER, 'Rollerne i situationerne blev forkerte')
 
 # --- Puljen -------------------------------------------------------------------------------------------------------
 sti = os.path.join(ROD, 'pools', 'brozel.json')

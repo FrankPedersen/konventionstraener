@@ -147,12 +147,18 @@ situationer:
       # Opsamling (Franks regel 2): 10+ hp uden fit og uden hold til 3NT
       - melding: "2NT"
         betingelse: "hp >= 10 og hp <= 12"
+        naeste: "indmeld_efter_2nt_invit_kl"
+        viser: "Invit uden fit og uden hold til 3NT: 10–12 hp"
+        viser_en: "An invitation without a fit and without a stopper for 3NT: 10–12 HCP"
       - melding: "2♠"
         betingelse: "hp >= 13 og spar >= 5 og ikke (ruder længere end spar)"
       - melding: "3♦"
         betingelse: "hp >= 13 og ruder >= 5 og ruder længere end spar"
       - melding: "2NT"
         betingelse: "hp >= 13"
+        naeste: "indmeld_efter_2nt_invit_kl"
+        viser: "Krav uden fit, uden hold til 3NT og uden 5+ farve: 13+ hp"
+        viser_en: "A forcing bid without a fit, without a stopper for 3NT and without a 5+ card suit: 13+ HCP"
       - melding: "Pas"
         betingelse: "hp <= 9"
 
@@ -175,12 +181,18 @@ situationer:
       # Opsamling (Franks regel 2): 10+ hp uden fit og uden hold til 3NT
       - melding: "2NT"
         betingelse: "hp >= 10 og hp <= 12"
+        naeste: "indmeld_efter_2nt_invit_ru"
+        viser: "Invit uden fit og uden hold til 3NT: 10–12 hp"
+        viser_en: "An invitation without a fit and without a stopper for 3NT: 10–12 HCP"
       - melding: "2♠"
         betingelse: "hp >= 13 og spar >= 5 og ikke (kloer længere end spar)"
       - melding: "3♣"
         betingelse: "hp >= 13 og kloer >= 5 og kloer længere end spar"
       - melding: "2NT"
         betingelse: "hp >= 13"
+        naeste: "indmeld_efter_2nt_invit_ru"
+        viser: "Krav uden fit, uden hold til 3NT og uden 5+ farve: 13+ hp"
+        viser_en: "A forcing bid without a fit, without a stopper for 3NT and without a 5+ card suit: 13+ HCP"
       - melding: "Pas"
         betingelse: "hp <= 9"
 
@@ -205,12 +217,18 @@ situationer:
       # Opsamling (Franks regel 2): 10+ hp uden fit og uden hold til 3NT
       - melding: "2NT"
         betingelse: "hp >= 10 og hp <= 12"
+        naeste: "indmeld_efter_2nt_invit_hj"
+        viser: "Invit uden fit og uden hold til 3NT: 10–12 hp"
+        viser_en: "An invitation without a fit and without a stopper for 3NT: 10–12 HCP"
       - melding: "3♦"
         betingelse: "hp >= 13 og ruder >= 5 og ikke (kloer længere end ruder)"
       - melding: "3♣"
         betingelse: "hp >= 13 og kloer >= 5 og kloer længere end ruder"
       - melding: "2NT"
         betingelse: "hp >= 13"
+        naeste: "indmeld_efter_2nt_invit_hj"
+        viser: "Krav uden fit, uden hold til 3NT og uden 5+ farve: 13+ hp"
+        viser_en: "A forcing bid without a fit, without a stopper for 3NT and without a 5+ card suit: 13+ HCP"
       - melding: "Pas"
         betingelse: "hp <= 9"
 
@@ -279,6 +297,17 @@ situationer:
         betingelse: "hp <= 10 og ruder længere end kloer"
       - melding: "3♣"
         betingelse: "hp <= 10"
+      # Opsamling: uden 4-farve i minor og uden hold i begge majorer
+      - melding: "3♣"
+        betingelse: "hp >= 11 og hp <= 13 og ikke (ruder længere end kloer)"
+      - melding: "3♦"
+        betingelse: "hp >= 11 og hp <= 13 og ruder længere end kloer"
+      - melding: "3♥"
+        betingelse: "hp >= 14 og stop(hjerter)"
+      - melding: "3♠"
+        betingelse: "hp >= 14 og stop(spar)"
+      - melding: "4♣"
+        betingelse: "hp >= 14"
 
   # ---------------------------------------------------------
   # EFTER 3♣ (trefarvet hånd, kort i ♣) – Franks regler
@@ -308,6 +337,15 @@ situationer:
         betingelse: "hp <= 10 og spar >= 3"
       - melding: "3♦"
         betingelse: "hp <= 10"
+      # Opsamling: 11+ hp uden majorfit, hold og stærk minor – billigste viste farve med 3+ kort på 4-trinnet
+      - melding: "4♦"
+        betingelse: "hp >= 11 og ruder >= 3"
+      - melding: "4♥"
+        betingelse: "hp >= 11 og hjerter >= 3"
+      - melding: "4♠"
+        betingelse: "hp >= 11 og spar >= 3"
+      - melding: "4♦"
+        betingelse: "hp >= 11"
 
   # ---------------------------------------------------------
   # EFTER 3♦ (trefarvet hånd, kort i ♦) – Franks regler
@@ -337,6 +375,15 @@ situationer:
         betingelse: "hp <= 10 og kloer >= 3"
       - melding: "3♥"
         betingelse: "hp <= 10"
+      # Opsamling: 11+ hp uden majorfit, hold og stærk minor – billigste viste farve med 3+ kort på 4-trinnet
+      - melding: "4♣"
+        betingelse: "hp >= 11 og kloer >= 3"
+      - melding: "4♥"
+        betingelse: "hp >= 11 og hjerter >= 3"
+      - melding: "4♠"
+        betingelse: "hp >= 11 og spar >= 3"
+      - melding: "4♣"
+        betingelse: "hp >= 11"
 
   # ---------------------------------------------------------
   # EFTER 3♥ (trefarvet hånd, kort i ♥) – Franks regler
@@ -366,6 +413,15 @@ situationer:
         betingelse: "hp <= 10 og ruder >= 3"
       - melding: "3♠"
         betingelse: "hp <= 10"
+      # Opsamling: 11+ hp uden majorfit, hold og stærk minor – billigste viste farve med 3+ kort på 4-trinnet
+      - melding: "4♣"
+        betingelse: "hp >= 11 og kloer >= 3"
+      - melding: "4♦"
+        betingelse: "hp >= 11 og ruder >= 3"
+      - melding: "4♠"
+        betingelse: "hp >= 11 og spar >= 3"
+      - melding: "4♣"
+        betingelse: "hp >= 11"
 
   # ---------------------------------------------------------
   # EFTER 3♠ (trefarvet hånd, kort i ♠) – Franks regler
@@ -395,3 +451,75 @@ situationer:
         betingelse: "hp <= 10 og hjerter >= 3"
       - melding: "4♣"
         betingelse: "hp <= 10"
+      # Opsamling: 11+ hp uden majorfit, hold og stærk minor – billigste viste farve med 3+ kort på 4-trinnet
+      - melding: "4♣"
+        betingelse: "hp >= 11 og kloer >= 3"
+      - melding: "4♦"
+        betingelse: "hp >= 11 og ruder >= 3"
+      - melding: "4♥"
+        betingelse: "hp >= 11 og hjerter >= 3"
+      - melding: "4♣"
+        betingelse: "hp >= 11"
+
+  # ---------------------------------------------------------
+  # INDMELDERENS GENMELDING EFTER MAKKERS 2NT-INVIT (Franks regler)
+  # ---------------------------------------------------------
+  - id: indmeld_efter_2nt_invit_kl
+    forloeb: "1NT - 2♣ - Pas - 2NT - Pas - ?"
+    regler:
+      # Minimum (8–10 hp; 5-5 hænder kan have fra 6): længste farve på 3-trinnet
+      - melding: "3♣"
+        betingelse: "hp <= 10 og kloer længere end hjerter"
+      - melding: "3♥"
+        betingelse: "hp <= 10 og ikke (kloer længere end hjerter)"
+      # Maksimum (11–15 hp): 3NT med 13+ hp eller hold i de umeldte farver, ellers egen 5-farve på 3-trinnet
+      - melding: "3NT"
+        betingelse: "hp >= 13 eller (hp >= 11 og stop(ruder) og stop(spar))"
+      - melding: "3♣"
+        betingelse: "hp >= 11 og kloer >= 5 og kloer længere end hjerter"
+      - melding: "3♥"
+        betingelse: "hp >= 11 og hjerter >= 5 og ikke (kloer længere end hjerter)"
+      - melding: "3♣"
+        betingelse: "hp >= 11 og kloer længere end hjerter"
+      - melding: "3♥"
+        betingelse: "hp >= 11"
+
+  - id: indmeld_efter_2nt_invit_ru
+    forloeb: "1NT - 2♦ - Pas - 2NT - Pas - ?"
+    regler:
+      # Minimum (8–10 hp; 5-5 hænder kan have fra 6): længste farve på 3-trinnet
+      - melding: "3♦"
+        betingelse: "hp <= 10 og ruder længere end hjerter"
+      - melding: "3♥"
+        betingelse: "hp <= 10 og ikke (ruder længere end hjerter)"
+      # Maksimum (11–15 hp): 3NT med 13+ hp eller hold i de umeldte farver, ellers egen 5-farve på 3-trinnet
+      - melding: "3NT"
+        betingelse: "hp >= 13 eller (hp >= 11 og stop(kloer) og stop(spar))"
+      - melding: "3♦"
+        betingelse: "hp >= 11 og ruder >= 5 og ruder længere end hjerter"
+      - melding: "3♥"
+        betingelse: "hp >= 11 og hjerter >= 5 og ikke (ruder længere end hjerter)"
+      - melding: "3♦"
+        betingelse: "hp >= 11 og ruder længere end hjerter"
+      - melding: "3♥"
+        betingelse: "hp >= 11"
+
+  - id: indmeld_efter_2nt_invit_hj
+    forloeb: "1NT - 2♥ - Pas - 2NT - Pas - ?"
+    regler:
+      # Minimum (8–10 hp; 5-5 hænder kan have fra 6): længste farve på 3-trinnet
+      - melding: "3♥"
+        betingelse: "hp <= 10 og ikke (spar længere end hjerter)"
+      - melding: "3♠"
+        betingelse: "hp <= 10 og spar længere end hjerter"
+      # Maksimum (11–15 hp): 3NT med 13+ hp eller hold i de umeldte farver, ellers egen 5-farve på 3-trinnet
+      - melding: "3NT"
+        betingelse: "hp >= 13 eller (hp >= 11 og stop(ruder) og stop(kloer))"
+      - melding: "3♥"
+        betingelse: "hp >= 11 og hjerter >= 5 og ikke (spar længere end hjerter)"
+      - melding: "3♠"
+        betingelse: "hp >= 11 og spar >= 5 og spar længere end hjerter"
+      - melding: "3♥"
+        betingelse: "hp >= 11 og ikke (spar længere end hjerter)"
+      - melding: "3♠"
+        betingelse: "hp >= 11"

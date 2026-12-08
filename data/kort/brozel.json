@@ -575,6 +575,24 @@
      "noegle": "gron",
      "styrke": "højst 10 hp",
      "viser": "Din bedste minor; ruder kun, når den er længere end klør"
+    },
+    {
+     "bud": "3♣ / 3♦",
+     "noegle": "gron",
+     "styrke": "11–13 hp",
+     "viser": "Uden 4-farve i minor og uden hold i begge majorer: billigste præference (klør, når klør er mindst lige så lang som ruder)"
+    },
+    {
+     "bud": "3♥ / 3♠",
+     "noegle": "bla",
+     "styrke": "14+ hp",
+     "viser": "Holdspørgsmål mod 3NT: hold i den major, du melder"
+    },
+    {
+     "bud": "4♣",
+     "noegle": "gron",
+     "styrke": "14+ hp",
+     "viser": "Uden 4-farve i minor og uden hold i majorerne: billigste minor"
     }
    ]
   },
@@ -622,6 +640,12 @@
      "noegle": "gra",
      "styrke": "0–10 hp",
      "viser": "Billigste 4-farve blandt de tre viste farver (afmelding); uden 4-farve billigste 3-farve"
+    },
+    {
+     "bud": "4♦ / 4♥ / 4♠",
+     "noegle": "gra",
+     "styrke": "11+ hp",
+     "viser": "Billigste viste farve med 3+ kort på 4-trinnet (opsamling uden majorfit, hold og stærk minorstøtte)"
     }
    ]
   },
@@ -669,6 +693,12 @@
      "noegle": "gra",
      "styrke": "0–10 hp",
      "viser": "Billigste 4-farve blandt de tre viste farver (afmelding); uden 4-farve billigste 3-farve"
+    },
+    {
+     "bud": "4♣ / 4♥ / 4♠",
+     "noegle": "gra",
+     "styrke": "11+ hp",
+     "viser": "Billigste viste farve med 3+ kort på 4-trinnet (opsamling uden majorfit, hold og stærk minorstøtte)"
     }
    ]
   },
@@ -716,6 +746,12 @@
      "noegle": "gra",
      "styrke": "0–10 hp",
      "viser": "Billigste 4-farve blandt de tre viste farver (afmelding); uden 4-farve billigste 3-farve"
+    },
+    {
+     "bud": "4♣ / 4♦ / 4♠",
+     "noegle": "gra",
+     "styrke": "11+ hp",
+     "viser": "Billigste viste farve med 3+ kort på 4-trinnet (opsamling uden majorfit, hold og stærk minorstøtte)"
     }
    ]
   },
@@ -763,6 +799,159 @@
      "noegle": "gra",
      "styrke": "0–10 hp",
      "viser": "Billigste 4-farve blandt de tre viste farver (afmelding); uden 4-farve billigste 3-farve"
+    },
+    {
+     "bud": "4♣ / 4♦ / 4♥",
+     "noegle": "gra",
+     "styrke": "11+ hp",
+     "viser": "Billigste viste farve med 3+ kort på 4-trinnet (opsamling uden majorfit, hold og stærk minorstøtte)"
+    }
+   ]
+  },
+  {
+   "titel": "Indmelderen efter 2♣ – 2NT",
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "3",
+     "noegle": "gra",
+     "styrke": "8–10 hp",
+     "viser": "Din længste af de to viste farver (ved lige længde hjerter)"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "styrke": "11–12 hp med hold i begge, ellers 13+ hp",
+     "viser": "Hold i ruder og spar, eller uden hold"
+    },
+    {
+     "bud": "3 i din 5-farve",
+     "noegle": "gron",
+     "styrke": "11–12 hp",
+     "viser": "Din 5-farve på 3-trinnet, når du ikke har hold"
+    }
+   ]
+  },
+  {
+   "titel": "Indmelderen efter 2♦ – 2NT",
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Dig",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "3",
+     "noegle": "gra",
+     "styrke": "8–10 hp",
+     "viser": "Din længste af de to viste farver (ved lige længde hjerter)"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "styrke": "11–12 hp med hold i begge, ellers 13+ hp",
+     "viser": "Hold i klør og spar, eller uden hold"
+    },
+    {
+     "bud": "3 i din 5-farve",
+     "noegle": "gron",
+     "styrke": "11–12 hp",
+     "viser": "Din 5-farve på 3-trinnet, når du ikke har hold"
+    }
+   ]
+  },
+  {
+   "titel": "Indmelderen efter 2♥ – 2NT",
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Dig",
+     "2♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "3",
+     "noegle": "gra",
+     "styrke": "8–10 hp",
+     "viser": "Din længste af de to viste farver (ved lige længde hjerter)"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "styrke": "11–12 hp med hold i begge, ellers 13+ hp",
+     "viser": "Hold i ruder og klør, eller uden hold"
+    },
+    {
+     "bud": "3 i din 5-farve",
+     "noegle": "gron",
+     "styrke": "11–12 hp",
+     "viser": "Din 5-farve på 3-trinnet, når du ikke har hold"
     }
    ]
   }
@@ -777,10 +966,10 @@
  ],
  "aabne": [
   "2NT efter 2♠ er et relæ for minoren, også med 2 spar og 10–12 hp. Hvad gør indmelderen med 5 spar og to svage minorer?",
+  "2NT efter 2♣, 2♦ og 2♥ er både invit (10–12 hp) og krav (13+ hp uden 5-farve); indmelderens svar skelner ikke mellem dem.",
   "3NT efter 3♣–3♠ kræver dobbelt hold i den korte farve; hvor stærkt holdet skal være, er ikke fastlagt.",
   "5♣/5♦ efter 3♣–3♠ kræver stærk støtte i minoren uden hold; hvad der tæller som stærk (her: 4+ kort med to af de tre øverste honnører), er ikke fastlagt.",
-  "Efter 3♣–3♠ med 11+ hp uden majorfit, uden hold og uden stærk minorstøtte findes ingen regel.",
-  "2NT efter 2♣, 2♦ og 2♥ med 10–12 hp (invit): hvad indmelderen svarer, er ikke fastlagt."
+  "Indmelderens 3NT efter 2NT-invit med 11–12 hp kræver hold i begge umeldte farver; med 13+ hp meldes 3NT uden hold."
  ],
  "relaterede": [],
  "traener": {
@@ -802,23 +991,24 @@
    "haand": {
     "S": [
      14,
-     12,
+     13,
      10,
-     9,
-     7,
-     4,
      2
     ],
     "H": [
-     14,
-     12
+     13,
+     12,
+     6
     ],
-    "D": [],
-    "C": [
+    "D": [
      14,
+     9
+    ],
+    "C": [
      10,
      9,
-     2
+     7,
+     3
     ]
    },
    "svar": "X",
@@ -839,27 +1029,27 @@
     "S": [
      12,
      9,
+     5,
      4,
      2
     ],
     "H": [
      14,
      12,
-     8,
-     7,
-     3
+     11,
+     9,
+     5
     ],
     "D": [
-     8,
-     6
+     9,
+     8
     ],
     "C": [
-     10,
-     6
+     3
     ]
    },
    "svar": "2♥",
-   "forklaring": "8 hp: 2♥ – hjerter og spar."
+   "forklaring": "9 hp: 2♥ – hjerter og spar."
   },
   {
    "auction": [
@@ -874,28 +1064,28 @@
    ],
    "haand": {
     "S": [
-     13,
-     9,
-     6,
-     2
+     14,
+     8,
+     4,
+     3
     ],
     "H": [
-     14,
-     10,
-     7,
-     2
-    ],
-    "D": [
-     13,
      12,
      11,
-     6,
-     5
+     10,
+     9
+    ],
+    "D": [
+     14,
+     13,
+     9,
+     8,
+     6
     ],
     "C": []
    },
    "svar": "3♣",
-   "forklaring": "13 hp: 3♣ – højst ét klør og 4+ i de tre andre farver."
+   "forklaring": "14 hp: 3♣ – højst ét klør og 4+ i de tre andre farver."
   },
   {
    "auction": [
@@ -919,28 +1109,27 @@
    "haand": {
     "S": [
      14,
-     13,
-     12,
-     11,
-     10,
+     9,
+     8,
      6,
      3
     ],
-    "H": [
-     11,
-     5,
-     3
-    ],
+    "H": [],
     "D": [
-     7
+     11,
+     7,
+     5
     ],
     "C": [
+     14,
      11,
-     5
+     8,
+     5,
+     4
     ]
    },
    "svar": "3♠",
-   "forklaring": "12 hp: 3♠ – 3+ spar, længere end hjerter, 10–12 hp."
+   "forklaring": "10 hp: 3♠ – 3+ spar, længere end hjerter, 10–12 hp."
   },
   {
    "auction": [
@@ -963,29 +1152,74 @@
    ],
    "haand": {
     "S": [
-     14,
-     12,
-     10,
-     7,
-     5
+     11
     ],
     "H": [
-     13
+     13,
+     10,
+     6,
+     5,
+     4
     ],
     "D": [
-     11,
-     10,
-     9,
-     6,
+     12,
+     8,
+     7,
      4,
      3
+    ],
+    "C": [
+     13,
+     9
+    ]
+   },
+   "svar": "3♦",
+   "forklaring": "9 hp: 3♦ – billigste 4-farve blandt de viste farver."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     7,
+     6,
+     4
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     9,
+     7,
+     4,
+     2
+    ],
+    "D": [
+     6
     ],
     "C": [
      6
     ]
    },
-   "svar": "3♦",
-   "forklaring": "10 hp: 3♦ – billigste 4-farve blandt de viste farver."
+   "svar": "3♣",
+   "forklaring": "11 hp: 3♣ – billigste præference uden 4-farve i minor."
   }
  ]
 }
