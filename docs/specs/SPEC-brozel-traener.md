@@ -17,22 +17,25 @@ En træner for **Brozel (forsvar mod 1NT)**, bygget af Franks egen regelfil. Til
 | `tools/tjek_brozel.py` (ny) | accepttest: `python3 tools/tjek_brozel.py` (`--huller` skriver hullerne) |
 | `traener.html`, `dealer/core.py`, andre konventioner | uændret |
 
-Ikke med: konventionskort `data/kort/brozel.json` (så der er heller ingen ⓘ og ingen `viden`-henvisning endnu; kort godkendes af Frank for sig), de fire opfølgninger efter 3♣/3♦/3♥/3♠ (de findes ikke i regelfilen, se Afklaret 3).
+Med efter Franks svar 8. december: konventionskortet `data/kort/brozel.json` (på kortsiden og som ⓘ ved træneren; kortene er kun på dansk, som alle kort i repoet) og de fire opfølgninger efter 3♣/3♦/3♥/3♠. Tallene i `tools/tjek_viden_320.mjs` (59 kort) er rettet; `tools/tjek_crowhurst_390.mjs` kørte uændret.
 
 ## Situationerne
 
-De ni situationer i regelfilen er alle med. Rollen følger meldeforløbet: "Indmelder" er hånden, der melder over 1NT (også senere i forløbet, fx efter makkers relæ), "Svarer" er makkers hånd efter indmeldingen. En Indmelder-hånd kommer kun i en senere situation, hvis den også ville have valgt meldingerne, der fører dertil (fx 1NT-D-Pas-2♣-Pas-? kun for hænder, der giver D i første omgang). Hænder `uden_for`, og hænder uden en passende regel (huller), kommer ikke i puljen. Dobl hedder `X` i træneren som i Multiforsvar.
+De tretten situationer i regelfilen er alle med. Rollen følger meldeforløbet: "Indmelder" er hånden, der melder over 1NT (også senere i forløbet, fx efter makkers relæ), "Svarer" er makkers hånd efter indmeldingen. En Indmelder-hånd kommer kun i en senere situation, hvis den også ville have valgt meldingerne, der fører dertil (fx 1NT-D-Pas-2♣-Pas-? kun for hænder, der giver D i første omgang). Hænder `uden_for`, og hænder uden en passende regel (huller), kommer ikke i puljen. Dobl hedder `X` i træneren som i Multiforsvar.
 
 ## Afklaret
 
 1. **Formatet:** Franks tekst er læst ordret. "og" binder stærkere end "eller"; "enten" er et fyldeord foran en parentes; "længere end" er strengt længere; `toppe(farve)` tæller E, K og D; `stop(farve)` er E, K+1, D+2 eller B+3 (som i Mine konventioner); `jævn` er 4-3-3-3, 4-4-3-2 eller 5-3-3-2.
 2. **Tilføjelse:** `viser`/`viser_en` er skrevet af agenten ud fra Franks kommentarer i filen og må rettes af Frank. Uden `viser` forklarer træneren med selve betingelsen.
-3. **Fund i reglerne** (til Franks stillingtagen; træneren er ikke ændret efter dem):
-   - **Løse ender:** 3♣, 3♦, 3♥ og 3♠ har `naeste` til `advancer_efter_3kl`, `_3ru`, `_3hj` og `_3sp`, som ikke står i filen. De fire indmeldinger trænes, makkers svar på dem gør ikke.
-   - **D bruges til to ting:** 16+ hp i enhver fordeling og 10–15 hp med en god 6+ farve. Makkers pas ved 11+ hp og jævn (`advancer_efter_dobl`) er et strafpas, som er rimeligt over en 16+ hånd, men kan blive tyndt, hvis dobleren i virkeligheden har en 10–15 hp enfarvet hånd.
-   - **Forudsætningen `hp >= 10` på 2♣-relæet** udelukker ingen hænder: alle D-hænder har mindst 10 hp. Den er harmløs, men overflødig.
-   - **`forudsaetning` på `indmeld_efter_2nt_minor`** (`hp 6–15 og spar >= 4`) er svagere end vejen dertil: en hånd med spar og hjerter melder 2♥ før 2♠ og kan ikke nå dertil. Træneren bruger vejen (hånden skal give 2♠), ikke forudsætningen alene.
-   - **Huller hos makker (svarer)**, målt på 200.000 tilfældige hænder (`python3 tools/tjek_brozel.py --huller`): efter 2♣ 3,9 % (fx 4-2-5-2 med 10–12 hp og to hjerter), efter 2♦ 3,9 %, efter 2♥ 1,6 %, efter 2♠ 9,1 % (hyppigst 2-4-4-3 med 10–11 hp: `3♠` kræver 3 spar, `2NT` højst 1 spar, `Pas` højst 9 hp) og efter 2NT 6,7 % (hyppigst 11–12 hp uden 4-kort i en minor). Hullerne kommer ikke i puljen. Indmelderens egne situationer har ingen huller.
-   - Pas i første situation dækker også 10–15 hp med en 6-farve uden to af de tre øverste honnører, ikke kun de dårlige 6-farver med 8–9 hp, som kommentaren siger.
-4. **Fordeling af hænderne:** en tredjedel er ægte tilfældige hænder, resten trækkes med jævnt fordelte fordelinger (højst 7 i en farve) og flere hænder på 8–17 hp, så de sjældne trefarvede og tofarvede hænder kommer med. 7 hænder pr. melding plus andel af 100 ekstra, som de øvrige puljer.
-5. **Ordbogen, ⓘ-teksterne og beskrivelserne er Franks tekst.** `beskrivelse` og `viser` i posten og regelfilen er forslag.
+3. **Franks regler 8. december** (hans seneste besked afløser den forrige, hvor de er uenige):
+   - **Strafpas efter D:** `hp >= 13 og jævn` (før 11+). Med 11–12 hp jævn melder makker relæet 2♣.
+   - **Opsamling hos makker efter 2♣, 2♦, 2♥ og 2♠:** 10–12 hp uden fit og uden hold til 3NT melder 2NT (invit); 13+ hp melder egen længste nye farve på 5+ kort og ellers 2NT. Efter 2♠ melder også 10–12 hp med 2 spar 2NT, og indmelderen svarer med sin minor.
+   - **Efter 3♣–3♠:** 0–10 hp melder billigste 4-farve blandt de tre viste farver, ellers billigste 3-farve (billigste trin, så 4-trin efter 3♠), og som sidste udvej billigste viste farve. 11+ hp melder 4♠/4♥ i bedste 4-4 majorfit (ved lige længde spar), 3NT med hold i den korte farve eller 5♦/5♣ med 4+ kort og to af de tre øverste honnører i minoren.
+   - Tolkninger, Frank må rette: "dobbelt hold" er `stop(farve)`; "stærk minorstøtte" er 4+ kort og `toppe >= 2`; 5♦/5♣ kommer efter 3NT.
+4. **Fund, der stadig står:**
+   - `forudsaetning: hp >= 10` på relæet udelukker ingen hænder (alle D-hænder har 10+ hp).
+   - Forudsætningen på `indmeld_efter_2nt_minor` er svagere end vejen dertil; træneren bruger vejen.
+   - 2NT efter 2♣/2♦/2♥ er nu invit, men indmelderens svar (pas med minimum, udgang eller ny farve med maksimum) er ikke skrevet som regler; tallene mangler.
+   - Huller, målt på 200.000 hænder (`python3 tools/tjek_brozel.py --huller`): efter 2♣–2♠ 0 %; efter 2NT 6,7 % (11–12 hp uden 4-kort i en minor; ingen regel givet); efter 3♣–3♠ 0,7–1,7 % (11+ hp uden majorfit, hold eller stærk minorstøtte). Hullerne kommer ikke i puljen.
+5. **Fordeling af hænderne:** en tredjedel er ægte tilfældige hænder, resten trækkes med jævnt fordelte fordelinger (højst 7 i en farve) og flere hænder på 8–17 hp, så de sjældne trefarvede og tofarvede hænder kommer med. 7 hænder pr. melding plus andel af 100 ekstra, som de øvrige puljer.
+6. **Ordbogen, ⓘ-teksterne og beskrivelserne er Franks tekst.** `beskrivelse` og `viser` i posten og regelfilen er forslag.

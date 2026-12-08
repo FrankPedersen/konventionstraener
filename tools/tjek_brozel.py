@@ -52,12 +52,11 @@ for dårlig in ("hp >=", "bridge >= 3", "hp >= 8 og (spar >= 4", "spar længere 
 # --- Regelfilen ---------------------------------------------------------------------------------------------------
 K = R.laes(os.path.join(ROD, 'dealer', 'regler', 'brozel.yaml'))
 skal(K.titel == 'Brozel (Forsvar mod 1NT)', f'Titlen blev {K.titel!r}')
-skal(len(K.situationer) == 9, f'Regelfilen har {len(K.situationer)} situationer, ikke 9')
-# Kendt løs ende (SPEC, Afklaret 3): de fire trefarvede indmeldinger henviser til situationer, filen ikke har
-KENDT = {('indmeld_1nt', m, f'advancer_efter_{n}') for m, n in (('3♣', '3kl'), ('3♦', '3ru'), ('3♥', '3hj'), ('3♠', '3sp'))}
-skal(set(K.manglende_mål()) == KENDT, f'Løse naeste-henvisninger: {K.manglende_mål()}')
+skal(len(K.situationer) == 13, f'Regelfilen har {len(K.situationer)} situationer, ikke 13')
+skal(not K.manglende_mål(), f'Løse naeste-henvisninger: {K.manglende_mål()}')
 skal([K.rolle(s) for s in K.raekkefoelge] == ['Indmelder', 'Svarer', 'Indmelder', 'Svarer', 'Svarer', 'Svarer', 'Svarer',
-                                               'Indmelder', 'Svarer'], 'Rollerne i situationerne blev forkerte')
+                                               'Indmelder', 'Svarer', 'Svarer', 'Svarer', 'Svarer', 'Svarer'],
+     'Rollerne i situationerne blev forkerte')
 
 # --- Puljen -------------------------------------------------------------------------------------------------------
 sti = os.path.join(ROD, 'pools', 'brozel.json')
