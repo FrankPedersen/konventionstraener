@@ -366,7 +366,7 @@ try {
       const s = await fane(bredde);
       await s.gå(`${nu.url}${KORT}?lang=${lang}`);
       const ider = await s.kortKlar();
-      tjek(ider.length === 63, `Konventionskortet ved ${bredde} px på ${lang}: alle kort er med`, String(ider.length));
+      tjek(ider.length === 64, `Konventionskortet ved ${bredde} px på ${lang}: alle kort er med`, String(ider.length));
       for (const id of ider) {
         for (const visning of ['fuld', 'kompakt', 'skabelon']) {
           if (visning === 'skabelon' && id !== ider[0]) continue;
