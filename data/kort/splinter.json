@@ -1,0 +1,655 @@
+{
+  "skabelon": "konvention/2",
+  "type": "melding",
+  "id": "splinter",
+  "navn": "Splinter",
+  "undertitel": "Korthedsspring med majorstøtte: udgangskrav og en korthed, så åbner kan vurdere slem",
+  "kilde": "Specifikation af Splinter-meldinger (korthedsspring med majorstøtte), rettet efter gennemgang 9. december 2026",
+  "kategori": "svar",
+  "noegle": "gul",
+  "alert": "Splinter: korthed og 4+ støtte, udgangskrav",
+  "formaal": "Vise udgangsstyrke, 4+ støtte til makkers major og en korthed i den sprungne farve, så åbner kan afgøre, om parrets honnører passer til slem.",
+  "forveksles": [
+    "Jacoby 2NT / Stenberg",
+    "Bergen"
+  ],
+  "situation": {
+    "auction": [
+      [
+        "Makker",
+        "1♥"
+      ],
+      [
+        "Modstander",
+        "Pas"
+      ],
+      [
+        "Dig",
+        "3♠"
+      ],
+      [
+        "Modstander",
+        "Pas"
+      ],
+      [
+        "Makker",
+        "?"
+      ]
+    ],
+    "tekst": "Svarer springer to trin over det laveste bud i en ny farve efter 1♥ eller 1♠. Springet viser en korthed, ikke en naturlig farve.",
+    "gaelderFor": "1♥ – 3♠, 4♣, 4♦ og 1♠ – 4♣, 4♦, 4♥ i uforstyrret meldeforløb, og åbners genmelding"
+  },
+  "kortfortalt": "Svarer har 11–14 hp (14+ støttepoint), 4+ støtte og renonce eller singleton i den sprungne farve. Åbner afmelder i udgang med minimum eller spildte honnører i den korte farve og forsøger slem med cuebid eller 4NT (RKCB), når der er kontrol og intet spild.",
+  "meldinger": [
+    {
+      "gruppe": "Svarers splinter (11–14 hp, 14+ støttepoint, 4+ støtte, renonce eller singleton i den sprungne farve)"
+    },
+    {
+      "bud": "3♠ / 4♣ / 4♦ over 1♥",
+      "noegle": "gul",
+      "styrke": "11–14 hp (14+ støttepoint)",
+      "viser": "4+ hjerter og højst 1 kort i den sprungne farve; udgangskrav",
+      "krav": "Udgang"
+    },
+    {
+      "bud": "4♣ / 4♦ / 4♥ over 1♠",
+      "noegle": "gul",
+      "styrke": "11–14 hp (14+ støttepoint)",
+      "viser": "4+ spar og højst 1 kort i den sprungne farve; udgangskrav",
+      "krav": "Udgang"
+    },
+    {
+      "gruppe": "Åbners genmelding"
+    },
+    {
+      "bud": "4♥ / 4♠ (åbningsfarven)",
+      "noegle": "gul",
+      "styrke": "11–13 hp, eller under 17 hp med spild",
+      "viser": "Afmelding i udgang: minimum, eller spildte honnører (konge, dame eller knægt uden es) i den korte farve"
+    },
+    {
+      "bud": "Cuebid under udgang",
+      "noegle": "gul",
+      "styrke": "14+ hp",
+      "viser": "Kontrol (es, konge, singleton eller renonce) i cuebid-farven; under 17 hp uden spildte honnører i den korte farve"
+    },
+    {
+      "bud": "4NT",
+      "noegle": "gul",
+      "styrke": "14+ hp",
+      "viser": "RKCB (nøglekortsspørgsmål), når ingen billigere sidefarve har kontrol eller der ikke er plads til et cuebid under udgang"
+    },
+    {
+      "gruppe": "Hænder, som ikke er en splinter"
+    },
+    {
+      "bud": "2NT",
+      "noegle": "gra",
+      "viser": "15+ hp med 4+ støtte, eller 13+ hp med 4+ støtte uden korthed (Jacoby/Stenberg)"
+    },
+    {
+      "bud": "4♥ / 4♠ (åbningsfarven)",
+      "noegle": "rosa",
+      "viser": "6–10 hp og 5+ støtte; spærrende"
+    },
+    {
+      "bud": "3-trinnet (Bergen)",
+      "noegle": "gra",
+      "viser": "7–11 hp og 4-korts støtte; invit"
+    }
+  ],
+  "fortsaettelser": [
+    {
+      "titel": "Åbner efter 1♥ – 3♠: 4♥ afmelder, 4♣, 4♦ cuebidder, 4NT er RKCB",
+      "auction": [
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "3♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "4♥",
+          "noegle": "gul",
+          "viser": "Afmelding i udgang: minimum (11–13 hp), eller under 17 hp med spildte honnører (konge, dame eller knægt uden es) i den korte farve"
+        },
+        {
+          "bud": "4♣",
+          "noegle": "gul",
+          "viser": "14+ hp og kontrol i klør; under 17 hp uden spildte honnører i spar (es, konge, singleton eller renonce); slemforsøg"
+        },
+        {
+          "bud": "4♦",
+          "noegle": "gul",
+          "viser": "14+ hp og kontrol i ruder; under 17 hp uden spildte honnører i spar (es, konge, singleton eller renonce); slemforsøg"
+        },
+        {
+          "bud": "4NT",
+          "noegle": "gul",
+          "viser": "14+ hp; under 17 hp uden spildte honnører i spar; ingen billigere sidefarve at cuebidde; slemforsøg"
+        }
+      ]
+    },
+    {
+      "titel": "Åbner efter 1♥ – 4♣: 4♥ afmelder, 4♦ cuebidder, 4NT er RKCB",
+      "auction": [
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "4♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "4♥",
+          "noegle": "gul",
+          "viser": "Afmelding i udgang: minimum (11–13 hp), eller under 17 hp med spildte honnører (konge, dame eller knægt uden es) i den korte farve"
+        },
+        {
+          "bud": "4♦",
+          "noegle": "gul",
+          "viser": "14+ hp og kontrol i ruder; under 17 hp uden spildte honnører i klør (es, konge, singleton eller renonce); slemforsøg"
+        },
+        {
+          "bud": "4NT",
+          "noegle": "gul",
+          "viser": "14+ hp; under 17 hp uden spildte honnører i klør; ingen billigere sidefarve at cuebidde; slemforsøg"
+        }
+      ]
+    },
+    {
+      "titel": "Åbner efter 1♥ – 4♦: 4♥ afmelder, 4NT er RKCB",
+      "auction": [
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "4♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "4♥",
+          "noegle": "gul",
+          "viser": "Afmelding i udgang: minimum (11–13 hp), eller under 17 hp med spildte honnører (konge, dame eller knægt uden es) i den korte farve"
+        },
+        {
+          "bud": "4NT",
+          "noegle": "gul",
+          "viser": "14+ hp; under 17 hp uden spildte honnører i ruder; ingen billigere sidefarve at cuebidde; slemforsøg"
+        }
+      ]
+    },
+    {
+      "titel": "Åbner efter 1♠ – 4♣: 4♠ afmelder, 4♦, 4♥ cuebidder, 4NT er RKCB",
+      "auction": [
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "4♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "4♠",
+          "noegle": "gul",
+          "viser": "Afmelding i udgang: minimum (11–13 hp), eller under 17 hp med spildte honnører (konge, dame eller knægt uden es) i den korte farve"
+        },
+        {
+          "bud": "4♦",
+          "noegle": "gul",
+          "viser": "14+ hp og kontrol i ruder; under 17 hp uden spildte honnører i klør (es, konge, singleton eller renonce); slemforsøg"
+        },
+        {
+          "bud": "4♥",
+          "noegle": "gul",
+          "viser": "14+ hp og kontrol i hjerter; under 17 hp uden spildte honnører i klør (es, konge, singleton eller renonce); slemforsøg"
+        },
+        {
+          "bud": "4NT",
+          "noegle": "gul",
+          "viser": "14+ hp; under 17 hp uden spildte honnører i klør; ingen billigere sidefarve at cuebidde; slemforsøg"
+        }
+      ]
+    },
+    {
+      "titel": "Åbner efter 1♠ – 4♦: 4♠ afmelder, 4♥ cuebidder, 4NT er RKCB",
+      "auction": [
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "4♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "4♠",
+          "noegle": "gul",
+          "viser": "Afmelding i udgang: minimum (11–13 hp), eller under 17 hp med spildte honnører (konge, dame eller knægt uden es) i den korte farve"
+        },
+        {
+          "bud": "4♥",
+          "noegle": "gul",
+          "viser": "14+ hp og kontrol i hjerter; under 17 hp uden spildte honnører i ruder (es, konge, singleton eller renonce); slemforsøg"
+        },
+        {
+          "bud": "4NT",
+          "noegle": "gul",
+          "viser": "14+ hp; under 17 hp uden spildte honnører i ruder; ingen billigere sidefarve at cuebidde; slemforsøg"
+        }
+      ]
+    },
+    {
+      "titel": "Åbner efter 1♠ – 4♥: 4♠ afmelder, 4NT er RKCB",
+      "auction": [
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "4♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "4♠",
+          "noegle": "gul",
+          "viser": "Afmelding i udgang: minimum (11–13 hp), eller under 17 hp med spildte honnører (konge, dame eller knægt uden es) i den korte farve"
+        },
+        {
+          "bud": "4NT",
+          "noegle": "gul",
+          "viser": "14+ hp; under 17 hp uden spildte honnører i hjerter; ingen billigere sidefarve at cuebidde; slemforsøg"
+        }
+      ]
+    }
+  ],
+  "indmelding": [],
+  "eksempler": [
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          13
+        ],
+        "H": [
+          12,
+          11,
+          9,
+          7
+        ],
+        "D": [
+          11,
+          7,
+          6,
+          4,
+          2
+        ],
+        "C": [
+          14,
+          11,
+          9
+        ]
+      },
+      "svar": "3♠",
+      "forklaring": "12 hp (15 støttepoint) og fordelingen 1-4-5-3: 3♠. Meldingen viser: Splinter: 4+ hjerter, 11–14 hp (14+ støttepoint) og højst 1 kort i spar (renonce eller singleton); udgangskrav."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          12,
+          11,
+          10,
+          8,
+          7,
+          3
+        ],
+        "H": [],
+        "D": [
+          14,
+          13,
+          10,
+          7,
+          6
+        ],
+        "C": [
+          11,
+          10
+        ]
+      },
+      "svar": "4♥",
+      "forklaring": "11 hp (17 støttepoint) og fordelingen 6-0-5-2: 4♥. Meldingen viser: Splinter: 4+ spar, 11–14 hp (14+ støttepoint) og højst 1 kort i hjerter (renonce eller singleton); udgangskrav."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "3♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          13,
+          11,
+          10,
+          6,
+          3,
+          2
+        ],
+        "H": [
+          13,
+          10,
+          6,
+          5,
+          2
+        ],
+        "D": [],
+        "C": [
+          6
+        ]
+      },
+      "svar": "4♥",
+      "forklaring": "11 hp og fordelingen 7-5-0-1: 4♥. Meldingen viser: Afmelding i udgang: minimum (11–13 hp)."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "3♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          13,
+          12,
+          11,
+          6
+        ],
+        "H": [
+          12,
+          10,
+          7,
+          5,
+          3
+        ],
+        "D": [
+          14,
+          6
+        ],
+        "C": [
+          12,
+          3
+        ]
+      },
+      "svar": "4♥",
+      "forklaring": "14 hp og fordelingen 4-5-2-2: 4♥. Meldingen viser: Afmelding i udgang: under 17 hp og spildte honnører (konge, dame eller knægt uden es) i spar."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "3♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [],
+        "H": [
+          14,
+          13,
+          12,
+          11,
+          8,
+          2
+        ],
+        "D": [],
+        "C": [
+          13,
+          12,
+          9,
+          8,
+          6,
+          5,
+          4
+        ]
+      },
+      "svar": "4♣",
+      "forklaring": "15 hp og fordelingen 0-6-0-7: 4♣. Meldingen viser: Cuebid: 14+ hp og kontrol i klør; under 17 hp uden spildte honnører i spar (es, konge, singleton eller renonce); slemforsøg."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "3♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          4
+        ],
+        "H": [
+          14,
+          13,
+          12,
+          10,
+          6,
+          4
+        ],
+        "D": [
+          12,
+          4
+        ],
+        "C": [
+          9,
+          7,
+          6
+        ]
+      },
+      "svar": "4NT",
+      "forklaring": "15 hp og fordelingen 2-6-2-3: 4NT. Meldingen viser: 4NT (RKCB): 14+ hp; under 17 hp uden spildte honnører i spar; ingen billigere sidefarve at cuebidde; slemforsøg."
+    }
+  ],
+  "faldgruber": [
+    "Splinter lover 4+ støtte og en renonce eller singleton i den sprungne farve; en doubleton er ingen splinter.",
+    "4♥ efter 1♠ er en splinter (korthed i hjerter), mens 4♥ efter 1♥ er spærrende; samme bud, forskellig åbning.",
+    "Åbner tæller en honnør i den korte farve ned: konge, dame eller knægt uden es er spild, mens es og renonce eller singleton i svarers korte farve er værdifulde.",
+    "Et cuebid ligger under udgang: efter 1♥ – 4♣ er 4♦ det eneste cuebid, og efter 1♥ – 4♦ og 1♠ – 4♥ er der ingen plads, så slemforsøget er 4NT (RKCB).",
+    "Med 15+ hp og støtte starter svarer med 2NT i stedet, så der bliver plads til slemundersøgelse; en splinter er højst 14 hp."
+  ],
+  "aabne": [
+    "Støttepoint og hp: 11–14 hp med en singleton er mindst 14 støttepoint, og tallet er højere med renonce eller flere kortheder. Træneren bruger hp som kriterium og viser støttepoint i forklaringen.",
+    "Åbners styrke: træneren bruger 11–19 hp; med 20+ hp åbner åbner stærkere.",
+    "Hånd med to kortheder (fx singleton spar og singleton klør): træneren melder den laveste farve først.",
+    "Åbners slemforsøg kræver 14+ hp; med 11–13 hp afmelder åbner i udgang, også med en god 6-farve eller mange kontroller.",
+    "Svarers fortsættelse efter åbners cuebid eller 4NT hører til Cuebids og RKC 1430."
+  ],
+  "relaterede": [
+    "Cuebids",
+    "RKC 1430",
+    "Omvendt Bergen"
+  ],
+  "traener": {
+    "url": "traener.html?k=splinter",
+    "pool": "pools/splinter.json"
+  }
+}

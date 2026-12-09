@@ -1,0 +1,210 @@
+Splinter-meldinger (korthedsspring med majorstøtte)
+beskrivelse: Dobbeltspring i en ny farve efter 1♥/1♠ viser 4+ trumfstøtte, 11–14 hp (14+ støttepoint) og renonce eller singleton i den sprungne farve. Åbner afmelder i udgang med minimum eller spildte honnører i den korte farve og forsøger slem med cuebid eller 4NT (RKCB) uden.
+
+# Regelfilen er bygget af Franks specifikation "Splinter-meldinger" og rettet efter hans gennemgang 9. december 2026:
+#  - cuebid kræver kontrol (es, konge, singleton eller renonce), ikke blot en tophonnør (`kontrol(farve) > 0`);
+#  - spildte honnører er konge, dame eller knægt uden es i den korte farve (`spild(farve)`, nyt mål i regelmotoren);
+#  - et cuebid ligger under udgang, så 4♠ efter 1♥ – 4♣/4♦ er udgået, og 4NT (RKCB) afløser det;
+#  - slemforsøg kræver 14+ hp i alle situationer; 4NT melder åbner, når ingen billigere sidefarve har kontrol;
+#  - åbner har 11–19 hp (20–21 åbner stærkere), og svarer har mindst 11 hp;
+#  - fallback-reglerne "hp >= 11" er slettet, fordi de ikke kunne nås (0 døde regler).
+# De to 4M-regler i hver åbner-situation er bevidst to regler med samme melding: minimum og spildte honnører (forskellige forklaringer).
+# `trumf:` er åbningsfarven; `alfa:` er svarers korte farve. Begge kan bruges som farvenavne i betingelserne.
+
+situationer:
+
+  # Svarers splinter over 1♥
+  - id: splinter_over_1hj
+    forloeb: "1♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 11"
+    uden_for:
+      # Uden 4-korts støtte
+      - "hjerter <= 3"
+      # 15+ hp med støtte starter med 2NT (Jacoby/Stenberg), så der bliver plads til slemundersøgelse
+      - "hp >= 15"
+      # Uden renonce eller singleton i en sidefarve er hånden ikke en splinter (jævn eller semijævn: 2NT, Bergen eller 2-over-1)
+      - "spar >= 2 og kloer >= 2 og ruder >= 2"
+    regler:
+      - melding: "3♠"
+        betingelse: "spar <= 1"
+        naeste: "aabner_efter_splinter_1hj_3sp"
+        viser: "Splinter: 4+ hjerter, 11–14 hp (14+ støttepoint) og højst 1 kort i spar (renonce eller singleton); udgangskrav"
+        viser_en: "Splinter: 4+ hearts, 11–14 HCP (14+ support points) and at most 1 card in spades (void or singleton); game forcing"
+      - melding: "4♣"
+        betingelse: "kloer <= 1"
+        naeste: "aabner_efter_splinter_1hj_4kl"
+        viser: "Splinter: 4+ hjerter, 11–14 hp (14+ støttepoint) og højst 1 kort i klør (renonce eller singleton); udgangskrav"
+        viser_en: "Splinter: 4+ hearts, 11–14 HCP (14+ support points) and at most 1 card in clubs (void or singleton); game forcing"
+      - melding: "4♦"
+        betingelse: "ruder <= 1"
+        naeste: "aabner_efter_splinter_1hj_4ru"
+        viser: "Splinter: 4+ hjerter, 11–14 hp (14+ støttepoint) og højst 1 kort i ruder (renonce eller singleton); udgangskrav"
+        viser_en: "Splinter: 4+ hearts, 11–14 HCP (14+ support points) and at most 1 card in diamonds (void or singleton); game forcing"
+  # Svarers splinter over 1♠
+  - id: splinter_over_1sp
+    forloeb: "1♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 11"
+    uden_for:
+      # Uden 4-korts støtte
+      - "spar <= 3"
+      # 15+ hp med støtte starter med 2NT (Jacoby/Stenberg), så der bliver plads til slemundersøgelse
+      - "hp >= 15"
+      # Uden renonce eller singleton i en sidefarve er hånden ikke en splinter (jævn eller semijævn: 2NT, Bergen eller 2-over-1)
+      - "kloer >= 2 og ruder >= 2 og hjerter >= 2"
+    regler:
+      - melding: "4♣"
+        betingelse: "kloer <= 1"
+        naeste: "aabner_efter_splinter_1sp_4kl"
+        viser: "Splinter: 4+ spar, 11–14 hp (14+ støttepoint) og højst 1 kort i klør (renonce eller singleton); udgangskrav"
+        viser_en: "Splinter: 4+ spades, 11–14 HCP (14+ support points) and at most 1 card in clubs (void or singleton); game forcing"
+      - melding: "4♦"
+        betingelse: "ruder <= 1"
+        naeste: "aabner_efter_splinter_1sp_4ru"
+        viser: "Splinter: 4+ spar, 11–14 hp (14+ støttepoint) og højst 1 kort i ruder (renonce eller singleton); udgangskrav"
+        viser_en: "Splinter: 4+ spades, 11–14 HCP (14+ support points) and at most 1 card in diamonds (void or singleton); game forcing"
+      - melding: "4♥"
+        betingelse: "hjerter <= 1"
+        naeste: "aabner_efter_splinter_1sp_4hj"
+        viser: "Splinter: 4+ spar, 11–14 hp (14+ støttepoint) og højst 1 kort i hjerter (renonce eller singleton); udgangskrav"
+        viser_en: "Splinter: 4+ spades, 11–14 HCP (14+ support points) and at most 1 card in hearts (void or singleton); game forcing"
+  # Åbners genmelding efter splinter over 1♥
+  - id: aabner_efter_splinter_1hj_3sp
+    forloeb: "1♥ - Pas - 3♠ - Pas - ?"
+    trumf: hjerter
+    alfa: spar
+    forudsaetning: "hp >= 11 og hp <= 19 og trumf >= 5"
+    regler:
+      - melding: "4♥"
+        betingelse: "hp <= 13"
+        viser: "Afmelding i udgang: minimum (11–13 hp)"
+        viser_en: "Sign-off in game: a minimum (11–13 HCP)"
+      - melding: "4♥"
+        betingelse: "hp <= 16 og spild(alfa)"
+        viser: "Afmelding i udgang: under 17 hp og spildte honnører (konge, dame eller knægt uden es) i spar"
+        viser_en: "Sign-off in game: under 17 HCP and wasted honours (king, queen or jack without the ace) in spades"
+      - melding: "4♣"
+        betingelse: "hp >= 14 og kontrol(kloer) > 0"
+        viser: "Cuebid: 14+ hp og kontrol i klør; under 17 hp uden spildte honnører i spar (es, konge, singleton eller renonce); slemforsøg"
+        viser_en: "Cue bid: 14+ HCP and control in clubs; under 17 HCP without wasted honours in spades (ace, king, singleton or void); slam try"
+      - melding: "4♦"
+        betingelse: "hp >= 14 og kontrol(ruder) > 0"
+        viser: "Cuebid: 14+ hp og kontrol i ruder; under 17 hp uden spildte honnører i spar (es, konge, singleton eller renonce); slemforsøg"
+        viser_en: "Cue bid: 14+ HCP and control in diamonds; under 17 HCP without wasted honours in spades (ace, king, singleton or void); slam try"
+      - melding: "4NT"
+        betingelse: "hp >= 14"
+        viser: "4NT (RKCB): 14+ hp; under 17 hp uden spildte honnører i spar; ingen billigere sidefarve at cuebidde; slemforsøg"
+        viser_en: "4NT (RKCB): 14+ HCP; under 17 HCP without wasted honours in spades; no cheaper side suit to cue bid; slam try"
+
+  - id: aabner_efter_splinter_1hj_4kl
+    forloeb: "1♥ - Pas - 4♣ - Pas - ?"
+    trumf: hjerter
+    alfa: kloer
+    forudsaetning: "hp >= 11 og hp <= 19 og trumf >= 5"
+    regler:
+      - melding: "4♥"
+        betingelse: "hp <= 13"
+        viser: "Afmelding i udgang: minimum (11–13 hp)"
+        viser_en: "Sign-off in game: a minimum (11–13 HCP)"
+      - melding: "4♥"
+        betingelse: "hp <= 16 og spild(alfa)"
+        viser: "Afmelding i udgang: under 17 hp og spildte honnører (konge, dame eller knægt uden es) i klør"
+        viser_en: "Sign-off in game: under 17 HCP and wasted honours (king, queen or jack without the ace) in clubs"
+      - melding: "4♦"
+        betingelse: "hp >= 14 og kontrol(ruder) > 0"
+        viser: "Cuebid: 14+ hp og kontrol i ruder; under 17 hp uden spildte honnører i klør (es, konge, singleton eller renonce); slemforsøg"
+        viser_en: "Cue bid: 14+ HCP and control in diamonds; under 17 HCP without wasted honours in clubs (ace, king, singleton or void); slam try"
+      - melding: "4NT"
+        betingelse: "hp >= 14"
+        viser: "4NT (RKCB): 14+ hp; under 17 hp uden spildte honnører i klør; ingen billigere sidefarve at cuebidde; slemforsøg"
+        viser_en: "4NT (RKCB): 14+ HCP; under 17 HCP without wasted honours in clubs; no cheaper side suit to cue bid; slam try"
+
+  - id: aabner_efter_splinter_1hj_4ru
+    forloeb: "1♥ - Pas - 4♦ - Pas - ?"
+    trumf: hjerter
+    alfa: ruder
+    forudsaetning: "hp >= 11 og hp <= 19 og trumf >= 5"
+    regler:
+      - melding: "4♥"
+        betingelse: "hp <= 13"
+        viser: "Afmelding i udgang: minimum (11–13 hp)"
+        viser_en: "Sign-off in game: a minimum (11–13 HCP)"
+      - melding: "4♥"
+        betingelse: "hp <= 16 og spild(alfa)"
+        viser: "Afmelding i udgang: under 17 hp og spildte honnører (konge, dame eller knægt uden es) i ruder"
+        viser_en: "Sign-off in game: under 17 HCP and wasted honours (king, queen or jack without the ace) in diamonds"
+      - melding: "4NT"
+        betingelse: "hp >= 14"
+        viser: "4NT (RKCB): 14+ hp; under 17 hp uden spildte honnører i ruder; ingen billigere sidefarve at cuebidde; slemforsøg"
+        viser_en: "4NT (RKCB): 14+ HCP; under 17 HCP without wasted honours in diamonds; no cheaper side suit to cue bid; slam try"
+
+  # Åbners genmelding efter splinter over 1♠
+  - id: aabner_efter_splinter_1sp_4kl
+    forloeb: "1♠ - Pas - 4♣ - Pas - ?"
+    trumf: spar
+    alfa: kloer
+    forudsaetning: "hp >= 11 og hp <= 19 og trumf >= 5"
+    regler:
+      - melding: "4♠"
+        betingelse: "hp <= 13"
+        viser: "Afmelding i udgang: minimum (11–13 hp)"
+        viser_en: "Sign-off in game: a minimum (11–13 HCP)"
+      - melding: "4♠"
+        betingelse: "hp <= 16 og spild(alfa)"
+        viser: "Afmelding i udgang: under 17 hp og spildte honnører (konge, dame eller knægt uden es) i klør"
+        viser_en: "Sign-off in game: under 17 HCP and wasted honours (king, queen or jack without the ace) in clubs"
+      - melding: "4♦"
+        betingelse: "hp >= 14 og kontrol(ruder) > 0"
+        viser: "Cuebid: 14+ hp og kontrol i ruder; under 17 hp uden spildte honnører i klør (es, konge, singleton eller renonce); slemforsøg"
+        viser_en: "Cue bid: 14+ HCP and control in diamonds; under 17 HCP without wasted honours in clubs (ace, king, singleton or void); slam try"
+      - melding: "4♥"
+        betingelse: "hp >= 14 og kontrol(hjerter) > 0"
+        viser: "Cuebid: 14+ hp og kontrol i hjerter; under 17 hp uden spildte honnører i klør (es, konge, singleton eller renonce); slemforsøg"
+        viser_en: "Cue bid: 14+ HCP and control in hearts; under 17 HCP without wasted honours in clubs (ace, king, singleton or void); slam try"
+      - melding: "4NT"
+        betingelse: "hp >= 14"
+        viser: "4NT (RKCB): 14+ hp; under 17 hp uden spildte honnører i klør; ingen billigere sidefarve at cuebidde; slemforsøg"
+        viser_en: "4NT (RKCB): 14+ HCP; under 17 HCP without wasted honours in clubs; no cheaper side suit to cue bid; slam try"
+
+  - id: aabner_efter_splinter_1sp_4ru
+    forloeb: "1♠ - Pas - 4♦ - Pas - ?"
+    trumf: spar
+    alfa: ruder
+    forudsaetning: "hp >= 11 og hp <= 19 og trumf >= 5"
+    regler:
+      - melding: "4♠"
+        betingelse: "hp <= 13"
+        viser: "Afmelding i udgang: minimum (11–13 hp)"
+        viser_en: "Sign-off in game: a minimum (11–13 HCP)"
+      - melding: "4♠"
+        betingelse: "hp <= 16 og spild(alfa)"
+        viser: "Afmelding i udgang: under 17 hp og spildte honnører (konge, dame eller knægt uden es) i ruder"
+        viser_en: "Sign-off in game: under 17 HCP and wasted honours (king, queen or jack without the ace) in diamonds"
+      - melding: "4♥"
+        betingelse: "hp >= 14 og kontrol(hjerter) > 0"
+        viser: "Cuebid: 14+ hp og kontrol i hjerter; under 17 hp uden spildte honnører i ruder (es, konge, singleton eller renonce); slemforsøg"
+        viser_en: "Cue bid: 14+ HCP and control in hearts; under 17 HCP without wasted honours in diamonds (ace, king, singleton or void); slam try"
+      - melding: "4NT"
+        betingelse: "hp >= 14"
+        viser: "4NT (RKCB): 14+ hp; under 17 hp uden spildte honnører i ruder; ingen billigere sidefarve at cuebidde; slemforsøg"
+        viser_en: "4NT (RKCB): 14+ HCP; under 17 HCP without wasted honours in diamonds; no cheaper side suit to cue bid; slam try"
+
+  - id: aabner_efter_splinter_1sp_4hj
+    forloeb: "1♠ - Pas - 4♥ - Pas - ?"
+    trumf: spar
+    alfa: hjerter
+    forudsaetning: "hp >= 11 og hp <= 19 og trumf >= 5"
+    regler:
+      - melding: "4♠"
+        betingelse: "hp <= 13"
+        viser: "Afmelding i udgang: minimum (11–13 hp)"
+        viser_en: "Sign-off in game: a minimum (11–13 HCP)"
+      - melding: "4♠"
+        betingelse: "hp <= 16 og spild(alfa)"
+        viser: "Afmelding i udgang: under 17 hp og spildte honnører (konge, dame eller knægt uden es) i hjerter"
+        viser_en: "Sign-off in game: under 17 HCP and wasted honours (king, queen or jack without the ace) in hearts"
+      - melding: "4NT"
+        betingelse: "hp >= 14"
+        viser: "4NT (RKCB): 14+ hp; under 17 hp uden spildte honnører i hjerter; ingen billigere sidefarve at cuebidde; slemforsøg"
+        viser_en: "4NT (RKCB): 14+ HCP; under 17 HCP without wasted honours in hearts; no cheaper side suit to cue bid; slam try"

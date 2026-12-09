@@ -15,7 +15,7 @@ Regelmotor til konventioner skrevet i Franks regelformat (YAML-lignende, dansk b
             viser: "..."                     # valgfri tilføjelse til træneren (bonusspørgsmål)
 
 Betingelsessproget: hp, sp, esser, kontroller, spar/hjerter/ruder/kloer (længder), jævn, toppe(farve),
-stop(farve), kontrol(farve) (1 = es/renonce, 2 = konge/singleton, 0 = ingen), trekontrol(farve) (1 = dame x x eller dobbeltton uden
+stop(farve), spild(farve) (konge, dame eller knægt i farven uden es), kontrol(farve) (1 = es/renonce, 2 = konge/singleton, 0 = ingen), trekontrol(farve) (1 = dame x x eller dobbeltton uden
 bedre kontrol), noeglekort(farve) (esser plus konge i farven), trumftoppe(farve) (E, K og D i farven), "farve længere end farve",
 situationens `trumf:` og `alfa:` som farvenavne, sammenligninger (>= <= == != > <), og / eller / ikke / enten og
 parenteser. "og" binder stærkere end "eller"; "enten" er et fyldeord foran en parentes.
@@ -166,6 +166,11 @@ class Haand:
         """Antal af E, K og D i trumffarven (0–3)."""
         return self.toppe(trumf, 3)
 
+    def spild(self, s):
+        """Spildte honnører i makkers korte farve: konge, dame eller knægt i farven, men ikke esset."""
+        k = self.hand[s]
+        return 14 not in k and any(r >= 11 for r in k)
+
     def stop(self, s):
         k, n = self.hand[s], len(self.hand[s])
         return 14 in k or (13 in k and n >= 2) or (12 in k and n >= 3) or (11 in k and n >= 4)
@@ -267,12 +272,14 @@ class _Parser:
             return lambda h: h.jaevn
         if tok in ('hp', 'sp', 'esser', 'kontroller'):
             return self.sammenlign(lambda h, a=tok: getattr(h, a))
-        if tok in ('toppe', 'stop'):
+        if tok in ('toppe', 'stop', 'spild'):
             self.tag('(')
             s = self.farve(self.tag())
             self.tag(')')
             if tok == 'stop':
                 return lambda h: h.stop(s)
+            if tok == 'spild':
+                return lambda h: h.spild(s)
             return self.sammenlign(lambda h: h.toppe(s))
         if tok in ('kontrol', 'trekontrol', 'noeglekort', 'trumftoppe'):
             self.tag('(')
