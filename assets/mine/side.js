@@ -6,6 +6,7 @@
 import { valider, budVaerdi, naesteForloeb, foelger, FARVER, KONVENTION, SYSTEM } from './format.js';
 import { forudsaetning as arvetForudsaetning } from './regler.js';
 import { afproev, afproevSystem } from './huljaeger.js';
+import { hvisFraFelter, felterFraHul, hulFraHaand, lavOpgaver, OPGAVER } from './byg.js';
 
 export const LAGER = 'mine-konventioner:v1';
 export const INFO = 'mine-konventioner:info';
@@ -349,7 +350,7 @@ let lagerStatus = 'ok';
 const ui = {
   valg: { kort: false, skabelon: false }, kortValgt: 'stayman', skabelonValgt: 'stayman', sysValgt: null,
   aabne: new Set(), led: null, ny: null, alt: null, visLed: new Set(), forloeb: false, besked: null,
-  details: new Map(), infoAaben: true, infoRoert: false, rute: '',
+  details: new Map(), infoAaben: true, infoRoert: false, rute: '', byg: null, traen: null,
 };
 const resultater = new Map();
 let koersel = null;
@@ -537,8 +538,8 @@ function oversigtHtml() {
         <button type="button" class="knap lille sekundaer" id="nytSystem" data-handling="nyt-system">${T('Nyt system', 'New system')}</button></div>
       ${sys ? `<div class="mk-grid">${sys}</div>` : `<p class="tom">${T('Ingen systemer endnu. Et system samler flere konventioner og viser, hvor de støder sammen.', 'No systems yet. A system combines several conventions and shows where they collide.')}</p>`}
     </section>
-    <p class="fod-note">${T('<strong>Gem som fil</strong> giver én fil med alle konventioner og systemer. Træning mod egne regler og deling med makker kommer senere.',
-    '<strong>Save as file</strong> gives one file with all conventions and systems. Training against your own rules and sharing with partner come later.')}</p>
+    <p class="fod-note">${T('<strong>Gem som fil</strong> giver én fil med alle konventioner og systemer. Træning mod egne regler findes under situationen; deling med makker sker foreløbig med filen.',
+    '<strong>Save as file</strong> gives one file with all conventions and systems. Practising your own rules is under the situation; sharing with your partner is done with the file for now.')}</p>
   </div>`;
 }
 
@@ -783,6 +784,76 @@ function regelHtml(k, i, j, fejlRegler) {
   </div>`;
 }
 
+// ---------- situation-bygger og træning (opgave N) ----------
+
+const NY_BYG = () => ({ hpFra: '', hpTil: '', laengder: [{ farve: 'S', op: 'min', n: '5' }], type: 'alle', bud: '', naeste: false, fraHul: '' });
+
+function bygHtml(k, i) {
+  const s = k.situationer[i];
+  const b = ui.byg;
+  if (!b) return `<div class="knapper"><button type="button" class="knap lille sekundaer" data-handling="byg-aaben">${T('+ Tilføj regel med felter', '+ Add rule with fields')}</button></div>`;
+  const brugt = new Set((s.regler || []).map((x) => x.bud));
+  const bud = lovligeBud(s.auction).filter((x) => !brugt.has(x));
+  const nytForloeb = b.bud && budVaerdi(b.bud) !== null ? naesteForloeb(s.auction, b.bud, 'Pas') : null;
+  const kanNaeste = nytForloeb && !forloebSlut(nytForloeb.slice(0, -1).map(([, m]) => m));
+  const farveSel = (v, r) => `<select data-byg="farve" data-rk="${r}" aria-label="${T('Farve', 'Suit')}">${[['S', '♠'], ['H', '♥'], ['D', '♦'], ['C', '♣']].map(([f, sy]) => `<option value="${f}"${f === v ? ' selected' : ''}>${sy}</option>`).join('')}</select>`;
+  const opSel = (v, r) => `<select data-byg="op" data-rk="${r}" aria-label="${T('Krav', 'Requirement')}">${[['min', T('mindst', 'at least')], ['praecis', T('præcis', 'exactly')], ['hoejst', T('højst', 'at most')]].map(([o, t]) => `<option value="${o}"${o === v ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
+  const type = (v, t) => `<button type="button" class="chipknap${b.type === v ? ' valgt' : ''}" data-handling="byg-type" data-type="${v}" aria-pressed="${b.type === v}">${t}</button>`;
+  return `<div class="byg" id="bygForm">
+    <p class="boks-titel">${T('Regel med felter', 'Rule with fields')} <span>${T('– skriver de samme betingelser som mærkerne; reglen lægges nederst, så den kun rammer hænder, de andre regler ikke tager', '– writes the same conditions as the chips; the rule goes last, so it only catches hands the other rules do not take')}</span></p>
+    ${b.fraHul ? `<p class="arv">${T('Udfyldt fra hullet:', 'Filled in from the hole:')} ${suits(b.fraHul)}. ${T('Mønstret er ikke med, så reglen dækker flere hænder end den ene klasse.', 'The pattern is left out, so the rule covers more hands than the one class.')}</p>` : ''}
+    <div class="byg-raekke"><span class="byg-lbl">${T('Honnørpoint', 'High card points')}</span>
+      <input type="number" inputmode="numeric" min="0" max="40" data-byg="hpFra" value="${esc(b.hpFra)}" aria-label="${T('hp fra', 'HCP from')}" placeholder="0"> ${T('til', 'to')}
+      <input type="number" inputmode="numeric" min="0" max="40" data-byg="hpTil" value="${esc(b.hpTil)}" aria-label="${T('hp til', 'HCP to')}" placeholder="∞"> hp</div>
+    ${b.laengder.map((l, r) => `<div class="byg-raekke"><span class="byg-lbl">${r === 0 ? T('Længde', 'Length') : T('og', 'and')}</span>${farveSel(l.farve, r)} ${opSel(l.op, r)}
+      <input type="number" inputmode="numeric" min="0" max="13" data-byg="n" data-rk="${r}" value="${esc(l.n)}" aria-label="${T('antal kort', 'number of cards')}">
+      <button type="button" class="linkknap" data-handling="byg-fjern-laengde" data-rk="${r}">${T('fjern', 'remove')}</button></div>`).join('')}
+    <div class="byg-raekke"><button type="button" class="stiplet" data-handling="byg-laengde"${b.laengder.length >= 4 ? ' disabled' : ''}>${T('+ Længde', '+ Length')}</button></div>
+    <div class="byg-raekke"><span class="byg-lbl">${T('Håndtype', 'Hand type')}</span>${type('alle', T('Alle', 'Any'))}${type('jaevn', T('Jævn', 'Balanced'))}${type('ujaevn', T('Ujævn', 'Unbalanced'))}</div>
+    <div class="byg-raekke"><span class="byg-lbl">${T('Melding', 'Call')}</span>
+      <select data-byg="bud" aria-label="${T('Melding', 'Call')}"><option value="">${T('Melding ikke valgt', 'No call chosen')}</option>${bud.map((x) => `<option value="${esc(x)}"${x === b.bud ? ' selected' : ''}>${esc(W(x))}</option>`).join('')}</select>
+      ${kanNaeste ? `<label class="check"><input type="checkbox" data-byg="naeste"${b.naeste ? ' checked' : ''}> ${T('Fortsæt meldetræet herfra (næste runde)', 'Continue the auction tree from here (next round)')}</label>` : ''}</div>
+    <p class="res-note" id="bygFejl" aria-live="polite">${b.fejl ? esc(b.fejl) : ''}</p>
+    <div class="knapper"><button type="button" class="knap lille" data-handling="byg-tilfoej">${T('Tilføj reglen', 'Add the rule')}</button>
+      <button type="button" class="knap lille tertiaer" data-handling="byg-luk">${T('Annullér', 'Cancel')}</button></div>
+  </div>`;
+}
+
+function traenHtml(k, s) {
+  const t = ui.traen;
+  if (!t || t.sitId !== s.id) return '';
+  const hoved = `<div class="res-hoved"><h2 id="traenTitel">${T('Træning i dine egne regler', 'Practising your own rules')}</h2><span class="res-note">${suits(sitTitel(s))}</span></div>`;
+  const stop = `<button type="button" class="linkknap" data-handling="traen-stop">${T('Stop træningen', 'Stop practising')}</button>`;
+  if (t.fejl) {
+    const tekst = t.fejl === 'faa-regler' ? T('Situationen har brug for mindst to regler med betingelser, før der kan trænes.', 'The situation needs at least two rules with conditions before it can be practised.')
+      : T('Der blev ikke fundet hænder, som reglerne giver en melding til.', 'No hands were found that the rules give a call.');
+    return `<section class="panel traen" id="traen" aria-labelledby="traenTitel">${hoved}<p class="besked fejl">${tekst}</p><div>${stop}</div></section>`;
+  }
+  const hullerHtml = (ekstra) => (t.huller.length ? `<div class="traen-huller"><p class="res-note">${T(`Hænder, som reglerne ikke giver en melding til (${pct(t.hulAndel)} af de hænder, der blev set). De er ikke med som opgaver, fordi de ikke har noget facit.`, `Hands the rules give no call (${pct(t.hulAndel)} of the hands seen). They are not tasks, because they have no answer.`)}</p>
+    ${t.huller.map((h, n) => `<div class="hulklasse"><div><span class="eksempel">${suits(haandTekst(h))}</span></div><button type="button" class="knap-kant" data-handling="traen-luk-hul" data-n="${n}">${T('Luk hullet', 'Close the hole')}</button></div>`).join('')}</div>` : ekstra || '');
+  if (t.nr >= t.opgaver.length) {
+    return `<section class="panel traen" id="traen" aria-labelledby="traenTitel">${hoved}
+      <p class="traen-score"><strong>${t.rigtige} ${T('af', 'of')} ${t.opgaver.length}</strong> ${T('rigtige', 'correct')}</p>
+      ${hullerHtml('')}
+      <div class="knapper"><button type="button" class="knap lille" data-handling="traen-start">${T('Træn igen', 'Practise again')}</button>${stop}</div></section>`;
+  }
+  const o = t.opgaver[t.nr];
+  const svaret = t.svar != null;
+  const rigtigt = svaret && t.svar === o.svar;
+  const knapper = t.muligheder.map((b) => {
+    const kl = svaret ? (b === o.svar ? ' rigtig' : b === t.svar ? ' forkert' : '') : '';
+    return `<button type="button" class="svarknap${kl}" data-handling="traen-svar" data-bud="${esc(b)}"${svaret ? ' disabled' : ''}>${budHtml(b)}</button>`;
+  }).join('');
+  const facit = svaret ? `<div class="besked${rigtigt ? '' : ' fejl'}" role="status"><p>${rigtigt ? T('Rigtigt.', 'Correct.') : T('Din regel giver', 'Your rule gives')} ${rigtigt ? '' : budHtml(o.svar)}${rigtigt ? '' : '.'}</p>
+    <p>${budHtml(o.svar)} · ${suits(o.viser || T('(ingen tekst)', '(no text)'))} · ${suits(gruppeTekst(o.hvis))}</p></div>
+    <div class="knapper"><button type="button" class="knap lille" data-handling="traen-videre">${t.nr + 1 >= t.opgaver.length ? T('Se resultatet', 'See the result') : T('Næste opgave', 'Next task')}</button></div>` : '';
+  return `<section class="panel traen" id="traen" aria-labelledby="traenTitel">${hoved}
+    <p class="res-note">${T('Opgave', 'Task')} ${t.nr + 1} ${T('af', 'of')} ${t.opgaver.length} · ${suits(forloebTekst(s.auction))}</p>
+    <p class="opg-haand">${suits(haandTekst(o.haand))}</p>
+    <p class="small">${T('Meldingen, som reglerne giver hånden:', 'The call your rules give this hand:')}</p>
+    <div class="svarknapper">${knapper}</div>${facit}<div>${stop}</div></section>`;
+}
+
 function situationHtml(k, i, fejl) {
   const s = k.situationer[i];
   const base = ['situationer', i];
@@ -822,7 +893,9 @@ function situationHtml(k, i, fejl) {
     <div class="regler">
       <p class="small">${T('Reglerne prøves oppefra. Den første, der passer, gælder. En hånd, der ikke passer til nogen regel, er et hul.', 'The rules are tried from the top. The first one that fits applies. A hand that fits no rule is a hole.')}</p>
       ${(s.regler || []).map((_, j) => regelHtml(k, i, j, fejlRegler)).join('')}
-      <div class="knapper"><button type="button" class="knap lille sekundaer" data-handling="tilfoej-regel">${T('+ Tilføj regel', '+ Add rule')}</button></div>
+      <div class="knapper"><button type="button" class="knap lille sekundaer" data-handling="tilfoej-regel">${T('+ Tilføj regel', '+ Add rule')}</button>
+        <button type="button" class="knap lille tertiaer" data-handling="traen-start">${T('Træn denne situation', 'Practise this situation')}</button></div>
+      ${bygHtml(k, i)}
     </div>
     <div class="knapper"><button type="button" class="knap lille fare" data-handling="slet-situation">${T('Slet situationen', 'Delete the situation')}</button></div>
   </section>`;
@@ -877,6 +950,7 @@ function editorHtml(k, i) {
       </nav>
       <div class="ed-hoejre">
         ${s ? situationHtml(k, i, fejl) : `<section class="panel sit-ret"><p class="tom">${T('Konventionen har ingen situationer endnu.', 'The convention has no situations yet.')}</p></section>`}
+        ${s ? traenHtml(k, s) : ''}
         ${resultatHtml(`k:${k.id}`, { konvention: k, aktivSit: s?.id })}
       </div>
     </div>
@@ -947,7 +1021,7 @@ function resSitHtml(r, idx, { konvention, system, aktivSit, froe }) {
       <div class="res-del"><h3>${T('Hullerne, største klasser først', 'The holes, largest classes first')}</h3>
         ${r.hulklasser.length ? r.hulklasser.map((c, i) => `<div class="hulklasse" data-i="${i}"><div><span class="hul-linje"><span class="hul-tekst">${suits(erEn() ? c.tekstEn : c.tekst)}</span> · ${pct(c.andel)}</span>
           <span class="eksempel">${T('Fx', 'E.g.')} ${suits(haandTekst(c.eksempel))}</span></div>
-          <button type="button" class="knap-kant" data-handling="bevidst-hul" data-res="${idx}" data-i="${i}">${T('Markér som bevidst', 'Mark as intended')}</button></div>`).join('')
+          <div class="hul-knapper">${konvention ? `<button type="button" class="knap-kant fyldt" data-handling="luk-hul" data-res="${idx}" data-i="${i}">${T('Luk hullet', 'Close the hole')}</button>` : ''}<button type="button" class="knap-kant" data-handling="bevidst-hul" data-res="${idx}" data-i="${i}">${T('Markér som bevidst', 'Mark as intended')}</button></div></div>`).join('')
     : `<p class="res-note">${r.hulBevidst.length ? T('Ingen andre huller end dem, der er markeret som bevidste.', 'No holes other than those marked as intended.') : T('Ingen huller.', 'No holes.')}</p>`}
         ${r.hulAndreKlasser > 0 ? `<p class="res-note">${T(`Andre huller: ${pct(r.hulAndre)} fordelt på ${r.hulAndreKlasser} klasser`, `Other holes: ${pct(r.hulAndre)} spread over ${r.hulAndreKlasser} classes`)}</p>` : ''}
       </div>
@@ -1069,6 +1143,8 @@ function nulstilEditor() {
   ui.alt = null;
   ui.visLed.clear();
   ui.forloeb = false;
+  ui.byg = null;
+  ui.traen = null;
 }
 
 function nySituation(k, auction, navn) {
@@ -1340,6 +1416,33 @@ function bevidst(el, fjern) {
   }
 }
 
+/** Peger reglen rr i situation i på næste runde: en eksisterende situation med det forløb eller en ny. */
+function opretNaeste(k, i, rr) {
+  const s = k.situationer[i];
+  const a = naesteForloeb(s.auction, rr.bud, 'Pas');
+  const findes = k.situationer.find((x) => S(x.auction) === S(a));
+  if (findes) rr.naeste = findes.id;
+  else {
+    const ns = nySituation(k, a, `${W(gaetRolle(a))} ${T('efter', 'after')} ${rr.bud}`);
+    k.situationer.splice(i + 1, 0, ns);
+    rr.naeste = ns.id;
+  }
+}
+
+/** Åbner formularen med felterne udfyldt fra en hulklasse eller en hånd i situationen sid; går til situationen, hvis den ikke er åben. */
+function aabenByg(k, sid, c, tekst) {
+  ui.byg = { ...NY_BYG(), ...felterFraHul(c), fraHul: tekst };
+  if (!ui.byg.laengder.length) ui.byg.laengder = [{ farve: 'S', op: 'min', n: '5' }];
+  const link = konvLink(k.id, sid);
+  gaaTil(link);
+  requestAnimationFrame(() => document.getElementById('bygForm')?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+}
+
+function startTraening(k, s) {
+  const r = lavOpgaver(k, s.id, { froe: (Date.now() ^ Math.floor(Math.random() * 2 ** 31)) >>> 0 });
+  ui.traen = { sitId: s.id, nr: 0, svar: null, rigtige: 0, opgaver: r.opgaver, huller: r.huller, muligheder: r.muligheder, hulAndel: r.hulAndel || 0, fejl: r.fejl };
+}
+
 async function handling(h, el) {
   const r = rute();
   const { k, i, s } = aktuel();
@@ -1462,6 +1565,58 @@ async function handling(h, el) {
       tegn();
       return;
     }
+    case 'byg-aaben': ui.byg = NY_BYG(); tegn(); return;
+    case 'byg-luk': ui.byg = null; tegn(); return;
+    case 'byg-type': if (ui.byg) { ui.byg.type = el.dataset.type; tegn(); } return;
+    case 'byg-laengde': if (ui.byg && ui.byg.laengder.length < 4) { ui.byg.laengder.push({ farve: 'H', op: 'min', n: '4' }); tegn(); } return;
+    case 'byg-fjern-laengde': if (ui.byg) { ui.byg.laengder.splice(Number(el.dataset.rk), 1); tegn(); } return;
+    case 'byg-tilfoej': {
+      const b = ui.byg;
+      if (!b) return;
+      if (!b.bud) { b.fejl = T('Meldingen er ikke valgt.', 'No call is chosen.'); tegn(); return; }
+      const lo = b.hpFra === '' ? null : Number(b.hpFra);
+      const hi = b.hpTil === '' ? null : Number(b.hpTil);
+      if (lo != null && hi != null && lo > hi) { b.fejl = T('hp fra er større end hp til.', 'HCP from is greater than HCP to.'); tegn(); return; }
+      const rr = { bud: b.bud, viser: '', kunstig: false, naeste: null, hvis: hvisFraFelter(b) };
+      (s.regler ||= []).push(rr);
+      if (b.naeste) opretNaeste(k, i, rr);
+      const nr = s.regler.length - 1;
+      ui.byg = null;
+      ui.aabne.add(`${s.id}:${nr}`);
+      ui.besked = { html: T(`Reglen ${budHtml(rr.bud)} er tilføjet nederst. Teksten under Viser står tom; afprøvningen kører igen.`, `The rule ${budHtml(rr.bud)} was added at the bottom. The Shows text is empty; the test runs again.`) };
+      gem();
+      afproevKonvention(k);
+      return;
+    }
+    case 'luk-hul': {
+      const r2 = rute();
+      const res = resultater.get(`k:${r2.id}`)?.res;
+      const rs = res?.situationer[Number(el.dataset.res)];
+      const c = rs?.hulklasser[Number(el.dataset.i)];
+      if (!c) return;
+      aabenByg(k, rs.id, c, erEn() ? c.tekstEn : c.tekst);
+      return;
+    }
+    case 'traen-start': startTraening(k, s); tegn(); requestAnimationFrame(() => document.getElementById('traen')?.scrollIntoView({ behavior: 'smooth', block: 'start' })); return;
+    case 'traen-stop': ui.traen = null; tegn(); return;
+    case 'traen-svar': {
+      const t = ui.traen;
+      if (!t || t.svar != null) return;
+      t.svar = el.dataset.bud;
+      if (t.svar === t.opgaver[t.nr].svar) t.rigtige++;
+      tegn();
+      return;
+    }
+    case 'traen-videre': { const t = ui.traen; if (t) { t.nr++; t.svar = null; tegn(); } return; }
+    case 'traen-luk-hul': {
+      const t = ui.traen;
+      const hh = t?.huller[Number(el.dataset.n)];
+      if (!hh) return;
+      const c = hulFraHaand(hh);
+      ui.traen = null;
+      aabenByg(k, s.id, c, haandTekst(hh));
+      return;
+    }
     case 'tilfoej-regel': {
       const brugt = new Set((s.regler || []).map((x) => x.bud));
       const bud = lovligeBud(s.auction).find((b) => !brugt.has(b)) ?? 'Pas';
@@ -1502,15 +1657,7 @@ async function handling(h, el) {
       tegn();
       return;
     case 'naeste': {
-      const rr = s.regler[regel];
-      const a = naesteForloeb(s.auction, rr.bud, 'Pas');
-      const findes = k.situationer.find((x) => S(x.auction) === S(a));
-      if (findes) rr.naeste = findes.id;
-      else {
-        const ns = nySituation(k, a, `${W(gaetRolle(a))} ${T('efter', 'after')} ${rr.bud}`);
-        k.situationer.splice(i + 1, 0, ns);
-        rr.naeste = ns.id;
-      }
+      opretNaeste(k, i, s.regler[regel]);
       gem();
       tegn();
       return;
@@ -1785,12 +1932,25 @@ export function start() {
     e.preventDefault();
     handling(el.dataset.handling, el);
   });
+  const bygFelt = (el) => {
+    const b = ui.byg;
+    if (!b) return;
+    const k = el.dataset.byg;
+    const r = Number(el.dataset.rk);
+    const v = el.type === 'checkbox' ? el.checked : el.value;
+    if (k === 'farve' || k === 'op' || k === 'n') b.laengder[r][k] = v; else b[k] = v;
+    b.fejl = '';
+    if (k === 'bud') tegn();
+    else { const f = document.getElementById('bygFejl'); if (f) f.textContent = ''; }
+  };
   visning.addEventListener('input', (e) => {
+    if (e.target.dataset?.byg !== undefined) { if (e.target.tagName !== 'SELECT' && e.target.type !== 'checkbox') bygFelt(e.target); return; }
     const el = e.target;
     if (!el.dataset.felt || el.type === 'checkbox' || el.tagName === 'SELECT') return;
     felt(el);
   });
   visning.addEventListener('change', (e) => {
+    if (e.target.dataset?.byg !== undefined) { bygFelt(e.target); return; }
     const el = e.target;
     if (!(el.dataset.felt || el.dataset.farve || el.dataset.kort)) return;
     if (el.type === 'checkbox' || el.tagName === 'SELECT') felt(el);

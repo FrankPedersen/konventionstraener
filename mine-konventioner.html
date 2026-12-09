@@ -248,6 +248,24 @@
                  box-shadow:var(--sg-shadow-float); color:var(--sg-ink); font-family:var(--sg-sans); }
   dialog#spoerg::backdrop{ background:rgba(15,15,15,.35); }
   dialog#spoerg p{ margin:0 0 var(--sg-space-lg); line-height:1.5; }
+  /* Situation-bygger og træning (opgave N) */
+  .byg{ border-top:1px solid var(--sg-hairline); margin-top:var(--sg-space-md); padding-top:var(--sg-space-md); display:flex; flex-direction:column; gap:var(--sg-space-sm); }
+  .byg-raekke{ display:flex; flex-wrap:wrap; gap:var(--sg-space-sm); align-items:center; font-size:.875rem; }
+  .byg-lbl{ min-width:6.5rem; font-weight:600; }
+  .byg select, .byg input[type=number]{ font:inherit; min-height:44px; padding:4px 10px; border:1px solid var(--sg-hairline); border-radius:var(--sg-radius-lg); background:var(--sg-canvas); color:var(--sg-ink); max-width:100%; }
+  .byg input[type=number]{ width:5rem; }
+  .byg .check{ display:flex; gap:6px; align-items:center; font-size:.875rem; }
+  .chipknap{ font:inherit; font-size:.875rem; min-height:44px; padding:4px 14px; border-radius:var(--sg-radius-pill); border:1px solid var(--sg-hairline); background:var(--sg-canvas); color:var(--sg-ink); cursor:pointer; }
+  .chipknap.valgt{ background:var(--sg-ink); color:var(--sg-canvas); border-color:var(--sg-ink); }
+  .hul-knapper{ display:flex; flex-wrap:wrap; gap:var(--sg-space-sm); }
+  .knap-kant.fyldt{ background:var(--sg-ink); color:var(--sg-canvas); }
+  .traen .opg-haand{ font-size:1.25rem; line-height:1.75rem; margin:var(--sg-space-sm) 0; overflow-wrap:anywhere; }
+  .svarknapper{ display:flex; flex-wrap:wrap; gap:var(--sg-space-sm); margin-bottom:var(--sg-space-sm); }
+  .svarknap{ font:inherit; font-size:1.0625rem; font-weight:600; min-width:56px; min-height:48px; padding:4px 16px; border-radius:var(--sg-radius-lg); border:1px solid var(--sg-ink); background:var(--sg-canvas); color:var(--sg-ink); cursor:pointer; }
+  .svarknap.rigtig{ background:#e6f4ea; border-color:#1d5a45; }
+  .svarknap.forkert{ background:#fdecea; border-color:#a02020; }
+  .traen-score{ font-size:1.125rem; }
+  .traen-huller{ display:flex; flex-direction:column; gap:var(--sg-space-sm); }
 </style>
 <link rel="stylesheet" href="assets/topbjaelke.css">
 </head>
