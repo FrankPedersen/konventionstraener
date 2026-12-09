@@ -1,0 +1,346 @@
+{
+  "skabelon": "konvention/2",
+  "type": "melding",
+  "id": "texas",
+  "navn": "Texas Transfer",
+  "undertitel": "4♦/4♥ over 1NT: 6+ i major og direkte udgang",
+  "kilde": "Franks regelfil (Texas Transfer)",
+  "kategori": "svar",
+  "noegle": "gul",
+  "alert": "4♦ og 4♥ er kunstige (transfer)",
+  "formaal": "Komme direkte i udgang i en major med 6+ kort og 10–14 hp, så den stærke 1NT-hånd bliver spilfører.",
+  "situation": {
+    "auction": [
+      [
+        "Makker",
+        "1NT"
+      ],
+      [
+        "Modstander",
+        "Pas"
+      ],
+      [
+        "Dig",
+        "?"
+      ]
+    ],
+    "tekst": "Makker åbner 1NT (15–17 hp, jævn), og modparten passer. Kortet gælder svarers hænder med 6+ i major; 6-4 i major med 10+ hp hører til kortet Smolen (Stayman først).",
+    "gaelderFor": "Uforstyrret 1NT-åbning"
+  },
+  "kortfortalt": "4♦ og 4♥ er transfer til hjerter og spar med 6+ i majoren og 10–14 hp, uden sleminteresse; åbner melder 4♥ eller 4♠. Med 15+ hp overføres først med 2♦/2♥, så der er plads til slem.",
+  "meldinger": [
+    {
+      "gruppe": "Svarers første melding over 1NT"
+    },
+    {
+      "bud": "4♦",
+      "noegle": "gul",
+      "styrke": "10–14 hp",
+      "viser": "Texas Transfer: 6+ hjerter, direkte udgang – åbner melder 4♥"
+    },
+    {
+      "bud": "4♥",
+      "noegle": "gul",
+      "styrke": "10–14 hp",
+      "viser": "Texas Transfer: 6+ spar, direkte udgang – åbner melder 4♠"
+    },
+    {
+      "bud": "2♦",
+      "noegle": "gul",
+      "styrke": "15+ hp",
+      "viser": "Jacoby-transfer til hjerter: 6+ hjerter, sleminteresse"
+    },
+    {
+      "bud": "2♥",
+      "noegle": "gul",
+      "styrke": "15+ hp",
+      "viser": "Jacoby-transfer til spar: 6+ spar, sleminteresse"
+    },
+    {
+      "bud": "2♥",
+      "noegle": "gul",
+      "styrke": "højst 9 hp",
+      "viser": "Jacoby-transfer til spar: 6+ spar"
+    },
+    {
+      "bud": "2♦",
+      "noegle": "gul",
+      "styrke": "højst 9 hp",
+      "viser": "Jacoby-transfer til hjerter: 6+ hjerter"
+    }
+  ],
+  "fortsaettelser": [
+    {
+      "titel": "Åbner efter Texas Transfer",
+      "auction": [
+        [
+          "Dig",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "4♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "4♥",
+          "noegle": "gron",
+          "viser": "Fuldfører: 4♦ er transfer til hjerter"
+        },
+        {
+          "bud": "4♠",
+          "noegle": "gron",
+          "viser": "Fuldfører: 4♥ er transfer til spar (efter 4♥ i stedet for 4♦)"
+        }
+      ]
+    }
+  ],
+  "indmelding": [],
+  "eksempler": [
+    {
+      "auction": [
+        [
+          "Makker",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          7,
+          3
+        ],
+        "H": [
+          12,
+          11,
+          9,
+          8,
+          6,
+          3
+        ],
+        "D": [
+          14,
+          13,
+          11,
+          4,
+          3
+        ],
+        "C": []
+      },
+      "svar": "4♦",
+      "forklaring": "11 hp og fordelingen 2-6-5-0: 4♦. Meldingen viser: Texas Transfer: 6+ hjerter og 10–14 hp, direkte udgang – makker melder 4♥."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          13,
+          12,
+          10,
+          7,
+          6,
+          4
+        ],
+        "H": [
+          11,
+          7,
+          6
+        ],
+        "D": [],
+        "C": [
+          14,
+          11,
+          9,
+          7
+        ]
+      },
+      "svar": "4♥",
+      "forklaring": "11 hp og fordelingen 6-3-0-4: 4♥. Meldingen viser: Texas Transfer: 6+ spar og 10–14 hp, direkte udgang – makker melder 4♠."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          13,
+          8,
+          7,
+          3
+        ],
+        "H": [
+          14,
+          12,
+          7,
+          5,
+          4,
+          2
+        ],
+        "D": [],
+        "C": [
+          12,
+          7
+        ]
+      },
+      "svar": "2♦",
+      "forklaring": "15 hp og fordelingen 5-6-0-2: 2♦. Meldingen viser: Jacoby-transfer til hjerter: 6+ hjerter og 15+ hp, sleminteresse."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "4♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          13,
+          11
+        ],
+        "H": [
+          13,
+          12,
+          4,
+          2
+        ],
+        "D": [
+          14,
+          11,
+          9
+        ],
+        "C": [
+          11,
+          8,
+          5,
+          3
+        ]
+      },
+      "svar": "4♥",
+      "forklaring": "15 hp og fordelingen 2-4-3-4: 4♥. Meldingen viser: Fuldfører Texas Transfer: 4♥ er sluttkontrakten."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "4♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          11,
+          2
+        ],
+        "H": [
+          13,
+          10,
+          9,
+          5
+        ],
+        "D": [
+          14,
+          11,
+          6,
+          5
+        ],
+        "C": [
+          14,
+          3
+        ]
+      },
+      "svar": "4♠",
+      "forklaring": "17 hp og fordelingen 3-4-4-2: 4♠. Meldingen viser: Fuldfører Texas Transfer: 4♠ er sluttkontrakten."
+    }
+  ],
+  "faldgruber": [
+    "Texas Transfer går direkte i udgang: med 15+ hp og 6+ i major overføres først med 2♦/2♥, så der er plads til slem.",
+    "Med 6-4 i major og 10+ hp starter svarer med Stayman, ikke med Texas (se kortet Smolen).",
+    "Med Texas er 2♦/2♥ ikke længere transfer for enhver styrke: 10–14 hp med 6+ i major melder 4♦/4♥."
+  ],
+  "aabne": [],
+  "relaterede": [
+    "Transfer",
+    "Smolen"
+  ],
+  "traener": {
+    "url": "traener.html?k=texas",
+    "pool": "pools/texas.json"
+  }
+}

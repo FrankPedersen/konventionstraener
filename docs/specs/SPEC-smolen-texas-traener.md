@@ -31,3 +31,18 @@ Syv situationer: svarers første melding over 1NT, åbners fuldførelse af Texas
 6. Åbner melder 3NT med højst 2 kort i svarers 5-farve, også med 3 kort i svarers 4-farve (4-3-fit undgås); står i `viser`-teksten.
 7. Ingen fortsættelser efter 2♣–2♥/2♠ eller almindelig Jacoby i denne træner.
 8. Én træner og ét kort; kortet `transfer` har en note om Texas Transfer.
+
+## Delt i to (9. december 2026, Franks ønske)
+
+Smolen og Texas Transfer er nu to konventioner, hver med egen træner, regelfil, pulje, kort og tjek:
+
+| Konvention | Regelfil | Modul | Pulje | Kort | Tjek |
+| --- | --- | --- | --- | --- | --- |
+| `smolen` | `dealer/regler/smolen.yaml` | `dealer/smolen.py` | `pools/smolen.json` | `data/kort/smolen.json` | `tools/tjek_smolen.py` |
+| `texas` | `dealer/regler/texas.yaml` | `dealer/texas.py` | `pools/texas.json` | `data/kort/texas.json` | `tools/tjek_texas.py` |
+
+Fælles byggekode står i `dealer/svar1nt.py`; `smolen-texas.yaml`, `dealer/smolen_texas.py`, puljen og kortet `smolen-texas` er væk. Reglerne er de samme, fordelt således:
+
+- **Smolen** (5 situationer): svarers melding over 1NT (Stayman med 6-4 og 5-4, Jacoby med 5-5 og 5-farve, Stayman med en 4-farve), åbners svar på 2♣, Smolen-springet og åbners valg efter 3♥/3♠. `uden_for` fjerner nu også 6+ i major uden 4-farve i den anden major og 6-4 under 10 hp: de hører til Texas.
+- **Texas Transfer** (3 situationer): svarers melding med 6+ i major (Texas 4♦/4♥ med 10–14 hp, Jacoby 2♦/2♥ med 15+ hp og med højst 9 hp) og åbners fuldførelse 4♥/4♠. 6-4 i major med 10+ hp står i `uden_for` (Stayman først, se Smolen).
+- Hullerne er 0 %, døde regler 0 i alle otte situationer.
