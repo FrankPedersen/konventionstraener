@@ -12,6 +12,8 @@
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const rødt = k => k === '♥' || k === '♦';
+  /* tekst med røde hjerter og ruder */
+  const farv = s => esc(s).replace(/[♥♦]️?/g, '<span class="r su">$&</span>');
   const blandet = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
   /* ---------- fremdrift ---------- */
@@ -33,8 +35,12 @@
   const GENITIV = /(?<![A-Za-zÆØÅæøå])(Nord|Øst|Syd|Vest)s(?![A-Za-zÆØÅæøå])/g;
   function drejStreng(t, k) {
     if (!k) return t;
-    const trin1 = t.replace(GENITIV, (m, n) => NAVNE[(NAVNE.indexOf(n) + k) % 4] + 's');
-    return drejTekst(trin1, k);
+    /* "Nord-Syds" er et parnavn i genitiv: det lægges til side, så "Syds" ikke drejes alene */
+    const par = [];
+    const uden = t.replace(/(Nord-Syd|Øst-Vest)s(?![A-Za-zÆØÅæøå])/g, (m, p) => { par.push(drejTekst(p, k) + 's'); return '\u0001'; });
+    const trin1 = uden.replace(GENITIV, (m, n) => NAVNE[(NAVNE.indexOf(n) + k) % 4] + 's');
+    let nr = 0;
+    return drejTekst(trin1, k).replace(/\u0001/g, () => par[nr++]);
   }
   function drej(v, k, nøgle) {
     if (k === 0) return v;
@@ -107,6 +113,27 @@
     return { mel, iTur, midt, straf };
   }
 
+  /* Når meldeforløbet er slut, ligger meldekortene ikke længere på bordet: det vises som skema i midten,
+     så kortene ved sæderne kun er dem, der er spillet, eller strafkort */
+  const iSpil = st => !st.iTur && st.mel.length > 0 && !st.mel.some(b => b.fejl || b.boble);
+  const budTekst = b => (b === 'Pas' ? 'Pas' : farv(b));
+  function kontrakt(mel) {
+    let sidst = -1, dbl = '';
+    mel.forEach((b, i) => { if (/^[1-7]/.test(b.bud)) { sidst = i; dbl = ''; } else if (b.bud === 'X' || b.bud === 'XX') dbl = ' ' + b.bud; });
+    if (sidst < 0) return '';
+    const bud = mel[sidst];
+    const par = s => (s === 'N' || s === 'S' ? 'NS' : 'ØV');
+    const farve = b => b.replace(/^\d/, '');
+    const fører = mel.find(b => /^[1-7]/.test(b.bud) && par(b.s) === par(bud.s) && farve(b.bud) === farve(bud.bud)).s;
+    return `<div class="kontrakt">Kontrakt <b>${farv(bud.bud + dbl)}</b> · spilfører ${NAVN[fører]}</div>`;
+  }
+  function skema(mel, giver) {
+    const kolonner = ['V', 'N', 'Ø', 'S'];
+    const celler = Array(kolonner.indexOf(giver)).fill('<span></span>')
+      .concat(mel.map(b => `<span${b.alert ? ' class="al" title="Alert"' : ''}>${budTekst(b.bud)}</span>`));
+    return `<div class="skema">${kolonner.map(s => `<b>${NAVN[s]}</b>`).join('')}${celler.join('')}</div>`;
+  }
+
   function tegnBord(sc, trinNr, valgt) {
     const st = tilstand(sc, trinNr);
     const trin = sc.trin[trinNr];
@@ -114,7 +141,9 @@
     const klikSvar = trin.klik || null;
     const tæller = { N: 0, Ø: 0, S: 0, V: 0 };
     const bakker = { N: '', Ø: '', S: '', V: '' };
-    st.mel.forEach(b => { tæller[b.s]++; bakker[b.s] += budKort(b, tæller[b.s]); });
+    const spil = iSpil(st);
+    if (!spil) st.mel.forEach(b => { tæller[b.s]++; bakker[b.s] += budKort(b, tæller[b.s]); });
+    st.midt.forEach(k => { bakker[k.fra] += spilKort(k, k.tekst); });
     if (st.iTur) bakker[st.iTur] += '<div class="mk spoerg" aria-label="I tur">?</div>';
     const sæder = SÆDER.map(s => {
       const dig = sc.perspektiv === s;
@@ -132,15 +161,14 @@
       }
       const attrs = klik ? ` role="button" tabindex="0" aria-label="${NAVN[s]}" data-saede="${s}"` : '';
       return `<div class="saede ${s}${klik ? ' valgbar' : ''}${facitCls}"${attrs}><div class="hoved"><b>${NAVN[s]}</b>${mærker}</div>`
-        + `<div class="bakke">${bakker[s]}</div>${hånd}${strafHtml}</div>`;
+        + `<div class="bakke${/class="(badge|boble)/.test(bakker[s]) ? ' mrk' : ''}">${bakker[s]}</div>${hånd}${strafHtml}</div>`;
     }).join('');
     const nsVul = sc.zone === 'NS' || sc.zone === 'Alle', øvVul = sc.zone === 'ØV' || sc.zone === 'Alle';
-    const midtKort = st.midt.length
-      ? `<div class="midtekort">${st.midt.map(k => spilKort(k, k.tekst)).join('')}</div>` : '';
+    const melding = spil ? skema(st.mel, sc.giver) + kontrakt(st.mel) : '';
     const rolle = sc.perspektiv === 'TL' ? 'Du er turneringsleder' : `Du sidder ${NAVN[sc.perspektiv]}`;
     const midte = `<div class="midte"><div class="info-linje"><span class="mærke">Giver ${NAVN[sc.giver]}</span></div>`
       + `<div class="zone" aria-label="Zone"><div class="${nsVul ? 'vul' : ''}">Nord-Syd</div><div class="${øvVul ? 'vul' : ''}">Øst-Vest</div></div>`
-      + `<div class="rolle-linje">${esc(rolle)}</div>${midtKort}</div>`;
+      + `<div class="rolle-linje">${esc(rolle)}</div>${melding}</div>`;
     $('bordet').innerHTML = `<div class="bord" id="bordflade">${sæder}${midte}</div>`;
   }
 
@@ -204,6 +232,7 @@
   function startRunde(emneId) {
     rd = { emneId, opg: trækOpgaver(emneId), nr: 0, trin: 0, ok: [] };
     $('vaelg').hidden = true; $('runde').hidden = false;
+    document.body.classList.add('i-runde');
     visOpgave();
     window.scrollTo({ top: 0 });
   }
@@ -221,7 +250,7 @@
     $('legende').innerHTML = '<span>Rødt kort med udråbstegn: fejlen ved bordet.</span><span>Hvid taleboble: tænketid.</span><span>Gult kort: alert.</span>';
     o.trinSvar = [];
     o.delOk = true;
-    $('panel').innerHTML = `<h2>${esc(sc.titel)}</h2><div id="trinliste"></div>`;
+    $('panel').innerHTML = `<h2>${farv(sc.titel)}</h2><div id="trinliste"></div>`;
     visTrin(0);
   }
 
@@ -233,9 +262,9 @@
     blok.className = i ? 'trin2' : '';
     blok.id = 'trin' + i;
     const flere = sc.trin.length > 1;
-    let html = `<p class="trin-hoved">${flere ? `<span class="nr">${i + 1}</span>` : ''}${esc(t.navn || '')}</p><p class="spm">${esc(t.sp)}</p>`;
+    let html = `<p class="trin-hoved">${flere ? `<span class="nr">${i + 1}</span>` : ''}${esc(t.navn || '')}</p><p class="spm">${farv(t.sp)}</p>`;
     if (t.klik) html += '<p class="klikhint">Svaret gives ved at klikke på det sæde ved bordet, spørgsmålet drejer sig om.</p>';
-    else html += '<div class="valg">' + t.valgRæk.map((v, j) => `<button type="button" data-v="${j}"><span class="bogstav">${BOGSTAV[j]}</span><span>${esc(v)}</span></button>`).join('') + '</div>';
+    else html += '<div class="valg">' + t.valgRæk.map((v, j) => `<button type="button" data-v="${j}"><span class="bogstav">${BOGSTAV[j]}</span><span>${farv(v)}</span></button>`).join('') + '</div>';
     html += '<div class="facitrum"></div><div class="knapper"></div>';
     blok.innerHTML = html;
     $('trinliste').appendChild(blok);
@@ -256,7 +285,7 @@
     o.trinSvar[i] = { ok, par: t.par };
     if (!ok) o.delOk = false;
     const blok = $('trin' + i);
-    blok.querySelector('.facitrum').innerHTML = `<div class="facit${ok ? '' : ' fejl'}"><b>${ok ? 'Rigtigt.' : 'Ikke helt.'}</b> <span class="par">${esc(t.par)}</span>${esc(t.forklaring)}${lovLinje(t.par)}</div>`;
+    blok.querySelector('.facitrum').innerHTML = `<div class="facit${ok ? '' : ' fejl'}"><b>${ok ? 'Rigtigt.' : 'Ikke helt.'}</b> <span class="par">${esc(t.par)}</span>${farv(t.forklaring)}${lovLinje(t.par)}</div>`;
     const knapper = blok.querySelector('.knapper');
     const sidste = i === sc.trin.length - 1;
     const knap = document.createElement('button');
@@ -297,7 +326,7 @@
     const rigtige = rd.ok.filter(Boolean).length;
     const liste = rd.opg.map((o, i) => {
       const fejlPar = o.trinSvar.filter(x => !x.ok).map(x => x.par);
-      return `<li class="${rd.ok[i] ? 'ok' : 'fejl'}"><b>${rd.ok[i] ? '✓' : '✗'}</b><span>${esc(o.sc.titel)}</span><span class="par">${esc(rd.ok[i] ? o.sc.par : fejlPar.join(' · '))}</span></li>`;
+      return `<li class="${rd.ok[i] ? 'ok' : 'fejl'}"><b>${rd.ok[i] ? '✓' : '✗'}</b><span>${farv(o.sc.titel)}</span><span class="par">${esc(rd.ok[i] ? o.sc.par : fejlPar.join(' · '))}</span></li>`;
     }).join('');
     const mangler = rd.opg.filter((_, i) => !rd.ok[i]).length;
     $('bordet').innerHTML = ''; $('legende').innerHTML = '';
@@ -307,7 +336,7 @@
       + (mangler ? '<p>Paragrafferne ved de forkerte svar står til højre. De opgaver trækkes oftere ved næste runde.</p>' : '<p>Alle opgaver rigtige. Opgaver, der er svaret rigtigt på, trækkes sjældnere.</p>')
       + `<ul class="rliste">${liste}</ul><div class="knapper"><button type="button" class="knap2" id="igen">Ny runde</button><button type="button" class="knap2 sek" id="emnevalg">Vælg andet emne</button></div>`;
     $('igen').addEventListener('click', () => { $('panel').className = 'panel'; startRunde(rd.emneId); });
-    $('emnevalg').addEventListener('click', () => { $('panel').className = 'panel'; $('runde').hidden = true; $('vaelg').hidden = false; tegnEmner(); window.scrollTo({ top: 0 }); });
+    $('emnevalg').addEventListener('click', () => { $('panel').className = 'panel'; $('runde').hidden = true; $('vaelg').hidden = false; document.body.classList.remove('i-runde'); tegnEmner(); window.scrollTo({ top: 0 }); });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
