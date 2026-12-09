@@ -46,9 +46,10 @@ def classify_for(sid):
 
 def sampler_for(sid):
     """Svarerens hånd: en tredjedel ægte tilfældige hænder, resten med jævnt trukket fordeling (højst 8 i en farve og mindst så
-    mange i trumf, som forudsætningen kræver), 6–15 hp."""
+    mange i trumf, som forudsætningen kræver): 10–12 hp efter støtte (1♥ – 3♥, 1♠ – 3♠), 6–15 hp efter et spring (Franks svar)."""
     trumf = BOGSTAV[K.situationer[sid]['trumf']]
-    kraev = 4 if sid.startswith('alfa_spring') else 3
+    kraev = 4
+    hp_min, hp_max = (6, 15) if sid.startswith('alfa_spring') else (10, 12)
 
     def sampler():
         if random.random() < 1 / 3:
@@ -60,7 +61,7 @@ def sampler_for(sid):
         for _ in range(8):
             hand = {s: sorted(random.sample(range(2, 15), n), reverse=True) for s, n in zip(SUITS, form)}
             hp = R.hp_of([x for s in SUITS for x in hand[s]])
-            if 6 <= hp <= 15:
+            if hp_min <= hp <= hp_max:
                 break
         return hand, hp, R.sp_of(R.lengths_of(hand), hp)
     return sampler
@@ -134,7 +135,7 @@ def bonus(sid):
         rigtig = (f"Beta: 2. og 3. omgangs kontrol i {DAFARVE[alfa]}", f"Beta: 2nd- and 3rd-round control in {ENFARVE[alfa]}")
         forkerte = [(f"Alfa: 1. og 2. omgangs kontrol og esser i {DAFARVE[alfa]}", f"Alfa: 1st- and 2nd-round control and aces in {ENFARVE[alfa]}"),
                     (f"Gamma: trumflængde og tophonnører i {DAFARVE[trumf]}", f"Gamma: trump length and top honours in {ENFARVE[trumf]}")]
-        hvorfor = (f"Når spørgeren gentager Alfa-farven efter 1. trin (ingen kontrol), spørger han eller hun efter 3. omgangs kontrol (dame x x eller dobbeltton).",
+        hvorfor = (f"Når spørgeren gentager Alfa-farven efter 1. trin (ingen kontrol), spørger han eller hun efter 3. omgangs kontrol (dame x x eller doubleton).",
                    "When the asker repeats the Alfa suit after step 1 (no control), the asker asks for third-round control (Q x x or a doubleton).")
         q = (f"Hvad spørger makkers {bud} om?", f"What does partner's {bud} ask?")
     else:
@@ -147,9 +148,9 @@ def bonus(sid):
     return _spoergsmaal(q, rigtig, forkerte, hvorfor)
 
 
-# Døde regler: Beta 3. trin (2. omgangs kontrol) kan ikke forekomme, fordi Alfa 1. trin allerede har nægtet konge og singleton.
-# De kommer ikke i puljen; tools/tjek_trelde.py --huller kontrollerer, at listen stadig passer. Spørgsmålet til Frank står i pull requesten.
-DOEDE = {('beta_1hj', '5♦'), ('beta_1sp', '5♠')}
+# Ingen døde regler (Franks svar 9. december 2026: Beta 3. trin er slettet, fordi Alfa 1. trin allerede har nægtet konge og singleton).
+# tools/tjek_trelde.py --huller kontrollerer det.
+DOEDE = set()
 
 SITUATIONS, CLASSIFIERS, SAMPLERS, PER = {}, {}, {}, {}
 for sid in K.raekkefoelge:

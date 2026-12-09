@@ -4,7 +4,7 @@ beskrivelse: Spørgemeldinger efter en fastlagt trumffarve: Alfa (kontrol i en s
 # Regelfilen er bygget af specifikationen "Trelde-spørgemeldinger" (Franks tabeller for Alfa, Beta og Gamma). Situationens `trumf:` og
 # `alfa:` er farvenavne, som betingelserne bruger som `trumf` og `alfa`. Svarskridtene (trin) er de næste bud over spørgemeldingen i
 # rækkefølgen klør, ruder, hjerter, spar, sans; trumffarven er et almindeligt trin og aldrig et stop. Rollen er altid den, der svarer på
-# spørgemeldingen ("Dig"); spørgeren er makker. Styrke og trumflængde hos svareren står ikke i specifikationen og står i `forudsaetning`
+# spørgemeldingen ("Dig"); spørgeren er makker. 
 # som et skøn (se pull requesten). Felterne `viser` og `viser_en` er tilføjet til træneren.
 
 situationer:
@@ -14,7 +14,7 @@ situationer:
     forloeb: "1♥ - Pas - 3♥ - Pas - 3♠ - Pas - ?"
     trumf: hjerter
     alfa: spar
-    forudsaetning: "hp >= 6 og hp <= 15 og trumf >= 3"
+    forudsaetning: "hp >= 10 og hp <= 12 og trumf >= 4"
     regler:
       - melding: "3NT"
         betingelse: "kontrol(alfa) == 0"
@@ -48,7 +48,7 @@ situationer:
     forloeb: "1♥ - Pas - 3♥ - Pas - 4♣ - Pas - ?"
     trumf: hjerter
     alfa: kloer
-    forudsaetning: "hp >= 6 og hp <= 15 og trumf >= 3"
+    forudsaetning: "hp >= 10 og hp <= 12 og trumf >= 4"
     regler:
       - melding: "4♦"
         betingelse: "kontrol(alfa) == 0"
@@ -80,7 +80,7 @@ situationer:
     forloeb: "1♥ - Pas - 3♥ - Pas - 4♦ - Pas - ?"
     trumf: hjerter
     alfa: ruder
-    forudsaetning: "hp >= 6 og hp <= 15 og trumf >= 3"
+    forudsaetning: "hp >= 10 og hp <= 12 og trumf >= 4"
     regler:
       - melding: "4♥"
         betingelse: "kontrol(alfa) == 0"
@@ -112,7 +112,7 @@ situationer:
     forloeb: "1♠ - Pas - 3♠ - Pas - 4♣ - Pas - ?"
     trumf: spar
     alfa: kloer
-    forudsaetning: "hp >= 6 og hp <= 15 og trumf >= 3"
+    forudsaetning: "hp >= 10 og hp <= 12 og trumf >= 4"
     regler:
       - melding: "4♦"
         betingelse: "kontrol(alfa) == 0"
@@ -145,7 +145,7 @@ situationer:
     forloeb: "1♠ - Pas - 3♠ - Pas - 4♦ - Pas - ?"
     trumf: spar
     alfa: ruder
-    forudsaetning: "hp >= 6 og hp <= 15 og trumf >= 3"
+    forudsaetning: "hp >= 10 og hp <= 12 og trumf >= 4"
     regler:
       - melding: "4♥"
         betingelse: "kontrol(alfa) == 0"
@@ -242,7 +242,7 @@ situationer:
     forloeb: "1♥ - Pas - 3♥ - Pas - 3♠ - Pas - 3NT - Pas - 4♠ - Pas - ?"
     trumf: hjerter
     alfa: spar
-    forudsaetning: "hp >= 6 og hp <= 15 og trumf >= 3"
+    forudsaetning: "hp >= 10 og hp <= 12 og trumf >= 4"
     regler:
       - melding: "4NT"
         betingelse: "kontrol(alfa) == 0 og trekontrol(alfa) == 0"
@@ -250,19 +250,15 @@ situationer:
         viser_en: "Step 1: no control in spades (3+ small cards without the queen); the suit is wide open"
       - melding: "5♣"
         betingelse: "trekontrol(alfa) == 1"
-        viser: "2. trin: 3. omgangs kontrol i spar (dame x x eller dobbeltton)"
+        viser: "2. trin: 3. omgangs kontrol i spar (dame x x eller doubleton)"
         viser_en: "Step 2: 3rd-round control in spades (Q x x or a doubleton)"
-      - melding: "5♦"
-        betingelse: "kontrol(alfa) == 2"
-        viser: "3. trin: 2. omgangs kontrol i spar (konge x eller singleton) – kan ikke forekomme efter 1. trin på Alfa, som allerede har nægtet den"
-        viser_en: "Step 3: 2nd-round control in spades (K x or a singleton) – cannot occur after step 1 on Alfa, which already denied it"
 
   # Beta: spørgeren gentager Alfa-farven (5♣) efter 1. trin
   - id: beta_1sp
     forloeb: "1♠ - Pas - 3♠ - Pas - 4♣ - Pas - 4♦ - Pas - 5♣ - Pas - ?"
     trumf: spar
     alfa: kloer
-    forudsaetning: "hp >= 6 og hp <= 15 og trumf >= 3"
+    forudsaetning: "hp >= 10 og hp <= 12 og trumf >= 4"
     regler:
       - melding: "5♦"
         betingelse: "kontrol(alfa) == 0 og trekontrol(alfa) == 0"
@@ -270,18 +266,14 @@ situationer:
         viser_en: "Step 1: no control in clubs (3+ small cards without the queen); the suit is wide open"
       - melding: "5♥"
         betingelse: "trekontrol(alfa) == 1"
-        viser: "2. trin: 3. omgangs kontrol i klør (dame x x eller dobbeltton)"
+        viser: "2. trin: 3. omgangs kontrol i klør (dame x x eller doubleton)"
         viser_en: "Step 2: 3rd-round control in clubs (Q x x or a doubleton)"
-      - melding: "5♠"
-        betingelse: "kontrol(alfa) == 2"
-        viser: "3. trin: 2. omgangs kontrol i klør (konge x eller singleton) – kan ikke forekomme efter 1. trin på Alfa, som allerede har nægtet den"
-        viser_en: "Step 3: 2nd-round control in clubs (K x or a singleton) – cannot occur after step 1 on Alfa, which already denied it"
 
   # Gamma: spørgeren melder trumffarven (4♥); efter Alfa 3♠ og svaret 4♦ (3. trin)
   - id: gamma_1hj
     forloeb: "1♥ - Pas - 3♥ - Pas - 3♠ - Pas - 4♦ - Pas - 4♥ - Pas - ?"
     trumf: hjerter
-    forudsaetning: "hp >= 6 og hp <= 15 og trumf >= 3"
+    forudsaetning: "hp >= 10 og hp <= 12 og trumf >= 4"
     regler:
       - melding: "4♠"
         betingelse: "trumftoppe(trumf) == 0"
@@ -308,7 +300,7 @@ situationer:
   - id: gamma_1sp
     forloeb: "1♠ - Pas - 3♠ - Pas - 4♦ - Pas - 4♥ - Pas - 4♠ - Pas - ?"
     trumf: spar
-    forudsaetning: "hp >= 6 og hp <= 15 og trumf >= 3"
+    forudsaetning: "hp >= 10 og hp <= 12 og trumf >= 4"
     regler:
       - melding: "4NT"
         betingelse: "trumftoppe(trumf) == 0"

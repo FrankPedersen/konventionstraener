@@ -89,12 +89,7 @@
     {
       "bud": "2. trin",
       "noegle": "gul",
-      "viser": "3. omgangs kontrol (D x x eller dobbeltton x x)"
-    },
-    {
-      "bud": "3. trin",
-      "noegle": "gul",
-      "viser": "2. omgangs kontrol (K x eller singleton), hvis den ikke allerede er vist"
+      "viser": "3. omgangs kontrol (D x x eller doubleton x x)"
     },
     {
       "gruppe": "Gamma – trin over trumffarven på 4-trinnet (længde og tophonnører E, K, D i trumf)"
@@ -333,7 +328,7 @@
       "note": "Springet i en ny farve uden fit fastlægger makkers farve (spar) som trumf."
     },
     {
-      "titel": "Beta efter 1♥ – 3♥ – 3♠ – 3NT – 4♠: trin er 4NT, 5♣, 5♦",
+      "titel": "Beta efter 1♥ – 3♥ – 3♠ – 3NT – 4♠: trin er 4NT, 5♣",
       "auction": [
         [
           "Makker",
@@ -389,10 +384,10 @@
         {
           "bud": "5♣",
           "noegle": "gul",
-          "viser": "2. trin: 3. omgangs kontrol i spar (dame x x eller dobbeltton)"
+          "viser": "2. trin: 3. omgangs kontrol i spar (dame x x eller doubleton)"
         }
       ],
-      "note": "Beta spørger kun, når Alfa fik 1. trin (ingen kontrol); 2. omgangs kontrol (3. trin) er allerede nægtet, så 5♦ kan ikke forekomme."
+      "note": "Beta spørger kun, når Alfa fik 1. trin (ingen kontrol); 2. omgangs kontrol (konge x eller singleton) er allerede nægtet, så Beta har kun to trin."
     },
     {
       "titel": "Gamma efter 1♥ – 3♥ – 3♠ – 4♦ – 4♥: trin er 4♠, 4NT, 5♣, 5♦, 5♥",
@@ -507,29 +502,29 @@
       ],
       "haand": {
         "S": [
-          10,
+          11,
+          7,
           2
         ],
         "H": [
+          13,
           10,
-          9,
-          6,
-          4
+          8,
+          7
         ],
         "D": [
-          14,
           13,
-          11,
           9,
-          7,
-          3
+          7
         ],
         "C": [
-          3
+          13,
+          10,
+          9
         ]
       },
       "svar": "3NT",
-      "forklaring": "8 hp og fordelingen 2-4-6-1: 3NT. Meldingen viser: 1. trin: ingen kontrol i spar (2+ små, dame x x eller knægt x x); alle antal esser."
+      "forklaring": "10 hp og fordelingen 3-4-3-3: 3NT. Meldingen viser: 1. trin: ingen kontrol i spar (2+ små, dame x x eller knægt x x); alle antal esser."
     },
     {
       "auction": [
@@ -565,139 +560,139 @@
       "haand": {
         "S": [],
         "H": [
-          14,
           12,
           10,
+          9,
+          3
+        ],
+        "D": [
+          14,
+          12,
+          11,
+          10,
+          9,
+          5,
+          4,
+          3
+        ],
+        "C": [
+          11
+        ]
+      },
+      "svar": "4♥",
+      "forklaring": "10 hp og fordelingen 0-4-8-1: 4♥. Meldingen viser: 4. trin: 1. kontrol i spar (es eller renonce) og 0 eller 1 es (trumffarven er et trin, ikke et stop)."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "3♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "3♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          13,
+          8,
+          7,
+          5
+        ],
+        "H": [
+          14,
+          11,
+          10,
+          9,
           6,
           5,
           2
         ],
+        "D": [],
+        "C": [
+          9
+        ]
+      },
+      "svar": "4♠",
+      "forklaring": "12 hp og fordelingen 5-7-0-1: 4♠. Meldingen viser: 5. trin: 1. kontrol i spar (es eller renonce) og 2 esser."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "3♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "3♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [],
+        "H": [
+          13,
+          10,
+          8,
+          7,
+          5
+        ],
         "D": [
+          14,
           10,
           9,
+          6,
+          4,
           3,
           2
         ],
         "C": [
-          10,
-          9,
-          5
-        ]
-      },
-      "svar": "4♥",
-      "forklaring": "6 hp og fordelingen 0-6-4-3: 4♥. Meldingen viser: 4. trin: 1. kontrol i spar (es eller renonce) og 0 eller 1 es (trumffarven er et trin, ikke et stop)."
-    },
-    {
-      "auction": [
-        [
-          "Makker",
-          "1♥"
-        ],
-        [
-          "Modstander",
-          "Pas"
-        ],
-        [
-          "Dig",
-          "3♥"
-        ],
-        [
-          "Modstander",
-          "Pas"
-        ],
-        [
-          "Makker",
-          "3♠"
-        ],
-        [
-          "Modstander",
-          "Pas"
-        ],
-        [
-          "Dig",
-          "?"
-        ]
-      ],
-      "haand": {
-        "S": [
-          14,
-          12,
-          9,
-          8,
-          7,
-          5,
-          4
-        ],
-        "H": [
-          13,
-          8,
-          3
-        ],
-        "D": [
-          11,
-          10,
-          2
-        ],
-        "C": []
-      },
-      "svar": "4♠",
-      "forklaring": "10 hp og fordelingen 7-3-3-0: 4♠. Meldingen viser: 5. trin: 1. kontrol i spar (es eller renonce) og 2 esser."
-    },
-    {
-      "auction": [
-        [
-          "Makker",
-          "1♥"
-        ],
-        [
-          "Modstander",
-          "Pas"
-        ],
-        [
-          "Dig",
-          "3♥"
-        ],
-        [
-          "Modstander",
-          "Pas"
-        ],
-        [
-          "Makker",
-          "3♠"
-        ],
-        [
-          "Modstander",
-          "Pas"
-        ],
-        [
-          "Dig",
-          "?"
-        ]
-      ],
-      "haand": {
-        "S": [
           14
-        ],
-        "H": [
-          14,
-          10,
-          8,
-          6,
-          2
-        ],
-        "D": [
-          14,
-          13,
-          9,
-          8,
-          7,
-          4,
-          3
-        ],
-        "C": []
+        ]
       },
       "svar": "4NT",
-      "forklaring": "15 hp og fordelingen 1-5-7-0: 4NT. Meldingen viser: 6. trin: 1. kontrol i spar (es eller renonce) og 3 eller flere esser."
+      "forklaring": "11 hp og fordelingen 0-5-7-1: 4NT. Meldingen viser: 6. trin: 1. kontrol i spar (es eller renonce) og 3 eller flere esser."
     },
     {
       "auction": [
@@ -732,28 +727,29 @@
       ],
       "haand": {
         "S": [
-          14,
           13,
-          9,
-          8,
-          6,
-          4,
-          3
+          10,
+          7,
+          5,
+          2
         ],
         "H": [
-          13,
+          14,
           12,
-          8,
-          6,
-          5
+          11,
+          10,
+          3
         ],
-        "D": [],
+        "D": [
+          3
+        ],
         "C": [
-          8
+          13,
+          3
         ]
       },
       "svar": "4♠",
-      "forklaring": "12 hp og fordelingen 7-5-0-1: 4♠. Meldingen viser: 3. trin: 2. kontrol i klør (konge eller singleton) og 2 eller flere esser (trumffarven er et trin, ikke et stop)."
+      "forklaring": "13 hp og fordelingen 5-5-1-2: 4♠. Meldingen viser: 3. trin: 2. kontrol i klør (konge eller singleton) og 2 eller flere esser (trumffarven er et trin, ikke et stop)."
     },
     {
       "auction": [
@@ -804,28 +800,29 @@
       ],
       "haand": {
         "S": [
-          7,
-          3
+          9,
+          6
         ],
         "H": [
-          14,
+          13,
           12,
-          8,
-          7,
-          4,
+          11,
+          6,
+          5,
           3,
           2
         ],
-        "D": [],
-        "C": [
-          14,
+        "D": [
           12,
-          11,
-          6
+          2
+        ],
+        "C": [
+          13,
+          8
         ]
       },
       "svar": "5♣",
-      "forklaring": "13 hp og fordelingen 2-7-0-4: 5♣. Meldingen viser: 2. trin: 3. omgangs kontrol i spar (dame x x eller dobbeltton)."
+      "forklaring": "11 hp og fordelingen 2-7-2-2: 5♣. Meldingen viser: 2. trin: 3. omgangs kontrol i spar (dame x x eller doubleton)."
     },
     {
       "auction": [
@@ -876,42 +873,41 @@
       ],
       "haand": {
         "S": [
-          4
+          10
         ],
         "H": [
           14,
           13,
           12,
           11,
-          10,
-          9,
-          8,
-          6
+          7,
+          5,
+          4,
+          3
         ],
         "D": [
-          11,
-          8,
-          6,
           5
         ],
-        "C": []
+        "C": [
+          12,
+          4,
+          2
+        ]
       },
       "svar": "5♥",
-      "forklaring": "11 hp og fordelingen 1-8-4-0: 5♥. Meldingen viser: 5. trin: alle 3 tophonnører (E K D) i trumf (trumffarven er et trin, ikke et stop)."
+      "forklaring": "12 hp og fordelingen 1-8-1-3: 5♥. Meldingen viser: 5. trin: alle 3 tophonnører (E K D) i trumf (trumffarven er et trin, ikke et stop)."
     }
   ],
   "faldgruber": [
     "Esserne tæller trumf konge som det 5. es: med ♥K og ét es er du på 2 esser.",
     "Et svar på parrets trumffarve (4♥ eller 4♠) er et trin, ikke et stop: spørgeren fortsætter, hvis spørgeren vil videre.",
-    "Beta spørger kun efter 1. trin på Alfa; en hånd med konge eller singleton i Alfa-farven har allerede svaret højere og får ikke Beta.",
+    "Beta spørger kun efter 1. trin på Alfa og har kun to trin; en hånd med konge eller singleton i Alfa-farven har allerede svaret højere og får ikke Beta.",
     "Gamma bygger på trumffarven meldt på 4-trinnet efter Alfa; en 4♥ eller 4♠ uden et forudgående Alfa-forløb er udgang.",
     "Spørgeren må kun starte Alfa, når spørgeren selv har styr på de øvrige sidefarver, så svaret giver et entydigt ja eller nej til slem."
   ],
   "aabne": [
-    "Hvilken styrke og trumflængde har den, der svarer, efter 1♥ – 3♥ og 1♠ – 3♠? Træneren bruger et skøn: mindst 3 trumfer (4 efter et spring) og en middelstærk hånd.",
-    "Tæller trinene Alfa-farven selv med som et trin? Træneren tæller den med, så Alfa 3♠ over hjerter giver trin 1–6 = 3NT, 4♣, 4♦, 4♥, 4♠, 4NT.",
-    "Hvordan tælles trinene, når de passerer 4NT og 5-trinnet (fx Alfa 4♦ efter 1♠ – 3♠)? Træneren tæller videre, 5♥ er 6. trin.",
-    "Kan Beta 3. trin (K x eller singleton) forekomme, når Alfa 1. trin nægter den?"
+    "Hvilken styrke og trumflængde har den, der svarer? Træneren bruger 10–12 hp og mindst 4 trumfer efter støtte (1♥ – 3♥, 1♠ – 3♠) og 6–15 hp og mindst 4 i farven efter et spring uden støtte.",
+    "Alfa 4♠ over hjerter og 4♥ over spar er ikke med i træneren; trinene ville ligge på 4NT og 5-trinnet."
   ],
   "relaterede": [
     "Cuebids",

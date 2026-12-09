@@ -31,7 +31,7 @@ def hand(s, h, d, c):
 
 
 # --- De nye mål ---------------------------------------------------------------------------------------------------
-# kontrol: 1 = es eller renonce, 2 = konge eller singleton, 0 = ingen; trekontrol: dame x x (eller længere) eller dobbeltton
+# kontrol: 1 = es eller renonce, 2 = konge eller singleton, 0 = ingen; trekontrol: dame x x (eller længere) eller doubleton
 H1 = R.Haand(hand([14, 5, 3], [13, 9, 4, 2], [12, 7, 6], [10, 8, 4, 3]))   # S: es; H: konge; D: dame x x; C: ingen
 MAAL = [('S', 1, 0), ('H', 2, 0), ('D', 0, 1), ('C', 0, 0)]
 for s, kontrol, tre in MAAL:
@@ -40,7 +40,7 @@ for s, kontrol, tre in MAAL:
 H2 = R.Haand(hand([], [14, 7], [13], [12, 11, 8, 6, 5, 4, 3, 2, 10, 9]))   # S: renonce; H: es x; D: singleton konge; C: 10 kort
 skal(H2.kontrol('S') == 1 and H2.kontrol('H') == 1 and H2.kontrol('D') == 2, 'Renonce og es er 1. kontrol, singleton er 2. kontrol')
 skal(R.Haand(hand([9, 4], [8, 6, 5], [11, 7, 3, 2], [14, 13, 12, 10])).trekontrol('S') == 1, 'Dobbeltton uden bedre kontrol er 3. omgangs kontrol')
-skal(R.Haand(hand([12, 4], [8, 6, 5], [11, 7, 3, 2], [14, 13, 12, 10])).trekontrol('S') == 1, 'Dame x er dobbeltton, altså 3. omgangs kontrol')
+skal(R.Haand(hand([12, 4], [8, 6, 5], [11, 7, 3, 2], [14, 13, 12, 10])).trekontrol('S') == 1, 'Dame x er doubleton, altså 3. omgangs kontrol')
 skal(R.Haand(hand([13, 4], [8, 6, 5], [11, 7, 3, 2], [14, 13, 12, 10])).trekontrol('S') == 0, 'Konge x er 2. kontrol, ikke 3.')
 skal(R.Haand(hand([11, 4, 3], [8, 6, 5], [12, 7, 3, 2], [14, 13, 12, 10])).trekontrol('S') == 0, 'Knægt x x er ingen kontrol')
 # noeglekort: esser + konge i trumf; trumftoppe: E, K, D i trumf
@@ -82,7 +82,7 @@ for sid in K.raekkefoelge:
     s = K.situationer[sid]
     fl = K.forloeb(sid)
     kind = sid.split('_')[0]
-    antal = {'alfa': 6, 'beta': 3, 'gamma': 5}[kind]
+    antal = {'alfa': 6, 'beta': 2, 'gamma': 5}[kind]
     meld = sorted((r['melding'] for r in s['regler']), key=lambda m: (int(m[0]), DEN.index(m[1:])))
     skal(meld == trin_efter(fl[-3], antal), f'{sid}: trinene skulle være {trin_efter(fl[-3], antal)}, er {meld}')
     skal(len(s['regler']) == antal, f'{sid}: {len(s["regler"])} regler, ikke {antal}')
@@ -101,24 +101,24 @@ for sid in K.raekkefoelge:
 # --- Klassiske eksempler (1♥ – 3♥ – 3♠, Alfa i spar, trumf hjerter) -----------------------------------------------------
 A = 'alfa_1hj_3sp'
 EKS = [
-    # (hånd, forventet svar, hvorfor)
-    (hand([12, 7, 3], [9, 8, 5, 4], [13, 10, 6], [11, 7, 3]), '3NT', 'dame x x i spar er ingen kontrol: 1. trin'),
-    (hand([13, 7, 3], [9, 8, 5, 4], [10, 6, 2], [14, 7, 3]), '4♣', 'konge i spar og ét es (klør): 2. trin'),
+    # (hånd, forventet svar, hvorfor); svareren efter 1♥ – 3♥ har 10–12 hp og 4+ hjerter
+    (hand([12, 7, 3], [9, 8, 5, 4], [13, 10, 6], [14, 11, 3]), '3NT', 'dame x x i spar er ingen kontrol: 1. trin'),
+    (hand([13, 7, 3], [9, 8, 5, 4], [14, 10, 6], [12, 11, 3]), '4♣', 'konge i spar og ét es (ruder): 2. trin'),
     (hand([13, 7, 3], [13, 8, 5, 4], [14, 6, 2], [9, 7, 3]), '4♦', 'konge i spar, es i ruder og konge i trumf = 2 esser: 3. trin'),
-    (hand([14, 7, 3], [9, 8, 5, 4], [12, 10, 2], [9, 7, 3]), '4♥', 'es i spar og ingen andre esser: 4. trin lander i trumffarven'),
-    (hand([14, 7, 3], [13, 8, 5, 4], [10, 6, 2], [9, 7, 3]), '4♠', 'es i spar og konge i trumf = 2 esser: 5. trin lander i Alfa-farven'),
+    (hand([14, 7, 3], [9, 8, 5, 4], [12, 11, 2], [13, 7, 3]), '4♥', 'es i spar og ingen andre esser: 4. trin lander i trumffarven'),
+    (hand([14, 7, 3], [13, 8, 5, 4], [12, 10, 2], [11, 7, 3]), '4♠', 'es i spar og konge i trumf = 2 esser: 5. trin lander i Alfa-farven'),
     (hand([], [13, 8, 5, 4, 3], [14, 6, 2], [14, 9, 7, 3, 2]), '4NT', 'renonce i spar, 2 esser og konge i trumf = 3: 6. trin'),
-    (hand([13], [9, 8, 5, 4], [14, 6, 2, 7], [10, 9, 7, 3]), '4♣', 'singleton konge i spar og ét es (ruder): 2. trin'),
+    (hand([13], [9, 8, 5, 4], [14, 6, 2, 7], [12, 11, 7, 3]), '4♣', 'singleton konge i spar og ét es (ruder): 2. trin'),
 ]
 for h, forventet, hvorfor in EKS:
     mål = R.Haand(h)
     skal(sum(len(v) for v in h.values()) == 13, f'Prøvehånden ({hvorfor}) har ikke 13 kort')
     skal(K.naar_frem(A, mål), f'Prøvehånden ({hvorfor}) skal kunne stå i {A}')
     skal(K.svar(A, mål)[0] == forventet, f'{hvorfor}: forventede {forventet}, fik {K.svar(A, mål)[0]}')
-# Beta (1♥ – 3♥ – 3♠ – 3NT – 4♠): 4NT ingen kontrol, 5♣ 3. omgangs kontrol, og 5♦ (2. kontrol) kan ikke forekomme.
-B_INGEN = hand([9, 7, 3], [9, 8, 5], [14, 6, 2, 4], [13, 7, 3])
-B_DAME = hand([12, 7, 3], [9, 8, 5], [11, 6, 2, 4], [13, 7, 3])
-B_DOBBELT = hand([9, 7], [9, 8, 5, 4], [14, 6, 2, 4], [13, 7, 3])
+# Beta (1♥ – 3♥ – 3♠ – 3NT – 4♠): 4NT ingen kontrol, 5♣ 3. omgangs kontrol. Der er kun to trin: 2. omgangs kontrol er nægtet på Alfa 1. trin.
+B_INGEN = hand([9, 7, 3], [9, 8, 5, 4], [14, 13, 4], [13, 11, 3])
+B_DAME = hand([12, 7, 3], [9, 8, 5, 4], [14, 13, 4], [11, 7, 3])
+B_DOBBELT = hand([9, 7], [9, 8, 5, 4], [14, 13, 4, 3], [12, 11, 3])
 for h, forventet in ((B_INGEN, '4NT'), (B_DAME, '5♣'), (B_DOBBELT, '5♣')):
     skal(K.naar_frem('beta_1hj', R.Haand(h)), 'Beta-hånden skal have svaret 3NT på Alfa')
     skal(K.svar('beta_1hj', R.Haand(h))[0] == forventet, f'Beta: forventede {forventet}, fik {K.svar("beta_1hj", R.Haand(h))[0]}')
@@ -126,13 +126,17 @@ skal(not K.naar_frem('beta_1hj', R.Haand(EKS[1][0])), 'En hånd med 2. kontrol (
 # Gamma (1♥ – 3♥ – 3♠ – 4♦ – 4♥): trin 1 4♠ … 5 5♥ (trumffarven på 5-trinnet er det 5. trin)
 G = [(hand([13, 7, 3], [9, 8, 5, 4], [14, 6, 2], [14, 7, 3]), '4♠'),         # ingen top i hjerter
      (hand([13, 7, 3], [14, 8, 5, 4], [14, 6, 2], [9, 7, 3]), '4NT'),        # es i hjerter
-     (hand([13, 7, 3], [14, 12, 5, 4], [14, 6, 2], [9, 7, 3]), '5♣')]        # to toppe, 4 hjerter
+     (hand([13, 7, 3], [13, 12, 5, 4], [14, 6, 2], [9, 7, 3]), '5♣')]        # to toppe, 4 hjerter
 for h, forventet in G:
     mål = R.Haand(h)
     skal(K.naar_frem('gamma_1hj', mål), 'Gamma-prøven skal kunne stå efter Alfa 3♠ og svaret 4♦ (3. trin)')
     skal(K.svar('gamma_1hj', mål)[0] == forventet, f'Gamma: forventede {forventet}, fik {K.svar("gamma_1hj", mål)[0]}')
 ER_5 = hand([13, 7, 3], [14, 13, 12, 5, 4], [8, 6, 2], [9, 7])           # alle tre toppe, 5 hjerter
 skal(K.naar_frem('gamma_1hj', R.Haand(ER_5)) and K.svar('gamma_1hj', R.Haand(ER_5))[0] == '5♥', 'E K D i trumf skal give 5. trin (5♥)')
+# Svarerens hånd efter støtte: 10–12 hp og 4+ trumfer; efter et spring 6–15 hp og 4+ i farven (Franks svar 9. december 2026)
+for sid, s in K.situationer.items():
+    skal('trumf >= 4' in s['forudsaetning'], f'{sid}: forudsætningen skal kræve 4+ trumfer')
+    skal(('hp >= 6 og hp <= 15' if sid.startswith('alfa_spring') else 'hp >= 10 og hp <= 12') in s['forudsaetning'], f'{sid}: forkert styrke i forudsætningen')
 
 # --- Puljen -------------------------------------------------------------------------------------------------------
 sti = os.path.join(ROD, 'pools', 'trelde.json')
