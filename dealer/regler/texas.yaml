@@ -31,22 +31,22 @@ situationer:
       # 2. 6+ major med sleminteresse (15+ HP) -> Jacoby Transfer først
       - melding: "2♦"
         betingelse: "hp >= 15 og hjerter >= 6"
-        viser: "Jacoby-transfer til hjerter: 6+ hjerter og 15+ hp, sleminteresse"
-        viser_en: "Jacoby transfer to hearts: 6+ hearts and 15+ HCP, slam interest"
+        viser: "Jacoby-transfer til hjerter: 5+ hjerter – her med 6+ hjerter og 15+ hp, sleminteresse"
+        viser_en: "Jacoby transfer to hearts: 5+ hearts – here with 6+ hearts and 15+ HCP, slam interest"
       - melding: "2♥"
         betingelse: "hp >= 15 og spar >= 6"
-        viser: "Jacoby-transfer til spar: 6+ spar og 15+ hp, sleminteresse"
-        viser_en: "Jacoby transfer to spades: 6+ spades and 15+ HCP, slam interest"
+        viser: "Jacoby-transfer til spar: 5+ spar – her med 6+ spar og 15+ hp, sleminteresse"
+        viser_en: "Jacoby transfer to spades: 5+ spades – here with 6+ spades and 15+ HCP, slam interest"
 
       # 3. Øvrige hænder med 6+ major (0-9 HP) -> almindelig Jacoby Transfer
       - melding: "2♥"
         betingelse: "hp <= 9 og spar >= 6"
-        viser: "Jacoby-transfer til spar: 6+ spar og højst 9 hp"
-        viser_en: "Jacoby transfer to spades: 6+ spades and at most 9 HCP"
+        viser: "Jacoby-transfer til spar: 5+ spar – her med 6+ spar og højst 9 hp, så Texas ikke er aktuel"
+        viser_en: "Jacoby transfer to spades: 5+ spades – here with 6+ spades and at most 9 HCP, so Texas does not apply"
       - melding: "2♦"
         betingelse: "hp <= 9 og hjerter >= 6"
-        viser: "Jacoby-transfer til hjerter: 6+ hjerter og højst 9 hp"
-        viser_en: "Jacoby transfer to hearts: 6+ hearts and at most 9 HCP"
+        viser: "Jacoby-transfer til hjerter: 5+ hjerter – her med 6+ hjerter og højst 9 hp, så Texas ikke er aktuel"
+        viser_en: "Jacoby transfer to hearts: 5+ hearts – here with 6+ hearts and at most 9 HCP, so Texas does not apply"
 
   # =========================================================
   # 2. TEXAS TRANSFER FULDFØRELSE (1NT - Pas - 4♦/4♥ - Pas - ?)
