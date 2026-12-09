@@ -145,16 +145,22 @@
   }
 
   /* ---------- opgaven ---------- */
-  const S = { emner: [], data: {}, register: {}, fremdrift: hentFremdrift() };
+  const S = { emner: [], data: {}, register: {}, dbf: {}, fremdrift: hentFremdrift() };
   let rd = null;   /* den aktuelle runde */
 
   function lovLinje(par) {
-    const rødder = [...new Set([...par.matchAll(/§\s*(\d+)/g)].map(m => m[1]))];
+    const rødder = [...new Set([...par.matchAll(/(?<!DBf )§\s*(\d+)/g)].map(m => m[1]))];
+    const dbf = [...new Set([...par.matchAll(/DBf §\s*(\d+)/g)].map(m => m[1]))];
     const dele = rødder.map(r => {
       const p = S.register[r];
       return p ? `§ ${r} ${esc(p.titel)} (lovbogens side ${p.side})` : null;
     }).filter(Boolean);
-    return dele.length ? `<p class="lov">Lov 2017: ${dele.join(' · ')}</p>` : '';
+    const dbfDele = dbf.map(r => {
+      const p = S.dbf[r];
+      return p ? `§ ${r} ${esc(p.titel)} (spillerhåndbogens side ${p.side})` : null;
+    }).filter(Boolean);
+    return (dele.length ? `<p class="lov">Lov 2017: ${dele.join(' · ')}</p>` : '')
+      + (dbfDele.length ? `<p class="lov">DBf's spillerhåndbog: ${dbfDele.join(' · ')}</p>` : '');
   }
 
   function trækOpgaver(emneId) {
@@ -325,7 +331,7 @@
     try {
       const hent = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u); return r.json(); };
       const [em, reg] = await Promise.all([hent('data/emner.json'), hent('data/lovregister.json')]);
-      S.emner = em.emner; S.register = reg.paragraffer;
+      S.emner = em.emner; S.register = reg.paragraffer; S.dbf = (reg.dbf || {}).paragraffer || {};
       await Promise.all(S.emner.map(async e => { S.data[e.id] = await hent('data/' + e.fil); }));
       tegnEmner();
     } catch (e) {

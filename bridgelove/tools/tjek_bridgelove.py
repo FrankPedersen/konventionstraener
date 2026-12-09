@@ -132,7 +132,9 @@ def tjek_hænder(sc, fejl):
 
 def main():
     fejl = []
-    register = json.loads((DATA / 'lovregister.json').read_text(encoding='utf-8'))['paragraffer']
+    reg_fil = json.loads((DATA / 'lovregister.json').read_text(encoding='utf-8'))
+    register = reg_fil['paragraffer']
+    dbf_register = reg_fil.get('dbf', {}).get('paragraffer', {})
     emner = json.loads((DATA / 'emner.json').read_text(encoding='utf-8'))['emner']
     ider = set()
     antal = 0
@@ -198,9 +200,12 @@ def main():
                         fejl.append(f'{id_} trin {n}: {felt} mangler')
             # paragrafhenvisninger
             tekst = sc['par'] + ' ' + ' '.join(t['par'] + ' ' + t['forklaring'] for t in sc['trin'])
-            for m in re.finditer(r'§ ?(\d+)', tekst):
+            for m in re.finditer(r'(?<!DBf )§ ?(\d+)', tekst):
                 if m.group(1) not in register:
                     fejl.append(f'{id_}: § {m.group(1)} findes ikke i lovregisteret')
+            for m in re.finditer(r'DBf § ?(\d+)', tekst):
+                if m.group(1) not in dbf_register:
+                    fejl.append(f'{id_}: DBf § {m.group(1)} findes ikke i lovregisteret (dbf)')
             if not re.search(r'§ ?\d+', sc['par']):
                 fejl.append(f'{id_}: par skal nævne en paragraf')
     if fejl:

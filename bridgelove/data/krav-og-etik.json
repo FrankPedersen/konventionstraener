@@ -1,7 +1,7 @@
 {
  "emneId": "krav-og-etik",
  "titel": "Krav på stik og bordets rettigheder",
- "beskrivelse": "Krav og afkald (§ 68–71), bordets rettigheder (§ 42–45F) og systemkort (§ 20G, § 40B).",
+ "beskrivelse": "Krav og afkald (§ 68–71), bordets rettigheder (§ 42–45F, § 66) og systemkort (§ 20G, § 40B).",
  "scenarier": [
   {
    "id": "krav-70c-1",
@@ -268,7 +268,7 @@
      ],
      "rigtig": 1,
      "par": "§ 20G3 og § 40B2b",
-     "forklaring": "Medmindre den regulerende myndighed fastsætter andre regler, må en spiller ikke se på sit eget systemkort fra meldeperiodens begyndelse, til spillet er forbi. Spilførers side må dog se på det under afklaringsperioden (§ 40B2b og § 20G3). DBf bruger den ret: i Online-DM for par er det ikke tilladt at se i egne systemnoter, og i DBf's spillerhåndbog må man kun se i den del af egne systemnoter, der angår forsvar mod modstandernes åbent forsvar-aftaler og højkunstige systemer, når man er i tur (DBf's spillerhåndbog, afsnit 102C og 103C1)."
+     "forklaring": "Medmindre den regulerende myndighed fastsætter andre regler, må en spiller ikke se på sit eget systemkort fra meldeperiodens begyndelse, til spillet er forbi. Spilførers side må dog se på det under afklaringsperioden (§ 40B2b og § 20G3)."
     }
    ]
   },
@@ -395,6 +395,208 @@
      "rigtig": 1,
      "par": "§ 68A",
      "forklaring": "En spiller gør også krav på stik, hvis han foreslår, at spillet standser, eller viser sine kort (§ 68A). Efter ethvert krav afbrydes spillet (§ 68D)."
+    }
+   ]
+  },
+  {
+   "id": "etik-42b1-1",
+   "par": "§ 42B1",
+   "titel": "Hvem må bordet spørge?",
+   "type": "C",
+   "perspektiv": "N",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "1♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "4♠"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "Pas"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Du sidder Nord som bordet. Vest spiller ♠K ud, og du lægger ♠5 fra bordet. Øst spiller ♠3, men Syd lægger ♦3. Du vil gerne sikre dig mod en kulørsvigt. Hvem må du spørge, om vedkommende ikke har flere spar? Svaret gives ved at klikke på spilleren ved bordet.",
+     "klik": "S",
+     "par": "§ 42B1",
+     "forklaring": "Bekender spilfører ikke, må bordet spørge spilfører, om vedkommende har et kort i den udspillede farve. Bordet må derimod ikke spørge en modspiller om det samme (§ 42B1)."
+    }
+   ],
+   "midt": [
+    {
+     "kort": "♠K",
+     "fra": "V",
+     "tekst": "Udspil (Vest)"
+    },
+    {
+     "kort": "♠5",
+     "fra": "N",
+     "tekst": "Bordet (Nord)"
+    },
+    {
+     "kort": "♠3",
+     "fra": "Ø",
+     "tekst": "Øst"
+    },
+    {
+     "kort": "♦3",
+     "fra": "S",
+     "tekst": "Spilfører (Syd)"
+    }
+   ]
+  },
+  {
+   "id": "etik-42b2-1",
+   "par": "§ 42B2 og § 43B2a",
+   "titel": "Bordet advarer spilfører",
+   "type": "B",
+   "perspektiv": "N",
+   "giver": "S",
+   "zone": "Alle",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "1♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "4♠"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    },
+    {
+     "s": "S",
+     "bud": "Pas"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Før uregelmæssigheden",
+     "sp": "Du sidder Nord som bordet og har ikke set nogen af modspillernes kort. Syd vandt stikket på sin egen hånd og skal selv spille ud, men er på vej til at tage et kort fra bordet. Du siger: »Du er på hånden!«, før Syd har nævnt et kort. Er det tilladt?",
+     "valg": [
+      "Ja. Bordet må forsøge at forhindre en uregelmæssighed, så længe der ikke er nævnt noget kort fra bordet.",
+      "Nej. Bordet må aldrig sige noget under spillet.",
+      "Nej, men kun fordi Syd ikke har bedt om hjælp."
+     ],
+     "rigtig": 0,
+     "par": "§ 42B2",
+     "forklaring": "Bordet må forsøge at forhindre enhver uregelmæssighed (§ 42B2). Har spilfører allerede nævnt et kort fra bordet, anses kortet for spillet (§ 45C4a), og så er der ikke længere noget at forhindre."
+    },
+    {
+     "navn": "Hvis bordet har kigget",
+     "sp": "Antag nu, at du som bordet tidligere har set billedsiden af Vests kort (§ 43A2c), og at du derefter advarer Syd mod at spille ud fra den forkerte hånd. Hvad gælder?",
+     "valg": [
+      "Advarslen er uden følger, fordi bordet må forhindre uregelmæssigheder.",
+      "En af modspillerne vælger, hvilken hånd Syd skal spille ud fra.",
+      "Syd må ikke spille ud fra nogen af hænderne i dette stik."
+     ],
+     "rigtig": 1,
+     "par": "§ 43B2a",
+     "forklaring": "Har bordet set billedsiden af en modspillers kort (§ 43A2c) og advarer derefter spilfører mod at spille ud fra den forkerte hånd, kan en af modspillerne vælge, hvilken hånd spilfører skal spille ud fra (§ 43B2a)."
+    }
+   ]
+  },
+  {
+   "id": "etik-66-1",
+   "par": "§ 66B og § 66C",
+   "titel": "Må jeg se stikket igen?",
+   "type": "B",
+   "perspektiv": "V",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "4♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Dit eget kort",
+     "sp": "Du sidder Vest. Stik 6 er afsluttet, og Syd har spillet ud til stik 7. Din side har endnu ikke spillet til stik 7, og du har ikke vendt dit kort fra stik 6. Hvad må du gøre med det?",
+     "valg": [
+      "Du må se dit eget netop spillede kort, men ikke vise det til nogen.",
+      "Du må vise kortet til Øst, så længe I ikke har spillet.",
+      "Du må ikke se kortet, fordi tidligere stik først må undersøges efter spillet."
+     ],
+     "rigtig": 0,
+     "par": "§ 66B",
+     "forklaring": "Spilfører og hver modspiller må se, men ikke vise, sit eget netop spillede kort, så længe vedkommendes side ikke har spillet ud eller til i det følgende stik (§ 66B).",
+     "midt": [
+      {
+       "kort": "♦K",
+       "fra": "S",
+       "tekst": "Udspil til stik 7 (Syd)"
+      }
+     ]
+    },
+    {
+     "navn": "Efter næste tilspil",
+     "sp": "Øst har nu spillet et kort til stik 7. Må du se stik 6 igen?",
+     "valg": [
+      "Ja, indtil du selv har spillet til stik 7.",
+      "Nej. Tidligere stik må først undersøges efter spillets afslutning, medmindre turneringslederen giver en særlig anvisning.",
+      "Ja, hvis Syd ikke har noget imod det."
+     ],
+     "rigtig": 1,
+     "par": "§ 66C",
+     "forklaring": "Er fristen i § 66A og § 66B udløbet, må tidligere stik ikke undersøges før efter spillets afslutning, undtagen efter særlig anvisning fra turneringslederen (§ 66C).",
+     "midt": [
+      {
+       "kort": "♦K",
+       "fra": "S",
+       "tekst": "Udspil til stik 7 (Syd)"
+      },
+      {
+       "kort": "♦3",
+       "fra": "Ø",
+       "tekst": "Spillet af Øst"
+      }
+     ]
     }
    ]
   }
