@@ -31,8 +31,8 @@ situationer:
       # 3. 5-5 i major (10+ HP) -> Jacoby Transfer til spar (2♥) først
       - melding: "2♥"
         betingelse: "hp >= 10 og spar >= 5 og hjerter >= 5"
-        viser: "Jacoby-transfer til spar med 5-5 i major og 10+ hp"
-        viser_en: "Jacoby transfer to spades with 5-5 in the majors and 10+ HCP"
+        viser: "Jacoby-transfer til spar: 5+ spar – her med 5-5 i major og 10+ hp"
+        viser_en: "Jacoby transfer to spades: 5+ spades – here with 5-5 in the majors and 10+ HCP"
 
       # 4. Smolen-forberedelse: 5-4 i major og udgangskrav (10+ HP) -> start med Stayman 2♣
       - melding: "2♣"
@@ -44,12 +44,12 @@ situationer:
       # 5. Øvrige 5+ major (0-9 HP) -> almindelig Jacoby Transfer
       - melding: "2♥"
         betingelse: "hp <= 9 og spar >= 5"
-        viser: "Jacoby-transfer til spar: 5+ spar og højst 9 hp"
-        viser_en: "Jacoby transfer to spades: 5+ spades and at most 9 HCP"
+        viser: "Jacoby-transfer til spar: 5+ spar – her med højst 9 hp"
+        viser_en: "Jacoby transfer to spades: 5+ spades – here with at most 9 HCP"
       - melding: "2♦"
         betingelse: "hp <= 9 og hjerter >= 5"
-        viser: "Jacoby-transfer til hjerter: 5+ hjerter og højst 9 hp"
-        viser_en: "Jacoby transfer to hearts: 5+ hearts and at most 9 HCP"
+        viser: "Jacoby-transfer til hjerter: 5+ hjerter – her med højst 9 hp"
+        viser_en: "Jacoby transfer to hearts: 5+ hearts – here with at most 9 HCP"
 
       # 6. Almindelig Stayman (8+ HP med mindst én 4-farve i major, uden 5-farve)
       - melding: "2♣"
@@ -62,12 +62,12 @@ situationer:
       # (reglerne 1-4 kræver 6+, 5-5 eller 5-4, regel 5 højst 9 hp). Jacoby-transfer, så åbner vælger spil.
       - melding: "2♥"
         betingelse: "hp >= 10 og spar == 5 og hjerter <= 3"
-        viser: "Jacoby-transfer til spar: 5 spar og 10+ hp, ingen 4-farve i hjerter"
-        viser_en: "Jacoby transfer to spades: 5 spades and 10+ HCP, no four-card heart suit"
+        viser: "Jacoby-transfer til spar: 5+ spar – her 5 spar, 10+ hp og højst 3 hjerter"
+        viser_en: "Jacoby transfer to spades: 5+ spades – here 5 spades, 10+ HCP and at most 3 hearts"
       - melding: "2♦"
         betingelse: "hp >= 10 og hjerter == 5 og spar <= 3"
-        viser: "Jacoby-transfer til hjerter: 5 hjerter og 10+ hp, ingen 4-farve i spar"
-        viser_en: "Jacoby transfer to hearts: 5 hearts and 10+ HCP, no four-card spade suit"
+        viser: "Jacoby-transfer til hjerter: 5+ hjerter – her 5 hjerter, 10+ hp og højst 3 spar"
+        viser_en: "Jacoby transfer to hearts: 5+ hearts – here 5 hearts, 10+ HCP and at most 3 spades"
 
 
   # =========================================================
