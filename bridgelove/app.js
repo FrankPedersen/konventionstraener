@@ -11,6 +11,8 @@
   const $ = id => document.getElementById(id);
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  /* Tekst med røde ♥ og ♦ (kun symbolerne, aldrig bogstaver og tal) */
+  const tx = t => esc(t).replace(/[♥♦]/g, m => `<span class="su r">${m}</span>`);
   const rødt = k => k === '♥' || k === '♦';
   const blandet = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
@@ -71,20 +73,20 @@
     }
     if (b.fejl) cls += ' ude';
     let mærker = '';
-    if (b.fejl) mærker += `<span class="badge">${esc(b.fejl)}</span>`;
-    else if (b.info) mærker += `<span class="badge info">${esc(b.info)}</span>`;
-    if (b.boble) mærker += `<span class="boble">${esc(b.boble)}</span>`;
+    if (b.fejl) mærker += `<span class="badge">${tx(b.fejl)}</span>`;
+    else if (b.info) mærker += `<span class="badge info">${tx(b.info)}</span>`;
+    if (b.boble) mærker += `<span class="boble">${tx(b.boble)}</span>`;
     return `<div class="${cls}">${mærker}${indhold}<span class="runde">${runde}</span></div>`
       + (b.alert ? `<div class="mk alert">Alert</div>` : '');
   }
 
   function kortHtml(k) {
     const m = /^([♠♥♦♣])(.+)$/.exec(k);
-    return m ? `<span class="${rødt(m[1]) ? 'r' : ''}"><span class="su">${m[1]}</span>${esc(m[2])}</span>` : esc(k);
+    return m ? `<span><span class="su${rødt(m[1]) ? ' r' : ''}">${m[1]}</span>${esc(m[2])}</span>` : esc(k);
   }
   function spilKort(k, lille, ekstra) {
     const cls = 'sp' + (k.ryg ? ' ryg' : '') + (ekstra || '');
-    return `<div class="${cls}">${lille ? `<small>${esc(lille)}</small>` : ''}${k.ryg ? '' : kortHtml(k.kort)}</div>`;
+    return `<div class="${cls}">${lille ? `<small>${tx(lille)}</small>` : ''}${k.ryg ? '' : kortHtml(k.kort)}</div>`;
   }
   function handHtml(h) {
     const del = [['S', '♠'], ['H', '♥'], ['R', '♦'], ['K', '♣']]
@@ -114,14 +116,18 @@
     const klikSvar = trin.klik || null;
     const tæller = { N: 0, Ø: 0, S: 0, V: 0 };
     const bakker = { N: '', Ø: '', S: '', V: '' };
-    st.mel.forEach(b => { tæller[b.s]++; bakker[b.s] += budKort(b, tæller[b.s]); });
+    const mærkeNiv = { N: 0, Ø: 0, S: 0, V: 0 };
+    st.mel.forEach(b => {
+      tæller[b.s]++; bakker[b.s] += budKort(b, tæller[b.s]);
+      mærkeNiv[b.s] = Math.max(mærkeNiv[b.s], (b.fejl || b.info ? 1 : 0) + (b.boble ? 1 : 0));
+    });
     if (st.iTur) bakker[st.iTur] += '<div class="mk spoerg" aria-label="I tur">?</div>';
     const sæder = SÆDER.map(s => {
       const dig = sc.perspektiv === s;
       const mærker = (s === sc.giver ? '<span class="mærke giver">Giver</span>' : '')
         + (dig ? '<span class="mærke dig">Dig</span>' : '')
         + (st.iTur === s ? '<span class="mærke tur">I tur</span>' : '')
-        + (sc.noter && sc.noter[s] ? `<span class="mærke">${esc(sc.noter[s])}</span>` : '');
+        + (sc.noter && sc.noter[s] ? `<span class="mærke">${tx(sc.noter[s])}</span>` : '');
       const straf = st.straf.filter(x => x.s === s);
       const strafHtml = straf.length ? `<div class="strafrække">${straf.map(x => spilKort({ kort: x.kort }, x.type, ' straf')).join('')}</div>` : '';
       const hånd = sc.hander && sc.hander[s] ? handHtml(sc.hander[s]) : '';
@@ -132,7 +138,7 @@
       }
       const attrs = klik ? ` role="button" tabindex="0" aria-label="${NAVN[s]}" data-saede="${s}"` : '';
       return `<div class="saede ${s}${klik ? ' valgbar' : ''}${facitCls}"${attrs}><div class="hoved"><b>${NAVN[s]}</b>${mærker}</div>`
-        + `<div class="bakke">${bakker[s]}</div>${hånd}${strafHtml}</div>`;
+        + `<div class="bakke m${mærkeNiv[s]}">${bakker[s]}</div>${hånd}${strafHtml}</div>`;
     }).join('');
     const nsVul = sc.zone === 'NS' || sc.zone === 'Alle', øvVul = sc.zone === 'ØV' || sc.zone === 'Alle';
     const midtKort = st.midt.length
@@ -203,7 +209,7 @@
 
   function startRunde(emneId) {
     rd = { emneId, opg: trækOpgaver(emneId), nr: 0, trin: 0, ok: [] };
-    $('vaelg').hidden = true; $('runde').hidden = false;
+    $('vaelg').hidden = true; $('runde').hidden = false; document.body.classList.add('igang');
     visOpgave();
     window.scrollTo({ top: 0 });
   }
@@ -221,7 +227,7 @@
     $('legende').innerHTML = '<span>Rødt kort med udråbstegn: fejlen ved bordet.</span><span>Hvid taleboble: tænketid.</span><span>Gult kort: alert.</span>';
     o.trinSvar = [];
     o.delOk = true;
-    $('panel').innerHTML = `<h2>${esc(sc.titel)}</h2><div id="trinliste"></div>`;
+    $('panel').innerHTML = `<h2>${tx(sc.titel)}</h2><div id="trinliste"></div>`;
     visTrin(0);
   }
 
@@ -233,9 +239,9 @@
     blok.className = i ? 'trin2' : '';
     blok.id = 'trin' + i;
     const flere = sc.trin.length > 1;
-    let html = `<p class="trin-hoved">${flere ? `<span class="nr">${i + 1}</span>` : ''}${esc(t.navn || '')}</p><p class="spm">${esc(t.sp)}</p>`;
+    let html = `<p class="trin-hoved">${flere ? `<span class="nr">${i + 1}</span>` : ''}${tx(t.navn || '')}</p><p class="spm">${tx(t.sp)}</p>`;
     if (t.klik) html += '<p class="klikhint">Svaret gives ved at klikke på det sæde ved bordet, spørgsmålet drejer sig om.</p>';
-    else html += '<div class="valg">' + t.valgRæk.map((v, j) => `<button type="button" data-v="${j}"><span class="bogstav">${BOGSTAV[j]}</span><span>${esc(v)}</span></button>`).join('') + '</div>';
+    else html += '<div class="valg">' + t.valgRæk.map((v, j) => `<button type="button" data-v="${j}"><span class="bogstav">${BOGSTAV[j]}</span><span>${tx(v)}</span></button>`).join('') + '</div>';
     html += '<div class="facitrum"></div><div class="knapper"></div>';
     blok.innerHTML = html;
     $('trinliste').appendChild(blok);
@@ -256,7 +262,7 @@
     o.trinSvar[i] = { ok, par: t.par };
     if (!ok) o.delOk = false;
     const blok = $('trin' + i);
-    blok.querySelector('.facitrum').innerHTML = `<div class="facit${ok ? '' : ' fejl'}"><b>${ok ? 'Rigtigt.' : 'Ikke helt.'}</b> <span class="par">${esc(t.par)}</span>${esc(t.forklaring)}${lovLinje(t.par)}</div>`;
+    blok.querySelector('.facitrum').innerHTML = `<div class="facit${ok ? '' : ' fejl'}"><b>${ok ? 'Rigtigt.' : 'Ikke helt.'}</b> <span class="par">${esc(t.par)}</span>${tx(t.forklaring)}${lovLinje(t.par)}</div>`;
     const knapper = blok.querySelector('.knapper');
     const sidste = i === sc.trin.length - 1;
     const knap = document.createElement('button');
@@ -297,7 +303,7 @@
     const rigtige = rd.ok.filter(Boolean).length;
     const liste = rd.opg.map((o, i) => {
       const fejlPar = o.trinSvar.filter(x => !x.ok).map(x => x.par);
-      return `<li class="${rd.ok[i] ? 'ok' : 'fejl'}"><b>${rd.ok[i] ? '✓' : '✗'}</b><span>${esc(o.sc.titel)}</span><span class="par">${esc(rd.ok[i] ? o.sc.par : fejlPar.join(' · '))}</span></li>`;
+      return `<li class="${rd.ok[i] ? 'ok' : 'fejl'}"><b>${rd.ok[i] ? '✓' : '✗'}</b><span>${tx(o.sc.titel)}</span><span class="par">${esc(rd.ok[i] ? o.sc.par : fejlPar.join(' · '))}</span></li>`;
     }).join('');
     const mangler = rd.opg.filter((_, i) => !rd.ok[i]).length;
     $('bordet').innerHTML = ''; $('legende').innerHTML = '';
@@ -307,7 +313,7 @@
       + (mangler ? '<p>Paragrafferne ved de forkerte svar står til højre. De opgaver trækkes oftere ved næste runde.</p>' : '<p>Alle opgaver rigtige. Opgaver, der er svaret rigtigt på, trækkes sjældnere.</p>')
       + `<ul class="rliste">${liste}</ul><div class="knapper"><button type="button" class="knap2" id="igen">Ny runde</button><button type="button" class="knap2 sek" id="emnevalg">Vælg andet emne</button></div>`;
     $('igen').addEventListener('click', () => { $('panel').className = 'panel'; startRunde(rd.emneId); });
-    $('emnevalg').addEventListener('click', () => { $('panel').className = 'panel'; $('runde').hidden = true; $('vaelg').hidden = false; tegnEmner(); window.scrollTo({ top: 0 }); });
+    $('emnevalg').addEventListener('click', () => { $('panel').className = 'panel'; $('runde').hidden = true; $('vaelg').hidden = false; document.body.classList.remove('igang'); tegnEmner(); window.scrollTo({ top: 0 }); });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 

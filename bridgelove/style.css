@@ -1,5 +1,5 @@
 /* Bridgelove-træner: egen stil oven på designsystemet (assets/site.css). Bordet og meldekortene er de samme som i mock-up'en. */
-.bl{ --kort-b:56px; --kort-h:76px; --filt:var(--sg-table,#1f5c4a); --filt2:#17493a; --ram:#4a3321; }
+.bl{ --kort-b:48px; --kort-h:66px; --filt:var(--sg-table,#1f5c4a); --filt2:#17493a; --ram:#4a3321; }
 .bl .wrap{ max-width:64rem; }
 .bl .hero{ padding-bottom:var(--sg-space-lg); }
 
@@ -29,9 +29,9 @@
 
 /* ---------- bordet ---------- */
 .bord{ position:relative; overflow:hidden; background:radial-gradient(ellipse at center,var(--filt) 0%,var(--filt2) 100%); border:8px solid var(--ram); border-radius:28px;
-  padding:14px; display:grid; grid-template-columns:1fr minmax(200px,1.1fr) 1fr; grid-template-rows:auto auto auto; gap:10px; color:#eef2ef;
+  padding:10px; display:grid; grid-template-columns:1fr minmax(150px,1.1fr) 1fr; grid-template-rows:auto auto auto; gap:6px; color:#eef2ef;
   box-shadow:inset 0 0 40px rgba(0,0,0,.45),0 10px 30px rgba(0,0,0,.25); }
-.saede{ display:flex; flex-direction:column; gap:6px; min-height:112px; min-width:0; border-radius:14px; padding:8px; transition:background .2s; font:inherit; color:inherit; background:none; border:0; text-align:left; }
+.saede{ display:flex; flex-direction:column; gap:6px; min-height:0; min-width:0; border-radius:14px; padding:6px; transition:background .2s; font:inherit; color:inherit; background:none; border:0; text-align:left; }
 .saede.N{ grid-column:1/4; grid-row:1; align-items:center; }
 .saede.S{ grid-column:1/4; grid-row:3; align-items:center; }
 .saede.V{ grid-column:1; grid-row:2; }
@@ -47,14 +47,15 @@
 .mærke.dig{ background:var(--sg-primary); color:#1a1a1a; border-color:var(--sg-primary); font-weight:700; }
 .mærke.tur{ background:#fff3c2; color:#3a2a00; border-color:#fff3c2; font-weight:700; animation:blink 1.4s infinite; }
 @keyframes blink{ 50%{ opacity:.45; } }
-.bakke{ display:flex; flex-wrap:wrap; gap:6px; align-items:flex-end; min-height:calc(var(--kort-h) + 62px); padding-top:56px; max-width:100%; }
-.saede.V .bakke,.saede.O .bakke{ gap:18px; justify-content:center; }
+.bakke{ display:flex; flex-wrap:wrap; gap:6px; align-items:flex-end; min-height:calc(var(--kort-h) + 24px); padding-top:22px; max-width:100%; }
+.bakke.m1{ padding-top:48px; min-height:calc(var(--kort-h) + 50px); } .bakke.m2{ padding-top:88px; min-height:calc(var(--kort-h) + 90px); }
+.saede.V .bakke,.saede.O .bakke{ gap:14px; justify-content:center; }
 
 .mk{ position:relative; width:var(--kort-b); height:var(--kort-h); background:#fffdf6; border-radius:7px; border:1px solid #cfc9b6; box-shadow:0 2px 0 #b9b39e,0 5px 10px rgba(0,0,0,.35);
   display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--suit-black); font-weight:700; opacity:0; transform:translateY(-14px) scale(.94); animation:ind .35s forwards; }
 @keyframes ind{ to{ opacity:1; transform:none; } }
 @media (prefers-reduced-motion:reduce){ .mk{ animation:none; opacity:1; transform:none; } .mærke.tur{ animation:none; } }
-.mk .niv,.mk .kul{ font-size:25px; line-height:1.05; }
+.mk .niv,.mk .kul{ font-size:22px; line-height:1.05; }
 .mk .kul{ font-family:var(--sg-sym); } .mk .kul.r{ color:var(--suit-red); }   /* kun ♥ og ♦ er røde */
 .mk.pas{ background:var(--bid-pas); color:#fff; border-color:#033d20; font-size:15px; letter-spacing:.5px; }
 .mk.dbl{ background:var(--bid-dbl); color:#fff; border-color:#7a1318; font-size:24px; }
@@ -73,9 +74,9 @@
 .badge.info::before{ content:""; }
 .boble{ background:#fff; color:#111; padding:4px 7px; border-radius:12px; box-shadow:0 3px 8px rgba(0,0,0,.4); z-index:4; }
 .boble::after{ content:""; position:absolute; left:50%; transform:translateX(-50%); bottom:-6px; border:6px solid transparent; border-top-color:#fff; border-bottom:0; }
-.mk .badge ~ .boble{ bottom:calc(100% + 46px); }
+.mk .badge ~ .boble{ bottom:calc(100% + 40px); }
 
-.midte{ grid-column:2; grid-row:2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; text-align:center; padding:6px; min-width:0; }
+.midte{ grid-column:2; grid-row:2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; padding:6px; min-width:0; }
 .info-linje{ display:flex; gap:6px; flex-wrap:wrap; justify-content:center; }
 .info-linje .mærke{ font-size:12px; padding:3px 10px; }
 .zone{ display:grid; grid-template-columns:1fr 1fr; gap:3px; width:104px; }
@@ -83,12 +84,12 @@
 .zone div.vul{ background:var(--sg-negative); color:#fff; border-color:#7a1318; font-weight:700; }
 .midtekort{ display:flex; gap:12px; flex-wrap:wrap; min-height:var(--kort-h); align-items:flex-end; justify-content:center; padding-top:20px; }
 .rolle-linje{ font-size:13px; color:#eaf2ed; }
-.sp{ position:relative; width:46px; height:66px; background:#fff; border-radius:6px; border:1px solid #ccc; box-shadow:0 3px 8px rgba(0,0,0,.4); display:flex; align-items:center; justify-content:center; color:var(--suit-black); font-weight:700; font-size:17px; }
+.sp{ position:relative; width:42px; height:58px; background:#fff; border-radius:6px; border:1px solid #ccc; box-shadow:0 3px 8px rgba(0,0,0,.4); display:flex; align-items:center; justify-content:center; color:var(--suit-black); font-weight:700; font-size:17px; }
 .sp .r{ color:var(--suit-red); }
 .sp.ryg{ background:repeating-linear-gradient(45deg,#7a1f2c,#7a1f2c 5px,#8f2a39 5px,#8f2a39 10px); border:3px solid #fff; }
-.sp small{ position:absolute; top:-18px; left:50%; transform:translateX(-50%); font-size:9.5px; color:#fff; background:rgba(0,0,0,.55); border-radius:6px; padding:1px 6px; white-space:nowrap; font-weight:600; }
+.sp small{ position:absolute; bottom:calc(100% + 3px); left:50%; transform:translateX(-50%); font-size:9.5px; line-height:1.15; color:#fff; background:rgba(0,0,0,.6); border-radius:6px; padding:1px 5px; width:max-content; max-width:54px; text-align:center; white-space:normal; font-weight:600; z-index:2; }
 .sp.straf{ outline:3px solid var(--sg-primary); outline-offset:2px; }
-.strafrække{ display:flex; gap:10px; margin-top:4px; flex-wrap:wrap; }
+.strafrække{ display:flex; gap:18px; margin-top:22px; flex-wrap:wrap; justify-content:center; }
 .hand{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; background:#fffdf6; color:#111; border-radius:10px; padding:6px 12px; margin-top:4px; font-weight:650; font-size:14px; }
 .hand .r{ color:var(--suit-red); } .hand .su{ font-family:var(--sg-sym); }
 .hand .hp{ font-weight:500; color:#555; font-size:12px; }
@@ -141,3 +142,15 @@
   .panel{ padding:var(--sg-space-lg); } .fremgang{ margin-left:0; width:100%; }
 }
 @media print{ .bord{ box-shadow:none; } }
+
+/* ---------- to spalter på pc: bordet til venstre, opgaven til højre ---------- */
+.opgavegrid{ display:block; }
+@media (min-width:1000px){
+  .bl .wrap{ max-width:76rem; }
+  .opgavegrid{ display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:var(--sg-space-xl); align-items:start; }
+  .bordkolonne{ position:sticky; top:12px; }
+  .opgavegrid .panel{ margin-top:0; }
+}
+
+.bl.igang .hero{ display:none; }
+.bl.igang .meta{ margin-top:var(--sg-space-lg); }
