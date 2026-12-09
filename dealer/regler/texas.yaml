@@ -1,0 +1,71 @@
+konvention: Texas Transfer
+beskrivelse: Texas Transfer over 1NT: 4♦/4♥ viser 6+ hjerter/spar og 10–14 hp (direkte udgang uden sleminteresse), og åbner fuldfører med 4♥/4♠. Med 15+ hp overføres først med Jacoby 2♦/2♥.
+
+# Franks regelfil (dansk betingelsessprog), ordret, delt ud af `smolen-texas.yaml` 9. december 2026 (Franks ønske: Smolen og
+# Texas Transfer som to konventioner). Felterne `viser` og `viser_en` er tilføjet til træneren og må rettes af Frank.
+# De to sidste regler i situation 1 (Jacoby 2♦/2♥ med højst 9 hp) er Franks regel 5, indskrænket til 6+ i major.
+# 6-4 i major med 10+ hp starter med Stayman og hører til Smolen-træneren (`uden_for`).
+
+situationer:
+  # =========================================================
+  # 1. SVARERS FØRSTE MELDING OVER 1NT (1NT - Pas - ?)
+  # =========================================================
+  - id: svarer_over_1nt_texas
+    forloeb: "1NT - Pas - ?"
+    forudsaetning: "spar >= 6 eller hjerter >= 6"
+    uden_for:
+      - "hp >= 10 og ((spar >= 6 og hjerter == 4) eller (hjerter >= 6 og spar == 4))"
+    regler:
+      # 1. Texas Transfer (6+ major, 10-14 HP, direkte udgang uden sleminteresse)
+      - melding: "4♦"
+        betingelse: "hp >= 10 og hp <= 14 og hjerter >= 6"
+        naeste: "aabner_efter_texas_4ru"
+        viser: "Texas Transfer: 6+ hjerter og 10–14 hp, direkte udgang – makker melder 4♥"
+        viser_en: "Texas Transfer: 6+ hearts and 10–14 HCP, straight to game – partner bids 4♥"
+      - melding: "4♥"
+        betingelse: "hp >= 10 og hp <= 14 og spar >= 6"
+        naeste: "aabner_efter_texas_4hj"
+        viser: "Texas Transfer: 6+ spar og 10–14 hp, direkte udgang – makker melder 4♠"
+        viser_en: "Texas Transfer: 6+ spades and 10–14 HCP, straight to game – partner bids 4♠"
+
+      # 2. 6+ major med sleminteresse (15+ HP) -> Jacoby Transfer først
+      - melding: "2♦"
+        betingelse: "hp >= 15 og hjerter >= 6"
+        viser: "Jacoby-transfer til hjerter: 6+ hjerter og 15+ hp, sleminteresse"
+        viser_en: "Jacoby transfer to hearts: 6+ hearts and 15+ HCP, slam interest"
+      - melding: "2♥"
+        betingelse: "hp >= 15 og spar >= 6"
+        viser: "Jacoby-transfer til spar: 6+ spar og 15+ hp, sleminteresse"
+        viser_en: "Jacoby transfer to spades: 6+ spades and 15+ HCP, slam interest"
+
+      # 3. Øvrige hænder med 6+ major (0-9 HP) -> almindelig Jacoby Transfer
+      - melding: "2♥"
+        betingelse: "hp <= 9 og spar >= 6"
+        viser: "Jacoby-transfer til spar: 6+ spar og højst 9 hp"
+        viser_en: "Jacoby transfer to spades: 6+ spades and at most 9 HCP"
+      - melding: "2♦"
+        betingelse: "hp <= 9 og hjerter >= 6"
+        viser: "Jacoby-transfer til hjerter: 6+ hjerter og højst 9 hp"
+        viser_en: "Jacoby transfer to hearts: 6+ hearts and at most 9 HCP"
+
+  # =========================================================
+  # 2. TEXAS TRANSFER FULDFØRELSE (1NT - Pas - 4♦/4♥ - Pas - ?)
+  # =========================================================
+  - id: aabner_efter_texas_4ru
+    forloeb: "1NT - Pas - 4♦ - Pas - ?"
+    forudsaetning: "hp >= 15 og hp <= 17 og jævn"
+    regler:
+      - melding: "4♥"
+        betingelse: "hp >= 15"
+        viser: "Fuldfører Texas Transfer: 4♥ er sluttkontrakten"
+        viser_en: "Completes the Texas Transfer: 4♥ is the final contract"
+
+  - id: aabner_efter_texas_4hj
+    forloeb: "1NT - Pas - 4♥ - Pas - ?"
+    forudsaetning: "hp >= 15 og hp <= 17 og jævn"
+    regler:
+      - melding: "4♠"
+        betingelse: "hp >= 15"
+        viser: "Fuldfører Texas Transfer: 4♠ er sluttkontrakten"
+        viser_en: "Completes the Texas Transfer: 4♠ is the final contract"
+

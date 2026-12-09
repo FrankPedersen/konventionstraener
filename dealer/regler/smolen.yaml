@@ -1,15 +1,16 @@
-konvention: Smolen & Texas Transfer
-beskrivelse: Udbygning af 1NT-systemet med Smolen (5-4 i major, udgangskrav) og Texas Transfer (6+ major, direkte udgang på stærk hånd).
+konvention: Smolen
+beskrivelse: Stayman med 5-4 i major og udgangskrav (10+ hp) over 1NT: åbner svarer 2♦ uden 4-farve i major, og svarer springer i den korte major (3♥ = 5+ spar og 4 hjerter, 3♠ = 5+ hjerter og 4 spar).
 
-# Franks regelfil (dansk betingelsessprog), ordret. Felterne `viser` og `viser_en` er tilføjet til træneren
-# (bonusspørgsmålene og forklaringerne) og må rettes af Frank. De to regler, der står under "TILFØJET", er Claudes
-# forslag til at lukke et hul i situation 1 (godkendt af Frank) og er ikke Franks egne; reglen 0 er Franks svar om 6-4 i major.
+# Franks regelfil (dansk betingelsessprog), ordret, delt ud af `smolen-texas.yaml` 9. december 2026 (Franks ønske: Smolen og
+# Texas Transfer som to konventioner). Felterne `viser` og `viser_en` er tilføjet til træneren og må rettes af Frank.
+# Reglerne under "TILFØJET" er tilføjet efter aftale (hul for 5-farve med 10+ hp; 6-4 i major starter med Stayman).
+# 6+ i major uden 4-farve i den anden major og 6-4 under 10 hp hører til Texas Transfer-træneren og står i `uden_for`.
 
 situationer:
   # =========================================================
   # 1. SVARERS FØRSTE MELDING OVER 1NT (1NT - Pas - ?)
   # =========================================================
-  - id: svarer_over_1nt_smolen_texas
+  - id: svarer_over_1nt_smolen
     forloeb: "1NT - Pas - ?"
     forudsaetning: "hp >= 0"
     uden_for:
@@ -17,6 +18,8 @@ situationer:
       - "spar <= 3 og hjerter <= 3"
       - "hp <= 7 og spar <= 4 og hjerter <= 4"
       - "hp >= 8 og hp <= 9 og spar <= 4 og hjerter <= 4"
+      # 6+ i major hører til Texas Transfer, medmindre hånden er 6-4 i major med 10+ hp (Stayman først)
+      - "(spar >= 6 eller hjerter >= 6) og ikke (hp >= 10 og ((spar >= 6 og hjerter == 4) eller (hjerter >= 6 og spar == 4)))"
     regler:
       # 0. TILFØJET efter Franks svar: 6-4 i major med 10+ HP starter med Stayman, så et 4-4-fit i den korte major ikke misses
       - melding: "2♣"
@@ -24,28 +27,6 @@ situationer:
         naeste: "aabner_efter_stayman_smolen"
         viser: "Stayman med 6-4 i major og 10+ hp: finder et 4-4-fit i den korte major, ellers Smolen"
         viser_en: "Stayman with 6-4 in the majors and 10+ HCP: finds a 4-4 fit in the shorter major, otherwise Smolen"
-
-      # 1. Texas Transfer (6+ major, 10-14 HP, direkte udgang uden sleminteresse)
-      - melding: "4♦"
-        betingelse: "hp >= 10 og hp <= 14 og hjerter >= 6"
-        naeste: "aabner_efter_texas_4ru"
-        viser: "Texas Transfer: 6+ hjerter og 10–14 hp, direkte udgang – makker melder 4♥"
-        viser_en: "Texas Transfer: 6+ hearts and 10–14 HCP, straight to game – partner bids 4♥"
-      - melding: "4♥"
-        betingelse: "hp >= 10 og hp <= 14 og spar >= 6"
-        naeste: "aabner_efter_texas_4hj"
-        viser: "Texas Transfer: 6+ spar og 10–14 hp, direkte udgang – makker melder 4♠"
-        viser_en: "Texas Transfer: 6+ spades and 10–14 HCP, straight to game – partner bids 4♠"
-
-      # 2. 6+ major med sleminteresse (15+ HP) -> Jacoby Transfer først
-      - melding: "2♦"
-        betingelse: "hp >= 15 og hjerter >= 6"
-        viser: "Jacoby-transfer til hjerter: 6+ hjerter og 15+ hp, sleminteresse"
-        viser_en: "Jacoby transfer to hearts: 6+ hearts and 15+ HCP, slam interest"
-      - melding: "2♥"
-        betingelse: "hp >= 15 og spar >= 6"
-        viser: "Jacoby-transfer til spar: 6+ spar og 15+ hp, sleminteresse"
-        viser_en: "Jacoby transfer to spades: 6+ spades and 15+ HCP, slam interest"
 
       # 3. 5-5 i major (10+ HP) -> Jacoby Transfer til spar (2♥) først
       - melding: "2♥"
@@ -88,26 +69,6 @@ situationer:
         viser: "Jacoby-transfer til hjerter: 5 hjerter og 10+ hp, ingen 4-farve i spar"
         viser_en: "Jacoby transfer to hearts: 5 hearts and 10+ HCP, no four-card spade suit"
 
-  # =========================================================
-  # 2. TEXAS TRANSFER FULDFØRELSE (1NT - Pas - 4♦/4♥ - Pas - ?)
-  # =========================================================
-  - id: aabner_efter_texas_4ru
-    forloeb: "1NT - Pas - 4♦ - Pas - ?"
-    forudsaetning: "hp >= 15 og hp <= 17 og jævn"
-    regler:
-      - melding: "4♥"
-        betingelse: "hp >= 15"
-        viser: "Fuldfører Texas Transfer: 4♥ er sluttkontrakten"
-        viser_en: "Completes the Texas Transfer: 4♥ is the final contract"
-
-  - id: aabner_efter_texas_4hj
-    forloeb: "1NT - Pas - 4♥ - Pas - ?"
-    forudsaetning: "hp >= 15 og hp <= 17 og jævn"
-    regler:
-      - melding: "4♠"
-        betingelse: "hp >= 15"
-        viser: "Fuldfører Texas Transfer: 4♠ er sluttkontrakten"
-        viser_en: "Completes the Texas Transfer: 4♠ is the final contract"
 
   # =========================================================
   # 3. STAYMAN -> SMOLEN (1NT - Pas - 2♣ - Pas - ?)

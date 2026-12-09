@@ -1,14 +1,14 @@
 {
   "skabelon": "konvention/2",
   "type": "melding",
-  "id": "smolen-texas",
-  "navn": "Smolen & Texas Transfer",
-  "undertitel": "Udbygning af 1NT-svarene: 5-4 i major og direkte udgang med 6+ i major",
-  "kilde": "Franks regelfil (Smolen & Texas Transfer)",
+  "id": "smolen",
+  "navn": "Smolen",
+  "undertitel": "Stayman med 5-4 i major og udgangskrav over 1NT",
+  "kilde": "Franks regelfil (Smolen)",
   "kategori": "svar",
   "noegle": "gul",
-  "alert": "2♣ (Stayman/Smolen), 4♦ og 4♥ (Texas) og 3♥/3♠ (Smolen) er kunstige",
-  "formaal": "Finde en 5-3- eller 5-4-fit i major med udgangskrav, så den stærke hånd bliver spilfører, og komme direkte i udgang med en lang major uden sleminteresse.",
+  "alert": "2♣ (Stayman) og 3♥/3♠ (Smolen) er kunstige",
+  "formaal": "Finde en 5-3- eller 5-4-fit i major med udgangskrav, så den stærke hånd bliver spilfører.",
   "situation": {
     "auction": [
       [
@@ -24,10 +24,10 @@
         "?"
       ]
     ],
-    "tekst": "Makker åbner 1NT (15–17 hp, jævn), og modparten passer. Kortet gælder svarers hænder med en 4+ major; hænder uden major hører til Stayman- og Transfer-kortene.",
+    "tekst": "Makker åbner 1NT (15–17 hp, jævn), og modparten passer. Kortet gælder svarers hænder med en 4-farve i major; 6+ i major hører til kortet Texas Transfer.",
     "gaelderFor": "Uforstyrret 1NT-åbning"
   },
-  "kortfortalt": "Texas Transfer (4♦/4♥) sender 6+ i major direkte i udgang med 10–14 hp. Smolen: 2♣ med 5-4 i major og udgangskrav; når åbner svarer 2♦ (ingen 4-farve i major), springer svarer i den korte major (3♥ = 5 spar og 4 hjerter, 3♠ = 5 hjerter og 4 spar), og åbner vælger spil.",
+  "kortfortalt": "Med 5-4 i major og 10+ hp melder svarer Stayman 2♣. Svarer åbner 2♦ (ingen 4-farve i major), springer svarer i den korte major: 3♥ viser 5+ spar og 4 hjerter, 3♠ viser 5+ hjerter og 4 spar, og åbner vælger spil.",
   "meldinger": [
     {
       "gruppe": "Svarers første melding over 1NT"
@@ -37,30 +37,6 @@
       "noegle": "gul",
       "styrke": "10+ hp",
       "viser": "Stayman med 6-4 i major: finder et 4-4-fit i den korte major, ellers Smolen"
-    },
-    {
-      "bud": "4♦",
-      "noegle": "gul",
-      "styrke": "10–14 hp",
-      "viser": "Texas Transfer: 6+ hjerter, direkte udgang – åbner melder 4♥"
-    },
-    {
-      "bud": "4♥",
-      "noegle": "gul",
-      "styrke": "10–14 hp",
-      "viser": "Texas Transfer: 6+ spar, direkte udgang – åbner melder 4♠"
-    },
-    {
-      "bud": "2♦",
-      "noegle": "gul",
-      "styrke": "15+ hp",
-      "viser": "Jacoby-transfer til hjerter: 6+ hjerter, sleminteresse"
-    },
-    {
-      "bud": "2♥",
-      "noegle": "gul",
-      "styrke": "15+ hp",
-      "viser": "Jacoby-transfer til spar: 6+ spar, sleminteresse"
     },
     {
       "bud": "2♥",
@@ -78,59 +54,34 @@
       "bud": "2♥",
       "noegle": "gul",
       "styrke": "højst 9 hp",
-      "viser": "Jacoby-transfer til spar: 5+ spar"
+      "viser": "Jacoby-transfer til spar: 5 spar"
     },
     {
       "bud": "2♦",
       "noegle": "gul",
       "styrke": "højst 9 hp",
-      "viser": "Jacoby-transfer til hjerter: 5+ hjerter"
+      "viser": "Jacoby-transfer til hjerter: 5 hjerter"
     },
     {
       "bud": "2♣",
       "noegle": "gul",
       "styrke": "8+ hp",
       "viser": "Stayman: en 4-farve i major, uden 5-farve"
+    },
+    {
+      "bud": "2♥",
+      "noegle": "gul",
+      "styrke": "10+ hp",
+      "viser": "Jacoby-transfer til spar: 5 spar og højst 3 hjerter"
+    },
+    {
+      "bud": "2♦",
+      "noegle": "gul",
+      "styrke": "10+ hp",
+      "viser": "Jacoby-transfer til hjerter: 5 hjerter og højst 3 spar"
     }
   ],
   "fortsaettelser": [
-    {
-      "titel": "Åbner efter Texas Transfer",
-      "auction": [
-        [
-          "Dig",
-          "1NT"
-        ],
-        [
-          "Modstander",
-          "Pas"
-        ],
-        [
-          "Makker",
-          "4♦"
-        ],
-        [
-          "Modstander",
-          "Pas"
-        ],
-        [
-          "Dig",
-          "?"
-        ]
-      ],
-      "meldinger": [
-        {
-          "bud": "4♥",
-          "noegle": "gron",
-          "viser": "Fuldfører: 4♦ er transfer til hjerter"
-        },
-        {
-          "bud": "4♠",
-          "noegle": "gron",
-          "viser": "Fuldfører: 4♥ er transfer til spar (efter 4♥ i stedet for 4♦)"
-        }
-      ]
-    },
     {
       "titel": "Åbner efter Stayman 2♣",
       "auction": [
@@ -353,111 +304,29 @@
       ],
       "haand": {
         "S": [
-          11
-        ],
-        "H": [
           13,
-          10,
-          9,
-          6,
-          5,
-          2
-        ],
-        "D": [
-          14,
-          12,
-          8,
-          4,
-          3
-        ],
-        "C": [
-          13
-        ]
-      },
-      "svar": "4♦",
-      "forklaring": "13 hp og fordelingen 1-6-5-1: 4♦. Meldingen viser: Texas Transfer: 6+ hjerter og 10–14 hp, direkte udgang – makker melder 4♥."
-    },
-    {
-      "auction": [
-        [
-          "Makker",
-          "1NT"
-        ],
-        [
-          "Modstander",
-          "Pas"
-        ],
-        [
-          "Dig",
-          "?"
-        ]
-      ],
-      "haand": {
-        "S": [
-          14,
-          12,
-          8,
-          6,
-          5,
-          4
-        ],
-        "H": [
+          11,
           7,
-          4
-        ],
-        "D": [
-          3,
-          2
-        ],
-        "C": [
-          14,
-          12,
+          6,
           5
-        ]
-      },
-      "svar": "4♥",
-      "forklaring": "12 hp og fordelingen 6-2-2-3: 4♥. Meldingen viser: Texas Transfer: 6+ spar og 10–14 hp, direkte udgang – makker melder 4♠."
-    },
-    {
-      "auction": [
-        [
-          "Makker",
-          "1NT"
-        ],
-        [
-          "Modstander",
-          "Pas"
-        ],
-        [
-          "Dig",
-          "?"
-        ]
-      ],
-      "haand": {
-        "S": [
-          12,
-          9,
-          7,
-          5,
-          4
         ],
         "H": [
-          14,
           13,
-          12,
-          3
+          9,
+          6,
+          4
         ],
         "D": [
-          3
+          9
         ],
         "C": [
-          4,
-          3,
-          2
+          13,
+          7,
+          5
         ]
       },
       "svar": "2♣",
-      "forklaring": "11 hp og fordelingen 5-4-1-3: 2♣. Meldingen viser: Stayman med 5-4 i major og 10+ hp: forbereder Smolen."
+      "forklaring": "10 hp og fordelingen 5-4-1-3: 2♣. Meldingen viser: Stayman med 5-4 i major og 10+ hp: forbereder Smolen."
     },
     {
       "auction": [
@@ -477,76 +346,28 @@
       "haand": {
         "S": [
           13,
-          11,
           8,
+          5,
+          3,
+          2
+        ],
+        "H": [
+          14,
+          8,
+          6,
           5,
           2
         ],
-        "H": [
-          14,
+        "D": [
           13,
-          8,
-          7,
-          4
+          11
         ],
-        "D": [],
         "C": [
-          12,
-          6,
-          2
+          5
         ]
       },
       "svar": "2♥",
-      "forklaring": "13 hp og fordelingen 5-5-0-3: 2♥. Meldingen viser: Jacoby-transfer til spar med 5-5 i major og 10+ hp."
-    },
-    {
-      "auction": [
-        [
-          "Dig",
-          "1NT"
-        ],
-        [
-          "Modstander",
-          "Pas"
-        ],
-        [
-          "Makker",
-          "4♦"
-        ],
-        [
-          "Modstander",
-          "Pas"
-        ],
-        [
-          "Dig",
-          "?"
-        ]
-      ],
-      "haand": {
-        "S": [
-          14,
-          12,
-          11,
-          10
-        ],
-        "H": [
-          10,
-          3
-        ],
-        "D": [
-          13,
-          11,
-          10,
-          2
-        ],
-        "C": [
-          13,
-          11,
-          7
-        ]
-      },
-      "svar": "4♥",
-      "forklaring": "15 hp og fordelingen 4-2-4-3: 4♥. Meldingen viser: Fuldfører Texas Transfer: 4♥ er sluttkontrakten."
+      "forklaring": "11 hp og fordelingen 5-5-2-1: 2♥. Meldingen viser: Jacoby-transfer til spar med 5-5 i major og 10+ hp."
     },
     {
       "auction": [
@@ -574,28 +395,28 @@
       "haand": {
         "S": [
           14,
-          12
+          7,
+          4
         ],
         "H": [
           14,
-          7,
-          6
-        ],
-        "D": [
-          7,
-          6,
-          5,
           4,
           2
         ],
-        "C": [
+        "D": [
           14,
-          12,
-          9
+          11,
+          8,
+          5,
+          2
+        ],
+        "C": [
+          13,
+          2
         ]
       },
       "svar": "2♦",
-      "forklaring": "16 hp og fordelingen 2-3-5-3: 2♦. Meldingen viser: Ingen 4-farve i major."
+      "forklaring": "16 hp og fordelingen 3-3-5-2: 2♦. Meldingen viser: Ingen 4-farve i major."
     },
     {
       "auction": [
@@ -630,29 +451,29 @@
       ],
       "haand": {
         "S": [
-          14,
           13,
-          11,
-          5,
-          4
-        ],
-        "H": [
-          14,
+          9,
           8,
           7,
           5
         ],
+        "H": [
+          14,
+          13,
+          7,
+          5
+        ],
         "D": [
+          13,
+          11,
           10
         ],
         "C": [
-          13,
-          7,
-          4
+          11
         ]
       },
       "svar": "3♥",
-      "forklaring": "15 hp og fordelingen 5-4-1-3: 3♥. Meldingen viser: Smolen: 5+ spar og 4 hjerter, 10+ hp, udgangskrav."
+      "forklaring": "15 hp og fordelingen 5-4-3-1: 3♥. Meldingen viser: Smolen: 5+ spar og 4 hjerter, 10+ hp, udgangskrav."
     },
     {
       "auction": [
@@ -687,29 +508,29 @@
       ],
       "haand": {
         "S": [
-          13,
-          6,
-          5,
-          4
+          14,
+          12,
+          8,
+          5
         ],
         "H": [
-          13,
-          12,
+          14,
           11,
           8,
-          7,
           6,
-          3
+          2
         ],
         "D": [
-          12
+          12,
+          6
         ],
         "C": [
-          9
+          13,
+          5
         ]
       },
       "svar": "3♠",
-      "forklaring": "11 hp og fordelingen 4-7-1-1: 3♠. Meldingen viser: Smolen: 5+ hjerter og 4 spar, 10+ hp, udgangskrav."
+      "forklaring": "16 hp og fordelingen 4-5-2-2: 3♠. Meldingen viser: Smolen: 5+ hjerter og 4 spar, 10+ hp, udgangskrav."
     },
     {
       "auction": [
@@ -753,108 +574,108 @@
       "haand": {
         "S": [
           14,
-          10,
-          9
-        ],
-        "H": [
-          9,
+          12,
           3
         ],
+        "H": [
+          14,
+          2
+        ],
         "D": [
+          13,
+          12,
+          6,
+          3,
+          2
+        ],
+        "C": [
+          10,
+          9,
+          3
+        ]
+      },
+      "svar": "4♠",
+      "forklaring": "15 hp og fordelingen 3-2-5-3: 4♠. Meldingen viser: 3 spar og 5-3-fit: udgang i spar."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "2♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "3♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          7,
+          5
+        ],
+        "H": [
+          14,
+          11,
+          4
+        ],
+        "D": [
+          12,
+          6,
+          2
+        ],
+        "C": [
+          14,
           13,
           11,
           4,
           3
-        ],
-        "C": [
-          14,
-          12,
-          11,
-          9
-        ]
-      },
-      "svar": "4♠",
-      "forklaring": "15 hp og fordelingen 3-2-4-4: 4♠. Meldingen viser: 3 spar og 5-3-fit: udgang i spar."
-    },
-    {
-      "auction": [
-        [
-          "Dig",
-          "1NT"
-        ],
-        [
-          "Modstander",
-          "Pas"
-        ],
-        [
-          "Makker",
-          "2♣"
-        ],
-        [
-          "Modstander",
-          "Pas"
-        ],
-        [
-          "Dig",
-          "2♦"
-        ],
-        [
-          "Modstander",
-          "Pas"
-        ],
-        [
-          "Makker",
-          "3♥"
-        ],
-        [
-          "Modstander",
-          "Pas"
-        ],
-        [
-          "Dig",
-          "?"
-        ]
-      ],
-      "haand": {
-        "S": [
-          14,
-          12
-        ],
-        "H": [
-          8,
-          3,
-          2
-        ],
-        "D": [
-          14,
-          12,
-          10,
-          5,
-          4
-        ],
-        "C": [
-          12,
-          11,
-          9
         ]
       },
       "svar": "3NT",
-      "forklaring": "15 hp og fordelingen 2-3-5-3: 3NT. Meldingen viser: Højst 2 spar – også med 3 hjerter: intet fit i spar, og et 4-3-fit i hjerter undgås, så 3NT."
+      "forklaring": "15 hp og fordelingen 2-3-3-5: 3NT. Meldingen viser: Højst 2 spar – også med 3 hjerter: intet fit i spar, og et 4-3-fit i hjerter undgås, så 3NT."
     }
   ],
   "faldgruber": [
     "Smolen-springet er i den korte major: 3♥ viser 5+ spar og 4 hjerter, 3♠ viser 5+ hjerter og 4 spar.",
-    "6-4 i major med 10+ hp starter med Stayman, ikke Texas, så et 4-4-fit i den korte major ikke misses.",
     "Smolen kræver udgangsværdier (10+ hp); med 8–9 hp og 5-4 i major overføres der i stedet til den lange major.",
-    "Texas Transfer går direkte i udgang: med 15+ hp og 6+ i major overføres først med 2♦/2♥, så der er plads til slem."
+    "6-4 i major med 10+ hp starter med Stayman, ikke Texas, så et 4-4-fit i den korte major ikke misses."
   ],
   "aabne": [],
   "relaterede": [
     "Stayman",
-    "Transfer"
+    "Transfer",
+    "Texas Transfer"
   ],
   "traener": {
-    "url": "traener.html?k=smolen-texas",
-    "pool": "pools/smolen-texas.json"
+    "url": "traener.html?k=smolen",
+    "pool": "pools/smolen.json"
   }
 }
