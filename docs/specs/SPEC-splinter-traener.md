@@ -29,9 +29,9 @@ En træner for **Splinter-meldinger (korthedsspring med majorstøtte)**, bygget 
 4. Ens tærskler: slemforsøg kræver 14+ hp overalt (før 14, 15 og 16); 4NT melder åbner, når ingen billigere sidefarve har kontrol (før kun to situationer).
 5. Åbner har 11–19 hp (før 11–20), og svarer har mindst 11 hp (`forudsaetning`, før `hp >= 6`). Fallback-reglerne `hp >= 11` er slettet, fordi de efter rettelserne ikke kunne nås.
 
-## Åbne spørgsmål til Frank
+## Afklaret (Franks svar 9. december 2026)
 
-1. **Makker 2** siger i afsnit 4: "Splinter indgår ikke i systemet", har Bekkasin 2NT = 13+ støttepoint og Bergen 3♣/3♦ = 10–12 sp. En splinter med 11–14 hp og en singleton er 14+ sp og overlapper Bekkasin. Konventionen er derfor generel (ingen makkermærkat).
-2. Åbner med 13 hp og en god 6-farve eller mange kontroller afmelder (11–13 hp); specen nævner et slemforsøg.
-3. Ved to kortheder melder svarer den første i rækkefølgen; en anden regel (den korteste, eller den med mindst spild) kan vælges.
-4. Svarers fortsættelse efter åbners cuebid eller 4NT (RKCB-svar) er ikke med i træneren.
+1. Konventionen er generel i kataloget (ingen makkermærkat), selv om Makker 2-dokumentet ikke har splinter.
+2. Åbners grænse for slemforsøg er **14+ hp**. Med 11–13 hp afmelder åbner i udgang, også med 13 hp og en god 6-farve eller mange kontroller; der er ingen særregel for 13 hp.
+3. Ved to kortheder melder svarer den laveste farve først (3♠ før 4♣ før 4♦ over 1♥; 4♣ før 4♦ før 4♥ over 1♠), fordi det bevarer mest melderum.
+4. Svarers fortsættelse efter åbners cuebid eller 4NT udelades i v1; den dækkes af Cuebids og RKC 1430.
