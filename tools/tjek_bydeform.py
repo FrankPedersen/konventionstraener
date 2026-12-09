@@ -50,6 +50,8 @@ UNDTAGELSER = [
     'Træn 8',
     'Træn i Modspil',
     'Vælg konvention',
+    'Vælg andet emne',
+    'Se resultat',
     'Skift forsvar',
     'Forfra',
     'Udskriv eller hent',

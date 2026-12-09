@@ -82,11 +82,13 @@
         + link('/fordelingstraeneren/#spilplan', 'Spilplan', 'Game plan')
         + link('/fordelingstraeneren/#haandevaluering', 'Håndevaluering', 'Hand evaluation')
         + link('/fordelingstraeneren/#modspil', 'Modspil', 'Defence')
-        + link('/postmortem/', 'Post Mortem', 'Post Mortem'))
+        + link('/postmortem/', 'Post Mortem', 'Post Mortem')
+        + link('/konventionstraener/bridgelove/', 'Bridgelove', 'Laws of bridge'))
     +   kolonne('opslag', 'Opslag', 'Reference',
           link('/fordelingstraeneren/#analyse', 'Analyse', 'Analysis')
         + link('/ordbog/', 'Bridgeordbog', 'Bridge dictionary')
-        + link('/scoring/', 'Scoring i bridge', 'Scoring in bridge'))
+        + link('/scoring/', 'Scoring i bridge', 'Scoring in bridge')
+        + link('/konventionstraener/bridgelove/', 'Bridgelove', 'Laws of bridge'))
     + '</div></div>'
     + '<div class="sf-legal">© 2026 Frank Pedersen<span class="sf-legal-extra"> · ' + t('Gratis bridgetræning i browseren', 'Free bridge training in the browser') + '</span></div></div>';
 })();
