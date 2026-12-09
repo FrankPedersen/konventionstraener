@@ -15,7 +15,9 @@ Regelmotor til konventioner skrevet i Franks regelformat (YAML-lignende, dansk b
             viser: "..."                     # valgfri tilføjelse til træneren (bonusspørgsmål)
 
 Betingelsessproget: hp, sp, esser, kontroller, spar/hjerter/ruder/kloer (længder), jævn, toppe(farve),
-stop(farve), "farve længere end farve", sammenligninger (>= <= == != > <), og / eller / ikke / enten og
+stop(farve), kontrol(farve) (1 = es/renonce, 2 = konge/singleton, 0 = ingen), trekontrol(farve) (1 = dame x x eller dobbeltton uden
+bedre kontrol), noeglekort(farve) (esser plus konge i farven), trumftoppe(farve) (E, K og D i farven), "farve længere end farve",
+situationens `trumf:` og `alfa:` som farvenavne, sammenligninger (>= <= == != > <), og / eller / ikke / enten og
 parenteser. "og" binder stærkere end "eller"; "enten" er et fyldeord foran en parentes.
 
 Modulet har ingen eksterne afhængigheder (som resten af dealer/), så formatet læses af en lille parser, der
@@ -141,6 +143,29 @@ class Haand:
     def toppe(self, s, n=3):
         return sum(1 for r in self.hand[s] if r > 14 - n)
 
+    def kontrol(self, s):
+        """Den bedste kontrol i farven: 1 = 1. omgang (es eller renonce), 2 = 2. omgang (konge eller singleton), 0 = ingen."""
+        k, n = self.hand[s], len(self.hand[s])
+        if n == 0 or 14 in k:
+            return 1
+        if 13 in k or n == 1:
+            return 2
+        return 0
+
+    def trekontrol(self, s):
+        """1 hvis farven giver 3. omgangs kontrol (dame med mindst to små, eller dobbeltton), ellers 0. 1. og 2. omgangs kontrol
+        tæller ikke med her; brug kontrol(farve) til dem."""
+        k, n = self.hand[s], len(self.hand[s])
+        return 1 if (n == 2 or (12 in k and n >= 3)) and not self.kontrol(s) else 0
+
+    def noeglekort(self, trumf):
+        """Antal esser (0–4) plus 1, hvis hånden har konge i trumffarven: trumf K tæller som det 5. es."""
+        return self.esser + (1 if 13 in self.hand[trumf] else 0)
+
+    def trumftoppe(self, trumf):
+        """Antal af E, K og D i trumffarven (0–3)."""
+        return self.toppe(trumf, 3)
+
     def stop(self, s):
         k, n = self.hand[s], len(self.hand[s])
         return 14 in k or (13 in k and n >= 2) or (12 in k and n >= 3) or (11 in k and n >= 4)
@@ -161,7 +186,9 @@ def _tokens(tekst):
 
 
 class _Parser:
-    def __init__(self, tekst):
+    def __init__(self, tekst, bind=None):
+        """bind: valgfri {navn: farvebogstav} for navne, som situationen fastlægger (fx trumf og alfa i Trelde)."""
+        self.bind = bind or {}
         self.tekst = tekst
         self.t = _tokens(tekst)
         self.i = 0
@@ -210,6 +237,8 @@ class _Parser:
         return self.primaer()
 
     def farve(self, tok):
+        if tok in self.bind:
+            return self.bind[tok]
         if tok not in NAVN:
             self.fejl(f'Ukendt farve {tok!r}')
         return NAVN[tok]
@@ -245,8 +274,13 @@ class _Parser:
             if tok == 'stop':
                 return lambda h: h.stop(s)
             return self.sammenlign(lambda h: h.toppe(s))
-        if tok in NAVN:
-            a = NAVN[tok]
+        if tok in ('kontrol', 'trekontrol', 'noeglekort', 'trumftoppe'):
+            self.tag('(')
+            s = self.farve(self.tag())
+            self.tag(')')
+            return self.sammenlign(lambda h, a=tok: getattr(h, a)(s))
+        if tok in NAVN or tok in self.bind:
+            a = self.farve(tok)
             if self.se() == 'længere':
                 self.tag()
                 self.tag('end')
@@ -256,9 +290,9 @@ class _Parser:
         self.fejl(f'Kender ikke {tok!r}')
 
 
-def betingelse(tekst):
-    """Oversætter en betingelse til en funktion af en Haand."""
-    return _Parser(tekst).parse()
+def betingelse(tekst, bind=None):
+    """Oversætter en betingelse til en funktion af en Haand. bind: valgfri {navn: farvebogstav} (se _Parser)."""
+    return _Parser(tekst, bind).parse()
 
 
 # --- Konventionen -----------------------------------------------------------------------------------------------
@@ -282,10 +316,12 @@ class Konvention:
             sid = s['id']
             if sid in self.situationer:
                 raise RegelFejl(f'Situationen {sid} findes to gange')
-            s['uden_for_f'] = [betingelse(c) for c in (s.get('uden_for') or [])]
-            s['forudsaetning_f'] = betingelse(s['forudsaetning']) if s.get('forudsaetning') else None
+            # trumf: og alfa: (farvenavne) gør navnene trumf og alfa brugbare som farver i situationens betingelser
+            bind = {n: NAVN[s[n]] for n in ('trumf', 'alfa') if s.get(n)}
+            s['uden_for_f'] = [betingelse(c, bind) for c in (s.get('uden_for') or [])]
+            s['forudsaetning_f'] = betingelse(s['forudsaetning'], bind) if s.get('forudsaetning') else None
             for r in s.get('regler') or []:
-                r['f'] = betingelse(r['betingelse'])
+                r['f'] = betingelse(r['betingelse'], bind)
             self.situationer[sid] = s
             self.raekkefoelge.append(sid)
 
