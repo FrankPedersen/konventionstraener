@@ -1,0 +1,402 @@
+{
+ "emneId": "krav-og-etik",
+ "titel": "Krav på stik og bordets rettigheder",
+ "beskrivelse": "Krav og afkald (§ 68–71), bordets rettigheder (§ 42–45F) og systemkort (§ 20G, § 40B).",
+ "scenarier": [
+  {
+   "id": "krav-70c-1",
+   "par": "§ 70C",
+   "titel": "Krav med en udestående trumf",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "NS",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "4♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Syd viser sine sidste fire kort og siger: resten er mine, jeg har topstik i ruder og hjerter. Han nævner ikke, at Vest har ♠6, som er den sidste trumf. Syds eget trumfkort er ♠2. Hvad dømmer du?",
+     "valg": [
+      "Syd må trække trumfen nu, og kravet godkendes.",
+      "Du tildeler Øst-Vest ét stik, for trumfen blev ikke nævnt, Syd kan have overset den, og et stik kunne tabes ved normalt spil.",
+      "Du tildeler Øst-Vest alle fire stik."
+     ],
+     "rigtig": 1,
+     "par": "§ 70C",
+     "forklaring": "Turneringslederen tildeler modstanderne et eller flere stik, når spilleren ikke nævnte den udestående trumf, når han muligvis ikke var opmærksom på den, og når et stik kunne afgives til den ved noget som helst normalt spil. Som normalt spil regnes også skødesløst eller dårligt spil (§ 70C)."
+    }
+   ],
+   "hander": {
+    "S": {
+     "S": "2",
+     "H": "E",
+     "R": "EK",
+     "K": "",
+     "rest": true
+    },
+    "N": {
+     "S": "",
+     "H": "KD",
+     "R": "DB",
+     "K": "",
+     "rest": true
+    }
+   }
+  },
+  {
+   "id": "krav-68b2-1",
+   "par": "§ 68B2",
+   "titel": "Afkald, men makker protesterer straks",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "3NT"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "I 3NT siger Øst: vi får ikke flere stik, resten er til spilfører. Vest, Østs makker, siger øjeblikkeligt: nej, vent, vi spiller videre. Hvad gælder?",
+     "valg": [
+      "Østs afkald binder hele makkerskabet, så spillet er slut.",
+      "Der er hverken sket krav eller afkald. Spillet fortsætter, og du tilkaldes straks, fordi makkerne kan have udvekslet ubeføjede oplysninger.",
+      "Spilfører bestemmer, om spillet fortsætter."
+     ],
+     "rigtig": 1,
+     "par": "§ 68B2",
+     "forklaring": "Protesterer en modspillers makker øjeblikkeligt mod et afkald, er der hverken sket krav eller afkald. Spillet fortsætter, turneringslederen bør tilkaldes straks, og viste kort bliver ikke strafkort (§ 68B2)."
+    }
+   ]
+  },
+  {
+   "id": "krav-71b-1",
+   "par": "§ 71B",
+   "titel": "Afkald på et stik, der ikke kunne tabes",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Alle",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "6NT"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Syd tror, at ♣D stadig er ude, og giver afkald på det sidste stik: I får det sidste stik i klør. Først efter spillet, mens scoren endnu kan rettes, opdages det, at Syd havde ♣E over for modstandernes ♣2. Kan afkaldet annulleres?",
+     "valg": [
+      "Nej, et afkald kan aldrig trækkes tilbage.",
+      "Ja. Inden for rettelsesfristen kan et afkald annulleres, når stikket ikke kunne tabes ved noget normalt spil.",
+      "Kun hvis modstanderne giver lov."
+     ],
+     "rigtig": 1,
+     "par": "§ 71B",
+     "forklaring": "Et afkald gælder med det samme, men kan annulleres inden for rettelsesfristen, når spilleren gav afkald på et stik, som ikke kunne tabes ved noget normalt spil (§ 71B). Fristen er 30 minutter efter, at den officielle score er fremlagt, medmindre arrangøren fastsætter en længere (§ 79C)."
+    }
+   ]
+  },
+  {
+   "id": "etik-43a-1",
+   "par": "§ 43A1b og § 42B3",
+   "titel": "Bordet opdager en kulørsvigt midt i spillet",
+   "type": "A",
+   "perspektiv": "N",
+   "giver": "S",
+   "zone": "NS",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "4♥"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Du sidder Nord som bordet. I stik 5 afkaster Øst en hjerter på Syds klørudspil. I stik 8 spiller Øst en klør, så du kan se, at han svigtede i stik 5. Hvad må du gøre lige nu?",
+     "valg": [
+      "Straks stoppe spillet og tilkalde turneringslederen.",
+      "Ingenting. Bordet må ikke gøre opmærksom på en uregelmæssighed, før spillet af kortene er afsluttet.",
+      "Pege diskret på Østs kort."
+     ],
+     "rigtig": 1,
+     "par": "§ 43A1b og § 42B3",
+     "forklaring": "Bordet må hverken tilkalde turneringslederen på eget initiativ eller gøre opmærksom på en uregelmæssighed under spillet (§ 43A1). Det må først ske, når spillet af kortene er afsluttet (§ 42B3)."
+    }
+   ]
+  },
+  {
+   "id": "etik-45f-1",
+   "par": "§ 45F",
+   "titel": "Bordet foreslår et kort",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "3NT"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Bordet vandt forrige stik, og Syd tænker over, hvad der skal spilles. Nord tager selv fat i ♠E på bordet. Hvad gør du som turneringsleder?",
+     "valg": [
+      "Du forbyder spilfører at spille ♠E.",
+      "Du lader spillet fortsætte og justerer efter spillet scoren, hvis bordet foreslog et udspil, og modspillerne blev skadet af det.",
+      "Du tildeler straks et strafstik til Øst-Vest."
+     ],
+     "rigtig": 1,
+     "par": "§ 45F",
+     "forklaring": "Bordet må ikke røre ved eller foreslå et kort uden spilførers anvisning. Turneringslederen tilkaldes straks, spillet fortsætter, og efter spillet justeres scoren, hvis bordet foreslog et ud- eller tilspil, og modspillerne blev skadet (§ 45F)."
+    }
+   ]
+  },
+  {
+   "id": "etik-20g3-1",
+   "par": "§ 20G3 og § 40B2b",
+   "titel": "Eget systemkort under spillet",
+   "type": "A",
+   "perspektiv": "S",
+   "giver": "S",
+   "zone": "ØV",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "1NT"
+    },
+    {
+     "s": "V",
+     "bud": "2♠"
+    },
+    {
+     "s": "N",
+     "bud": "2NT",
+     "alert": true
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": "S",
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Nord har meldt 2NT (Lebensohl), og du har glemt jeres aftale. Må du slå op i jeres eget systemkort, før du melder?",
+     "valg": [
+      "Ja, dit eget systemkort må altid læses.",
+      "Nej. Fra meldeperioden begynder, til spillet er forbi, må man ikke se i sit eget systemkort, medmindre turneringsbestemmelserne giver en undtagelse.",
+      "Kun hvis modstanderne giver tilladelse."
+     ],
+     "rigtig": 1,
+     "par": "§ 20G3 og § 40B2b",
+     "forklaring": "Medmindre den regulerende myndighed fastsætter andre regler, må en spiller ikke se på sit eget systemkort fra meldeperiodens begyndelse, til spillet er forbi. Spilførers side må dog se på det under afklaringsperioden (§ 40B2b og § 20G3)."
+    }
+   ]
+  },
+  {
+   "id": "krav-69b-1",
+   "par": "§ 69B",
+   "titel": "Tilbagetrækning af en accept",
+   "type": "A",
+   "perspektiv": "V",
+   "giver": "S",
+   "zone": "Alle",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "4♠"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Du sidder Vest. Syd siger: resten er mine, og du accepterer. Et minut senere opdager du, at du havde et sikkert stik i ruder. Kan du trække accepten tilbage?",
+     "valg": [
+      "Nej, en accept er endelig.",
+      "Ja, inden for rettelsesfristen, fordi du accepterede at tabe et stik, som din side faktisk havde vundet.",
+      "Kun før næste spil begynder."
+     ],
+     "rigtig": 1,
+     "par": "§ 69B",
+     "forklaring": "En accept kan trækkes tilbage inden for rettelsesfristen, hvis spilleren har accepteret at tabe et stik, som hans side faktisk havde vundet eller sandsynligvis ville have vundet (§ 69B)."
+    }
+   ]
+  },
+  {
+   "id": "krav-70a-1",
+   "par": "§ 70A",
+   "titel": "Tvivl i et krav",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "3NT"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Syd gør krav på resten af stikkene, men forklaringen er uklar, og modstanderne bestrider kravet. Hvem får fordelen af tvivlen?",
+     "valg": [
+      "Spilfører, fordi kravet allerede er fremsat.",
+      "Modstanderne til den, der fremsatte kravet.",
+      "De to sider deler tvivlen."
+     ],
+     "rigtig": 1,
+     "par": "§ 70A",
+     "forklaring": "Turneringslederen skal bedømme resultatet så retfærdigt som muligt for begge sider, men ethvert tvivlsomt forhold afgøres til fordel for modstanderne til den, der fremsatte kravet (§ 70A)."
+    }
+   ]
+  },
+  {
+   "id": "krav-68a-1",
+   "par": "§ 68A",
+   "titel": "Er det at vise sine kort et krav?",
+   "type": "A",
+   "perspektiv": "TL",
+   "giver": "S",
+   "zone": "Ingen",
+   "mel": [
+    {
+     "s": "S",
+     "bud": "3NT"
+    },
+    {
+     "s": "V",
+     "bud": "Pas"
+    },
+    {
+     "s": "N",
+     "bud": "Pas"
+    },
+    {
+     "s": "Ø",
+     "bud": "Pas"
+    }
+   ],
+   "iTur": null,
+   "trin": [
+    {
+     "navn": "Ved bordet nu",
+     "sp": "Midt i spillet lægger Syd sine kort på bordet uden at sige noget. Er det et krav?",
+     "valg": [
+      "Nej, uden en udtalelse er det intet krav.",
+      "Ja. Viser spilfører sine kort, gør han krav på resten af stikkene, medmindre det påviseligt ikke var hensigten, og spillet afbrydes.",
+      "Kun hvis modstanderne siger noget."
+     ],
+     "rigtig": 1,
+     "par": "§ 68A",
+     "forklaring": "En spiller gør også krav på stik, hvis han foreslår, at spillet standser, eller viser sine kort (§ 68A). Efter ethvert krav afbrydes spillet (§ 68D)."
+    }
+   ]
+  }
+ ]
+}
