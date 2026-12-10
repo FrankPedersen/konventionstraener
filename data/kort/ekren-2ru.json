@@ -1,0 +1,479 @@
+{
+ "skabelon": "konvention/2",
+ "type": "melding",
+ "id": "ekren-2ru",
+ "navn": "Ekren 2♦",
+ "undertitel": "Spærrende 2♦-åbning med begge majorfarver i skandinavisk stil: 6–10 hp og mindst 4-4",
+ "kilde": "Specifikation af Ekren 2♦ med rettelserne efter gennemgang 10. december 2026",
+ "kategori": "aabning",
+ "noegle": "gul",
+ "alert": "Ekren: begge major, mindst 4-4, 6–10 hp",
+ "formaal": "Spærre med begge majorfarver og lade svarer finde den bedste farve og højden med det samme.",
+ "forveksles": [
+  "Multi 2♦",
+  "Flannery 2♦",
+  "Muiderberg 2♥/2♠"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Dig",
+    "2♦"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Makker",
+    "?"
+   ]
+  ],
+  "tekst": "2♦ er kunstigt og siger intet om ruder: åbner har mindst 4-4 i hjerter og spar og 6–10 hp.",
+  "gaelderFor": "2♦ i åbningen og svarene i uforstyrret meldeforløb"
+ },
+ "kortfortalt": "2♦ viser 6–10 hp og mindst 4-4 i major. 2♥/2♠ er afmelding eller ret, 3♥/3♠ spærrende løft, 4♥/4♠ udgang med 13–15 hp, og 2NT er relæ med 11+ hp.",
+ "meldinger": [
+  {
+   "gruppe": "Åbningen"
+  },
+  {
+   "bud": "2♦",
+   "noegle": "gul",
+   "viser": "Mindst 4-4 i hjerter og spar; spærrende",
+   "styrke": "6–10 hp"
+  },
+  {
+   "bud": "Pas",
+   "noegle": "gra",
+   "viser": "4-4 i major med højst 5 hp, eller kun 4-3 i major med 6–10 hp"
+  },
+  {
+   "gruppe": "Svarers meldinger"
+  },
+  {
+   "bud": "2♥",
+   "noegle": "gul",
+   "viser": "Højst 3 kort i begge major og mindst lige så mange hjerter som spar; åbner passer eller retter til 2♠",
+   "styrke": "0–10 hp"
+  },
+  {
+   "bud": "2♠",
+   "noegle": "gul",
+   "viser": "Højst 3 kort i begge major og flere spar end hjerter; afmelding",
+   "styrke": "0–10 hp"
+  },
+  {
+   "bud": "3♥ / 3♠",
+   "noegle": "gul",
+   "viser": "4+ støtte i den meldte major; spærrende løft",
+   "styrke": "0–10 hp"
+  },
+  {
+   "bud": "4♥ / 4♠",
+   "noegle": "gul",
+   "viser": "4+ støtte og ingen sleminteresse",
+   "styrke": "13–15 hp",
+   "krav": "Udgang"
+  },
+  {
+   "bud": "2NT",
+   "noegle": "gul",
+   "viser": "Relæ, som spørger om styrke og længder; også 16+ hp med støtte",
+   "styrke": "11+ hp",
+   "krav": "Krav"
+  },
+  {
+   "gruppe": "Åbner efter 2NT"
+  },
+  {
+   "bud": "3♣",
+   "noegle": "gul",
+   "viser": "Minimum, uanset længderne",
+   "styrke": "6–8 hp"
+  },
+  {
+   "bud": "3♦",
+   "noegle": "gul",
+   "viser": "Maksimum med 4-4 i major",
+   "styrke": "9–10 hp"
+  },
+  {
+   "bud": "3♥",
+   "noegle": "gul",
+   "viser": "Maksimum med 5+ hjerter og 4 spar",
+   "styrke": "9–10 hp"
+  },
+  {
+   "bud": "3♠",
+   "noegle": "gul",
+   "viser": "Maksimum med 5+ spar og 4 hjerter",
+   "styrke": "9–10 hp"
+  },
+  {
+   "bud": "3NT",
+   "noegle": "gul",
+   "viser": "Maksimum med 5-5 i major",
+   "styrke": "9–10 hp"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Åbner efter 2♦ – 2♥: pas eller ret til 2♠",
+   "auction": [
+    [
+     "Dig",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Pas",
+     "noegle": "gra",
+     "viser": "Mindst lige så mange hjerter som spar"
+    },
+    {
+     "bud": "2♠",
+     "noegle": "gul",
+     "viser": "Flere spar end hjerter, fx 4♥ og 5♠"
+    }
+   ]
+  },
+  {
+   "titel": "Åbner efter 2♦ – 2NT: styrke først, derefter længder",
+   "auction": [
+    [
+     "Dig",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "3♣",
+     "noegle": "gul",
+     "viser": "Minimum (6–8 hp)"
+    },
+    {
+     "bud": "3♦",
+     "noegle": "gul",
+     "viser": "Maksimum (9–10 hp), 4-4"
+    },
+    {
+     "bud": "3♥",
+     "noegle": "gul",
+     "viser": "Maksimum, 5+ hjerter og 4 spar"
+    },
+    {
+     "bud": "3♠",
+     "noegle": "gul",
+     "viser": "Maksimum, 5+ spar og 4 hjerter"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "gul",
+     "viser": "Maksimum, 5-5"
+    }
+   ]
+  }
+ ],
+ "indmelding": [],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11,
+     10,
+     9,
+     4,
+     2
+    ],
+    "H": [
+     13,
+     12,
+     9,
+     6,
+     2
+    ],
+    "D": [
+     2
+    ],
+    "C": [
+     6,
+     5
+    ]
+   },
+   "svar": "2♦",
+   "forklaring": "6 hp og fordelingen 5-5-1-2: 2♦. Meldingen viser: Ekren: 6–10 hp og mindst 4-4 i majorfarverne; spærrende."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     8,
+     7,
+     6,
+     3
+    ],
+    "H": [
+     8,
+     7,
+     4,
+     3
+    ],
+    "D": [],
+    "C": [
+     14,
+     10,
+     8,
+     5,
+     2
+    ]
+   },
+   "svar": "Pas",
+   "forklaring": "4 hp og fordelingen 4-4-0-5: Pas. Meldingen viser: Pas: 4-4 i major, men under 6 hp."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     8,
+     4
+    ],
+    "H": [
+     12,
+     11,
+     9,
+     8
+    ],
+    "D": [],
+    "C": [
+     11,
+     10,
+     7,
+     6,
+     4,
+     3,
+     2
+    ]
+   },
+   "svar": "3♥",
+   "forklaring": "4 hp og fordelingen 2-4-0-7: 3♥. Meldingen viser: Spærrende løft: 0–10 hp og 4+ hjerter."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     11,
+     10,
+     9,
+     8,
+     2
+    ],
+    "H": [
+     11,
+     10
+    ],
+    "D": [
+     13,
+     6,
+     4
+    ],
+    "C": [
+     2
+    ]
+   },
+   "svar": "2NT",
+   "forklaring": "12 hp og fordelingen 7-2-3-1: 2NT. Meldingen viser: Relæ: udgangsinvit eller bedre (11+ hp), som spørger om åbners styrke og længder."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12,
+     7,
+     6,
+     5,
+     3
+    ],
+    "H": [
+     11,
+     10,
+     8,
+     6
+    ],
+    "D": [
+     13,
+     9,
+     6
+    ],
+    "C": [
+     5
+    ]
+   },
+   "svar": "2♠",
+   "forklaring": "6 hp og fordelingen 5-4-3-1: 2♠. Meldingen viser: Rettelse til spar: flere spar end hjerter."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     12,
+     10,
+     8,
+     5,
+     2
+    ],
+    "H": [
+     11,
+     7,
+     3,
+     2
+    ],
+    "D": [
+     2
+    ],
+    "C": [
+     7,
+     6
+    ]
+   },
+   "svar": "3♣",
+   "forklaring": "7 hp og fordelingen 6-4-1-2: 3♣. Meldingen viser: Minimum: 6–8 hp, uanset længderne."
+  }
+ ],
+ "faldgruber": [
+  "2♦ siger intet om ruder; svarer må ikke passe med en hånd uden ruder.",
+  "Med 4+ støtte i en major hæver svarer spærrende, også med en meget svag hånd; 2♥ og 2♠ viser højst 3 kort i begge major.",
+  "Svarers 2♥ er ikke et løfte om hjerter: med lige mange hjerter og spar meldes 2♥, og åbner retter til 2♠ med flere spar.",
+  "Efter 2NT viser 3♣ al minimum, også med en 5-farve.",
+  "4♥/4♠ er højst 15 hp; med 16+ hp går vejen gennem 2NT, så slem ikke går tabt."
+ ],
+ "aabne": [
+  "Zone og position: træneren skelner ikke mellem zoneforhold eller meldeposition.",
+  "Svarers videre meldinger efter åbners svar på 2NT og efter 3♥/3♠ er ikke med.",
+  "Andre bruger 3–10 hp og andre svar efter 2NT; her gælder den skandinaviske stil med 6–10 hp."
+ ],
+ "relaterede": [
+  "Multi 2♦",
+  "Muiderberg",
+  "Flannery"
+ ],
+ "traener": {
+  "url": "traener.html?k=ekren-2ru",
+  "pool": "pools/ekren-2ru.json"
+ }
+}

@@ -1,0 +1,115 @@
+Ekren 2♦
+beskrivelse: Spærrende 2♦-åbning i skandinavisk stil med 6–10 hp og mindst 4-4 i majorfarverne. Svarer vælger farve, hæver eller spørger med 2NT.
+
+# Bygget af Franks specifikation "Ekren 2♦" med de seks rettelser, han godkendte 10. december 2026:
+#  - åbningen har også Pas (4-4 med højst 5 hp, 4-3 med 6–10 hp), så 2♦ ikke er det eneste svar;
+#  - 3♥/3♠ er spærrende med 0–10 hp, så 2♥/2♠ kun meldes med højst 3 kort i begge major;
+#  - 4♥/4♠ er 13–15 hp; med 16+ hp spørger svarer med 2NT;
+#  - efter 2NT er 3♣ al minimum (6–8 hp), og 3♦, 3♥, 3♠ og 3NT er maksimum (9–10 hp);
+#  - efter 2♥ passer åbner eller retter til 2♠ med flere spar end hjerter.
+
+situationer:
+
+  # Åbningen
+  - id: ekren_aabning
+    forloeb: "?"
+    uden_for:
+      # 11+ hp åbner på 1-trinnet
+      - "hp >= 11"
+      # Hænder, der ikke ligner en Ekren-hånd
+      - "spar <= 2"
+      - "hjerter <= 2"
+      - "spar <= 3 og hjerter <= 3"
+      - "spar <= 3 og hjerter >= 5"
+      - "hjerter <= 3 og spar >= 5"
+      - "hp <= 5 og spar <= 3"
+      - "hp <= 5 og hjerter <= 3"
+    regler:
+      - melding: "2♦"
+        betingelse: "hp >= 6 og spar >= 4 og hjerter >= 4"
+        naeste: "svarer_efter_ekren_2ru"
+        viser: "Ekren: 6–10 hp og mindst 4-4 i majorfarverne; spærrende"
+        viser_en: "Ekren: 6–10 HCP and at least 4-4 in the majors; preemptive"
+      - melding: "Pas"
+        betingelse: "hp <= 5 og spar >= 4 og hjerter >= 4"
+        viser: "Pas: 4-4 i major, men under 6 hp"
+        viser_en: "Pass: 4-4 in the majors but fewer than 6 HCP"
+      - melding: "Pas"
+        betingelse: "hp >= 6"
+        viser: "Pas: kun 4-3 i major; Ekren kræver mindst 4-4"
+        viser_en: "Pass: only 4-3 in the majors; Ekren needs at least 4-4"
+
+  # Svarers melding efter 2♦
+  - id: svarer_efter_ekren_2ru
+    forloeb: "2♦ - Pas - ?"
+    regler:
+      - melding: "4♠"
+        betingelse: "hp >= 13 og hp <= 15 og spar >= 4 og spar længere end hjerter"
+        viser: "Udgang: 13–15 hp og 4+ spar; ingen sleminteresse"
+        viser_en: "Game: 13–15 HCP and 4+ spades; no slam interest"
+      - melding: "4♥"
+        betingelse: "hp >= 13 og hp <= 15 og hjerter >= 4"
+        viser: "Udgang: 13–15 hp og 4+ hjerter; ingen sleminteresse"
+        viser_en: "Game: 13–15 HCP and 4+ hearts; no slam interest"
+      - melding: "2NT"
+        betingelse: "hp >= 11"
+        naeste: "aabner_efter_ekren_2nt"
+        viser: "Relæ: udgangsinvit eller bedre (11+ hp), som spørger om åbners styrke og længder"
+        viser_en: "Relay: at least a game invitation (11+ HCP), asking for opener's strength and lengths"
+      - melding: "3♠"
+        betingelse: "spar >= 4 og spar længere end hjerter"
+        viser: "Spærrende løft: 0–10 hp og 4+ spar"
+        viser_en: "Preemptive raise: 0–10 HCP and 4+ spades"
+      - melding: "3♥"
+        betingelse: "hjerter >= 4"
+        viser: "Spærrende løft: 0–10 hp og 4+ hjerter"
+        viser_en: "Preemptive raise: 0–10 HCP and 4+ hearts"
+      - melding: "2♠"
+        betingelse: "spar længere end hjerter"
+        viser: "Afmelding: 0–10 hp, højst 3 kort i begge major og flere spar end hjerter"
+        viser_en: "To play: 0–10 HCP, at most 3 cards in either major and more spades than hearts"
+      - melding: "2♥"
+        betingelse: "hp <= 10"
+        naeste: "aabner_efter_ekren_2hj"
+        viser: "Afmelding eller ret: 0–10 hp, højst 3 kort i begge major og mindst lige så mange hjerter som spar"
+        viser_en: "Pass or correct: 0–10 HCP, at most 3 cards in either major and at least as many hearts as spades"
+
+  # Åbner efter svarers 2♥
+  - id: aabner_efter_ekren_2hj
+    forloeb: "2♦ - Pas - 2♥ - Pas - ?"
+    forudsaetning: "hp >= 6 og hp <= 10 og spar >= 4 og hjerter >= 4"
+    regler:
+      - melding: "2♠"
+        betingelse: "spar længere end hjerter"
+        viser: "Rettelse til spar: flere spar end hjerter"
+        viser_en: "Correction to spades: more spades than hearts"
+      - melding: "Pas"
+        betingelse: "hp <= 10"
+        viser: "Pas: mindst lige så mange hjerter som spar"
+        viser_en: "Pass: at least as many hearts as spades"
+
+  # Åbners svar på 2NT
+  - id: aabner_efter_ekren_2nt
+    forloeb: "2♦ - Pas - 2NT - Pas - ?"
+    forudsaetning: "hp >= 6 og hp <= 10 og spar >= 4 og hjerter >= 4"
+    regler:
+      - melding: "3♣"
+        betingelse: "hp <= 8"
+        viser: "Minimum: 6–8 hp, uanset længderne"
+        viser_en: "Minimum: 6–8 HCP, whatever the lengths"
+      - melding: "3NT"
+        betingelse: "spar >= 5 og hjerter >= 5"
+        viser: "Maksimum: 9–10 hp og 5-5 i major"
+        viser_en: "Maximum: 9–10 HCP and 5-5 in the majors"
+      - melding: "3♥"
+        betingelse: "hjerter >= 5"
+        viser: "Maksimum: 9–10 hp, 5+ hjerter og 4 spar"
+        viser_en: "Maximum: 9–10 HCP, 5+ hearts and 4 spades"
+      - melding: "3♠"
+        betingelse: "spar >= 5"
+        viser: "Maksimum: 9–10 hp, 5+ spar og 4 hjerter"
+        viser_en: "Maximum: 9–10 HCP, 5+ spades and 4 hearts"
+      - melding: "3♦"
+        betingelse: "hp >= 9"
+        viser: "Maksimum: 9–10 hp og 4-4 i major"
+        viser_en: "Maximum: 9–10 HCP and 4-4 in the majors"
