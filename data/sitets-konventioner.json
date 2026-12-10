@@ -3959,6 +3959,4301 @@
      "North opens 1♥, and South responds 1♠."
     ]
    }
+  },
+  {
+   "skabelon": "minekonv/1",
+   "id": "brozel",
+   "navn": "Brozel (forsvar mod 1NT)",
+   "noter": "Indmelding efter modstanderens 1NT (15-17 HP), uforstyrret meldeforløb.",
+   "kilde": {
+    "regelfil": "brozel"
+   },
+   "situationer": [
+    {
+     "id": "indmeld_1nt",
+     "auction": [
+      [
+       "Modstander",
+       "1NT"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Indmelder",
+     "forudsaetning": null,
+     "udenFor": {
+      "enten": [
+       {
+        "hp": [
+         null,
+         5
+        ]
+       },
+       {
+        "hp": [
+         null,
+         7
+        ],
+        "ikke": {
+         "enten": [
+          {
+           "S": [
+            5,
+            null
+           ],
+           "H": [
+            5,
+            null
+           ]
+          },
+          {
+           "S": [
+            5,
+            null
+           ],
+           "D": [
+            5,
+            null
+           ]
+          },
+          {
+           "S": [
+            5,
+            null
+           ],
+           "C": [
+            5,
+            null
+           ]
+          },
+          {
+           "H": [
+            5,
+            null
+           ],
+           "D": [
+            5,
+            null
+           ]
+          },
+          {
+           "H": [
+            5,
+            null
+           ],
+           "C": [
+            5,
+            null
+           ]
+          },
+          {
+           "D": [
+            5,
+            null
+           ],
+           "C": [
+            5,
+            null
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "jaevn": true,
+        "hp": [
+         null,
+         15
+        ]
+       },
+       {
+        "hp": [
+         8,
+         15
+        ],
+        "S": [
+         null,
+         4
+        ],
+        "H": [
+         null,
+         4
+        ],
+        "D": [
+         null,
+         4
+        ],
+        "C": [
+         null,
+         4
+        ]
+       }
+      ]
+     },
+     "regler": [
+      {
+       "bud": "X",
+       "viser": "16+ hp, enhver fordeling",
+       "kunstig": false,
+       "naeste": "advancer_efter_dobl",
+       "hvis": {
+        "hp": [
+         16,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♣",
+       "viser": "12–15 hp, højst ét klør og mindst 4 kort i de tre andre farver",
+       "kunstig": true,
+       "naeste": "advancer_efter_3kl",
+       "hvis": {
+        "hp": [
+         12,
+         15
+        ],
+        "C": [
+         null,
+         1
+        ],
+        "S": [
+         4,
+         null
+        ],
+        "H": [
+         4,
+         null
+        ],
+        "D": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "12–15 hp, højst ét ruder og mindst 4 kort i de tre andre farver",
+       "kunstig": true,
+       "naeste": "advancer_efter_3ru",
+       "hvis": {
+        "hp": [
+         12,
+         15
+        ],
+        "D": [
+         null,
+         1
+        ],
+        "S": [
+         4,
+         null
+        ],
+        "H": [
+         4,
+         null
+        ],
+        "C": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "13–15 hp, højst ét hjerter og mindst 4 kort i de tre andre farver",
+       "kunstig": true,
+       "naeste": "advancer_efter_3hj",
+       "hvis": {
+        "hp": [
+         13,
+         15
+        ],
+        "H": [
+         null,
+         1
+        ],
+        "S": [
+         4,
+         null
+        ],
+        "D": [
+         4,
+         null
+        ],
+        "C": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♠",
+       "viser": "13–15 hp, højst ét spar og mindst 4 kort i de tre andre farver",
+       "kunstig": true,
+       "naeste": "advancer_efter_3sp",
+       "hvis": {
+        "hp": [
+         13,
+         15
+        ],
+        "S": [
+         null,
+         1
+        ],
+        "H": [
+         4,
+         null
+        ],
+        "D": [
+         4,
+         null
+        ],
+        "C": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♥",
+       "viser": "Hjerter og spar: mindst 5-4 med 8–15 hp, eller 5-5 med 6–15 hp",
+       "kunstig": false,
+       "naeste": "advancer_efter_2hj",
+       "hvis": {
+        "enten": [
+         {
+          "hp": [
+           8,
+           15
+          ],
+          "enten": [
+           {
+            "H": [
+             5,
+             null
+            ],
+            "S": [
+             4,
+             null
+            ]
+           },
+           {
+            "S": [
+             5,
+             null
+            ],
+            "H": [
+             4,
+             null
+            ]
+           }
+          ]
+         },
+         {
+          "hp": [
+           6,
+           15
+          ],
+          "H": [
+           5,
+           null
+          ],
+          "S": [
+           5,
+           null
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "bud": "2♠",
+       "viser": "Spar og en ukendt minor: mindst 5-4 med 8–15 hp, eller 5-5 med 6–15 hp",
+       "kunstig": false,
+       "naeste": "advancer_efter_2sp",
+       "hvis": {
+        "enten": [
+         {
+          "hp": [
+           8,
+           15
+          ],
+          "enten": [
+           {
+            "S": [
+             5,
+             null
+            ],
+            "enten": [
+             {
+              "D": [
+               4,
+               null
+              ]
+             },
+             {
+              "C": [
+               4,
+               null
+              ]
+             }
+            ]
+           },
+           {
+            "enten": [
+             {
+              "D": [
+               5,
+               null
+              ]
+             },
+             {
+              "C": [
+               5,
+               null
+              ]
+             }
+            ],
+            "S": [
+             4,
+             null
+            ]
+           }
+          ]
+         },
+         {
+          "hp": [
+           6,
+           15
+          ],
+          "S": [
+           5,
+           null
+          ],
+          "enten": [
+           {
+            "D": [
+             5,
+             null
+            ]
+           },
+           {
+            "C": [
+             5,
+             null
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "bud": "2♦",
+       "viser": "Ruder og hjerter: mindst 5-4 med 8–15 hp, eller 5-5 med 6–15 hp",
+       "kunstig": false,
+       "naeste": "advancer_efter_2ru",
+       "hvis": {
+        "enten": [
+         {
+          "hp": [
+           8,
+           15
+          ],
+          "enten": [
+           {
+            "D": [
+             5,
+             null
+            ],
+            "H": [
+             4,
+             null
+            ]
+           },
+           {
+            "H": [
+             5,
+             null
+            ],
+            "D": [
+             4,
+             null
+            ]
+           }
+          ]
+         },
+         {
+          "hp": [
+           6,
+           15
+          ],
+          "D": [
+           5,
+           null
+          ],
+          "H": [
+           5,
+           null
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "bud": "2♣",
+       "viser": "Klør og hjerter: mindst 5-4 med 8–15 hp, eller 5-5 med 6–15 hp",
+       "kunstig": false,
+       "naeste": "advancer_efter_2kl",
+       "hvis": {
+        "enten": [
+         {
+          "hp": [
+           8,
+           15
+          ],
+          "enten": [
+           {
+            "C": [
+             5,
+             null
+            ],
+            "H": [
+             4,
+             null
+            ]
+           },
+           {
+            "H": [
+             5,
+             null
+            ],
+            "C": [
+             4,
+             null
+            ]
+           }
+          ]
+         },
+         {
+          "hp": [
+           6,
+           15
+          ],
+          "C": [
+           5,
+           null
+          ],
+          "H": [
+           5,
+           null
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "Begge minorer: mindst 5-4 med 8–15 hp, eller 5-5 med 6–15 hp",
+       "kunstig": false,
+       "naeste": "advancer_efter_2nt",
+       "hvis": {
+        "enten": [
+         {
+          "hp": [
+           8,
+           15
+          ],
+          "enten": [
+           {
+            "C": [
+             5,
+             null
+            ],
+            "D": [
+             4,
+             null
+            ]
+           },
+           {
+            "D": [
+             5,
+             null
+            ],
+            "C": [
+             4,
+             null
+            ]
+           }
+          ]
+         },
+         {
+          "hp": [
+           6,
+           15
+          ],
+          "C": [
+           5,
+           null
+          ],
+          "D": [
+           5,
+           null
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "bud": "X",
+       "viser": "10–15 hp med en god 6+ farve (mindst to af de tre øverste honnører)",
+       "kunstig": false,
+       "naeste": "advancer_efter_dobl",
+       "hvis": {
+        "hp": [
+         10,
+         15
+        ],
+        "enten": [
+         {
+          "S": [
+           6,
+           null
+          ],
+          "toppe": {
+           "farve": "S",
+           "af": 3,
+           "min": 2
+          }
+         },
+         {
+          "H": [
+           6,
+           null
+          ],
+          "toppe": {
+           "farve": "H",
+           "af": 3,
+           "min": 2
+          }
+         },
+         {
+          "D": [
+           6,
+           null
+          ],
+          "toppe": {
+           "farve": "D",
+           "af": 3,
+           "min": 2
+          }
+         },
+         {
+          "C": [
+           6,
+           null
+          ],
+          "toppe": {
+           "farve": "C",
+           "af": 3,
+           "min": 2
+          }
+         }
+        ]
+       }
+      },
+      {
+       "bud": "Pas",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "advancer_efter_dobl",
+     "auction": [
+      [
+       "Modstander",
+       "1NT"
+      ],
+      [
+       "Makker",
+       "X"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Svarer",
+     "forudsaetning": null,
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "Pas",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         13,
+         null
+        ],
+        "jaevn": true
+       }
+      },
+      {
+       "bud": "2♣",
+       "viser": "Relæ: beder dobleren melde sin farve eller vise en stærk hånd",
+       "kunstig": true,
+       "naeste": "indmeld_efter_2kl_relae",
+       "hvis": {
+        "hp": [
+         0,
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "indmeld_efter_2kl_relae",
+     "auction": [
+      [
+       "Modstander",
+       "1NT"
+      ],
+      [
+       "Dig",
+       "X"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "2♣"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Indmelder",
+     "forudsaetning": {
+      "hp": [
+       10,
+       null
+      ]
+     },
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "3♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         null
+        ],
+        "S": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         null
+        ],
+        "H": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         null
+        ],
+        "D": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         null
+        ],
+        "C": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ],
+        "S": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ],
+        "H": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ],
+        "D": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "Pas",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ],
+        "C": [
+         6,
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "advancer_efter_2kl",
+     "auction": [
+      [
+       "Modstander",
+       "1NT"
+      ],
+      [
+       "Makker",
+       "2♣"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Svarer",
+     "forudsaetning": null,
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "4♥",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         13,
+         null
+        ],
+        "H": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "ikke": {
+         "ikke": {
+          "hp": [
+           13,
+           null
+          ],
+          "stop": {
+           "farve": "S"
+          }
+         }
+        },
+        "stop": {
+         "farve": "D"
+        }
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         10,
+         12
+        ],
+        "H": [
+         3,
+         null
+        ],
+        "ikke": {
+         "laengere": {
+          "farve": "C",
+          "end": "H"
+         }
+        }
+       }
+      },
+      {
+       "bud": "3♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         10,
+         12
+        ],
+        "C": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♥",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         9
+        ],
+        "H": [
+         3,
+         null
+        ],
+        "ikke": {
+         "laengere": {
+          "farve": "C",
+          "end": "H"
+         }
+        }
+       }
+      },
+      {
+       "bud": "2♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         9
+        ],
+        "S": [
+         6,
+         null
+        ],
+        "H": [
+         null,
+         1
+        ],
+        "C": [
+         null,
+         1
+        ]
+       }
+      },
+      {
+       "bud": "2♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         9
+        ],
+        "D": [
+         6,
+         null
+        ],
+        "H": [
+         null,
+         1
+        ],
+        "C": [
+         null,
+         1
+        ]
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "Invit uden fit og uden hold til 3NT: 10–12 hp",
+       "kunstig": false,
+       "naeste": "indmeld_efter_2nt_invit_kl",
+       "hvis": {
+        "hp": [
+         10,
+         12
+        ]
+       }
+      },
+      {
+       "bud": "2♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         13,
+         null
+        ],
+        "S": [
+         5,
+         null
+        ],
+        "ikke": {
+         "laengere": {
+          "farve": "D",
+          "end": "S"
+         }
+        }
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         13,
+         null
+        ],
+        "D": [
+         5,
+         null
+        ],
+        "laengere": {
+         "farve": "D",
+         "end": "S"
+        }
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "Krav uden fit, uden hold til 3NT og uden 5+ farve: 13+ hp",
+       "kunstig": false,
+       "naeste": "indmeld_efter_2nt_invit_kl",
+       "hvis": {
+        "hp": [
+         13,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "Pas",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         9
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "advancer_efter_2ru",
+     "auction": [
+      [
+       "Modstander",
+       "1NT"
+      ],
+      [
+       "Makker",
+       "2♦"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Svarer",
+     "forudsaetning": null,
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "4♥",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         13,
+         null
+        ],
+        "H": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "ikke": {
+         "ikke": {
+          "hp": [
+           13,
+           null
+          ],
+          "stop": {
+           "farve": "S"
+          }
+         }
+        },
+        "stop": {
+         "farve": "C"
+        }
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         10,
+         12
+        ],
+        "H": [
+         3,
+         null
+        ],
+        "ikke": {
+         "laengere": {
+          "farve": "D",
+          "end": "H"
+         }
+        }
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         10,
+         12
+        ],
+        "D": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♥",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         9
+        ],
+        "enten": [
+         {
+          "H": [
+           3,
+           null
+          ]
+         },
+         {
+          "H": [
+           2,
+           2
+          ],
+          "D": [
+           null,
+           2
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "Invit uden fit og uden hold til 3NT: 10–12 hp",
+       "kunstig": false,
+       "naeste": "indmeld_efter_2nt_invit_ru",
+       "hvis": {
+        "hp": [
+         10,
+         12
+        ]
+       }
+      },
+      {
+       "bud": "2♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         13,
+         null
+        ],
+        "S": [
+         5,
+         null
+        ],
+        "ikke": {
+         "laengere": {
+          "farve": "C",
+          "end": "S"
+         }
+        }
+       }
+      },
+      {
+       "bud": "3♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         13,
+         null
+        ],
+        "C": [
+         5,
+         null
+        ],
+        "laengere": {
+         "farve": "C",
+         "end": "S"
+        }
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "Krav uden fit, uden hold til 3NT og uden 5+ farve: 13+ hp",
+       "kunstig": false,
+       "naeste": "indmeld_efter_2nt_invit_ru",
+       "hvis": {
+        "hp": [
+         13,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "Pas",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         9
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "advancer_efter_2hj",
+     "auction": [
+      [
+       "Modstander",
+       "1NT"
+      ],
+      [
+       "Makker",
+       "2♥"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Svarer",
+     "forudsaetning": null,
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "4♠",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         13,
+         null
+        ],
+        "S": [
+         3,
+         null
+        ],
+        "laengere": {
+         "farve": "S",
+         "end": "H"
+        }
+       }
+      },
+      {
+       "bud": "4♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         13,
+         null
+        ],
+        "H": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "ikke": {
+         "ikke": {
+          "hp": [
+           13,
+           null
+          ],
+          "stop": {
+           "farve": "D"
+          }
+         }
+        },
+        "stop": {
+         "farve": "C"
+        }
+       }
+      },
+      {
+       "bud": "3♠",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         10,
+         12
+        ],
+        "S": [
+         3,
+         null
+        ],
+        "laengere": {
+         "farve": "S",
+         "end": "H"
+        }
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         10,
+         12
+        ],
+        "H": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♠",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         9
+        ],
+        "laengere": {
+         "farve": "S",
+         "end": "H"
+        }
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "Invit uden fit og uden hold til 3NT: 10–12 hp",
+       "kunstig": false,
+       "naeste": "indmeld_efter_2nt_invit_hj",
+       "hvis": {
+        "hp": [
+         10,
+         12
+        ]
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         13,
+         null
+        ],
+        "D": [
+         5,
+         null
+        ],
+        "ikke": {
+         "laengere": {
+          "farve": "C",
+          "end": "D"
+         }
+        }
+       }
+      },
+      {
+       "bud": "3♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         13,
+         null
+        ],
+        "C": [
+         5,
+         null
+        ],
+        "laengere": {
+         "farve": "C",
+         "end": "D"
+        }
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "Krav uden fit, uden hold til 3NT og uden 5+ farve: 13+ hp",
+       "kunstig": false,
+       "naeste": "indmeld_efter_2nt_invit_hj",
+       "hvis": {
+        "hp": [
+         13,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "Pas",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         9
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "advancer_efter_2sp",
+     "auction": [
+      [
+       "Modstander",
+       "1NT"
+      ],
+      [
+       "Makker",
+       "2♠"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Svarer",
+     "forudsaetning": null,
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "4♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         13,
+         null
+        ],
+        "S": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "ikke": {
+         "ikke": {
+          "ikke": {
+           "ikke": {
+            "hp": [
+             13,
+             null
+            ],
+            "stop": {
+             "farve": "H"
+            }
+           }
+          },
+          "stop": {
+           "farve": "D"
+          }
+         }
+        },
+        "stop": {
+         "farve": "C"
+        }
+       }
+      },
+      {
+       "bud": "3♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         10,
+         12
+        ],
+        "S": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "Spørger efter minoren: kort i spar og mindst 4 kort i en minor",
+       "kunstig": false,
+       "naeste": "indmeld_efter_2nt_minor",
+       "hvis": {
+        "hp": [
+         null,
+         12
+        ],
+        "S": [
+         null,
+         1
+        ],
+        "enten": [
+         {
+          "D": [
+           4,
+           null
+          ]
+         },
+         {
+          "C": [
+           4,
+           null
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "Spørger efter minoren: 2 spar og 10–12 hp",
+       "kunstig": false,
+       "naeste": "indmeld_efter_2nt_minor",
+       "hvis": {
+        "hp": [
+         10,
+         12
+        ],
+        "S": [
+         2,
+         2
+        ]
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         10,
+         12
+        ]
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "enten": [
+         {
+          "hp": [
+           13,
+           null
+          ],
+          "H": [
+           5,
+           null
+          ],
+          "ikke": {
+           "laengere": {
+            "farve": "D",
+            "end": "H"
+           }
+          }
+         }
+        ],
+        "ikke": {
+         "laengere": {
+          "farve": "C",
+          "end": "H"
+         }
+        }
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         13,
+         null
+        ],
+        "D": [
+         5,
+         null
+        ],
+        "laengere": {
+         "farve": "D",
+         "end": "H"
+        },
+        "ikke": {
+         "laengere": {
+          "farve": "C",
+          "end": "D"
+         }
+        }
+       }
+      },
+      {
+       "bud": "3♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "ikke": {
+         "ikke": {
+          "hp": [
+           13,
+           null
+          ],
+          "C": [
+           5,
+           null
+          ],
+          "laengere": {
+           "farve": "C",
+           "end": "H"
+          }
+         }
+        },
+        "laengere": {
+         "farve": "C",
+         "end": "D"
+        }
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         13,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "Pas",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         9
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "indmeld_efter_2nt_minor",
+     "auction": [
+      [
+       "Modstander",
+       "1NT"
+      ],
+      [
+       "Dig",
+       "2♠"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "2NT"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Indmelder",
+     "forudsaetning": {
+      "hp": [
+       6,
+       15
+      ],
+      "S": [
+       4,
+       null
+      ]
+     },
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "3♦",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "laengere": {
+         "farve": "D",
+         "end": "C"
+        }
+       }
+      },
+      {
+       "bud": "3♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "C": [
+         4,
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "advancer_efter_2nt",
+     "auction": [
+      [
+       "Modstander",
+       "1NT"
+      ],
+      [
+       "Makker",
+       "2NT"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Svarer",
+     "forudsaetning": null,
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "3NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "ikke": {
+         "ikke": {
+          "hp": [
+           13,
+           null
+          ],
+          "stop": {
+           "farve": "S"
+          }
+         }
+        },
+        "stop": {
+         "farve": "H"
+        }
+       }
+      },
+      {
+       "bud": "5♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         14,
+         null
+        ],
+        "D": [
+         4,
+         null
+        ],
+        "laengere": {
+         "farve": "D",
+         "end": "C"
+        }
+       }
+      },
+      {
+       "bud": "5♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         14,
+         null
+        ],
+        "C": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         13
+        ],
+        "D": [
+         4,
+         null
+        ],
+        "laengere": {
+         "farve": "D",
+         "end": "C"
+        }
+       }
+      },
+      {
+       "bud": "4♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         13
+        ],
+        "C": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "laengere": {
+         "farve": "D",
+         "end": "C"
+        }
+       }
+      },
+      {
+       "bud": "3♣",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ]
+       }
+      },
+      {
+       "bud": "3♣",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         13
+        ],
+        "ikke": {
+         "laengere": {
+          "farve": "D",
+          "end": "C"
+         }
+        }
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         13
+        ],
+        "laengere": {
+         "farve": "D",
+         "end": "C"
+        }
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         14,
+         null
+        ],
+        "stop": {
+         "farve": "H"
+        }
+       }
+      },
+      {
+       "bud": "3♠",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         14,
+         null
+        ],
+        "stop": {
+         "farve": "S"
+        }
+       }
+      },
+      {
+       "bud": "4♣",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         14,
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "advancer_efter_3kl",
+     "auction": [
+      [
+       "Modstander",
+       "1NT"
+      ],
+      [
+       "Makker",
+       "3♣"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Svarer",
+     "forudsaetning": null,
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "4♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "S": [
+         4,
+         null
+        ],
+        "ikke": {
+         "laengere": {
+          "farve": "H",
+          "end": "S"
+         }
+        }
+       }
+      },
+      {
+       "bud": "4♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "H": [
+         4,
+         null
+        ],
+        "laengere": {
+         "farve": "H",
+         "end": "S"
+        }
+       }
+      },
+      {
+       "bud": "3NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "stop": {
+         "farve": "C"
+        }
+       }
+      },
+      {
+       "bud": "5♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "D": [
+         4,
+         null
+        ],
+        "toppe": {
+         "farve": "D",
+         "af": 3,
+         "min": 2
+        }
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "D": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "H": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "S": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "D": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "H": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♠",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "S": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ]
+       }
+      },
+      {
+       "bud": "4♦",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "D": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♥",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "H": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♠",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "S": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♦",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "advancer_efter_3ru",
+     "auction": [
+      [
+       "Modstander",
+       "1NT"
+      ],
+      [
+       "Makker",
+       "3♦"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Svarer",
+     "forudsaetning": null,
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "4♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "S": [
+         4,
+         null
+        ],
+        "ikke": {
+         "laengere": {
+          "farve": "H",
+          "end": "S"
+         }
+        }
+       }
+      },
+      {
+       "bud": "4♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "H": [
+         4,
+         null
+        ],
+        "laengere": {
+         "farve": "H",
+         "end": "S"
+        }
+       }
+      },
+      {
+       "bud": "3NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "stop": {
+         "farve": "D"
+        }
+       }
+      },
+      {
+       "bud": "5♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "C": [
+         4,
+         null
+        ],
+        "toppe": {
+         "farve": "C",
+         "af": 3,
+         "min": 2
+        }
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "H": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "S": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "C": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "H": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♠",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "S": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♣",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "C": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ]
+       }
+      },
+      {
+       "bud": "4♣",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "C": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♥",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "H": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♠",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "S": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♣",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "advancer_efter_3hj",
+     "auction": [
+      [
+       "Modstander",
+       "1NT"
+      ],
+      [
+       "Makker",
+       "3♥"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Svarer",
+     "forudsaetning": null,
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "4♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "S": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "stop": {
+         "farve": "H"
+        }
+       }
+      },
+      {
+       "bud": "5♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "D": [
+         4,
+         null
+        ],
+        "toppe": {
+         "farve": "D",
+         "af": 3,
+         "min": 2
+        }
+       }
+      },
+      {
+       "bud": "5♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "C": [
+         4,
+         null
+        ],
+        "toppe": {
+         "farve": "C",
+         "af": 3,
+         "min": 2
+        }
+       }
+      },
+      {
+       "bud": "3♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "S": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "C": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "D": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♠",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "S": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♣",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "C": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♦",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "D": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♠",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ]
+       }
+      },
+      {
+       "bud": "4♣",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "C": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♦",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "D": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♠",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "S": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♣",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "advancer_efter_3sp",
+     "auction": [
+      [
+       "Modstander",
+       "1NT"
+      ],
+      [
+       "Makker",
+       "3♠"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Svarer",
+     "forudsaetning": null,
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "4♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "H": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "stop": {
+         "farve": "S"
+        }
+       }
+      },
+      {
+       "bud": "5♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "D": [
+         4,
+         null
+        ],
+        "toppe": {
+         "farve": "D",
+         "af": 3,
+         "min": 2
+        }
+       }
+      },
+      {
+       "bud": "5♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "C": [
+         4,
+         null
+        ],
+        "toppe": {
+         "farve": "C",
+         "af": 3,
+         "min": 2
+        }
+       }
+      },
+      {
+       "bud": "4♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "C": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "D": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "H": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♣",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "C": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♦",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "D": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♥",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "H": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♣",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ]
+       }
+      },
+      {
+       "bud": "4♣",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "C": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♦",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "D": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♥",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "H": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♣",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "indmeld_efter_2nt_invit_kl",
+     "auction": [
+      [
+       "Modstander",
+       "1NT"
+      ],
+      [
+       "Dig",
+       "2♣"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "2NT"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Indmelder",
+     "forudsaetning": null,
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "3♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "laengere": {
+         "farve": "C",
+         "end": "H"
+        }
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "ikke": {
+         "laengere": {
+          "farve": "C",
+          "end": "H"
+         }
+        }
+       }
+      },
+      {
+       "bud": "3NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "enten": [
+         {
+          "hp": [
+           13,
+           null
+          ]
+         },
+         {
+          "ikke": {
+           "ikke": {
+            "hp": [
+             11,
+             null
+            ],
+            "stop": {
+             "farve": "D"
+            }
+           }
+          },
+          "stop": {
+           "farve": "S"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "bud": "3♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "C": [
+         5,
+         null
+        ],
+        "laengere": {
+         "farve": "C",
+         "end": "H"
+        }
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "H": [
+         5,
+         null
+        ],
+        "ikke": {
+         "laengere": {
+          "farve": "C",
+          "end": "H"
+         }
+        }
+       }
+      },
+      {
+       "bud": "3♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "laengere": {
+         "farve": "C",
+         "end": "H"
+        }
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "indmeld_efter_2nt_invit_ru",
+     "auction": [
+      [
+       "Modstander",
+       "1NT"
+      ],
+      [
+       "Dig",
+       "2♦"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "2NT"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Indmelder",
+     "forudsaetning": null,
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "3♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "laengere": {
+         "farve": "D",
+         "end": "H"
+        }
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "ikke": {
+         "laengere": {
+          "farve": "D",
+          "end": "H"
+         }
+        }
+       }
+      },
+      {
+       "bud": "3NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "enten": [
+         {
+          "hp": [
+           13,
+           null
+          ]
+         },
+         {
+          "ikke": {
+           "ikke": {
+            "hp": [
+             11,
+             null
+            ],
+            "stop": {
+             "farve": "C"
+            }
+           }
+          },
+          "stop": {
+           "farve": "S"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "D": [
+         5,
+         null
+        ],
+        "laengere": {
+         "farve": "D",
+         "end": "H"
+        }
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "H": [
+         5,
+         null
+        ],
+        "ikke": {
+         "laengere": {
+          "farve": "D",
+          "end": "H"
+         }
+        }
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "laengere": {
+         "farve": "D",
+         "end": "H"
+        }
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "indmeld_efter_2nt_invit_hj",
+     "auction": [
+      [
+       "Modstander",
+       "1NT"
+      ],
+      [
+       "Dig",
+       "2♥"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "2NT"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Indmelder",
+     "forudsaetning": null,
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "ikke": {
+         "laengere": {
+          "farve": "S",
+          "end": "H"
+         }
+        }
+       }
+      },
+      {
+       "bud": "3♠",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ],
+        "laengere": {
+         "farve": "S",
+         "end": "H"
+        }
+       }
+      },
+      {
+       "bud": "3NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "enten": [
+         {
+          "hp": [
+           13,
+           null
+          ]
+         },
+         {
+          "ikke": {
+           "ikke": {
+            "hp": [
+             11,
+             null
+            ],
+            "stop": {
+             "farve": "D"
+            }
+           }
+          },
+          "stop": {
+           "farve": "C"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "H": [
+         5,
+         null
+        ],
+        "ikke": {
+         "laengere": {
+          "farve": "S",
+          "end": "H"
+         }
+        }
+       }
+      },
+      {
+       "bud": "3♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "S": [
+         5,
+         null
+        ],
+        "laengere": {
+         "farve": "S",
+         "end": "H"
+        }
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ],
+        "ikke": {
+         "laengere": {
+          "farve": "S",
+          "end": "H"
+         }
+        }
+       }
+      },
+      {
+       "bud": "3♠",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "navn_en": "Brozel (defence against 1NT)",
+   "start": {
+    "giver": "E",
+    "E": {
+     "hp": [
+      15,
+      17
+     ],
+     "jaevn": true,
+     "bud": "1NT",
+     "gang": 1
+    },
+    "S": {
+     "hp": [
+      8,
+      null
+     ]
+    },
+    "N": {},
+    "tekst": [
+     "Øst åbner 1NT (15–17, jævn), og Syd har 8+ hp og melder ind med Brozel.",
+     "East opens 1NT (15–17, balanced), and South has 8+ hp and overcalls with Brozel."
+    ]
+   }
+  },
+  {
+   "skabelon": "minekonv/1",
+   "id": "okuneff",
+   "navn": "Okuneff",
+   "noter": "Overmelding i fjendens farve under 3NT for at undersøge sikkert hold eller medhold.",
+   "kilde": {
+    "regelfil": "okuneff"
+   },
+   "situationer": [
+    {
+     "id": "aabner_spoerger_sparhold",
+     "auction": [
+      [
+       "Dig",
+       "1♦"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "1♥"
+      ],
+      [
+       "Modstander",
+       "1♠"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Åbner",
+     "forudsaetning": {
+      "hp": [
+       12,
+       null
+      ],
+      "D": [
+       4,
+       null
+      ]
+     },
+     "udenFor": {
+      "enten": [
+       {
+        "hp": [
+         null,
+         17
+        ]
+       },
+       {
+        "H": [
+         4,
+         null
+        ]
+       }
+      ]
+     },
+     "regler": [
+      {
+       "bud": "3NT",
+       "viser": "20+ hp og sikkert hold i spar",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         20,
+         null
+        ],
+        "stop": {
+         "farve": "S"
+        }
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "18–19 hp og sikkert hold i spar",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         18,
+         19
+        ],
+        "stop": {
+         "farve": "S"
+        }
+       }
+      },
+      {
+       "bud": "2♠",
+       "viser": "18+ hp uden sikkert hold i spar: Okuneff, spørger makker om hold eller medhold",
+       "kunstig": true,
+       "naeste": "svarer_viser_sparhold",
+       "hvis": {
+        "hp": [
+         18,
+         null
+        ],
+        "ikke": {
+         "stop": {
+          "farve": "S"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "svarer_viser_sparhold",
+     "auction": [
+      [
+       "Makker",
+       "1♦"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "1♥"
+      ],
+      [
+       "Modstander",
+       "1♠"
+      ],
+      [
+       "Makker",
+       "2♠"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Svarer",
+     "forudsaetning": {
+      "hp": [
+       6,
+       12
+      ],
+      "H": [
+       4,
+       null
+      ]
+     },
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "3NT",
+       "viser": "Sikkert hold i spar og 10–12 hp",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "stop": {
+         "farve": "S"
+        },
+        "hp": [
+         10,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "Sikkert hold i spar og højst 9 hp",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "stop": {
+         "farve": "S"
+        },
+        "hp": [
+         null,
+         9
+        ]
+       }
+      },
+      {
+       "bud": "3♣",
+       "viser": "Medhold i spar (billigste umeldte farve)",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "ikke": {
+         "stop": {
+          "farve": "S"
+         }
+        },
+        "enten": [
+         {
+          "S": [
+           2,
+           2
+          ],
+          "toppe": {
+           "farve": "S",
+           "af": 3,
+           "min": 1
+          }
+         },
+         {
+          "S": [
+           3,
+           null
+          ],
+          "toppe": {
+           "farve": "S",
+           "af": 3,
+           "min": 1
+          }
+         }
+        ]
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "5+ hjerter, benægter hold og medhold i spar",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "H": [
+         5,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "3+ ruder, benægter hold og medhold i spar",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "D": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "Benægter hold og medhold i spar (nødmelding)",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         0,
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "svarer_spoerger_sparhold",
+     "auction": [
+      [
+       "Makker",
+       "1♣"
+      ],
+      [
+       "Modstander",
+       "1♠"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Svarer",
+     "forudsaetning": null,
+     "udenFor": {
+      "enten": [
+       {
+        "hp": [
+         null,
+         12
+        ]
+       },
+       {
+        "H": [
+         5,
+         null
+        ]
+       }
+      ]
+     },
+     "regler": [
+      {
+       "bud": "3NT",
+       "viser": "13+ hp og sikkert hold i spar",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         13,
+         null
+        ],
+        "stop": {
+         "farve": "S"
+        }
+       }
+      },
+      {
+       "bud": "2♠",
+       "viser": "13+ hp uden sikkert hold i spar: Okuneff, spørger åbner om hold eller medhold",
+       "kunstig": true,
+       "naeste": "aabner_viser_sparhold",
+       "hvis": {
+        "hp": [
+         13,
+         null
+        ],
+        "ikke": {
+         "stop": {
+          "farve": "S"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": "aabner_viser_sparhold",
+     "auction": [
+      [
+       "Dig",
+       "1♣"
+      ],
+      [
+       "Modstander",
+       "1♠"
+      ],
+      [
+       "Makker",
+       "2♠"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Åbner",
+     "forudsaetning": {
+      "hp": [
+       12,
+       17
+      ],
+      "C": [
+       3,
+       null
+      ]
+     },
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "3NT",
+       "viser": "Sikkert hold i spar og 15–17 hp",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "stop": {
+         "farve": "S"
+        },
+        "hp": [
+         15,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "Sikkert hold i spar og højst 14 hp",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "stop": {
+         "farve": "S"
+        },
+        "hp": [
+         null,
+         14
+        ]
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "Medhold i spar (billigste umeldte farve)",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "ikke": {
+         "stop": {
+          "farve": "S"
+         }
+        },
+        "enten": [
+         {
+          "S": [
+           2,
+           2
+          ],
+          "toppe": {
+           "farve": "S",
+           "af": 3,
+           "min": 1
+          }
+         },
+         {
+          "S": [
+           3,
+           null
+          ],
+          "toppe": {
+           "farve": "S",
+           "af": 3,
+           "min": 1
+          }
+         }
+        ]
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "4+ hjerter, benægter hold og medhold i spar",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "H": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♣",
+       "viser": "5+ klør, benægter hold og medhold i spar",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "C": [
+         5,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "4+ ruder, benægter hold og medhold i spar",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "D": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♣",
+       "viser": "Benægter hold og medhold i spar (nødmelding)",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         0,
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "svarer_efter_3ru_okuneff",
+     "auction": [
+      [
+       "Makker",
+       "1♣"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "1♥"
+      ],
+      [
+       "Modstander",
+       "2♦"
+      ],
+      [
+       "Makker",
+       "3♦"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Svarer",
+     "forudsaetning": {
+      "hp": [
+       6,
+       12
+      ],
+      "H": [
+       4,
+       null
+      ]
+     },
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "3NT",
+       "viser": "Sikkert hold i ruder",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "stop": {
+         "farve": "D"
+        }
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "5+ hjerter, benægter hold i ruder",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "H": [
+         5,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♣",
+       "viser": "4+ klør, benægter hold i ruder",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "C": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "Benægter hold i ruder (nødmelding)",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         0,
+         null
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "navn_en": "Okuneff",
+   "start": {
+    "giver": "N",
+    "N": {
+     "hp": [
+      12,
+      17
+     ],
+     "C": "4+"
+    },
+    "E": {
+     "hp": [
+      8,
+      15
+     ],
+     "S": "5+",
+     "bud": "1♠",
+     "gang": 1
+    },
+    "S": {
+     "hp": [
+      11,
+      null
+     ],
+     "S": "3-"
+    },
+    "tekst": [
+     "Nord åbner 1♣, Øst melder 1♠, og Syd har 11+ hp og højst 3 spar.",
+     "North opens 1♣, East overcalls 1♠, and South has 11+ hp and at most 3 spades."
+    ]
+   }
   }
  ]
 }

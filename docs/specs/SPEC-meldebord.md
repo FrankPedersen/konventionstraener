@@ -116,3 +116,14 @@ dame) og kommer senere. De andre trænere har ingen regelfil og kan ikke give fa
   `viser`; ellers er en farve, egen side har meldt før, naturlig, og en ny farve kunstig, når reglen ikke kræver 4+ kort i
   den. Flere regler med samme melding er bevaret, fordi rækkefølgen afgør svaret; Mine konventioners validering ville
   afvise dem, så filen er ikke en skabelon til kopiering. Startrammerne er mine forslag og står i scriptet.
+
+### Trin 2 (10. december 2026)
+
+- "Øst og Vest" i lobbyen: "Passer altid" (som før) eller "Melder efter instruks". Med instruks har Øst og Vest rammer som
+  Nord og Syd og hver én melding (eller Dobl), som kommer, når pladsen er på tur for første eller anden gang, hvis den er
+  lovlig; ellers og resten af tiden passer pladsen. Makker ser kun meldingerne.
+- Instruksen står i bordets tilstand som `oev` ({ E: { bud, gang } }) og i linket som `o=E.1NT.1` (meldingen med
+  budKode). Live behøver ingen ny protokol, fordi værten lægger alle meldinger på bordet.
+- Brozel (Øst åbner 1NT) og Okuneff (Nord åbner 1♣, Øst melder 1♠) er kommet med i `data/sitets-konventioner.json`;
+  "Dobl" i regelfilerne skrives X som på bordet.
+- Rettet fra trin 1: afkrydsningen "jævn" kom ikke med, når bordet blev trukket.

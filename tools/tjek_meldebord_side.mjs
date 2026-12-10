@@ -252,6 +252,25 @@ try {
   tjek(/1[5-7] hp/.test(nordJaevn), 'Nords hånd har 15–17 hp', nordJaevn);
   await kør(`localStorage.removeItem('meldebord:system'); true`);
 
+  // 5c. Øst og Vest efter instruks: Brozel som udgangspunkt lader Øst åbne 1NT
+  await åbn(SIDE);
+  await venterPå(`document.querySelector('[data-f="start"]')`, 10000, 'sitets konventioner er hentet');
+  await sæt('[data-f="mode"]', 'alene');
+  await sæt('[data-f="start"]', 'brozel');
+  tjek((await kør(`document.querySelector('[data-f="oevMaade"]').value`)) === 'instruks' && (await kør(`document.querySelector('[data-f="oest.bud"]').value`)) === '1NT'
+    && (await kør(`document.querySelector('[data-f="oest.jaevn"]').checked`)) && (await kør(`document.querySelector('[data-f="giver"]').value`)) === 'E',
+    'Brozel som udgangspunkt: Øst åbner 1NT efter instruks, jævn, og Øst giver');
+  await klik('[data-h="start"]');
+  const tabel = (await tekst('.mb-tabel')) || '';
+  tjek(/1NT/.test(tabel) && await findes('.mb-S.mig'), 'Øst har åbnet 1NT, og Syd er på tur', tabel);
+  await bud('X');
+  await bud('Pas');
+  const gb = (await tekst('#meldebord')) || '';
+  tjek(/Sitets: Brozel/.test(gb) && /1NT/.test(gb), 'gennemgang: facit mod sitets Brozel', gb.slice(0, 300));
+  const eHp = Number((((await tekst('.mb-E')) || '').match(/(\d{1,2}) hp/) || [])[1] ?? -1);
+  tjek(eHp >= 15 && eHp <= 17, 'Østs hånd har 15–17 hp', String(eHp));
+  await kør(`localStorage.removeItem('meldebord:system'); true`);
+
   // 6. Scroll og kald
   for (const lang of ['da', 'en']) {
     for (const b of [1280, 390, 320]) {
