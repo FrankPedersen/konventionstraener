@@ -1,0 +1,3964 @@
+{
+ "skabelon": "sitets-konventioner/1",
+ "konventioner": [
+  {
+   "skabelon": "minekonv/1",
+   "id": "stayman",
+   "navn": "Stayman",
+   "noter": "1NT er 15–17 hp og kan rumme en 5-farve i major. Stayman kræver 8+ hp, og 3NT er 10–15 hp. Med begge majorer svarer åbner 2♥. Svarers hænder med 5+ i major (transfer), 6+ i minor, en renonce eller 16+ hp er uden for. En ujævn hånd uden 4-farve i major har ingen melding her og står som hul.",
+   "kilde": {
+    "skabelon": "stayman"
+   },
+   "situationer": [
+    {
+     "id": "svar",
+     "auction": [
+      [
+       "Makker",
+       "1NT"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Svarer",
+     "forudsaetning": null,
+     "udenFor": {
+      "enten": [
+       {
+        "S": [
+         5,
+         null
+        ]
+       },
+       {
+        "H": [
+         5,
+         null
+        ]
+       },
+       {
+        "D": [
+         6,
+         null
+        ]
+       },
+       {
+        "C": [
+         6,
+         null
+        ]
+       },
+       {
+        "S": [
+         0,
+         0
+        ]
+       },
+       {
+        "H": [
+         0,
+         0
+        ]
+       },
+       {
+        "D": [
+         0,
+         0
+        ]
+       },
+       {
+        "C": [
+         0,
+         0
+        ]
+       },
+       {
+        "hp": [
+         16,
+         null
+        ]
+       }
+      ]
+     },
+     "regler": [
+      {
+       "bud": "Pas",
+       "viser": "For svag til Stayman",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         7
+        ],
+        "enten": [
+         {
+          "enAf": {
+           "farver": [
+            "H",
+            "S"
+           ],
+           "laengde": [
+            4,
+            4
+           ]
+          }
+         },
+         {
+          "jaevn": true
+         }
+        ]
+       }
+      },
+      {
+       "bud": "2♣",
+       "viser": "Stayman: mindst én 4-farve i major",
+       "kunstig": true,
+       "naeste": "aabner",
+       "hvis": {
+        "hp": [
+         8,
+         null
+        ],
+        "enAf": {
+         "farver": [
+          "H",
+          "S"
+         ],
+         "laengde": [
+          4,
+          4
+         ]
+        }
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "Jævn uden 4-farve i major, naturlig invit",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         8,
+         9
+        ],
+        "jaevn": true,
+        "H": [
+         null,
+         3
+        ],
+        "S": [
+         null,
+         3
+        ]
+       }
+      },
+      {
+       "bud": "3NT",
+       "viser": "Jævn uden 4-farve i major, slutmelding",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         10,
+         15
+        ],
+        "jaevn": true,
+        "H": [
+         null,
+         3
+        ],
+        "S": [
+         null,
+         3
+        ]
+       }
+      }
+     ],
+     "bevidst": []
+    },
+    {
+     "id": "aabner",
+     "auction": [
+      [
+       "Dig",
+       "1NT"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "2♣"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Åbner",
+     "forudsaetning": {
+      "hp": [
+       15,
+       17
+      ],
+      "jaevn": true
+     },
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "2♦",
+       "viser": "Ingen 4-farve i major",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "H": [
+         null,
+         3
+        ],
+        "S": [
+         null,
+         3
+        ]
+       }
+      },
+      {
+       "bud": "2♥",
+       "viser": "4 eller 5 hjerter – med begge majorer meldes 2♥ først",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "H": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♠",
+       "viser": "4 eller 5 spar, ikke 4 hjerter",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "S": [
+         4,
+         null
+        ],
+        "H": [
+         null,
+         3
+        ]
+       }
+      }
+     ],
+     "bevidst": []
+    }
+   ],
+   "navn_en": "Stayman",
+   "start": {
+    "giver": "N",
+    "N": {
+     "hp": [
+      15,
+      17
+     ],
+     "jaevn": true
+    },
+    "S": {
+     "hp": [
+      8,
+      null
+     ]
+    },
+    "tekst": [
+     "Nord åbner 1NT (15–17, jævn), og Syd har 8+ hp.",
+     "North opens 1NT (15–17, balanced), and South has 8+ hp."
+    ]
+   }
+  },
+  {
+   "skabelon": "minekonv/1",
+   "id": "texas",
+   "navn": "Texas Transfer",
+   "noter": "Texas Transfer over 1NT: 4♦/4♥ viser 6+ hjerter/spar og 10–14 hp (direkte udgang uden sleminteresse), og åbner fuldfører med 4♥/4♠. Med 15+ hp overføres først med Jacoby 2♦/2♥.",
+   "kilde": {
+    "regelfil": "texas"
+   },
+   "situationer": [
+    {
+     "id": "svarer_over_1nt_texas",
+     "auction": [
+      [
+       "Makker",
+       "1NT"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Svarer",
+     "forudsaetning": {
+      "enten": [
+       {
+        "S": [
+         6,
+         null
+        ]
+       },
+       {
+        "H": [
+         6,
+         null
+        ]
+       }
+      ]
+     },
+     "udenFor": {
+      "hp": [
+       10,
+       null
+      ],
+      "enten": [
+       {
+        "S": [
+         6,
+         null
+        ],
+        "H": [
+         4,
+         4
+        ]
+       },
+       {
+        "H": [
+         6,
+         null
+        ],
+        "S": [
+         4,
+         4
+        ]
+       }
+      ]
+     },
+     "regler": [
+      {
+       "bud": "4♦",
+       "viser": "Texas Transfer: 6+ hjerter og 10–14 hp, direkte udgang – makker melder 4♥",
+       "kunstig": true,
+       "naeste": "aabner_efter_texas_4ru",
+       "hvis": {
+        "hp": [
+         10,
+         14
+        ],
+        "H": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♥",
+       "viser": "Texas Transfer: 6+ spar og 10–14 hp, direkte udgang – makker melder 4♠",
+       "kunstig": true,
+       "naeste": "aabner_efter_texas_4hj",
+       "hvis": {
+        "hp": [
+         10,
+         14
+        ],
+        "S": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♦",
+       "viser": "Jacoby-transfer til hjerter: 5+ hjerter – her med 6+ hjerter og 15+ hp, sleminteresse",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         15,
+         null
+        ],
+        "H": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♥",
+       "viser": "Jacoby-transfer til spar: 5+ spar – her med 6+ spar og 15+ hp, sleminteresse",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         15,
+         null
+        ],
+        "S": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♥",
+       "viser": "Jacoby-transfer til spar: 5+ spar – her med 6+ spar og højst 9 hp, så Texas ikke er aktuel",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         9
+        ],
+        "S": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♦",
+       "viser": "Jacoby-transfer til hjerter: 5+ hjerter – her med 6+ hjerter og højst 9 hp, så Texas ikke er aktuel",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         9
+        ],
+        "H": [
+         6,
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "aabner_efter_texas_4ru",
+     "auction": [
+      [
+       "Dig",
+       "1NT"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "4♦"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Åbner",
+     "forudsaetning": {
+      "hp": [
+       15,
+       17
+      ],
+      "jaevn": true
+     },
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "4♥",
+       "viser": "Fuldfører Texas Transfer: 4♥ er sluttkontrakten",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         15,
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "aabner_efter_texas_4hj",
+     "auction": [
+      [
+       "Dig",
+       "1NT"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "4♥"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Åbner",
+     "forudsaetning": {
+      "hp": [
+       15,
+       17
+      ],
+      "jaevn": true
+     },
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "4♠",
+       "viser": "Fuldfører Texas Transfer: 4♠ er sluttkontrakten",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         15,
+         null
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "navn_en": "Texas Transfer",
+   "start": {
+    "giver": "N",
+    "N": {
+     "hp": [
+      15,
+      17
+     ],
+     "jaevn": true
+    },
+    "S": {
+     "hp": [
+      10,
+      14
+     ],
+     "H": "6+"
+    },
+    "tekst": [
+     "Nord åbner 1NT, og Syd har 10–14 hp og 6+ hjerter (spar virker også).",
+     "North opens 1NT, and South has 10–14 hp and 6+ hearts (spades work too)."
+    ]
+   }
+  },
+  {
+   "skabelon": "minekonv/1",
+   "id": "smolen",
+   "navn": "Smolen",
+   "noter": "Stayman med 5-4 i major og udgangskrav (10+ hp) over 1NT: åbner svarer 2♦ uden 4-farve i major, og svarer springer i den korte major (3♥ = 5+ spar og 4 hjerter, 3♠ = 5+ hjerter og 4 spar).",
+   "kilde": {
+    "regelfil": "smolen"
+   },
+   "situationer": [
+    {
+     "id": "svarer_over_1nt_smolen",
+     "auction": [
+      [
+       "Makker",
+       "1NT"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Svarer",
+     "forudsaetning": {
+      "hp": [
+       0,
+       null
+      ]
+     },
+     "udenFor": {
+      "enten": [
+       {
+        "S": [
+         null,
+         3
+        ],
+        "H": [
+         null,
+         3
+        ]
+       },
+       {
+        "hp": [
+         null,
+         7
+        ],
+        "S": [
+         null,
+         4
+        ],
+        "H": [
+         null,
+         4
+        ]
+       },
+       {
+        "hp": [
+         8,
+         9
+        ],
+        "S": [
+         null,
+         4
+        ],
+        "H": [
+         null,
+         4
+        ]
+       },
+       {
+        "enten": [
+         {
+          "S": [
+           6,
+           null
+          ]
+         },
+         {
+          "H": [
+           6,
+           null
+          ]
+         }
+        ],
+        "ikke": {
+         "hp": [
+          10,
+          null
+         ],
+         "enten": [
+          {
+           "S": [
+            6,
+            null
+           ],
+           "H": [
+            4,
+            4
+           ]
+          },
+          {
+           "H": [
+            6,
+            null
+           ],
+           "S": [
+            4,
+            4
+           ]
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "regler": [
+      {
+       "bud": "2♣",
+       "viser": "Stayman med 6-4 i major og 10+ hp: finder et 4-4-fit i den korte major, ellers Smolen",
+       "kunstig": true,
+       "naeste": "aabner_efter_stayman_smolen",
+       "hvis": {
+        "hp": [
+         10,
+         null
+        ],
+        "enten": [
+         {
+          "S": [
+           6,
+           null
+          ],
+          "H": [
+           4,
+           4
+          ]
+         },
+         {
+          "H": [
+           6,
+           null
+          ],
+          "S": [
+           4,
+           4
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "bud": "2♥",
+       "viser": "Jacoby-transfer til spar: 5+ spar – her med 5-5 i major og 10+ hp",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         10,
+         null
+        ],
+        "S": [
+         5,
+         null
+        ],
+        "H": [
+         5,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♣",
+       "viser": "Stayman med 5-4 i major og 10+ hp: forbereder Smolen",
+       "kunstig": true,
+       "naeste": "aabner_efter_stayman_smolen",
+       "hvis": {
+        "hp": [
+         10,
+         null
+        ],
+        "enten": [
+         {
+          "S": [
+           5,
+           null
+          ],
+          "H": [
+           4,
+           4
+          ]
+         },
+         {
+          "H": [
+           5,
+           null
+          ],
+          "S": [
+           4,
+           4
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "bud": "2♥",
+       "viser": "Jacoby-transfer til spar: 5+ spar – her med højst 9 hp",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         9
+        ],
+        "S": [
+         5,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♦",
+       "viser": "Jacoby-transfer til hjerter: 5+ hjerter – her med højst 9 hp",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         9
+        ],
+        "H": [
+         5,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♣",
+       "viser": "Stayman: en 4-farve i major og 8+ hp",
+       "kunstig": true,
+       "naeste": "aabner_efter_stayman_smolen",
+       "hvis": {
+        "hp": [
+         8,
+         null
+        ],
+        "enten": [
+         {
+          "S": [
+           4,
+           4
+          ]
+         },
+         {
+          "H": [
+           4,
+           4
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "bud": "2♥",
+       "viser": "Jacoby-transfer til spar: 5+ spar – her 5 spar, 10+ hp og højst 3 hjerter",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         10,
+         null
+        ],
+        "S": [
+         5,
+         5
+        ],
+        "H": [
+         null,
+         3
+        ]
+       }
+      },
+      {
+       "bud": "2♦",
+       "viser": "Jacoby-transfer til hjerter: 5+ hjerter – her 5 hjerter, 10+ hp og højst 3 spar",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         10,
+         null
+        ],
+        "H": [
+         5,
+         5
+        ],
+        "S": [
+         null,
+         3
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "aabner_efter_stayman_smolen",
+     "auction": [
+      [
+       "Dig",
+       "1NT"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "2♣"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Åbner",
+     "forudsaetning": {
+      "hp": [
+       15,
+       17
+      ],
+      "jaevn": true
+     },
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "2♥",
+       "viser": "4 eller 5 hjerter (med begge majorer meldes hjerter først)",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "H": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♠",
+       "viser": "4 eller 5 spar, ikke 4 hjerter",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "S": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♦",
+       "viser": "Ingen 4-farve i major",
+       "kunstig": true,
+       "naeste": "svarer_smolen_efter_2ru",
+       "hvis": {
+        "hp": [
+         15,
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "svarer_smolen_efter_2ru",
+     "auction": [
+      [
+       "Makker",
+       "1NT"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "2♣"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "2♦"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Svarer",
+     "forudsaetning": {
+      "hp": [
+       8,
+       null
+      ],
+      "enten": [
+       {
+        "S": [
+         4,
+         null
+        ]
+       },
+       {
+        "H": [
+         4,
+         null
+        ]
+       }
+      ]
+     },
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "3♥",
+       "viser": "Smolen: 5+ spar og 4 hjerter, 10+ hp, udgangskrav",
+       "kunstig": true,
+       "naeste": "aabner_efter_smolen_3hj",
+       "hvis": {
+        "hp": [
+         10,
+         null
+        ],
+        "S": [
+         5,
+         null
+        ],
+        "H": [
+         4,
+         4
+        ]
+       }
+      },
+      {
+       "bud": "3♠",
+       "viser": "Smolen: 5+ hjerter og 4 spar, 10+ hp, udgangskrav",
+       "kunstig": true,
+       "naeste": "aabner_efter_smolen_3sp",
+       "hvis": {
+        "hp": [
+         10,
+         null
+        ],
+        "H": [
+         5,
+         null
+        ],
+        "S": [
+         4,
+         4
+        ]
+       }
+      },
+      {
+       "bud": "3NT",
+       "viser": "Udgang i sans: 10+ hp uden 5-4 i major",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         10,
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "aabner_efter_smolen_3hj",
+     "auction": [
+      [
+       "Dig",
+       "1NT"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "2♣"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "2♦"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "3♥"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Åbner",
+     "forudsaetning": {
+      "hp": [
+       15,
+       17
+      ],
+      "jaevn": true,
+      "S": [
+       null,
+       3
+      ],
+      "H": [
+       null,
+       3
+      ]
+     },
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "4♠",
+       "viser": "3 spar og 5-3-fit: udgang i spar",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "S": [
+         3,
+         3
+        ]
+       }
+      },
+      {
+       "bud": "3NT",
+       "viser": "Højst 2 spar – også med 3 hjerter: intet fit i spar, og et 4-3-fit i hjerter undgås, så 3NT",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "S": [
+         null,
+         2
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "aabner_efter_smolen_3sp",
+     "auction": [
+      [
+       "Dig",
+       "1NT"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "2♣"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "2♦"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "3♠"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Åbner",
+     "forudsaetning": {
+      "hp": [
+       15,
+       17
+      ],
+      "jaevn": true,
+      "S": [
+       null,
+       3
+      ],
+      "H": [
+       null,
+       3
+      ]
+     },
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "4♥",
+       "viser": "3 hjerter og 5-3-fit: udgang i hjerter",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "H": [
+         3,
+         3
+        ]
+       }
+      },
+      {
+       "bud": "3NT",
+       "viser": "Højst 2 hjerter – også med 3 spar: intet fit i hjerter, og et 4-3-fit i spar undgås, så 3NT",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "H": [
+         null,
+         2
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "navn_en": "Smolen",
+   "start": {
+    "giver": "N",
+    "N": {
+     "hp": [
+      15,
+      17
+     ],
+     "jaevn": true
+    },
+    "S": {
+     "hp": [
+      10,
+      null
+     ],
+     "S": "5",
+     "H": "4"
+    },
+    "tekst": [
+     "Nord åbner 1NT, og Syd har 10+ hp med 5 spar og 4 hjerter.",
+     "North opens 1NT, and South has 10+ hp with 5 spades and 4 hearts."
+    ]
+   }
+  },
+  {
+   "skabelon": "minekonv/1",
+   "id": "multi-2ru",
+   "navn": "Multi 2♦",
+   "noter": "2♦ viser en seksfarve i hjerter eller spar, 5–10 hp, ingen firfarve i den anden major og højst ét es (Jyderup Bridgeklubs ark). Svarets regler prøves oppefra i samme rækkefølge som i træneren: 4♥/4♠, 3♣/3♦, 2NT, 4♦, 2♠, 3♠, 3♥ og til sidst 2♥. Tallene i svarets regler er trænerens grænser, hvor kilderne ikke giver tal. 4♣ og 3NT som svar er ikke med. Åbningshænder med 5–10 hp og to esser eller en firfarve i den anden major står som huller (kortets åbne spørgsmål), og det samme gør svarhænder med to lige lange gode minorer og 13+ hp.",
+   "kilde": {
+    "skabelon": "multi-2ru"
+   },
+   "situationer": [
+    {
+     "id": "aabning",
+     "auction": [
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Åbner",
+     "forudsaetning": null,
+     "udenFor": {
+      "enten": [
+       {
+        "ikke": {
+         "enAf": {
+          "farver": [
+           "H",
+           "S"
+          ],
+          "laengde": [
+           6,
+           6
+          ]
+         }
+        }
+       },
+       {
+        "H": [
+         6,
+         6
+        ],
+        "S": [
+         6,
+         6
+        ]
+       },
+       {
+        "hp": [
+         16,
+         null
+        ]
+       }
+      ]
+     },
+     "regler": [
+      {
+       "bud": "Pas",
+       "viser": "Seksfarve i major, men under 5 hp: for svag til Multi 2♦",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         4
+        ]
+       }
+      },
+      {
+       "bud": "1♥",
+       "viser": "Seksfarve i hjerter og 11–15 hp: for stærk til Multi 2♦",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "H": [
+         6,
+         6
+        ],
+        "hp": [
+         11,
+         15
+        ]
+       }
+      },
+      {
+       "bud": "1♠",
+       "viser": "Seksfarve i spar og 11–15 hp: for stærk til Multi 2♦",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "S": [
+         6,
+         6
+        ],
+        "hp": [
+         11,
+         15
+        ]
+       }
+      },
+      {
+       "bud": "2♦",
+       "viser": "Seksfarve i hjerter eller spar. Ingen firfarve i den anden major og højst ét es.",
+       "kunstig": true,
+       "naeste": "svar",
+       "hvis": {
+        "hp": [
+         5,
+         10
+        ],
+        "esser": [
+         0,
+         1
+        ],
+        "enten": [
+         {
+          "H": [
+           6,
+           6
+          ],
+          "S": [
+           null,
+           3
+          ]
+         },
+         {
+          "S": [
+           6,
+           6
+          ],
+          "H": [
+           null,
+           3
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "bevidst": []
+    },
+    {
+     "id": "svar",
+     "auction": [
+      [
+       "Makker",
+       "2♦"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Svarer",
+     "forudsaetning": null,
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "4♥",
+       "viser": "Egen farve, og åbner passer",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "H": [
+         7,
+         null
+        ],
+        "toppe": {
+         "farve": "H",
+         "af": 3,
+         "min": 2
+        },
+        "hp": [
+         10,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "4♠",
+       "viser": "Egen farve, og åbner passer",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "S": [
+         7,
+         null
+        ],
+        "toppe": {
+         "farve": "S",
+         "af": 3,
+         "min": 2
+        },
+        "hp": [
+         10,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♣",
+       "viser": "Egen farve, krav",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "C": [
+         6,
+         null
+        ],
+        "toppe": {
+         "farve": "C",
+         "af": 3,
+         "min": 2
+        },
+        "hp": [
+         13,
+         null
+        ],
+        "ikke": {
+         "H": [
+          3,
+          null
+         ],
+         "S": [
+          3,
+          null
+         ]
+        },
+        "enten": [
+         {
+          "ikke": {
+           "D": [
+            6,
+            null
+           ],
+           "toppe": {
+            "farve": "D",
+            "af": 3,
+            "min": 2
+           }
+          }
+         },
+         {
+          "laengere": {
+           "farve": "C",
+           "end": "D",
+           "lige": false
+          }
+         }
+        ]
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "Egen farve, krav",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "D": [
+         6,
+         null
+        ],
+        "toppe": {
+         "farve": "D",
+         "af": 3,
+         "min": 2
+        },
+        "hp": [
+         13,
+         null
+        ],
+        "ikke": {
+         "H": [
+          3,
+          null
+         ],
+         "S": [
+          3,
+          null
+         ]
+        },
+        "enten": [
+         {
+          "ikke": {
+           "C": [
+            6,
+            null
+           ],
+           "toppe": {
+            "farve": "C",
+            "af": 3,
+            "min": 2
+           }
+          }
+         },
+         {
+          "laengere": {
+           "farve": "D",
+           "end": "C",
+           "lige": false
+          }
+         }
+        ]
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "Spørger om styrken",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         null
+        ],
+        "ikke": {
+         "C": [
+          6,
+          6
+         ],
+         "D": [
+          6,
+          6
+         ],
+         "toppe": {
+          "farve": "C",
+          "af": 3,
+          "min": 2
+         },
+         "enten": [
+          {
+           "toppe": {
+            "farve": "D",
+            "af": 3,
+            "min": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      {
+       "bud": "4♦",
+       "viser": "Åbner melder sin farve",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "H": [
+         3,
+         null
+        ],
+        "S": [
+         3,
+         null
+        ],
+        "hp": [
+         13,
+         15
+        ]
+       }
+      },
+      {
+       "bud": "2♠",
+       "viser": "Invit med hjerter: åbner passer med spar",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "H": [
+         3,
+         null
+        ],
+        "hp": [
+         11,
+         12
+        ]
+       }
+      },
+      {
+       "bud": "3♠",
+       "viser": "Pas eller ret: spærremelding i makkers farve",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "H": [
+         4,
+         null
+        ],
+        "S": [
+         4,
+         null
+        ],
+        "hp": [
+         6,
+         10
+        ]
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "Pas eller ret: spærremelding i makkers farve",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "H": [
+         3,
+         null
+        ],
+        "S": [
+         3,
+         null
+        ],
+        "hp": [
+         6,
+         10
+        ]
+       }
+      },
+      {
+       "bud": "2♥",
+       "viser": "Søger farven (pas eller ret): åbner passer med hjerter og melder 2♠ med spar",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ],
+        "ikke": {
+         "C": [
+          6,
+          6
+         ],
+         "D": [
+          6,
+          6
+         ],
+         "hp": [
+          13,
+          null
+         ],
+         "toppe": {
+          "farve": "C",
+          "af": 3,
+          "min": 2
+         },
+         "enten": [
+          {
+           "toppe": {
+            "farve": "D",
+            "af": 3,
+            "min": 2
+           }
+          }
+         ]
+        }
+       }
+      }
+     ],
+     "bevidst": []
+    }
+   ],
+   "navn_en": "Multi 2♦",
+   "start": {
+    "giver": "N",
+    "N": {
+     "hp": [
+      6,
+      10
+     ],
+     "S": "6"
+    },
+    "S": {},
+    "tekst": [
+     "Nord har 6–10 hp og 6 spar til en svag 2-åbning.",
+     "North has 6–10 hp and 6 spades for a weak two opening."
+    ]
+   }
+  },
+  {
+   "skabelon": "minekonv/1",
+   "id": "ekren-2ru",
+   "navn": "Ekren 2♦",
+   "noter": "Spærrende 2♦-åbning i skandinavisk stil med 6–10 hp og mindst 4-4 i majorfarverne. Svarer vælger farve, hæver eller spørger med 2NT.",
+   "kilde": {
+    "regelfil": "ekren-2ru"
+   },
+   "situationer": [
+    {
+     "id": "ekren_aabning",
+     "auction": [
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Åbner",
+     "forudsaetning": null,
+     "udenFor": {
+      "enten": [
+       {
+        "hp": [
+         11,
+         null
+        ]
+       },
+       {
+        "S": [
+         null,
+         2
+        ]
+       },
+       {
+        "H": [
+         null,
+         2
+        ]
+       },
+       {
+        "S": [
+         null,
+         3
+        ],
+        "H": [
+         null,
+         3
+        ]
+       },
+       {
+        "S": [
+         null,
+         3
+        ],
+        "H": [
+         5,
+         null
+        ]
+       },
+       {
+        "H": [
+         null,
+         3
+        ],
+        "S": [
+         5,
+         null
+        ]
+       },
+       {
+        "hp": [
+         null,
+         5
+        ],
+        "S": [
+         null,
+         3
+        ]
+       },
+       {
+        "hp": [
+         null,
+         5
+        ],
+        "H": [
+         null,
+         3
+        ]
+       }
+      ]
+     },
+     "regler": [
+      {
+       "bud": "2♦",
+       "viser": "Ekren: 6–10 hp og mindst 4-4 i majorfarverne; spærrende",
+       "kunstig": true,
+       "naeste": "svarer_efter_ekren_2ru",
+       "hvis": {
+        "hp": [
+         6,
+         null
+        ],
+        "S": [
+         4,
+         null
+        ],
+        "H": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "Pas",
+       "viser": "Pas: 4-4 i major, men under 6 hp",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         5
+        ],
+        "S": [
+         4,
+         null
+        ],
+        "H": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "Pas",
+       "viser": "Pas: kun 4-3 i major; Ekren kræver mindst 4-4",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         6,
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "svarer_efter_ekren_2ru",
+     "auction": [
+      [
+       "Makker",
+       "2♦"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Svarer",
+     "forudsaetning": null,
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "4♠",
+       "viser": "Udgang: 13–15 hp og 4+ spar; ingen sleminteresse",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         13,
+         15
+        ],
+        "S": [
+         4,
+         null
+        ],
+        "laengere": {
+         "farve": "S",
+         "end": "H"
+        }
+       }
+      },
+      {
+       "bud": "4♥",
+       "viser": "Udgang: 13–15 hp og 4+ hjerter; ingen sleminteresse",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         13,
+         15
+        ],
+        "H": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "Relæ: udgangsinvit eller bedre (11+ hp), som spørger om åbners styrke og længder",
+       "kunstig": false,
+       "naeste": "aabner_efter_ekren_2nt",
+       "hvis": {
+        "hp": [
+         11,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♠",
+       "viser": "Spærrende løft: 0–10 hp og 4+ spar",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "S": [
+         4,
+         null
+        ],
+        "laengere": {
+         "farve": "S",
+         "end": "H"
+        }
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "Spærrende løft: 0–10 hp og 4+ hjerter",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "H": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♠",
+       "viser": "Afmelding: 0–10 hp, højst 3 kort i begge major og flere spar end hjerter",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "laengere": {
+         "farve": "S",
+         "end": "H"
+        }
+       }
+      },
+      {
+       "bud": "2♥",
+       "viser": "Afmelding eller ret: 0–10 hp, højst 3 kort i begge major og mindst lige så mange hjerter som spar",
+       "kunstig": true,
+       "naeste": "aabner_efter_ekren_2hj",
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "aabner_efter_ekren_2hj",
+     "auction": [
+      [
+       "Dig",
+       "2♦"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "2♥"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Åbner",
+     "forudsaetning": {
+      "hp": [
+       6,
+       10
+      ],
+      "S": [
+       4,
+       null
+      ],
+      "H": [
+       4,
+       null
+      ]
+     },
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "2♠",
+       "viser": "Rettelse til spar: flere spar end hjerter",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "laengere": {
+         "farve": "S",
+         "end": "H"
+        }
+       }
+      },
+      {
+       "bud": "Pas",
+       "viser": "Pas: mindst lige så mange hjerter som spar",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         10
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "aabner_efter_ekren_2nt",
+     "auction": [
+      [
+       "Dig",
+       "2♦"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "2NT"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Åbner",
+     "forudsaetning": {
+      "hp": [
+       6,
+       10
+      ],
+      "S": [
+       4,
+       null
+      ],
+      "H": [
+       4,
+       null
+      ]
+     },
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "3♣",
+       "viser": "Minimum: 6–8 hp, uanset længderne",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         8
+        ]
+       }
+      },
+      {
+       "bud": "3NT",
+       "viser": "Maksimum: 9–10 hp og 5-5 i major",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "S": [
+         5,
+         null
+        ],
+        "H": [
+         5,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "Maksimum: 9–10 hp, 5+ hjerter og 4 spar",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "H": [
+         5,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♠",
+       "viser": "Maksimum: 9–10 hp, 5+ spar og 4 hjerter",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "S": [
+         5,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "Maksimum: 9–10 hp og 4-4 i major",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         9,
+         null
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "navn_en": "Ekren 2♦",
+   "start": {
+    "giver": "N",
+    "N": {
+     "hp": [
+      6,
+      10
+     ],
+     "S": "4+",
+     "H": "4+"
+    },
+    "S": {},
+    "tekst": [
+     "Nord har begge majorer og 6–10 hp.",
+     "North has both majors and 6–10 hp."
+    ]
+   }
+  },
+  {
+   "skabelon": "minekonv/1",
+   "id": "gazzilli",
+   "navn": "Gazzilli",
+   "noter": "Kunstigt 2♣-genmeld efter 1♥/1♠ – 1♠/1NT for at adskille 11-15 HP enfarvede fra 16+ HP stærke hænder.",
+   "kilde": {
+    "regelfil": "gazzilli"
+   },
+   "situationer": [
+    {
+     "id": "gazz_1hj_1sp_aabner",
+     "auction": [
+      [
+       "Dig",
+       "1♥"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "1♠"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Åbner",
+     "forudsaetning": {
+      "hp": [
+       11,
+       null
+      ],
+      "H": [
+       5,
+       null
+      ]
+     },
+     "udenFor": {
+      "jaevn": true,
+      "hp": [
+       15,
+       17
+      ]
+     },
+     "regler": [
+      {
+       "bud": "4♣",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         null
+        ],
+        "H": [
+         6,
+         null
+        ],
+        "S": [
+         4,
+         null
+        ],
+        "C": [
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "bud": "4♦",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         null
+        ],
+        "H": [
+         6,
+         null
+        ],
+        "S": [
+         4,
+         null
+        ],
+        "D": [
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "bud": "3NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         null
+        ],
+        "H": [
+         6,
+         null
+        ],
+        "S": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         null
+        ],
+        "H": [
+         5,
+         null
+        ],
+        "C": [
+         5,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         null
+        ],
+        "H": [
+         5,
+         null
+        ],
+        "D": [
+         5,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         null
+        ],
+        "H": [
+         6,
+         null
+        ],
+        "enten": [
+         {
+          "D": [
+           4,
+           null
+          ]
+         },
+         {
+          "C": [
+           4,
+           null
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "bud": "2♣",
+       "viser": "Gazzilli: 16+ hp, stærk hånd uden en bedre specialmelding",
+       "kunstig": true,
+       "naeste": "gazz_1hj_1sp_2kl_svarer",
+       "hvis": {
+        "hp": [
+         16,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         14,
+         15
+        ],
+        "S": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ],
+        "S": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         14,
+         15
+        ],
+        "H": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ],
+        "D": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ],
+        "C": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♣",
+       "viser": "Gazzilli: 11–15 hp og en enfarvet hånd med 6+ hjerter",
+       "kunstig": true,
+       "naeste": "gazz_1hj_1sp_2kl_svarer",
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ],
+        "H": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "1NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         12,
+         14
+        ],
+        "jaevn": true
+       }
+      },
+      {
+       "bud": "2♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "gazz_1hj_1sp_2kl_svarer",
+     "auction": [
+      [
+       "Makker",
+       "1♥"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "1♠"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "2♣"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Svarer",
+     "forudsaetning": {
+      "hp": [
+       6,
+       null
+      ],
+      "S": [
+       4,
+       null
+      ]
+     },
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "2♦",
+       "viser": "Kunstigt relæ: 8+ hp, beder åbner beskrive sin hånd",
+       "kunstig": true,
+       "naeste": "gazz_1hj_1sp_2kl_2ru_aabner",
+       "hvis": {
+        "hp": [
+         8,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         7
+        ],
+        "H": [
+         null,
+         1
+        ],
+        "D": [
+         4,
+         null
+        ],
+        "C": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         7
+        ],
+        "C": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         7
+        ],
+        "D": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         7
+        ],
+        "S": [
+         5,
+         null
+        ],
+        "H": [
+         null,
+         1
+        ]
+       }
+      },
+      {
+       "bud": "2♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         7
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "gazz_1hj_1sp_2kl_2ru_aabner",
+     "auction": [
+      [
+       "Dig",
+       "1♥"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "1♠"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "2♣"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "2♦"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Åbner",
+     "forudsaetning": {
+      "hp": [
+       11,
+       null
+      ],
+      "H": [
+       5,
+       null
+      ]
+     },
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "2♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ]
+       }
+      },
+      {
+       "bud": "2♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         null
+        ],
+        "S": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         18,
+         null
+        ],
+        "S": [
+         null,
+         2
+        ]
+       }
+      },
+      {
+       "bud": "3♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         17
+        ],
+        "C": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         17
+        ],
+        "D": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         17
+        ],
+        "H": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         17
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "gazz_1hj_1nt_aabner",
+     "auction": [
+      [
+       "Dig",
+       "1♥"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "1NT"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Åbner",
+     "forudsaetning": {
+      "hp": [
+       11,
+       null
+      ],
+      "H": [
+       5,
+       null
+      ]
+     },
+     "udenFor": {
+      "jaevn": true,
+      "hp": [
+       15,
+       17
+      ]
+     },
+     "regler": [
+      {
+       "bud": "2♠",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "enten": [
+         {
+          "hp": [
+           18,
+           null
+          ],
+          "enten": [
+           {
+            "D": [
+             5,
+             null
+            ]
+           },
+           {
+            "C": [
+             5,
+             null
+            ]
+           }
+          ]
+         },
+         {
+          "hp": [
+           12,
+           17
+          ],
+          "H": [
+           6,
+           null
+          ],
+          "S": [
+           5,
+           null
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "bud": "3♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         17
+        ],
+        "C": [
+         5,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         17
+        ],
+        "D": [
+         5,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         null
+        ],
+        "H": [
+         6,
+         null
+        ],
+        "enten": [
+         {
+          "D": [
+           4,
+           null
+          ]
+         },
+         {
+          "C": [
+           4,
+           null
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "bud": "2♣",
+       "viser": "Gazzilli: 16+ hp, stærk hånd uden en bedre specialmelding",
+       "kunstig": true,
+       "naeste": "gazz_1hj_1nt_2kl_svarer",
+       "hvis": {
+        "hp": [
+         16,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         14,
+         15
+        ],
+        "H": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ],
+        "D": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ],
+        "C": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♣",
+       "viser": "Gazzilli: 11–15 hp og en enfarvet hånd med 6+ hjerter",
+       "kunstig": true,
+       "naeste": "gazz_1hj_1nt_2kl_svarer",
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ],
+        "H": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♦",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ],
+        "D": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "gazz_1hj_1nt_2kl_svarer",
+     "auction": [
+      [
+       "Makker",
+       "1♥"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "1NT"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "2♣"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Svarer",
+     "forudsaetning": {
+      "hp": [
+       6,
+       11
+      ],
+      "S": [
+       null,
+       3
+      ]
+     },
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "2♦",
+       "viser": "Kunstigt relæ: 8+ hp, beder åbner beskrive sin hånd",
+       "kunstig": true,
+       "naeste": "gazz_1hj_1nt_2kl_2ru_aabner",
+       "hvis": {
+        "hp": [
+         8,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         7
+        ],
+        "D": [
+         4,
+         null
+        ],
+        "C": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         7
+        ],
+        "C": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         7
+        ],
+        "D": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         7
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "gazz_1hj_1nt_2kl_2ru_aabner",
+     "auction": [
+      [
+       "Dig",
+       "1♥"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "1NT"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "2♣"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "2♦"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Åbner",
+     "forudsaetning": {
+      "hp": [
+       11,
+       null
+      ],
+      "H": [
+       5,
+       null
+      ]
+     },
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "2♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ]
+       }
+      },
+      {
+       "bud": "2♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         null
+        ],
+        "S": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         18,
+         null
+        ],
+        "S": [
+         null,
+         3
+        ]
+       }
+      },
+      {
+       "bud": "3♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         17
+        ],
+        "C": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         17
+        ],
+        "D": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         17
+        ],
+        "H": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         17
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "gazz_1sp_1nt_aabner",
+     "auction": [
+      [
+       "Dig",
+       "1♠"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "1NT"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Åbner",
+     "forudsaetning": {
+      "hp": [
+       11,
+       null
+      ],
+      "S": [
+       5,
+       null
+      ]
+     },
+     "udenFor": {
+      "jaevn": true,
+      "hp": [
+       15,
+       17
+      ]
+     },
+     "regler": [
+      {
+       "bud": "3♣",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         18,
+         null
+        ],
+        "enten": [
+         {
+          "H": [
+           5,
+           null
+          ]
+         },
+         {
+          "D": [
+           5,
+           null
+          ]
+         },
+         {
+          "C": [
+           5,
+           null
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         17
+        ],
+        "D": [
+         5,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         17
+        ],
+        "H": [
+         5,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         null
+        ],
+        "S": [
+         6,
+         null
+        ],
+        "enten": [
+         {
+          "D": [
+           4,
+           null
+          ]
+         },
+         {
+          "C": [
+           4,
+           null
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "bud": "2♣",
+       "viser": "Gazzilli: 16+ hp, stærk hånd uden en bedre specialmelding",
+       "kunstig": true,
+       "naeste": "gazz_1sp_1nt_2kl_svarer",
+       "hvis": {
+        "hp": [
+         16,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ],
+        "H": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         14,
+         15
+        ],
+        "S": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ],
+        "D": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ],
+        "C": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♣",
+       "viser": "Gazzilli: 11–15 hp og en enfarvet hånd med 6+ spar",
+       "kunstig": true,
+       "naeste": "gazz_1sp_1nt_2kl_svarer",
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ],
+        "S": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♦",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ],
+        "D": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "gazz_1sp_1nt_2kl_svarer",
+     "auction": [
+      [
+       "Makker",
+       "1♠"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "1NT"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "2♣"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Svarer",
+     "forudsaetning": {
+      "hp": [
+       6,
+       11
+      ]
+     },
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "2♦",
+       "viser": "Kunstigt relæ: 8+ hp, beder åbner beskrive sin hånd",
+       "kunstig": true,
+       "naeste": "gazz_1sp_1nt_2kl_2ru_aabner",
+       "hvis": {
+        "hp": [
+         8,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         7
+        ],
+        "H": [
+         5,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         7
+        ],
+        "D": [
+         4,
+         null
+        ],
+        "C": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         7
+        ],
+        "C": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         7
+        ],
+        "D": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         7
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "gazz_1sp_1nt_2kl_2ru_aabner",
+     "auction": [
+      [
+       "Dig",
+       "1♠"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "1NT"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "2♣"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Makker",
+       "2♦"
+      ],
+      [
+       "Modstander",
+       "Pas"
+      ],
+      [
+       "Dig",
+       "?"
+      ]
+     ],
+     "rolle": "Åbner",
+     "forudsaetning": {
+      "hp": [
+       11,
+       null
+      ],
+      "S": [
+       5,
+       null
+      ]
+     },
+     "udenFor": null,
+     "regler": [
+      {
+       "bud": "2♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         null,
+         15
+        ]
+       }
+      },
+      {
+       "bud": "2♥",
+       "viser": "",
+       "kunstig": true,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         null
+        ],
+        "H": [
+         3,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "2NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         18,
+         null
+        ],
+        "H": [
+         null,
+         2
+        ]
+       }
+      },
+      {
+       "bud": "3♣",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         17
+        ],
+        "C": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♦",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         17
+        ],
+        "D": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♥",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         17
+        ],
+        "H": [
+         4,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3♠",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         17
+        ],
+        "S": [
+         6,
+         null
+        ]
+       }
+      },
+      {
+       "bud": "3NT",
+       "viser": "",
+       "kunstig": false,
+       "naeste": null,
+       "hvis": {
+        "hp": [
+         16,
+         17
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "navn_en": "Gazzilli",
+   "start": {
+    "giver": "N",
+    "N": {
+     "hp": [
+      11,
+      19
+     ],
+     "H": "5+"
+    },
+    "S": {
+     "hp": [
+      6,
+      null
+     ],
+     "S": "4+",
+     "H": "2-"
+    },
+    "tekst": [
+     "Nord åbner 1♥, og Syd svarer 1♠.",
+     "North opens 1♥, and South responds 1♠."
+    ]
+   }
+  }
+ ]
+}

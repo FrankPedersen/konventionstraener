@@ -43,7 +43,7 @@ export function laengdeFelt(farve, tekst) {
   return { fejl: true };
 }
 
-/** Rammerne for en hånd { laengder: { S, H, D, C }, hpFra, hpTil } som en betingelse i minekonv/1; null og en fejlliste
+/** Rammerne for en hånd { laengder: { S, H, D, C }, hpFra, hpTil, jaevn } som en betingelse i minekonv/1; null og en fejlliste
  *  ved ulæselige felter. */
 export function rammeBetingelse(ramme) {
   const fejl = [];
@@ -53,7 +53,7 @@ export function rammeBetingelse(ramme) {
     if (l?.fejl) fejl.push(f);
     else if (l) laengder.push(l);
   }
-  const hvis = hvisFraFelter({ hpFra: ramme?.hpFra, hpTil: ramme?.hpTil, laengder, type: 'alle' });
+  const hvis = hvisFraFelter({ hpFra: ramme?.hpFra, hpTil: ramme?.hpTil, laengder, type: ramme?.jaevn ? 'jaevn' : 'alle' });
   const sum = laengder.reduce((s, l) => s + (l.op === 'praecis' ? Number(l.n) : l.op === 'min' ? Number(l.n) : 0), 0);
   if (sum > 13) fejl.push('sum');
   return { hvis, fejl };
