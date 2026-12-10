@@ -1,6 +1,6 @@
 # SPEC-exclusion-blackwood
 
-10. december 2026 · Frank. Status: **bygget på grenen `exclusion-blackwood-traener` (fra `main`, før: `v-foer-exclusion-blackwood-traener`), afventer Franks gennemsyn og "godkendt"**.
+10. december 2026 · Frank. Status: **godkendt af Frank, flettet og udgivet 10. december 2026** (bygget på grenen `exclusion-blackwood-traener`, før: `v-foer-exclusion-blackwood-traener`).
 
 En træner for **Exclusion Blackwood (Voidwood)**, bygget som Splinter: regelfilen `dealer/regler/exclusion-blackwood.yaml` bedømmes af regelmotoren. Generel konvention (ingen makkermærkat), emne `slem`, ét kort `exclusion-blackwood`.
 
