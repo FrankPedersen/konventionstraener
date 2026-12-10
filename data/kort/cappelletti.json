@@ -1,0 +1,764 @@
+{
+ "skabelon": "konvention/2",
+ "type": "melding",
+ "id": "cappelletti",
+ "navn": "Cappelletti",
+ "undertitel": "Forsvar mod modstandernes 1NT (også kaldet Hamilton): dobling til straf, 2♣ enfarvet og fire tofarvede meldinger",
+ "kilde": "Specifikation af Cappelletti / Hamilton med rettelserne efter gennemgang 10. december 2026",
+ "kategori": "forsvar",
+ "noegle": "gul",
+ "alert": "2♣, 2♦, 2♥, 2♠ og 2NT alerteres",
+ "formaal": "At komme ind over modstandernes stærke 1NT med både enfarvede og tofarvede hænder.",
+ "forveksles": [
+  "Landy",
+  "DONT",
+  "Brozel",
+  "Multiforsvar"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Modstander",
+    "1NT"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Modstanderen åbner 1NT (15–17 hp), og meldeforløbet er uforstyrret.",
+  "gaelderFor": "Direkte efter 1NT"
+ },
+ "kortfortalt": "D er straf (15+ hp), 2♣ en ukendt enfarvet hånd, 2♦ begge major, 2♥/2♠ major og ukendt minor og 2NT begge minor. Med 5-5 eller begge major melder indmelderen tofarvet og ikke 2♣.",
+ "meldinger": [
+  {
+   "gruppe": "Indmelder"
+  },
+  {
+   "bud": "X",
+   "noegle": "brun",
+   "viser": "Straf; forudsætter stærk 1NT",
+   "styrke": "15+ hp"
+  },
+  {
+   "bud": "2♣",
+   "noegle": "gul",
+   "viser": "En enfarvet hånd med en god 6+ farve (to af E, K, D), farven ukendt",
+   "styrke": "9–14 hp"
+  },
+  {
+   "bud": "2♦",
+   "noegle": "gul",
+   "viser": "Begge major, 5-4 eller 5-5 (også 6-4)",
+   "styrke": "8–14 hp (5-4), 6–14 hp (5-5)"
+  },
+  {
+   "bud": "2♥",
+   "noegle": "gul",
+   "viser": "5+ hjerter og en ukendt minor",
+   "styrke": "8–14 hp (5-4), 6–14 hp (5-5)"
+  },
+  {
+   "bud": "2♠",
+   "noegle": "gul",
+   "viser": "5+ spar og en ukendt minor",
+   "styrke": "8–14 hp (5-4), 6–14 hp (5-5)"
+  },
+  {
+   "bud": "2NT",
+   "noegle": "gul",
+   "viser": "Begge minor, mindst 5-5",
+   "styrke": "8–14 hp"
+  },
+  {
+   "bud": "Pas",
+   "noegle": "gra",
+   "viser": "Ingen af ovenstående",
+   "styrke": "0–14 hp"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Svarer efter 2♣",
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Pas",
+     "noegle": "gron",
+     "viser": "6+ klør, afmelding",
+     "styrke": "0–11 hp"
+    },
+    {
+     "bud": "2♦",
+     "noegle": "gul",
+     "viser": "Relæ; indmelderen passer med ruder eller melder sin farve",
+     "styrke": "0–11 hp"
+    },
+    {
+     "bud": "2NT",
+     "noegle": "bla",
+     "viser": "Spørger efter farven",
+     "styrke": "12+ hp",
+     "krav": "Krav"
+    }
+   ]
+  },
+  {
+   "titel": "Indmelder efter 2♣ – 2♦",
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Pas",
+     "noegle": "gra",
+     "viser": "Farven er ruder"
+    },
+    {
+     "bud": "2♥",
+     "noegle": "gron",
+     "viser": "Farven er hjerter"
+    },
+    {
+     "bud": "2♠",
+     "noegle": "gron",
+     "viser": "Farven er spar"
+    },
+    {
+     "bud": "3♣",
+     "noegle": "gron",
+     "viser": "Farven er klør"
+    }
+   ]
+  },
+  {
+   "titel": "Indmelder efter 2♣ – 2NT",
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "3♣ / 3♦ / 3♥ / 3♠",
+     "noegle": "gron",
+     "viser": "Den meldte farve er 6-farven"
+    }
+   ]
+  },
+  {
+   "titel": "Svarer efter 2♦",
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "2♥",
+     "noegle": "gron",
+     "viser": "Præference: mindst lige så mange hjerter som spar",
+     "styrke": "0–10 hp"
+    },
+    {
+     "bud": "2♠",
+     "noegle": "gron",
+     "viser": "Præference: flere spar end hjerter",
+     "styrke": "0–10 hp"
+    },
+    {
+     "bud": "Pas",
+     "noegle": "gra",
+     "viser": "6+ ruder og højst 1 kort i hver major",
+     "styrke": "0–7 hp"
+    },
+    {
+     "bud": "2NT",
+     "noegle": "bla",
+     "viser": "Spørger efter styrke og længder; uden 4-korts støtte",
+     "styrke": "11+ hp",
+     "krav": "Krav"
+    },
+    {
+     "bud": "3♥ / 3♠",
+     "noegle": "gron",
+     "viser": "Invit med 4+ støtte",
+     "styrke": "11–12 hp"
+    },
+    {
+     "bud": "4♥ / 4♠",
+     "noegle": "gron",
+     "viser": "4+ støtte",
+     "styrke": "13+ hp",
+     "krav": "Udgang"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "viser": "Højst 2 kort i begge major og hold i begge minor",
+     "styrke": "13+ hp",
+     "krav": "Udgang"
+    }
+   ]
+  },
+  {
+   "titel": "Indmelder efter 2♦ – 2NT",
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Dig",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "3♣",
+     "noegle": "gul",
+     "viser": "Minimum, uanset længderne",
+     "styrke": "højst 11 hp"
+    },
+    {
+     "bud": "3♦",
+     "noegle": "gul",
+     "viser": "Maksimum med 5-5",
+     "styrke": "12–14 hp"
+    },
+    {
+     "bud": "3♥",
+     "noegle": "gul",
+     "viser": "Maksimum med 5+ hjerter og 4 spar",
+     "styrke": "12–14 hp"
+    },
+    {
+     "bud": "3♠",
+     "noegle": "gul",
+     "viser": "Maksimum med 5+ spar og 4 hjerter",
+     "styrke": "12–14 hp"
+    }
+   ]
+  },
+  {
+   "titel": "Svarer efter 2♥ eller 2♠",
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Makker",
+     "2♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Pas",
+     "noegle": "gra",
+     "viser": "Svag hånd, der spiller majoren",
+     "styrke": "0–10 hp"
+    },
+    {
+     "bud": "2NT",
+     "noegle": "bla",
+     "viser": "Hvilken minor? Højst 2 kort i majoren; svagt kun med højst 1 kort og en 4+ minor"
+    },
+    {
+     "bud": "3♥ / 3♠",
+     "noegle": "gron",
+     "viser": "Invit med 3+ støtte i indmelderens major",
+     "styrke": "11–12 hp"
+    },
+    {
+     "bud": "4♥ / 4♠",
+     "noegle": "gron",
+     "viser": "3+ støtte i indmelderens major",
+     "styrke": "13+ hp",
+     "krav": "Udgang"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "viser": "Intet fit og hold i de tre andre farver",
+     "styrke": "13+ hp",
+     "krav": "Udgang"
+    }
+   ]
+  },
+  {
+   "titel": "Indmelder efter 2♥ – 2NT (på samme måde efter 2♠)",
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Dig",
+     "2♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "3♣",
+     "noegle": "gron",
+     "viser": "Minoren er klør"
+    },
+    {
+     "bud": "3♦",
+     "noegle": "gron",
+     "viser": "Minoren er ruder"
+    }
+   ]
+  },
+  {
+   "titel": "Svarer efter 2NT",
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "3♣",
+     "noegle": "gron",
+     "viser": "Præference: mindst lige så mange klør som ruder"
+    },
+    {
+     "bud": "3♦",
+     "noegle": "gron",
+     "viser": "Præference: flere ruder end klør"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "viser": "Hold i begge major",
+     "styrke": "13+ hp",
+     "krav": "Udgang"
+    },
+    {
+     "bud": "5♣ / 5♦",
+     "noegle": "gron",
+     "viser": "4+ støtte uden hold i begge major",
+     "styrke": "14+ hp",
+     "krav": "Udgang"
+    }
+   ]
+  }
+ ],
+ "indmelding": [],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     10,
+     9
+    ],
+    "H": [
+     14,
+     10,
+     5
+    ],
+    "D": [
+     12,
+     5
+    ],
+    "C": [
+     14,
+     12,
+     6,
+     5,
+     4,
+     2
+    ]
+   },
+   "svar": "2♣",
+   "forklaring": "12 hp og fordelingen 2-3-2-6: 2♣. Meldingen viser: En enfarvet hånd: 9–14 hp og en god 6+ farve (to af E, K, D), uden at vise farven."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     12,
+     9,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     4,
+     3
+    ],
+    "D": [
+     11,
+     3
+    ],
+    "C": [
+     9,
+     4
+    ]
+   },
+   "svar": "2♦",
+   "forklaring": "14 hp og fordelingen 4-5-2-2: 2♦. Meldingen viser: Begge major: mindst 5-4 med 8–14 hp, eller 5-5 med 6–14 hp."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     10,
+     4,
+     3
+    ],
+    "H": [
+     13,
+     11,
+     9,
+     6
+    ],
+    "D": [
+     13,
+     12,
+     7
+    ],
+    "C": [
+     13,
+     12
+    ]
+   },
+   "svar": "2NT",
+   "forklaring": "17 hp og fordelingen 4-4-3-2: 2NT. Meldingen viser: Krav: 12+ hp, som spørger efter indmelderens farve."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [],
+    "H": [
+     7
+    ],
+    "D": [
+     10,
+     7,
+     6,
+     5,
+     4,
+     2
+    ],
+    "C": [
+     12,
+     9,
+     6,
+     5,
+     4,
+     3
+    ]
+   },
+   "svar": "Pas",
+   "forklaring": "2 hp og fordelingen 0-1-6-6: Pas. Meldingen viser: Afmelding: højst 7 hp, 6+ ruder og højst 1 kort i hver major."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Makker",
+     "2♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     11,
+     9,
+     7
+    ],
+    "H": [
+     13,
+     5
+    ],
+    "D": [
+     11,
+     10,
+     9,
+     6
+    ],
+    "C": [
+     13,
+     10,
+     5
+    ]
+   },
+   "svar": "2NT",
+   "forklaring": "11 hp og fordelingen 4-2-4-3: 2NT. Meldingen viser: Relæ: hvilken minor? Uden fit i hjerter."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Dig",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     6,
+     4,
+     2
+    ],
+    "H": [
+     13,
+     11,
+     5,
+     3,
+     2
+    ],
+    "D": [
+     13,
+     10,
+     3
+    ],
+    "C": [
+     12
+    ]
+   },
+   "svar": "3♥",
+   "forklaring": "13 hp og fordelingen 4-5-3-1: 3♥. Meldingen viser: Maksimum: 12–14 hp og 5+ hjerter."
+  }
+ ],
+ "faldgruber": [
+  "2♣ siger intet om klør, og 2♦ siger intet om ruder.",
+  "5-5 og begge major melder aldrig 2♣, heller ikke med en 6-farve.",
+  "Pas på 2♣ er en afmelding med lang klør; med 12+ hp spørger svarer med 2NT.",
+  "Efter 2♦ kræver et løft 4-korts støtte, fordi indmelderen kan have kun 4 kort i den ene major.",
+  "2NT efter 2♥ eller 2♠ spørger altid efter minoren og viser ikke sans."
+ ],
+ "aabne": [
+  "Her er 5-4 nok til 2♥ og 2♠; andre kræver 5-5.",
+  "2♣ er her 9–14 hp; andre bruger 11–14 hp.",
+  "Straffedoblingen på 15+ hp forudsætter, at modstandernes 1NT er stærk. Mod en svag 1NT aftales en anden styrke.",
+  "Genåbning (balancepladsen), svar på dobling og meldeforløb, hvor modstanderne blander sig, er ikke med.",
+  "Svaret på 2NT efter 2♦ (3♣ minimum, 3♦/3♥/3♠ maksimum) spilles forskelligt og er parrets aftale.",
+  "En god farve til 2♣ er her to af E, K, D."
+ ],
+ "relaterede": [
+  "Brozel",
+  "Landy",
+  "DONT"
+ ],
+ "traener": {
+  "url": "traener.html?k=cappelletti",
+  "pool": "pools/cappelletti.json"
+ }
+}
