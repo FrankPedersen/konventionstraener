@@ -18,7 +18,7 @@ sys.path.insert(0, ROD)
 from dealer import regelmotor as R  # noqa: E402
 
 # (id, kilde, navn, navn på engelsk, start for Meldebordet). Start: giver og rammer, så hænderne passer til konventionens
-# første situation; felterne er de samme som i lobbyen (tom = vilkårligt).
+# første situation; felterne er de samme som i lobbyen (tom = vilkårligt). E og W har en melding efter instruks (bud, gang).
 KONVENTIONER = [
     ('stayman', 'skabelon', 'Stayman', 'Stayman',
      {'giver': 'N', 'N': {'hp': [15, 17], 'jaevn': True}, 'S': {'hp': [8, None]},
@@ -40,6 +40,15 @@ KONVENTIONER = [
     ('gazzilli', 'regelfil', 'Gazzilli', 'Gazzilli',
      {'giver': 'N', 'N': {'hp': [11, 19], 'H': '5+'}, 'S': {'hp': [6, None], 'S': '4+', 'H': '2-'},
       'tekst': ['Nord åbner 1♥, og Syd svarer 1♠.', 'North opens 1♥, and South responds 1♠.']}),
+    ('brozel', 'regelfil', 'Brozel (forsvar mod 1NT)', 'Brozel (defence against 1NT)',
+     {'giver': 'E', 'E': {'hp': [15, 17], 'jaevn': True, 'bud': '1NT', 'gang': 1}, 'S': {'hp': [8, None]}, 'N': {},
+      'tekst': ['Øst åbner 1NT (15–17, jævn), og Syd har 8+ hp og melder ind med Brozel.',
+                'East opens 1NT (15–17, balanced), and South has 8+ hp and overcalls with Brozel.']}),
+    ('okuneff', 'regelfil', 'Okuneff', 'Okuneff',
+     {'giver': 'N', 'N': {'hp': [12, 17], 'C': '4+'}, 'E': {'hp': [8, 15], 'S': '5+', 'bud': '1♠', 'gang': 1},
+      'S': {'hp': [11, None], 'S': '3-'},
+      'tekst': ['Nord åbner 1♣, Øst melder 1♠, og Syd har 11+ hp og højst 3 spar.',
+                'North opens 1♣, East overcalls 1♠, and South has 11+ hp and at most 3 spades.']}),
 ]
 
 FARVE = {'S': 'S', 'H': 'H', 'D': 'D', 'C': 'C'}
@@ -210,6 +219,7 @@ def fra_regelfil(id_, navn):
         regler = []
         for r in s.get('regler') or []:
             hvis = oversaet(r['betingelse'])
+            r['melding'] = {'Dobl': 'X', 'Redobl': 'XX'}.get(r['melding'], r['melding'])
             regel = {'bud': r['melding'], 'viser': r.get('viser') or '', 'kunstig': kunstig(r['melding'], hvis, r.get('viser'), auction),
                      'naeste': r.get('naeste'), 'hvis': hvis}
             regler.append(regel)

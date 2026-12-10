@@ -36,10 +36,10 @@ const gemValg = (v) => { try { G.localStorage.setItem(SYSTEM_VALG, v); } catch {
 const hentNavn = () => { try { return G.localStorage.getItem(NAVN_LAGER) || ''; } catch { return ''; } };
 const gemNavn = (v) => { try { G.localStorage.setItem(NAVN_LAGER, v); } catch { /* ingen lager */ } };
 
-const tomRamme = () => ({ laengder: { S: '', H: '', D: '', C: '' }, hpFra: '', hpTil: '', jaevn: false });
+const tomRamme = () => ({ laengder: { S: '', H: '', D: '', C: '' }, hpFra: '', hpTil: '', jaevn: false, bud: '', gang: '1' });
 const S = {
   vis: 'lobby', mode: 'live', besked: null, navn: hentNavn(), live: null, navne: {}, joinKode: '', venterSvar: false,
-  form: { maal: 'fri', syd: tomRamme(), nord: tomRamme(), nr: 1, giver: 'N', zone: 'None', system: hentValg(), start: '' },
+  form: { maal: 'fri', syd: tomRamme(), nord: tomRamme(), oest: tomRamme(), vest: tomRamme(), oevMaade: 'pas', nr: 1, giver: 'N', zone: 'None', system: hentValg(), start: '' },
   t: null, me: 'S', alene: false, valgt: null, alertAaben: false, alertTekst: '', kopieret: false,
 };
 S.form.giver = giverForNr(1);
@@ -167,11 +167,15 @@ function fraHash() {
 
 function start() {
   const f = S.form;
-  const ramme = (r) => ({ laengder: r.laengder, hpFra: r.hpFra, hpTil: r.hpTil });
-  const b = lavBord({ froe: (G.crypto.getRandomValues(new Uint32Array(1))[0]) >>> 0, syd: ramme(f.syd), nord: ramme(f.nord) });
+  const ramme = (r) => ({ laengder: r.laengder, hpFra: r.hpFra, hpTil: r.hpTil, jaevn: !!r.jaevn });
+  const instruks = f.oevMaade === 'instruks';
+  const b = lavBord({ froe: (G.crypto.getRandomValues(new Uint32Array(1))[0]) >>> 0, syd: ramme(f.syd), nord: ramme(f.nord),
+    oest: instruks ? ramme(f.oest) : null, vest: instruks ? ramme(f.vest) : null });
   if (b.fejl) { S.besked = b.fejl; render(); return; }
   const { hash } = systemInfo();
-  S.t = { kort: b.kort, giver: f.giver, nr: Number(f.nr) || 1, zone: f.zone, maal: f.maal, designer: 'S', calls: medAutoPas([], f.giver), alerts: {}, hash };
+  const oev = {};
+  if (instruks) for (const [p, r] of [['E', f.oest], ['W', f.vest]]) if (r.bud) oev[p] = { bud: r.bud, gang: r.gang === '2' ? 2 : 1 };
+  S.t = { kort: b.kort, giver: f.giver, nr: Number(f.nr) || 1, zone: f.zone, maal: f.maal, designer: 'S', calls: medAutoPas([], f.giver, oev), alerts: {}, hash, oev };
   S.alene = S.mode === 'alene';
   S.me = 'S';
   S.besked = null;
@@ -224,6 +228,22 @@ function felterHtml(navn, r) {
   return `${l('S', '♠')}${l('H', '♥')}${l('D', '♦')}${l('C', '♣')}
     <label>hp <input class="h" data-f="${navn}.hpFra" value="${esc(r.hpFra)}" inputmode="numeric" aria-label="hp ${T('fra', 'from')}"> – <input class="h" data-f="${navn}.hpTil" value="${esc(r.hpTil)}" inputmode="numeric" aria-label="hp ${T('til', 'to')}"></label>
     <label class="mb-jaevn"><input type="checkbox" data-f="${navn}.jaevn"${r.jaevn ? ' checked' : ''}> ${T('jævn', 'balanced')}</label>`;
+}
+
+const INSTRUKS_BUD = ['X', ...[1, 2, 3, 4, 5, 6, 7].flatMap((n) => ['♣', '♦', '♥', '♠', 'NT'].map((f) => `${n}${f}`))];
+
+function oevHtml() {
+  const f = S.form;
+  const valg = `<div class="mb-raekke"><label>${T('Øst og Vest', 'East and West')} <select data-f="oevMaade"><option value="pas"${f.oevMaade === 'pas' ? ' selected' : ''}>${T('Passer altid', 'Always pass')}</option><option value="instruks"${f.oevMaade === 'instruks' ? ' selected' : ''}>${T('Melder efter instruks', 'Bid by instruction')}</option></select></label></div>`;
+  if (f.oevMaade !== 'instruks') return `${valg}<p class="small">${T('Øst og Vest får tilfældige kort og passer.', 'East and West get random cards and pass.')}</p>`;
+  const raekke = (navn, p) => {
+    const r = f[navn];
+    return `<div class="mb-raekke"><b>${NAVN(p)}</b> ${felterHtml(navn, r)}</div>
+    <div class="mb-raekke"><label>${NAVN(p)} ${T('melder', 'bids')} <select data-f="${navn}.bud"><option value="">–</option>${INSTRUKS_BUD.map((b) => `<option value="${esc(b)}"${b === r.bud ? ' selected' : ''}>${b === 'X' ? T('Dobl', 'X') : esc(b)}</option>`).join('')}</select></label>
+    <label><select data-f="${navn}.gang"><option value="1"${r.gang !== '2' ? ' selected' : ''}>${T('første gang', 'the first time')}</option><option value="2"${r.gang === '2' ? ' selected' : ''}>${T('anden gang', 'the second time')}</option></select> ${T('på tur', 'to bid')}</label></div>`;
+  };
+  return `${valg}${raekke('oest', 'E')}${raekke('vest', 'W')}
+  <p class="small">${T('Meldingen kommer, når pladsen er på tur for første eller anden gang, hvis den er lovlig; ellers og resten af tiden passer pladsen. Makker ser kun meldingerne.', 'The call comes when the seat is to bid for the first or second time, if it is legal; otherwise, and the rest of the time, the seat passes. Your partner sees only the calls.')}</p>`;
 }
 
 function navnHtml() {
@@ -296,7 +316,7 @@ function lobbyHtml() {
   <p class="small">${T('Længder: tal (3), mindst (3+) eller højst (3-); tomt felt er vilkårligt. hp er samlet for hånden.', 'Lengths: a number (3), at least (3+) or at most (3-); an empty field is any. hp is the total for the hand.')}</p>
   <div class="mb-raekke"><b>${NAVN('S')}</b> ${felterHtml('syd', f.syd)}</div>
   <div class="mb-raekke"><b>${NAVN('N')}</b> ${felterHtml('nord', f.nord)}</div>
-  <p class="small">${T('Øst og Vest får tilfældige kort og passer.', 'East and West get random cards and pass.')}</p>
+  ${oevHtml()}
   <div class="mb-raekke"><label>${T('Bord nr.', 'Board')} <input class="n" data-f="nr" value="${esc(f.nr)}" inputmode="numeric"></label>
   <label>${T('Giver', 'Dealer')} <select data-f="giver">${PLADSER.map((p) => `<option value="${p}"${p === f.giver ? ' selected' : ''}>${NAVN(p)}</option>`).join('')}</select></label>
   <label>${T('Zone', 'Vulnerability')} <select data-f="zone">${Object.entries(ZONE_TEKST).map(([k, v]) => `<option value="${k}"${k === f.zone ? ' selected' : ''}>${T(v[0], v[1])}</option>`).join('')}</select></label></div>
@@ -397,7 +417,7 @@ function bordHtml() {
     ? `<div><h2>${T('Din melding', 'Your call')}${S.alene ? ` (${NAVN(tur)})` : ''}</h2>${boksHtml(t)}${alertHtml()}<div class="mb-raekke"><button type="button" class="mb-knap pri" data-h="meld"${kanMelde ? '' : ' disabled'}>${T('Meld', 'Bid')}</button>${S.venterSvar ? `<span class="small">${T('Sendt …', 'Sent …')}</span>` : ''}</div></div>`
     : `<div><h2>${T('Venter på makker', 'Waiting for your partner')}</h2><p>${T('Det er', 'It is')} ${NAVN(tur)}${T('s tur.', "'s turn.")}</p></div>`;
   return `${brodkrumme()}<h1>${T('Meldebordet', 'The bidding table')}</h1>
-  <div class="mb-filt" aria-label="${T('Bordet', 'The table')}">${PLADSER.map((p) => (p === 'E' || p === 'W') ? `<div class="mb-plads mb-${p}"><b>${NAVN(p)}${p === t.giver ? ` · ${T('giver', 'dealer')}` : ''}</b><span class="mb-tegn">${T('passer', 'passes')}</span></div>` : pladsHtml(p, t, visning)).join('')}<div class="mb-midte">${midte}</div></div>
+  <div class="mb-filt" aria-label="${T('Bordet', 'The table')}">${PLADSER.map((p) => (p === 'E' || p === 'W') ? `<div class="mb-plads mb-${p}"><b>${NAVN(p)}${p === t.giver ? ` · ${T('giver', 'dealer')}` : ''}</b><span class="mb-tegn">${T('modstander', 'opponent')}</span></div>` : pladsHtml(p, t, visning)).join('')}<div class="mb-midte">${midte}</div></div>
   ${liveHtml()}
   <div class="mb-sider"><div><h2>${T('Meldeforløb', 'Auction')}</h2>${forloebHtml(t, false)}</div>${tur_}</div>${sendDel}
   <div class="mb-raekke"><button type="button" class="mb-knap" data-h="ny">${T('Afbryd spillet', 'Abandon the game')}</button></div>`;
@@ -503,10 +523,13 @@ function brugStart(id) {
   if (!k) return;
   const ramme = (r = {}) => ({
     laengder: Object.fromEntries(['S', 'H', 'D', 'C'].map((f) => [f, r[f] ?? ''])),
-    hpFra: r.hp?.[0] ?? '', hpTil: r.hp?.[1] ?? '', jaevn: !!r.jaevn,
+    hpFra: r.hp?.[0] ?? '', hpTil: r.hp?.[1] ?? '', jaevn: !!r.jaevn, bud: r.bud ?? '', gang: String(r.gang ?? 1),
   });
   S.form.syd = ramme(k.start.S);
   S.form.nord = ramme(k.start.N);
+  S.form.oest = ramme(k.start.E);
+  S.form.vest = ramme(k.start.W);
+  S.form.oevMaade = k.start.E || k.start.W ? 'instruks' : 'pas';
   S.form.giver = k.start.giver;
   S.form.system = SITE + k.id;
   gemValg(S.form.system);
@@ -518,9 +541,9 @@ function saetFelt(sti, v) {
   if (sti === 'navn') { S.navn = renNavn(v); gemNavn(S.navn); return; }
   if (sti === 'joinKode') { S.joinKode = v; return; }
   const dele = sti.split('.');
-  if (dele[0] === 'syd' || dele[0] === 'nord') {
+  if (['syd', 'nord', 'oest', 'vest'].includes(dele[0])) {
     const r = S.form[dele[0]];
-    if (dele[1] === 'hpFra' || dele[1] === 'hpTil' || dele[1] === 'jaevn') r[dele[1]] = v; else r.laengder[dele[1]] = v;
+    if (['hpFra', 'hpTil', 'jaevn', 'bud', 'gang'].includes(dele[1])) r[dele[1]] = v; else r.laengder[dele[1]] = v;
     return;
   }
   if (sti === 'start') { brugStart(v); return; }

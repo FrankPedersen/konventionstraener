@@ -73,15 +73,20 @@ function traekHaand(rng, bunke, maal, forsoeg, graense) {
   return null;
 }
 
-/** lavBord({ froe, syd, nord }) → { kort: { N, E, S, W } (talkort 0–51), haender: { N, E, S, W } ({S,H,D,C}) } eller
- *  { fejl: 'ramme' | 'snaever' }. Syd trækkes først, så Nord af de 39 kort, der er tilbage; Øst og Vest får resten. Samme frø
- *  og samme rammer giver samme bord. */
-export function lavBord({ froe = Date.now() >>> 0, syd = null, nord = null, maksForsoeg = 400000 } = {}) {
+/** lavBord({ froe, syd, nord, oest, vest }) → { kort: { N, E, S, W } (talkort 0–51), haender: { N, E, S, W } ({S,H,D,C}) }
+ *  eller { fejl: 'ramme' | 'snaever' }. Syd trækkes først, så Nord af de 39 kort, der er tilbage, så Øst og Vest, når de har
+ *  rammer; ellers får de resten. Samme frø og samme rammer giver samme bord. */
+export function lavBord({ froe = Date.now() >>> 0, syd = null, nord = null, oest = null, vest = null, maksForsoeg = 400000 } = {}) {
   const s = rammeBetingelse(syd);
   const n = rammeBetingelse(nord);
-  if (s.fejl.length || n.fejl.length) return { fejl: 'ramme' };
+  const o = rammeBetingelse(oest);
+  const v = rammeBetingelse(vest);
+  if (s.fejl.length || n.fejl.length || o.fejl.length || v.fejl.length) return { fejl: 'ramme' };
   const mS = kompiler(s.hvis);
   const mN = kompiler(n.hvis);
+  const tomt = (h) => !h || Object.keys(h).length === 0;
+  const mE = tomt(o.hvis) ? null : kompiler(o.hvis);
+  const mW = tomt(v.hvis) ? null : kompiler(v.hvis);
   const rng = mulberry32(froe);
   const graense = { n: 0 };
   const bund = Array.from({ length: 52 }, (_, i) => i);
@@ -92,7 +97,18 @@ export function lavBord({ froe = Date.now() >>> 0, syd = null, nord = null, maks
     const rest = bunke.filter((k) => !kortS.includes(k));
     const kortN = traekHaand(rng, rest, mN, 5000, graense);
     if (!kortN) continue;
-    const resten = rest.filter((k) => !kortN.includes(k));
+    let resten = rest.filter((k) => !kortN.includes(k));
+    if (mE || mW) {
+      // Øst og Vest med rammer: Øst af de 26 kort, der er tilbage, og Vest får resten (eller omvendt)
+      const foerst = mE ? 'E' : 'W';
+      const kortA = traekHaand(rng, resten.slice(), foerst === 'E' ? mE : mW, 2000, graense);
+      if (!kortA) continue;
+      const kortB = resten.filter((k) => !kortA.includes(k));
+      const anden = foerst === 'E' ? mW : mE;
+      if (anden && !anden(maalFraKort(kortB))) continue;
+      const kort = foerst === 'E' ? { N: kortN, E: kortA, S: kortS, W: kortB } : { N: kortN, E: kortB, S: kortS, W: kortA };
+      return { kort, haender: haenderFraKort(kort), forsoeg: graense.n };
+    }
     // Øst og Vest: resten blandes videre med frøet
     for (let i = resten.length - 1; i > 0; i--) {
       const j = rng.int(i + 1);
@@ -147,11 +163,35 @@ export function slut(calls) {
 
 export const paaTur = (calls, giver) => PLADSER[(PLADSER.indexOf(giver) + calls.length) % 4];
 
-/** Øst og Vest passer selv: lægger pas til, så længe en af dem er på tur og meldingerne ikke er slut. */
-export function medAutoPas(calls, giver) {
+/** Øst og Vest melder selv, så længe en af dem er på tur og meldingerne ikke er slut: instruksens melding (oev, fx
+ *  { E: { bud: '1NT', gang: 1 } }) den gang, pladsen skal melde for gang nr. gang (1 eller 2), hvis den er lovlig; ellers pas. */
+export function medAutoPas(calls, giver, oev = null) {
   const c = calls.slice();
-  while (!slut(c) && (paaTur(c, giver) === 'E' || paaTur(c, giver) === 'W')) c.push('Pas');
+  const gi = PLADSER.indexOf(giver);
+  while (!slut(c) && (paaTur(c, giver) === 'E' || paaTur(c, giver) === 'W')) {
+    const p = paaTur(c, giver);
+    const ins = oev?.[p];
+    const gang = c.filter((_, i) => PLADSER[(gi + i) % 4] === p).length + 1;
+    c.push(ins?.bud && gang === (ins.gang || 1) && lovlige(c, giver).includes(ins.bud) ? ins.bud : 'Pas');
+  }
   return c;
+}
+
+/** Instruksen til Øst og Vest som tekst til linket: "E.1NT.1,W.X.2" (meldingen med budKode). */
+export function kodInstruks(oev) {
+  return ['E', 'W'].filter((p) => oev?.[p]?.bud).map((p) => `${p}.${budKode(oev[p].bud)}.${oev[p].gang === 2 ? 2 : 1}`).join(',');
+}
+
+/** Læser instruksen fra linket; null ved en ugyldig værdi, {} når der ingen er. */
+export function laesInstruks(tekst) {
+  const oev = {};
+  for (const del of String(tekst || '').split(',').filter(Boolean)) {
+    const [p, k, g] = del.split('.');
+    const bud = kodeBud(k ?? '');
+    if (!['E', 'W'].includes(p) || !BUD.includes(bud) || bud === 'Pas' || !['1', '2'].includes(g)) return null;
+    oev[p] = { bud, gang: Number(g) };
+  }
+  return oev;
 }
 
 /** Kontrakten efter meldingerne: { niveau, farve, dobling, melder } eller null, hvis alle har passet. */
@@ -251,6 +291,8 @@ export function lavLink(t) {
   if (t.calls.length) p.set('m', t.calls.map(budKode).join(','));
   for (const [i, tekst] of Object.entries(t.alerts || {})) p.append('a', `${i}~${tekst}`);
   if (t.hash) p.set('h', t.hash);
+  const o = kodInstruks(t.oev);
+  if (o) p.set('o', o);
   return p.toString();
 }
 
@@ -273,12 +315,14 @@ export function laesLink(hash) {
     if (!BUD.includes(c) || !lovlige(calls, giver).includes(c) || slut(calls)) return { fejl: 'melding' };
     calls.push(c);
   }
+  const oev = laesInstruks(p.get('o'));
+  if (!oev) return { fejl: 'felt' };
   const alerts = {};
   for (const a of p.getAll('a')) {
     const [i, ...r] = a.split('~');
     if (/^\d+$/.test(i) && Number(i) < calls.length) alerts[Number(i)] = r.join('~').slice(0, 80);
   }
-  return { tilstand: { kort, giver, nr, zone, maal, designer, melder: melder || null, calls, alerts, hash: p.get('h') || '' } };
+  return { tilstand: { kort, giver, nr, zone, maal, designer, melder: melder || null, calls, alerts, hash: p.get('h') || '', oev } };
 }
 
 // ---------- facit mod ens eget system ----------
@@ -360,7 +404,7 @@ export function anvendBud(t, plads, bud, alert = '') {
   const alerts = { ...t.alerts };
   const tekst = String(alert ?? '').trim().slice(0, 80);
   if (tekst) alerts[t.calls.length] = tekst;
-  return { ...t, alerts, calls: medAutoPas([...t.calls, bud], t.giver) };
+  return { ...t, alerts, calls: medAutoPas([...t.calls, bud], t.giver, t.oev) };
 }
 
 /** De Alert-forklaringer, pladsen må se: under meldingerne kun dens egne og modstandernes (Øst og Vest melder ikke her),

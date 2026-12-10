@@ -24,6 +24,6 @@ for k in data['konventioner']:
             # halvdelen helt tilfældige, halvdelen med en lang farve, så reglerne bliver ramt
             hand, _hp, _sp = R.traek_rigtig_haand() if random.random() < 0.5 else R.traek_haand()
             svar, _ = kv.svar(sid, hand)
-            liste.append({'hand': hand, 'svar': svar})
+            liste.append({'hand': hand, 'svar': {'Dobl': 'X', 'Redobl': 'XX'}.get(svar, svar)})
         ud[f"{k['id']}/{sid}"] = liste
 json.dump(ud, sys.stdout, ensure_ascii=False)

@@ -252,6 +252,42 @@ try {
   tjek(/1[5-7] hp/.test(nordJaevn), 'Nords hånd har 15–17 hp', nordJaevn);
   await kør(`localStorage.removeItem('meldebord:system'); true`);
 
+  // 5c. Øst og Vest efter instruks: Brozel som udgangspunkt lader Øst åbne 1NT
+  await åbn(SIDE);
+  await venterPå(`document.querySelector('[data-f="start"]')`, 10000, 'sitets konventioner er hentet');
+  await sæt('[data-f="mode"]', 'alene');
+  await sæt('[data-f="start"]', 'brozel');
+  tjek((await kør(`document.querySelector('[data-f="oevMaade"]').value`)) === 'instruks' && (await kør(`document.querySelector('[data-f="oest.bud"]').value`)) === '1NT'
+    && (await kør(`document.querySelector('[data-f="oest.jaevn"]').checked`)) && (await kør(`document.querySelector('[data-f="giver"]').value`)) === 'E',
+    'Brozel som udgangspunkt: Øst åbner 1NT efter instruks, jævn, og Øst giver');
+  await klik('[data-h="start"]');
+  const tabel = (await tekst('.mb-tabel')) || '';
+  tjek(/1NT/.test(tabel) && await findes('.mb-S.mig'), 'Øst har åbnet 1NT, og Syd er på tur', tabel);
+  await bud('X');
+  await bud('Pas');
+  const gb = (await tekst('#meldebord')) || '';
+  tjek(/Sitets: Brozel/.test(gb) && /1NT/.test(gb), 'gennemgang: facit mod sitets Brozel', gb.slice(0, 300));
+  const eHp = Number((((await tekst('.mb-E')) || '').match(/(\d{1,2}) hp/) || [])[1] ?? -1);
+  tjek(eHp >= 15 && eHp <= 17, 'Østs hånd har 15–17 hp', String(eHp));
+  // Kort og point i gennemgangen: hver hånd har 13 kort, 52 forskellige i alt, og hp og fordeling passer til kortene
+  const vist = await kør(`[...document.querySelectorAll('.mb-filt .mb-plads')].map((e) => {
+    return { linjer: e.innerHTML, tegn: e.querySelector('.mb-tegn')?.textContent || '' };
+  })`);
+  const PKT = { E: 4, K: 3, D: 2, B: 1 };
+  const set = new Set();
+  let kortOk = vist.length === 4;
+  for (const v of vist) {
+    const farver = v.linjer.replace(/<b>.*?<\/b>/, '').replace(/<span class="mb-tegn">.*$/, '').split('<br>').map((x) => x.replace(/<[^>]+>/g, '').trim());
+    const kort = farver.map((x, i) => x.replace(/^[♠♥♦♣]\s*/, '').split(/\s+/).filter((k) => k && k !== '—').map((k) => `${i}${k}`));
+    const n = kort.reduce((a, k) => a + k.length, 0);
+    const hp = kort.flat().reduce((a, k) => a + (PKT[k.slice(1)] ?? 0), 0);
+    kort.flat().forEach((k) => set.add(k));
+    const [hpVist, moenster] = v.tegn.split('·').map((x) => x.trim());
+    if (n !== 13 || Number(hpVist.replace(' hp', '')) !== hp || moenster !== kort.map((k) => k.length).join('-')) kortOk = false;
+  }
+  tjek(kortOk && set.size === 52, 'gennemgang: 13 kort pr. hånd, 52 forskellige, og hp og fordeling passer til de viste kort', JSON.stringify(vist).slice(0, 300));
+  await kør(`localStorage.removeItem('meldebord:system'); true`);
+
   // 6. Scroll og kald
   for (const lang of ['da', 'en']) {
     for (const b of [1280, 390, 320]) {

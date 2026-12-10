@@ -89,7 +89,7 @@ test('5. linket: uddeling, forløb og alert går rundt, og ugyldige links giver 
   const b = lavBord({ froe: 11 });
   const sorter = (o) => Object.fromEntries(PLADSER.map((p) => [p, o[p].slice().sort((x, y) => x - y)]));
   assert.deepEqual(afkodUddeling(kodUddeling(b.kort)), sorter(b.kort));
-  const t = { kort: sorter(b.kort), giver: 'N', nr: 3, zone: 'EW', maal: '4♠', designer: 'S', melder: 'N', calls: ['1NT', 'Pas', '2♣', 'Pas'], alerts: { 2: 'Stayman' }, hash: 'ab12' };
+  const t = { kort: sorter(b.kort), giver: 'N', nr: 3, zone: 'EW', maal: '4♠', designer: 'S', melder: 'N', calls: ['1NT', 'Pas', '2♣', 'Pas'], alerts: { 2: 'Stayman' }, hash: 'ab12', oev: { E: { bud: 'X', gang: 2 } } };
   const l = laesLink('#' + lavLink(t));
   assert.deepEqual(l.tilstand, t);
   assert.equal(laesLink('#b=kort').fejl, 'uddeling');
@@ -128,4 +128,22 @@ test('4. alertforslag fra en kunstig regel og fingeraftryk', () => {
   assert.equal(fingeraftryk(sys, [k]), fingeraftryk(sys, [k]));
   assert.notEqual(fingeraftryk(sys, [k]), fingeraftryk({ ...sys, navn: 'T' }, [k]));
   assert.ok(hpAf({ S: [14, 13], H: [], D: [], C: [] }) === 7);
+});
+
+test('Øst og Vest efter instruks: rammer, meldingen den rigtige gang og pas, når den ikke er lovlig', () => {
+  const b = lavBord({ froe: 5, oest: { laengder: { S: '', H: '', D: '', C: '' }, hpFra: '15', hpTil: '17', jaevn: true }, vest: { laengder: { S: '5+', H: '', D: '', C: '' }, hpFra: '', hpTil: '' } });
+  const hp = (h) => ['S', 'H', 'D', 'C'].reduce((s, f) => s + h[f].reduce((t, v) => t + Math.max(0, v - 10), 0), 0);
+  assert.ok(hp(b.haender.E) >= 15 && hp(b.haender.E) <= 17, 'Øst har 15–17 hp');
+  assert.ok(b.haender.W.S.length >= 5, 'Vest har 5+ spar');
+  // Øst giver og åbner 1NT første gang
+  assert.deepEqual(medAutoPas([], 'E', { E: { bud: '1NT', gang: 1 } }), ['1NT']);
+  // Nord åbner 1♣, Øst melder 1♠, Syd 1NT, Vest passer, Nord 2NT, Øst passer anden gang
+  assert.deepEqual(medAutoPas(['1♣'], 'N', { E: { bud: '1♠', gang: 1 } }), ['1♣', '1♠']);
+  assert.deepEqual(medAutoPas(['1♣', '1♠', '1NT'], 'N', { E: { bud: '1♠', gang: 1 } }), ['1♣', '1♠', '1NT', 'Pas']);
+  // ulovlig melding (1♣ over 1♥) giver pas
+  assert.deepEqual(medAutoPas(['1♥'], 'N', { E: { bud: '1♣', gang: 1 } }), ['1♥', 'Pas']);
+  // anden gang: Vest passer først og dobler anden gang
+  assert.deepEqual(medAutoPas(['1♦', 'Pas', '1♥'], 'N', { W: { bud: 'X', gang: 2 } }), ['1♦', 'Pas', '1♥', 'Pas']);
+  assert.deepEqual(medAutoPas(['1♦', 'Pas', '1♥', 'Pas', '2♦', 'Pas', '2♥'], 'N', { W: { bud: 'X', gang: 2 } }), ['1♦', 'Pas', '1♥', 'Pas', '2♦', 'Pas', '2♥', 'X']);
+  assert.equal(laesLink('#' + lavLink({ kort: b.kort, giver: 'N', nr: 1, zone: 'None', maal: 'fri', designer: 'S', calls: [], alerts: {}, hash: '' }).concat('&o=E.Q.1')).fejl, 'felt');
 });
