@@ -231,6 +231,27 @@ try {
   await bud('Pas');
   tjek(/Gennemgang/.test((await tekst('#meldebord h1')) || ''), 'øv alene: tre pas giver gennemgangen');
 
+  // 5b. Sitets konventioner: Start fra Stayman udfylder rammerne og systemet, og facit bruger sitets regler
+  await åbn(SIDE);
+  await venterPå(`document.querySelector('[data-f="start"]')`, 10000, 'sitets konventioner er hentet');
+  await sæt('[data-f="mode"]', 'alene');
+  await sæt('[data-f="start"]', 'stayman');
+  tjek((await kør(`document.querySelector('[data-f="nord.hpFra"]').value + '-' + document.querySelector('[data-f="nord.hpTil"]').value`)) === '15-17'
+    && (await kør(`document.querySelector('[data-f="nord.jaevn"]').checked`)) && (await kør(`document.querySelector('[data-f="syd.hpFra"]').value`)) === '8',
+    'Stayman som udgangspunkt: Nord 15–17 jævn og Syd 8+ hp');
+  tjek((await kør(`document.querySelector('[data-f="system"]').value`)) === 'site:stayman' && (await kør(`document.querySelector('[data-f="giver"]').value`)) === 'N',
+    'Stayman som udgangspunkt: systemet og giveren er sat');
+  await klik('[data-h="start"]');
+  await bud('1NT');
+  await bud('2♣');
+  await bud('2♦');
+  await bud('Pas');
+  const gs = (await tekst('#meldebord')) || '';
+  tjek(/Sitets: Stayman/.test(gs) && /samme regler som sitets trænere/.test(gs) && /1NT/.test(gs), 'gennemgang: facit mod sitets Stayman', gs.slice(0, 300));
+  const nordJaevn = await kør(`(() => { const t = document.querySelector('.mb-N')?.textContent || ''; return t; })()`);
+  tjek(/1[5-7] hp/.test(nordJaevn), 'Nords hånd har 15–17 hp', nordJaevn);
+  await kør(`localStorage.removeItem('meldebord:system'); true`);
+
   // 6. Scroll og kald
   for (const lang of ['da', 'en']) {
     for (const b of [1280, 390, 320]) {

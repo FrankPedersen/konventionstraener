@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meldebordet v3 – sitets konventioner (mock-up)</title>
+<style>
+:root{--bg:#f6f4ee;--kort:#fff;--rand:#d9d5c8;--tekst:#1c1c1c;--dim:#666;--gron:#1d5a45;--filt:#2f7a52;--guld:#e0b34a;--roed:#c4161c;--blaa:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--tekst)}
+main{max-width:900px;margin:0 auto;padding:14px}h1{font-size:20px;margin:6px 0}h2{font-size:16px;margin:0 0 8px}
+.note{font-size:13px;color:var(--dim)}.mock{background:#fff7da;border:1px solid var(--guld);padding:8px 10px;border-radius:8px;font-size:13px;margin-bottom:10px}
+section{background:var(--kort);border:1px solid var(--rand);border-radius:10px;padding:12px;margin:10px 0}
+button,select,input{font:inherit;min-height:44px;min-width:44px;border-radius:8px;border:1px solid var(--rand);background:#fff;padding:4px 10px}
+button{cursor:pointer}button.pri{background:var(--gron);color:#fff;border-color:var(--gron)}button.on{background:var(--guld);border-color:var(--guld);font-weight:600}
+button:disabled{opacity:.35;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}.r{color:var(--roed)}
+input.n{width:48px;padding:4px;text-align:center}input.h{width:60px;text-align:center}
+.tab{display:flex;gap:6px;flex-wrap:wrap}.hide{display:none}
+.rolle{border:1px solid var(--rand);border-radius:8px;padding:8px;margin:6px 0;background:#faf9f4}
+.rum{font:14px monospace;background:#fafafa;border:1px solid var(--rand);border-radius:8px;padding:8px;word-break:break-all}
+.status{display:inline-block;padding:2px 10px;border-radius:12px;font-size:13px;background:#e8f2ec;color:var(--gron)}
+/* bord */
+.filt{background:var(--filt);color:#fff;border-radius:14px;padding:12px;display:grid;grid-template-columns:1fr minmax(120px,1.1fr) 1fr;gap:8px;text-align:center}
+.filt .s{background:rgba(0,0,0,.18);border-radius:8px;padding:6px;font-size:14px;min-height:64px}
+.filt .s b{display:block;font-size:12px;opacity:.85}.filt .dig{background:#fff;color:#1c1c1c}.filt .dig .r,.filt .r{color:#ff9aa0}.filt .dig .r{color:var(--roed)}
+.filt .N{grid-column:2}.filt .W{grid-column:1;grid-row:2}.filt .O{grid-column:3;grid-row:2}.filt .S{grid-column:2;grid-row:3}
+.mid{grid-column:2;grid-row:2;display:grid;place-items:center;font-size:13px}
+.zone{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle;border:1px solid #fff}
+.rod{background:#c4161c}.hvid{background:#fff}
+.bagved{letter-spacing:1px;opacity:.7}
+table{border-collapse:collapse;width:100%;max-width:440px}th,td{border:1px solid var(--rand);padding:6px;text-align:center}th{background:#f0ede2;font-size:13px}
+.kasse{display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));gap:4px;max-width:420px}
+.kasse button{min-height:44px;padding:2px}.kasse .pas{background:#2e9e5b;color:#fff;border-color:#2e9e5b}.kasse .dobl{background:var(--roed);color:#fff;border-color:var(--roed)}.kasse .rd{background:var(--blaa);color:#fff;border-color:var(--blaa)}
+.kasse button.valgt{outline:3px solid var(--guld)}
+.opg{border-left:4px solid var(--guld);background:#fffaf0;padding:6px 10px;border-radius:0 8px 8px 0;font-size:14px}
+.ok{color:var(--gron)}.af{color:var(--roed)}
+@media(max-width:420px){.filt{padding:8px}.filt .s{font-size:12.5px;padding:4px}}
+.ny{outline:2px dashed var(--guld);outline-offset:3px;border-radius:8px}
+optgroup{font-style:normal}
+</style></head><body><main>
+<p class="note">Konventionstræner › Mine konventioner › Meldebordet</p>
+<h1>Meldebordet</h1>
+<div class="mock">Mock-up v3: kun det nye er vist og er markeret med en stiplet ramme. Vælg en konvention i det første felt og se, hvordan rammerne fyldes ud.</div>
+
+<section><h2>Design opgaven</h2>
+<div class="row"><label>Spiltilstand <select><option>Makkerpar, live (rumkode)</option></select></label> <label>Dit navn <input size="10"></label></div>
+<div class="row ny"><label>Start fra en konvention
+<select id="konv">
+<option value="">Ingen (egne rammer)</option>
+<optgroup label="Sitets konventioner med regler">
+<option value="stayman">Stayman</option><option value="texas">Texas Transfer</option><option value="smolen">Smolen</option>
+<option value="multi">Multi 2♦</option><option value="ekren">Ekren 2♦</option><option value="gazzilli">Gazzilli</option></optgroup>
+<optgroup label="Med modstandere, der melder (trin 2)">
+<option value="brozel">Brozel (forsvar mod 1NT)</option><option value="okuneff">Okuneff (efter makkers indmelding)</option></optgroup>
+<optgroup label="Kommer senere (slemkonventioner)">
+<option disabled>Splinter</option><option disabled>Exclusion Blackwood</option><option disabled>Trelde</option></optgroup>
+</select></label>
+<span class="note" id="konvNote">Rammerne, giveren og systemet fyldes ud, så hænderne passer til konventionens start. Alt kan rettes bagefter.</span></div>
+<div class="row"><label>Målet <select><option>Intet mål (fri)</option><option>3NT</option><option>4♠</option></select></label></div>
+<div class="row"><b>Syd</b> ♠<input class="n" id="s0"> <span class="r">♥</span><input class="n" id="s1"> <span class="r">♦</span><input class="n" id="s2"> ♣<input class="n" id="s3"> hp <input class="h" id="s4"> – <input class="h" id="s5"></div>
+<div class="row"><b>Nord</b> ♠<input class="n" id="n0"> <span class="r">♥</span><input class="n" id="n1"> <span class="r">♦</span><input class="n" id="n2"> ♣<input class="n" id="n3"> hp <input class="h" id="n4"> – <input class="h" id="n5"> <label class="ny" style="padding:0 6px"><input type="checkbox" id="njv" style="min-height:0;min-width:0"> jævn</label></div>
+<div class="ny" style="padding:6px;margin:8px 0">
+<div class="row"><b>Øst og Vest</b> <select id="oevtil"><option value="pas">Passer altid</option><option value="instruks" selected>Melder efter instruks</option><option value="auto">Melder automatisk efter regler (trin 3)</option></select></div>
+<div id="instruks">
+<div class="row"><b>Øst</b> ♠<input class="n" id="o0"> <span class="r">♥</span><input class="n" id="o1"> <span class="r">♦</span><input class="n" id="o2"> ♣<input class="n" id="o3"> hp <input class="h" id="o4"> – <input class="h" id="o5"> <label><input type="checkbox" id="ojv" style="min-height:0;min-width:0"> jævn</label></div>
+<div class="row"><b>Vest</b> ♠<input class="n"> <span class="r">♥</span><input class="n"> <span class="r">♦</span><input class="n"> ♣<input class="n"> hp <input class="h"> – <input class="h"></div>
+<div class="row">Øst melder <select id="omeld"><option value="">–</option><option>1♣</option><option>1♥</option><option>1♠</option><option>1NT</option><option>2♥</option><option>Dobl</option></select>
+<select><option>første gang Øst melder</option><option>over Nords åbning</option><option>over Syds første melding</option></select> og passer derefter.</div>
+<div class="row">Vest melder <select><option>–</option><option>Dobl</option><option>2♠</option></select> <select><option>første gang Vest melder</option></select> og passer derefter.</div>
+<p class="note">Rammerne sørger for, at Øst og Vest har hænder, der passer til meldingerne. Øst og Vest er stadig maskiner; ingen skal sidde der.</p></div>
+<p class="note" id="autonote" style="display:none">Trin 3: Øst og Vest melder efter et regelsæt (sitets enkle naturlige indmeldinger eller et system fra Mine konventioner). Hvor reglerne ikke siger noget, passer de.</p>
+</div>
+<div class="row">Bord nr. <input class="n" value="1"> Giver <select id="giver"><option>Nord</option><option>Øst</option><option>Syd</option><option>Vest</option></select> Zone <select><option>Ingen</option></select></div>
+<div class="row ny"><label>Systemet til facit
+<select id="sys">
+<option value="">Intet system (kun hænder og forløb)</option>
+<optgroup label="Sitets konventioner"><option value="stayman">Stayman</option><option value="texas">Texas Transfer</option><option value="smolen">Smolen</option><option value="multi">Multi 2♦</option><option value="ekren">Ekren 2♦</option><option value="gazzilli">Gazzilli</option><option value="brozel">Brozel</option><option value="okuneff">Okuneff</option><option value="alle">Alle på én gang</option></optgroup>
+<optgroup label="Mine konventioner (denne browser)"><option>Mit system</option></optgroup>
+</select></label></div>
+<p class="note">Sitets konventioner virker uden opsætning og er ens for begge makkere. Mine konventioner hentes fra denne browser som før.</p>
+<div class="row"><button class="pri">Opret rum</button></div></section>
+
+<section><h2>Gennemgang (uddrag)</h2>
+<div class="opg">I endte i <b>4♠</b> af Syd.</div>
+<h2 style="margin-top:10px">Meldingerne mod systemet (Sitets konventioner: Stayman)</h2>
+<ul style="padding-left:18px;font-size:14px">
+<li><span class="ok">✓</span> Nord 1NT</li>
+<li><span class="ok">✓</span> Syd 2♣ følger systemet (Stayman: mindst én 4-farve i major)</li>
+<li><span class="af">≠</span> Nord 2♥: systemet siger 2♠ (4 spar, ikke 4 hjerter)</li>
+<li>– Syd 4♠: systemet siger intet om dette forløb</li>
+</ul>
+<p class="note">Facit bruger de samme regler som Stayman-træneren. Hvor reglerne slutter, står der "intet om dette forløb".</p></section>
+</main>
+<script>
+const P={stayman:{g:'Nord',n:['','','','','15','17'],j:1,s:['','','','','8',''],t:'Nord åbner 1NT (15–17, jævn); Syd har 8+ hp.'},
+texas:{g:'Nord',n:['','','','','15','17'],j:1,s:['','','','','10','14'],t:'Nord åbner 1NT; Syd har 10–14 hp. Tip: sæt 6+ i en major hos Syd.'},
+smolen:{g:'Nord',n:['','','','','15','17'],j:1,s:['','','','','10',''],t:'Nord åbner 1NT; Syd har 10+ hp og ofte 5-4 i majorerne.'},
+multi:{g:'Nord',n:['','','','','6','10'],j:0,s:['','','','','',''],t:'Nord har 6–10 hp; sæt 6 i en major hos Nord for en svag 2-åbning.'},
+ekren:{g:'Nord',n:['4+','4+','','','6','11'],j:0,s:['','','','','',''],t:'Nord har begge majorer (4-4 eller bedre) og 6–11 hp.'},
+brozel:{g:'Øst',n:['','','','','',''],j:0,s:['','','','','8',''],o:['','','','','15','17'],oj:1,om:'1NT',t:'Øst åbner 1NT (15–17, jævn) efter instruks; Syd har 8+ hp og melder ind med Brozel.'},
+okuneff:{g:'Vest',n:['','','','','',''],j:0,s:['','','','','',''],o:['','','','','',''],oj:0,om:'',t:'Vest åbner 1♣, og Nord melder ind; Syd svarer med Okuneff. (Vests åbning sættes efter instruks.)'},
+gazzilli:{g:'Nord',n:['','5+','','','11','19'],j:0,s:['4+','','','','6',''],t:'Nord åbner 1♥ med 5+ hjerter; Syd svarer 1♠.'}};
+const k=document.getElementById('konv');k.onchange=()=>{const p=P[k.value];
+['n','s'].forEach(x=>{for(let i=0;i<6;i++)document.getElementById(x+i).value=p?p[x][i]:''});
+document.getElementById('njv').checked=!!(p&&p.j);if(p)document.getElementById('giver').value=p.g;
+document.getElementById('sys').value=k.value;for(let i=0;i<6;i++)document.getElementById('o'+i).value=p&&p.o?p.o[i]:'';document.getElementById('ojv').checked=!!(p&&p.oj);document.getElementById('omeld').value=p&&p.om?p.om:'';document.getElementById('konvNote').textContent=p?p.t:'Rammerne, giveren og systemet fyldes ud, så hænderne passer til konventionens start. Alt kan rettes bagefter.'};
+const t=document.getElementById('oevtil');t.onchange=()=>{document.getElementById('instruks').style.display=t.value==='instruks'?'':'none';document.getElementById('autonote').style.display=t.value==='auto'?'':'none'};
+</script></body></html>

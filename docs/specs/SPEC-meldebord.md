@@ -85,3 +85,34 @@ Live-forbindelsen: `meldebord/forbindelse.js` (vært og gæst, rumkode, beskeder
 
 ### Ikke afprøvet her
 Den rigtige PeerJS-tjeneste: dette miljø må ikke kalde 0.peerjs.com, så testene bruger det falske net, og den ægte forbindelse er kun tjekket til "kunne ikke oprettes" med fald tilbage. Frank afprøver med to rigtige browsere (gerne en mobil på mobilnet) før fletning. Ikke kørt: `node ../Forside/tools/tjek_topbjaelke.mjs`. `tjek_sprog` (2) og `tjek_bydeform` (4 i topbjælken) er røde som før på main.
+
+## Sitets konventioner og modstandere, der melder (Franks ønske 10. december 2026)
+
+Frank ønskede at kunne vælge blandt sitets konventioner og at lade Øst og Vest melde efter foruddefinerede kriterier,
+automatisk eller efter instruks. Mock-up: `docs/specs/design/meldebord/meldebord-mockup-v3.html`. Frank valgte tre trin,
+ét ad gangen:
+
+1. **Sitets konventioner** (denne gren, `meldebord-konventioner`): Stayman, Texas Transfer, Smolen, Multi 2♦, Ekren 2♦ og
+   Gazzilli kan vælges som udgangspunkt (udfylder rammer, giver og system) og som systemet til facit.
+2. **Øst og Vest efter instruks:** rammer for Øst og Vest og én fast melding hver (fx "Øst åbner 1NT"), derefter pas. Så
+   kan Brozel og Okuneff komme med.
+3. **Øst og Vest automatisk** efter et regelsæt.
+
+Splinter, Exclusion Blackwood og Trelde kræver nye betingelser i Mine konventioner (kontrol i farven, nøglekort, spild,
+dame) og kommer senere. De andre trænere har ingen regelfil og kan ikke give facit.
+
+### Trin 1 (10. december 2026)
+
+- `data/sitets-konventioner.json` bygges af `python3 tools/build_sitets_konventioner.py` fra regelfilerne i
+  `dealer/regler/` (betingelsessproget oversat til minekonv/1) og skabelonerne i `data/mine-skabeloner/`. Meldeforløbene
+  tages fra puljerne; forløb uden modstandernes meldinger (Gazzilli) får deres Pas ind imellem. Ret aldrig i filen direkte.
+- Accepttest: `node --test tools/sitets_konventioner.test.mjs`. Filen skal være bygget af de nuværende kilder, og de
+  oversatte regler skal give puljens svar for alle puljehænder og regelmotorens svar for 1.500 tilfældige hænder pr.
+  situation.
+- Valget hedder `site:<id>` (`site:alle` er alle seks) og står i bordets `hash`, så makker og gennemgangen bruger det
+  samme uden ændring af protokollen eller linket.
+- Rammerne har fået feltet `jaevn` (afkrydsning), så 1NT-åbninger kan trækkes jævne.
+- Det, trin 1 har måttet afgøre: `kunstig` (forslaget til Alert) sættes af et ord som transfer, Stayman eller relæ i
+  `viser`; ellers er en farve, egen side har meldt før, naturlig, og en ny farve kunstig, når reglen ikke kræver 4+ kort i
+  den. Flere regler med samme melding er bevaret, fordi rækkefølgen afgør svaret; Mine konventioners validering ville
+  afvise dem, så filen er ikke en skabelon til kopiering. Startrammerne er mine forslag og står i scriptet.
