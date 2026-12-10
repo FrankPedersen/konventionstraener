@@ -269,6 +269,23 @@ try {
   tjek(/Sitets: Brozel/.test(gb) && /1NT/.test(gb), 'gennemgang: facit mod sitets Brozel', gb.slice(0, 300));
   const eHp = Number((((await tekst('.mb-E')) || '').match(/(\d{1,2}) hp/) || [])[1] ?? -1);
   tjek(eHp >= 15 && eHp <= 17, 'Østs hånd har 15–17 hp', String(eHp));
+  // Kort og point i gennemgangen: hver hånd har 13 kort, 52 forskellige i alt, og hp og fordeling passer til kortene
+  const vist = await kør(`[...document.querySelectorAll('.mb-filt .mb-plads')].map((e) => {
+    return { linjer: e.innerHTML, tegn: e.querySelector('.mb-tegn')?.textContent || '' };
+  })`);
+  const PKT = { E: 4, K: 3, D: 2, B: 1 };
+  const set = new Set();
+  let kortOk = vist.length === 4;
+  for (const v of vist) {
+    const farver = v.linjer.replace(/<b>.*?<\/b>/, '').replace(/<span class="mb-tegn">.*$/, '').split('<br>').map((x) => x.replace(/<[^>]+>/g, '').trim());
+    const kort = farver.map((x, i) => x.replace(/^[♠♥♦♣]\s*/, '').split(/\s+/).filter((k) => k && k !== '—').map((k) => `${i}${k}`));
+    const n = kort.reduce((a, k) => a + k.length, 0);
+    const hp = kort.flat().reduce((a, k) => a + (PKT[k.slice(1)] ?? 0), 0);
+    kort.flat().forEach((k) => set.add(k));
+    const [hpVist, moenster] = v.tegn.split('·').map((x) => x.trim());
+    if (n !== 13 || Number(hpVist.replace(' hp', '')) !== hp || moenster !== kort.map((k) => k.length).join('-')) kortOk = false;
+  }
+  tjek(kortOk && set.size === 52, 'gennemgang: 13 kort pr. hånd, 52 forskellige, og hp og fordeling passer til de viste kort', JSON.stringify(vist).slice(0, 300));
   await kør(`localStorage.removeItem('meldebord:system'); true`);
 
   // 6. Scroll og kald

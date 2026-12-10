@@ -127,3 +127,7 @@ dame) og kommer senere. De andre trænere har ingen regelfil og kan ikke give fa
 - Brozel (Øst åbner 1NT) og Okuneff (Nord åbner 1♣, Øst melder 1♠) er kommet med i `data/sitets-konventioner.json`;
   "Dobl" i regelfilerne skrives X som på bordet.
 - Rettet fra trin 1: afkrydsningen "jævn" kom ikke med, når bordet blev trukket.
+- Kort og point (Franks ønske): `node --test tools/meldebord_kort.test.mjs` trækker 1.000 borde med tilfældige rammer og
+  100 borde pr. konvention med startrammerne og tæller selv efter: 52 forskellige kort, 13 pr. hånd, længder, hp (4-3-2-1)
+  og jævn holder rammerne, og linket bærer de samme kort. `tjek_meldebord_side.mjs` tæller de viste kort og hp i
+  gennemgangen. Øst og Vest står nu som "modstander" under meldingerne, fordi de kan melde.
