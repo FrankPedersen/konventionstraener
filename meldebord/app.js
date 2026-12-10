@@ -36,10 +36,10 @@ const gemValg = (v) => { try { G.localStorage.setItem(SYSTEM_VALG, v); } catch {
 const hentNavn = () => { try { return G.localStorage.getItem(NAVN_LAGER) || ''; } catch { return ''; } };
 const gemNavn = (v) => { try { G.localStorage.setItem(NAVN_LAGER, v); } catch { /* ingen lager */ } };
 
-const tomRamme = () => ({ laengder: { S: '', H: '', D: '', C: '' }, hpFra: '', hpTil: '' });
+const tomRamme = () => ({ laengder: { S: '', H: '', D: '', C: '' }, hpFra: '', hpTil: '', jaevn: false });
 const S = {
   vis: 'lobby', mode: 'live', besked: null, navn: hentNavn(), live: null, navne: {}, joinKode: '', venterSvar: false,
-  form: { maal: 'fri', syd: tomRamme(), nord: tomRamme(), nr: 1, giver: 'N', zone: 'None', system: hentValg() },
+  form: { maal: 'fri', syd: tomRamme(), nord: tomRamme(), nr: 1, giver: 'N', zone: 'None', system: hentValg(), start: '' },
   t: null, me: 'S', alene: false, valgt: null, alertAaben: false, alertTekst: '', kopieret: false,
 };
 S.form.giver = giverForNr(1);
@@ -47,8 +47,23 @@ S.form.zone = zoneForNr(1);
 
 const root = () => G.document.getElementById('meldebord');
 
-function systemInfo() {
+// Sitets konventioner (data/sitets-konventioner.json, bygget af tools/build_sitets_konventioner.py): et system, der
+// virker uden opsætning. Valget hedder "site:<id>" ("site:alle" er dem alle) og står også i bordets hash, så makker
+// og gennemgangen bruger det samme.
+const SITE = 'site:';
+let SITETS = [];
+const siteKonv = (id) => (id === 'alle' ? SITETS : SITETS.filter((k) => k.id === id));
+const siteNavn = (k) => T(k.navn, k.navn_en || k.navn);
+
+function systemInfo(t = null) {
   const l = lager();
+  const valg = t?.hash?.startsWith(SITE) ? t.hash : S.form.system;
+  if (valg?.startsWith(SITE)) {
+    const id = valg.slice(SITE.length);
+    const konventioner = siteKonv(id);
+    const navn = id === 'alle' ? T('Sitets konventioner', "The site's conventions") : konventioner[0] ? `${T('Sitets', 'Site')}: ${siteNavn(konventioner[0])}` : '';
+    return { sys: konventioner.length ? { id: valg, navn } : null, konventioner, alle: l, hash: valg };
+  }
   const sys = l.systemer.find((s) => s.id === S.form.system) || null;
   return { sys, konventioner: sys ? konventionerIForloeb(sys, l.konventioner) : [], alle: l, hash: sys ? fingeraftryk(sys, l.konventioner) : '' };
 }
@@ -207,7 +222,8 @@ function brodkrumme() {
 function felterHtml(navn, r) {
   const l = (f, sy) => `<label>${sym(sy)}<input class="n" data-f="${navn}.${f}" value="${esc(r.laengder[f])}" aria-label="${esc(SYM[f])} ${T('antal', 'count')}" inputmode="numeric" autocomplete="off"></label>`;
   return `${l('S', '♠')}${l('H', '♥')}${l('D', '♦')}${l('C', '♣')}
-    <label>hp <input class="h" data-f="${navn}.hpFra" value="${esc(r.hpFra)}" inputmode="numeric" aria-label="hp ${T('fra', 'from')}"> – <input class="h" data-f="${navn}.hpTil" value="${esc(r.hpTil)}" inputmode="numeric" aria-label="hp ${T('til', 'to')}"></label>`;
+    <label>hp <input class="h" data-f="${navn}.hpFra" value="${esc(r.hpFra)}" inputmode="numeric" aria-label="hp ${T('fra', 'from')}"> – <input class="h" data-f="${navn}.hpTil" value="${esc(r.hpTil)}" inputmode="numeric" aria-label="hp ${T('til', 'to')}"></label>
+    <label class="mb-jaevn"><input type="checkbox" data-f="${navn}.jaevn"${r.jaevn ? ' checked' : ''}> ${T('jævn', 'balanced')}</label>`;
 }
 
 function navnHtml() {
@@ -256,8 +272,13 @@ function deltagHtml() {
 function lobbyHtml() {
   const f = S.form;
   const { alle } = systemInfo();
+  const valgt = (v) => (v === f.system ? ' selected' : '');
   const sysValg = [`<option value="">${T('Intet system (kun hænder og forløb)', 'No system (hands and auction only)')}</option>`,
-    ...alle.systemer.map((s) => `<option value="${esc(s.id)}"${s.id === f.system ? ' selected' : ''}>${esc(s.navn || s.id)}</option>`)].join('');
+    SITETS.length ? `<optgroup label="${T('Sitets konventioner', "The site's conventions")}">${SITETS.map((k) => `<option value="${SITE}${esc(k.id)}"${valgt(SITE + k.id)}>${esc(siteNavn(k))}</option>`).join('')}<option value="${SITE}alle"${valgt(`${SITE}alle`)}>${T('Alle på én gang', 'All at once')}</option></optgroup>` : '',
+    alle.systemer.length ? `<optgroup label="${T('Mine konventioner (denne browser)', 'My conventions (this browser)')}">${alle.systemer.map((s) => `<option value="${esc(s.id)}"${valgt(s.id)}>${esc(s.navn || s.id)}</option>`).join('')}</optgroup>` : ''].join('');
+  const startK = SITETS.find((k) => k.id === f.start);
+  const startValg = SITETS.length ? `<div class="mb-raekke"><label>${T('Konventionen som udgangspunkt', 'A convention as the starting point')} <select data-f="start"><option value="">${T('Ingen (egne rammer)', 'None (own frames)')}</option>${SITETS.map((k) => `<option value="${esc(k.id)}"${k.id === f.start ? ' selected' : ''}>${esc(siteNavn(k))}</option>`).join('')}</select></label></div>
+  <p class="small">${startK ? `${esc(T(startK.start.tekst[0], startK.start.tekst[1]))} ${T('Rammerne, giveren og systemet er udfyldt og kan rettes.', 'The frames, the dealer and the system are filled in and can be changed.')}` : T('En konvention udfylder rammerne, giveren og systemet, så hænderne passer til konventionens start.', "A convention fills in the frames, the dealer and the system, so the hands fit the start of the convention.")}</p>` : '';
   const fejl = { ramme: T('Rammerne kan ikke læses. Længder skrives som 3 (præcis), 3+ (mindst) eller 3- (højst), og de må højst give 13 kort.', 'The frames cannot be read. Write lengths as 3 (exactly), 3+ (at least) or 3- (at most), and they must not add up to more than 13 cards.'),
     snaever: T('Der blev ikke fundet hænder inden for rammerne. Rammerne er for snævre; udvid hp eller længderne.', 'No hands were found within the frames. The frames are too narrow; widen the hp or the lengths.'),
     uddeling: T('Linket kan ikke læses som et bord. Det er afkortet eller ændret.', 'The link cannot be read as a board. It is cut off or changed.'),
@@ -269,6 +290,7 @@ function lobbyHtml() {
   <section class="mb-boks"><h2>${T('Design opgaven', 'Design the task')}</h2>
   <div class="mb-raekke"><label>${T('Spiltilstand', 'Mode')} <select data-f="mode"><option value="live"${S.mode === 'live' ? ' selected' : ''}>${T('Makkerpar, live (rumkode)', 'Partners, live (room code)')}</option><option value="link"${S.mode === 'link' ? ' selected' : ''}>${T('Makkerpar, link på skift', 'Partners, link by turns')}</option><option value="alene"${S.mode === 'alene' ? ' selected' : ''}>${T('Øv alene (begge pladser)', 'Practise alone (both seats)')}</option></select></label></div>
   ${S.mode === 'live' ? navnHtml() : ''}
+  ${startValg}
   <p class="small">${T('Du designer og sidder Syd, spiller med og kender ikke hænderne: de trækkes tilfældigt inden for rammerne, og du ser kun din egen hånd. Makker sidder Nord og kender hverken rammer eller mål. Rammerne bør være brede.', 'You design and sit South, you play and do not know the hands: they are drawn at random within the frames, and you see only your own hand. Your partner sits North and knows neither frames nor goal. The frames should be wide.')}</p>
   <div class="mb-raekke"><label>${T('Målet', 'The goal')} <select data-f="maal">${MAAL.map((m) => `<option value="${esc(m)}"${m === f.maal ? ' selected' : ''}>${m === 'fri' ? T('Intet mål (fri)', 'No goal (free)') : m === 'delkontrakt' ? T('Delkontrakt (ingen udgang)', 'Part score (no game)') : esc(m)}</option>`).join('')}</select></label></div>
   <p class="small">${T('Længder: tal (3), mindst (3+) eller højst (3-); tomt felt er vilkårligt. hp er samlet for hånden.', 'Lengths: a number (3), at least (3+) or at most (3-); an empty field is any. hp is the total for the hand.')}</p>
@@ -278,8 +300,8 @@ function lobbyHtml() {
   <div class="mb-raekke"><label>${T('Bord nr.', 'Board')} <input class="n" data-f="nr" value="${esc(f.nr)}" inputmode="numeric"></label>
   <label>${T('Giver', 'Dealer')} <select data-f="giver">${PLADSER.map((p) => `<option value="${p}"${p === f.giver ? ' selected' : ''}>${NAVN(p)}</option>`).join('')}</select></label>
   <label>${T('Zone', 'Vulnerability')} <select data-f="zone">${Object.entries(ZONE_TEKST).map(([k, v]) => `<option value="${k}"${k === f.zone ? ' selected' : ''}>${T(v[0], v[1])}</option>`).join('')}</select></label></div>
-  <div class="mb-raekke"><label>${T('Dit system', 'Your system')} <select data-f="system">${sysValg}</select></label></div>
-  <p class="small">${T('Systemet hentes fra', 'The system is taken from')} <a href="../mine-konventioner.html">${T('Mine konventioner', 'My conventions')}</a> ${T('i denne browser og bruges kun til facit og forslag til Alert.', 'in this browser and is used only for the key and for Alert suggestions.')}</p>
+  <div class="mb-raekke"><label>${T('Systemet til facit', 'The system for the key')} <select data-f="system">${sysValg}</select></label></div>
+  <p class="small">${T('Sitets konventioner virker uden opsætning og er de samme for begge makkere. Et system fra', "The site's conventions work without setup and are the same for both partners. A system from")} <a href="../mine-konventioner.html">${T('Mine konventioner', 'My conventions')}</a> ${T('hentes fra denne browser. Systemet bruges kun til facit og forslag til Alert.', 'is taken from this browser. The system is used only for the key and for Alert suggestions.')}</p>
   <div class="mb-raekke"><button type="button" class="mb-knap pri" data-h="start">${S.mode === 'live' && !S.live?.forbindelse?.forbundet ? T('Opret rum', 'Create a room') : T('Start spillet', 'Start the game')}</button></div></section>
   ${S.live?.rolle === 'vaert' && S.live.forbindelse?.forbundet ? `<p class="small mb-ok">${T('Makker er stadig ved bordet; næste spil sendes, når det startes.', 'Your partner is still at the table; the next board is sent when it starts.')}</p>` : ''}
   <section class="mb-boks"><h2>${T('Har du fået en rumkode?', 'Have you been given a room code?')}</h2>
@@ -329,7 +351,7 @@ function boksHtml(t) {
 
 function alertHtml() {
   const t = S.t;
-  const { konventioner } = systemInfo();
+  const { konventioner } = systemInfo(S.t);
   let forslag = '';
   if (S.valgt && S.alertAaben && !S.alertTekst) {
     const f = alertForslag({ calls: t.calls, giver: t.giver, bud: S.valgt, konventioner });
@@ -393,7 +415,7 @@ function gennemHtml() {
   const t = S.t;
   const haender = haenderFraKort(t.kort);
   const k = kontrakt(t.calls, t.giver);
-  const nu = systemInfo();
+  const nu = systemInfo(S.t);
   const maal = naaetMaal(t.maal, t.calls, t.giver);
   const kt = k ? `${sym(kontraktTekst(k))} ${T('af', 'by')} ${NAVN(k.melder)}` : T('Alle passede', 'All passed');
   const maalTekst = t.maal === 'delkontrakt' ? T('delkontrakt', 'part score') : sym(t.maal);
@@ -403,7 +425,7 @@ function gennemHtml() {
     ? `<h2>${T('Meldingerne mod systemet', 'The calls against the system')} (${esc(nu.sys.navn || nu.sys.id)})</h2><ul class="mb-facit">${fakta.map((x) => {
       const [tegn, kls, tekst] = STATUS[x.status];
       return `<li><span class="${kls}">${tegn}</span> ${NAVN(x.plads)} ${budHtml(x.bud)}${t.alerts[x.i] ? ` <i>(Alert: ${esc(t.alerts[x.i])})</i>` : ''}: ${tekst(x)}</li>`;
-    }).join('')}</ul>${t.hash ? `<p class="small">${t.hash === nu.hash ? T('I bruger samme system (fingeraftryk', 'You use the same system (fingerprint') : T('Makker brugte et andet system, eller det er ændret siden (fingeraftryk', 'Your partner used another system, or it has changed since (fingerprint')} ${esc(nu.hash)}).</p>` : ''}`
+    }).join('')}</ul>${t.hash?.startsWith(SITE) ? `<p class="small">${T('Facit bygger på de samme regler som sitets trænere og er det samme for begge makkere.', "The key uses the same rules as the site's trainers and is the same for both partners.")}</p>` : t.hash ? `<p class="small">${t.hash === nu.hash ? T('I bruger samme system (fingeraftryk', 'You use the same system (fingerprint') : T('Makker brugte et andet system, eller det er ændret siden (fingeraftryk', 'Your partner used another system, or it has changed since (fingerprint')} ${esc(nu.hash)}).</p>` : ''}`
     : `<p class="small">${T('Et system vælges i opgaven, så meldingerne kan sammenlignes med det.', 'A system is chosen in the task, so the calls can be compared with it.')} <a href="../mine-konventioner.html">${T('Mine konventioner', 'My conventions')}</a>.</p>`;
   const alertListe = Object.entries(t.alerts).map(([i, tekst]) => `<li>${NAVN(PLADSER[(PLADSER.indexOf(t.giver) + Number(i)) % 4])} ${budHtml(t.calls[i])}: ${esc(tekst)}</li>`).join('');
   return `${brodkrumme()}<h1>${T('Gennemgang', 'Review')}</h1>
@@ -474,6 +496,22 @@ function handling(h, el) {
   }
 }
 
+/** Udfylder rammerne, giveren og systemet fra en af sitets konventioner (feltet start i data/sitets-konventioner.json). */
+function brugStart(id) {
+  S.form.start = id;
+  const k = SITETS.find((x) => x.id === id);
+  if (!k) return;
+  const ramme = (r = {}) => ({
+    laengder: Object.fromEntries(['S', 'H', 'D', 'C'].map((f) => [f, r[f] ?? ''])),
+    hpFra: r.hp?.[0] ?? '', hpTil: r.hp?.[1] ?? '', jaevn: !!r.jaevn,
+  });
+  S.form.syd = ramme(k.start.S);
+  S.form.nord = ramme(k.start.N);
+  S.form.giver = k.start.giver;
+  S.form.system = SITE + k.id;
+  gemValg(S.form.system);
+}
+
 function saetFelt(sti, v) {
   if (sti === 'mode') { S.mode = v; return; }
   if (sti === 'alertTekst') { S.alertTekst = v; return; }
@@ -482,9 +520,10 @@ function saetFelt(sti, v) {
   const dele = sti.split('.');
   if (dele[0] === 'syd' || dele[0] === 'nord') {
     const r = S.form[dele[0]];
-    if (dele[1] === 'hpFra' || dele[1] === 'hpTil') r[dele[1]] = v; else r.laengder[dele[1]] = v;
+    if (dele[1] === 'hpFra' || dele[1] === 'hpTil' || dele[1] === 'jaevn') r[dele[1]] = v; else r.laengder[dele[1]] = v;
     return;
   }
+  if (sti === 'start') { brugStart(v); return; }
   S.form[sti] = v;
   if (sti === 'system') gemValg(v);
   if (sti === 'nr') { const nr = Number(v); if (nr >= 1) { S.form.giver = giverForNr(nr); S.form.zone = zoneForNr(nr); } }
@@ -498,8 +537,10 @@ function bind() {
     if (b.dataset.bud) { S.valgt = b.dataset.bud; render(); return; }
     if (b.dataset.h) handling(b.dataset.h, b);
   });
-  el.addEventListener('input', (e) => { if (e.target.dataset.f) saetFelt(e.target.dataset.f, e.target.value); });
-  el.addEventListener('change', (e) => { if (e.target.dataset.f && (e.target.tagName === 'SELECT' || e.target.dataset.f === 'nr')) { saetFelt(e.target.dataset.f, e.target.value); render(); } });
+  el.addEventListener('input', (e) => { if (e.target.dataset.f && e.target.type !== 'checkbox') saetFelt(e.target.dataset.f, e.target.value); });
+  el.addEventListener('change', (e) => {
+    if (e.target.dataset.f && e.target.type === 'checkbox') { saetFelt(e.target.dataset.f, e.target.checked); return; }
+    if (e.target.dataset.f && (e.target.tagName === 'SELECT' || e.target.dataset.f === 'nr')) { saetFelt(e.target.dataset.f, e.target.value); render(); } });
   // replaceState udløser ikke hashchange, så en ændring her er et nyt link, som er sat ind i adresselinjen.
   G.addEventListener('hashchange', () => { if (G.location.hash) { fraHash(); render(); } });
   // Lukkes fanen, får makker det at vide med det samme i stedet for efter WebRTC's egen tidsgrænse.
@@ -511,4 +552,10 @@ if (typeof G.document !== 'undefined' && G.document.getElementById('meldebord'))
   const rum = renKode(new URLSearchParams(G.location.search).get('rum'));
   if (rum) { S.joinKode = rum; S.vis = 'deltag'; } else fraHash();
   render();
+  // Sitets konventioner hentes bagefter; uden dem virker siden som før.
+  G.fetch?.('../data/sitets-konventioner.json').then((r) => (r.ok ? r.json() : null)).then((d) => {
+    if (!Array.isArray(d?.konventioner)) return;
+    SITETS = d.konventioner;
+    render();
+  }).catch(() => {});
 }
