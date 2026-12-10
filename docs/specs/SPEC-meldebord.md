@@ -1,0 +1,71 @@
+# SPEC-meldebord: Meldebordet (BBO-inspireret, meld med makker uden login)
+
+10. dec. 2026 (v2, efter Franks BBO-spec og svar) · plan og mock-up, ingen kode · opgave O · Konventionstræner
+Mock-up: `docs/specs/design/meldebord/meldebord-mockup-v2.html`. Den gamle turbaserede mock-up (`meldebord-mockup.html`) er erstattet.
+
+## Hvad Franks BBO-spec får, og hvad den ændrer
+Frank vil have et rigtigt meldebord (filt, meldeboks, Alert, zone, PBN) med live melding mellem makkerne uden login, og at den ene makker **designer, hvad parret skal melde sig frem til**. Det bevarer jeg. Det, jeg har ændret efter at have læst den mod repoet:
+
+| Spec | Kritik | Tilpasning |
+| --- | --- | --- |
+| PeerJS fra CDN | PeerJS bruger en gratis, delt signalserver (0.peerjs.com) uden garanti; scriptet fra CDN er kode fra tredjepart, der kører på siden. Uden TURN-server ryger forbindelsen på nogle firmanet og mobilnet. | Behold PeerJS (Franks valg), men læg den faste version **i repoet** (`meldebord/peerjs.min.js`), ikke CDN. Siden siger ærligt, at to adresser mødes via en gratis tjeneste, og at kun meldinger sendes. Kan forbindelsen ikke oprettes, tilbydes **link på skift** (samme tilstand i linket). Ingen server hos os. |
+| 4-cifret rumkode | 10.000 muligheder på en delt tjeneste: kan gættes, og to par kan ramme samme kode. | 8 tegn (`?rum=K7Q4M2X9`), tilfældig. |
+| "Hver spiller beregner kun sine egne 13 kort ud fra frøet" | Giver ingen hemmelighed: frøet giver alle fire hænder. Og med Franks hp- og kulørfiltre kan man ikke trække én hånd uafhængigt af de andre. | **Værten (designeren) uddeler** og sender hver spiller kun hans egen hånd; resten sendes ved meldingernes slut. Det er tillid mellem makkere, ikke sikkerhed. |
+| Egen mappe `meldebord/` med egen `app.js` | Mappen er i orden (som `bridgelove/`). Men en helt isoleret `app.js` ville gentage hånd-, regel- og systemkoden, og så kan "designe en situation" og "tjek mod mit system" ikke genbruges. | Mappen `meldebord/` med `index.html`, `app.js`, `style.css`, **men** `app.js` importerer `../assets/mine/` (`haender.js`, `regler.js`, `format.js`, `byg.js`). Topbjælke, sidefod, sprog dansk/engelsk og `assets/site.css` som de andre sider. Rører ikke `pools/`, trænerne eller konventionskortene. |
+| Fuldt bord med fire spillere | Fire forbindelser, pladsfordeling, tur og frafald er hele opgaven for sig. | **v1: Makkerpar + Øv alene.** Fuldt bord i v2. |
+| Filtre: tilfældig, NS ≥ 20 hp, Syd 1NT | Frank har bedt om en situation med antal i hver kulør og samlet hp. | Designerens skærm: pr. hånd antal i hver kulør og hp fra–til (samme felter som "Regel med felter"), samt **mål** og zone. De tre faste valg bliver skabeloner. |
+| Alert kun for modstanderne | Rigtigt efter BBO. I Makkerpar er Øst/Vest auto-pas, så forklaringen ser ingen under meldingerne. | Alert og forklaring gemmes og vises til alle i gennemgangen. Har Syds melding en regel, der er `kunstig`, foreslås forklaringen fra reglens `viser`. |
+| Playwright, kun tjek_fagord/tjek_sprog | Repoet bruger Chrome-tjek som `tools/tjek_*.mjs`, og Frank har to kendte røde tjek på main. | Samme stil: `tools/tjek_meldebord.mjs`, og transporten testes med en **intern, falsk forbindelse** (to spillere i samme side). PeerJS selv afprøves af Frank med to browsere. |
+| Ingen facit | Spec'en har kun hp-optælling. | Behold vores facit: hver melding tjekkes mod ens eget system fra Mine konventioner, med fingeraftryk af systemet. Det er det, der gør bordet til træning, ikke bare BBO. |
+
+## Designeren og målet (Franks svar 10. dec.: designeren spiller med og kender ikke hænderne)
+Den ene makker er **designer** i en omgang. Designeren vælger målet, parret skal melde sig frem til (fx 4♠, 3NT, lilleslem, "Pas, ingen udgang" eller intet mål), og rammerne for Syds og Nords hænder (antal pr. kulør som tal eller blank, og hp fra–til). Hænderne trækkes tilfældigt inden for rammerne, og designeren **ser kun sin egen hånd**, som makker gør, og **kender ikke den præcise hånd på forhånd**. Rammerne bør være brede (fx "Nord 14–16 hp, mindst 3 spar"), så designeren kun kender rammen, ikke hånden. Makker kender hverken rammer eller mål. Gennemgangen viser målet og hvor parret endte. "Skift designer" giver makker rollen. Målet er designerens hensigt; appen kan ikke bevise, at målet kan vindes (ingen dobbeltdummy), men viser samlet hp og samlet længde i trumffarven som støtte.
+
+## Afgrænsning
+**Med i v1:** `meldebord/` (lobby, bord, gennemgang); Makkerpar og Øv alene; PeerJS med 8-tegns rumkode og link; reserve: link på skift; meldeboks `1♣`–`7NT`, Pas, Dobl, RD med ulovlige bud låst (genbruger `lovligeMeldinger`); Alert med forklaring; zone (display, rotation efter spilnummer) og giver; gennemgang med fire hænder, hp, mål, system-facit og fingeraftryk; Næste spil, Kopiér meldeforløb, Eksportér PBN; indgangskort på forsiden og link fra Mine konventioner; 320/390/1280 px, dansk og engelsk.
+**Ikke med (eventuelle tilføjelser, Franks ja 10. dec.):** fuldt bord med fire spillere (v2); Øst/Vest, der melder; spilleføring, resultat og dobbeltdummy; konventioner i selve linket (N fase 3); TURN-server.
+
+## Accepttest (røde først)
+1. Designerens felter giver hænder, der opfylder kravene; for snævre krav giver en tekst.
+2. Kun egen hånd sendes under meldingerne (testen læser beskederne på den falske forbindelse).
+3. Meldeboksen låser ulovlige bud, og Dobl/RD følger reglerne; Alert vises kun for modstanderne under meldingerne og for alle bagefter.
+4. Gennemgang: mål nået/ikke nået, system-facit (Stayman), fingeraftryk.
+5. PBN (giver, zone, hænder, meldeforløb) kan læses af en anden læser (kontrollér format mod PBN-standarden).
+6. Falsk forbindelse: to spillere melder et helt spil. Link på skift giver samme tilstand som live.
+7. Ingen kald til andre værter end PeerJS-signalserveren og kun efter "Opret rum"/åbning af rumlink; ingen kald i Øv alene.
+8. Ingen vandret scroll ved 320, 390 og 1280 px; husets sprogtjek; `tjek_sidefod` og topbjælken.
+
+## Faser
+Gren `bbo-meldebord`, tag `v-foer-bbo-meldebord`. Frank godkender mock-up og plan, før der bygges.
+- **S1:** designer, uddeling, bord, meldeboks, Alert, gennemgang, PBN, Øv alene, link på skift (test 1, 3–6 med falsk forbindelse).
+- **S2:** PeerJS-forbindelse, rum og link, afbrydelse og genforbindelse, side- og netværkstjek (test 2, 7, 8).
+**Model:** Frank har bedt om Opus 5.5 på max til byggeriet. Projektets standard er Sonnet, så det er hans eksplicitte valg til denne opgave; mock-up og plan er lavet på Sonnet. Frank har valgt: Opus kun til S2 (forbindelse og tilstandsmaskine), resten Sonnet.
+
+## Spørgsmål til Frank
+1. (Besvaret ja: fuldt bord er en eventuel tilføjelse.)
+2. (Besvaret: designeren spiller med og kender ikke hænderne.)
+3. Er det i orden, at PeerJS-biblioteket ligger i repoet, og at link på skift er reserve, hvis forbindelsen fejler?
+4. (Besvaret: Opus kun til S2, forbindelsesdelen; resten Sonnet.)
+
+## Afklaret (Franks svar 10. december 2026)
+1. Fuldt bord med fire spillere er en eventuel tilføjelse (v2); først Makkerpar og Øv alene.
+2. Designeren spiller med (Syd) og kender ikke hænderne; makker kender hverken rammer eller mål.
+3. Hænderne følger en situation med antal pr. kulør og samlet hp for Syd og Nord.
+4. PeerJS ligger lokalt i repoet (`meldebord/peerjs.min.js`), og link på skift er reserve, så bordet altid virker.
+5. Opus kun til S2 (forbindelsesdelen); resten Sonnet.
+
+## Session 1 (10. december 2026, Sonnet)
+Bygget på grenen `bbo-meldebord` (tag `v-foer-bbo-meldebord`): `meldebord/logik.js` (uddeling inden for rammerne, meldeboksens lovlige bud, slut og kontrakt, zone, PBN, linket, facit og alertforslag mod systemet i Mine konventioner), `meldebord/index.html`, `app.js`, `style.css`, `tools/meldebord.test.mjs` (9 enhedstests) og `tools/tjek_meldebord_side.mjs` (Chrome: designet, link på skift mellem to pladser, Alert, gennemgang, ugyldige links, Øv alene, ingen vandret scroll ved 320, 390 og 1280 px på dansk og engelsk, ingen kald uden for sitet). Kortet på `index.html`, linket fra `mine-konventioner.html`, `tools/topbjaelke-sider.json`, `tools/tjek_sidefod.mjs` og `tools/tjek_fagord.py` (læser nu også `meldebord/*.js`) er rettet; `tools/tjek_bydeform.py` har fået knapperne på sin liste.
+
+### Det, session 1 har måttet afgøre
+1. **Linket bærer uddelingen** (52 × 2 bit, 18 tegn) og ikke rammerne, så et bord ikke ændrer sig, selv om generatoren ændres. Målet står i linket (`t=`), og siden skjuler det for makker; det er tillid, ikke sikkerhed.
+2. **Syd trækkes først, så Nord af de 39 kort, der er tilbage**; Øst og Vest får resten. Samme frø og rammer giver samme bord.
+3. **Længdefelter:** `3` præcis, `3+` mindst, `3-` højst, tomt vilkårligt; samlet over 13 kort er en fejl.
+4. **Giver og zone** følger spilnummeret (16-rotationen) og kan ændres i opgaven.
+5. **Alert:** vises under meldingerne kun for den, der meldte den; forslag fra reglens `viser`, når reglen er `kunstig`. Alle ser dem i gennemgangen og i PBN som noter.
+6. **Facit** finder situationen, hvis meldeforløb passer, også uden indledende pas, og bruger forudsætningen arvet som i træningen. Fingeraftrykket er det samme som i Mine konventioner.
+7. **Navne:** ingen spillernavne i S1 (kommer med forbindelsen i S2).
+8. **Rækkefølgen:** logikken og enhedstestene blev skrevet sammen; Chrome-tjekket blev skrevet efter siden, så accepttesten var ikke rød først (afvigelse fra arbejdsgangen).
+
+### Mangler (S2, Opus)
+PeerJS-forbindelse med 8-tegns rumkode og rumlink, `meldebord/peerjs.min.js` i repoet med fast version, afbrydelse og genforbindelse, fald tilbage på linket, og test 2 og 7 mod den rigtige forbindelse (afprøves af Frank med to browsere). Ikke kørt: `node ../Forside/tools/tjek_topbjaelke.mjs` (Forside findes ikke i mit miljø). Tjek_sprog (2) og tjek_bydeform (4 i topbjælken) er røde som før på main.

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meldebordet v2 – mock-up</title>
+<style>
+:root{--bg:#f6f4ee;--kort:#fff;--rand:#d9d5c8;--tekst:#1c1c1c;--dim:#666;--gron:#1d5a45;--filt:#2f7a52;--guld:#e0b34a;--roed:#c4161c;--blaa:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--tekst)}
+main{max-width:900px;margin:0 auto;padding:14px}h1{font-size:20px;margin:6px 0}h2{font-size:16px;margin:0 0 8px}
+.note{font-size:13px;color:var(--dim)}.mock{background:#fff7da;border:1px solid var(--guld);padding:8px 10px;border-radius:8px;font-size:13px;margin-bottom:10px}
+section{background:var(--kort);border:1px solid var(--rand);border-radius:10px;padding:12px;margin:10px 0}
+button,select,input{font:inherit;min-height:44px;min-width:44px;border-radius:8px;border:1px solid var(--rand);background:#fff;padding:4px 10px}
+button{cursor:pointer}button.pri{background:var(--gron);color:#fff;border-color:var(--gron)}button.on{background:var(--guld);border-color:var(--guld);font-weight:600}
+button:disabled{opacity:.35;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}.r{color:var(--roed)}
+input.n{width:48px;padding:4px;text-align:center}input.h{width:60px;text-align:center}
+.tab{display:flex;gap:6px;flex-wrap:wrap}.hide{display:none}
+.rolle{border:1px solid var(--rand);border-radius:8px;padding:8px;margin:6px 0;background:#faf9f4}
+.rum{font:14px monospace;background:#fafafa;border:1px solid var(--rand);border-radius:8px;padding:8px;word-break:break-all}
+.status{display:inline-block;padding:2px 10px;border-radius:12px;font-size:13px;background:#e8f2ec;color:var(--gron)}
+/* bord */
+.filt{background:var(--filt);color:#fff;border-radius:14px;padding:12px;display:grid;grid-template-columns:1fr minmax(120px,1.1fr) 1fr;gap:8px;text-align:center}
+.filt .s{background:rgba(0,0,0,.18);border-radius:8px;padding:6px;font-size:14px;min-height:64px}
+.filt .s b{display:block;font-size:12px;opacity:.85}.filt .dig{background:#fff;color:#1c1c1c}.filt .dig .r,.filt .r{color:#ff9aa0}.filt .dig .r{color:var(--roed)}
+.filt .N{grid-column:2}.filt .W{grid-column:1;grid-row:2}.filt .O{grid-column:3;grid-row:2}.filt .S{grid-column:2;grid-row:3}
+.mid{grid-column:2;grid-row:2;display:grid;place-items:center;font-size:13px}
+.zone{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:middle;border:1px solid #fff}
+.rod{background:#c4161c}.hvid{background:#fff}
+.bagved{letter-spacing:1px;opacity:.7}
+table{border-collapse:collapse;width:100%;max-width:440px}th,td{border:1px solid var(--rand);padding:6px;text-align:center}th{background:#f0ede2;font-size:13px}
+.kasse{display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));gap:4px;max-width:420px}
+.kasse button{min-height:44px;padding:2px}.kasse .pas{background:#2e9e5b;color:#fff;border-color:#2e9e5b}.kasse .dobl{background:var(--roed);color:#fff;border-color:var(--roed)}.kasse .rd{background:var(--blaa);color:#fff;border-color:var(--blaa)}
+.kasse button.valgt{outline:3px solid var(--guld)}
+.opg{border-left:4px solid var(--guld);background:#fffaf0;padding:6px 10px;border-radius:0 8px 8px 0;font-size:14px}
+.ok{color:var(--gron)}.af{color:var(--roed)}
+@media(max-width:420px){.filt{padding:8px}.filt .s{font-size:12.5px;padding:4px}}
+</style></head><body><main>
+<p class="note">Konventionstræner › Mine konventioner › Meldebordet</p>
+<h1>Meldebordet</h1>
+<div class="mock">Mock-up v2: alle hænder og tal er eksempler. Klik mellem de fire skærme. I den rigtige side kører bordet live mellem to browsere; her er alt i én fane.</div>
+<div class="tab" id="tabs"><button class="on" data-v="lobby">1 · Design opgaven</button><button data-v="rum">2 · Rummet</button><button data-v="bord">3 · Bordet</button><button data-v="gennem">4 · Gennemgang</button></div>
+
+<section id="lobby"><h2>Design opgaven (den ene makker)</h2>
+<div class="row"><label>Dit navn <input value="Frank" size="10"></label>
+<label>Spiltilstand <select><option>Makkerpar (Syd + Nord, Øst/Vest passer)</option><option disabled>Fuldt bord, fire spillere (kommer i v2)</option><option>Øv alene (begge pladser)</option></select></label></div>
+<div class="rolle"><b>Du designer, og du sidder Syd.</b> <span class="note">Du spiller med og kender ikke hænderne: de trækkes tilfældigt inden for rammerne nedenfor, og du ser kun din egen hånd, som makker. Makker kender hverken rammer eller mål. Hold rammerne brede.</span>
+<div class="row">Målet, I skal melde jer frem til:
+<select><option>4♠</option><option>3NT</option><option>4♥</option><option>6♠ (lilleslem)</option><option>Pas (delkontrakt, ingen udgang)</option><option>Intet mål (fri)</option></select>
+<span class="note">vises for makker efter meldingerne</span></div>
+<div class="row"><b>Syd</b> ♠<input class="n"> <span class="r">♥</span><input class="n"> <span class="r">♦</span><input class="n"> ♣<input class="n"> hp <input class="h" value="10"> – <input class="h" value="14"></div>
+<div class="row"><b>Nord</b> ♠<input class="n" value="3+"> <span class="r">♥</span><input class="n"> <span class="r">♦</span><input class="n"> ♣<input class="n"> hp <input class="h" value="14"> – <input class="h" value="16"> <span class="note">blank = vilkårligt</span></div>
+<div class="row">Øst og Vest: tilfældige kort, og de passer. <span class="note">Samme felter som "Regel med felter" i Mine konventioner.</span></div>
+<div class="row">Giver <select><option>Nord</option><option>Øst</option><option>Syd</option><option>Vest</option></select>
+Zone <select><option>Ingen</option><option>NS</option><option>ØV</option><option>Alle</option></select>
+<button>Træk hænder</button><span class="note">4 hænder fundet efter 1.340 forsøg</span></div></div>
+<div class="row"><button class="pri" id="opret">Opret rum</button></div></section>
+
+<section id="rum" class="hide"><h2>Rummet</h2>
+<p class="status">Venter på makker …</p>
+<div class="rum">https://www.kontraktbridge.dk/konventionstraener/meldebord/?rum=K7Q4M2X9</div>
+<div class="row"><button class="pri">Kopiér link</button><button>Del…</button><span class="note">Rumkoden har 8 tegn, så fremmede ikke kan gætte den.</span></div>
+<p class="note">Makker åbner linket, skriver sit navn og får Nord. Bliver forbindelsen afbrudt, kan I melde videre med linket på skift (fald tilbage).</p>
+<div class="row"><button id="mak">Vis: makker er kommet</button></div></section>
+
+<section id="bord" class="hide"><h2>Bord 1 · Giver Nord · Zone <span class="zone hvid"></span> ingen</h2>
+<div class="filt">
+<div class="s N"><b>Nord · Karina</b><span class="bagved">▮▮▮▮▮▮▮▮▮▮▮▮▮</span></div>
+<div class="s W"><b>Vest</b>Pas (auto)</div><div class="mid">Bord 1<br>Mål: <b>4♠</b><br><span style="opacity:.8">(kun for dig)</span></div><div class="s O"><b>Øst</b>Pas (auto)</div>
+<div class="s S dig"><b>Syd · Frank (dig)</b>♠ K 8 5 3 2<br><span class="r">♥ A 7 4</span> <span class="r">♦ 9 6</span><br>♣ J 5 2<br><span class="note">11 hp · 5-3-2-3</span></div></div>
+<div class="row" style="align-items:flex-start;gap:20px">
+<div><h2>Meldeforløb</h2><table id="forloeb"><tr><th>Nord</th><th>Øst</th><th>Syd</th><th>Vest</th></tr><tr><td>1NT</td><td>Pas</td><td><b>?</b></td><td></td></tr></table>
+<p class="note">Alert-forklaringer ses kun af modstanderne under meldingerne og af alle bagefter.</p></div>
+<div><h2>Meldeboks</h2><div class="kasse" id="kasse"></div>
+<div class="row"><button id="alertKnap">Alert</button><input id="alertTekst" class="hide" placeholder="Forklaring, fx Stayman" size="18"></div>
+<div class="row"><button class="pri" id="meldKnap" disabled>Meld</button></div></div></div></section>
+
+<section id="gennem" class="hide"><h2>Gennemgang</h2>
+<div class="opg">Målet var <b>4♠</b>. I endte i <b>2♠</b> (Pas, Pas, Pas). <span class="af">Målet blev ikke nået.</span> Samlet 25 hp og 8 spar: udgang burde være meldt.</div>
+<div class="filt" style="margin-top:10px">
+<div class="s N"><b>Nord · 15 hp · 3-3-3-4</b>♠ A Q 4<br><span class="r">♥ K Q 5 ♦ A 8 3</span><br>♣ K 9 7 4</div>
+<div class="s W"><b>Vest · 8 hp</b>♠ J 9 7 6 <span class="r">♥ 9 8 3 ♦ K 5 2</span> ♣ 10 6 3</div><div class="mid">Bord 1</div><div class="s O"><b>Øst · 6 hp</b>♠ 10 <span class="r">♥ J 10 6 2 ♦ Q J 10 7 4</span> ♣ A 8</div>
+<div class="s S dig"><b>Syd · 11 hp · 5-3-2-3</b>♠ K 8 5 3 2<br><span class="r">♥ A 7 4 ♦ 9 6</span><br>♣ J 5 2</div></div>
+<h2 style="margin-top:12px">Forløb og dit system (Stayman)</h2>
+<table><tr><th>Nord</th><th>Øst</th><th>Syd</th><th>Vest</th></tr><tr><td>1NT</td><td>Pas</td><td>2♠<sup>*</sup></td><td>Pas</td></tr><tr><td>Pas</td><td>Pas</td><td></td><td></td></tr></table>
+<p class="note">* Syd: "svag, 5 spar" (Alert)</p>
+<p class="af">≠ Syd 2♠: dit system siger 2♥ (transfer) og så 2♠; 11 hp med 5 spar inviterer til udgang med 2♥, derefter 2♠ i sans-invitten (regel "Invitation med femfarve").</p>
+<p class="ok">✓ Nord 1NT stemmer med systemet. I bruger samme system (fingeraftryk 3f9a).</p>
+<div class="row"><button class="pri">Næste spil</button><button>Kopiér meldeforløb</button><button>Eksportér PBN</button><button>Skift designer</button></div></section>
+</main>
+<script>
+const sy=t=>t.replace(/[♥♦]/g,m=>`<span class="r">${m}</span>`);
+const vis=v=>{['lobby','rum','bord','gennem'].forEach(i=>document.getElementById(i).classList.toggle('hide',i!==v));document.querySelectorAll('#tabs [data-v]').forEach(x=>x.className=x.dataset.v===v?'on':'')};
+document.querySelectorAll('#tabs [data-v]').forEach(x=>x.onclick=()=>vis(x.dataset.v));
+document.getElementById('opret').onclick=()=>vis('rum');
+document.getElementById('mak').onclick=()=>{document.querySelector('.status').textContent='Karina (Nord) er med';vis('bord')};
+const k=document.getElementById('kasse');let valgt=null;const mk=document.getElementById('meldKnap');
+const NT=['♣','♦','♥','♠','NT'];
+for(let n=1;n<=7;n++)NT.forEach(f=>{const b=document.createElement('button');b.innerHTML=sy(n+f);b.disabled=n<1||(n===1&&true);b.onclick=()=>{[...k.children].forEach(x=>x.classList.remove('valgt'));b.classList.add('valgt');valgt=n+f;mk.disabled=false};k.append(b)});
+[['Pas','pas'],['Dobl','dobl'],['RD','rd']].forEach(([t,c],i)=>{const b=document.createElement('button');b.textContent=t;b.className=c;b.disabled=i>0;b.onclick=()=>{[...k.children].forEach(x=>x.classList.remove('valgt'));b.classList.add('valgt');valgt=t;mk.disabled=false};k.append(b)});
+document.getElementById('alertKnap').onclick=()=>{const t=document.getElementById('alertTekst');t.classList.toggle('hide')};
+mk.onclick=()=>vis('gennem');
+</script></body></html>
