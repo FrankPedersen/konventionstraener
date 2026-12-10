@@ -16,7 +16,8 @@ Regelmotor til konventioner skrevet i Franks regelformat (YAML-lignende, dansk b
 
 Betingelsessproget: hp, sp, esser, kontroller, spar/hjerter/ruder/kloer (længder), jævn, toppe(farve),
 stop(farve), spild(farve) (konge, dame eller knægt i farven uden es), kontrol(farve) (1 = es/renonce, 2 = konge/singleton, 0 = ingen), trekontrol(farve) (1 = dame x x eller dobbeltton uden
-bedre kontrol), noeglekort(farve) (esser plus konge i farven), trumftoppe(farve) (E, K og D i farven), "farve længere end farve",
+bedre kontrol), noeglekort(farve) (esser plus konge i farven), trumftoppe(farve) (E, K og D i farven),
+noeglekort_ekskl(trumf, farve) (esser uden for farven plus trumfkonge), har_dame(farve), "farve længere end farve",
 situationens `trumf:` og `alfa:` som farvenavne, sammenligninger (>= <= == != > <), og / eller / ikke / enten og
 parenteser. "og" binder stærkere end "eller"; "enten" er et fyldeord foran en parentes.
 
@@ -124,7 +125,7 @@ def parse_yaml(tekst):
 
 # --- Betingelsessproget -----------------------------------------------------------------------------------------
 
-TOKEN = re.compile(r'\s*(>=|<=|==|!=|>|<|=|\(|\)|\d+|[A-Za-zæøåÆØÅ_]+)')
+TOKEN = re.compile(r'\s*(>=|<=|==|!=|>|<|=|\(|\)|,|\d+|[A-Za-zæøåÆØÅ_]+)')
 SAMMENLIGN = {'>=': lambda a, b: a >= b, '<=': lambda a, b: a <= b, '==': lambda a, b: a == b, '=': lambda a, b: a == b,
               '!=': lambda a, b: a != b, '>': lambda a, b: a > b, '<': lambda a, b: a < b}
 
@@ -161,6 +162,13 @@ class Haand:
     def noeglekort(self, trumf):
         """Antal esser (0–4) plus 1, hvis hånden har konge i trumffarven: trumf K tæller som det 5. es."""
         return self.esser + (1 if 13 in self.hand[trumf] else 0)
+
+    def noeglekort_ekskl(self, trumf, ekskl):
+        """Exclusion Blackwood: esser i de tre farver uden for `ekskl` plus 1 for konge i trumffarven (0-4)."""
+        return sum(1 for f in SUITS if f != ekskl and 14 in self.hand[f]) + (1 if 13 in self.hand[trumf] else 0)
+
+    def har_dame(self, s):
+        return 12 in self.hand[s]
 
     def trumftoppe(self, trumf):
         """Antal af E, K og D i trumffarven (0–3)."""
@@ -281,6 +289,18 @@ class _Parser:
             if tok == 'spild':
                 return lambda h: h.spild(s)
             return self.sammenlign(lambda h: h.toppe(s))
+        if tok == 'har_dame':
+            self.tag('(')
+            s = self.farve(self.tag())
+            self.tag(')')
+            return lambda h: h.har_dame(s)
+        if tok == 'noeglekort_ekskl':
+            self.tag('(')
+            t = self.farve(self.tag())
+            self.tag(',')
+            e = self.farve(self.tag())
+            self.tag(')')
+            return self.sammenlign(lambda h: h.noeglekort_ekskl(t, e))
         if tok in ('kontrol', 'trekontrol', 'noeglekort', 'trumftoppe'):
             self.tag('(')
             s = self.farve(self.tag())

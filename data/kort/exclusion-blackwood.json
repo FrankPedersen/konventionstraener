@@ -1,0 +1,544 @@
+{
+ "skabelon": "konvention/2",
+ "type": "melding",
+ "id": "exclusion-blackwood",
+ "navn": "Exclusion Blackwood",
+ "undertitel": "Voidwood: nøglekortsspørgsmål, der ser bort fra esset i spørgerens renoncefarve",
+ "kilde": "Specifikation af Exclusion Blackwood, rettet efter gennemgang 10. december 2026",
+ "kategori": "slem",
+ "noegle": "gul",
+ "alert": "Exclusion Blackwood: renonce, nøglekort uden den farves es",
+ "formaal": "Spørge om nøglekort med en renonce, uden at makker tæller et es, der ikke er noget værd.",
+ "forveksles": [
+  "RKCB 1430",
+  "Splinter"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Dig",
+    "1♥"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Makker",
+    "3♥"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Efter en invit i trumf springer åbner til en ny farve over udgang. Springet viser renonce i farven.",
+  "gaelderFor": "1♥ – 3♥: 4♠, 5♣, 5♦ og 1♠ – 3♠: 5♣, 5♦, 5♥ i uforstyrret meldeforløb"
+ },
+ "kortfortalt": "Åbner viser renonce og spørger om nøglekort uden esset i den farve (3 esser og trumfkonge). Makker svarer i trin over meldingen (0314).",
+ "meldinger": [
+  {
+   "gruppe": "Spørgemeldingen (16–19 hp, 5+ trumf, renonce, mindst 2 egne nøglekort, kontrol i begge andre sidefarver)"
+  },
+  {
+   "bud": "4♠ over 1♥",
+   "noegle": "gul",
+   "viser": "Renonce i spar (3♠ er cuebid, så 4♠ er ledig)",
+   "styrke": "16–19 hp"
+  },
+  {
+   "bud": "5♣ / 5♦",
+   "noegle": "gul",
+   "viser": "Renonce i klør eller ruder",
+   "styrke": "16–19 hp"
+  },
+  {
+   "bud": "5♥ over 1♠",
+   "noegle": "gul",
+   "viser": "Renonce i hjerter",
+   "styrke": "16–19 hp"
+  },
+  {
+   "gruppe": "Svar (10–12 hp, 4+ trumf), trin over spørgemeldingen"
+  },
+  {
+   "bud": "1. trin",
+   "noegle": "gul",
+   "viser": "0 eller 3 nøglekort"
+  },
+  {
+   "bud": "2. trin",
+   "noegle": "gul",
+   "viser": "1 eller 4 nøglekort"
+  },
+  {
+   "bud": "3. trin",
+   "noegle": "gul",
+   "viser": "2 nøglekort uden trumfdame"
+  },
+  {
+   "bud": "4. trin",
+   "noegle": "gul",
+   "viser": "2 nøglekort med trumfdame"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "1♥ – 3♥ – 4♠: spar-renonce",
+   "auction": [
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "4♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "4NT",
+     "noegle": "gul",
+     "viser": "1. trin: 0 eller 3 nøglekort"
+    },
+    {
+     "bud": "5♣",
+     "noegle": "gul",
+     "viser": "2. trin: 1 eller 4 nøglekort"
+    },
+    {
+     "bud": "5♦",
+     "noegle": "gul",
+     "viser": "3. trin: 2 nøglekort uden trumfdame"
+    },
+    {
+     "bud": "5♥",
+     "noegle": "gul",
+     "viser": "4. trin: 2 nøglekort med trumfdame"
+    }
+   ]
+  },
+  {
+   "titel": "1♥ – 3♥ – 5♦: ruder-renonce",
+   "auction": [
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "5♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "5♥",
+     "noegle": "gul",
+     "viser": "1. trin: 0 eller 3 nøglekort"
+    },
+    {
+     "bud": "5♠",
+     "noegle": "gul",
+     "viser": "2. trin: 1 eller 4 nøglekort"
+    },
+    {
+     "bud": "5NT",
+     "noegle": "gul",
+     "viser": "3. trin: 2 nøglekort uden trumfdame"
+    },
+    {
+     "bud": "6♣",
+     "noegle": "gul",
+     "viser": "4. trin: 2 nøglekort med trumfdame"
+    }
+   ],
+   "note": "5♥ er her 0 eller 3 og kan passes."
+  }
+ ],
+ "indmelding": [],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [],
+    "H": [
+     14,
+     12,
+     11,
+     10,
+     8,
+     7,
+     3,
+     2
+    ],
+    "D": [],
+    "C": [
+     14,
+     13,
+     12,
+     10,
+     8
+    ]
+   },
+   "svar": "4♠",
+   "forklaring": "16 hp og fordelingen 0-8-0-5: 4♠. Meldingen viser: Exclusion Blackwood: renonce i spar og spørgsmål om nøglekort uden esset i spar (3 esser og trumfkonge)."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     9,
+     8,
+     5,
+     4,
+     2
+    ],
+    "H": [],
+    "D": [
+     14,
+     7,
+     6
+    ],
+    "C": [
+     14,
+     11,
+     5
+    ]
+   },
+   "svar": "5♥",
+   "forklaring": "16 hp og fordelingen 7-0-3-3: 5♥. Meldingen viser: Exclusion Blackwood: renonce i hjerter og spørgsmål om nøglekort uden esset i hjerter (3 esser og trumfkonge)."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "4♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     11,
+     8,
+     7,
+     5,
+     3
+    ],
+    "D": [
+     9,
+     8,
+     7,
+     6,
+     3
+    ],
+    "C": [
+     14
+    ]
+   },
+   "svar": "4NT",
+   "forklaring": "12 hp, fordelingen 0-7-5-1 og 3 nøglekort uden for renoncefarven: 4NT. Meldingen viser: 1. trin: 0 eller 3 nøglekort (uden esset i spar)."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "5♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     12,
+     10,
+     7,
+     6,
+     5,
+     3
+    ],
+    "H": [
+     14,
+     10,
+     3,
+     2
+    ],
+    "D": [],
+    "C": [
+     9,
+     3
+    ]
+   },
+   "svar": "5♠",
+   "forklaring": "10 hp, fordelingen 7-4-0-2 og 2 nøglekort uden for renoncefarven: 5♠. Meldingen viser: 3. trin: 2 nøglekort uden trumfdame (uden esset i klør)."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "5♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     12,
+     9,
+     8,
+     6,
+     5
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     9,
+     5
+    ],
+    "C": [
+     8,
+     7,
+     5,
+     4
+    ]
+   },
+   "svar": "6♣",
+   "forklaring": "10 hp, fordelingen 6-1-2-4 og 2 nøglekort uden for renoncefarven: 6♣. Meldingen viser: 4. trin: 2 nøglekort med trumfdame (uden esset i ruder)."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "5♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     11,
+     10,
+     9,
+     7,
+     5,
+     4
+    ],
+    "H": [],
+    "D": [
+     13,
+     12,
+     11,
+     10,
+     5,
+     3
+    ],
+    "C": []
+   },
+   "svar": "5NT",
+   "forklaring": "10 hp, fordelingen 7-0-6-0 og 1 nøglekort uden for renoncefarven: 5NT. Meldingen viser: 2. trin: 1 eller 4 nøglekort (uden esset i hjerter)."
+  }
+ ],
+ "faldgruber": [
+  "Esset i spørgerens renoncefarve tælles ikke; kongen i trumf tæller som et nøglekort.",
+  "Svar i trumffarven er et trin og ikke et stop; spørgeren kan passe eller melde slem.",
+  "Efter 1♥ – 3♥ er 3♠ cuebid, så 4♠ er et spring og viser spar-renonce.",
+  "Spørgeren skal kunne tåle det laveste svar (0 nøglekort); ellers cuebides i stedet.",
+  "Med en doubleton eller singleton bruges almindelig RKCB eller cuebid, ikke Exclusion."
+ ],
+ "aabne": [
+  "Nogle spiller svarene som 1430; her bruges 0314, så det laveste svar ligger lavest muligt.",
+  "Damespørgsmål og kongespørgsmål efter svaret er ikke med i træneren."
+ ],
+ "relaterede": [
+  "Cuebids",
+  "RKC 1430",
+  "Splinter"
+ ],
+ "traener": {
+  "url": "traener.html?k=exclusion-blackwood",
+  "pool": "pools/exclusion-blackwood.json"
+ }
+}
