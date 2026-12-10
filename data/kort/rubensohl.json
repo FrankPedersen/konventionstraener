@@ -1,0 +1,705 @@
+{
+ "skabelon": "konvention/2",
+ "type": "melding",
+ "id": "rubensohl",
+ "navn": "Rubensohl",
+ "undertitel": "Transfer Lebensohl efter makkers 1NT og indmeldingen 2♥ eller 2♠",
+ "kilde": "Specifikation af Rubensohl med rettelserne efter gennemgang 10. december 2026",
+ "kategori": "konkurrence",
+ "noegle": "gul",
+ "alert": "Rubensohl: transfers fra 2NT og op",
+ "formaal": "Vise egen farve og styrke efter modstanderens indmelding og lade 1NT-hånden spille kontrakten.",
+ "forveksles": [
+  "Lebensohl",
+  "Rubinsohl i andre udgaver"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Makker",
+    "1NT"
+   ],
+   [
+    "Modstander",
+    "2♠"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Makker har åbnet 1NT (15–17 hp), og modstanderen har meldt 2♠ eller 2♥ naturligt ind.",
+  "gaelderFor": "Naturlige indmeldinger 2♥ og 2♠ over 1NT"
+ },
+ "kortfortalt": "Fra 2NT og op er hver melding en transfer til næste farve; transfer til modstanderens farve er Stayman. At 2NT og 3♣ også bruges med invit (8–9 hp), afhænger af parrets aftale; nogle dobler med invit.",
+ "meldinger": [
+  {
+   "gruppe": "Svarer efter 2♠"
+  },
+  {
+   "bud": "Pas",
+   "noegle": "gra",
+   "viser": "Svag hånd uden 5+ hjerter og uden 6-farve i minor",
+   "styrke": "0–7 hp"
+  },
+  {
+   "bud": "X",
+   "noegle": "gul",
+   "viser": "Negativ dobling; også udgangskrav uden hold, uden 4+ hjerter og uden 5-farve",
+   "styrke": "8+ hp"
+  },
+  {
+   "bud": "2NT",
+   "noegle": "gul",
+   "viser": "Transfer til klør: svag med 6+, invit eller udgangskrav med 5+ (aftaleafhængigt)",
+   "styrke": "0–15 hp"
+  },
+  {
+   "bud": "3♣",
+   "noegle": "gul",
+   "viser": "Transfer til ruder: svag med 6+, invit eller udgangskrav med 5+ (aftaleafhængigt)",
+   "styrke": "0–15 hp"
+  },
+  {
+   "bud": "3♦",
+   "noegle": "gul",
+   "viser": "Transfer til hjerter: 5+ hjerter; en svag hånd passer 3♥",
+   "styrke": "0–15 hp"
+  },
+  {
+   "bud": "3♥",
+   "noegle": "gul",
+   "viser": "Stayman: 4 hjerter uden sparhold",
+   "styrke": "10–15 hp",
+   "krav": "Udgang"
+  },
+  {
+   "bud": "3♠",
+   "noegle": "gul",
+   "viser": "4 hjerter og sparhold",
+   "styrke": "10–15 hp",
+   "krav": "Udgang"
+  },
+  {
+   "bud": "3NT",
+   "noegle": "brun",
+   "viser": "Sparhold og højst 3 hjerter",
+   "styrke": "10–15 hp"
+  },
+  {
+   "gruppe": "Svarer efter 2♥"
+  },
+  {
+   "bud": "Pas",
+   "noegle": "gra",
+   "viser": "Svag hånd uden 5+ spar og uden 6-farve i minor",
+   "styrke": "0–7 hp"
+  },
+  {
+   "bud": "X",
+   "noegle": "gul",
+   "viser": "Negativ dobling; også udgangskrav uden hold, uden 4+ spar og uden 5-farve",
+   "styrke": "8+ hp"
+  },
+  {
+   "bud": "2♠",
+   "noegle": "gron",
+   "viser": "Naturligt og svagt med 5+ spar",
+   "styrke": "0–7 hp"
+  },
+  {
+   "bud": "2NT",
+   "noegle": "gul",
+   "viser": "Transfer til klør, som efter 2♠",
+   "styrke": "0–15 hp"
+  },
+  {
+   "bud": "3♣",
+   "noegle": "gul",
+   "viser": "Transfer til ruder, som efter 2♠",
+   "styrke": "0–15 hp"
+  },
+  {
+   "bud": "3♦",
+   "noegle": "gul",
+   "viser": "Stayman: 4 spar uden hjerterhold",
+   "styrke": "10–15 hp",
+   "krav": "Udgang"
+  },
+  {
+   "bud": "3♥",
+   "noegle": "gul",
+   "viser": "Transfer til spar: 5+ spar",
+   "styrke": "8–15 hp"
+  },
+  {
+   "bud": "3♠",
+   "noegle": "gul",
+   "viser": "4 spar og hjerterhold",
+   "styrke": "10–15 hp",
+   "krav": "Udgang"
+  },
+  {
+   "bud": "3NT",
+   "noegle": "brun",
+   "viser": "Hjerterhold og højst 3 spar",
+   "styrke": "10–15 hp"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Åbner efter en minortransfer (2NT eller 3♣)",
+   "auction": [
+    [
+     "Dig",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "2♠"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "3♣ / 3♦",
+     "noegle": "gul",
+     "viser": "Fuldfører transferen"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "viser": "3+ kort i minoren og hold i modstanderens farve; tager en invit imod",
+     "styrke": "17 hp"
+    }
+   ]
+  },
+  {
+   "titel": "Åbner efter transfer til den anden major",
+   "auction": [
+    [
+     "Dig",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "2♠"
+    ],
+    [
+     "Makker",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "3♥ / 3♠",
+     "noegle": "gul",
+     "viser": "Fuldfører transferen"
+    },
+    {
+     "bud": "4♥ / 4♠",
+     "noegle": "gron",
+     "viser": "4+ støtte",
+     "styrke": "17 hp"
+    }
+   ]
+  },
+  {
+   "titel": "Åbner efter Stayman uden hold (3♥ over 2♠, 3♦ over 2♥)",
+   "auction": [
+    [
+     "Dig",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "2♠"
+    ],
+    [
+     "Makker",
+     "3♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "4♥ / 4♠",
+     "noegle": "gron",
+     "viser": "4-farve i den anden major"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "viser": "Ingen 4-farve, men hold"
+    },
+    {
+     "bud": "4♣",
+     "noegle": "gron",
+     "viser": "Ingen 4-farve, intet hold, 4+ klør"
+    },
+    {
+     "bud": "4♦",
+     "noegle": "gron",
+     "viser": "Ingen 4-farve, intet hold, færre end 4 klør"
+    }
+   ]
+  },
+  {
+   "titel": "Åbner efter 3♠ (4 i den anden major med hold)",
+   "auction": [
+    [
+     "Dig",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "2♠"
+    ],
+    [
+     "Makker",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "4♥ / 4♠",
+     "noegle": "gron",
+     "viser": "4-farve i den anden major"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "viser": "Ingen 4-farve"
+    }
+   ]
+  },
+  {
+   "titel": "Svarer efter fuldført minortransfer",
+   "auction": [
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "2♠"
+    ],
+    [
+     "Dig",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Pas",
+     "noegle": "gra",
+     "viser": "Svag eller invit",
+     "styrke": "0–9 hp"
+    },
+    {
+     "bud": "3♠ / 3♥",
+     "noegle": "bla",
+     "viser": "Modstanderens farve: udgangskrav uden hold, spørger om hold",
+     "styrke": "10–15 hp"
+    }
+   ],
+   "note": "Efter spørgsmålet melder åbner 3NT med hold og ellers 4 i minoren; trinnet trænes ikke."
+  },
+  {
+   "titel": "Svarer efter fuldført majortransfer",
+   "auction": [
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "2♠"
+    ],
+    [
+     "Dig",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Pas",
+     "noegle": "gra",
+     "viser": "Svag eller invit",
+     "styrke": "0–9 hp"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "viser": "5-farve og hold; åbner vælger",
+     "styrke": "10–15 hp"
+    },
+    {
+     "bud": "4♥ / 4♠",
+     "noegle": "gron",
+     "viser": "6-farve eller intet hold",
+     "styrke": "10–15 hp"
+    }
+   ]
+  }
+ ],
+ "indmelding": [],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "2♠"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12,
+     7,
+     2
+    ],
+    "H": [
+     10,
+     9,
+     8,
+     7,
+     4,
+     3
+    ],
+    "D": [
+     12,
+     6,
+     3
+    ],
+    "C": [
+     3
+    ]
+   },
+   "svar": "3♦",
+   "forklaring": "4 hp og fordelingen 3-6-3-1: 3♦. Meldingen viser: Transfer til hjerter: svag hånd med 5+ hjerter, som passer 3♥."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "2♠"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12,
+     3
+    ],
+    "H": [
+     14,
+     9,
+     4,
+     2
+    ],
+    "D": [
+     14
+    ],
+    "C": [
+     9,
+     8,
+     7,
+     6,
+     5,
+     4
+    ]
+   },
+   "svar": "3♥",
+   "forklaring": "10 hp og fordelingen 2-4-1-6: 3♥. Meldingen viser: Stayman: udgangskrav med 4 hjerter uden hold i spar."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "2♠"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11,
+     5,
+     3,
+     2
+    ],
+    "H": [],
+    "D": [
+     14,
+     6,
+     2
+    ],
+    "C": [
+     13,
+     11,
+     10,
+     9,
+     4,
+     3
+    ]
+   },
+   "svar": "2NT",
+   "forklaring": "9 hp og fordelingen 4-0-3-6: 2NT. Meldingen viser: Transfer til klør: invit (8–9 hp) med 5+ klør. Her er facit, at 2NT og 3♣ kan være svag, invit (8–9 hp) eller udgangskrav. Det afhænger af parrets aftale; nogle dobler med invit."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "2♥"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     10,
+     6,
+     5,
+     4
+    ],
+    "H": [
+     14,
+     10,
+     7,
+     2
+    ],
+    "D": [
+     10,
+     5
+    ],
+    "C": [
+     8
+    ]
+   },
+   "svar": "3♥",
+   "forklaring": "11 hp og fordelingen 6-4-2-1: 3♥. Meldingen viser: Transfer til spar: udgangskrav med 5+ spar."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "2♠"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     12,
+     10,
+     9
+    ],
+    "H": [
+     12,
+     11
+    ],
+    "D": [
+     14,
+     12,
+     11,
+     7
+    ],
+    "C": [
+     12,
+     10,
+     4
+    ]
+   },
+   "svar": "3NT",
+   "forklaring": "17 hp og fordelingen 4-2-4-3: 3NT. Meldingen viser: 17 hp, 3+ klør og hold i spar: tager en invit imod. Her er facit, at 2NT og 3♣ kan være svag, invit (8–9 hp) eller udgangskrav. Det afhænger af parrets aftale; nogle dobler med invit."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "2♠"
+    ],
+    [
+     "Dig",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     11
+    ],
+    "H": [
+     11,
+     9,
+     8,
+     4,
+     3
+    ],
+    "D": [
+     9,
+     7,
+     5
+    ],
+    "C": [
+     14,
+     6,
+     3
+    ]
+   },
+   "svar": "3NT",
+   "forklaring": "10 hp og fordelingen 2-5-3-3: 3NT. Meldingen viser: 5-farve i hjerter og hold i spar: åbner vælger udgangen."
+  }
+ ],
+ "faldgruber": [
+  "Over 2♠ er 2♥ utilstrækkeligt: en svag hånd med hjerter går via 3♦.",
+  "En transfer til modstanderens farve er Stayman og viser ikke farven.",
+  "Åbner skal ikke springe til udgang på 16 hp; svarer kan være helt svag.",
+  "At 2NT og 3♣ også bruges med invit (8–9 hp), afhænger af parrets aftale; nogle dobler med invit."
+ ],
+ "aabne": [
+  "Minortransfer med invit: aftaleafhængigt. Her bruges 2NT og 3♣ også med invit, og åbner tager imod med 3NT; andre dobler.",
+  "Andre lader 3♠ være transfer til 3NT uden hold og uden 4-farve i major.",
+  "Hold: her viser den direkte 3♠ hold, og transfer til modstanderens farve benægter hold. Andre aftaler det omvendt.",
+  "Doblinger og kunstige indmeldinger over 1NT samt 2♦ er ikke med; heller ikke hænder med 16+ hp."
+ ],
+ "relaterede": [
+  "Lebensohl",
+  "Stayman",
+  "Jacoby Transfer"
+ ],
+ "traener": {
+  "url": "traener.html?k=rubensohl",
+  "pool": "pools/rubensohl.json"
+ }
+}

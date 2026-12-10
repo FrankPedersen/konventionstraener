@@ -1,0 +1,421 @@
+Rubensohl
+beskrivelse: Transfers fra 2NT og op efter makkers 1NT og modstandernes naturlige indmelding på 2-trinnet.
+
+# Bygget af Franks specifikation "Rubensohl" med de rettelser, han godkendte 10. december 2026 (docs/specs/SPEC-rubensohl.md):
+#  - 2♥ over 2♠ er utilstrækkeligt, så svag hånd med 5+ hjerter går via 3♦;
+#  - efter 2♥ er 3♥ transfer til spar, og 3♠ er 4 spar med hjerterhold;
+#  - svage minorhænder kræver 6-farve; invit med 5+ minor går via 2NT/3♣;
+#  - udgangskrav uden hold, uden 4-farve i den anden major og uden 5-farve dobler;
+#  - åbner springer i major med 17 hp og 4-støtte og melder 3NT efter en minortransfer med 17 hp, 3+ støtte og hold.
+
+situationer:
+
+  - id: svar_sp
+    forloeb: "1NT - 2♠ - ?"
+    uden_for:
+      - "hp >= 16"
+      - "spar >= 5"
+    regler:
+      - melding: "3♦"
+        betingelse: "hp >= 10 og hjerter >= 5"
+        naeste: "aab_sp_maj"
+        viser: "Transfer til hjerter: udgangskrav med 5+ hjerter"
+        viser_en: "Transfer to hearts: game forcing with 5+ hearts"
+      - melding: "3♠"
+        betingelse: "hp >= 10 og hjerter == 4 og stop(spar)"
+        naeste: "aab_sp_3sp"
+        viser: "Udgangskrav med 4 hjerter og hold i spar"
+        viser_en: "Game forcing with four hearts and a stopper in spades"
+      - melding: "3♥"
+        betingelse: "hp >= 10 og hjerter == 4"
+        naeste: "aab_sp_stay"
+        viser: "Stayman: udgangskrav med 4 hjerter uden hold i spar"
+        viser_en: "Stayman: game forcing with four hearts and no stopper in spades"
+      - melding: "3NT"
+        betingelse: "hp >= 10 og stop(spar)"
+        viser: "Udgang med hold i spar og højst 3 hjerter"
+        viser_en: "Game with a stopper in spades and at most three hearts"
+      - melding: "3♣"
+        betingelse: "hp >= 10 og ruder >= 5 og ikke kloer længere end ruder"
+        naeste: "aab_sp_3kl"
+        viser: "Transfer til ruder: udgangskrav med 5+ ruder uden hold"
+        viser_en: "Transfer to diamonds: game forcing with 5+ diamonds and no stopper"
+      - melding: "2NT"
+        betingelse: "hp >= 10 og kloer >= 5"
+        naeste: "aab_sp_2nt"
+        viser: "Transfer til klør: udgangskrav med 5+ klør uden hold"
+        viser_en: "Transfer to clubs: game forcing with 5+ clubs and no stopper"
+      - melding: "Dobl"
+        betingelse: "hp >= 10"
+        viser: "Udgangskrav uden hold, uden 4-farve i den anden major og uden 5-farve"
+        viser_en: "Game values with no stopper, no four-card other major and no five-card suit"
+      - melding: "3♦"
+        betingelse: "hp >= 8 og hjerter >= 5"
+        naeste: "aab_sp_maj"
+        viser: "Transfer til hjerter: invit (8–9 hp) med 5+ hjerter"
+        viser_en: "Transfer to hearts: invitational (8–9 HCP) with 5+ hearts"
+      - melding: "3♣"
+        betingelse: "hp >= 8 og ruder >= 5 og ikke kloer længere end ruder"
+        naeste: "aab_sp_3kl"
+        viser: "Transfer til ruder: invit (8–9 hp) med 5+ ruder"
+        viser_en: "Transfer to diamonds: invitational (8–9 HCP) with 5+ diamonds"
+      - melding: "2NT"
+        betingelse: "hp >= 8 og kloer >= 5"
+        naeste: "aab_sp_2nt"
+        viser: "Transfer til klør: invit (8–9 hp) med 5+ klør"
+        viser_en: "Transfer to clubs: invitational (8–9 HCP) with 5+ clubs"
+      - melding: "Dobl"
+        betingelse: "hp >= 8"
+        viser: "Negativ dobling: invit (8–9 hp), typisk med 4-farve i den anden major"
+        viser_en: "Negative double: invitational (8–9 HCP), typically with four cards in the other major"
+      - melding: "3♦"
+        betingelse: "hp <= 7 og hjerter >= 5"
+        naeste: "aab_sp_maj"
+        viser: "Transfer til hjerter: svag hånd med 5+ hjerter, som passer 3♥"
+        viser_en: "Transfer to hearts: a weak hand with 5+ hearts, passing 3♥"
+      - melding: "3♣"
+        betingelse: "hp <= 7 og ruder >= 6 og ikke kloer længere end ruder"
+        naeste: "aab_sp_3kl"
+        viser: "Transfer til ruder: svag hånd med 6+ ruder, som passer 3♦"
+        viser_en: "Transfer to diamonds: a weak hand with 6+ diamonds, passing 3♦"
+      - melding: "2NT"
+        betingelse: "hp <= 7 og kloer >= 6"
+        naeste: "aab_sp_2nt"
+        viser: "Transfer til klør: svag hånd med 6+ klør, som passer 3♣"
+        viser_en: "Transfer to clubs: a weak hand with 6+ clubs, passing 3♣"
+      - melding: "Pas"
+        betingelse: "hp <= 7"
+        viser: "Svag hånd uden en farve at vise"
+        viser_en: "A weak hand with no suit to show"
+
+
+  - id: aab_sp_2nt
+    forloeb: "1NT - 2♠ - 2NT - Pas - ?"
+    forudsaetning: "hp >= 15 og hp <= 17 og jævn"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 17 og kloer >= 3 og stop(spar)"
+        viser: "17 hp, 3+ klør og hold i spar: tager en invit imod"
+        viser_en: "17 HCP, 3+ clubs and a stopper in spades: accepts an invitation"
+      - melding: "3♣"
+        betingelse: "hp >= 15"
+        naeste: "sv2_sp_2nt"
+        viser: "Fuldfører transferen til klør"
+        viser_en: "Completes the transfer to clubs"
+
+
+  - id: aab_sp_3kl
+    forloeb: "1NT - 2♠ - 3♣ - Pas - ?"
+    forudsaetning: "hp >= 15 og hp <= 17 og jævn"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 17 og ruder >= 3 og stop(spar)"
+        viser: "17 hp, 3+ ruder og hold i spar: tager en invit imod"
+        viser_en: "17 HCP, 3+ diamonds and a stopper in spades: accepts an invitation"
+      - melding: "3♦"
+        betingelse: "hp >= 15"
+        naeste: "sv2_sp_3kl"
+        viser: "Fuldfører transferen til ruder"
+        viser_en: "Completes the transfer to diamonds"
+
+
+  - id: aab_sp_maj
+    forloeb: "1NT - 2♠ - 3♦ - Pas - ?"
+    forudsaetning: "hp >= 15 og hp <= 17 og jævn"
+    regler:
+      - melding: "4♥"
+        betingelse: "hp >= 17 og hjerter >= 4"
+        viser: "17 hp og 4-korts støtte: spring til 4♥"
+        viser_en: "17 HCP and four-card support: jump to 4♥"
+      - melding: "3♥"
+        betingelse: "hp >= 15"
+        naeste: "sv2_sp_maj"
+        viser: "Fuldfører transferen til hjerter"
+        viser_en: "Completes the transfer to hearts"
+
+
+  - id: aab_sp_stay
+    forloeb: "1NT - 2♠ - 3♥ - Pas - ?"
+    forudsaetning: "hp >= 15 og hp <= 17 og jævn"
+    regler:
+      - melding: "4♥"
+        betingelse: "hjerter >= 4"
+        viser: "4-farve i hjerter"
+        viser_en: "Four hearts"
+      - melding: "3NT"
+        betingelse: "stop(spar)"
+        viser: "Ingen 4-farve i hjerter, men hold i spar"
+        viser_en: "No four hearts but a stopper in spades"
+      - melding: "4♣"
+        betingelse: "kloer >= 4"
+        viser: "Ingen 4-farve i hjerter og intet hold; 4+ klør"
+        viser_en: "No four hearts, no stopper; 4+ clubs"
+      - melding: "4♦"
+        betingelse: "hp >= 15"
+        viser: "Ingen 4-farve i hjerter, intet hold og færre end 4 klør"
+        viser_en: "No four hearts, no stopper and fewer than four clubs"
+
+
+  - id: aab_sp_3sp
+    forloeb: "1NT - 2♠ - 3♠ - Pas - ?"
+    forudsaetning: "hp >= 15 og hp <= 17 og jævn"
+    regler:
+      - melding: "4♥"
+        betingelse: "hjerter >= 4"
+        viser: "4-farve i hjerter: udgang i fittet"
+        viser_en: "Four hearts: game in the fit"
+      - melding: "3NT"
+        betingelse: "hp >= 15"
+        viser: "Ingen 4-farve i hjerter"
+        viser_en: "No four hearts"
+
+
+  - id: sv2_sp_2nt
+    forloeb: "1NT - 2♠ - 2NT - Pas - 3♣ - Pas - ?"
+    forudsaetning: "kloer >= 5"
+    regler:
+      - melding: "3♠"
+        betingelse: "hp >= 10"
+        viser: "Udgangskrav uden hold, som spørger om hold i spar"
+        viser_en: "Game forcing with no stopper, asking for a stopper in spades"
+      - melding: "Pas"
+        betingelse: "hp <= 9"
+        viser: "Svag eller invit: slutkontrakten er 3 i klør"
+        viser_en: "Weak or invitational: clubs at the three level is the final contract"
+
+
+  - id: sv2_sp_3kl
+    forloeb: "1NT - 2♠ - 3♣ - Pas - 3♦ - Pas - ?"
+    forudsaetning: "ruder >= 5"
+    regler:
+      - melding: "3♠"
+        betingelse: "hp >= 10"
+        viser: "Udgangskrav uden hold, som spørger om hold i spar"
+        viser_en: "Game forcing with no stopper, asking for a stopper in spades"
+      - melding: "Pas"
+        betingelse: "hp <= 9"
+        viser: "Svag eller invit: slutkontrakten er 3 i ruder"
+        viser_en: "Weak or invitational: diamonds at the three level is the final contract"
+
+
+  - id: sv2_sp_maj
+    forloeb: "1NT - 2♠ - 3♦ - Pas - 3♥ - Pas - ?"
+    forudsaetning: "hjerter >= 5"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 10 og hjerter == 5 og stop(spar)"
+        viser: "5-farve i hjerter og hold i spar: åbner vælger udgangen"
+        viser_en: "Five hearts and a stopper in spades: opener chooses the game"
+      - melding: "4♥"
+        betingelse: "hp >= 10"
+        viser: "Udgang i hjerter: 6-farve eller intet hold"
+        viser_en: "Game in hearts: six cards or no stopper"
+      - melding: "Pas"
+        betingelse: "hp <= 9"
+        viser: "Svag eller invit uden ekstra: pas"
+        viser_en: "Weak or invitational with nothing extra: pass"
+
+
+  - id: svar_hj
+    forloeb: "1NT - 2♥ - ?"
+    uden_for:
+      - "hp >= 16"
+      - "hjerter >= 5"
+    regler:
+      - melding: "3♥"
+        betingelse: "hp >= 10 og spar >= 5"
+        naeste: "aab_hj_maj"
+        viser: "Transfer til spar: udgangskrav med 5+ spar"
+        viser_en: "Transfer to spades: game forcing with 5+ spades"
+      - melding: "3♠"
+        betingelse: "hp >= 10 og spar == 4 og stop(hjerter)"
+        naeste: "aab_hj_3sp"
+        viser: "Udgangskrav med 4 spar og hold i hjerter"
+        viser_en: "Game forcing with four spades and a stopper in hearts"
+      - melding: "3♦"
+        betingelse: "hp >= 10 og spar == 4"
+        naeste: "aab_hj_stay"
+        viser: "Stayman: udgangskrav med 4 spar uden hold i hjerter"
+        viser_en: "Stayman: game forcing with four spades and no stopper in hearts"
+      - melding: "3NT"
+        betingelse: "hp >= 10 og stop(hjerter)"
+        viser: "Udgang med hold i hjerter og højst 3 spar"
+        viser_en: "Game with a stopper in hearts and at most three spades"
+      - melding: "3♣"
+        betingelse: "hp >= 10 og ruder >= 5 og ikke kloer længere end ruder"
+        naeste: "aab_hj_3kl"
+        viser: "Transfer til ruder: udgangskrav med 5+ ruder uden hold"
+        viser_en: "Transfer to diamonds: game forcing with 5+ diamonds and no stopper"
+      - melding: "2NT"
+        betingelse: "hp >= 10 og kloer >= 5"
+        naeste: "aab_hj_2nt"
+        viser: "Transfer til klør: udgangskrav med 5+ klør uden hold"
+        viser_en: "Transfer to clubs: game forcing with 5+ clubs and no stopper"
+      - melding: "Dobl"
+        betingelse: "hp >= 10"
+        viser: "Udgangskrav uden hold, uden 4-farve i den anden major og uden 5-farve"
+        viser_en: "Game values with no stopper, no four-card other major and no five-card suit"
+      - melding: "3♥"
+        betingelse: "hp >= 8 og spar >= 5"
+        naeste: "aab_hj_maj"
+        viser: "Transfer til spar: invit (8–9 hp) med 5+ spar"
+        viser_en: "Transfer to spades: invitational (8–9 HCP) with 5+ spades"
+      - melding: "3♣"
+        betingelse: "hp >= 8 og ruder >= 5 og ikke kloer længere end ruder"
+        naeste: "aab_hj_3kl"
+        viser: "Transfer til ruder: invit (8–9 hp) med 5+ ruder"
+        viser_en: "Transfer to diamonds: invitational (8–9 HCP) with 5+ diamonds"
+      - melding: "2NT"
+        betingelse: "hp >= 8 og kloer >= 5"
+        naeste: "aab_hj_2nt"
+        viser: "Transfer til klør: invit (8–9 hp) med 5+ klør"
+        viser_en: "Transfer to clubs: invitational (8–9 HCP) with 5+ clubs"
+      - melding: "Dobl"
+        betingelse: "hp >= 8"
+        viser: "Negativ dobling: invit (8–9 hp), typisk med 4-farve i den anden major"
+        viser_en: "Negative double: invitational (8–9 HCP), typically with four cards in the other major"
+      - melding: "2♠"
+        betingelse: "hp <= 7 og spar >= 5"
+        viser: "Naturligt og svagt med 5+ spar; til at spille"
+        viser_en: "Natural and weak with 5+ spades; to play"
+      - melding: "3♣"
+        betingelse: "hp <= 7 og ruder >= 6 og ikke kloer længere end ruder"
+        naeste: "aab_hj_3kl"
+        viser: "Transfer til ruder: svag hånd med 6+ ruder, som passer 3♦"
+        viser_en: "Transfer to diamonds: a weak hand with 6+ diamonds, passing 3♦"
+      - melding: "2NT"
+        betingelse: "hp <= 7 og kloer >= 6"
+        naeste: "aab_hj_2nt"
+        viser: "Transfer til klør: svag hånd med 6+ klør, som passer 3♣"
+        viser_en: "Transfer to clubs: a weak hand with 6+ clubs, passing 3♣"
+      - melding: "Pas"
+        betingelse: "hp <= 7"
+        viser: "Svag hånd uden en farve at vise"
+        viser_en: "A weak hand with no suit to show"
+
+
+  - id: aab_hj_2nt
+    forloeb: "1NT - 2♥ - 2NT - Pas - ?"
+    forudsaetning: "hp >= 15 og hp <= 17 og jævn"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 17 og kloer >= 3 og stop(hjerter)"
+        viser: "17 hp, 3+ klør og hold i hjerter: tager en invit imod"
+        viser_en: "17 HCP, 3+ clubs and a stopper in hearts: accepts an invitation"
+      - melding: "3♣"
+        betingelse: "hp >= 15"
+        naeste: "sv2_hj_2nt"
+        viser: "Fuldfører transferen til klør"
+        viser_en: "Completes the transfer to clubs"
+
+
+  - id: aab_hj_3kl
+    forloeb: "1NT - 2♥ - 3♣ - Pas - ?"
+    forudsaetning: "hp >= 15 og hp <= 17 og jævn"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 17 og ruder >= 3 og stop(hjerter)"
+        viser: "17 hp, 3+ ruder og hold i hjerter: tager en invit imod"
+        viser_en: "17 HCP, 3+ diamonds and a stopper in hearts: accepts an invitation"
+      - melding: "3♦"
+        betingelse: "hp >= 15"
+        naeste: "sv2_hj_3kl"
+        viser: "Fuldfører transferen til ruder"
+        viser_en: "Completes the transfer to diamonds"
+
+
+  - id: aab_hj_maj
+    forloeb: "1NT - 2♥ - 3♥ - Pas - ?"
+    forudsaetning: "hp >= 15 og hp <= 17 og jævn"
+    regler:
+      - melding: "4♠"
+        betingelse: "hp >= 17 og spar >= 4"
+        viser: "17 hp og 4-korts støtte: spring til 4♠"
+        viser_en: "17 HCP and four-card support: jump to 4♠"
+      - melding: "3♠"
+        betingelse: "hp >= 15"
+        naeste: "sv2_hj_maj"
+        viser: "Fuldfører transferen til spar"
+        viser_en: "Completes the transfer to spades"
+
+
+  - id: aab_hj_stay
+    forloeb: "1NT - 2♥ - 3♦ - Pas - ?"
+    forudsaetning: "hp >= 15 og hp <= 17 og jævn"
+    regler:
+      - melding: "4♠"
+        betingelse: "spar >= 4"
+        viser: "4-farve i spar"
+        viser_en: "Four spades"
+      - melding: "3NT"
+        betingelse: "stop(hjerter)"
+        viser: "Ingen 4-farve i spar, men hold i hjerter"
+        viser_en: "No four spades but a stopper in hearts"
+      - melding: "4♣"
+        betingelse: "kloer >= 4"
+        viser: "Ingen 4-farve i spar og intet hold; 4+ klør"
+        viser_en: "No four spades, no stopper; 4+ clubs"
+      - melding: "4♦"
+        betingelse: "hp >= 15"
+        viser: "Ingen 4-farve i spar, intet hold og færre end 4 klør"
+        viser_en: "No four spades, no stopper and fewer than four clubs"
+
+
+  - id: aab_hj_3sp
+    forloeb: "1NT - 2♥ - 3♠ - Pas - ?"
+    forudsaetning: "hp >= 15 og hp <= 17 og jævn"
+    regler:
+      - melding: "4♠"
+        betingelse: "spar >= 4"
+        viser: "4-farve i spar: udgang i fittet"
+        viser_en: "Four spades: game in the fit"
+      - melding: "3NT"
+        betingelse: "hp >= 15"
+        viser: "Ingen 4-farve i spar"
+        viser_en: "No four spades"
+
+
+  - id: sv2_hj_2nt
+    forloeb: "1NT - 2♥ - 2NT - Pas - 3♣ - Pas - ?"
+    forudsaetning: "kloer >= 5"
+    regler:
+      - melding: "3♥"
+        betingelse: "hp >= 10"
+        viser: "Udgangskrav uden hold, som spørger om hold i hjerter"
+        viser_en: "Game forcing with no stopper, asking for a stopper in hearts"
+      - melding: "Pas"
+        betingelse: "hp <= 9"
+        viser: "Svag eller invit: slutkontrakten er 3 i klør"
+        viser_en: "Weak or invitational: clubs at the three level is the final contract"
+
+
+  - id: sv2_hj_3kl
+    forloeb: "1NT - 2♥ - 3♣ - Pas - 3♦ - Pas - ?"
+    forudsaetning: "ruder >= 5"
+    regler:
+      - melding: "3♥"
+        betingelse: "hp >= 10"
+        viser: "Udgangskrav uden hold, som spørger om hold i hjerter"
+        viser_en: "Game forcing with no stopper, asking for a stopper in hearts"
+      - melding: "Pas"
+        betingelse: "hp <= 9"
+        viser: "Svag eller invit: slutkontrakten er 3 i ruder"
+        viser_en: "Weak or invitational: diamonds at the three level is the final contract"
+
+
+  - id: sv2_hj_maj
+    forloeb: "1NT - 2♥ - 3♥ - Pas - 3♠ - Pas - ?"
+    forudsaetning: "spar >= 5"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 10 og spar == 5 og stop(hjerter)"
+        viser: "5-farve i spar og hold i hjerter: åbner vælger udgangen"
+        viser_en: "Five spades and a stopper in hearts: opener chooses the game"
+      - melding: "4♠"
+        betingelse: "hp >= 10"
+        viser: "Udgang i spar: 6-farve eller intet hold"
+        viser_en: "Game in spades: six cards or no stopper"
+      - melding: "Pas"
+        betingelse: "hp <= 9"
+        viser: "Svag eller invit uden ekstra: pas"
+        viser_en: "Weak or invitational with nothing extra: pass"
