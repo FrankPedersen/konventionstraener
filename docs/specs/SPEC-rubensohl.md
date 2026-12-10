@@ -1,6 +1,6 @@
 # SPEC-rubensohl
 
-10. december 2026 · Frank. Status: **bygget på grenen `rubensohl-traener`** (før: `v-foer-rubensohl-traener`); venter på Franks godkendelse.
+10. december 2026 · Frank. Status: **godkendt af Frank, flettet og udgivet 10. december 2026** (bygget på grenen `rubensohl-traener`, før: `v-foer-rubensohl-traener`).
 
 En træner for **Rubensohl** (Transfer Lebensohl) efter makkers 1NT og modstandernes naturlige indmelding 2♥ eller 2♠, bygget som Ekren: regelfilen `dealer/regler/rubensohl.yaml` bedømmes af regelmotoren. Generel konvention, emne `nt-konkurrence`, ét kort `rubensohl`.
 

@@ -1,6 +1,6 @@
 # SPEC-cappelletti
 
-10. december 2026 · Frank. Status: **til Franks gennemsyn** (grenen `cappelletti-traener`, før: `v-foer-cappelletti-traener`).
+10. december 2026 · Frank. Status: **godkendt af Frank, flettet og udgivet 10. december 2026** (bygget på grenen `cappelletti-traener`, før: `v-foer-cappelletti-traener`).
 
 En træner for **Cappelletti / Hamilton** (forsvar mod modstandernes 1NT), bygget som Brozel og Ekren: regelfilen `dealer/regler/cappelletti.yaml` bedømmes af regelmotoren. Generel konvention (ingen makkermærkat), emne `nt-konkurrence`, ét kort `cappelletti`.
 
