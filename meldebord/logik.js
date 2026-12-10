@@ -4,6 +4,7 @@ import { mulberry32, haandFraKort } from '../assets/mine/haender.js';
 import { hvisFraFelter } from '../assets/mine/byg.js';
 import { kompiler, maalFraKort, kompilerSituation, udfald, forudsaetning as arvetForudsaetning } from '../assets/mine/regler.js';
 import { budVaerdi } from '../assets/mine/format.js';
+import { naturligMelding } from './modstander.js';
 
 export const PLADSER = ['N', 'E', 'S', 'W'];
 export const PLADS_NAVN = { N: 'Nord', E: 'Øst', S: 'Syd', W: 'Vest' };
@@ -163,13 +164,18 @@ export function slut(calls) {
 
 export const paaTur = (calls, giver) => PLADSER[(PLADSER.indexOf(giver) + calls.length) % 4];
 
-/** Øst og Vest melder selv, så længe en af dem er på tur og meldingerne ikke er slut: instruksens melding (oev, fx
+/** Øst og Vest melder selv, så længe en af dem er på tur og meldingerne ikke er slut: med oev = { auto: true } efter
+ *  det naturlige regelsæt i modstander.js (kort er bordets talkort), ellers instruksens melding (oev, fx
  *  { E: { bud: '1NT', gang: 1 } }) den gang, pladsen skal melde for gang nr. gang (1 eller 2), hvis den er lovlig; ellers pas. */
-export function medAutoPas(calls, giver, oev = null) {
+export function medAutoPas(calls, giver, oev = null, kort = null) {
   const c = calls.slice();
   const gi = PLADSER.indexOf(giver);
   while (!slut(c) && (paaTur(c, giver) === 'E' || paaTur(c, giver) === 'W')) {
     const p = paaTur(c, giver);
+    if (oev?.auto && kort?.[p]?.length === 13) {
+      c.push(naturligMelding({ kort: kort[p], calls: c, giver, plads: p, lovlig: lovlige(c, giver) }));
+      continue;
+    }
     const ins = oev?.[p];
     const gang = c.filter((_, i) => PLADSER[(gi + i) % 4] === p).length + 1;
     c.push(ins?.bud && gang === (ins.gang || 1) && lovlige(c, giver).includes(ins.bud) ? ins.bud : 'Pas');
@@ -179,11 +185,13 @@ export function medAutoPas(calls, giver, oev = null) {
 
 /** Instruksen til Øst og Vest som tekst til linket: "E.1NT.1,W.X.2" (meldingen med budKode). */
 export function kodInstruks(oev) {
+  if (oev?.auto) return 'auto';
   return ['E', 'W'].filter((p) => oev?.[p]?.bud).map((p) => `${p}.${budKode(oev[p].bud)}.${oev[p].gang === 2 ? 2 : 1}`).join(',');
 }
 
 /** Læser instruksen fra linket; null ved en ugyldig værdi, {} når der ingen er. */
 export function laesInstruks(tekst) {
+  if (tekst === 'auto') return { auto: true };
   const oev = {};
   for (const del of String(tekst || '').split(',').filter(Boolean)) {
     const [p, k, g] = del.split('.');
@@ -404,7 +412,7 @@ export function anvendBud(t, plads, bud, alert = '') {
   const alerts = { ...t.alerts };
   const tekst = String(alert ?? '').trim().slice(0, 80);
   if (tekst) alerts[t.calls.length] = tekst;
-  return { ...t, alerts, calls: medAutoPas([...t.calls, bud], t.giver, t.oev) };
+  return { ...t, alerts, calls: medAutoPas([...t.calls, bud], t.giver, t.oev, t.kort) };
 }
 
 /** De Alert-forklaringer, pladsen må se: under meldingerne kun dens egne og modstandernes (Øst og Vest melder ikke her),

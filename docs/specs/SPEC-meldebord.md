@@ -131,3 +131,16 @@ dame) og kommer senere. De andre trænere har ingen regelfil og kan ikke give fa
   100 borde pr. konvention med startrammerne og tæller selv efter: 52 forskellige kort, 13 pr. hånd, længder, hp (4-3-2-1)
   og jævn holder rammerne, og linket bærer de samme kort. `tjek_meldebord_side.mjs` tæller de viste kort og hp i
   gennemgangen. Øst og Vest står nu som "modstander" under meldingerne, fordi de kan melde.
+
+### Trin 3 (10. december 2026; Franks valg: et lille naturligt regelsæt)
+
+- "Øst og Vest" har fået valget "Melder selv (naturligt)". Reglerne står i `meldebord/modstander.js`: 1NT 15–17 jævn,
+  2NT 20–21 jævn, 12+ hp åbner 1 i major med 5+ (spar ved 5-5) ellers den længste minor, svag 2♥/2♠ med 6–10 hp og 6
+  kort; indmelding med 5+ farve (8–16 hp på 1-trinnet, 10–16 på 2-trinnet), 1NT med 15–18 jævn og hold, og
+  oplysningsdobling med 12+ hp, højst 2 i deres farve og 3+ i de andre; svar på makkers dobling i den længste umeldte
+  farve op til 2-trinnet, et trins støtte med 6–10 hp og 4 i major med 11+ hp. Hver af dem melder højst én gang.
+- Det, trin 3 har måttet afgøre: ingen 2♣-åbning (22+ hp åbner på 1-trinnet), ingen indmelding over 1NT eller over
+  bud på 3-trinnet, og ingen Alert på Øst og Vests meldinger.
+- `oev = { auto: true }` står i tilstanden og som `o=auto` i linket; `medAutoPas` får bordets kort med.
+- Accepttest: `node --test tools/meldebord_modstander.test.mjs` (hænder for hver regel og 2.000 tilfældige borde, hvor
+  alle meldinger er lovlige, Øst og Vest melder højst én gang hver, og linket bærer tilstanden).
