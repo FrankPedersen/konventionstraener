@@ -1,6 +1,6 @@
 # SPEC-ekren-2ru
 
-10. december 2026 · Frank. Status: **bygget på grenen `ekren-2ru-traener` (fra `main`, før: `v-foer-ekren-2ru-traener`), afventer Franks gennemsyn og "godkendt"**.
+10. december 2026 · Frank. Status: **godkendt af Frank, flettet og udgivet 10. december 2026** (bygget på grenen `ekren-2ru-traener`, før: `v-foer-ekren-2ru-traener`).
 
 En træner for **Ekren 2♦** (spærrende åbning med begge major, skandinavisk stil), bygget som Splinter: regelfilen `dealer/regler/ekren-2ru.yaml` bedømmes af regelmotoren. Generel konvention (ingen makkermærkat), emne `aabninger`, ét kort `ekren-2ru`.
 
