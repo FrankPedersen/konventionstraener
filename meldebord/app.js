@@ -19,7 +19,8 @@ const NAVN = (p) => W(PLADS_NAVN[p]);
 const ZONE_TEKST = { None: ['Ingen', 'None'], NS: ['Nord–Syd', 'North–South'], EW: ['Øst–Vest', 'East–West'], All: ['Alle', 'Both'] };
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const sym = (s) => esc(s).replace(/[♠♥♦♣]/g, (c) => `<span class="su ${c === '♥' || c === '♦' ? 'su-h' : 'su-s'}">${c}</span>`);
+const SU_KLASSE = { '♠': 'su-s', '♥': 'su-h', '♦': 'su-d', '♣': 'su-c' };
+const sym = (s) => esc(s).replace(/[♠♥♦♣]/g, (c) => `<span class="su ${SU_KLASSE[c]}">${c}</span>`);
 const kortNavn = (v) => ({ 14: T('E', 'A'), 13: 'K', 12: T('D', 'Q'), 11: T('B', 'J') }[v] ?? String(v));
 
 function haandHtml(h, { lang = false } = {}) {
@@ -204,8 +205,8 @@ function brodkrumme() {
 }
 
 function felterHtml(navn, r) {
-  const l = (f, sy, cls = '') => `<label>${cls ? `<span class="r">${sy}</span>` : sy}<input class="n" data-f="${navn}.${f}" value="${esc(r.laengder[f])}" aria-label="${esc(SYM[f])} ${T('antal', 'count')}" inputmode="numeric" autocomplete="off"></label>`;
-  return `${l('S', '♠')}${l('H', '♥', 'r')}${l('D', '♦', 'r')}${l('C', '♣')}
+  const l = (f, sy) => `<label>${sym(sy)}<input class="n" data-f="${navn}.${f}" value="${esc(r.laengder[f])}" aria-label="${esc(SYM[f])} ${T('antal', 'count')}" inputmode="numeric" autocomplete="off"></label>`;
+  return `${l('S', '♠')}${l('H', '♥')}${l('D', '♦')}${l('C', '♣')}
     <label>hp <input class="h" data-f="${navn}.hpFra" value="${esc(r.hpFra)}" inputmode="numeric" aria-label="hp ${T('fra', 'from')}"> – <input class="h" data-f="${navn}.hpTil" value="${esc(r.hpTil)}" inputmode="numeric" aria-label="hp ${T('til', 'to')}"></label>`;
 }
 
