@@ -110,7 +110,10 @@ const MÅL = `(() => {
 })()`;
 // Den fælles liste fra data/topbjaelke.json (../SPEC-navigation-og-layout.md, Menuens og sidefodens indhold).
 const FAELLES = JSON.parse(readFileSync(join(ROD, 'data', 'topbjaelke.json'), 'utf8'));
-const KOLONNER = (lang) => ['traenere', 'opslag'].map((g) => ({ titel: FAELLES.grupper[g][lang], links: FAELLES[g].map((p) => [p.navn[lang], p.href]) }));
+const KOLONNER = (lang) => [
+  ...FAELLES.omraader.map((o) => ({ titel: o.navn[lang], links: FAELLES.traenere.filter((p) => p.omraade === o.id).map((p) => [p.navn[lang], p.href]) })),
+  { titel: FAELLES.grupper.opslag.fod[lang], links: FAELLES.opslag.map((p) => [p.navn[lang], p.href]) },
+];
 
 try {
   for (const side of SIDER) {

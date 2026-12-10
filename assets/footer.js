@@ -26,7 +26,7 @@
     + '#sidefod .sf-logo{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;border-radius:8px;'
     + 'background:var(--sg-primary,#ff9f4a);color:var(--sg-ink,#1a1a1a);font-size:12px;line-height:1;letter-spacing:-.02em}'
     + '#sidefod p{margin:0;max-width:none;font-size:14px;line-height:20px;color:#c9cdd2}'
-    + '#sidefod .sf-kolonner{display:flex;gap:48px}'
+    + '#sidefod .sf-kolonner{display:flex;flex-wrap:wrap;gap:16px 28px}'
     + '#sidefod .sf-kol{display:flex;flex-direction:column;gap:4px}'
     + '#sidefod h2.kb-foot-title{margin:0 0 2px;padding:0;border:0;font-family:inherit;font-size:11px;line-height:16px;font-weight:600;'
     + 'letter-spacing:.08em;text-transform:uppercase;color:#9aa0a6}'
@@ -51,7 +51,7 @@
     + '#sidefod .sf-logo{width:30px;height:30px;font-size:11px}'
     + '#sidefod a.sf-knap{min-height:44px;font-size:13px}'
     + '#sidefod .sf-pil{display:none}'
-    + '#sidefod .sf-kolonner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}'
+    + '#sidefod .sf-kolonner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}'
     + '#sidefod .sf-kol,#sidefod ul{gap:2px}'
     + '#sidefod li a{display:block;padding:3px 0}'
     + '#sidefod .sf-legal{padding-top:10px}'
@@ -74,21 +74,23 @@
     +   '<a class="sf-knap" href="https://www.kontraktbridge.dk/om-mig/">' + t('Om mig og kontakt', 'About me and contact') + ' <span class="sf-pil" aria-hidden="true">→</span></a>'
     + '</div>'
     + '<div class="sf-kolonner">'
-    +   kolonne('traenere', 'Trænere', 'Trainers',
+    +   kolonne('meldinger', 'Meldinger', 'Bidding',
           link('/konventionstraener/', 'Konventionstræner', 'Convention trainer')
-        + link('/fordelingstraeneren/#fordeling', 'Fordeling', 'Distribution')
-        + link('/fordelingstraeneren/#pointregnskab', 'Pointregnskab', 'Point count')
-        + link('/fordelingstraeneren/#farvebehandling', 'Farvebehandling', 'Suit combinations')
+        + link('/konventionstraener/meldebord/', 'Meldebordet', 'The bidding table')
+        + link('/fordelingstraeneren/#haandevaluering', 'Håndevaluering', 'Hand evaluation'))
+    +   kolonne('spil', 'Spilføring og modspil', 'Play and defence',
+          link('/fordelingstraeneren/#farvebehandling', 'Farvebehandling', 'Suit combinations')
         + link('/fordelingstraeneren/#spilplan', 'Spilplan', 'Game plan')
-        + link('/fordelingstraeneren/#haandevaluering', 'Håndevaluering', 'Hand evaluation')
-        + link('/fordelingstraeneren/#modspil', 'Modspil', 'Defence')
-        + link('/postmortem/', 'Post Mortem', 'Post Mortem')
+        + link('/fordelingstraeneren/#modspil', 'Modspil', 'Defence'))
+    +   kolonne('optaelling', 'Optælling og regler', 'Counting and laws',
+          link('/fordelingstraeneren/#fordeling', 'Fordeling', 'Distribution')
+        + link('/fordelingstraeneren/#pointregnskab', 'Pointregnskab', 'Point count')
         + link('/konventionstraener/bridgelove/', 'Bridgelove', 'Laws of bridge'))
-    +   kolonne('opslag', 'Opslag', 'Reference',
-          link('/fordelingstraeneren/#analyse', 'Analyse', 'Analysis')
+    +   kolonne('opslag', 'Opslag og analyse', 'Reference and analysis',
+          link('/postmortem/', 'Post Mortem', 'Post Mortem')
+        + link('/fordelingstraeneren/#analyse', 'Analyse', 'Analysis')
         + link('/ordbog/', 'Bridgeordbog', 'Bridge dictionary')
-        + link('/scoring/', 'Scoring i bridge', 'Scoring in bridge')
-        + link('/konventionstraener/bridgelove/', 'Bridgelove', 'Laws of bridge'))
+        + link('/scoring/', 'Scoring i bridge', 'Scoring in bridge'))
     + '</div></div>'
     + '<div class="sf-legal">© 2026 Frank Pedersen<span class="sf-legal-extra"> · ' + t('Gratis bridgetræning i browseren', 'Free bridge training in the browser') + '</span></div></div>';
 })();
