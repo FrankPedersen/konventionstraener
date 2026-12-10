@@ -144,3 +144,14 @@ dame) og kommer senere. De andre trænere har ingen regelfil og kan ikke give fa
 - `oev = { auto: true }` står i tilstanden og som `o=auto` i linket; `medAutoPas` får bordets kort med.
 - Accepttest: `node --test tools/meldebord_modstander.test.mjs` (hænder for hver regel og 2.000 tilfældige borde, hvor
   alle meldinger er lovlige, Øst og Vest melder højst én gang hver, og linket bærer tilstanden).
+
+### Slemkonventionerne (10. december 2026; Franks svar "tag dem med")
+
+- Splinter, Exclusion Blackwood og Trelde er med i `data/sitets-konventioner.json`. Mine konventioner har ikke fået nye
+  led: kontrol(farve), trekontrol, noeglekort, noeglekort_ekskl, trumftoppe, spild og har_dame skrives i
+  `tools/build_sitets_konventioner.py` med de led, der findes (længder, esser, honnoer, toppe, enten og ikke). En
+  sammenligning bliver til "en af de værdier, der holder". Situationens `trumf:` og `alfa:` bindes som i regelmotoren.
+- `naeste`, der peger på samme hånds næste situation (Trelde), tages ud, fordi `naeste` i Mine konventioner er makkers
+  næste situation.
+- Accepttest: `node --test tools/sitets_konventioner.test.mjs` har fået et tjek af hvert slemmål med alle sammenligninger
+  på 400 hænder mod regelmotoren; puljerne og de tilfældige hænder gælder også de tre nye.

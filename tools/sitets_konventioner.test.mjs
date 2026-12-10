@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { kompilerSituation, maal, udfald } from '../assets/mine/regler.js';
+import { kompilerSituation, kompiler, maal, udfald } from '../assets/mine/regler.js';
 import { valider } from '../assets/mine/format.js';
 
 const data = JSON.parse(readFileSync(new URL('../data/sitets-konventioner.json', import.meta.url), 'utf8'));
@@ -56,4 +56,15 @@ test('reglerne giver regelmotorens svar på tilfældige hænder', () => {
     }
   }
   assert.ok(n > 10000);
+});
+
+test('slemmålene (kontrol, nøglekort, spild, dame, trumftoppe) giver regelmotorens svar', () => {
+  const { haender, led } = JSON.parse(execFileSync('python3', ['tools/sitets_konventioner_svar.py', 'led'], { encoding: 'utf8', maxBuffer: 1 << 28 }));
+  const m = haender.map((h) => maal(h));
+  let n = 0;
+  for (const { tekst, hvis, svar } of led) {
+    const f = kompiler(hvis);
+    m.forEach((x, i) => { assert.equal(f(x), svar[i], `${tekst}: ${JSON.stringify(haender[i])}`); n++; });
+  }
+  assert.ok(n > 100000);
 });
