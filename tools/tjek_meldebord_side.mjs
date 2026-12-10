@@ -288,6 +288,16 @@ try {
   tjek(kortOk && set.size === 52, 'gennemgang: 13 kort pr. hånd, 52 forskellige, og hp og fordeling passer til de viste kort', JSON.stringify(vist).slice(0, 300));
   await kør(`localStorage.removeItem('meldebord:system'); true`);
 
+  // 5d. Øst og Vest melder selv: Øst giver med 15–17 jævn og åbner 1NT efter det naturlige regelsæt
+  await åbn(SIDE);
+  await sæt('[data-f="mode"]', 'alene');
+  await sæt('[data-f="oevMaade"]', 'auto');
+  tjek(await findes('[data-f="oest.hpFra"]') && !(await findes('[data-f="oest.bud"]')), 'melder selv: rammer for Øst og Vest, ingen instruks');
+  await sæt('[data-f="giver"]', 'E');
+  await sæt('[data-f="oest.hpFra"]', '15'); await sæt('[data-f="oest.hpTil"]', '17'); await sæt('[data-f="oest.jaevn"]', true);
+  await klik('[data-h="start"]');
+  tjek(/1NT/.test((await tekst('.mb-tabel')) || '') && await findes('.mb-S.mig'), 'melder selv: Øst åbner 1NT, og Syd er på tur', await tekst('.mb-tabel'));
+
   // 6. Scroll og kald
   for (const lang of ['da', 'en']) {
     for (const b of [1280, 390, 320]) {

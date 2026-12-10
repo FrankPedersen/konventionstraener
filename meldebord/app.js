@@ -168,14 +168,14 @@ function fraHash() {
 function start() {
   const f = S.form;
   const ramme = (r) => ({ laengder: r.laengder, hpFra: r.hpFra, hpTil: r.hpTil, jaevn: !!r.jaevn });
-  const instruks = f.oevMaade === 'instruks';
+  const instruks = f.oevMaade === 'instruks' || f.oevMaade === 'auto';
   const b = lavBord({ froe: (G.crypto.getRandomValues(new Uint32Array(1))[0]) >>> 0, syd: ramme(f.syd), nord: ramme(f.nord),
     oest: instruks ? ramme(f.oest) : null, vest: instruks ? ramme(f.vest) : null });
   if (b.fejl) { S.besked = b.fejl; render(); return; }
   const { hash } = systemInfo();
-  const oev = {};
-  if (instruks) for (const [p, r] of [['E', f.oest], ['W', f.vest]]) if (r.bud) oev[p] = { bud: r.bud, gang: r.gang === '2' ? 2 : 1 };
-  S.t = { kort: b.kort, giver: f.giver, nr: Number(f.nr) || 1, zone: f.zone, maal: f.maal, designer: 'S', calls: medAutoPas([], f.giver, oev), alerts: {}, hash, oev };
+  const oev = f.oevMaade === 'auto' ? { auto: true } : {};
+  if (f.oevMaade === 'instruks') for (const [p, r] of [['E', f.oest], ['W', f.vest]]) if (r.bud) oev[p] = { bud: r.bud, gang: r.gang === '2' ? 2 : 1 };
+  S.t = { kort: b.kort, giver: f.giver, nr: Number(f.nr) || 1, zone: f.zone, maal: f.maal, designer: 'S', calls: medAutoPas([], f.giver, oev, b.kort), alerts: {}, hash, oev };
   S.alene = S.mode === 'alene';
   S.me = 'S';
   S.besked = null;
@@ -234,7 +234,11 @@ const INSTRUKS_BUD = ['X', ...[1, 2, 3, 4, 5, 6, 7].flatMap((n) => ['♣', '♦'
 
 function oevHtml() {
   const f = S.form;
-  const valg = `<div class="mb-raekke"><label>${T('Øst og Vest', 'East and West')} <select data-f="oevMaade"><option value="pas"${f.oevMaade === 'pas' ? ' selected' : ''}>${T('Passer altid', 'Always pass')}</option><option value="instruks"${f.oevMaade === 'instruks' ? ' selected' : ''}>${T('Melder efter instruks', 'Bid by instruction')}</option></select></label></div>`;
+  const valg = `<div class="mb-raekke"><label>${T('Øst og Vest', 'East and West')} <select data-f="oevMaade"><option value="pas"${f.oevMaade === 'pas' ? ' selected' : ''}>${T('Passer altid', 'Always pass')}</option><option value="instruks"${f.oevMaade === 'instruks' ? ' selected' : ''}>${T('Melder efter instruks', 'Bid by instruction')}</option><option value="auto"${f.oevMaade === 'auto' ? ' selected' : ''}>${T('Melder selv (naturligt)', 'Bid by themselves (natural)')}</option></select></label></div>`;
+  if (f.oevMaade === 'auto') {
+    return `${valg}<div class="mb-raekke"><b>${NAVN('E')}</b> ${felterHtml('oest', f.oest)}</div><div class="mb-raekke"><b>${NAVN('W')}</b> ${felterHtml('vest', f.vest)}</div>
+  <p class="small">${T('Øst og Vest åbner, melder ind og støtter efter et lille naturligt regelsæt: 1NT er 15–17 hp, åbning i major og indmeldinger lover en 5-farve, og dobling er oplysning. Hver af dem melder højst én gang; ellers passer de. Rammerne kan stå tomme.', 'East and West open, overcall and raise by a small natural rule set: 1NT is 15–17 hp, major openings and overcalls promise a five-card suit, and a double is for takeout. Each of them bids at most once; otherwise they pass. The frames can be left empty.')}</p>`;
+  }
   if (f.oevMaade !== 'instruks') return `${valg}<p class="small">${T('Øst og Vest får tilfældige kort og passer.', 'East and West get random cards and pass.')}</p>`;
   const raekke = (navn, p) => {
     const r = f[navn];
