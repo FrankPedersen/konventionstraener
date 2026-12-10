@@ -1,0 +1,61 @@
+/* Meldebordet (SPEC-meldebord.md): bordet med grøn filt, meldeboksen, lobbyen og gennemgangen. Farverne for filt og zone
+   er bordets egne; resten bruger sitets variabler (assets/site.css). */
+.mb{ padding-bottom:var(--sg-space-3xl); --filt:#2f7a52; --filt-moerk:#256342; --zone-rod:#c4161c; --knap-pas:#2e9e5b; --knap-dobl:#c4161c; --knap-rd:#1f5fbf; }
+.mb [hidden]{ display:none !important; }
+.mb h1{ font-size:clamp(1.75rem,4.4vw,2.25rem); line-height:1.15; margin:var(--sg-space-2xl) 0 var(--sg-space-sm); }
+.mb h2{ font-size:1.25rem; line-height:1.4; margin:0 0 var(--sg-space-md); }
+.mb h3{ font-size:1rem; line-height:1.5rem; margin:0 0 var(--sg-space-sm); }
+.mb p{ margin:0 0 var(--sg-space-sm); }
+.mb .eyebrow a{ color:var(--sg-body); }
+.mb-boks{ background:var(--sg-canvas); border-radius:var(--sg-radius-xl); padding:var(--sg-space-lg) var(--sg-space-xl); margin:var(--sg-space-lg) 0; }
+.mb-raekke{ display:flex; flex-wrap:wrap; gap:var(--sg-space-sm) var(--sg-space-md); align-items:center; margin:var(--sg-space-sm) 0; }
+.mb label{ display:inline-flex; gap:var(--sg-space-xs); align-items:center; max-width:100%; flex-wrap:wrap; }
+.mb input,.mb select{ font:inherit; min-height:44px; border:1px solid var(--sg-mute); border-radius:var(--sg-radius-md); background:#fff; padding:0 var(--sg-space-sm); color:var(--sg-ink); max-width:100%; }
+.mb input.n{ width:3.4rem; text-align:center; padding:0; } .mb input.h{ width:3.8rem; text-align:center; padding:0; }
+.mb input.bred{ width:100%; }
+.mb select{ min-width:0; text-overflow:ellipsis; }
+.mb-knap{ font:inherit; font-weight:600; min-height:44px; min-width:44px; padding:0 var(--sg-space-lg); border-radius:var(--sg-radius-pill); border:1px solid var(--sg-ink); background:#fff; color:var(--sg-ink); cursor:pointer; }
+.mb-knap:hover{ background:var(--sg-canvas-soft); }
+.mb-knap.pri{ background:var(--sg-primary); border-color:var(--sg-primary); color:var(--sg-on-primary); }
+.mb-knap.pri:hover{ background:var(--sg-primary-active); }
+.mb-knap:disabled{ opacity:.4; cursor:default; }
+.mb-besked{ border-left:4px solid var(--sg-primary); background:var(--sg-primary-pale); padding:var(--sg-space-sm) var(--sg-space-lg); border-radius:0 var(--sg-radius-md) var(--sg-radius-md) 0; margin:var(--sg-space-md) 0; }
+.mb-besked.fejl{ border-left-color:var(--sg-negative-deep); }
+.mb-ok{ color:var(--sg-positive-deep); } .mb-af{ color:var(--sg-negative-deep); }
+.mb .su{ font-family:var(--sg-sym); }
+/* Ruder er tegnet mindre end de tre andre i Noto Sans Symbols 2; her får de samme synlige størrelse. */
+.mb .su-d{ font-size:1.18em; line-height:1; }
+
+/* Bordet */
+.mb-filt{ background:var(--filt); color:#fff; border-radius:var(--sg-radius-xl); padding:var(--sg-space-md); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr); gap:var(--sg-space-sm); text-align:center; max-width:34rem; margin:var(--sg-space-md) auto; }
+.mb-plads{ background:var(--filt-moerk); border-radius:var(--sg-radius-md); padding:var(--sg-space-sm); min-height:4.5rem; min-width:0; overflow-wrap:anywhere; font-size:.95rem; line-height:1.4; }
+.mb-plads b{ display:block; font-size:.75rem; font-weight:600; opacity:.85; }
+.mb-plads.mig{ background:#fff; color:var(--sg-ink); }
+.mb-plads.paaTur{ outline:3px solid #e0b34a; }
+.mb-N{ grid-column:2; } .mb-W{ grid-column:1; grid-row:2; } .mb-E{ grid-column:3; grid-row:2; } .mb-S{ grid-column:2; grid-row:3; }
+.mb-midte{ grid-column:2; grid-row:2; display:grid; place-items:center; font-size:.8125rem; line-height:1.3; }
+.mb-bag{ letter-spacing:1px; opacity:.6; }
+.mb-filt .r,.mb-filt .su-h,.mb-filt .su-d{ color:#ff9aa0; } .mb-plads.mig .su-h,.mb-plads.mig .su-d{ color:var(--zone-rod); }
+.mb-tegn{ display:block; font-size:.8125rem; opacity:.85; }
+.mb-plads.mig .mb-tegn{ color:var(--sg-body); opacity:1; }
+
+.mb-sider{ display:flex; flex-wrap:wrap; gap:var(--sg-space-xl); align-items:flex-start; }
+.mb-sider > div{ min-width:0; flex:1 1 17rem; }
+.mb-tabel{ border-collapse:collapse; width:100%; max-width:28rem; table-layout:fixed; }
+.mb-tabel th,.mb-tabel td{ border:1px solid var(--sg-hairline); padding:.35rem .25rem; text-align:center; font-size:.9375rem; overflow-wrap:anywhere; }
+.mb-tabel th{ background:var(--sg-canvas); font-size:.8125rem; }
+.mb-tabel .alert{ font-size:.75rem; color:var(--sg-negative-deep); vertical-align:super; }
+.mb-kasse{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; max-width:26rem; }
+.mb-kasse button{ font:inherit; min-height:44px; min-width:0; padding:0; border-radius:var(--sg-radius-sm); border:1px solid var(--sg-mute); background:#fff; color:var(--sg-ink); cursor:pointer; }
+.mb-kasse button:disabled{ opacity:.3; cursor:not-allowed; }
+.mb-kasse button.valgt{ outline:3px solid #e0b34a; }
+.mb-kasse .pas{ background:var(--knap-pas); color:#fff; border-color:var(--knap-pas); }
+.mb-kasse .dobl{ background:var(--knap-dobl); color:#fff; border-color:var(--knap-dobl); }
+.mb-kasse .rd{ background:var(--knap-rd); color:#fff; border-color:var(--knap-rd); }
+.mb-kasse .stor{ grid-column:span 1; }
+.mb-link{ font:.8125rem/1.3 ui-monospace,monospace; }
+.mb-opg{ border-left:4px solid #e0b34a; background:#fffaf0; padding:var(--sg-space-sm) var(--sg-space-lg); border-radius:0 var(--sg-radius-md) var(--sg-radius-md) 0; margin:var(--sg-space-md) 0; }
+.mb-facit{ list-style:none; padding:0; margin:var(--sg-space-sm) 0; }
+.mb-facit li{ padding:var(--sg-space-xs) 0; border-top:1px solid var(--sg-hairline); }
+@media (max-width:420px){ .mb-filt{ padding:var(--sg-space-sm); gap:4px; } .mb-plads{ font-size:.8125rem; padding:4px; } .mb-kasse button{ font-size:.875rem; } .mb input.n{ width:3rem; } }
+@media (max-width:360px){ .mb-boks{ padding:var(--sg-space-md); } }
