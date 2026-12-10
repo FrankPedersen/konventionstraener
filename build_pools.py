@@ -22,7 +22,7 @@ from dealer import (ass, bekkasin, cuebids, dont, fjerde_farve, kontrolsvar, leb
                     ff_transfer, ff_gerber, ff_2kl, ff_ogust, ff_rkc,
                     ff_michaels, ff_genaabning, ff_doblinger, ff_kravpas, ff_lebensohl, ff_flannery, ff_revers,
                     landy, kamp_stoette, kamp_konk, markering, truscott, crowhurst, multi_2ru, muiderberg, brozel, okuneff, gazzilli, smolen, texas, trelde, splinter, exclusion_blackwood,
-                    ekren_2ru)
+                    ekren_2ru, rubensohl)
 
 CONVENTIONS = {
     "multiforsvar": multiforsvar,
@@ -83,6 +83,7 @@ CONVENTIONS = {
     "splinter": splinter,
     "exclusion-blackwood": exclusion_blackwood,
     "ekren-2ru": ekren_2ru,
+    "rubensohl": rubensohl,
 }
 
 def main(names):
