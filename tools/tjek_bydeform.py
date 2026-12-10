@@ -72,6 +72,7 @@ UNDTAGELSER = [
     re.compile(r'^Slet (reglen|situationen|konventionen|systemet)$'),
     # Meldebordet (SPEC-meldebord.md): knapperne, meldeboksens Dobl og valget Øv alene
     'Start spillet', 'Meld', 'Dobl', 'Kopiér link', 'Kopiér meldeforløb', 'Eksportér PBN', 'Afbryd spillet', 'Øv alene (begge pladser)',
+    'Gå til bordet', 'Prøv igen', 'Kopiér rumlinket', 'Skift til link på skift', 'Spil med link på skift',
 ]
 
 # Sætninger, der begynder med et af ordene, men ikke er bydeform: "spring" og "hold" som navneord.

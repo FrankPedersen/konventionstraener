@@ -67,5 +67,21 @@ Bygget på grenen `bbo-meldebord` (tag `v-foer-bbo-meldebord`): `meldebord/logik
 7. **Navne:** ingen spillernavne i S1 (kommer med forbindelsen i S2).
 8. **Rækkefølgen:** logikken og enhedstestene blev skrevet sammen; Chrome-tjekket blev skrevet efter siden, så accepttesten var ikke rød først (afvigelse fra arbejdsgangen).
 
-### Mangler (S2, Opus)
-PeerJS-forbindelse med 8-tegns rumkode og rumlink, `meldebord/peerjs.min.js` i repoet med fast version, afbrydelse og genforbindelse, fald tilbage på linket, og test 2 og 7 mod den rigtige forbindelse (afprøves af Frank med to browsere). Ikke kørt: `node ../Forside/tools/tjek_topbjaelke.mjs` (Forside findes ikke i mit miljø). Tjek_sprog (2) og tjek_bydeform (4 i topbjælken) er røde som før på main.
+### Efter session 1
+Frank godkendte S1 og valgte (10. december) at fortsætte med S2 på samme gren og flette det hele samlet.
+
+## Session 2 (10. december 2026, Opus)
+Live-forbindelsen: `meldebord/forbindelse.js` (vært og gæst, rumkode, beskederne og deres kontrol), `meldebord/peerjs.min.js` (PeerJS 1.5.5 fra npm, uændret; licens og SHA-256 i `meldebord/peerjs.LICENSE.txt`), `tools/falsk-peer.mjs` (falsk PeerJS over BroadcastChannel), `tools/meldebord_forbindelse.test.mjs` (6 enhedstests) og `tools/tjek_meldebord_live.mjs` (Chrome med to faner som designer og makker). Siden har fået visningerne Rummet og "Har du fået en rumkode?", navne ved pladserne og forbindelsens linje på bordet.
+
+### Det, session 2 har måttet afgøre
+1. **Live er standard** i lobbyen; link på skift og Øv alene er stadig valg.
+2. **Værten (designeren) holder bordet.** Gæsten sender kun meldinger; værten kontrollerer tur og lovlighed med `anvendBud` og sender tilstanden tilbage. Gæsten kontrollerer også alt, der kommer fra værten (`gyldigFraVaert`), fordi det kommer fra en anden browser.
+3. **Hvad gæsten får:** under meldingerne kun sin egen hånd, meldingerne og de Alert-forklaringer, han må se (`synligeAlerts`); målet og de tre andre hænder først i slut-beskeden.
+4. **Rumkoden:** 8 tegn af 31 (uden 0, O, 1, I og L), og PeerJS-id'et er `kontraktbridge-meldebord-<kode>`. Er id'et optaget, laves en ny kode én gang. Rumlinket er `meldebord/?rum=<kode>` (Franks spec); koden kan også skrives i lobbyen.
+5. **Én gæst ad gangen.** En tredje browser får "Bordet har allerede to spillere". Falder makker fra, ser designeren det med det samme (fanen lukker forbindelsen ved `pagehide`); makker kan komme ind igen med "Prøv igen" og får bordet, som det står, og designeren kan i stedet skifte til link på skift med samme bord.
+6. **PeerJS hentes først ved "Opret rum" eller "Gå til bordet",** så Øv alene og link på skift ikke henter noget eller kalder ud. Kan forbindelsen ikke oprettes (net, firmanet, tjenesten nede), siger siden det og tilbyder link på skift.
+7. **Privatliv:** teksten i rummet siger, at forbindelsen går direkte mellem browserne, at PeerJS' gratis tjeneste formidler mødet (og relæer, hvis browserne ikke kan nå hinanden), og at kun navne, makkers hånd og meldingerne sendes. Navnene gemmes kun i browseren (`meldebord:navn`) og renses (højst 20 tegn).
+8. **Næste spil:** kun designeren starter det; med makker ved bordet hedder knappen "Start spillet", og bordet sendes til makker af sig selv.
+
+### Ikke afprøvet her
+Den rigtige PeerJS-tjeneste: dette miljø må ikke kalde 0.peerjs.com, så testene bruger det falske net, og den ægte forbindelse er kun tjekket til "kunne ikke oprettes" med fald tilbage. Frank afprøver med to rigtige browsere (gerne en mobil på mobilnet) før fletning. Ikke kørt: `node ../Forside/tools/tjek_topbjaelke.mjs`. `tjek_sprog` (2) og `tjek_bydeform` (4 i topbjælken) er røde som før på main.

@@ -1,16 +1,19 @@
-// Meldebordet: siden meldebord/index.html (SPEC-meldebord.md). Lobbyen, bordet, meldeboksen med Alert og gennemgangen.
-// Spillet er en tilstand i linkets #-del (kort, giver, meldinger): link på skift mellem makkerne uden server. Teksterne står
-// på dansk og engelsk som T(dansk, engelsk) efter assets/lang.js. Reglerne står i logik.js.
+// Meldebordet: siden meldebord/index.html (SPEC-meldebord.md). Lobbyen, rummet, bordet, meldeboksen med Alert og
+// gennemgangen. Tre måder at spille på: live mellem to browsere (forbindelse.js med PeerJS, session 2), link på skift (hele
+// tilstanden i linkets #-del) og Øv alene. Teksterne står på dansk og engelsk som T(dansk, engelsk) efter assets/lang.js.
+// Reglerne står i logik.js.
 import {
   PLADSER, PLADS_NAVN, MAAL, lavBord, lovlige, slut, paaTur, medAutoPas, kontrakt, kontraktTekst, naaetMaal, pbn, lavLink, laesLink,
-  facit, alertForslag, hpAf, moensterAf, giverForNr, zoneForNr, partner, fingeraftryk, konventionerIForloeb, haenderFraKort,
+  facit, alertForslag, hpAf, moensterAf, giverForNr, zoneForNr, partner, fingeraftryk, konventionerIForloeb, haenderFraKort, anvendBud,
 } from './logik.js';
+import { Vaert, Gaest, lavRumkode, gyldigKode, renKode, renNavn, gaestTilstand } from './forbindelse.js';
 
 const G = globalThis;
 const T = (da, en) => (G.LANG === 'en' ? en : da);
 const W = (w) => (typeof G.W === 'function' ? G.W(w) : w);
 const LAGER = 'mine-konventioner:v1';
 const SYSTEM_VALG = 'meldebord:system';
+const NAVN_LAGER = 'meldebord:navn';
 const SYM = { S: '♠', H: '♥', D: '♦', C: '♣' };
 const NAVN = (p) => W(PLADS_NAVN[p]);
 const ZONE_TEKST = { None: ['Ingen', 'None'], NS: ['Nord–Syd', 'North–South'], EW: ['Øst–Vest', 'East–West'], All: ['Alle', 'Both'] };
@@ -29,10 +32,12 @@ function lager() {
 }
 const hentValg = () => { try { return G.localStorage.getItem(SYSTEM_VALG) || ''; } catch { return ''; } };
 const gemValg = (v) => { try { G.localStorage.setItem(SYSTEM_VALG, v); } catch { /* ingen lager */ } };
+const hentNavn = () => { try { return G.localStorage.getItem(NAVN_LAGER) || ''; } catch { return ''; } };
+const gemNavn = (v) => { try { G.localStorage.setItem(NAVN_LAGER, v); } catch { /* ingen lager */ } };
 
 const tomRamme = () => ({ laengder: { S: '', H: '', D: '', C: '' }, hpFra: '', hpTil: '' });
 const S = {
-  vis: 'lobby', mode: 'link', besked: null,
+  vis: 'lobby', mode: 'live', besked: null, navn: hentNavn(), live: null, navne: {}, joinKode: '', venterSvar: false,
   form: { maal: 'fri', syd: tomRamme(), nord: tomRamme(), nr: 1, giver: 'N', zone: 'None', system: hentValg() },
   t: null, me: 'S', alene: false, valgt: null, alertAaben: false, alertTekst: '', kopieret: false,
 };
@@ -45,6 +50,82 @@ function systemInfo() {
   const l = lager();
   const sys = l.systemer.find((s) => s.id === S.form.system) || null;
   return { sys, konventioner: sys ? konventionerIForloeb(sys, l.konventioner) : [], alle: l, hash: sys ? fingeraftryk(sys, l.konventioner) : '' };
+}
+
+// ---------- live: PeerJS ----------
+
+// PeerJS hentes først, når et rum oprettes eller åbnes, så Øv alene og link på skift ikke henter noget. Testene sætter
+// globalThis.__meldebordNet til et falsk net (tools/falsk-peer.mjs).
+let peerjsLoefte = null;
+function hentPeerJs() {
+  if (G.__meldebordNet || G.Peer) return Promise.resolve();
+  if (!peerjsLoefte) {
+    peerjsLoefte = new Promise((ok, nej) => {
+      const el = G.document.createElement('script');
+      el.src = 'peerjs.min.js';
+      el.onload = ok;
+      el.onerror = () => { peerjsLoefte = null; nej(new Error('peerjs')); };
+      G.document.head.appendChild(el);
+    });
+  }
+  return peerjsLoefte;
+}
+const net = (id) => (G.__meldebordNet ? G.__meldebordNet(id) : id ? new G.Peer(id, { debug: 0 }) : new G.Peer({ debug: 0 }));
+const rumLink = (kode) => `${G.location.origin}${G.location.pathname}?rum=${kode}`;
+
+function liveStatus(s, detalje) {
+  if (!S.live) return;
+  S.live.status = s;
+  S.live.detalje = detalje || '';
+  if (s === 'forbundet' && S.live.rolle === 'vaert') {
+    S.navne = S.live.forbindelse.navne();
+    if (S.vis === 'rum' && S.t) S.vis = slut(S.t.calls) ? 'gennem' : 'bord';
+  }
+  if (s === 'fejl' && S.live.rolle === 'vaert' && detalje === 'unavailable-id' && !S.live.forsoegt) {
+    // Koden er i brug (meget usandsynligt): en ny kode, én gang.
+    S.live.forbindelse.luk();
+    S.live.forsoegt = true;
+    S.live.kode = lavRumkode();
+    S.live.forbindelse = lavVaert(S.live.kode).start();
+  }
+  render();
+}
+
+function lavVaert(kode) {
+  return new Vaert({ net, kode, navn: S.navn, hent: () => S.t, saet: (t) => { S.t = t; S.vis = slut(t.calls) ? 'gennem' : 'bord'; render(); }, status: liveStatus });
+}
+
+async function aabnRum() {
+  S.live = { rolle: 'vaert', kode: lavRumkode(), status: 'starter', detalje: '' };
+  S.vis = 'rum';
+  render();
+  try { await hentPeerJs(); } catch { liveStatus('fejl', 'peerjs'); return; }
+  S.live.forbindelse = lavVaert(S.live.kode).start();
+}
+
+function gaestBesked(d) {
+  if (d.t === 'bord') {
+    S.t = gaestTilstand(d);
+    S.me = d.plads;
+    S.navne = d.navne || {};
+    S.valgt = null; S.alertAaben = false; S.alertTekst = '';
+  } else if (S.t) {
+    S.t = { ...S.t, calls: d.calls, alerts: d.alerts, ...(d.t === 'slut' ? { kort: d.kort, maal: d.maal } : {}) };
+  }
+  S.venterSvar = false;
+  S.vis = S.t && slut(S.t.calls) ? 'gennem' : 'bord';
+  render();
+}
+
+async function deltag() {
+  const kode = renKode(S.joinKode);
+  if (!gyldigKode(kode)) { S.live = { rolle: 'gaest', kode, status: 'fejl', detalje: 'kode' }; S.vis = 'deltag'; render(); return; }
+  S.live?.forbindelse?.luk();
+  S.live = { rolle: 'gaest', kode, status: 'forbinder', detalje: '' };
+  S.vis = 'deltag';
+  render();
+  try { await hentPeerJs(); } catch { liveStatus('fejl', 'peerjs'); return; }
+  S.live.forbindelse = new Gaest({ net, kode, navn: S.navn, hent: () => S.t, besked: gaestBesked, status: liveStatus }).start();
 }
 
 // ---------- tilstand og link ----------
@@ -79,6 +160,17 @@ function start() {
   S.me = 'S';
   S.besked = null;
   S.valgt = null;
+  if (S.mode === 'live') {
+    try { G.history.replaceState(null, '', G.location.pathname); } catch { /* ingen */ }
+    if (S.live?.rolle === 'vaert' && S.live.forbindelse?.forbundet) {
+      S.live.forbindelse.sendBord();
+      S.vis = slut(S.t.calls) ? 'gennem' : 'bord';
+      render();
+    } else aabnRum();
+    return;
+  }
+  S.live?.forbindelse?.luk();
+  S.live = null;
   S.vis = slut(S.t.calls) ? 'gennem' : 'bord';
   gemLink();
   render();
@@ -87,14 +179,21 @@ function start() {
 function meld() {
   const t = S.t;
   if (!S.valgt || !lovlige(t.calls, t.giver).includes(S.valgt)) return;
-  const i = t.calls.length;
-  const alerts = { ...t.alerts };
-  if (S.alertAaben && S.alertTekst.trim()) alerts[i] = S.alertTekst.trim().slice(0, 80);
-  t.alerts = alerts;
-  t.calls = medAutoPas([...t.calls, S.valgt], t.giver);
+  const alert = S.alertAaben ? S.alertTekst : '';
+  const plads = S.alene ? paaTur(t.calls, t.giver) : S.me;
+  if (S.live?.rolle === 'gaest') {
+    if (!S.live.forbindelse?.forbundet) return;
+    S.live.forbindelse.meld(S.valgt, alert.trim());
+    S.venterSvar = true;
+  } else {
+    const ny = anvendBud(t, plads, S.valgt, alert);
+    if (!ny) return;
+    S.t = ny;
+    if (S.live?.rolle === 'vaert') S.live.forbindelse?.sendTilstand();
+    else gemLink();
+    S.vis = slut(ny.calls) ? 'gennem' : 'bord';
+  }
   S.valgt = null; S.alertAaben = false; S.alertTekst = ''; S.kopieret = false;
-  S.vis = slut(t.calls) ? 'gennem' : 'bord';
-  gemLink();
   render();
 }
 
@@ -108,6 +207,49 @@ function felterHtml(navn, r) {
   const l = (f, sy, cls = '') => `<label>${cls ? `<span class="r">${sy}</span>` : sy}<input class="n" data-f="${navn}.${f}" value="${esc(r.laengder[f])}" aria-label="${esc(SYM[f])} ${T('antal', 'count')}" inputmode="numeric" autocomplete="off"></label>`;
   return `${l('S', '♠')}${l('H', '♥', 'r')}${l('D', '♦', 'r')}${l('C', '♣')}
     <label>hp <input class="h" data-f="${navn}.hpFra" value="${esc(r.hpFra)}" inputmode="numeric" aria-label="hp ${T('fra', 'from')}"> – <input class="h" data-f="${navn}.hpTil" value="${esc(r.hpTil)}" inputmode="numeric" aria-label="hp ${T('til', 'to')}"></label>`;
+}
+
+function navnHtml() {
+  return `<label>${T('Dit navn', 'Your name')} <input data-f="navn" value="${esc(S.navn)}" size="12" maxlength="20" autocomplete="given-name"></label>`;
+}
+
+const FEJL_TEKST = {
+  'peer-unavailable': ['Rummet findes ikke, eller designeren har lukket det. Koden kan tjekkes, eller designeren kan oprette et nyt rum.', 'The room does not exist, or the designer has closed it. The code can be checked, or the designer can create a new room.'],
+  kode: ['Rumkoden har 8 tegn (bogstaver og tal).', 'The room code has 8 characters (letters and digits).'],
+  peerjs: ['Forbindelsen kunne ikke hentes (peerjs.min.js). I kan spille med link på skift i stedet.', 'The connection could not be loaded (peerjs.min.js). You can play with a link by turns instead.'],
+  'browser-incompatible': ['Browseren kan ikke lave en direkte forbindelse. I kan spille med link på skift i stedet.', 'The browser cannot make a direct connection. You can play with a link by turns instead.'],
+};
+const fejlTekst = (d) => T(...(FEJL_TEKST[d] || ['Forbindelsen kunne ikke oprettes (netværket eller den gratis tjeneste svarer ikke). I kan spille med link på skift i stedet.', 'The connection could not be made (the network or the free service does not answer). You can play with a link by turns instead.']));
+
+const PRIVAT = () => T('Forbindelsen går direkte mellem jeres to browsere. PeerJS’ gratis tjeneste formidler kun mødet, og kan browserne ikke nå hinanden direkte, sendes meldingerne gennem dens relæ. Kun navne, din makkers hånd og meldingerne sendes; intet gemmes.',
+  'The connection goes directly between your two browsers. The free PeerJS service only arranges the meeting, and if the browsers cannot reach each other directly, the calls go through its relay. Only names, your partner’s hand and the calls are sent; nothing is stored.');
+
+function rumHtml() {
+  const l = S.live;
+  const link = rumLink(l.kode);
+  const status = l.status === 'fejl' ? `<p class="mb-besked fejl" role="status">${fejlTekst(l.detalje)}</p>`
+    : `<p class="mb-besked" role="status">${l.status === 'venter' ? T('Rummet er åbent. Venter på makker …', 'The room is open. Waiting for your partner …') : T('Rummet åbnes …', 'Opening the room …')}</p>`;
+  return `${brodkrumme()}<h1>${T('Rummet', 'The room')}</h1>${status}
+  <section class="mb-boks"><h2>${T('Rumkode', 'Room code')}: <span class="mb-kode" id="rumkode">${esc(l.kode)}</span></h2>
+  <input class="bred mb-link" id="rumfelt" readonly value="${esc(link)}" aria-label="Link">
+  <div class="mb-raekke"><button type="button" class="mb-knap pri" data-h="kopierRum">${S.kopieret ? T('Kopieret', 'Copied') : T('Kopiér link', 'Copy link')}</button>${G.navigator.share ? `<button type="button" class="mb-knap" data-h="delRum">${T('Del …', 'Share …')}</button>` : ''}</div>
+  <p class="small">${T('Makker åbner linket (eller skriver koden på Meldebordet), skriver sit navn og får Nord.', 'Your partner opens the link (or types the code on the bidding table), enters a name and gets North.')}</p>
+  <p class="small">${PRIVAT()}</p></section>
+  <div class="mb-raekke">${l.status === 'fejl' ? `<button type="button" class="mb-knap pri" data-h="tilLink">${T('Spil med link på skift', 'Play with a link by turns')}</button>` : ''}<button type="button" class="mb-knap" data-h="ny">${T('Afbryd', 'Cancel')}</button></div>`;
+}
+
+function deltagHtml() {
+  const l = S.live;
+  let status = '';
+  if (l?.status === 'forbinder' || (l?.status === 'forbundet' && !S.t)) status = `<p class="mb-besked" role="status">${T('Forbinder til bordet …', 'Connecting to the table …')}</p>`;
+  else if (l?.status === 'fuldt') status = `<p class="mb-besked fejl" role="status">${T('Bordet har allerede to spillere.', 'The table already has two players.')}</p>`;
+  else if (l?.status === 'afbrudt') status = `<p class="mb-besked fejl" role="status">${T('Forbindelsen blev afbrudt.', 'The connection was lost.')}</p>`;
+  else if (l?.status === 'fejl') status = `<p class="mb-besked fejl" role="status">${fejlTekst(l.detalje)}</p>`;
+  return `${brodkrumme()}<h1>${T('Meldebordet', 'The bidding table')}</h1>
+  <p class="deck">${T('Din makker har inviteret dig til et bord. Du sidder Nord og ser kun din egen hånd.', 'Your partner has invited you to a table. You sit North and see only your own hand.')}</p>${status}
+  <section class="mb-boks"><div class="mb-raekke">${navnHtml()}<label>${T('Rumkode', 'Room code')} <input data-f="joinKode" value="${esc(S.joinKode)}" size="10" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"></label></div>
+  <div class="mb-raekke"><button type="button" class="mb-knap pri" data-h="deltag"${l?.status === 'forbinder' ? ' disabled' : ''}>${l && l.status !== 'forbinder' ? T('Prøv igen', 'Try again') : T('Gå til bordet', 'Go to the table')}</button></div>
+  <p class="small">${PRIVAT()}</p></section>`;
 }
 
 function lobbyHtml() {
@@ -124,7 +266,8 @@ function lobbyHtml() {
   <p class="deck">${T('Melding med makker ved et bord uden login. Den ene makker designer opgaven, og meldingerne sammenlignes bagefter med systemet.', 'Bidding with your partner at a table without a login. One partner designs the task, and the calls are compared with the system afterwards.')}</p>
   ${fejl ? `<p class="mb-besked fejl" role="status">${fejl}</p>` : ''}
   <section class="mb-boks"><h2>${T('Design opgaven', 'Design the task')}</h2>
-  <div class="mb-raekke"><label>${T('Spiltilstand', 'Mode')} <select data-f="mode"><option value="link"${S.mode === 'link' ? ' selected' : ''}>${T('Makkerpar, link på skift', 'Partners, link by turns')}</option><option value="alene"${S.mode === 'alene' ? ' selected' : ''}>${T('Øv alene (begge pladser)', 'Practise alone (both seats)')}</option></select></label></div>
+  <div class="mb-raekke"><label>${T('Spiltilstand', 'Mode')} <select data-f="mode"><option value="live"${S.mode === 'live' ? ' selected' : ''}>${T('Makkerpar, live (rumkode)', 'Partners, live (room code)')}</option><option value="link"${S.mode === 'link' ? ' selected' : ''}>${T('Makkerpar, link på skift', 'Partners, link by turns')}</option><option value="alene"${S.mode === 'alene' ? ' selected' : ''}>${T('Øv alene (begge pladser)', 'Practise alone (both seats)')}</option></select></label></div>
+  ${S.mode === 'live' ? navnHtml() : ''}
   <p class="small">${T('Du designer og sidder Syd, spiller med og kender ikke hænderne: de trækkes tilfældigt inden for rammerne, og du ser kun din egen hånd. Makker sidder Nord og kender hverken rammer eller mål. Rammerne bør være brede.', 'You design and sit South, you play and do not know the hands: they are drawn at random within the frames, and you see only your own hand. Your partner sits North and knows neither frames nor goal. The frames should be wide.')}</p>
   <div class="mb-raekke"><label>${T('Målet', 'The goal')} <select data-f="maal">${MAAL.map((m) => `<option value="${esc(m)}"${m === f.maal ? ' selected' : ''}>${m === 'fri' ? T('Intet mål (fri)', 'No goal (free)') : m === 'delkontrakt' ? T('Delkontrakt (ingen udgang)', 'Part score (no game)') : esc(m)}</option>`).join('')}</select></label></div>
   <p class="small">${T('Længder: tal (3), mindst (3+) eller højst (3-); tomt felt er vilkårligt. hp er samlet for hånden.', 'Lengths: a number (3), at least (3+) or at most (3-); an empty field is any. hp is the total for the hand.')}</p>
@@ -136,7 +279,11 @@ function lobbyHtml() {
   <label>${T('Zone', 'Vulnerability')} <select data-f="zone">${Object.entries(ZONE_TEKST).map(([k, v]) => `<option value="${k}"${k === f.zone ? ' selected' : ''}>${T(v[0], v[1])}</option>`).join('')}</select></label></div>
   <div class="mb-raekke"><label>${T('Dit system', 'Your system')} <select data-f="system">${sysValg}</select></label></div>
   <p class="small">${T('Systemet hentes fra', 'The system is taken from')} <a href="../mine-konventioner.html">${T('Mine konventioner', 'My conventions')}</a> ${T('i denne browser og bruges kun til facit og forslag til Alert.', 'in this browser and is used only for the key and for Alert suggestions.')}</p>
-  <div class="mb-raekke"><button type="button" class="mb-knap pri" data-h="start">${T('Start spillet', 'Start the game')}</button></div></section>`;
+  <div class="mb-raekke"><button type="button" class="mb-knap pri" data-h="start">${S.mode === 'live' && !S.live?.forbindelse?.forbundet ? T('Opret rum', 'Create a room') : T('Start spillet', 'Start the game')}</button></div></section>
+  ${S.live?.rolle === 'vaert' && S.live.forbindelse?.forbundet ? `<p class="small mb-ok">${T('Makker er stadig ved bordet; næste spil sendes, når det startes.', 'Your partner is still at the table; the next board is sent when it starts.')}</p>` : ''}
+  <section class="mb-boks"><h2>${T('Har du fået en rumkode?', 'Have you been given a room code?')}</h2>
+  <div class="mb-raekke">${navnHtml()}<label>${T('Rumkode', 'Room code')} <input data-f="joinKode" value="${esc(S.joinKode)}" size="10" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+  <button type="button" class="mb-knap" data-h="deltag">${T('Gå til bordet', 'Go to the table')}</button></div></section>`;
 }
 
 function pladsHtml(p, t, visning) {
@@ -149,7 +296,8 @@ function pladsHtml(p, t, visning) {
   } else if (visning.skjult.includes(p)) ind = `<span class="mb-bag">▮▮▮▮▮▮▮▮▮▮▮▮▮</span>`;
   else ind = `<span class="mb-tegn">${T('passer', 'passes')}</span>`;
   const rolle = (p === t.giver ? ` · ${T('giver', 'dealer')}` : '') + (p === t.designer ? ` · ${T('designer', 'designer')}` : '');
-  return `<div class="${kls} mb-${p}"><b>${NAVN(p)}${p === visning.mig ? ` (${T('dig', 'you')})` : ''}${esc(rolle)}</b>${ind}</div>`;
+  const navn = S.navne[p] ? ` · ${S.navne[p]}` : '';
+  return `<div class="${kls} mb-${p}"><b>${NAVN(p)}${esc(navn)}${p === visning.mig ? ` (${T('dig', 'you')})` : ''}${esc(rolle)}</b>${ind}</div>`;
 }
 
 function forloebHtml(t, visAlle) {
@@ -191,6 +339,20 @@ function alertHtml() {
     <p class="small">${T('En Alert og dens forklaring ses kun af modstanderne under meldingerne og af alle bagefter.', 'An Alert and its explanation are seen only by the opponents during the auction and by everyone afterwards.')}</p>`;
 }
 
+/** Forbindelsens linje på bordet og i gennemgangen: live med makker, eller afbrudt med vejen videre. */
+function liveHtml() {
+  const l = S.live;
+  if (!l) return '';
+  const makker = S.navne[partner(S.me)];
+  if (l.status === 'forbundet') return `<p class="small mb-ok" role="status">● ${T('Live', 'Live')}${makker ? ` ${T('med', 'with')} ${esc(makker)}` : ''} · ${T('rum', 'room')} ${esc(l.kode)}</p>`;
+  if (l.rolle === 'vaert') {
+    return `<div class="mb-besked fejl" role="status"><p>${l.status === 'fejl' ? fejlTekst(l.detalje) : T('Forbindelsen til makker er afbrudt. Makker kan åbne rumlinket igen og får bordet, som det står, eller I kan fortsætte med link på skift.', 'The connection to your partner is lost. Your partner can open the room link again and gets the table as it stands, or you can go on with a link by turns.')}</p>
+      <div class="mb-raekke"><button type="button" class="mb-knap" data-h="kopierRum">${S.kopieret ? T('Kopieret', 'Copied') : T('Kopiér rumlinket', 'Copy the room link')}</button><button type="button" class="mb-knap pri" data-h="tilLink">${T('Skift til link på skift', 'Switch to a link by turns')}</button></div></div>`;
+  }
+  return `<div class="mb-besked fejl" role="status"><p>${l.status === 'fejl' ? fejlTekst(l.detalje) : T('Forbindelsen til bordet er afbrudt. Designeren kan også sende et link, så I fortsætter på skift.', 'The connection to the table is lost. The designer can also send a link so you go on by turns.')}</p>
+    <div class="mb-raekke"><button type="button" class="mb-knap pri" data-h="deltag">${T('Prøv igen', 'Try again')}</button></div></div>`;
+}
+
 function bordHtml() {
   const t = S.t;
   const tur = paaTur(t.calls, t.giver);
@@ -203,15 +365,17 @@ function bordHtml() {
   const maalTekst = t.maal === 'fri' ? '' : t.maal === 'delkontrakt' ? T('delkontrakt', 'part score') : t.maal;
   const midte = `${T('Bord', 'Board')} ${t.nr}<br>${T('Zone', 'Vul.')}: ${T(ZONE_TEKST[t.zone][0], ZONE_TEKST[t.zone][1])}${erDesigner && maalTekst ? `<br>${T('Mål', 'Goal')}: <b>${sym(maalTekst)}</b>` : ''}`;
   const link = linkTekst();
-  const sendDel = !S.alene && !minTur ? `<div class="mb-boks"><h3>${T('Linket til makker', 'The link for your partner')}</h3>
+  const sendDel = !S.alene && !S.live && !minTur ? `<div class="mb-boks"><h3>${T('Linket til makker', 'The link for your partner')}</h3>
     <input class="bred mb-link" id="linkfelt" readonly value="${esc(link)}" aria-label="Link">
     <div class="mb-raekke"><button type="button" class="mb-knap pri" data-h="kopier">${S.kopieret ? T('Kopieret', 'Copied') : T('Kopiér link', 'Copy link')}</button>${G.navigator.share ? `<button type="button" class="mb-knap" data-h="del">${T('Del …', 'Share …')}</button>` : ''}</div>
     <p class="small">${T('Makker åbner linket, ser sin egen hånd og meldingerne og melder videre. Linket bærer selve uddelingen og meldingerne; intet sendes til en server.', 'Your partner opens the link, sees their own hand and the calls and bids on. The link carries the deal itself and the calls; nothing is sent to a server.')}</p></div>` : '';
+  const kanMelde = S.valgt && !S.venterSvar && (S.live?.rolle !== 'gaest' || S.live.forbindelse?.forbundet);
   const tur_ = minTur
-    ? `<div><h2>${T('Din melding', 'Your call')}${S.alene ? ` (${NAVN(tur)})` : ''}</h2>${boksHtml(t)}${alertHtml()}<div class="mb-raekke"><button type="button" class="mb-knap pri" data-h="meld"${S.valgt ? '' : ' disabled'}>${T('Meld', 'Bid')}</button></div></div>`
+    ? `<div><h2>${T('Din melding', 'Your call')}${S.alene ? ` (${NAVN(tur)})` : ''}</h2>${boksHtml(t)}${alertHtml()}<div class="mb-raekke"><button type="button" class="mb-knap pri" data-h="meld"${kanMelde ? '' : ' disabled'}>${T('Meld', 'Bid')}</button>${S.venterSvar ? `<span class="small">${T('Sendt …', 'Sent …')}</span>` : ''}</div></div>`
     : `<div><h2>${T('Venter på makker', 'Waiting for your partner')}</h2><p>${T('Det er', 'It is')} ${NAVN(tur)}${T('s tur.', "'s turn.")}</p></div>`;
   return `${brodkrumme()}<h1>${T('Meldebordet', 'The bidding table')}</h1>
   <div class="mb-filt" aria-label="${T('Bordet', 'The table')}">${PLADSER.map((p) => (p === 'E' || p === 'W') ? `<div class="mb-plads mb-${p}"><b>${NAVN(p)}${p === t.giver ? ` · ${T('giver', 'dealer')}` : ''}</b><span class="mb-tegn">${T('passer', 'passes')}</span></div>` : pladsHtml(p, t, visning)).join('')}<div class="mb-midte">${midte}</div></div>
+  ${liveHtml()}
   <div class="mb-sider"><div><h2>${T('Meldeforløb', 'Auction')}</h2>${forloebHtml(t, false)}</div>${tur_}</div>${sendDel}
   <div class="mb-raekke"><button type="button" class="mb-knap" data-h="ny">${T('Afbryd spillet', 'Abandon the game')}</button></div>`;
 }
@@ -245,13 +409,15 @@ function gennemHtml() {
   ${maalLinje || `<div class="mb-opg">${T('I endte i', 'You ended in')} <b>${kt}</b>.</div>`}
   <div class="mb-filt">${['N', 'W', 'E', 'S'].map((p) => `<div class="mb-plads mb-${p}${p === 'S' ? ' mig' : ''}"><b>${NAVN(p)}</b>${haandHtml(haender[p])}<span class="mb-tegn">${hpAf(haender[p])} hp · ${moensterAf(haender[p])}</span></div>`).join('')}<div class="mb-midte">${T('Bord', 'Board')} ${t.nr}</div></div>
   <div class="mb-sider"><div><h2>${T('Meldeforløb', 'Auction')}</h2>${forloebHtml(t, true)}${alertListe ? `<ul class="small">${alertListe}</ul>` : ''}</div><div>${facitHtml}</div></div>
-  <div class="mb-raekke"><button type="button" class="mb-knap pri" data-h="naeste">${T('Næste spil', 'Next board')}</button><button type="button" class="mb-knap" data-h="kopierForloeb">${T('Kopiér meldeforløb', 'Copy auction')}</button><button type="button" class="mb-knap" data-h="pbn">${T('Eksportér PBN', 'Export PBN')}</button>${S.alene ? '' : `<button type="button" class="mb-knap" data-h="kopier">${S.kopieret ? T('Kopieret', 'Copied') : T('Kopiér link', 'Copy link')}</button>`}</div>`;
+  ${liveHtml()}${S.live?.rolle === 'gaest' ? `<p class="small">${T('Designeren starter næste spil; det kommer af sig selv her.', 'The designer starts the next board; it arrives here by itself.')}</p>` : ''}
+  <div class="mb-raekke">${S.live?.rolle === 'gaest' ? '' : `<button type="button" class="mb-knap pri" data-h="naeste">${T('Næste spil', 'Next board')}</button>`}<button type="button" class="mb-knap" data-h="kopierForloeb">${T('Kopiér meldeforløb', 'Copy auction')}</button><button type="button" class="mb-knap" data-h="pbn">${T('Eksportér PBN', 'Export PBN')}</button>${S.alene || S.live ? '' : `<button type="button" class="mb-knap" data-h="kopier">${S.kopieret ? T('Kopieret', 'Copied') : T('Kopiér link', 'Copy link')}</button>`}</div>`;
 }
 
 function render() {
   const el = root();
   if (!el) return;
-  el.innerHTML = S.vis === 'lobby' ? lobbyHtml() : S.vis === 'bord' ? bordHtml() : gennemHtml();
+  const vis = { lobby: lobbyHtml, rum: rumHtml, deltag: deltagHtml, bord: bordHtml, gennem: gennemHtml }[S.vis] || lobbyHtml;
+  el.innerHTML = vis();
 }
 
 // ---------- handlinger ----------
@@ -275,7 +441,17 @@ function handling(h, el) {
     case 'forslag': S.alertTekst = el.dataset.tekst; render(); return;
     case 'kopier': kopier(linkTekst(), '#linkfelt'); return;
     case 'del': G.navigator.share({ title: T('Meldebordet', 'The bidding table'), url: linkTekst() }).catch(() => {}); return;
-    case 'ny': S.vis = 'lobby'; S.t = null; S.besked = null; try { G.history.replaceState(null, '', G.location.pathname); } catch { /* ingen */ } render(); return;
+    case 'ny':
+      S.live?.forbindelse?.luk(); S.live = null; S.navne = {}; S.venterSvar = false;
+      S.vis = 'lobby'; S.t = null; S.besked = null; try { G.history.replaceState(null, '', G.location.pathname); } catch { /* ingen */ } render(); return;
+    case 'deltag': deltag(); return;
+    case 'kopierRum': kopier(rumLink(S.live.kode), '#rumfelt'); return;
+    case 'delRum': G.navigator.share({ title: T('Meldebordet', 'The bidding table'), url: rumLink(S.live.kode) }).catch(() => {}); return;
+    case 'tilLink':
+      // Fald tilbage: værten har hele bordet og kan fortsætte med link på skift.
+      S.live?.forbindelse?.luk(); S.live = null; S.mode = 'link'; S.kopieret = false;
+      if (S.t) { S.vis = slut(S.t.calls) ? 'gennem' : 'bord'; gemLink(); } else S.vis = 'lobby';
+      render(); return;
     case 'naeste': {
       const nr = t.nr + 1;
       S.form.nr = nr; S.form.giver = giverForNr(nr); S.form.zone = zoneForNr(nr);
@@ -300,6 +476,8 @@ function handling(h, el) {
 function saetFelt(sti, v) {
   if (sti === 'mode') { S.mode = v; return; }
   if (sti === 'alertTekst') { S.alertTekst = v; return; }
+  if (sti === 'navn') { S.navn = renNavn(v); gemNavn(S.navn); return; }
+  if (sti === 'joinKode') { S.joinKode = v; return; }
   const dele = sti.split('.');
   if (dele[0] === 'syd' || dele[0] === 'nord') {
     const r = S.form[dele[0]];
@@ -323,10 +501,13 @@ function bind() {
   el.addEventListener('change', (e) => { if (e.target.dataset.f && (e.target.tagName === 'SELECT' || e.target.dataset.f === 'nr')) { saetFelt(e.target.dataset.f, e.target.value); render(); } });
   // replaceState udløser ikke hashchange, så en ændring her er et nyt link, som er sat ind i adresselinjen.
   G.addEventListener('hashchange', () => { if (G.location.hash) { fraHash(); render(); } });
+  // Lukkes fanen, får makker det at vide med det samme i stedet for efter WebRTC's egen tidsgrænse.
+  G.addEventListener('pagehide', () => { S.live?.forbindelse?.luk(); });
 }
 
 if (typeof G.document !== 'undefined' && G.document.getElementById('meldebord')) {
   bind();
-  fraHash();
+  const rum = renKode(new URLSearchParams(G.location.search).get('rum'));
+  if (rum) { S.joinKode = rum; S.vis = 'deltag'; } else fraHash();
   render();
 }

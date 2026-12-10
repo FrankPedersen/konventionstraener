@@ -350,3 +350,28 @@ export function fingeraftryk(system, konventioner) {
 
 /** Konventionerne i et system i systemets rækkefølge. */
 export const konventionerIForloeb = (system, alle) => (system?.konventioner || []).map((id) => alle.find((k) => k.id === id)).filter(Boolean);
+
+// ---------- en melding lægges på bordet ----------
+
+/** Lægger meldingen fra pladsen på bordet og lader Øst og Vest passe. Giver den nye tilstand (calls og alerts) eller null,
+ *  hvis pladsen ikke er på tur, meldingerne er slut, eller meldingen ikke er lovlig. alert er forklaringen (højst 80 tegn). */
+export function anvendBud(t, plads, bud, alert = '') {
+  if (slut(t.calls) || paaTur(t.calls, t.giver) !== plads || !lovlige(t.calls, t.giver).includes(bud)) return null;
+  const alerts = { ...t.alerts };
+  const tekst = String(alert ?? '').trim().slice(0, 80);
+  if (tekst) alerts[t.calls.length] = tekst;
+  return { ...t, alerts, calls: medAutoPas([...t.calls, bud], t.giver) };
+}
+
+/** De Alert-forklaringer, pladsen må se: under meldingerne kun dens egne og modstandernes (Øst og Vest melder ikke her),
+ *  bagefter alle. */
+export function synligeAlerts(t, plads) {
+  if (slut(t.calls)) return { ...t.alerts };
+  const gi = PLADSER.indexOf(t.giver);
+  const ud = {};
+  for (const [i, tekst] of Object.entries(t.alerts || {})) {
+    const fra = PLADSER[(gi + Number(i)) % 4];
+    if (fra === plads || side(fra) !== side(plads)) ud[i] = tekst;
+  }
+  return ud;
+}

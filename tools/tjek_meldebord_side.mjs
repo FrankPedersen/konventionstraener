@@ -8,6 +8,7 @@
 // 4. Gennemgangen viser alle hænder, målet, meldingerne mod systemet og PBN; ugyldige links giver en besked.
 // 5. Øv alene: begge pladser kan melde spillet færdigt.
 // 6. Ingen vandret scroll ved 320, 390 og 1280 px på dansk og engelsk, og ingen kald uden for sitet.
+// Live-forbindelsen (session 2) tjekkes i tools/tjek_meldebord_live.mjs.
 //
 // Kræver Node 22+ og Chrome eller Edge.
 import { spawn } from 'node:child_process';
@@ -166,6 +167,8 @@ try {
 
   // 1. Designet og start
   tjek((await tekst('#meldebord h1')) === 'Meldebordet', 'lobbyen vises');
+  tjek((await kør(`document.querySelector('[data-f="mode"]').value`)) === 'live', 'live er standard');
+  await sæt('[data-f="mode"]', 'link');
   await sæt('[data-f="maal"]', '3NT');
   await sæt('[data-f="system"]', 'mit');
   await sæt('[data-f="syd.hpFra"]', '10'); await sæt('[data-f="syd.hpTil"]', '14');
@@ -234,6 +237,7 @@ try {
       await størrelse(b);
       await åbn(`${SIDE}?lang=${lang}`);
       let ud = await udenScroll();
+      await sæt('[data-f="mode"]', 'link');
       tjek(ud <= 0, `lobbyen ved ${b} px, ${lang}: ingen vandret scroll`, `${ud} px`);
       await sæt('[data-f="syd.hpFra"]', '0');
       await klik('[data-h="start"]');
