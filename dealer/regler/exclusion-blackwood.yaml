@@ -1,0 +1,202 @@
+konvention: Exclusion Blackwood (Voidwood)
+beskrivelse: Spring over udgang i en ny farve efter 1♥ – 3♥ eller 1♠ – 3♠ viser renonce og spørger om nøglekort uden esset i renoncefarven; svarene er trin (0314).
+
+# Bygget efter docs/specs/SPEC-exclusion-blackwood.md (Franks godkendelse 10. december 2026): 4♠ er spar-renonce over hjerter,
+# svarene er 0314, spørgeren har 16-19 hp, mindst 2 nøglekort uden for renoncefarven og kontrol i de to andre sidefarver.
+# 4 nøglekort kan ikke forekomme med 10-12 hp, så betingelsen '== 4' rammer aldrig.
+
+situationer:
+
+  - id: excl_1hj
+    forloeb: "1♥ - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 16 og hp <= 19 og trumf >= 5"
+    uden_for:
+      # Uden renonce: almindelig RKCB eller cuebid
+      - "spar >= 1 og ruder >= 1 og kloer >= 1"
+      # Renonce, men for få nøglekort eller en sidefarve uden kontrol
+      - "spar == 0 og (noeglekort_ekskl(trumf, spar) <= 1 eller kontrol(ruder) == 0 eller kontrol(kloer) == 0)"
+      - "ruder == 0 og (noeglekort_ekskl(trumf, ruder) <= 1 eller kontrol(spar) == 0 eller kontrol(kloer) == 0)"
+      - "kloer == 0 og (noeglekort_ekskl(trumf, kloer) <= 1 eller kontrol(spar) == 0 eller kontrol(ruder) == 0)"
+    regler:
+      - melding: "4♠"
+        betingelse: "spar == 0"
+        naeste: "svar_1hj_4sp"
+        viser: "Exclusion Blackwood: renonce i spar og spørgsmål om nøglekort uden esset i spar (3 esser og trumfkonge)"
+        viser_en: "Exclusion Blackwood: a void in spades, asking for key cards excluding the spade ace (3 aces and the trump king)"
+      - melding: "5♣"
+        betingelse: "kloer == 0"
+        naeste: "svar_1hj_5kl"
+        viser: "Exclusion Blackwood: renonce i klør og spørgsmål om nøglekort uden esset i klør (3 esser og trumfkonge)"
+        viser_en: "Exclusion Blackwood: a void in clubs, asking for key cards excluding the club ace (3 aces and the trump king)"
+      - melding: "5♦"
+        betingelse: "ruder == 0"
+        naeste: "svar_1hj_5ru"
+        viser: "Exclusion Blackwood: renonce i ruder og spørgsmål om nøglekort uden esset i ruder (3 esser og trumfkonge)"
+        viser_en: "Exclusion Blackwood: a void in diamonds, asking for key cards excluding the diamond ace (3 aces and the trump king)"
+
+  - id: excl_1sp
+    forloeb: "1♠ - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 16 og hp <= 19 og trumf >= 5"
+    uden_for:
+      # Uden renonce: almindelig RKCB eller cuebid
+      - "hjerter >= 1 og ruder >= 1 og kloer >= 1"
+      # Renonce, men for få nøglekort eller en sidefarve uden kontrol
+      - "hjerter == 0 og (noeglekort_ekskl(trumf, hjerter) <= 1 eller kontrol(ruder) == 0 eller kontrol(kloer) == 0)"
+      - "ruder == 0 og (noeglekort_ekskl(trumf, ruder) <= 1 eller kontrol(hjerter) == 0 eller kontrol(kloer) == 0)"
+      - "kloer == 0 og (noeglekort_ekskl(trumf, kloer) <= 1 eller kontrol(hjerter) == 0 eller kontrol(ruder) == 0)"
+    regler:
+      - melding: "5♣"
+        betingelse: "kloer == 0"
+        naeste: "svar_1sp_5kl"
+        viser: "Exclusion Blackwood: renonce i klør og spørgsmål om nøglekort uden esset i klør (3 esser og trumfkonge)"
+        viser_en: "Exclusion Blackwood: a void in clubs, asking for key cards excluding the club ace (3 aces and the trump king)"
+      - melding: "5♦"
+        betingelse: "ruder == 0"
+        naeste: "svar_1sp_5ru"
+        viser: "Exclusion Blackwood: renonce i ruder og spørgsmål om nøglekort uden esset i ruder (3 esser og trumfkonge)"
+        viser_en: "Exclusion Blackwood: a void in diamonds, asking for key cards excluding the diamond ace (3 aces and the trump king)"
+      - melding: "5♥"
+        betingelse: "hjerter == 0"
+        naeste: "svar_1sp_5hj"
+        viser: "Exclusion Blackwood: renonce i hjerter og spørgsmål om nøglekort uden esset i hjerter (3 esser og trumfkonge)"
+        viser_en: "Exclusion Blackwood: a void in hearts, asking for key cards excluding the heart ace (3 aces and the trump king)"
+
+  - id: svar_1hj_4sp
+    forloeb: "1♥ - Pas - 3♥ - Pas - 4♠ - Pas - ?"
+    trumf: hjerter
+    alfa: spar
+    forudsaetning: "hp >= 10 og hp <= 12 og trumf >= 4"
+    regler:
+      - melding: "4NT"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 0 eller noeglekort_ekskl(trumf, alfa) == 3"
+        viser: "1. trin: 0 eller 3 nøglekort (uden esset i spar)"
+        viser_en: "Step 1: 0 or 3 key cards (excluding the spade ace)"
+      - melding: "5♣"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 1 eller noeglekort_ekskl(trumf, alfa) == 4"
+        viser: "2. trin: 1 eller 4 nøglekort (uden esset i spar)"
+        viser_en: "Step 2: 1 or 4 key cards (excluding the spade ace)"
+      - melding: "5♦"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 2 og ikke har_dame(trumf)"
+        viser: "3. trin: 2 nøglekort uden trumfdame (uden esset i spar)"
+        viser_en: "Step 3: 2 key cards without the trump queen (excluding the spade ace)"
+      - melding: "5♥"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 2 og har_dame(trumf)"
+        viser: "4. trin: 2 nøglekort med trumfdame (uden esset i spar)"
+        viser_en: "Step 4: 2 key cards with the trump queen (excluding the spade ace)"
+
+  - id: svar_1hj_5kl
+    forloeb: "1♥ - Pas - 3♥ - Pas - 5♣ - Pas - ?"
+    trumf: hjerter
+    alfa: kloer
+    forudsaetning: "hp >= 10 og hp <= 12 og trumf >= 4"
+    regler:
+      - melding: "5♦"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 0 eller noeglekort_ekskl(trumf, alfa) == 3"
+        viser: "1. trin: 0 eller 3 nøglekort (uden esset i klør)"
+        viser_en: "Step 1: 0 or 3 key cards (excluding the club ace)"
+      - melding: "5♥"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 1 eller noeglekort_ekskl(trumf, alfa) == 4"
+        viser: "2. trin: 1 eller 4 nøglekort (uden esset i klør)"
+        viser_en: "Step 2: 1 or 4 key cards (excluding the club ace)"
+      - melding: "5♠"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 2 og ikke har_dame(trumf)"
+        viser: "3. trin: 2 nøglekort uden trumfdame (uden esset i klør)"
+        viser_en: "Step 3: 2 key cards without the trump queen (excluding the club ace)"
+      - melding: "5NT"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 2 og har_dame(trumf)"
+        viser: "4. trin: 2 nøglekort med trumfdame (uden esset i klør)"
+        viser_en: "Step 4: 2 key cards with the trump queen (excluding the club ace)"
+
+  - id: svar_1hj_5ru
+    forloeb: "1♥ - Pas - 3♥ - Pas - 5♦ - Pas - ?"
+    trumf: hjerter
+    alfa: ruder
+    forudsaetning: "hp >= 10 og hp <= 12 og trumf >= 4"
+    regler:
+      - melding: "5♥"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 0 eller noeglekort_ekskl(trumf, alfa) == 3"
+        viser: "1. trin: 0 eller 3 nøglekort (uden esset i ruder)"
+        viser_en: "Step 1: 0 or 3 key cards (excluding the diamond ace)"
+      - melding: "5♠"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 1 eller noeglekort_ekskl(trumf, alfa) == 4"
+        viser: "2. trin: 1 eller 4 nøglekort (uden esset i ruder)"
+        viser_en: "Step 2: 1 or 4 key cards (excluding the diamond ace)"
+      - melding: "5NT"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 2 og ikke har_dame(trumf)"
+        viser: "3. trin: 2 nøglekort uden trumfdame (uden esset i ruder)"
+        viser_en: "Step 3: 2 key cards without the trump queen (excluding the diamond ace)"
+      - melding: "6♣"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 2 og har_dame(trumf)"
+        viser: "4. trin: 2 nøglekort med trumfdame (uden esset i ruder)"
+        viser_en: "Step 4: 2 key cards with the trump queen (excluding the diamond ace)"
+
+  - id: svar_1sp_5kl
+    forloeb: "1♠ - Pas - 3♠ - Pas - 5♣ - Pas - ?"
+    trumf: spar
+    alfa: kloer
+    forudsaetning: "hp >= 10 og hp <= 12 og trumf >= 4"
+    regler:
+      - melding: "5♦"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 0 eller noeglekort_ekskl(trumf, alfa) == 3"
+        viser: "1. trin: 0 eller 3 nøglekort (uden esset i klør)"
+        viser_en: "Step 1: 0 or 3 key cards (excluding the club ace)"
+      - melding: "5♥"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 1 eller noeglekort_ekskl(trumf, alfa) == 4"
+        viser: "2. trin: 1 eller 4 nøglekort (uden esset i klør)"
+        viser_en: "Step 2: 1 or 4 key cards (excluding the club ace)"
+      - melding: "5♠"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 2 og ikke har_dame(trumf)"
+        viser: "3. trin: 2 nøglekort uden trumfdame (uden esset i klør)"
+        viser_en: "Step 3: 2 key cards without the trump queen (excluding the club ace)"
+      - melding: "5NT"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 2 og har_dame(trumf)"
+        viser: "4. trin: 2 nøglekort med trumfdame (uden esset i klør)"
+        viser_en: "Step 4: 2 key cards with the trump queen (excluding the club ace)"
+
+  - id: svar_1sp_5ru
+    forloeb: "1♠ - Pas - 3♠ - Pas - 5♦ - Pas - ?"
+    trumf: spar
+    alfa: ruder
+    forudsaetning: "hp >= 10 og hp <= 12 og trumf >= 4"
+    regler:
+      - melding: "5♥"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 0 eller noeglekort_ekskl(trumf, alfa) == 3"
+        viser: "1. trin: 0 eller 3 nøglekort (uden esset i ruder)"
+        viser_en: "Step 1: 0 or 3 key cards (excluding the diamond ace)"
+      - melding: "5♠"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 1 eller noeglekort_ekskl(trumf, alfa) == 4"
+        viser: "2. trin: 1 eller 4 nøglekort (uden esset i ruder)"
+        viser_en: "Step 2: 1 or 4 key cards (excluding the diamond ace)"
+      - melding: "5NT"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 2 og ikke har_dame(trumf)"
+        viser: "3. trin: 2 nøglekort uden trumfdame (uden esset i ruder)"
+        viser_en: "Step 3: 2 key cards without the trump queen (excluding the diamond ace)"
+      - melding: "6♣"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 2 og har_dame(trumf)"
+        viser: "4. trin: 2 nøglekort med trumfdame (uden esset i ruder)"
+        viser_en: "Step 4: 2 key cards with the trump queen (excluding the diamond ace)"
+
+  - id: svar_1sp_5hj
+    forloeb: "1♠ - Pas - 3♠ - Pas - 5♥ - Pas - ?"
+    trumf: spar
+    alfa: hjerter
+    forudsaetning: "hp >= 10 og hp <= 12 og trumf >= 4"
+    regler:
+      - melding: "5♠"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 0 eller noeglekort_ekskl(trumf, alfa) == 3"
+        viser: "1. trin: 0 eller 3 nøglekort (uden esset i hjerter)"
+        viser_en: "Step 1: 0 or 3 key cards (excluding the heart ace)"
+      - melding: "5NT"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 1 eller noeglekort_ekskl(trumf, alfa) == 4"
+        viser: "2. trin: 1 eller 4 nøglekort (uden esset i hjerter)"
+        viser_en: "Step 2: 1 or 4 key cards (excluding the heart ace)"
+      - melding: "6♣"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 2 og ikke har_dame(trumf)"
+        viser: "3. trin: 2 nøglekort uden trumfdame (uden esset i hjerter)"
+        viser_en: "Step 3: 2 key cards without the trump queen (excluding the heart ace)"
+      - melding: "6♦"
+        betingelse: "noeglekort_ekskl(trumf, alfa) == 2 og har_dame(trumf)"
+        viser: "4. trin: 2 nøglekort med trumfdame (uden esset i hjerter)"
+        viser_en: "Step 4: 2 key cards with the trump queen (excluding the heart ace)"
