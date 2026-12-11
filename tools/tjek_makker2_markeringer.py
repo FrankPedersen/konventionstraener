@@ -89,6 +89,15 @@ RETTELSER = [
      '<strong>lavt kort = lige antal</strong> (lavt-højt),\n<strong>højt kort = ulige antal</strong> (højt-lavt)'),
     ('fra en svag farve uden honnør (»top af\nintet«).', 'fra en svag farve uden honnør; fra to kort\nspilles det højeste (»top af intet«).'),
     ('vejer tungere end fire overstik (1 imp).', 'vejer tungere end et overstik (1 imp).'),
+    # AA (Franks ja 10. dec. 2026): Flannery er præcis 5-4, så 6+ hjerter med 4 spar åbnes 1♥ (som i dealer/core.py)
+    ('Med 5-5 i majorerne åbnes 1<span style="color:#c62828">♥</span> (Franks valg 3. november 2026).</p>',
+     'Med 5-5 i majorerne åbnes 1<span style="color:#c62828">♥</span> (Franks valg 3. november 2026). Med 6 hjerter eller flere og 4 spar åbnes også 1<span style="color:#c62828">♥</span>, for Flannery er præcis 5-4.</p>'),
+    ('Med 5-5 i majorerne åbnes 1<span style="color:#c62828">♥</span>. Flannerys gevinst',
+     'Med 5-5 i majorerne åbnes 1<span style="color:#c62828">♥</span>. Med 6 hjerter eller flere og 4 spar åbnes også 1<span style="color:#c62828">♥</span>. Flannerys gevinst'),
+    ('undtagelsen er 5-5 i majorerne, der åbnes 1<span style="color:#c62828">♥</span>. Det gør åbners',
+     'undtagelserne er 5-5 i majorerne og 6 hjerter eller flere med 4 spar, der åbnes 1<span style="color:#c62828">♥</span>. Det gør åbners'),
+    ('1<span style="color:#c62828">♥</span> lover under 4 spar eller 16+ hp; 5-5 i majorerne åbnes 1<span style="color:#c62828">♥</span></td>',
+     '1<span style="color:#c62828">♥</span> lover under 4 spar eller 16+ hp; 5-5 i majorerne og 6+ hjerter med 4 spar åbnes også 1<span style="color:#c62828">♥</span></td>'),
 ]
 forventet = FOER.replace('\r\n', '\n')
 for gammel, ny in RETTELSER:
