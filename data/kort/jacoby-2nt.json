@@ -1,0 +1,931 @@
+{
+  "skabelon": "konvention/2",
+  "type": "melding",
+  "id": "jacoby-2nt",
+  "navn": "Jacoby 2NT",
+  "undertitel": "Udgangskrævende majorstøtte: 2NT over 1♥/1♠, og åbner beskriver sin hånd med ét bud",
+  "kilde": "Specifikation af Jacoby 2NT, rettet efter gennemgang 11. december 2026",
+  "kategori": "svar",
+  "noegle": "gul",
+  "alert": "Jacoby 2NT: 4+ støtte, 13+ hp, udgangskrav",
+  "formaal": "Vise 4+ støtte til makkers major og udgangsstyrke uden at melde en farve, så åbner kan beskrive sin fordeling og styrke og parret finder ud af, om der er slem.",
+  "forveksles": [
+    "Bekkasin 2NT",
+    "Splinter",
+    "Truscott 2NT",
+    "Naturligt 2NT (11–12 hp)"
+  ],
+  "situation": {
+    "auction": [
+      [
+        "Makker",
+        "1♥"
+      ],
+      [
+        "Modstander",
+        "Pas"
+      ],
+      [
+        "Dig",
+        "2NT"
+      ],
+      [
+        "Modstander",
+        "Pas"
+      ],
+      [
+        "Makker",
+        "?"
+      ]
+    ],
+    "tekst": "Svarer melder 2NT over makkers 1♥ eller 1♠ i uforstyrret meldeforløb. Meldingen er kunstig: den lover støtte i åbningsfarven og er krav til udgang.",
+    "gaelderFor": "1♥ – 2NT og 1♠ – 2NT i uforstyrret meldeforløb og åbners genmelding"
+  },
+  "kortfortalt": "Svarer har 4+ støtte og 13+ hp (med singleton eller renonce kun med 15+ hp; 13–14 hp med kortfarve er en splinter). Åbner melder kortfarve på 3-trinnet, god 5-farve på 4-trinnet, 3 i åbningsfarven med 18+, 3NT med 15–17 og 4 i åbningsfarven med minimum.",
+  "meldinger": [
+    {
+      "gruppe": "Svarers 2NT"
+    },
+    {
+      "bud": "2NT over 1♥ / 1♠",
+      "noegle": "gul",
+      "styrke": "13+ hp",
+      "viser": "4+ støtte i åbningsfarven; udgangskrav. Med singleton eller renonce kun med 15+ hp",
+      "krav": "Udgang"
+    },
+    {
+      "gruppe": "Åbners genmelding (12–19 hp, 5+ i åbningsfarven)"
+    },
+    {
+      "bud": "4♦ / 4♣",
+      "noegle": "gul",
+      "viser": "God 5-farve i ruder eller klør (mindst 2 af de 3 øverste honnører), også med kortfarve"
+    },
+    {
+      "bud": "3♣ / 3♦ / 3M i den anden major",
+      "noegle": "gul",
+      "viser": "Singleton eller renonce i den meldte farve, uden god 5-farve; alle styrker. Ved to kortfarver melder åbner den laveste først"
+    },
+    {
+      "bud": "3 i åbningsfarven",
+      "noegle": "gul",
+      "viser": "Ingen kortfarve og ingen god 5-farve; sleminteresse",
+      "styrke": "18+ hp"
+    },
+    {
+      "bud": "3NT",
+      "noegle": "gul",
+      "viser": "Ingen kortfarve og ingen god 5-farve",
+      "styrke": "15–17 hp"
+    },
+    {
+      "bud": "4 i åbningsfarven",
+      "noegle": "gul",
+      "viser": "Minimum, ingen kortfarve og ingen god 5-farve; afmelding i udgang",
+      "styrke": "12–14 hp"
+    }
+  ],
+  "fortsaettelser": [
+    {
+      "titel": "Åbner efter 1♥ – 2NT",
+      "auction": [
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "4♦ / 4♣",
+          "noegle": "gul",
+          "viser": "God 5-farve (mindst 2 af de 3 øverste honnører), også med kortfarve"
+        },
+        {
+          "bud": "3♣ / 3♦ / 3♠",
+          "noegle": "gul",
+          "viser": "Singleton eller renonce i den meldte farve"
+        },
+        {
+          "bud": "3♥",
+          "noegle": "gul",
+          "viser": "Ingen kortfarve; sleminteresse",
+          "styrke": "18+ hp"
+        },
+        {
+          "bud": "3NT",
+          "noegle": "gul",
+          "viser": "Ingen kortfarve",
+          "styrke": "15–17 hp"
+        },
+        {
+          "bud": "4♥",
+          "noegle": "gul",
+          "viser": "Minimum, ingen kortfarve",
+          "styrke": "12–14 hp"
+        }
+      ]
+    },
+    {
+      "titel": "Åbner efter 1♠ – 2NT",
+      "auction": [
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "4♦ / 4♣",
+          "noegle": "gul",
+          "viser": "God 5-farve (mindst 2 af de 3 øverste honnører), også med kortfarve"
+        },
+        {
+          "bud": "3♣ / 3♦ / 3♥",
+          "noegle": "gul",
+          "viser": "Singleton eller renonce i den meldte farve"
+        },
+        {
+          "bud": "3♠",
+          "noegle": "gul",
+          "viser": "Ingen kortfarve; sleminteresse",
+          "styrke": "18+ hp"
+        },
+        {
+          "bud": "3NT",
+          "noegle": "gul",
+          "viser": "Ingen kortfarve",
+          "styrke": "15–17 hp"
+        },
+        {
+          "bud": "4♠",
+          "noegle": "gul",
+          "viser": "Minimum, ingen kortfarve",
+          "styrke": "12–14 hp"
+        }
+      ]
+    }
+  ],
+  "indmelding": [],
+  "eksempler": [
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          8,
+          6
+        ],
+        "H": [
+          14,
+          12,
+          8,
+          4,
+          2
+        ],
+        "D": [
+          13,
+          6
+        ],
+        "C": [
+          9,
+          8,
+          4
+        ]
+      },
+      "svar": "2NT",
+      "forklaring": "13 hp og fordelingen 3-5-2-3: 2NT. Meldingen viser: Jacoby 2NT: 4+ hjerter, 13+ hp (med singleton eller renonce kun med 15+ hp); udgangskrav."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          10
+        ],
+        "H": [
+          14,
+          13,
+          12,
+          11,
+          10,
+          9,
+          3,
+          2
+        ],
+        "D": [
+          11,
+          10,
+          7
+        ],
+        "C": []
+      },
+      "svar": "2NT",
+      "forklaring": "15 hp og fordelingen 2-8-3-0: 2NT. Meldingen viser: Jacoby 2NT: 4+ hjerter, 13+ hp (med singleton eller renonce kun med 15+ hp); udgangskrav."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          12,
+          10,
+          8,
+          3,
+          2
+        ],
+        "H": [
+          13,
+          12,
+          2
+        ],
+        "D": [
+          14,
+          13,
+          12,
+          11,
+          2
+        ],
+        "C": []
+      },
+      "svar": "2NT",
+      "forklaring": "17 hp og fordelingen 5-3-5-0: 2NT. Meldingen viser: Jacoby 2NT: 4+ spar, 13+ hp (med singleton eller renonce kun med 15+ hp); udgangskrav."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          12,
+          11,
+          9,
+          7
+        ],
+        "H": [
+          12,
+          11,
+          10,
+          9,
+          6
+        ],
+        "D": [
+          14,
+          12,
+          7,
+          2
+        ],
+        "C": []
+      },
+      "svar": "3♣",
+      "forklaring": "12 hp og fordelingen 4-5-4-0: 3♣. Meldingen viser: Singleton eller renonce i klør (alle styrker), uden god 5-farve."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          12,
+          3
+        ],
+        "H": [
+          14,
+          11,
+          10,
+          8,
+          6,
+          4,
+          2
+        ],
+        "D": [],
+        "C": [
+          14,
+          8,
+          5
+        ]
+      },
+      "svar": "3♦",
+      "forklaring": "15 hp og fordelingen 3-7-0-3: 3♦. Meldingen viser: Singleton eller renonce i ruder (alle styrker), uden god 5-farve."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14
+        ],
+        "H": [
+          13,
+          12,
+          9,
+          8,
+          3,
+          2
+        ],
+        "D": [
+          13,
+          11,
+          7,
+          3
+        ],
+        "C": [
+          8,
+          6
+        ]
+      },
+      "svar": "3♠",
+      "forklaring": "13 hp og fordelingen 1-6-4-2: 3♠. Meldingen viser: Singleton eller renonce i spar (alle styrker), uden god 5-farve."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [],
+        "H": [
+          14,
+          11,
+          10,
+          7,
+          2
+        ],
+        "D": [
+          14,
+          13,
+          12,
+          6,
+          3,
+          2
+        ],
+        "C": [
+          6,
+          3
+        ]
+      },
+      "svar": "4♦",
+      "forklaring": "14 hp og fordelingen 0-5-6-2: 4♦. Meldingen viser: God 5-farve i ruder (mindst 2 af de 3 øverste honnører), også med kortfarve."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          13,
+          12,
+          8
+        ],
+        "H": [
+          12,
+          11,
+          10,
+          6,
+          4
+        ],
+        "D": [],
+        "C": [
+          14,
+          12,
+          11,
+          10,
+          3
+        ]
+      },
+      "svar": "4♣",
+      "forklaring": "15 hp og fordelingen 3-5-0-5: 4♣. Meldingen viser: God 5-farve i klør (mindst 2 af de 3 øverste honnører), også med kortfarve."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          11,
+          3
+        ],
+        "H": [
+          14,
+          12,
+          10,
+          9,
+          8,
+          2
+        ],
+        "D": [
+          14,
+          2
+        ],
+        "C": [
+          14,
+          13,
+          7
+        ]
+      },
+      "svar": "3♥",
+      "forklaring": "18 hp og fordelingen 2-6-2-3: 3♥. Meldingen viser: 18+ hp, ingen kortfarve eller god 5-farve; sleminteresse."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          4,
+          3
+        ],
+        "H": [
+          13,
+          12,
+          11,
+          10,
+          9,
+          2
+        ],
+        "D": [
+          14,
+          2
+        ],
+        "C": [
+          14,
+          12,
+          8
+        ]
+      },
+      "svar": "3NT",
+      "forklaring": "16 hp og fordelingen 2-6-2-3: 3NT. Meldingen viser: 15–17 hp, ingen kortfarve eller god 5-farve."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          5,
+          2
+        ],
+        "H": [
+          13,
+          12,
+          11,
+          6,
+          5,
+          3
+        ],
+        "D": [
+          11,
+          9,
+          4
+        ],
+        "C": [
+          14,
+          12
+        ]
+      },
+      "svar": "4♥",
+      "forklaring": "13 hp og fordelingen 2-6-3-2: 4♥. Meldingen viser: Minimum (12–14 hp), ingen kortfarve eller god 5-farve."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          13,
+          12,
+          7,
+          6,
+          5,
+          2
+        ],
+        "H": [
+          10
+        ],
+        "D": [
+          11,
+          8
+        ],
+        "C": [
+          14,
+          11,
+          4
+        ]
+      },
+      "svar": "3♥",
+      "forklaring": "15 hp og fordelingen 7-1-2-3: 3♥. Meldingen viser: Singleton eller renonce i hjerter (alle styrker), uden god 5-farve."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          13,
+          10,
+          9,
+          3
+        ],
+        "H": [
+          10,
+          4
+        ],
+        "D": [],
+        "C": [
+          14,
+          13,
+          12,
+          10,
+          8,
+          7
+        ]
+      },
+      "svar": "4♣",
+      "forklaring": "16 hp og fordelingen 5-2-0-6: 4♣. Meldingen viser: God 5-farve i klør (mindst 2 af de 3 øverste honnører), også med kortfarve."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          13,
+          11,
+          10,
+          6
+        ],
+        "H": [
+          14,
+          5
+        ],
+        "D": [
+          14,
+          4
+        ],
+        "C": [
+          12,
+          9,
+          5,
+          2
+        ]
+      },
+      "svar": "3♠",
+      "forklaring": "18 hp og fordelingen 5-2-2-4: 3♠. Meldingen viser: 18+ hp, ingen kortfarve eller god 5-farve; sleminteresse."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          13,
+          11,
+          9,
+          7,
+          3
+        ],
+        "H": [
+          13,
+          3,
+          2
+        ],
+        "D": [
+          12,
+          6
+        ],
+        "C": [
+          10,
+          8
+        ]
+      },
+      "svar": "4♠",
+      "forklaring": "13 hp og fordelingen 6-3-2-2: 4♠. Meldingen viser: Minimum (12–14 hp), ingen kortfarve eller god 5-farve."
+    }
+  ],
+  "faldgruber": [
+    "Med 13–14 hp og singleton eller renonce melder svarer en splinter, ikke 2NT; først fra 15 hp melder svarer 2NT med kortfarve.",
+    "Med 4+ støtte og 13+ hp melder svarer 2NT, også med en god sidefarve; en ny farve på 2-trinnet er ikke krav-meldingen her.",
+    "4♦ og 4♣ viser en god 5-farve og går forud for kortfarven: 5 trumf og 5 i en sidefarve giver altid en singleton eller renonce, så de to bud ville ellers aldrig blive meldt.",
+    "3 i åbningsfarven er 18+ hp uden kortfarve, ikke en invitation; 4 i åbningsfarven er minimum og afslutter.",
+    "Efter 1♠ – 2NT er 3♥ en kortfarve, mens 3♠ er 18+; efter 1♥ – 2NT er 3♠ en kortfarve, mens 3♥ er 18+."
+  ],
+  "aabne": [
+    "Styrken tælles i hp. Et system med støttepoint (13+ støttepoint) vil tælle 2NT og kortfarverne anderledes.",
+    "Åbner har 12–19 hp i træneren; med 20+ hp åbner åbner stærkere (2♣ eller 2NT).",
+    "5-5 i majorerne åbner 1♥, og 6 spar med 5 hjerter åbner 1♠.",
+    "Hånd med to kortfarver: træneren melder den laveste farve først.",
+    "Svarers fortsættelse efter åbners genmelding (cuebids, RKC) hører til Cuebids og RKC 1430."
+  ],
+  "relaterede": [
+    "Splinter",
+    "Cuebids",
+    "RKC 1430",
+    "Bekkasin"
+  ],
+  "traener": {
+    "url": "traener.html?k=jacoby-2nt",
+    "pool": "pools/jacoby-2nt.json"
+  }
+}
