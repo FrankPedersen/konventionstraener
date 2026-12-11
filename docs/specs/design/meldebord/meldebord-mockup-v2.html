@@ -62,7 +62,7 @@ Zone <select><option>Ingen</option><option>NS</option><option>ØV</option><optio
 
 <section id="bord" class="hide"><h2>Bord 1 · Giver Nord · Zone <span class="zone hvid"></span> ingen</h2>
 <div class="filt">
-<div class="s N"><b>Nord · Karina</b><span class="bagved">▮▮▮▮▮▮▮▮▮▮▮▮▮</span></div>
+<div class="s N"><b>Nord · Makker 1</b><span class="bagved">▮▮▮▮▮▮▮▮▮▮▮▮▮</span></div>
 <div class="s W"><b>Vest</b>Pas (auto)</div><div class="mid">Bord 1<br>Mål: <b>4♠</b><br><span style="opacity:.8">(kun for dig)</span></div><div class="s O"><b>Øst</b>Pas (auto)</div>
 <div class="s S dig"><b>Syd · Frank (dig)</b>♠ K 8 5 3 2<br><span class="r">♥ A 7 4</span> <span class="r">♦ 9 6</span><br>♣ J 5 2<br><span class="note">11 hp · 5-3-2-3</span></div></div>
 <div class="row" style="align-items:flex-start;gap:20px">
@@ -90,7 +90,7 @@ const sy=t=>t.replace(/[♥♦]/g,m=>`<span class="r">${m}</span>`);
 const vis=v=>{['lobby','rum','bord','gennem'].forEach(i=>document.getElementById(i).classList.toggle('hide',i!==v));document.querySelectorAll('#tabs [data-v]').forEach(x=>x.className=x.dataset.v===v?'on':'')};
 document.querySelectorAll('#tabs [data-v]').forEach(x=>x.onclick=()=>vis(x.dataset.v));
 document.getElementById('opret').onclick=()=>vis('rum');
-document.getElementById('mak').onclick=()=>{document.querySelector('.status').textContent='Karina (Nord) er med';vis('bord')};
+document.getElementById('mak').onclick=()=>{document.querySelector('.status').textContent='Makker 1 (Nord) er med';vis('bord')};
 const k=document.getElementById('kasse');let valgt=null;const mk=document.getElementById('meldKnap');
 const NT=['♣','♦','♥','♠','NT'];
 for(let n=1;n<=7;n++)NT.forEach(f=>{const b=document.createElement('button');b.innerHTML=sy(n+f);b.disabled=n<1||(n===1&&true);b.onclick=()=>{[...k.children].forEach(x=>x.classList.remove('valgt'));b.classList.add('valgt');valgt=n+f;mk.disabled=false};k.append(b)});
