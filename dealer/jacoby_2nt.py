@@ -133,9 +133,9 @@ def bonus(sid):
     forkerte = [("Naturligt: 11–12 hp, jævn hånd, invit til 3NT", "Natural: 11–12 HCP, balanced, invitational to 3NT"),
                 (f"Spærrende: 6–9 hp og 4+ støtte i {DAFARVE[m]}", f"Preemptive: 6–9 HCP and 4+ {ENFARVE[m]} support")]
     hvorfor = (f"2NT over 1{m} er Jacoby: svarer har 4+ støtte i {DAFARVE[m]} og mindst 13 hp. Åbner beskriver sin hånd med ét bud: kortfarve på 3-trinnet, "
-               "god 5-farve på 4-trinnet, 3 i åbningsfarven med 18+, 3NT med 15–17 eller 4 i åbningsfarven med minimum.",
+               "god 5-farve på 4-trinnet, 3 i åbningsfarven med 16+, 3NT med 14–15 eller 4 i åbningsfarven med 12–13.",
                f"2NT over 1{m} is Jacoby: responder has 4+ {ENFARVE[m]} support and at least 13 HCP. Opener describes his hand with one bid: shortness at the 3-level, "
-               "a good five-card suit at the 4-level, 3 of the major with 18+, 3NT with 15–17 or 4 of the major with a minimum.")
+               "a good five-card suit at the 4-level, 3 of the major with 16+, 3NT with 14–15 or 4 of the major with 12–13.")
     if K.rolle(sid) == 'Svarer':
         q = (f"Hvilken melding viser 4+ {DAFARVE[m]} og 13+ hp over makkers 1{m}?", f"Which call shows 4+ {ENFARVE[m]} and 13+ HCP over partner's 1{m}?")
         return _spoergsmaal(q, ("2NT (Jacoby)", "2NT (Jacoby)"),

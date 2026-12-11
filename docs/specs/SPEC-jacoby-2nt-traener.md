@@ -18,18 +18,22 @@ Regelmotoren er uændret: `toppe(farve)` afløser specens `tophonnører(farve)`,
 ## Reglerne
 
 - **Svarer** (`hp >= 13`): 2NT med 4+ i åbningsfarven. `uden_for`: færre end 4 støttekort og 13–14 hp med singleton eller renonce (en splinter). Med singleton eller renonce er 2NT altså først for 15+ hp, som Splinter-kortet siger.
-- **Åbner** (12–19 hp, 5+ i åbningsfarven): otte regler, der udelukker hinanden, i denne rækkefølge: 4♦ og 4♣ (god 5-farve: mindst 2 af de 3 øverste honnører, også med kortfarve), kortfarve 3♣, 3♦ og 3 i den anden major (laveste først, kun uden god 5-farve), 3 i åbningsfarven (18+ hp), 3NT (15–17 hp) og 4 i åbningsfarven (12–14 hp), de tre sidste uden kortfarve og uden god 5-farve.
+- **Åbner** (12–19 hp, 5+ i åbningsfarven): otte regler, der udelukker hinanden, i denne rækkefølge: 4♦ og 4♣ (god 5-farve: mindst 2 af de 3 øverste honnører, også med kortfarve), kortfarve 3♣, 3♦ og 3 i den anden major (laveste først, kun uden god 5-farve), 3 i åbningsfarven (16+ hp), 3NT (14–15 hp) og 4 i åbningsfarven (12–13 hp), de tre sidste uden kortfarve og uden god 5-farve.
 - **Åbningen:** 1♥ er 5+ hjerter og ikke flere spar end hjerter (5-5 åbner 1♥, Franks valg 3. november 2026); 1♠ er 5+ spar og enten højst 4 hjerter eller flere spar end hjerter.
 
 ## Rettelser i forhold til Franks fil (Franks svar "ja" 11. december 2026)
 
 1. Formatet er regelfilens (`situationer`, `forloeb`, `trumf:`, `uden_for`, `regler`) og ikke specens `regler:`/`genmeldinger:`.
 2. Åbningsgrundkravet er ikke spejlet: `spar <= 4` er erstattet af reglerne ovenfor, fordi 5-5 åbner 1♥ og 6 spar med 5 hjerter åbner 1♠.
-3. Genmeldingerne er spejlet for 1♠ (3♥ er kortfarve og 3♠ er 18+; 4♠ er minimum).
+3. Genmeldingerne er spejlet for 1♠ (3♥ er kortfarve og 3♠ er 16+; 4♠ er minimum).
 4. Åbner har 12–19 hp (20+ åbner 2♣ eller 2NT i Makker 2), ikke 12–21.
 5. Svarer med singleton eller renonce har 2NT fra 15 hp (specen havde ingen melding til dem).
 6. **Fund under bygningen:** specens 4♦/4♣ ("god 5-farve, ingen kortfarve") kan aldrig forekomme: 5+ trumf, 5 i sidefarven og 2 + 2 i de to andre farver er 14 kort. De to regler stod som døde regler. De står nu først og gælder også med kortfarve (5 trumf og 5 i en sidefarve giver altid en singleton eller renonce); kortfarve-reglerne udelukker en god 5-farve. Det er standard-Jacoby.
 7. Forklaringen af 3NT siger "ingen kortfarve", ikke "jævn/semijævn", fordi betingelsen ikke kræver jævn fordeling.
+
+## Ændret efter kildetjek (Franks valg 11. december 2026)
+
+Specens grænser (4M 12–14, 3NT 15–17, 3M 18+) lå 1–2 point over kilderne ([Wikipedia](https://en.wikipedia.org/wiki/Jacoby_2NT), [BridgeBum](https://bridgebum.com/jacoby_2nt.php): 3M 16+, 3NT 14–15, 4M 12–13/12–14) og over Makker 2-Bekkasin (tillæg fra 16). Frank valgte kildernes: **4M 12–13, 3NT 14–15, 3M 16+**. Kilderne dækker ikke to kortfarver (laveste først er husets valg) og 2NT med singleton fra 15 hp.
 
 ## Afklaret (Franks svar "ja" til A–E, 11. december 2026)
 

@@ -67,9 +67,10 @@ for h in [H('K32', 'AQ54', 'K76', '432'), H('K32', 'AQ5', 'AK76', 'KJ3'), H('Q',
     skal(K.svar('svarer_over_1hj', R.Haand(h))[0] == 'UDEN FOR', f'{h} skal være uden for svarer_over_1hj')
 EKS_AABNER = [
     ('aabner_efter_2nt_1hj', H('KJ3', 'AQ854', 'K76', '32'), '4♥', '13 hp, minimum uden kortfarve'),
-    ('aabner_efter_2nt_1hj', H('KJ3', 'AQ854', 'A76', 'K3'), '3NT', '17 hp, ingen kortfarve'),
+    ('aabner_efter_2nt_1hj', H('KJ', 'AQ854', 'K76', 'Q32'), '3NT', '15 hp, ingen kortfarve'),
+    ('aabner_efter_2nt_1hj', H('KJ3', 'AQ854', 'A76', 'K3'), '3♥', '17 hp, ingen kortfarve'),
     ('aabner_efter_2nt_1hj', H('AJ3', 'AKJ54', 'A76', 'Q3'), '3♥', '19 hp, ingen kortfarve'),
-    ('aabner_efter_2nt_1hj', H('Q3', 'AQ854', 'K97', 'K32'), '4♥', '14 hp, doubleton spar er ingen kortfarve'),
+    ('aabner_efter_2nt_1hj', H('Q3', 'AQ854', 'K97', 'K32'), '3NT', '14 hp, doubleton spar er ingen kortfarve'),
     ('aabner_efter_2nt_1hj', H('3', 'AQ854', 'K976', 'K32'), '3♠', '12 hp, singleton spar'),
     ('aabner_efter_2nt_1hj', H('KJ3', 'AQ854', 'K976', '3'), '3♣', '13 hp, singleton klør'),
     ('aabner_efter_2nt_1hj', H('KJ3', 'AQ854', '7', 'K976'), '3♦', '13 hp, singleton ruder'),
@@ -78,7 +79,8 @@ EKS_AABNER = [
     ('aabner_efter_2nt_1sp', H('AQ854', 'KJ3', 'K76', '32'), '4♠', '13 hp, minimum'),
     ('aabner_efter_2nt_1sp', H('AQ854', '3', 'K976', 'K32'), '3♥', '12 hp, singleton hjerter'),
     ('aabner_efter_2nt_1sp', H('AKJ54', 'AJ3', 'A76', 'Q3'), '3♠', '19 hp, ingen kortfarve'),
-    ('aabner_efter_2nt_1sp', H('AKJ54', 'K32', 'A76', 'Q3'), '3NT', '17 hp'),
+    ('aabner_efter_2nt_1sp', H('AQ854', 'KJ3', 'K76', 'Q3'), '3NT', '15 hp'),
+    ('aabner_efter_2nt_1sp', H('AKJ54', 'K32', 'A76', 'Q3'), '3♠', '17 hp'),
 ]
 for sid, h, forventet, hvorfor in EKS_AABNER:
     mål = R.Haand(h)

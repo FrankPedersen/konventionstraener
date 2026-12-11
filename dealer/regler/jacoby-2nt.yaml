@@ -1,5 +1,5 @@
 Jacoby 2NT (udgangskrævende majorstøtte)
-beskrivelse: 1♥/1♠ – 2NT viser 4+ støtte og 13+ hp (med kortfarve kun med 15+ hp), udgangskrav. Åbner beskriver sin hånd med et enkelt bud: kortfarve på 3-trinnet, god 5-farve på 4-trinnet, 3 i åbningsfarven med 18+, 3NT med 15–17 og 4 i åbningsfarven med minimum.
+beskrivelse: 1♥/1♠ – 2NT viser 4+ støtte og 13+ hp (med kortfarve kun med 15+ hp), udgangskrav. Åbner beskriver sin hånd med et enkelt bud: kortfarve på 3-trinnet, god 5-farve på 4-trinnet, 3 i åbningsfarven med 16+, 3NT med 14–15 og 4 i åbningsfarven med 12–13.
 
 # Regelfilen er bygget af Franks specifikation "Jacoby 2NT" og rettet efter hans gennemgang 11. december 2026 (svar: ja til A–E):
 #  - A: åbner 12–19 hp (20+ åbner 2♣ eller 2NT i Makker 2); 5-5 i major åbner 1♥, og 6 spar med 5 hjerter åbner 1♠; svarer har 13+ hp og 4+ støtte,
@@ -76,17 +76,17 @@ situationer:
         viser: "Singleton eller renonce i spar (alle styrker), uden god 5-farve"
         viser_en: "Singleton or void in spades (any strength), without a good side suit"
       - melding: "3♥"
-        betingelse: "kloer >= 2 og ruder >= 2 og spar >= 2 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2) og hp >= 18"
-        viser: "18+ hp, ingen kortfarve eller god 5-farve; sleminteresse"
-        viser_en: "18+ HCP, no shortness or good side suit; slam interest"
+        betingelse: "kloer >= 2 og ruder >= 2 og spar >= 2 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2) og hp >= 16"
+        viser: "16+ hp, ingen kortfarve eller god 5-farve; sleminteresse"
+        viser_en: "16+ HCP, no shortness or good side suit; slam interest"
       - melding: "3NT"
-        betingelse: "kloer >= 2 og ruder >= 2 og spar >= 2 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2) og hp >= 15 og hp <= 17"
-        viser: "15–17 hp, ingen kortfarve eller god 5-farve"
-        viser_en: "15–17 HCP, no shortness or good side suit"
+        betingelse: "kloer >= 2 og ruder >= 2 og spar >= 2 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2) og hp >= 14 og hp <= 15"
+        viser: "14–15 hp, ingen kortfarve eller god 5-farve"
+        viser_en: "14–15 HCP, no shortness or good side suit"
       - melding: "4♥"
-        betingelse: "kloer >= 2 og ruder >= 2 og spar >= 2 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2) og hp <= 14"
-        viser: "Minimum (12–14 hp), ingen kortfarve eller god 5-farve"
-        viser_en: "A minimum (12–14 HCP), no shortness or good side suit"
+        betingelse: "kloer >= 2 og ruder >= 2 og spar >= 2 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2) og hp <= 13"
+        viser: "Minimum (12–13 hp), ingen kortfarve eller god 5-farve"
+        viser_en: "A minimum (12–13 HCP), no shortness or good side suit"
 
   # Åbners genmelding efter 1♠ – 2NT
   - id: aabner_efter_2nt_1sp
@@ -115,14 +115,14 @@ situationer:
         viser: "Singleton eller renonce i hjerter (alle styrker), uden god 5-farve"
         viser_en: "Singleton or void in hearts (any strength), without a good side suit"
       - melding: "3♠"
-        betingelse: "kloer >= 2 og ruder >= 2 og hjerter >= 2 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2) og hp >= 18"
-        viser: "18+ hp, ingen kortfarve eller god 5-farve; sleminteresse"
-        viser_en: "18+ HCP, no shortness or good side suit; slam interest"
+        betingelse: "kloer >= 2 og ruder >= 2 og hjerter >= 2 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2) og hp >= 16"
+        viser: "16+ hp, ingen kortfarve eller god 5-farve; sleminteresse"
+        viser_en: "16+ HCP, no shortness or good side suit; slam interest"
       - melding: "3NT"
-        betingelse: "kloer >= 2 og ruder >= 2 og hjerter >= 2 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2) og hp >= 15 og hp <= 17"
-        viser: "15–17 hp, ingen kortfarve eller god 5-farve"
-        viser_en: "15–17 HCP, no shortness or good side suit"
+        betingelse: "kloer >= 2 og ruder >= 2 og hjerter >= 2 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2) og hp >= 14 og hp <= 15"
+        viser: "14–15 hp, ingen kortfarve eller god 5-farve"
+        viser_en: "14–15 HCP, no shortness or good side suit"
       - melding: "4♠"
-        betingelse: "kloer >= 2 og ruder >= 2 og hjerter >= 2 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2) og hp <= 14"
-        viser: "Minimum (12–14 hp), ingen kortfarve eller god 5-farve"
-        viser_en: "A minimum (12–14 HCP), no shortness or good side suit"
+        betingelse: "kloer >= 2 og ruder >= 2 og hjerter >= 2 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2) og hp <= 13"
+        viser: "Minimum (12–13 hp), ingen kortfarve eller god 5-farve"
+        viser_en: "A minimum (12–13 HCP), no shortness or good side suit"
