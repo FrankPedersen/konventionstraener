@@ -8,7 +8,7 @@ og desuden sidernes danske attributter (meta-beskrivelser, aria-label, placehold
 eller et led efter kolon eller semikolon begynder med et udsagnsord i bydeform.
 
 Springes over efter Franks valg 30. oktober 2026 (docs/beskrivende-form.md, A2–A4): konventionskortene (data/kort/,
-viden/konventionskort.html og kortenes hint), puljernes forklaringer og deres skabeloner (pools/, dealer/) og
+viden/konventionskort.html og kortenes hint), puljernes forklaringer og deres skabeloner (pools/, dealer/ og data/sitets-konventioner.json, der bygges af regelfilerne) og
 systemdokumenterne i viden/ og docs/; meldesproget og kilderne har deres egen form.
 """
 import html
@@ -33,7 +33,7 @@ kontrollér vær bliv gør glem sørg gennemgå lån sælg udskriv
 '''.split())
 
 # A2–A4: kortene, puljerne, skabelonerne og systemdokumenterne.
-SPRING_OVER = re.compile(r'^(data/kort/|pools/|dealer/|docs/)|^viden/(?!index\.html$)|^assets/konventionskort-hint\.js$')
+SPRING_OVER = re.compile(r'^(data/kort/|data/sitets-konventioner\.json$|pools/|dealer/|docs/)|^viden/(?!index\.html$)|^assets/konventionskort-hint\.js$')
 
 # Knapper, links og navne, der bliver i bydeform (gruppe 1 og 2 i docs/beskrivende-form.md). Et regulært udtryk
 # dækker en tekst med et indsat navn eller tal.
