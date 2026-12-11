@@ -1,0 +1,615 @@
+{
+ "skabelon": "konvention/2",
+ "type": "melding",
+ "id": "josephine-5nt",
+ "navn": "Josephine / Grand Slam Force (5NT)",
+ "undertitel": "Slemmelding: et frit 5NT efter 1♥/1♠ – 3 i trumf spørger efter trumfens tre øverste honnører",
+ "kilde": "Specifikation af Josephine / Grand Slam Force, rettet efter gennemgang 11. december 2026 (BridgeBum, Wikipedia, Granovetter/CSB)",
+ "kategori": "slem",
+ "noegle": "gul",
+ "alert": "Josephine: 5NT spørger efter de tre øverste trumfhonnører",
+ "formaal": "Afgøre storeslem, når alle esser er på plads: spørgeren melder 5NT og lader makker vælge mellem 7 og 6 i trumf efter, hvor mange af de tre øverste trumfhonnører (E, K, D) makker har.",
+ "forveksles": [
+  "4NT (RKCB)",
+  "5NT som svar på 4NT",
+  "Exclusion Blackwood",
+  "Pick-a-slam 5NT"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Dig",
+    "1♠"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Makker",
+    "3♠"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "5NT"
+   ]
+  ],
+  "tekst": "Efter 1♥/1♠ – 3 i trumf (invit, 10–12 hp, 4+ trumf) er trumf aftalt. Et 5NT, som ikke er et svar på 4NT, er frit: det er kunstigt og krav om slem, og det spørger efter trumfens tre øverste honnører (E, K, D).",
+  "gaelderFor": "1♥ – 3♥ – 5NT og 1♠ – 3♠ – 5NT i uforstyrret meldeforløb"
+ },
+ "kortfortalt": "Spørgeren har alle 4 esser (ingen nøglekort mangler), 16–19 hp og 5+ trumf og melder 5NT. Svarer melder 7 i trumf med to af de tre øverste trumfhonnører (E, K, D) og 6 i trumf med 0–1. Mangler spørgeren et es, melder han 4NT (RKCB) i stedet.",
+ "meldinger": [
+  {
+   "gruppe": "Spørgerens 5NT"
+  },
+  {
+   "bud": "5NT efter 1♥/1♠ – 3 i trumf",
+   "noegle": "gul",
+   "styrke": "16–19 hp",
+   "viser": "Alle 4 esser og 5+ trumf; trumfesset er den eneste af de tre øverste trumfhonnører. Spørger efter de to andre",
+   "krav": "Slem"
+  },
+  {
+   "bud": "4NT",
+   "noegle": "gul",
+   "viser": "3 esser: et es mangler, så 5NT ville være et gæt. RKCB spørger efter nøglekort og trumfdamen"
+  },
+  {
+   "gruppe": "Svarers genmelding på 5NT (10–12 hp, 4+ trumf)"
+  },
+  {
+   "bud": "7 i trumf",
+   "noegle": "gul",
+   "viser": "To af de tre øverste trumfhonnører (E, K, D). Med spørgerens trumfes har parret alle tre"
+  },
+  {
+   "bud": "6 i trumf",
+   "noegle": "gul",
+   "viser": "0 eller 1 af de tre øverste trumfhonnører; stop i lilleslem"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Svarer efter 1♥ – 3♥ – 5NT",
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "5NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "7♥",
+     "noegle": "gul",
+     "viser": "To af de tre øverste hjerterhonnører (E, K, D)"
+    },
+    {
+     "bud": "6♥",
+     "noegle": "gul",
+     "viser": "0 eller 1 af de tre øverste hjerterhonnører"
+    }
+   ]
+  },
+  {
+   "titel": "Svarer efter 1♠ – 3♠ – 5NT",
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "5NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "7♠",
+     "noegle": "gul",
+     "viser": "To af de tre øverste sparhonnører (E, K, D)"
+    },
+    {
+     "bud": "6♠",
+     "noegle": "gul",
+     "viser": "0 eller 1 af de tre øverste sparhonnører"
+    }
+   ]
+  }
+ ],
+ "indmelding": [],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     8,
+     6,
+     4,
+     3
+    ],
+    "H": [
+     14,
+     11,
+     9,
+     6,
+     4
+    ],
+    "D": [
+     14
+    ],
+    "C": [
+     14,
+     9
+    ]
+   },
+   "svar": "5NT",
+   "forklaring": "17 hp og fordelingen 5-5-1-2: 5NT. Meldingen viser: Josephine (Grand Slam Force): alle 4 esser, så ingen nøglekort mangler; trumfesset er den ene af de tre øverste trumfhonnører, og 5NT spørger efter de to andre. 7♠ med 2 af de 3, ellers 6♠."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     12,
+     10,
+     8,
+     5,
+     3
+    ],
+    "H": [],
+    "D": [
+     14,
+     8,
+     2
+    ],
+    "C": [
+     14,
+     12,
+     11,
+     9
+    ]
+   },
+   "svar": "4NT",
+   "forklaring": "17 hp og fordelingen 6-0-3-4: 4NT. Meldingen viser: RKCB (1430 eller 3014): et es mangler, så 5NT ville være et gæt; 4NT spørger efter nøglekort og trumfdamen."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     10,
+     8
+    ],
+    "H": [
+     14,
+     11,
+     8,
+     7,
+     6,
+     5,
+     4
+    ],
+    "D": [
+     14
+    ],
+    "C": [
+     14,
+     9
+    ]
+   },
+   "svar": "5NT",
+   "forklaring": "17 hp og fordelingen 3-7-1-2: 5NT. Meldingen viser: Josephine (Grand Slam Force): alle 4 esser, så ingen nøglekort mangler; trumfesset er den ene af de tre øverste trumfhonnører, og 5NT spørger efter de to andre. 7♥ med 2 af de 3, ellers 6♥."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14
+    ],
+    "H": [
+     14,
+     12,
+     6,
+     4,
+     3
+    ],
+    "D": [
+     11,
+     3,
+     2
+    ],
+    "C": [
+     14,
+     11,
+     10,
+     2
+    ]
+   },
+   "svar": "4NT",
+   "forklaring": "16 hp og fordelingen 1-5-3-4: 4NT. Meldingen viser: RKCB (1430 eller 3014): et es mangler, så 5NT ville være et gæt; 4NT spørger efter nøglekort og trumfdamen."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "5NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     11,
+     7,
+     6,
+     5,
+     4
+    ],
+    "H": [
+     9
+    ],
+    "D": [
+     11,
+     2
+    ],
+    "C": [
+     13,
+     8,
+     4
+    ]
+   },
+   "svar": "7♠",
+   "forklaring": "12 hp og fordelingen 7-1-2-3: 7♠. Meldingen viser: To af de tre øverste trumfhonnører (E, K, D); med spørgerens trumfes har vi alle tre."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "5NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     11,
+     9,
+     6
+    ],
+    "H": [
+     3
+    ],
+    "D": [
+     14,
+     13,
+     9,
+     8,
+     6,
+     4,
+     3
+    ],
+    "C": [
+     10
+    ]
+   },
+   "svar": "6♠",
+   "forklaring": "12 hp og fordelingen 4-1-7-1: 6♠. Meldingen viser: Højst én af de tre øverste trumfhonnører (E, K, D); stop i lilleslem."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "5NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     10,
+     6,
+     5
+    ],
+    "H": [
+     13,
+     12,
+     4,
+     3
+    ],
+    "D": [
+     12
+    ],
+    "C": [
+     13,
+     11,
+     9,
+     8,
+     6
+    ]
+   },
+   "svar": "7♥",
+   "forklaring": "11 hp og fordelingen 3-4-1-5: 7♥. Meldingen viser: To af de tre øverste trumfhonnører (E, K, D); med spørgerens trumfes har vi alle tre."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "5NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14
+    ],
+    "H": [
+     13,
+     8,
+     7,
+     4,
+     2
+    ],
+    "D": [
+     13,
+     10,
+     6,
+     5,
+     3
+    ],
+    "C": [
+     5,
+     3
+    ]
+   },
+   "svar": "6♥",
+   "forklaring": "10 hp og fordelingen 1-5-5-2: 6♥. Meldingen viser: Højst én af de tre øverste trumfhonnører (E, K, D); stop i lilleslem."
+  }
+ ],
+ "faldgruber": [
+  "5NT er kun frit, når det ikke er svar på 4NT eller et andet spørgsmål. Efter 4NT er 5NT en nøglekortmelding (RKC 1430), ikke Josephine.",
+  "Alle esser skal være på plads, før 5NT melder: 5NT spørger kun efter trumfhonnørerne. Mangler du et es, er 4NT (RKCB) rigtigt; ellers kan 7 gå ned på et es, selv når svarer har to trumfhonnører.",
+  "5NT spørger efter K og D, fordi spørgeren selv har trumfesset; svarer med to af de tre honnører har altså K og D, og parret har alle tre.",
+  "7 kræver et fit på mindst 9 kort: spørgeren har 5+ trumf, og 3 i trumf viser 4+ støtte."
+ ],
+ "aabne": [
+  "Træneren bruger 1M – 3M som invit (10–12 hp, 4+ trumf), ikke 11–15 hp.",
+  "Spørgeren har 16–19 hp: 4 esser er 16 hp, og 20+ hp åbner stærkere i Makker 2.",
+  "Josephine efter en 2-over-1-melding (1♠ – 2♣ – 2♠ – 5NT) er ikke med: spar er ikke aftalt, når 2♠ er åbners egen genmelding.",
+  "Med 4 esser og to af de tre øverste trumfhonnører (fx E og K) er hånden en anden slemhånd, som træneren ikke dækker.",
+  "Svarers 7 med to af de tre honnører er den klassiske Josephine; nogle par bruger trinsvar (6♣/6♦/6♥), som ikke er med."
+ ],
+ "relaterede": [
+  "Exclusion Blackwood",
+  "RKC 1430",
+  "Cuebids"
+ ],
+ "traener": {
+  "url": "traener.html?k=josephine-5nt",
+  "pool": "pools/josephine-5nt.json"
+ }
+}
