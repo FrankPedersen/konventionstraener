@@ -1,0 +1,86 @@
+Josephine / Grand Slam Force (5NT)
+beskrivelse: Efter 1♥/1♠ – 3 i trumf spørger et frit 5NT, om svarer har to af de tre øverste trumfhonnører (E, K, D). 7 i trumf med 2, ellers 6 i trumf. Spørgeren skal have alle 4 esser; mangler et es, spørger han med 4NT (RKCB) i stedet.
+
+# Regelfilen er bygget af Franks specifikation "Josephine / Grand Slam Force (5NT)" og rettet efter hans gennemgang 11. december 2026 (svar: ja til A–E):
+#  - A: spørgeren har alle 4 esser (ingen nøglekort mangler); med præcis 1 trumfhonnør er det altid trumfesset, og 5NT spørger efter K og D.
+#       Specens betingelse (mindst 2 sideesser) lod et es mangle, og så går 7M ned selv med 2 trumfhonnører hos svarer. Med 3 esser melder spørgeren 4NT (RKCB);
+#       styrken er 16–19 hp (4 esser alene er 16 hp), som Exclusion Blackwood; 20+ hp åbner stærkere i Makker 2;
+#  - B: 1M – 3M er en invit på 10–12 hp med 4+ trumf (som i Exclusion Blackwood), ikke 11–15 hp; spørgeren har 5+ trumf, så fittet er mindst 9 kort;
+#  - C: 2-over-1-situationen (1♠ – 2♣ – 2♠ – 5NT) er udeladt: spar er ikke aftalt, når 2♠ er åbners egen genmelding, så 5NT er ikke Josephine;
+#  - D: svarers `toppe(trumf) <= 2` er en følge af, at spørgeren har trumfesset; den holder umulige hænder ude (hænderne trækkes uafhængigt);
+#  - E: 5NT er frit (ingen forudgående 4NT); 5NT som svar på 4NT hører til RKC 1430.
+# `trumf:` er åbningsfarven.
+
+situationer:
+
+  # Spørger efter 1♥ – 3♥
+  - id: spoerger_1hj
+    forloeb: "1♥ - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 16 og hp <= 19 og trumf >= 5"
+    uden_for:
+      # Med højst 2 esser er der ikke styrke til storeslem
+      - "esser <= 2"
+      # Med alle 4 esser og to af de tre øverste trumfhonnører er hånden en anden slemhånd (spørgsmålet gælder kun den tredje honnør); den er ikke med i træneren
+      - "esser == 4 og toppe(trumf) >= 2"
+    regler:
+      - melding: "5NT"
+        betingelse: "esser == 4 og toppe(trumf) == 1"
+        naeste: "svarer_efter_5nt_1hj"
+        viser: "Josephine (Grand Slam Force): alle 4 esser, så ingen nøglekort mangler; trumfesset er den ene af de tre øverste trumfhonnører, og 5NT spørger efter de to andre. 7♥ med 2 af de 3, ellers 6♥"
+        viser_en: "Josephine (Grand Slam Force): all 4 aces, so no key card is missing; the trump ace is the one of the top three trump honours held, and 5NT asks for the other two. 7♥ with 2 of the 3, otherwise 6♥"
+      - melding: "4NT"
+        betingelse: "esser == 3"
+        viser: "RKCB (1430 eller 3014): et es mangler, så 5NT ville være et gæt; 4NT spørger efter nøglekort og trumfdamen"
+        viser_en: "RKCB (1430 or 3014): an ace is missing, so 5NT would be a guess; 4NT asks for key cards and the trump queen"
+
+  # Spørger efter 1♠ – 3♠
+  - id: spoerger_1sp
+    forloeb: "1♠ - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 16 og hp <= 19 og trumf >= 5"
+    uden_for:
+      # Med højst 2 esser er der ikke styrke til storeslem
+      - "esser <= 2"
+      # Med alle 4 esser og to af de tre øverste trumfhonnører er hånden en anden slemhånd (spørgsmålet gælder kun den tredje honnør); den er ikke med i træneren
+      - "esser == 4 og toppe(trumf) >= 2"
+    regler:
+      - melding: "5NT"
+        betingelse: "esser == 4 og toppe(trumf) == 1"
+        naeste: "svarer_efter_5nt_1sp"
+        viser: "Josephine (Grand Slam Force): alle 4 esser, så ingen nøglekort mangler; trumfesset er den ene af de tre øverste trumfhonnører, og 5NT spørger efter de to andre. 7♠ med 2 af de 3, ellers 6♠"
+        viser_en: "Josephine (Grand Slam Force): all 4 aces, so no key card is missing; the trump ace is the one of the top three trump honours held, and 5NT asks for the other two. 7♠ with 2 of the 3, otherwise 6♠"
+      - melding: "4NT"
+        betingelse: "esser == 3"
+        viser: "RKCB (1430 eller 3014): et es mangler, så 5NT ville være et gæt; 4NT spørger efter nøglekort og trumfdamen"
+        viser_en: "RKCB (1430 or 3014): an ace is missing, so 5NT would be a guess; 4NT asks for key cards and the trump queen"
+
+  # Svarer efter 1♥ – 3♥ – 5NT
+  - id: svarer_efter_5nt_1hj
+    forloeb: "1♥ - Pas - 3♥ - Pas - 5NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 10 og hp <= 12 og trumf >= 4 og toppe(trumf) <= 2"
+    regler:
+      - melding: "7♥"
+        betingelse: "toppe(trumf) >= 2"
+        viser: "To af de tre øverste trumfhonnører (E, K, D); med spørgerens trumfes har vi alle tre"
+        viser_en: "Two of the top three trump honours (A, K, Q); with the asker's trump ace we hold all three"
+      - melding: "6♥"
+        betingelse: "toppe(trumf) <= 1"
+        viser: "Højst én af de tre øverste trumfhonnører (E, K, D); stop i lilleslem"
+        viser_en: "At most one of the top three trump honours (A, K, Q); stop in small slam"
+
+  # Svarer efter 1♠ – 3♠ – 5NT
+  - id: svarer_efter_5nt_1sp
+    forloeb: "1♠ - Pas - 3♠ - Pas - 5NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 10 og hp <= 12 og trumf >= 4 og toppe(trumf) <= 2"
+    regler:
+      - melding: "7♠"
+        betingelse: "toppe(trumf) >= 2"
+        viser: "To af de tre øverste trumfhonnører (E, K, D); med spørgerens trumfes har vi alle tre"
+        viser_en: "Two of the top three trump honours (A, K, Q); with the asker's trump ace we hold all three"
+      - melding: "6♠"
+        betingelse: "toppe(trumf) <= 1"
+        viser: "Højst én af de tre øverste trumfhonnører (E, K, D); stop i lilleslem"
+        viser_en: "At most one of the top three trump honours (A, K, Q); stop in small slam"
