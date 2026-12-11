@@ -1,0 +1,128 @@
+Jacoby 2NT (udgangskrævende majorstøtte)
+beskrivelse: 1♥/1♠ – 2NT viser 4+ støtte og 13+ hp (med kortfarve kun med 15+ hp), udgangskrav. Åbner beskriver sin hånd med et enkelt bud: kortfarve på 3-trinnet, god 5-farve på 4-trinnet, 3 i åbningsfarven med 18+, 3NT med 15–17 og 4 i åbningsfarven med minimum.
+
+# Regelfilen er bygget af Franks specifikation "Jacoby 2NT" og rettet efter hans gennemgang 11. december 2026 (svar: ja til A–E):
+#  - A: åbner 12–19 hp (20+ åbner 2♣ eller 2NT i Makker 2); 5-5 i major åbner 1♥, og 6 spar med 5 hjerter åbner 1♠; svarer har 13+ hp og 4+ støtte,
+#       og med kortfarve kun med 15+ hp (13–14 hp med kortfarve er en splinter);
+#  - B: svarers fortsættelse efter åbners genmelding er ikke med (den dækkes af Cuebids og RKC 1430);
+#  - C: ved to kortfarver melder åbner den laveste først (3♣ før 3♦ før 3M over for 1♥ og 1♠);
+#  - D: styrken tælles i hp (ikke støttepoint);
+#  - Fund: 4♦/4♣ "god 5-farve uden kortfarve" kan ikke forekomme (5 + 5 + 2 + 2 er 14 kort), så de to regler står først og gælder også med kortfarve
+#       (som i standard-Jacoby); kortfarve-reglerne udelukker en god 5-farve.
+#  - E: en 6-korts minor ved siden af 5 i majoren er tilladt hos åbner.
+# Åbners regler udelukker hinanden (ingen overlap): hver betingelse nævner selv, hvad de foregående har taget.
+# `trumf:` er åbningsfarven.
+
+situationer:
+
+  # Svarer: 2NT over 1♥
+  - id: svarer_over_1hj
+    forloeb: "1♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 13"
+    uden_for:
+      # Uden 4-korts støtte
+      - "hjerter <= 3"
+      # 13–14 hp med singleton eller renonce er en splinter
+      - "hp <= 14 og ikke (spar >= 2 og ruder >= 2 og kloer >= 2)"
+    regler:
+      - melding: "2NT"
+        betingelse: "hjerter >= 4"
+        naeste: "aabner_efter_2nt_1hj"
+        viser: "Jacoby 2NT: 4+ hjerter, 13+ hp (med singleton eller renonce kun med 15+ hp); udgangskrav"
+        viser_en: "Jacoby 2NT: 4+ hearts, 13+ HCP (with a singleton or void only with 15+ HCP); game forcing"
+
+  # Svarer: 2NT over 1♠
+  - id: svarer_over_1sp
+    forloeb: "1♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 13"
+    uden_for:
+      # Uden 4-korts støtte
+      - "spar <= 3"
+      # 13–14 hp med singleton eller renonce er en splinter
+      - "hp <= 14 og ikke (hjerter >= 2 og ruder >= 2 og kloer >= 2)"
+    regler:
+      - melding: "2NT"
+        betingelse: "spar >= 4"
+        naeste: "aabner_efter_2nt_1sp"
+        viser: "Jacoby 2NT: 4+ spar, 13+ hp (med singleton eller renonce kun med 15+ hp); udgangskrav"
+        viser_en: "Jacoby 2NT: 4+ spades, 13+ HCP (with a singleton or void only with 15+ HCP); game forcing"
+
+  # Åbners genmelding efter 1♥ – 2NT
+  - id: aabner_efter_2nt_1hj
+    forloeb: "1♥ - Pas - 2NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 12 og hp <= 19 og hjerter >= 5 og ikke (spar længere end hjerter)"
+    regler:
+      - melding: "4♦"
+        betingelse: "ruder >= 5 og toppe(ruder) >= 2"
+        viser: "God 5-farve i ruder (mindst 2 af de 3 øverste honnører), også med kortfarve"
+        viser_en: "A good diamond suit (5+ cards with at least 2 of the top 3 honours), also with shortness"
+      - melding: "4♣"
+        betingelse: "kloer >= 5 og toppe(kloer) >= 2"
+        viser: "God 5-farve i klør (mindst 2 af de 3 øverste honnører), også med kortfarve"
+        viser_en: "A good club suit (5+ cards with at least 2 of the top 3 honours), also with shortness"
+      - melding: "3♣"
+        betingelse: "kloer <= 1 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2)"
+        viser: "Singleton eller renonce i klør (alle styrker), uden god 5-farve"
+        viser_en: "Singleton or void in clubs (any strength), without a good side suit"
+      - melding: "3♦"
+        betingelse: "kloer >= 2 og ruder <= 1 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2)"
+        viser: "Singleton eller renonce i ruder (alle styrker), uden god 5-farve"
+        viser_en: "Singleton or void in diamonds (any strength), without a good side suit"
+      - melding: "3♠"
+        betingelse: "kloer >= 2 og ruder >= 2 og spar <= 1 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2)"
+        viser: "Singleton eller renonce i spar (alle styrker), uden god 5-farve"
+        viser_en: "Singleton or void in spades (any strength), without a good side suit"
+      - melding: "3♥"
+        betingelse: "kloer >= 2 og ruder >= 2 og spar >= 2 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2) og hp >= 18"
+        viser: "18+ hp, ingen kortfarve eller god 5-farve; sleminteresse"
+        viser_en: "18+ HCP, no shortness or good side suit; slam interest"
+      - melding: "3NT"
+        betingelse: "kloer >= 2 og ruder >= 2 og spar >= 2 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2) og hp >= 15 og hp <= 17"
+        viser: "15–17 hp, ingen kortfarve eller god 5-farve"
+        viser_en: "15–17 HCP, no shortness or good side suit"
+      - melding: "4♥"
+        betingelse: "kloer >= 2 og ruder >= 2 og spar >= 2 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2) og hp <= 14"
+        viser: "Minimum (12–14 hp), ingen kortfarve eller god 5-farve"
+        viser_en: "A minimum (12–14 HCP), no shortness or good side suit"
+
+  # Åbners genmelding efter 1♠ – 2NT
+  - id: aabner_efter_2nt_1sp
+    forloeb: "1♠ - Pas - 2NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 12 og hp <= 19 og spar >= 5 og (hjerter <= 4 eller spar længere end hjerter)"
+    regler:
+      - melding: "4♦"
+        betingelse: "ruder >= 5 og toppe(ruder) >= 2"
+        viser: "God 5-farve i ruder (mindst 2 af de 3 øverste honnører), også med kortfarve"
+        viser_en: "A good diamond suit (5+ cards with at least 2 of the top 3 honours), also with shortness"
+      - melding: "4♣"
+        betingelse: "kloer >= 5 og toppe(kloer) >= 2"
+        viser: "God 5-farve i klør (mindst 2 af de 3 øverste honnører), også med kortfarve"
+        viser_en: "A good club suit (5+ cards with at least 2 of the top 3 honours), also with shortness"
+      - melding: "3♣"
+        betingelse: "kloer <= 1 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2)"
+        viser: "Singleton eller renonce i klør (alle styrker), uden god 5-farve"
+        viser_en: "Singleton or void in clubs (any strength), without a good side suit"
+      - melding: "3♦"
+        betingelse: "kloer >= 2 og ruder <= 1 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2)"
+        viser: "Singleton eller renonce i ruder (alle styrker), uden god 5-farve"
+        viser_en: "Singleton or void in diamonds (any strength), without a good side suit"
+      - melding: "3♥"
+        betingelse: "kloer >= 2 og ruder >= 2 og hjerter <= 1 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2)"
+        viser: "Singleton eller renonce i hjerter (alle styrker), uden god 5-farve"
+        viser_en: "Singleton or void in hearts (any strength), without a good side suit"
+      - melding: "3♠"
+        betingelse: "kloer >= 2 og ruder >= 2 og hjerter >= 2 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2) og hp >= 18"
+        viser: "18+ hp, ingen kortfarve eller god 5-farve; sleminteresse"
+        viser_en: "18+ HCP, no shortness or good side suit; slam interest"
+      - melding: "3NT"
+        betingelse: "kloer >= 2 og ruder >= 2 og hjerter >= 2 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2) og hp >= 15 og hp <= 17"
+        viser: "15–17 hp, ingen kortfarve eller god 5-farve"
+        viser_en: "15–17 HCP, no shortness or good side suit"
+      - melding: "4♠"
+        betingelse: "kloer >= 2 og ruder >= 2 og hjerter >= 2 og ikke (ruder >= 5 og toppe(ruder) >= 2) og ikke (kloer >= 5 og toppe(kloer) >= 2) og hp <= 14"
+        viser: "Minimum (12–14 hp), ingen kortfarve eller god 5-farve"
+        viser_en: "A minimum (12–14 HCP), no shortness or good side suit"
