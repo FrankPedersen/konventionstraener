@@ -133,9 +133,9 @@ def dansk_tekst():
         # Kopierne af mock-ups i docs/specs/design/ er tegninger som _design/ og udgives ikke.
         if f.startswith(('_design/', 'tools/', 'docs/specs/design/')) or not sti.exists():
             continue
-        if f.endswith('.html') or (f.startswith(('assets/', 'bridgelove/', 'meldebord/')) and f.endswith('.js') and not f.endswith('.min.js')):
+        if f.endswith('.html') or (f.startswith(('assets/', 'bridgelove/', 'meldebord/', 'systembygger/')) and f.endswith('.js') and not f.endswith('.min.js')):
             ud.append((f, dansk_side(sti.read_text(encoding='utf-8'))))
-        elif f.endswith('.json') and f.startswith(('data/', 'pools/', 'bridgelove/data/')) and not f.endswith('lovregister.json'):
+        elif f.endswith('.json') and f.startswith(('data/', 'pools/', 'bridgelove/data/', 'systembygger/data/')) and not f.endswith('lovregister.json'):
             ud.append((f, dansk_json(json.loads(sti.read_text(encoding='utf-8')))))
         elif f.startswith('dealer/') and f.endswith('.py'):
             ud.append((f, dansk_python(sti.read_text(encoding='utf-8'))))

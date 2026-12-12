@@ -77,6 +77,7 @@
     +   kolonne('meldinger', 'Meldinger', 'Bidding',
           link('/konventionstraener/', 'Konventionstræner', 'Convention trainer')
         + link('/konventionstraener/meldebord/', 'Meldebordet', 'The bidding table')
+        + link('/konventionstraener/systembygger/', 'Systembygger', 'System builder')
         + link('/fordelingstraeneren/#haandevaluering', 'Håndevaluering', 'Hand evaluation'))
     +   kolonne('spil', 'Spilføring og modspil', 'Play and defence',
           link('/fordelingstraeneren/#farvebehandling', 'Farvebehandling', 'Suit combinations')
