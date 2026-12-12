@@ -15,7 +15,7 @@ test('rubrikkerne dækker det lille og det store kort med niveau 1–5', () => {
   const ids = new Set(rubrikker.map((r) => r.id));
   assert.equal(ids.size, rubrikker.length, 'id er unikke');
   for (const r of rubrikker) {
-    assert.ok(r.dbf && r.hjaelp, r.id);
+    assert.ok(r.dbf && r.forklaring, r.id);
     assert.ok([1, 2, 3, 4, 5].includes(r.niveau), r.id);
     assert.ok(r.max > 0 && r.max <= 2000, r.id);
   }

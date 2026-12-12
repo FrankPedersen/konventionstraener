@@ -4,7 +4,7 @@ import { writeFileSync, readFileSync } from 'node:fs';
 
 const ud = (f, d) => writeFileSync(new URL('../systembygger/data/' + f, import.meta.url), JSON.stringify(d, null, 1) + '\n');
 const R = [];
-const r = (id, gruppe, dbf, niveau, hjaelp, o = {}) => R.push({ id, gruppe, dbf, kort: o.kort || 'stort', niveau, max: o.max || 600, vigtig: o.vigtig || 9, hjaelp });
+const r = (id, gruppe, dbf, niveau, forklaring, o = {}) => R.push({ id, gruppe, dbf, kort: o.kort || 'stort', niveau, max: o.max || 600, vigtig: o.vigtig || 9, forklaring });
 
 // Systemsiden: grundsystem, åbent forsvar, bluff
 r('grundsystem', 'System', 'Grundsystem og generel stil', 1, 'Et resumé, der kan læses på 20 sekunder: navn, 4- eller 5-korts major, stærk eller flertydig ♣, 1NT-styrke, 2-over-1 og særlige træk.', { kort: 'begge', vigtig: 2 });
@@ -30,7 +30,7 @@ aab.forEach(([k, n], i) => {
   r(`aab-${k}-videre`, 'Åbninger', `Åbning ${n}: videre meldeforløb`, niv(3), 'Det videre meldeforløb, hvor det afviger fra naturlig melding, fx åbners genmeldinger.', { ...o(600) });
   r(`aab-${k}-forhaand`, 'Åbninger', `Åbning ${n}: meldinger af forhåndspasset hånd`, niv(4), 'Hvordan aftalerne ændres, når åbneren eller svareren har passet.', { ...o(600) });
 });
-r('slemkonventioner', 'Åbninger', 'Slemkonventioner', 2, 'Esspørgsmål (Gerber, Blackwood, RKC 1430/3014), kontrolmeldinger og andre slemværktøjer.', { kort: 'begge', vigtig: 7 });
+r('slemkonventioner', 'Åbninger', 'Slemkonventioner', 2, 'Esspørgsmål (Gerber, Blackwood, RKC 1430/3014), kontrolmeldinger og andre værktøjer til slem.', { kort: 'begge', vigtig: 7 });
 
 // Defensive og konkurrerende meldinger
 const def = [
@@ -40,7 +40,7 @@ const def = [
   ['cuebid', 'Cuebid med/uden spring (stil, svar, genåbning)', 2, 'Hvad cuebid af modstandernes farve viser, med og uden spring, og svarene.'],
   ['mod-sans', 'Mod sans (stærk/svag, genåbning, passet hånd)', 2, 'Forsvar mod 1NT: styrke, konventioner (Cappelletti, DONT, Multiforsvar m.fl.) og passet hånd.'],
   ['mod-spaerreaabning', 'Mod spærreåbning (dbl., cuebids, spring, sans)', 2, 'Dobling, cuebid, spring og sans efter modstandernes spærreåbning.'],
-  ['mod-kunstige', 'Mod kunstige stærke åbninger (dvs. 1♣ og 2♣)', 3, 'Forsvar mod kunstige stærke åbninger.'],
+  ['mod-kunstige', 'Mod kunstige stærke åbninger (det vil sige 1♣ og 2♣)', 3, 'Forsvar mod kunstige stærke åbninger.'],
   ['efter-od', 'Efter modpartens oplysningsdobling', 2, 'Fx om redobling betyder styrke, og hvad nye farver viser.'],
   ['oplysningsdobling', 'Doblinger: oplysningsdobling (stil, svar, genåbning)', 1, 'Styrke, fordeling og svar på oplysningsdoblinger, og genåbning.'],
   ['specielle-doblinger', 'Doblinger: specielle, kunstige og konkurrerende D/RD', 3, 'Støttedoblinger, negative doblinger og andre doblinger, hvis betydning ikke er "straf".']];
@@ -66,7 +66,7 @@ const kol = [['makker', 'Makkers udspil'], ['modp', 'Modpartens udspil'], ['afka
 r('sig-beskrivelse', 'Signaler', 'Signaler: beskrivelse (inkl. trumfsignaler)', 2, 'Beskrivelse af signalsystemet inklusive trumfsignaler.', { max: 600, kort: 'begge' });
 
 // Supplerende beskrivelse
-for (let i = 1; i <= 10; i++) r(`note-${i}`, 'Supplerende beskrivelse', `Supplerende beskrivelse: note ${i}`, 3, 'En note, felterne kan henvise til ("SE NOTE ' + i + '"). Hver note skrives for sig.', { max: 2000 });
+for (let i = 1; i <= 10; i++) r(`note-${i}`, 'Supplerende beskrivelse', `Supplerende beskrivelse: note ${i}`, i <= 3 ? 3 : i <= 6 ? 4 : 5, 'En note, felterne kan henvise til ("SE NOTE ' + i + '"). Hver note skrives for sig.', { max: 2000 });
 
 ud('rubrikker.json', R);
 

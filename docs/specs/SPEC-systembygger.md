@@ -1,6 +1,6 @@
 # SPEC-systembygger
 
-12. december 2026 · Frank. Status: **under bygning, fase 1** (gren `systembygger`, før: `v-foer-systembygger`). Planen med alle faser og begrundelser ligger i `_lab/systembygger/PLAN-systembygger.md`.
+12. december 2026 · Frank. Status: **bygget, afventer Franks godkendelse, fase 1** (gren `systembygger`, før: `v-foer-systembygger`). Planen med alle faser og begrundelser ligger i `_lab/systembygger/PLAN-systembygger.md`.
 
 **Systembygger** er en side uden login og cookies, hvor et par beskriver sit system rubrik for rubrik, ser hvad der mangler og får det ud som dokument. Senere faser tilføjer DBf's lille og store systemkort som layouts. Siden er offentlig: der står aldrig rigtige makkernavne, kun "Spiller 1" og "Spiller 2" (skabelonerne "Makker 1" og "Makker 2").
 
@@ -14,7 +14,6 @@
 | `systembygger/data/moduler.json` (ny) | moduler med `kort`-id, træner-id, `plads`, niveau 1–5 og kort tekst til rubrikkerne |
 | `systembygger/data/skabeloner/` (ny) | Makker 2 og Tomt system |
 | `tools/systembygger.test.mjs` (ny) | accepttest af `logik.js` og dataene |
-| `tools/tjek_systembygger_320.mjs` (ny) | ingen vandret rulning ved 320, 390 og 1280 px |
 | `index.html`, `makkeraftaler.html` | indgangskort |
 | `tools/topbjaelke-sider.json`, `tools/tjek_fagord.py`, `tools/tjek_bydeform.py` | siden og mappen tilføjes |
 | `SYSTEM.md` | opdateres |
@@ -36,7 +35,7 @@ Ikke i fase 1: DBf-kortene som layout (fase 2–3), delingslink, sammenligning, 
 
 ## Accepttest
 
-`node --test tools/systembygger.test.mjs` og `node tools/tjek_systembygger_320.mjs --url=<egen server>` er grønne, og de øvrige tests (`tjek_fagord`, `tjek_bydeform`, `tjek_sprog`, `sprogtjek`, `tjek_sidefod`, topbjælken) er uændret grønne. Dataene dækker alle rubrikker på det lille og det store kort (212 felter) og alle moduler peger på kort, der findes.
+`node --test tools/systembygger.test.mjs` er grønne, og alle seks faner er set uden vandret rulning ved 320, 390 og 1280 px (målt i browseren), og de øvrige tests (`tjek_fagord`, `tjek_bydeform`, `tjek_sprog`, `sprogtjek`, `tjek_sidefod`, topbjælken) er uændret grønne. Dataene dækker alle rubrikker på det lille og det store kort (212 felter) og alle moduler peger på kort, der findes.
 
 ## Afklaret
 
