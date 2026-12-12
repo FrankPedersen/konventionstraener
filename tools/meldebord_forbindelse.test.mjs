@@ -29,7 +29,7 @@ test('rumkoden har 8 tegn uden tvetydige tegn', () => {
   for (let i = 0; i < 200; i++) { const k = lavRumkode(); assert.ok(gyldigKode(k), k); assert.ok(!/[01OIL]/.test(k)); }
   assert.equal(renKode(' k7q4-m2x9 '), 'K7Q4M2X9');
   assert.ok(!gyldigKode('1234'));
-  assert.equal(renNavn('<b>Karina</b> med et meget langt navn her'), 'bKarina/b med et meg');
+  assert.equal(renNavn('<b>Makker 1</b> med et meget langt navn her'), 'bMakker 1/b med et m');
 });
 
 test('2. gæsten får kun sin egen hånd og ikke målet; navnene udveksles', async () => {
