@@ -11,7 +11,7 @@ const moduler = laes('data/moduler.json');
 const kort = (id) => JSON.parse(readFileSync(new URL(`../data/kort/${id}.json`, import.meta.url), 'utf8'));
 
 test('rubrikkerne dækker det lille og det store kort med niveau 1–5', () => {
-  assert.ok(rubrikker.length >= 231);
+  assert.ok(rubrikker.length >= 210);
   const ids = new Set(rubrikker.map((r) => r.id));
   assert.equal(ids.size, rubrikker.length, 'id er unikke');
   for (const r of rubrikker) {

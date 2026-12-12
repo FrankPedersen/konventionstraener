@@ -1,0 +1,2122 @@
+[
+ {
+  "id": "grundsystem",
+  "gruppe": "System",
+  "dbf": "Grundsystem og generel stil",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 600,
+  "vigtig": 2,
+  "hjaelp": "Et resumé, der kan læses på 20 sekunder: navn, 4- eller 5-korts major, stærk eller flertydig ♣, 1NT-styrke, 2-over-1 og særlige træk."
+ },
+ {
+  "id": "aabent-forsvar",
+  "gruppe": "System",
+  "dbf": "Meldinger, som kan kræve særligt forsvar: Åbent forsvar-aftaler",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 600,
+  "vigtig": 1,
+  "hjaelp": "Meldinger, modstanderne kan have brug for at forsvare sig mod. Skrives \"Ingen\", hvis der ingen er; manglende oplysninger kan give fradrag i KP. Højst én melding pr. linje, og henvis til noterne, fx \"SE NOTE 1\"."
+ },
+ {
+  "id": "forsvar-andet",
+  "gruppe": "System",
+  "dbf": "Meldinger, som kan kræve særligt forsvar: Andet",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 3,
+  "hjaelp": "Øvrige meldinger, der kan kræve særligt forsvar og ikke hører under åbent forsvar-aftaler."
+ },
+ {
+  "id": "kravsituationer",
+  "gruppe": "System",
+  "dbf": "Specielle kravsituationer",
+  "kort": "begge",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Meldinger, der er krav efter en usædvanlig melding, fx krav i fjerde farve eller krav efter modstandernes indgreb."
+ },
+ {
+  "id": "vigtige-oplysninger",
+  "gruppe": "System",
+  "dbf": "Vigtige oplysninger, der ikke passer ind i skemaet",
+  "kort": "begge",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Alt andet, modstanderne bør vide. Henvis til noterne."
+ },
+ {
+  "id": "bluff-hyppighed",
+  "gruppe": "System",
+  "dbf": "Bluff: hyppighed",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 4,
+  "hjaelp": "For hver spiller: aldrig, sjældent eller ofte. Ofte er mindst 1 gang pr. 100 gange, aldrig er højst 1 gang pr. 1000."
+ },
+ {
+  "id": "bluff-moenster",
+  "gruppe": "System",
+  "dbf": "Bluff: mønster",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 5,
+  "hjaelp": "Hvordan bluffen typisk ser ud, fx \"oftest åbning 1♥/1♠ i 3. hånd\"."
+ },
+ {
+  "id": "aab-1c-kunstig",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♣: kunstig?",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 6,
+  "hjaelp": "Ja, hvis åbningen ikke viser den nævnte farve eller sans efter vejledningens definition; ellers nej."
+ },
+ {
+  "id": "aab-1c-min",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♣: mindste antal kort",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 6,
+  "hjaelp": "Mindste antal kort i farven. Er det forskelligt efter zone, skrives det som \"UZ: 5, IZ: 6\"."
+ },
+ {
+  "id": "aab-1c-negdbl",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♣: negativ dobling indtil",
+  "kort": "stort",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 6,
+  "hjaelp": "Det højeste trin, en dobling af modstandernes indmelding er negativ (oplysnings) i, fx \"3♠\"."
+ },
+ {
+  "id": "aab-1c-besk",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♣: beskrivelse",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Styrke og fordeling. Valg af åbningsfarve (4-4, 3-3 i minor, 5-5), bundgrænse for jævn og ujævn hånd, 3. hånd og usædvanlige fordelinger."
+ },
+ {
+  "id": "aab-1c-svar",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♣: svar",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Svarene og deres betydning, kort og i prioriteret rækkefølge."
+ },
+ {
+  "id": "aab-1c-videre",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♣: videre meldeforløb",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Det videre meldeforløb, hvor det afviger fra naturlig melding, fx åbners genmeldinger."
+ },
+ {
+  "id": "aab-1c-forhaand",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♣: meldinger af forhåndspasset hånd",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Hvordan aftalerne ændres, når åbneren eller svareren har passet."
+ },
+ {
+  "id": "aab-1d-kunstig",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♦: kunstig?",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 6,
+  "hjaelp": "Ja, hvis åbningen ikke viser den nævnte farve eller sans efter vejledningens definition; ellers nej."
+ },
+ {
+  "id": "aab-1d-min",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♦: mindste antal kort",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 6,
+  "hjaelp": "Mindste antal kort i farven. Er det forskelligt efter zone, skrives det som \"UZ: 5, IZ: 6\"."
+ },
+ {
+  "id": "aab-1d-negdbl",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♦: negativ dobling indtil",
+  "kort": "stort",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 6,
+  "hjaelp": "Det højeste trin, en dobling af modstandernes indmelding er negativ (oplysnings) i, fx \"3♠\"."
+ },
+ {
+  "id": "aab-1d-besk",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♦: beskrivelse",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Styrke og fordeling. Valg af åbningsfarve (4-4, 3-3 i minor, 5-5), bundgrænse for jævn og ujævn hånd, 3. hånd og usædvanlige fordelinger."
+ },
+ {
+  "id": "aab-1d-svar",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♦: svar",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Svarene og deres betydning, kort og i prioriteret rækkefølge."
+ },
+ {
+  "id": "aab-1d-videre",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♦: videre meldeforløb",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Det videre meldeforløb, hvor det afviger fra naturlig melding, fx åbners genmeldinger."
+ },
+ {
+  "id": "aab-1d-forhaand",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♦: meldinger af forhåndspasset hånd",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Hvordan aftalerne ændres, når åbneren eller svareren har passet."
+ },
+ {
+  "id": "aab-1h-kunstig",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♥: kunstig?",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 6,
+  "hjaelp": "Ja, hvis åbningen ikke viser den nævnte farve eller sans efter vejledningens definition; ellers nej."
+ },
+ {
+  "id": "aab-1h-min",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♥: mindste antal kort",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 6,
+  "hjaelp": "Mindste antal kort i farven. Er det forskelligt efter zone, skrives det som \"UZ: 5, IZ: 6\"."
+ },
+ {
+  "id": "aab-1h-negdbl",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♥: negativ dobling indtil",
+  "kort": "stort",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 6,
+  "hjaelp": "Det højeste trin, en dobling af modstandernes indmelding er negativ (oplysnings) i, fx \"3♠\"."
+ },
+ {
+  "id": "aab-1h-besk",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♥: beskrivelse",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Styrke og fordeling. Valg af åbningsfarve (4-4, 3-3 i minor, 5-5), bundgrænse for jævn og ujævn hånd, 3. hånd og usædvanlige fordelinger."
+ },
+ {
+  "id": "aab-1h-svar",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♥: svar",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Svarene og deres betydning, kort og i prioriteret rækkefølge."
+ },
+ {
+  "id": "aab-1h-videre",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♥: videre meldeforløb",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Det videre meldeforløb, hvor det afviger fra naturlig melding, fx åbners genmeldinger."
+ },
+ {
+  "id": "aab-1h-forhaand",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♥: meldinger af forhåndspasset hånd",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Hvordan aftalerne ændres, når åbneren eller svareren har passet."
+ },
+ {
+  "id": "aab-1s-kunstig",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♠: kunstig?",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 6,
+  "hjaelp": "Ja, hvis åbningen ikke viser den nævnte farve eller sans efter vejledningens definition; ellers nej."
+ },
+ {
+  "id": "aab-1s-min",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♠: mindste antal kort",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 6,
+  "hjaelp": "Mindste antal kort i farven. Er det forskelligt efter zone, skrives det som \"UZ: 5, IZ: 6\"."
+ },
+ {
+  "id": "aab-1s-negdbl",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♠: negativ dobling indtil",
+  "kort": "stort",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 6,
+  "hjaelp": "Det højeste trin, en dobling af modstandernes indmelding er negativ (oplysnings) i, fx \"3♠\"."
+ },
+ {
+  "id": "aab-1s-besk",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♠: beskrivelse",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Styrke og fordeling. Valg af åbningsfarve (4-4, 3-3 i minor, 5-5), bundgrænse for jævn og ujævn hånd, 3. hånd og usædvanlige fordelinger."
+ },
+ {
+  "id": "aab-1s-svar",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♠: svar",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Svarene og deres betydning, kort og i prioriteret rækkefølge."
+ },
+ {
+  "id": "aab-1s-videre",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♠: videre meldeforløb",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Det videre meldeforløb, hvor det afviger fra naturlig melding, fx åbners genmeldinger."
+ },
+ {
+  "id": "aab-1s-forhaand",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1♠: meldinger af forhåndspasset hånd",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Hvordan aftalerne ændres, når åbneren eller svareren har passet."
+ },
+ {
+  "id": "aab-1nt-kunstig",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1NT: kunstig?",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 6,
+  "hjaelp": "Ja, hvis åbningen ikke viser den nævnte farve eller sans efter vejledningens definition; ellers nej."
+ },
+ {
+  "id": "aab-1nt-min",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1NT: mindste antal kort",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 6,
+  "hjaelp": "Mindste antal kort i farven. Er det forskelligt efter zone, skrives det som \"UZ: 5, IZ: 6\"."
+ },
+ {
+  "id": "aab-1nt-negdbl",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1NT: negativ dobling indtil",
+  "kort": "stort",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 6,
+  "hjaelp": "Det højeste trin, en dobling af modstandernes indmelding er negativ (oplysnings) i, fx \"3♠\"."
+ },
+ {
+  "id": "aab-1nt-besk",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1NT: beskrivelse",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Styrke og fordeling. Valg af åbningsfarve (4-4, 3-3 i minor, 5-5), bundgrænse for jævn og ujævn hånd, 3. hånd og usædvanlige fordelinger."
+ },
+ {
+  "id": "aab-1nt-svar",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1NT: svar",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Svarene og deres betydning, kort og i prioriteret rækkefølge."
+ },
+ {
+  "id": "aab-1nt-videre",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1NT: videre meldeforløb",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Det videre meldeforløb, hvor det afviger fra naturlig melding, fx åbners genmeldinger."
+ },
+ {
+  "id": "aab-1nt-forhaand",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 1NT: meldinger af forhåndspasset hånd",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Hvordan aftalerne ændres, når åbneren eller svareren har passet."
+ },
+ {
+  "id": "aab-2c-kunstig",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♣: kunstig?",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 6,
+  "hjaelp": "Ja, hvis åbningen ikke viser den nævnte farve eller sans efter vejledningens definition; ellers nej."
+ },
+ {
+  "id": "aab-2c-min",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♣: mindste antal kort",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 6,
+  "hjaelp": "Mindste antal kort i farven. Er det forskelligt efter zone, skrives det som \"UZ: 5, IZ: 6\"."
+ },
+ {
+  "id": "aab-2c-negdbl",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♣: negativ dobling indtil",
+  "kort": "stort",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 6,
+  "hjaelp": "Det højeste trin, en dobling af modstandernes indmelding er negativ (oplysnings) i, fx \"3♠\"."
+ },
+ {
+  "id": "aab-2c-besk",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♣: beskrivelse",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Styrke og fordeling. Valg af åbningsfarve (4-4, 3-3 i minor, 5-5), bundgrænse for jævn og ujævn hånd, 3. hånd og usædvanlige fordelinger."
+ },
+ {
+  "id": "aab-2c-svar",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♣: svar",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Svarene og deres betydning, kort og i prioriteret rækkefølge."
+ },
+ {
+  "id": "aab-2c-videre",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♣: videre meldeforløb",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Det videre meldeforløb, hvor det afviger fra naturlig melding, fx åbners genmeldinger."
+ },
+ {
+  "id": "aab-2c-forhaand",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♣: meldinger af forhåndspasset hånd",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Hvordan aftalerne ændres, når åbneren eller svareren har passet."
+ },
+ {
+  "id": "aab-2d-kunstig",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♦: kunstig?",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 6,
+  "hjaelp": "Ja, hvis åbningen ikke viser den nævnte farve eller sans efter vejledningens definition; ellers nej."
+ },
+ {
+  "id": "aab-2d-min",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♦: mindste antal kort",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 6,
+  "hjaelp": "Mindste antal kort i farven. Er det forskelligt efter zone, skrives det som \"UZ: 5, IZ: 6\"."
+ },
+ {
+  "id": "aab-2d-negdbl",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♦: negativ dobling indtil",
+  "kort": "stort",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 6,
+  "hjaelp": "Det højeste trin, en dobling af modstandernes indmelding er negativ (oplysnings) i, fx \"3♠\"."
+ },
+ {
+  "id": "aab-2d-besk",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♦: beskrivelse",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Styrke og fordeling. Valg af åbningsfarve (4-4, 3-3 i minor, 5-5), bundgrænse for jævn og ujævn hånd, 3. hånd og usædvanlige fordelinger."
+ },
+ {
+  "id": "aab-2d-svar",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♦: svar",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Svarene og deres betydning, kort og i prioriteret rækkefølge."
+ },
+ {
+  "id": "aab-2d-videre",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♦: videre meldeforløb",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Det videre meldeforløb, hvor det afviger fra naturlig melding, fx åbners genmeldinger."
+ },
+ {
+  "id": "aab-2d-forhaand",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♦: meldinger af forhåndspasset hånd",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 6,
+  "hjaelp": "Hvordan aftalerne ændres, når åbneren eller svareren har passet."
+ },
+ {
+  "id": "aab-2h-kunstig",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♥: kunstig?",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Ja, hvis åbningen ikke viser den nævnte farve eller sans efter vejledningens definition; ellers nej."
+ },
+ {
+  "id": "aab-2h-min",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♥: mindste antal kort",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Mindste antal kort i farven. Er det forskelligt efter zone, skrives det som \"UZ: 5, IZ: 6\"."
+ },
+ {
+  "id": "aab-2h-negdbl",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♥: negativ dobling indtil",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Det højeste trin, en dobling af modstandernes indmelding er negativ (oplysnings) i, fx \"3♠\"."
+ },
+ {
+  "id": "aab-2h-besk",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♥: beskrivelse",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Styrke og fordeling. Valg af åbningsfarve (4-4, 3-3 i minor, 5-5), bundgrænse for jævn og ujævn hånd, 3. hånd og usædvanlige fordelinger."
+ },
+ {
+  "id": "aab-2h-svar",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♥: svar",
+  "kort": "begge",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Svarene og deres betydning, kort og i prioriteret rækkefølge."
+ },
+ {
+  "id": "aab-2h-videre",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♥: videre meldeforløb",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Det videre meldeforløb, hvor det afviger fra naturlig melding, fx åbners genmeldinger."
+ },
+ {
+  "id": "aab-2h-forhaand",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♥: meldinger af forhåndspasset hånd",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Hvordan aftalerne ændres, når åbneren eller svareren har passet."
+ },
+ {
+  "id": "aab-2s-kunstig",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♠: kunstig?",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Ja, hvis åbningen ikke viser den nævnte farve eller sans efter vejledningens definition; ellers nej."
+ },
+ {
+  "id": "aab-2s-min",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♠: mindste antal kort",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Mindste antal kort i farven. Er det forskelligt efter zone, skrives det som \"UZ: 5, IZ: 6\"."
+ },
+ {
+  "id": "aab-2s-negdbl",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♠: negativ dobling indtil",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Det højeste trin, en dobling af modstandernes indmelding er negativ (oplysnings) i, fx \"3♠\"."
+ },
+ {
+  "id": "aab-2s-besk",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♠: beskrivelse",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Styrke og fordeling. Valg af åbningsfarve (4-4, 3-3 i minor, 5-5), bundgrænse for jævn og ujævn hånd, 3. hånd og usædvanlige fordelinger."
+ },
+ {
+  "id": "aab-2s-svar",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♠: svar",
+  "kort": "begge",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Svarene og deres betydning, kort og i prioriteret rækkefølge."
+ },
+ {
+  "id": "aab-2s-videre",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♠: videre meldeforløb",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Det videre meldeforløb, hvor det afviger fra naturlig melding, fx åbners genmeldinger."
+ },
+ {
+  "id": "aab-2s-forhaand",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2♠: meldinger af forhåndspasset hånd",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Hvordan aftalerne ændres, når åbneren eller svareren har passet."
+ },
+ {
+  "id": "aab-2nt-kunstig",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2NT: kunstig?",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Ja, hvis åbningen ikke viser den nævnte farve eller sans efter vejledningens definition; ellers nej."
+ },
+ {
+  "id": "aab-2nt-min",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2NT: mindste antal kort",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Mindste antal kort i farven. Er det forskelligt efter zone, skrives det som \"UZ: 5, IZ: 6\"."
+ },
+ {
+  "id": "aab-2nt-negdbl",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2NT: negativ dobling indtil",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Det højeste trin, en dobling af modstandernes indmelding er negativ (oplysnings) i, fx \"3♠\"."
+ },
+ {
+  "id": "aab-2nt-besk",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2NT: beskrivelse",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Styrke og fordeling. Valg af åbningsfarve (4-4, 3-3 i minor, 5-5), bundgrænse for jævn og ujævn hånd, 3. hånd og usædvanlige fordelinger."
+ },
+ {
+  "id": "aab-2nt-svar",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2NT: svar",
+  "kort": "begge",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Svarene og deres betydning, kort og i prioriteret rækkefølge."
+ },
+ {
+  "id": "aab-2nt-videre",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2NT: videre meldeforløb",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Det videre meldeforløb, hvor det afviger fra naturlig melding, fx åbners genmeldinger."
+ },
+ {
+  "id": "aab-2nt-forhaand",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 2NT: meldinger af forhåndspasset hånd",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Hvordan aftalerne ændres, når åbneren eller svareren har passet."
+ },
+ {
+  "id": "aab-3c-kunstig",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♣: kunstig?",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Ja, hvis åbningen ikke viser den nævnte farve eller sans efter vejledningens definition; ellers nej."
+ },
+ {
+  "id": "aab-3c-min",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♣: mindste antal kort",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Mindste antal kort i farven. Er det forskelligt efter zone, skrives det som \"UZ: 5, IZ: 6\"."
+ },
+ {
+  "id": "aab-3c-negdbl",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♣: negativ dobling indtil",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Det højeste trin, en dobling af modstandernes indmelding er negativ (oplysnings) i, fx \"3♠\"."
+ },
+ {
+  "id": "aab-3c-besk",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♣: beskrivelse",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Styrke og fordeling. Valg af åbningsfarve (4-4, 3-3 i minor, 5-5), bundgrænse for jævn og ujævn hånd, 3. hånd og usædvanlige fordelinger."
+ },
+ {
+  "id": "aab-3c-svar",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♣: svar",
+  "kort": "begge",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Svarene og deres betydning, kort og i prioriteret rækkefølge."
+ },
+ {
+  "id": "aab-3c-videre",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♣: videre meldeforløb",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Det videre meldeforløb, hvor det afviger fra naturlig melding, fx åbners genmeldinger."
+ },
+ {
+  "id": "aab-3c-forhaand",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♣: meldinger af forhåndspasset hånd",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Hvordan aftalerne ændres, når åbneren eller svareren har passet."
+ },
+ {
+  "id": "aab-3d-kunstig",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♦: kunstig?",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Ja, hvis åbningen ikke viser den nævnte farve eller sans efter vejledningens definition; ellers nej."
+ },
+ {
+  "id": "aab-3d-min",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♦: mindste antal kort",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Mindste antal kort i farven. Er det forskelligt efter zone, skrives det som \"UZ: 5, IZ: 6\"."
+ },
+ {
+  "id": "aab-3d-negdbl",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♦: negativ dobling indtil",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Det højeste trin, en dobling af modstandernes indmelding er negativ (oplysnings) i, fx \"3♠\"."
+ },
+ {
+  "id": "aab-3d-besk",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♦: beskrivelse",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Styrke og fordeling. Valg af åbningsfarve (4-4, 3-3 i minor, 5-5), bundgrænse for jævn og ujævn hånd, 3. hånd og usædvanlige fordelinger."
+ },
+ {
+  "id": "aab-3d-svar",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♦: svar",
+  "kort": "begge",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Svarene og deres betydning, kort og i prioriteret rækkefølge."
+ },
+ {
+  "id": "aab-3d-videre",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♦: videre meldeforløb",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Det videre meldeforløb, hvor det afviger fra naturlig melding, fx åbners genmeldinger."
+ },
+ {
+  "id": "aab-3d-forhaand",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♦: meldinger af forhåndspasset hånd",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Hvordan aftalerne ændres, når åbneren eller svareren har passet."
+ },
+ {
+  "id": "aab-3h-kunstig",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♥: kunstig?",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Ja, hvis åbningen ikke viser den nævnte farve eller sans efter vejledningens definition; ellers nej."
+ },
+ {
+  "id": "aab-3h-min",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♥: mindste antal kort",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Mindste antal kort i farven. Er det forskelligt efter zone, skrives det som \"UZ: 5, IZ: 6\"."
+ },
+ {
+  "id": "aab-3h-negdbl",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♥: negativ dobling indtil",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Det højeste trin, en dobling af modstandernes indmelding er negativ (oplysnings) i, fx \"3♠\"."
+ },
+ {
+  "id": "aab-3h-besk",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♥: beskrivelse",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Styrke og fordeling. Valg af åbningsfarve (4-4, 3-3 i minor, 5-5), bundgrænse for jævn og ujævn hånd, 3. hånd og usædvanlige fordelinger."
+ },
+ {
+  "id": "aab-3h-svar",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♥: svar",
+  "kort": "begge",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Svarene og deres betydning, kort og i prioriteret rækkefølge."
+ },
+ {
+  "id": "aab-3h-videre",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♥: videre meldeforløb",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Det videre meldeforløb, hvor det afviger fra naturlig melding, fx åbners genmeldinger."
+ },
+ {
+  "id": "aab-3h-forhaand",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♥: meldinger af forhåndspasset hånd",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Hvordan aftalerne ændres, når åbneren eller svareren har passet."
+ },
+ {
+  "id": "aab-3s-kunstig",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♠: kunstig?",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Ja, hvis åbningen ikke viser den nævnte farve eller sans efter vejledningens definition; ellers nej."
+ },
+ {
+  "id": "aab-3s-min",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♠: mindste antal kort",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Mindste antal kort i farven. Er det forskelligt efter zone, skrives det som \"UZ: 5, IZ: 6\"."
+ },
+ {
+  "id": "aab-3s-negdbl",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♠: negativ dobling indtil",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Det højeste trin, en dobling af modstandernes indmelding er negativ (oplysnings) i, fx \"3♠\"."
+ },
+ {
+  "id": "aab-3s-besk",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♠: beskrivelse",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Styrke og fordeling. Valg af åbningsfarve (4-4, 3-3 i minor, 5-5), bundgrænse for jævn og ujævn hånd, 3. hånd og usædvanlige fordelinger."
+ },
+ {
+  "id": "aab-3s-svar",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♠: svar",
+  "kort": "begge",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Svarene og deres betydning, kort og i prioriteret rækkefølge."
+ },
+ {
+  "id": "aab-3s-videre",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♠: videre meldeforløb",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Det videre meldeforløb, hvor det afviger fra naturlig melding, fx åbners genmeldinger."
+ },
+ {
+  "id": "aab-3s-forhaand",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3♠: meldinger af forhåndspasset hånd",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Hvordan aftalerne ændres, når åbneren eller svareren har passet."
+ },
+ {
+  "id": "aab-3nt-kunstig",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3NT: kunstig?",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Ja, hvis åbningen ikke viser den nævnte farve eller sans efter vejledningens definition; ellers nej."
+ },
+ {
+  "id": "aab-3nt-min",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3NT: mindste antal kort",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Mindste antal kort i farven. Er det forskelligt efter zone, skrives det som \"UZ: 5, IZ: 6\"."
+ },
+ {
+  "id": "aab-3nt-negdbl",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3NT: negativ dobling indtil",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Det højeste trin, en dobling af modstandernes indmelding er negativ (oplysnings) i, fx \"3♠\"."
+ },
+ {
+  "id": "aab-3nt-besk",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3NT: beskrivelse",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Styrke og fordeling. Valg af åbningsfarve (4-4, 3-3 i minor, 5-5), bundgrænse for jævn og ujævn hånd, 3. hånd og usædvanlige fordelinger."
+ },
+ {
+  "id": "aab-3nt-svar",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3NT: svar",
+  "kort": "begge",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Svarene og deres betydning, kort og i prioriteret rækkefølge."
+ },
+ {
+  "id": "aab-3nt-videre",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3NT: videre meldeforløb",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Det videre meldeforløb, hvor det afviger fra naturlig melding, fx åbners genmeldinger."
+ },
+ {
+  "id": "aab-3nt-forhaand",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 3NT: meldinger af forhåndspasset hånd",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Hvordan aftalerne ændres, når åbneren eller svareren har passet."
+ },
+ {
+  "id": "aab-4c-kunstig",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♣: kunstig?",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Ja, hvis åbningen ikke viser den nævnte farve eller sans efter vejledningens definition; ellers nej."
+ },
+ {
+  "id": "aab-4c-min",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♣: mindste antal kort",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Mindste antal kort i farven. Er det forskelligt efter zone, skrives det som \"UZ: 5, IZ: 6\"."
+ },
+ {
+  "id": "aab-4c-negdbl",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♣: negativ dobling indtil",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Det højeste trin, en dobling af modstandernes indmelding er negativ (oplysnings) i, fx \"3♠\"."
+ },
+ {
+  "id": "aab-4c-besk",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♣: beskrivelse",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Styrke og fordeling. Valg af åbningsfarve (4-4, 3-3 i minor, 5-5), bundgrænse for jævn og ujævn hånd, 3. hånd og usædvanlige fordelinger."
+ },
+ {
+  "id": "aab-4c-svar",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♣: svar",
+  "kort": "begge",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Svarene og deres betydning, kort og i prioriteret rækkefølge."
+ },
+ {
+  "id": "aab-4c-videre",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♣: videre meldeforløb",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Det videre meldeforløb, hvor det afviger fra naturlig melding, fx åbners genmeldinger."
+ },
+ {
+  "id": "aab-4c-forhaand",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♣: meldinger af forhåndspasset hånd",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Hvordan aftalerne ændres, når åbneren eller svareren har passet."
+ },
+ {
+  "id": "aab-4d-kunstig",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♦: kunstig?",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Ja, hvis åbningen ikke viser den nævnte farve eller sans efter vejledningens definition; ellers nej."
+ },
+ {
+  "id": "aab-4d-min",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♦: mindste antal kort",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Mindste antal kort i farven. Er det forskelligt efter zone, skrives det som \"UZ: 5, IZ: 6\"."
+ },
+ {
+  "id": "aab-4d-negdbl",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♦: negativ dobling indtil",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Det højeste trin, en dobling af modstandernes indmelding er negativ (oplysnings) i, fx \"3♠\"."
+ },
+ {
+  "id": "aab-4d-besk",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♦: beskrivelse",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Styrke og fordeling. Valg af åbningsfarve (4-4, 3-3 i minor, 5-5), bundgrænse for jævn og ujævn hånd, 3. hånd og usædvanlige fordelinger."
+ },
+ {
+  "id": "aab-4d-svar",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♦: svar",
+  "kort": "begge",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Svarene og deres betydning, kort og i prioriteret rækkefølge."
+ },
+ {
+  "id": "aab-4d-videre",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♦: videre meldeforløb",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Det videre meldeforløb, hvor det afviger fra naturlig melding, fx åbners genmeldinger."
+ },
+ {
+  "id": "aab-4d-forhaand",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♦: meldinger af forhåndspasset hånd",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Hvordan aftalerne ændres, når åbneren eller svareren har passet."
+ },
+ {
+  "id": "aab-4h-kunstig",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♥: kunstig?",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Ja, hvis åbningen ikke viser den nævnte farve eller sans efter vejledningens definition; ellers nej."
+ },
+ {
+  "id": "aab-4h-min",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♥: mindste antal kort",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Mindste antal kort i farven. Er det forskelligt efter zone, skrives det som \"UZ: 5, IZ: 6\"."
+ },
+ {
+  "id": "aab-4h-negdbl",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♥: negativ dobling indtil",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Det højeste trin, en dobling af modstandernes indmelding er negativ (oplysnings) i, fx \"3♠\"."
+ },
+ {
+  "id": "aab-4h-besk",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♥: beskrivelse",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Styrke og fordeling. Valg af åbningsfarve (4-4, 3-3 i minor, 5-5), bundgrænse for jævn og ujævn hånd, 3. hånd og usædvanlige fordelinger."
+ },
+ {
+  "id": "aab-4h-svar",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♥: svar",
+  "kort": "begge",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Svarene og deres betydning, kort og i prioriteret rækkefølge."
+ },
+ {
+  "id": "aab-4h-videre",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♥: videre meldeforløb",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Det videre meldeforløb, hvor det afviger fra naturlig melding, fx åbners genmeldinger."
+ },
+ {
+  "id": "aab-4h-forhaand",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♥: meldinger af forhåndspasset hånd",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Hvordan aftalerne ændres, når åbneren eller svareren har passet."
+ },
+ {
+  "id": "aab-4s-kunstig",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♠: kunstig?",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Ja, hvis åbningen ikke viser den nævnte farve eller sans efter vejledningens definition; ellers nej."
+ },
+ {
+  "id": "aab-4s-min",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♠: mindste antal kort",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Mindste antal kort i farven. Er det forskelligt efter zone, skrives det som \"UZ: 5, IZ: 6\"."
+ },
+ {
+  "id": "aab-4s-negdbl",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♠: negativ dobling indtil",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Det højeste trin, en dobling af modstandernes indmelding er negativ (oplysnings) i, fx \"3♠\"."
+ },
+ {
+  "id": "aab-4s-besk",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♠: beskrivelse",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Styrke og fordeling. Valg af åbningsfarve (4-4, 3-3 i minor, 5-5), bundgrænse for jævn og ujævn hånd, 3. hånd og usædvanlige fordelinger."
+ },
+ {
+  "id": "aab-4s-svar",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♠: svar",
+  "kort": "begge",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Svarene og deres betydning, kort og i prioriteret rækkefølge."
+ },
+ {
+  "id": "aab-4s-videre",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♠: videre meldeforløb",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Det videre meldeforløb, hvor det afviger fra naturlig melding, fx åbners genmeldinger."
+ },
+ {
+  "id": "aab-4s-forhaand",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4♠: meldinger af forhåndspasset hånd",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Hvordan aftalerne ændres, når åbneren eller svareren har passet."
+ },
+ {
+  "id": "aab-4nt-kunstig",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4NT: kunstig?",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Ja, hvis åbningen ikke viser den nævnte farve eller sans efter vejledningens definition; ellers nej."
+ },
+ {
+  "id": "aab-4nt-min",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4NT: mindste antal kort",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Mindste antal kort i farven. Er det forskelligt efter zone, skrives det som \"UZ: 5, IZ: 6\"."
+ },
+ {
+  "id": "aab-4nt-negdbl",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4NT: negativ dobling indtil",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Det højeste trin, en dobling af modstandernes indmelding er negativ (oplysnings) i, fx \"3♠\"."
+ },
+ {
+  "id": "aab-4nt-besk",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4NT: beskrivelse",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Styrke og fordeling. Valg af åbningsfarve (4-4, 3-3 i minor, 5-5), bundgrænse for jævn og ujævn hånd, 3. hånd og usædvanlige fordelinger."
+ },
+ {
+  "id": "aab-4nt-svar",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4NT: svar",
+  "kort": "begge",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Svarene og deres betydning, kort og i prioriteret rækkefølge."
+ },
+ {
+  "id": "aab-4nt-videre",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4NT: videre meldeforløb",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Det videre meldeforløb, hvor det afviger fra naturlig melding, fx åbners genmeldinger."
+ },
+ {
+  "id": "aab-4nt-forhaand",
+  "gruppe": "Åbninger",
+  "dbf": "Åbning 4NT: meldinger af forhåndspasset hånd",
+  "kort": "stort",
+  "niveau": 4,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Hvordan aftalerne ændres, når åbneren eller svareren har passet."
+ },
+ {
+  "id": "slemkonventioner",
+  "gruppe": "Åbninger",
+  "dbf": "Slemkonventioner",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 7,
+  "hjaelp": "Esspørgsmål (Gerber, Blackwood, RKC 1430/3014), kontrolmeldinger og andre slemværktøjer."
+ },
+ {
+  "id": "indmeldinger",
+  "gruppe": "Defensive meldinger",
+  "dbf": "Indmeldinger (stil, svar, 1/2-trækket, genåbning)",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 600,
+  "vigtig": 8,
+  "hjaelp": "Naturlige indmeldinger: styrke, farvelængde, svar og genåbning."
+ },
+ {
+  "id": "indmelding-1nt",
+  "gruppe": "Defensive meldinger",
+  "dbf": "Indmelding 1UT (2./4. hånd, svar, genåbning)",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 600,
+  "vigtig": 8,
+  "hjaelp": "Styrke og svar på en sansindmelding i 2. og 4. hånd, og genåbning."
+ },
+ {
+  "id": "springindmeldinger",
+  "gruppe": "Defensive meldinger",
+  "dbf": "Springindmeldinger (stil, svar, usædvanlig sans)",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Springindmeldinger og usædvanlig sans (Michaels, usædvanlig 2NT): betydning og svar."
+ },
+ {
+  "id": "cuebid",
+  "gruppe": "Defensive meldinger",
+  "dbf": "Cuebid med/uden spring (stil, svar, genåbning)",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Hvad cuebid af modstandernes farve viser, med og uden spring, og svarene."
+ },
+ {
+  "id": "mod-sans",
+  "gruppe": "Defensive meldinger",
+  "dbf": "Mod sans (stærk/svag, genåbning, passet hånd)",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Forsvar mod 1NT: styrke, konventioner (Cappelletti, DONT, Multiforsvar m.fl.) og passet hånd."
+ },
+ {
+  "id": "mod-spaerreaabning",
+  "gruppe": "Defensive meldinger",
+  "dbf": "Mod spærreåbning (dbl., cuebids, spring, sans)",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Dobling, cuebid, spring og sans efter modstandernes spærreåbning."
+ },
+ {
+  "id": "mod-kunstige",
+  "gruppe": "Defensive meldinger",
+  "dbf": "Mod kunstige stærke åbninger (dvs. 1♣ og 2♣)",
+  "kort": "begge",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Forsvar mod kunstige stærke åbninger."
+ },
+ {
+  "id": "efter-od",
+  "gruppe": "Defensive meldinger",
+  "dbf": "Efter modpartens oplysningsdobling",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Fx om redobling betyder styrke, og hvad nye farver viser."
+ },
+ {
+  "id": "oplysningsdobling",
+  "gruppe": "Defensive meldinger",
+  "dbf": "Doblinger: oplysningsdobling (stil, svar, genåbning)",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 600,
+  "vigtig": 8,
+  "hjaelp": "Styrke, fordeling og svar på oplysningsdoblinger, og genåbning."
+ },
+ {
+  "id": "specielle-doblinger",
+  "gruppe": "Defensive meldinger",
+  "dbf": "Doblinger: specielle, kunstige og konkurrerende D/RD",
+  "kort": "begge",
+  "niveau": 3,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Støttedoblinger, negative doblinger og andre doblinger, hvis betydning ikke er \"straf\"."
+ },
+ {
+  "id": "udspil-farve",
+  "gruppe": "Åbningsudspil",
+  "dbf": "Åbningsudspil: Farve, udspil",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 300,
+  "vigtig": 9,
+  "hjaelp": "Hvilket udspil der foretrækkes."
+ },
+ {
+  "id": "udspil-farve-makker",
+  "gruppe": "Åbningsudspil",
+  "dbf": "Åbningsudspil: Farve, makkers farve",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 300,
+  "vigtig": 9,
+  "hjaelp": "Hvad der spilles ud, når makker har meldt farven."
+ },
+ {
+  "id": "udspil-sans",
+  "gruppe": "Åbningsudspil",
+  "dbf": "Åbningsudspil: Sans, udspil",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 300,
+  "vigtig": 9,
+  "hjaelp": "Hvilket udspil der foretrækkes."
+ },
+ {
+  "id": "udspil-sans-makker",
+  "gruppe": "Åbningsudspil",
+  "dbf": "Åbningsudspil: Sans, makkers farve",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 300,
+  "vigtig": 9,
+  "hjaelp": "Hvad der spilles ud, når makker har meldt farven."
+ },
+ {
+  "id": "udspil-senere",
+  "gruppe": "Åbningsudspil",
+  "dbf": "Åbningsudspil: Senere i spillet, udspil",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 300,
+  "vigtig": 9,
+  "hjaelp": "Hvilket udspil der foretrækkes."
+ },
+ {
+  "id": "udspil-senere-makker",
+  "gruppe": "Åbningsudspil",
+  "dbf": "Åbningsudspil: Senere i spillet, makkers farve",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 300,
+  "vigtig": 9,
+  "hjaelp": "Hvad der spilles ud, når makker har meldt farven."
+ },
+ {
+  "id": "udspil-spilfoerer",
+  "gruppe": "Åbningsudspil",
+  "dbf": "Åbningsudspil: Gennem spilfører, udspil",
+  "kort": "begge",
+  "niveau": 1,
+  "max": 300,
+  "vigtig": 9,
+  "hjaelp": "Hvilket udspil der foretrækkes."
+ },
+ {
+  "id": "udspil-spilfoerer-makker",
+  "gruppe": "Åbningsudspil",
+  "dbf": "Åbningsudspil: Gennem spilfører, makkers farve",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 300,
+  "vigtig": 9,
+  "hjaelp": "Hvad der spilles ud, når makker har meldt farven."
+ },
+ {
+  "id": "udspil-oevrigt",
+  "gruppe": "Åbningsudspil",
+  "dbf": "Åbningsudspil: øvrigt",
+  "kort": "stort",
+  "niveau": 2,
+  "max": 300,
+  "vigtig": 9,
+  "hjaelp": "Andre aftaler om åbningsudspil."
+ },
+ {
+  "id": "udkort-es-farve",
+  "gruppe": "Udspillede kort",
+  "dbf": "Udspil, hvad Es typisk er fra: mod farve",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Hvad det udspillede kort typisk er fra mod en farvekontrakt."
+ },
+ {
+  "id": "udkort-es-sans",
+  "gruppe": "Udspillede kort",
+  "dbf": "Udspil, hvad Es typisk er fra: mod sans",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Hvad det udspillede kort typisk er fra mod en sanskontrakt."
+ },
+ {
+  "id": "udkort-konge-farve",
+  "gruppe": "Udspillede kort",
+  "dbf": "Udspil, hvad Konge typisk er fra: mod farve",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Hvad det udspillede kort typisk er fra mod en farvekontrakt."
+ },
+ {
+  "id": "udkort-konge-sans",
+  "gruppe": "Udspillede kort",
+  "dbf": "Udspil, hvad Konge typisk er fra: mod sans",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Hvad det udspillede kort typisk er fra mod en sanskontrakt."
+ },
+ {
+  "id": "udkort-dame-farve",
+  "gruppe": "Udspillede kort",
+  "dbf": "Udspil, hvad Dame typisk er fra: mod farve",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Hvad det udspillede kort typisk er fra mod en farvekontrakt."
+ },
+ {
+  "id": "udkort-dame-sans",
+  "gruppe": "Udspillede kort",
+  "dbf": "Udspil, hvad Dame typisk er fra: mod sans",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Hvad det udspillede kort typisk er fra mod en sanskontrakt."
+ },
+ {
+  "id": "udkort-bonde-farve",
+  "gruppe": "Udspillede kort",
+  "dbf": "Udspil, hvad Bonde typisk er fra: mod farve",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Hvad det udspillede kort typisk er fra mod en farvekontrakt."
+ },
+ {
+  "id": "udkort-bonde-sans",
+  "gruppe": "Udspillede kort",
+  "dbf": "Udspil, hvad Bonde typisk er fra: mod sans",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Hvad det udspillede kort typisk er fra mod en sanskontrakt."
+ },
+ {
+  "id": "udkort-tier-farve",
+  "gruppe": "Udspillede kort",
+  "dbf": "Udspil, hvad 10 typisk er fra: mod farve",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Hvad det udspillede kort typisk er fra mod en farvekontrakt."
+ },
+ {
+  "id": "udkort-tier-sans",
+  "gruppe": "Udspillede kort",
+  "dbf": "Udspil, hvad 10 typisk er fra: mod sans",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Hvad det udspillede kort typisk er fra mod en sanskontrakt."
+ },
+ {
+  "id": "udkort-ni-farve",
+  "gruppe": "Udspillede kort",
+  "dbf": "Udspil, hvad 9 typisk er fra: mod farve",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Hvad det udspillede kort typisk er fra mod en farvekontrakt."
+ },
+ {
+  "id": "udkort-ni-sans",
+  "gruppe": "Udspillede kort",
+  "dbf": "Udspil, hvad 9 typisk er fra: mod sans",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Hvad det udspillede kort typisk er fra mod en sanskontrakt."
+ },
+ {
+  "id": "udkort-hojt-farve",
+  "gruppe": "Udspillede kort",
+  "dbf": "Udspil, hvad Højt typisk er fra: mod farve",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Hvad det udspillede kort typisk er fra mod en farvekontrakt."
+ },
+ {
+  "id": "udkort-hojt-sans",
+  "gruppe": "Udspillede kort",
+  "dbf": "Udspil, hvad Højt typisk er fra: mod sans",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Hvad det udspillede kort typisk er fra mod en sanskontrakt."
+ },
+ {
+  "id": "udkort-lavt-farve",
+  "gruppe": "Udspillede kort",
+  "dbf": "Udspil, hvad Lavt typisk er fra: mod farve",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Hvad det udspillede kort typisk er fra mod en farvekontrakt."
+ },
+ {
+  "id": "udkort-lavt-sans",
+  "gruppe": "Udspillede kort",
+  "dbf": "Udspil, hvad Lavt typisk er fra: mod sans",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 200,
+  "vigtig": 9,
+  "hjaelp": "Hvad det udspillede kort typisk er fra mod en sanskontrakt."
+ },
+ {
+  "id": "sig-farve-1-makker",
+  "gruppe": "Signaler",
+  "dbf": "Signaler i prioriteret orden: Farve 1, makkers udspil",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 100,
+  "vigtig": 9,
+  "hjaelp": "L=lige, U=ulige, K=kald, A=afvisning, F=farveskift. Skrives i den rækkefølge, de bruges."
+ },
+ {
+  "id": "sig-farve-1-modp",
+  "gruppe": "Signaler",
+  "dbf": "Signaler i prioriteret orden: Farve 1, modpartens udspil",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 100,
+  "vigtig": 9,
+  "hjaelp": "L=lige, U=ulige, K=kald, A=afvisning, F=farveskift. Skrives i den rækkefølge, de bruges."
+ },
+ {
+  "id": "sig-farve-1-afkast",
+  "gruppe": "Signaler",
+  "dbf": "Signaler i prioriteret orden: Farve 1, afkast",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 100,
+  "vigtig": 9,
+  "hjaelp": "L=lige, U=ulige, K=kald, A=afvisning, F=farveskift. Skrives i den rækkefølge, de bruges."
+ },
+ {
+  "id": "sig-farve-2-makker",
+  "gruppe": "Signaler",
+  "dbf": "Signaler i prioriteret orden: Farve 2, makkers udspil",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 100,
+  "vigtig": 9,
+  "hjaelp": "L=lige, U=ulige, K=kald, A=afvisning, F=farveskift. Skrives i den rækkefølge, de bruges."
+ },
+ {
+  "id": "sig-farve-2-modp",
+  "gruppe": "Signaler",
+  "dbf": "Signaler i prioriteret orden: Farve 2, modpartens udspil",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 100,
+  "vigtig": 9,
+  "hjaelp": "L=lige, U=ulige, K=kald, A=afvisning, F=farveskift. Skrives i den rækkefølge, de bruges."
+ },
+ {
+  "id": "sig-farve-2-afkast",
+  "gruppe": "Signaler",
+  "dbf": "Signaler i prioriteret orden: Farve 2, afkast",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 100,
+  "vigtig": 9,
+  "hjaelp": "L=lige, U=ulige, K=kald, A=afvisning, F=farveskift. Skrives i den rækkefølge, de bruges."
+ },
+ {
+  "id": "sig-farve-3-makker",
+  "gruppe": "Signaler",
+  "dbf": "Signaler i prioriteret orden: Farve 3, makkers udspil",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 100,
+  "vigtig": 9,
+  "hjaelp": "L=lige, U=ulige, K=kald, A=afvisning, F=farveskift. Skrives i den rækkefølge, de bruges."
+ },
+ {
+  "id": "sig-farve-3-modp",
+  "gruppe": "Signaler",
+  "dbf": "Signaler i prioriteret orden: Farve 3, modpartens udspil",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 100,
+  "vigtig": 9,
+  "hjaelp": "L=lige, U=ulige, K=kald, A=afvisning, F=farveskift. Skrives i den rækkefølge, de bruges."
+ },
+ {
+  "id": "sig-farve-3-afkast",
+  "gruppe": "Signaler",
+  "dbf": "Signaler i prioriteret orden: Farve 3, afkast",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 100,
+  "vigtig": 9,
+  "hjaelp": "L=lige, U=ulige, K=kald, A=afvisning, F=farveskift. Skrives i den rækkefølge, de bruges."
+ },
+ {
+  "id": "sig-sans-1-makker",
+  "gruppe": "Signaler",
+  "dbf": "Signaler i prioriteret orden: Sans 1, makkers udspil",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 100,
+  "vigtig": 9,
+  "hjaelp": "L=lige, U=ulige, K=kald, A=afvisning, F=farveskift. Skrives i den rækkefølge, de bruges."
+ },
+ {
+  "id": "sig-sans-1-modp",
+  "gruppe": "Signaler",
+  "dbf": "Signaler i prioriteret orden: Sans 1, modpartens udspil",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 100,
+  "vigtig": 9,
+  "hjaelp": "L=lige, U=ulige, K=kald, A=afvisning, F=farveskift. Skrives i den rækkefølge, de bruges."
+ },
+ {
+  "id": "sig-sans-1-afkast",
+  "gruppe": "Signaler",
+  "dbf": "Signaler i prioriteret orden: Sans 1, afkast",
+  "kort": "stort",
+  "niveau": 1,
+  "max": 100,
+  "vigtig": 9,
+  "hjaelp": "L=lige, U=ulige, K=kald, A=afvisning, F=farveskift. Skrives i den rækkefølge, de bruges."
+ },
+ {
+  "id": "sig-sans-2-makker",
+  "gruppe": "Signaler",
+  "dbf": "Signaler i prioriteret orden: Sans 2, makkers udspil",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 100,
+  "vigtig": 9,
+  "hjaelp": "L=lige, U=ulige, K=kald, A=afvisning, F=farveskift. Skrives i den rækkefølge, de bruges."
+ },
+ {
+  "id": "sig-sans-2-modp",
+  "gruppe": "Signaler",
+  "dbf": "Signaler i prioriteret orden: Sans 2, modpartens udspil",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 100,
+  "vigtig": 9,
+  "hjaelp": "L=lige, U=ulige, K=kald, A=afvisning, F=farveskift. Skrives i den rækkefølge, de bruges."
+ },
+ {
+  "id": "sig-sans-2-afkast",
+  "gruppe": "Signaler",
+  "dbf": "Signaler i prioriteret orden: Sans 2, afkast",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 100,
+  "vigtig": 9,
+  "hjaelp": "L=lige, U=ulige, K=kald, A=afvisning, F=farveskift. Skrives i den rækkefølge, de bruges."
+ },
+ {
+  "id": "sig-sans-3-makker",
+  "gruppe": "Signaler",
+  "dbf": "Signaler i prioriteret orden: Sans 3, makkers udspil",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 100,
+  "vigtig": 9,
+  "hjaelp": "L=lige, U=ulige, K=kald, A=afvisning, F=farveskift. Skrives i den rækkefølge, de bruges."
+ },
+ {
+  "id": "sig-sans-3-modp",
+  "gruppe": "Signaler",
+  "dbf": "Signaler i prioriteret orden: Sans 3, modpartens udspil",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 100,
+  "vigtig": 9,
+  "hjaelp": "L=lige, U=ulige, K=kald, A=afvisning, F=farveskift. Skrives i den rækkefølge, de bruges."
+ },
+ {
+  "id": "sig-sans-3-afkast",
+  "gruppe": "Signaler",
+  "dbf": "Signaler i prioriteret orden: Sans 3, afkast",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 100,
+  "vigtig": 9,
+  "hjaelp": "L=lige, U=ulige, K=kald, A=afvisning, F=farveskift. Skrives i den rækkefølge, de bruges."
+ },
+ {
+  "id": "sig-beskrivelse",
+  "gruppe": "Signaler",
+  "dbf": "Signaler: beskrivelse (inkl. trumfsignaler)",
+  "kort": "begge",
+  "niveau": 2,
+  "max": 600,
+  "vigtig": 9,
+  "hjaelp": "Beskrivelse af signalsystemet inklusive trumfsignaler."
+ },
+ {
+  "id": "note-1",
+  "gruppe": "Supplerende beskrivelse",
+  "dbf": "Supplerende beskrivelse: note 1",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 2000,
+  "vigtig": 9,
+  "hjaelp": "En note, felterne kan henvise til (\"SE NOTE 1\"). Hver note skrives for sig."
+ },
+ {
+  "id": "note-2",
+  "gruppe": "Supplerende beskrivelse",
+  "dbf": "Supplerende beskrivelse: note 2",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 2000,
+  "vigtig": 9,
+  "hjaelp": "En note, felterne kan henvise til (\"SE NOTE 2\"). Hver note skrives for sig."
+ },
+ {
+  "id": "note-3",
+  "gruppe": "Supplerende beskrivelse",
+  "dbf": "Supplerende beskrivelse: note 3",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 2000,
+  "vigtig": 9,
+  "hjaelp": "En note, felterne kan henvise til (\"SE NOTE 3\"). Hver note skrives for sig."
+ },
+ {
+  "id": "note-4",
+  "gruppe": "Supplerende beskrivelse",
+  "dbf": "Supplerende beskrivelse: note 4",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 2000,
+  "vigtig": 9,
+  "hjaelp": "En note, felterne kan henvise til (\"SE NOTE 4\"). Hver note skrives for sig."
+ },
+ {
+  "id": "note-5",
+  "gruppe": "Supplerende beskrivelse",
+  "dbf": "Supplerende beskrivelse: note 5",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 2000,
+  "vigtig": 9,
+  "hjaelp": "En note, felterne kan henvise til (\"SE NOTE 5\"). Hver note skrives for sig."
+ },
+ {
+  "id": "note-6",
+  "gruppe": "Supplerende beskrivelse",
+  "dbf": "Supplerende beskrivelse: note 6",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 2000,
+  "vigtig": 9,
+  "hjaelp": "En note, felterne kan henvise til (\"SE NOTE 6\"). Hver note skrives for sig."
+ },
+ {
+  "id": "note-7",
+  "gruppe": "Supplerende beskrivelse",
+  "dbf": "Supplerende beskrivelse: note 7",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 2000,
+  "vigtig": 9,
+  "hjaelp": "En note, felterne kan henvise til (\"SE NOTE 7\"). Hver note skrives for sig."
+ },
+ {
+  "id": "note-8",
+  "gruppe": "Supplerende beskrivelse",
+  "dbf": "Supplerende beskrivelse: note 8",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 2000,
+  "vigtig": 9,
+  "hjaelp": "En note, felterne kan henvise til (\"SE NOTE 8\"). Hver note skrives for sig."
+ },
+ {
+  "id": "note-9",
+  "gruppe": "Supplerende beskrivelse",
+  "dbf": "Supplerende beskrivelse: note 9",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 2000,
+  "vigtig": 9,
+  "hjaelp": "En note, felterne kan henvise til (\"SE NOTE 9\"). Hver note skrives for sig."
+ },
+ {
+  "id": "note-10",
+  "gruppe": "Supplerende beskrivelse",
+  "dbf": "Supplerende beskrivelse: note 10",
+  "kort": "stort",
+  "niveau": 3,
+  "max": 2000,
+  "vigtig": 9,
+  "hjaelp": "En note, felterne kan henvise til (\"SE NOTE 10\"). Hver note skrives for sig."
+ }
+]

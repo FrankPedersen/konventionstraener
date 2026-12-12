@@ -36,7 +36,7 @@ Ikke i fase 1: DBf-kortene som layout (fase 2–3), delingslink, sammenligning, 
 
 ## Accepttest
 
-`node --test tools/systembygger.test.mjs` og `node tools/tjek_systembygger_320.mjs --url=<egen server>` er grønne, og de øvrige tests (`tjek_fagord`, `tjek_bydeform`, `tjek_sprog`, `sprogtjek`, `tjek_sidefod`, topbjælken) er uændret grønne. Dataene dækker alle rubrikker på det lille og det store kort (231 felter) og alle moduler peger på kort, der findes.
+`node --test tools/systembygger.test.mjs` og `node tools/tjek_systembygger_320.mjs --url=<egen server>` er grønne, og de øvrige tests (`tjek_fagord`, `tjek_bydeform`, `tjek_sprog`, `sprogtjek`, `tjek_sidefod`, topbjælken) er uændret grønne. Dataene dækker alle rubrikker på det lille og det store kort (212 felter) og alle moduler peger på kort, der findes.
 
 ## Afklaret
 
