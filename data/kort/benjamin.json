@@ -1,0 +1,399 @@
+{
+ "skabelon": "konvention/2",
+ "type": "melding",
+ "id": "benjamin",
+ "navn": "Benjamin Twos (2♣ / 2♦, Acol)",
+ "undertitel": "Stærke åbninger i 2♣ og 2♦ og svage toere i 2♥/2♠; 2♦ er det negative svar over 2♣",
+ "kilde": "Opgaveliste 15. december 2026, rettet efter kildetjek (Wikipedia: Benjamin Twos; Jolly Good Bridge: The Benjamin 2♣/2♦ Bridge Bidding System)",
+ "kategori": "aabning",
+ "noegle": "gul",
+ "alert": "Benjamin: 2♣ stærk og forcerende, 2♦ kunstig og stærkest, 2♥/2♠ svage",
+ "formaal": "Have to stærke åbninger, så de svage toere i major kan åbnes med 2♥ og 2♠.",
+ "forveksles": [
+  "Multi 2♦",
+  "Stærk 2♣ (Standard)",
+  "Svag 2♦"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Dig",
+    "2♣"
+   ]
+  ],
+  "tekst": "2♣ er stærk og forcerende. Makker svarer 2♦ med 0–7 hp, ellers positivt med en farve eller 2NT. 2♦ er åbningen med de allerstærkeste hænder.",
+  "gaelderFor": "Aftalen Benjamin-Acol; modstanderne melder ikke"
+ },
+ "kortfortalt": "2♣ er stærk og forcerende, 2♦ er kunstig og den stærkeste åbning med krav til udgang, og 2♥/2♠ er svage toere. Over 2♣ er 2♦ det negative svar (0–7 hp). Efter 2♣ – 2♦ melder åbner en naturlig farve.",
+ "meldinger": [
+  {
+   "gruppe": "Åbningen"
+  },
+  {
+   "bud": "2♣",
+   "noegle": "gul",
+   "styrke": "Stærk",
+   "viser": "Stærk og forcerende: 17–24 hp med lang farve eller jævn 21–22 hp med en 5-farve",
+   "krav": "Svar"
+  },
+  {
+   "bud": "2♦",
+   "noegle": "gul",
+   "styrke": "Stærkest",
+   "viser": "Kunstig og krav til udgang: 23+ hp jævn (eller 10 stik)",
+   "krav": "Udgang"
+  },
+  {
+   "bud": "2♥ / 2♠",
+   "noegle": "gul",
+   "styrke": "Svag",
+   "viser": "Svag to: ordentlig 6-farve, 6–10 hp"
+  },
+  {
+   "gruppe": "Svar på 2♣"
+  },
+  {
+   "bud": "2♦",
+   "noegle": "gul",
+   "viser": "Negativt svar: 0–7 hp"
+  },
+  {
+   "bud": "2♥ / 2♠ / 3♣ / 3♦",
+   "noegle": "gul",
+   "viser": "Positivt: 5+ kort i farven"
+  },
+  {
+   "bud": "2NT",
+   "noegle": "gul",
+   "viser": "Positivt uden 5-farve"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Åbners genmelding efter 2♣ – 2♦",
+   "auction": [
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "2♥ / 2♠",
+     "noegle": "gul",
+     "viser": "Naturligt: 5+ kort"
+    },
+    {
+     "bud": "3♣ / 3♦",
+     "noegle": "gul",
+     "viser": "Naturligt: 6+ kort"
+    }
+   ]
+  }
+ ],
+ "indmelding": [],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     11,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     7,
+     6
+    ],
+    "D": [
+     13,
+     12
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     7
+    ]
+   },
+   "svar": "2♦",
+   "forklaring": "23 hp og fordelingen 3-4-2-4: 2♦. Meldingen viser: Kunstig og krav: 23+ hp og jævn (meget stærk, ikke nødvendigvis ruder)."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11,
+     3
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     8,
+     7,
+     6,
+     4
+    ],
+    "D": [],
+    "C": [
+     14,
+     13
+    ]
+   },
+   "svar": "2♣",
+   "forklaring": "18 hp og fordelingen 2-9-0-2: 2♣. Meldingen viser: Krav: 17–18 hp og en 7-farve."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [],
+    "H": [
+     13,
+     12,
+     11,
+     10,
+     5,
+     4,
+     2
+    ],
+    "D": [
+     13,
+     9,
+     6,
+     5,
+     4
+    ],
+    "C": [
+     6
+    ]
+   },
+   "svar": "2♥",
+   "forklaring": "9 hp og fordelingen 0-7-5-1: 2♥. Meldingen viser: Svag: 6+ hjerter med to af de tre øverste honnører, 6–10 hp."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [],
+    "H": [
+     8
+    ],
+    "D": [
+     11,
+     9,
+     6,
+     5,
+     2
+    ],
+    "C": [
+     11,
+     10,
+     9,
+     7,
+     5,
+     4,
+     2
+    ]
+   },
+   "svar": "2♦",
+   "forklaring": "2 hp og fordelingen 0-1-5-7: 2♦. Meldingen viser: Negativt svar: 0–7 hp."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     8,
+     5,
+     4,
+     2
+    ],
+    "H": [
+     12,
+     2
+    ],
+    "D": [
+     12,
+     2
+    ],
+    "C": []
+   },
+   "svar": "2♠",
+   "forklaring": "14 hp og fordelingen 9-2-2-0: 2♠. Meldingen viser: Positivt: 8+ hp og mindst 5 spar."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     12,
+     9,
+     3
+    ],
+    "H": [
+     12,
+     10,
+     5,
+     4
+    ],
+    "D": [
+     13,
+     11
+    ],
+    "C": [
+     9,
+     8,
+     2
+    ]
+   },
+   "svar": "2NT",
+   "forklaring": "12 hp og fordelingen 4-4-2-3: 2NT. Meldingen viser: Positivt: 8+ hp uden 5-farve."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     12,
+     11,
+     7,
+     6,
+     5
+    ],
+    "H": [
+     14,
+     12,
+     8,
+     4
+    ],
+    "D": [],
+    "C": [
+     14,
+     12,
+     4
+    ]
+   },
+   "svar": "2♠",
+   "forklaring": "19 hp og fordelingen 6-4-0-3: 2♠. Meldingen viser: Naturligt: 5+ spar."
+  }
+ ],
+ "faldgruber": [
+  "2♦ er ikke en svag to i ruder: den er kunstig og den stærkeste åbning.",
+  "2♣ er forcerende: 2♦ er makkers negative svar, ikke et afslag, og åbner må ikke passe.",
+  "Svage toere åbnes kun i hjerter og spar; 2♦ er optaget af den stærke hånd.",
+  "Kilderne er indbyrdes uenige om styrkerne; kortet følger Jolly Good Bridges tabel, og træneren bruger kun de hænder, tabellen dækker."
+ ],
+ "aabne": [
+  "Svar på 2♦, stikangivelserne og åbners videre meldinger er ikke med: kilderne beskriver dem ikke ens.",
+  "De positive svar (8+ hp) over 2♣ er et træningsskøn; kilderne giver kun eksempler.",
+  "Benjamin kan ikke bruges sammen med Multi 2♦."
+ ],
+ "relaterede": [
+  "Multi 2♦",
+  "Svag to",
+  "Stærk 2♣"
+ ],
+ "traener": {
+  "url": "traener.html?k=benjamin",
+  "pool": "pools/benjamin.json"
+ }
+}
