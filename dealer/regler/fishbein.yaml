@@ -1,0 +1,195 @@
+Fishbein (forsvar mod spær på 3-trinnet)
+beskrivelse: Over modstandernes spærreåbning på 3-trinnet (3♣, 3♦, 3♥, 3♠) er næste farve oplysning (takeout), og dobling er straf. Over 3♠ er oplysningsmeldingen 4♣. Makker svarer som på en oplysningsdobling og må passe med lang farve i oplysningsfarven.
+
+# Regelfilen er bygget af Franks liste (opgave 3, 15. december 2026) og rettet efter kildetjek mod Wikipedia og Bridge for Pleasure (bridgewebs, Defence to Pre-empts):
+#  - næste farve over spærreåbningen er oplysning, dobling er straf; over 3♠ er oplysningsmeldingen 4♣ (ikke dobling); alle andre meldinger har deres sædvanlige betydning, fx er 3NT naturligt (16+ hp, hold i spærrefarven);
+#  - makker svarer som på en oplysningsdobling og må passe, hvis han har lang farve i oplysningsfarven;
+#  - hp-grænserne (12+ hp, 16+ til 3NT) og svarers valg (billigste af de to andre farver, den længste først, pas med 5+ i oplysningsfarven) er træningsskøn, kilderne giver ingen tal eller svarerregler; de står ikke på kortet;
+#  - Filens 3♠-situation (dobling som oplysning og 3NT som oplysning) og 4♦ som "bedste minor" er droppet: de findes ikke i kilderne.
+# Den første regel, der passer, gælder. Modstanderne åbner og passer.
+
+situationer:
+
+  # Indmelderens melding over 3♣
+  - id: fb_3kl
+    forloeb: "3♣ - ?"
+    uden_for:
+      # For stærk (skøn)
+      - "hp >= 22"
+      # Hænder over åbningsstyrke, der hverken er oplysning, straf eller 3NT
+      - "hp >= 12 og ikke (jævn og hp >= 16 og stop(kloer)) og ikke (kloer <= 2 og spar >= 3 og hjerter >= 3 og ruder >= 3) og ikke (kloer >= 4 og toppe(kloer) >= 2)"
+    regler:
+      - melding: "3NT"
+        betingelse: "jævn og hp >= 16 og stop(kloer)"
+        viser: "Naturligt: jævn hånd med 16+ hp og hold i klør"
+        viser_en: "Natural: a balanced hand with 16+ HCP and a stopper in clubs"
+      - melding: "3♦"
+        betingelse: "hp >= 12 og ikke (jævn og hp >= 16 og stop(kloer)) og kloer <= 2 og spar >= 3 og hjerter >= 3 og ruder >= 3"
+        naeste: "fb_svar_3kl"
+        viser: "Fishbein: oplysning med åbningsstyrke, højst 2 kort i klør og mindst 3 i hver af de andre farver"
+        viser_en: "Fishbein: a takeout with opening values, at most two clubs and at least three in each of the other suits"
+      - melding: "Dobl"
+        betingelse: "hp >= 12 og ikke (jævn og hp >= 16 og stop(kloer)) og kloer >= 4 og toppe(kloer) >= 2"
+        viser: "Straf: åbningsstyrke og mindst 4 kort i klør med to af de tre øverste honnører"
+        viser_en: "Penalty: opening values and at least four clubs with two of the top three honours"
+      - melding: "Pas"
+        betingelse: "hp <= 11"
+        viser: "Pas: under åbningsstyrke"
+        viser_en: "Pass: below opening values"
+
+  # Indmelderens melding over 3♦
+  - id: fb_3ru
+    forloeb: "3♦ - ?"
+    uden_for:
+      # For stærk (skøn)
+      - "hp >= 22"
+      # Hænder over åbningsstyrke, der hverken er oplysning, straf eller 3NT
+      - "hp >= 12 og ikke (jævn og hp >= 16 og stop(ruder)) og ikke (ruder <= 2 og spar >= 3 og hjerter >= 3 og kloer >= 3) og ikke (ruder >= 4 og toppe(ruder) >= 2)"
+    regler:
+      - melding: "3NT"
+        betingelse: "jævn og hp >= 16 og stop(ruder)"
+        viser: "Naturligt: jævn hånd med 16+ hp og hold i ruder"
+        viser_en: "Natural: a balanced hand with 16+ HCP and a stopper in diamonds"
+      - melding: "3♥"
+        betingelse: "hp >= 12 og ikke (jævn og hp >= 16 og stop(ruder)) og ruder <= 2 og spar >= 3 og hjerter >= 3 og kloer >= 3"
+        naeste: "fb_svar_3ru"
+        viser: "Fishbein: oplysning med åbningsstyrke, højst 2 kort i ruder og mindst 3 i hver af de andre farver"
+        viser_en: "Fishbein: a takeout with opening values, at most two diamonds and at least three in each of the other suits"
+      - melding: "Dobl"
+        betingelse: "hp >= 12 og ikke (jævn og hp >= 16 og stop(ruder)) og ruder >= 4 og toppe(ruder) >= 2"
+        viser: "Straf: åbningsstyrke og mindst 4 kort i ruder med to af de tre øverste honnører"
+        viser_en: "Penalty: opening values and at least four diamonds with two of the top three honours"
+      - melding: "Pas"
+        betingelse: "hp <= 11"
+        viser: "Pas: under åbningsstyrke"
+        viser_en: "Pass: below opening values"
+
+  # Indmelderens melding over 3♥
+  - id: fb_3hj
+    forloeb: "3♥ - ?"
+    uden_for:
+      # For stærk (skøn)
+      - "hp >= 22"
+      # Hænder over åbningsstyrke, der hverken er oplysning, straf eller 3NT
+      - "hp >= 12 og ikke (jævn og hp >= 16 og stop(hjerter)) og ikke (hjerter <= 2 og spar >= 3 og ruder >= 3 og kloer >= 3) og ikke (hjerter >= 4 og toppe(hjerter) >= 2)"
+    regler:
+      - melding: "3NT"
+        betingelse: "jævn og hp >= 16 og stop(hjerter)"
+        viser: "Naturligt: jævn hånd med 16+ hp og hold i hjerter"
+        viser_en: "Natural: a balanced hand with 16+ HCP and a stopper in hearts"
+      - melding: "3♠"
+        betingelse: "hp >= 12 og ikke (jævn og hp >= 16 og stop(hjerter)) og hjerter <= 2 og spar >= 3 og ruder >= 3 og kloer >= 3"
+        naeste: "fb_svar_3hj"
+        viser: "Fishbein: oplysning med åbningsstyrke, højst 2 kort i hjerter og mindst 3 i hver af de andre farver"
+        viser_en: "Fishbein: a takeout with opening values, at most two hearts and at least three in each of the other suits"
+      - melding: "Dobl"
+        betingelse: "hp >= 12 og ikke (jævn og hp >= 16 og stop(hjerter)) og hjerter >= 4 og toppe(hjerter) >= 2"
+        viser: "Straf: åbningsstyrke og mindst 4 kort i hjerter med to af de tre øverste honnører"
+        viser_en: "Penalty: opening values and at least four hearts with two of the top three honours"
+      - melding: "Pas"
+        betingelse: "hp <= 11"
+        viser: "Pas: under åbningsstyrke"
+        viser_en: "Pass: below opening values"
+
+  # Indmelderens melding over 3♠
+  - id: fb_3sp
+    forloeb: "3♠ - ?"
+    uden_for:
+      # For stærk (skøn)
+      - "hp >= 22"
+      # Hænder over åbningsstyrke, der hverken er oplysning, straf eller 3NT
+      - "hp >= 12 og ikke (jævn og hp >= 16 og stop(spar)) og ikke (spar <= 2 og hjerter >= 3 og ruder >= 3 og kloer >= 3) og ikke (spar >= 4 og toppe(spar) >= 2)"
+    regler:
+      - melding: "3NT"
+        betingelse: "jævn og hp >= 16 og stop(spar)"
+        viser: "Naturligt: jævn hånd med 16+ hp og hold i spar"
+        viser_en: "Natural: a balanced hand with 16+ HCP and a stopper in spades"
+      - melding: "4♣"
+        betingelse: "hp >= 12 og ikke (jævn og hp >= 16 og stop(spar)) og spar <= 2 og hjerter >= 3 og ruder >= 3 og kloer >= 3"
+        naeste: "fb_svar_3sp"
+        viser: "Fishbein: oplysning med åbningsstyrke, højst 2 kort i spar og mindst 3 i hver af de andre farver"
+        viser_en: "Fishbein: a takeout with opening values, at most two spades and at least three in each of the other suits"
+      - melding: "Dobl"
+        betingelse: "hp >= 12 og ikke (jævn og hp >= 16 og stop(spar)) og spar >= 4 og toppe(spar) >= 2"
+        viser: "Straf: åbningsstyrke og mindst 4 kort i spar med to af de tre øverste honnører"
+        viser_en: "Penalty: opening values and at least four spades with two of the top three honours"
+      - melding: "Pas"
+        betingelse: "hp <= 11"
+        viser: "Pas: under åbningsstyrke"
+        viser_en: "Pass: below opening values"
+
+  # Makkers melding efter 3♣ – 3♦
+  - id: fb_svar_3kl
+    forloeb: "3♣ - 3♦ - Pas - ?"
+    uden_for:
+      - "kloer >= 6"
+    regler:
+      - melding: "Pas"
+        betingelse: "ruder >= 5"
+        viser: "Pas: lang farve i oplysningsfarven (ruder)"
+        viser_en: "Pass: a long suit in the Fishbein suit"
+      - melding: "3♥"
+        betingelse: "ruder <= 4 og ikke (spar længere end hjerter)"
+        viser: "Den længste af de to andre farver, billigst"
+        viser_en: "The longer of the two other suits, cheapest"
+      - melding: "3♠"
+        betingelse: "ruder <= 4 og spar længere end hjerter"
+        viser: "Den længste af de to andre farver"
+        viser_en: "The longer of the two other suits"
+
+  # Makkers melding efter 3♦ – 3♥
+  - id: fb_svar_3ru
+    forloeb: "3♦ - 3♥ - Pas - ?"
+    uden_for:
+      - "ruder >= 6"
+    regler:
+      - melding: "Pas"
+        betingelse: "hjerter >= 5"
+        viser: "Pas: lang farve i oplysningsfarven (hjerter)"
+        viser_en: "Pass: a long suit in the Fishbein suit"
+      - melding: "3♠"
+        betingelse: "hjerter <= 4 og ikke (kloer længere end spar)"
+        viser: "Den længste af de to andre farver, billigst"
+        viser_en: "The longer of the two other suits, cheapest"
+      - melding: "4♣"
+        betingelse: "hjerter <= 4 og kloer længere end spar"
+        viser: "Den længste af de to andre farver"
+        viser_en: "The longer of the two other suits"
+
+  # Makkers melding efter 3♥ – 3♠
+  - id: fb_svar_3hj
+    forloeb: "3♥ - 3♠ - Pas - ?"
+    uden_for:
+      - "hjerter >= 6"
+    regler:
+      - melding: "Pas"
+        betingelse: "spar >= 5"
+        viser: "Pas: lang farve i oplysningsfarven (spar)"
+        viser_en: "Pass: a long suit in the Fishbein suit"
+      - melding: "4♣"
+        betingelse: "spar <= 4 og ikke (ruder længere end kloer)"
+        viser: "Den længste af de to andre farver, billigst"
+        viser_en: "The longer of the two other suits, cheapest"
+      - melding: "4♦"
+        betingelse: "spar <= 4 og ruder længere end kloer"
+        viser: "Den længste af de to andre farver"
+        viser_en: "The longer of the two other suits"
+
+  # Makkers melding efter 3♠ – 4♣
+  - id: fb_svar_3sp
+    forloeb: "3♠ - 4♣ - Pas - ?"
+    uden_for:
+      - "spar >= 6"
+    regler:
+      - melding: "Pas"
+        betingelse: "kloer >= 5"
+        viser: "Pas: lang farve i oplysningsfarven (klør)"
+        viser_en: "Pass: a long suit in the Fishbein suit"
+      - melding: "4♦"
+        betingelse: "kloer <= 4 og ikke (hjerter længere end ruder)"
+        viser: "Den længste af de to andre farver, billigst"
+        viser_en: "The longer of the two other suits, cheapest"
+      - melding: "4♥"
+        betingelse: "kloer <= 4 og hjerter længere end ruder"
+        viser: "Den længste af de to andre farver"
+        viser_en: "The longer of the two other suits"

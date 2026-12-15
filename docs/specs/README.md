@@ -42,4 +42,5 @@ Konventionstrænerens specer. De ligger på GitHub, men ikke på www.kontraktbri
 - [SPEC-namyats-traener.md](SPEC-namyats-traener.md) – træneren Namyats (4♣ / 4♦), bygget af regelfilen `dealer/regler/namyats.yaml`; 8 situationer, 240 hænder, svarene rettet (4♥ afslag, 4♦ relæ), styrke i stik.
 - [SPEC-leaping-michaels-traener.md](SPEC-leaping-michaels-traener.md) – træneren Leaping Michaels (4♣/4♦ over spær i major), bygget af regelfilen `dealer/regler/leaping-michaels.yaml`; 12 situationer, 268 hænder, kun major-spær efter kildetjek.
 - [SPEC-marionet-stayman-traener.md](SPEC-marionet-stayman-traener.md) – træneren Marionet Stayman (Puppet Stayman over 2NT), bygget af regelfilen `dealer/regler/marionet-stayman.yaml`; 15 situationer, 366 hænder, over 2NT og 1NT.
+- [SPEC-fishbein-traener.md](SPEC-fishbein-traener.md) – træneren Fishbein (forsvar mod spær på 3-trinnet), bygget af regelfilen `dealer/regler/fishbein.yaml`; 8 situationer, 296 hænder, oplysning/straf efter kildetjek.
 - [SPEC-benjamin-traener.md](SPEC-benjamin-traener.md) – træneren Benjamin Twos (Acol), bygget af regelfilen `dealer/regler/benjamin.yaml`; 3 situationer, 198 hænder, kun efter kilderne.
