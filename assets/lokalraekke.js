@@ -1,7 +1,7 @@
-/* Den lokale række lige under topbjælken: Konventionstrænerens egne punkter Træn, Viden og Mine makkeraftaler
+/* Den lokale række lige under topbjælken: Konventionstrænerens egne punkter Træn og Viden
    (../SPEC-navigation-og-layout.md, Topbjælken). Siden har et tomt <div id="lokalraekke"> efter topbjælken og henter
    dette script lige efter:
-     data-aktiv="traen" | "viden" | "makker"   hvilket punkt der er det aktive
+     data-aktiv="traen" | "viden"   hvilket punkt der er det aktive
      data-traen="#traen"            adressen på Træn, når siden selv er forsiden
    Adresserne regnes relativt ud fra scriptets egen adresse som i footer.js. */
 (function () {
@@ -36,6 +36,5 @@
   el.innerHTML = '<nav aria-label="' + t('Konventionstræner', 'Convention trainer') + '">'
     + punkt('traen', traen, 'Træn', 'Train')
     + punkt('viden', root + 'viden/', 'Viden', 'Reference')
-    + punkt('makker', root + 'makkeraftaler.html', 'Mine makkeraftaler', 'My partnerships')
     + '</nav>';
 })();

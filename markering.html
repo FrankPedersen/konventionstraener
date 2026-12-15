@@ -317,18 +317,14 @@ Promise.all(['data/konventioner.json', 'data/systemer.json'].map(u => fetch(u).t
     const k = list.find(x => x.id === id);
     if (!k || k.status !== 'klar' || k.side !== 'markering.html') throw new Error('ukendt');
     const ids = Array.isArray(k.system) ? k.system : [k.system];
-    const names = ids.map(x => (systems.find(s => s.id === x) || {}).navn).filter(Boolean);
     document.title = `${k.titel} — Konventionstræner`;
     $('group').innerHTML = suits(k.gruppe);
     $('title').innerHTML = suits(k.titel);
     $('desc').innerHTML = suits(k.beskrivelse);
     // ⓘ ved titlen, når konventionen har et konventionskort (SPEC-konventionskort, Afklaret 5)
     konventionskortHint(k.id, $('title'), $('desc'));
-    $('source').innerHTML = k.viden
-      ? T(`Aftalerne står i <a href="${esc(k.viden)}">systemet for ${esc(names[0])}</a>, afsnit 9.`,
-          `The agreements are in <a href="${esc(k.viden)}">the system for ${esc(names[0])}</a>, section 9 (in Danish).`)
-      : T('Reglerne følger <a href="viden/2-over-1-makker2.html#afsnit-20">beskrivelsen hos Makker 2 &amp; mig</a>: højt beder om den højeste af de to farver, lavt om den laveste.',
-          'The rules follow <a href="viden/2-over-1-makker2.html#afsnit-20">the description for Partner 2 &amp; me</a> (in Danish): high asks for the higher of the two suits, low for the lower.');
+    $('source').innerHTML = T(`Beskrivelsen står i <a href="viden/konventionskort.html#${encodeURIComponent(k.id)}">konventionskortet</a>.`,
+          `The description is in <a href="viden/konventionskort.html#${encodeURIComponent(k.id)}">the convention card</a> (in Danish).`);
     return fetch(`pools/${k.id}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
   })
   .then(pool => {
