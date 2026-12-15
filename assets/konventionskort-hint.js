@@ -267,7 +267,7 @@ function gruppe(k){
   var CSS = `
 /* Layout: én konvention = ét kort med faste, nummererede afsnit; samme rækkefølge i alle konventioner. */
 :host{display:block;
-  --canvas:var(--sg-canvas-soft,#f2f3f4); --card:#ffffff; --ink:#1c1c1b; --body:#55554f; --mute:#8b8a84; --line:#e3e2de;
+  --canvas:var(--sg-canvas-soft,#f2f3f4); --card:#ffffff; --ink:#1c1c1b; --body:#55554f; --mute:#6b6a64; --line:#e3e2de;
   --accent:#ff9f4a; --accent-ink:#8a4a10; --accent-soft:#fff1e3;
   --red:#c62828; --black:#1c1c1b;
   --k-gron:#e2f1e5; --k-bla:#dde8f6; --k-gul:#fff0bd; --k-brun:#f0e3d2; --k-rosa:#fadbe5; --k-gra:#eceeed;
