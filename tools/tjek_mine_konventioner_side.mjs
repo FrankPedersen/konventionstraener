@@ -275,9 +275,9 @@ try {
 
   // 1. Info-boksen ved første besøg.
   await åbn(SIDE);
-  tjek(await tekst('h1') === 'Mine konventioner', 'Siden hedder Mine konventioner', await tekst('h1'));
-  tjek(await kør(`!!document.querySelector('.eyebrow a[href="index.html"]') && document.querySelector('.eyebrow').textContent.includes('Konventionstræner') && document.querySelector('.eyebrow').textContent.includes('Mine konventioner')`),
-    'Brødkrummen er Konventionstræner › Mine konventioner', await tekst('.eyebrow'));
+  tjek(await tekst('h1') === 'Konventionsbygger', 'Siden hedder Konventionsbygger', await tekst('h1'));
+  tjek(await kør(`!!document.querySelector('.eyebrow a[href="index.html"]') && document.querySelector('.eyebrow').textContent.includes('Konventionstræner') && document.querySelector('.eyebrow').textContent.includes('Konventionsbygger')`),
+    'Brødkrummen er Konventionstræner › Konventionsbygger', await tekst('.eyebrow'));
   tjek(await kør(`document.querySelector('details#info')?.open === true`), 'Info-boksen er åben ved første besøg');
   tjek(await kør(`document.querySelector('details#info li') !== null && document.querySelectorAll('details#info ol > li').length === 5`), 'Info-boksen har fem punkter');
   await klik('details#info > summary');
@@ -295,12 +295,12 @@ try {
       await vent(300);
       await klar();
       await venterPå(`document.documentElement.dataset.mine === 'klar'`, 10000, 'siden efter klikket');
-      tjek(await kør(`location.pathname.endsWith('/${SIDE}')`) && await tekst('h1') === 'Mine konventioner', `${hvad} fører til siden`, await kør('location.href'));
+      tjek(await kør(`location.pathname.endsWith('/${SIDE}')`) && await tekst('h1') === 'Konventionsbygger', `${hvad} fører til siden`, await kør('location.href'));
     }
   }
   await åbn('index.html');
-  tjek(await kør(`(() => { const a = document.querySelector('a[href="${SIDE}"]'); return !!a && a.textContent.includes('Mine konventioner') && a.getBoundingClientRect().height > 60; })()`),
-    'Forsiden har et kort (ikke kun et link) til Mine konventioner');
+  tjek(await kør(`(() => { const a = document.querySelector('a[href="${SIDE}"]'); return !!a && a.textContent.includes('Konventionsbygger') && a.getBoundingClientRect().height > 60; })()`),
+    'Forsiden har et kort (ikke kun et link) til Konventionsbygger');
 
   // 3. Kopiér fra konventionskort: stayman.
   await åbn(SIDE);
@@ -477,7 +477,7 @@ try {
     for (const [navn, hash] of visninger) {
       await størrelse(1280);
       await åbn(`${SIDE}?lang=${lang}${hash}`);
-      if (lang === 'en' && navn === 'oversigt') tjek(await tekst('h1') === 'My conventions', 'Engelsk: siden hedder My conventions', await tekst('h1'));
+      if (lang === 'en' && navn === 'oversigt') tjek(await tekst('h1') === 'Convention builder', 'Engelsk: siden hedder Convention builder', await tekst('h1'));
       if (navn === 'konvention') {
         await klik('#gemAfproev');
         await ventResultat();

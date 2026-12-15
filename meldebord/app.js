@@ -220,7 +220,7 @@ function meld() {
 // ---------- tegning ----------
 
 function brodkrumme() {
-  return `<p class="eyebrow"><a href="../index.html">${T('Konventionstræner', 'Convention trainer')}</a> › <a href="../mine-konventioner.html">${T('Mine konventioner', 'My conventions')}</a> › ${T('Meldebordet', 'The bidding table')}</p>`;
+  return `<p class="eyebrow"><a href="../index.html">${T('Konventionstræner', 'Convention trainer')}</a> › <a href="../mine-konventioner.html">${T('Konventionsbygger', 'Convention builder')}</a> › ${T('Meldebordet', 'The bidding table')}</p>`;
 }
 
 function felterHtml(navn, r) {
@@ -299,7 +299,7 @@ function lobbyHtml() {
   const valgt = (v) => (v === f.system ? ' selected' : '');
   const sysValg = [`<option value="">${T('Intet system (kun hænder og forløb)', 'No system (hands and auction only)')}</option>`,
     SITETS.length ? `<optgroup label="${T('Sitets konventioner', "The site's conventions")}">${SITETS.map((k) => `<option value="${SITE}${esc(k.id)}"${valgt(SITE + k.id)}>${esc(siteNavn(k))}</option>`).join('')}<option value="${SITE}alle"${valgt(`${SITE}alle`)}>${T('Alle på én gang', 'All at once')}</option></optgroup>` : '',
-    alle.systemer.length ? `<optgroup label="${T('Mine konventioner (denne browser)', 'My conventions (this browser)')}">${alle.systemer.map((s) => `<option value="${esc(s.id)}"${valgt(s.id)}>${esc(s.navn || s.id)}</option>`).join('')}</optgroup>` : ''].join('');
+    alle.systemer.length ? `<optgroup label="${T('Konventionsbygger (denne browser)', 'Convention builder (this browser)')}">${alle.systemer.map((s) => `<option value="${esc(s.id)}"${valgt(s.id)}>${esc(s.navn || s.id)}</option>`).join('')}</optgroup>` : ''].join('');
   const startK = SITETS.find((k) => k.id === f.start);
   const startValg = SITETS.length ? `<div class="mb-raekke"><label>${T('Konventionen som udgangspunkt', 'A convention as the starting point')} <select data-f="start"><option value="">${T('Ingen (egne rammer)', 'None (own frames)')}</option>${SITETS.map((k) => `<option value="${esc(k.id)}"${k.id === f.start ? ' selected' : ''}>${esc(siteNavn(k))}</option>`).join('')}</select></label></div>
   <p class="small">${startK ? `${esc(T(startK.start.tekst[0], startK.start.tekst[1]))} ${T('Rammerne, giveren og systemet er udfyldt og kan rettes.', 'The frames, the dealer and the system are filled in and can be changed.')}` : T('En konvention udfylder rammerne, giveren og systemet, så hænderne passer til konventionens start.', "A convention fills in the frames, the dealer and the system, so the hands fit the start of the convention.")}</p>` : '';
@@ -325,7 +325,7 @@ function lobbyHtml() {
   <label>${T('Giver', 'Dealer')} <select data-f="giver">${PLADSER.map((p) => `<option value="${p}"${p === f.giver ? ' selected' : ''}>${NAVN(p)}</option>`).join('')}</select></label>
   <label>${T('Zone', 'Vulnerability')} <select data-f="zone">${Object.entries(ZONE_TEKST).map(([k, v]) => `<option value="${k}"${k === f.zone ? ' selected' : ''}>${T(v[0], v[1])}</option>`).join('')}</select></label></div>
   <div class="mb-raekke"><label>${T('Systemet til facit', 'The system for the key')} <select data-f="system">${sysValg}</select></label></div>
-  <p class="small">${T('Sitets konventioner virker uden opsætning og er de samme for begge makkere. Et system fra', "The site's conventions work without setup and are the same for both partners. A system from")} <a href="../mine-konventioner.html">${T('Mine konventioner', 'My conventions')}</a> ${T('hentes fra denne browser. Systemet bruges kun til facit og forslag til Alert.', 'is taken from this browser. The system is used only for the key and for Alert suggestions.')}</p>
+  <p class="small">${T('Sitets konventioner virker uden opsætning og er de samme for begge makkere. Et system fra', "The site's conventions work without setup and are the same for both partners. A system from")} <a href="../mine-konventioner.html">${T('Konventionsbygger', 'Convention builder')}</a> ${T('hentes fra denne browser. Systemet bruges kun til facit og forslag til Alert.', 'is taken from this browser. The system is used only for the key and for Alert suggestions.')}</p>
   <div class="mb-raekke"><button type="button" class="mb-knap pri" data-h="start">${S.mode === 'live' && !S.live?.forbindelse?.forbundet ? T('Opret rum', 'Create a room') : T('Start spillet', 'Start the game')}</button></div></section>
   ${S.live?.rolle === 'vaert' && S.live.forbindelse?.forbundet ? `<p class="small mb-ok">${T('Makker er stadig ved bordet; næste spil sendes, når det startes.', 'Your partner is still at the table; the next board is sent when it starts.')}</p>` : ''}
   <section class="mb-boks"><h2>${T('Har du fået en rumkode?', 'Have you been given a room code?')}</h2>
@@ -450,7 +450,7 @@ function gennemHtml() {
       const [tegn, kls, tekst] = STATUS[x.status];
       return `<li><span class="${kls}">${tegn}</span> ${NAVN(x.plads)} ${budHtml(x.bud)}${t.alerts[x.i] ? ` <i>(Alert: ${esc(t.alerts[x.i])})</i>` : ''}: ${tekst(x)}</li>`;
     }).join('')}</ul>${t.hash?.startsWith(SITE) ? `<p class="small">${T('Facit bygger på de samme regler som sitets trænere og er det samme for begge makkere.', "The key uses the same rules as the site's trainers and is the same for both partners.")}</p>` : t.hash ? `<p class="small">${t.hash === nu.hash ? T('I bruger samme system (fingeraftryk', 'You use the same system (fingerprint') : T('Makker brugte et andet system, eller det er ændret siden (fingeraftryk', 'Your partner used another system, or it has changed since (fingerprint')} ${esc(nu.hash)}).</p>` : ''}`
-    : `<p class="small">${T('Et system vælges i opgaven, så meldingerne kan sammenlignes med det.', 'A system is chosen in the task, so the calls can be compared with it.')} <a href="../mine-konventioner.html">${T('Mine konventioner', 'My conventions')}</a>.</p>`;
+    : `<p class="small">${T('Et system vælges i opgaven, så meldingerne kan sammenlignes med det.', 'A system is chosen in the task, so the calls can be compared with it.')} <a href="../mine-konventioner.html">${T('Konventionsbygger', 'Convention builder')}</a>.</p>`;
   const alertListe = Object.entries(t.alerts).map(([i, tekst]) => `<li>${NAVN(PLADSER[(PLADSER.indexOf(t.giver) + Number(i)) % 4])} ${budHtml(t.calls[i])}: ${esc(tekst)}</li>`).join('');
   return `${brodkrumme()}<h1>${T('Gennemgang', 'Review')}</h1>
   ${maalLinje || `<div class="mb-opg">${T('I endte i', 'You ended in')} <b>${kt}</b>.</div>`}

@@ -1,4 +1,4 @@
-// Mine konventioner: siden mine-konventioner.html (SPEC-mine-konventioner.md, session 3). Oversigten, editoren med
+// Konventionsbygger: siden mine-konventioner.html (SPEC-mine-konventioner.md, session 3). Oversigten, editoren med
 // huljægerens resultat og systemet efter mock-up'en i docs/specs/design/mine-konventioner/. ES-modul: hjælperne øverst
 // (tekster, procenter, kopien fra et konventionskort, filerne) kører også i Node, og start() bygger siden i browseren.
 // Teksterne står på dansk og engelsk som T(dansk, engelsk) efter assets/lang.js; brugerens egne tekster (navne, viser,
@@ -422,7 +422,7 @@ function detailsAaben(noegle, standard) {
 
 function infoHtml() {
   return `<details class="info" id="info" data-husk="info"${ui.infoAaben ? ' open' : ''}>
-    <summary>ⓘ ${T('Sådan bruges Mine konventioner', 'How to use My conventions')}</summary>
+    <summary>ⓘ ${T('Sådan bruges Konventionsbygger', 'How to use Convention builder')}</summary>
     <ol>
       <li>${T('<strong>En konvention er regler.</strong> Hver situation er et meldeforløb, fx 1NT – Pas – ?, og en liste regler: en melding og de hænder, den viser (hp, længder, jævn, honnører …).',
     '<strong>A convention is rules.</strong> Each situation is an auction, e.g. 1NT – Pass – ?, and a list of rules: a call and the hands it shows (HCP, lengths, balanced, honours …).')}</li>
@@ -514,8 +514,8 @@ function oversigtHtml() {
     </div>` : '';
   return `<div class="oversigt">
     <div class="mk-hoved"><div class="mk-titel">
-      <p class="eyebrow"><a href="index.html">Konventionstræner</a> › ${T('Mine konventioner', 'My conventions')}</p>
-      <h1>${T('Mine konventioner', 'My conventions')}</h1>
+      <p class="eyebrow"><a href="index.html">Konventionstræner</a> › ${T('Konventionsbygger', 'Convention builder')}</p>
+      <h1>${T('Konventionsbygger', 'Convention builder')}</h1>
       <p class="deck">${T('Konventionen beskrives som regler, og huljægeren afprøver dem på 50.000 hænder. Alt gemmes i denne browser og kan gemmes som fil.',
     'The convention is described as rules, and the Gap finder tests them on 50,000 hands. Everything is stored in this browser and can be saved as a file.')}</p>
     </div></div>
@@ -921,7 +921,7 @@ function editorHtml(k, i) {
   const s = k.situationer[i];
   return `<div class="editor">
     <div class="mk-hoved"><div class="mk-titel">
-      <p class="eyebrow"><a href="index.html">Konventionstræner</a> › <a href="#">${T('Mine konventioner', 'My conventions')}</a></p>
+      <p class="eyebrow"><a href="index.html">Konventionstræner</a> › <a href="#">${T('Konventionsbygger', 'Convention builder')}</a></p>
       <h1 id="konvNavn">${suits(k.navn || k.id)}</h1>
       <p class="under">${kilde} · ${n} ${n === 1 ? T('situation', 'situation') : T('situationer', 'situations')} · ${lagerStatus === 'ok' ? T('gemt i denne browser', 'stored in this browser') : T('ikke gemt i browseren', 'not stored in the browser')}</p>
     </div>
@@ -1049,7 +1049,7 @@ function systemHtml(sys) {
   if (!rest.some((k) => k.id === ui.sysValgt)) ui.sysValgt = rest[0]?.id ?? null;
   return `<div class="editor">
     <div class="mk-hoved"><div class="mk-titel">
-      <p class="eyebrow"><a href="index.html">Konventionstræner</a> › <a href="#">${T('Mine konventioner', 'My conventions')}</a> › ${T('System', 'System')}</p>
+      <p class="eyebrow"><a href="index.html">Konventionstræner</a> › <a href="#">${T('Konventionsbygger', 'Convention builder')}</a> › ${T('System', 'System')}</p>
       <h1 id="sysNavn">${suits(sys.navn || sys.id)}</h1>
       <p class="under">${T('Et system lægger situationer med samme meldeforløb sammen. Den øverste konvention vinder.', 'A system combines situations with the same auction. The convention at the top wins.')}</p>
     </div>
@@ -1085,7 +1085,7 @@ function tegn() {
   const r = rute();
   const fokus = document.activeElement?.dataset?.noegle;
   let html;
-  let titel = T('Mine konventioner', 'My conventions');
+  let titel = T('Konventionsbygger', 'Convention builder');
   if (r.visning === 'konvention') {
     const { k, i } = aktuel();
     html = k ? editorHtml(k, i) : ikkeFundet(T('Konventionen findes ikke i denne browser.', 'The convention does not exist in this browser.'));
@@ -1106,8 +1106,8 @@ function tegn() {
 }
 
 function ikkeFundet(tekst) {
-  return `<div class="mk-hoved"><div class="mk-titel"><p class="eyebrow"><a href="index.html">Konventionstræner</a> › <a href="#">${T('Mine konventioner', 'My conventions')}</a></p>
-    <h1>${T('Mine konventioner', 'My conventions')}</h1><p class="deck">${tekst}</p></div></div>`;
+  return `<div class="mk-hoved"><div class="mk-titel"><p class="eyebrow"><a href="index.html">Konventionstræner</a> › <a href="#">${T('Konventionsbygger', 'Convention builder')}</a></p>
+    <h1>${T('Konventionsbygger', 'Convention builder')}</h1><p class="deck">${tekst}</p></div></div>`;
 }
 
 function opdaterChips() {
