@@ -1,0 +1,395 @@
+{
+ "skabelon": "konvention/2",
+ "type": "melding",
+ "id": "fishbein",
+ "navn": "Fishbein (forsvar mod spær på 3-trinnet)",
+ "undertitel": "Over 3♣, 3♦, 3♥ eller 3♠: næste farve er oplysning, dobling er straf",
+ "kilde": "Opgaveliste 15. december 2026, rettet efter kildetjek (Wikipedia: Fishbein convention; Bridge for Pleasure: Defence to Pre-empts)",
+ "kategori": "konkurrence",
+ "noegle": "gul",
+ "alert": "Fishbein: næste farve er oplysning, dobling er straf",
+ "formaal": "Have både oplysning og straf mod en spærreåbning på 3-trinnet: næste farve er oplysning, og dobling er straf.",
+ "forveksles": [
+  "Oplysningsdobling af spærreåbning",
+  "Michaels cuebid",
+  "Leaping Michaels"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Modstander",
+    "3♣"
+   ],
+   [
+    "Makker",
+    "3♦"
+   ]
+  ],
+  "tekst": "Efter modstandernes 3♣ er 3♦ oplysning: makker vælger en af de andre farver. Dobling er straf. Over 3♠ er oplysningsmeldingen 4♣.",
+  "gaelderFor": "3♣, 3♦, 3♥ og 3♠ som modstandernes åbning, i uforstyrret meldeforløb"
+ },
+ "kortfortalt": "Over en spærreåbning på 3-trinnet er næste farve oplysning, og dobling er straf. Over 3♠ er oplysningsmeldingen 4♣. Makker svarer som på en oplysningsdobling og må passe, hvis han har lang farve i oplysningsfarven. 3NT er naturligt.",
+ "meldinger": [
+  {
+   "gruppe": "Indmelderen"
+  },
+  {
+   "bud": "Næste farve",
+   "noegle": "gul",
+   "styrke": "Åbningsstyrke",
+   "viser": "Oplysning: kort i modstandernes farve og støtte til de andre farver (over 3♠ er det 4♣)"
+  },
+  {
+   "bud": "Dobl",
+   "noegle": "gul",
+   "viser": "Straf: lang farve med toppe i modstandernes farve"
+  },
+  {
+   "bud": "3NT",
+   "noegle": "gul",
+   "viser": "Naturligt: jævn hånd med hold i modstandernes farve"
+  },
+  {
+   "gruppe": "Makkers svar"
+  },
+  {
+   "bud": "Farve",
+   "noegle": "gul",
+   "viser": "Som svar på en oplysningsdobling: en af de andre farver"
+  },
+  {
+   "bud": "Pas",
+   "noegle": "gul",
+   "viser": "Lang farve i oplysningsfarven"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Makkers svar efter 3♣ – 3♦",
+   "auction": [
+    [
+     "Modstander",
+     "3♣"
+    ],
+    [
+     "Makker",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "3♥ eller 3♠",
+     "noegle": "gul",
+     "viser": "Den bedste af de andre farver"
+    },
+    {
+     "bud": "Pas",
+     "noegle": "gul",
+     "viser": "Lang farve i ruder"
+    }
+   ]
+  }
+ ],
+ "indmelding": [],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Modstander",
+     "3♣"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     9,
+     8,
+     7
+    ],
+    "H": [
+     14,
+     12,
+     11,
+     5,
+     2
+    ],
+    "D": [
+     14,
+     10,
+     6
+    ],
+    "C": []
+   },
+   "svar": "3♦",
+   "forklaring": "18 hp og fordelingen 5-5-3-0: 3♦. Meldingen viser: Fishbein: oplysning med åbningsstyrke, højst 2 kort i klør og mindst 3 i hver af de andre farver."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "3♦"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     8
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     5,
+     4
+    ],
+    "D": [
+     13,
+     11,
+     5
+    ],
+    "C": [
+     11,
+     10,
+     2
+    ]
+   },
+   "svar": "3NT",
+   "forklaring": "18 hp og fordelingen 2-5-3-3: 3NT. Meldingen viser: Naturligt: jævn hånd med 16+ hp og hold i ruder."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "3♥"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     8,
+     4
+    ],
+    "H": [
+     14,
+     12,
+     9,
+     6,
+     4
+    ],
+    "D": [
+     14
+    ],
+    "C": [
+     13,
+     11,
+     9,
+     7,
+     5
+    ]
+   },
+   "svar": "Dobl",
+   "forklaring": "14 hp og fordelingen 2-5-1-5: Dobl. Meldingen viser: Straf: åbningsstyrke og mindst 4 kort i hjerter med to af de tre øverste honnører."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "3♠"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [],
+    "H": [
+     14,
+     11,
+     9,
+     8,
+     5
+    ],
+    "D": [
+     13,
+     12,
+     10,
+     5,
+     2
+    ],
+    "C": [
+     13,
+     11,
+     5
+    ]
+   },
+   "svar": "4♣",
+   "forklaring": "14 hp og fordelingen 0-5-5-3: 4♣. Meldingen viser: Fishbein: oplysning med åbningsstyrke, højst 2 kort i spar og mindst 3 i hver af de andre farver."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "3♣"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     10,
+     8,
+     7
+    ],
+    "H": [
+     13,
+     11,
+     6,
+     3
+    ],
+    "D": [
+     10,
+     9,
+     5,
+     3,
+     2
+    ],
+    "C": [
+     4
+    ]
+   },
+   "svar": "Pas",
+   "forklaring": "4 hp og fordelingen 3-4-5-1: Pas. Meldingen viser: Pas: under åbningsstyrke."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "3♣"
+    ],
+    [
+     "Makker",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     9,
+     8,
+     6
+    ],
+    "H": [
+     9,
+     8,
+     7,
+     3
+    ],
+    "D": [
+     8,
+     7
+    ],
+    "C": [
+     14,
+     13,
+     8,
+     2
+    ]
+   },
+   "svar": "3♥",
+   "forklaring": "7 hp og fordelingen 3-4-2-4: 3♥. Meldingen viser: Den længste af de to andre farver, billigst."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "3♥"
+    ],
+    [
+     "Makker",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     8,
+     6,
+     4,
+     3
+    ],
+    "H": [
+     13,
+     12,
+     7
+    ],
+    "D": [
+     13,
+     10,
+     4,
+     3,
+     2
+    ],
+    "C": []
+   },
+   "svar": "Pas",
+   "forklaring": "11 hp og fordelingen 5-3-5-0: Pas. Meldingen viser: Pas: lang farve i oplysningsfarven (spar)."
+  }
+ ],
+ "faldgruber": [
+  "Over 3♠ er oplysningsmeldingen 4♣, ikke dobling; dobling er straf over alle spærreåbninger på 3-trinnet.",
+  "Oplysningsmeldingen er ikke naturlig: den viser ikke en lang farve, men kort i modstandernes farve og støtte til de andre.",
+  "Makker må passe oplysningsmeldingen med lang farve i den farve, du meldte.",
+  "Kilderne giver ingen hp-tal; træneren bruger skøn (12+ hp til oplysning eller straf, 16+ hp til 3NT), og kortet nævner dem ikke."
+ ],
+ "aabne": [
+  "Kilderne giver ikke makkers fulde svarregler; træneren bruger billigste af de to andre farver med den længste først, og pas med 5+ i oplysningsfarven.",
+  "Spærreåbninger på 2-trinnet og modstandernes indgreb er ikke med."
+ ],
+ "relaterede": [
+  "Michaels cuebid",
+  "Leaping Michaels",
+  "Oplysningsdobling"
+ ],
+ "traener": {
+  "url": "traener.html?k=fishbein",
+  "pool": "pools/fishbein.json"
+ }
+}
