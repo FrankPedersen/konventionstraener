@@ -86,7 +86,7 @@
     +   kolonne('optaelling', 'Optælling og regler', 'Counting and laws',
           link('/fordelingstraeneren/#fordeling', 'Fordeling', 'Distribution')
         + link('/fordelingstraeneren/#pointregnskab', 'Pointregnskab', 'Point count')
-        + link('/konventionstraener/bridgelove/', 'Bridgelove', 'Laws of bridge'))
+        + link('/bridgelove/', 'Bridgelove', 'Laws of bridge'))
     +   kolonne('opslag', 'Opslag og analyse', 'Reference and analysis',
           link('/postmortem/', 'Post Mortem', 'Post Mortem')
         + link('/fordelingstraeneren/#analyse', 'Analyse', 'Analysis')
