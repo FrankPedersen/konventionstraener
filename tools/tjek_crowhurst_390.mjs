@@ -196,13 +196,13 @@ async function fane(bredde, højde = 800) {
     },
     async kortKlar() {
       for (let i = 0; i < 200; i++) {
-        if (await kør(`${R}.querySelectorAll('#valg [data-k]').length`)) return kør(`[...${R}.querySelectorAll('#valg [data-k]')].map((b) => b.dataset.k)`);
+        if (await kør(`${R}.querySelectorAll('#sel option').length`)) return kør(`[...${R}.querySelectorAll('#sel option')].map((b) => b.value)`);
         await vent(50);
       }
       throw new Error('Kortene kom ikke frem');
     },
     async visKort(id, visning) {
-      await kør(`(() => { const r = ${R}; r.querySelector(${JSON.stringify(`#valg [data-k="${id}"]`)}).click(); r.querySelector(${JSON.stringify(`.tabs button[data-v="${visning}"]`)}).click(); })()`);
+      await kør(`(() => { const r = ${R}; const s = r.getElementById('sel'); s.value = ${JSON.stringify(id)}; s.dispatchEvent(new Event('change')); r.querySelector(${JSON.stringify(`.tabs button[data-v="${visning}"]`)}).click(); })()`);
       await vent(40);
     },
     // Hele siden i bidder, så lange sider ikke rammer browserens grænse for et skærmbillede.
