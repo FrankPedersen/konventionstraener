@@ -1,0 +1,982 @@
+{
+ "skabelon": "konvention/2",
+ "type": "melding",
+ "id": "revers",
+ "navn": "Revers (åbners omvendte genmelding)",
+ "undertitel": "Genmelding: ny højere farve på 2-trinnet viser 17+ hp, mindst 5-4 og er rundekrav",
+ "kilde": "Specifikation af Revers, rettet efter kildetjek 15. december 2026 (Wikipedia, BIN Standard, BetterBridge, kwbridge.com)",
+ "kategori": "genmelding",
+ "noegle": "bla",
+ "alert": "Revers: ny højere farve på 2-trinnet, 17+ hp, rundekrav",
+ "formaal": "Vise 17+ hp og en fordeling på mindst 5-4 (åbningsfarven længst) uden at springe, og tvinge svarer til at melde igen.",
+ "forveksles": [
+  "Springmelding i ny farve (19+ hp)",
+  "Fjerde farve krav"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Dig",
+    "1♦"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Makker",
+    "1♠"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "2♥"
+   ]
+  ],
+  "tekst": "Åbners genmelding i en ny farve, der er højere end åbningsfarven, på 2-trinnet: efter 1♦ – 1♠ er 2♥ revers, efter 1♣ – 1♠ er både 2♦ og 2♥ revers, og efter 1♣ – 1♥ er 2♦ revers.",
+  "gaelderFor": "1♦ – 1♠ – 2♥, 1♣ – 1♠ – 2♥, 1♣ – 1♠ – 2♦ og 1♣ – 1♥ – 2♦ i uforstyrret meldeforløb"
+ },
+ "kortfortalt": "Åbner reverserer med 17+ hp og mindst 5-4 (åbningsfarven længst); det er rundekrav, så svarer passer aldrig. Med mindre end 17 hp melder åbner 1NT (12–14 jævn) eller gentager åbningsfarven (12–16 hp).",
+ "meldinger": [
+  {
+   "gruppe": "Åbners genmelding efter 1♦ – 1♠"
+  },
+  {
+   "bud": "2♥",
+   "noegle": "bla",
+   "styrke": "17+ hp",
+   "viser": "Revers: 17+ hp, mindst 5 ruder og 4 hjerter (ruder længst). Rundekrav; svarer passer aldrig",
+   "krav": "Rundekrav"
+  },
+  {
+   "bud": "1NT",
+   "noegle": "brun",
+   "styrke": "12–14 hp",
+   "viser": "12–14 jævn. Under 17 hp reverserer åbner ikke"
+  },
+  {
+   "bud": "2♦",
+   "noegle": "gron",
+   "styrke": "12–16 hp",
+   "viser": "12–16 hp og 5+ ruder, ikke jævn med 12–14. Med 5-4 og højst 16 hp gentager åbner åbningsfarven i stedet for at reversere"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Åbners genmelding efter 1♣ – 1♠",
+   "auction": [
+    [
+     "Dig",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "2♦",
+     "noegle": "bla",
+     "styrke": "17+ hp",
+     "viser": "Revers: 17+ hp, mindst 5 klør og 4 ruder (klør længst). Rundekrav; svarer passer aldrig",
+     "krav": "Rundekrav"
+    },
+    {
+     "bud": "2♥",
+     "noegle": "bla",
+     "styrke": "17+ hp",
+     "viser": "Revers: 17+ hp, mindst 5 klør og 4 hjerter (klør længst). Rundekrav; svarer passer aldrig",
+     "krav": "Rundekrav"
+    },
+    {
+     "bud": "1NT",
+     "noegle": "brun",
+     "styrke": "12–14 hp",
+     "viser": "12–14 jævn. Under 17 hp reverserer åbner ikke"
+    },
+    {
+     "bud": "2♣",
+     "noegle": "gron",
+     "styrke": "12–16 hp",
+     "viser": "12–16 hp og 5+ klør, ikke jævn med 12–14. Med 5-4 og højst 16 hp gentager åbner åbningsfarven i stedet for at reversere"
+    }
+   ]
+  },
+  {
+   "titel": "Åbners genmelding efter 1♣ – 1♥",
+   "auction": [
+    [
+     "Dig",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "2♦",
+     "noegle": "bla",
+     "styrke": "17+ hp",
+     "viser": "Revers: 17+ hp, mindst 5 klør og 4 ruder (klør længst). Rundekrav; svarer passer aldrig",
+     "krav": "Rundekrav"
+    },
+    {
+     "bud": "1NT",
+     "noegle": "brun",
+     "styrke": "12–14 hp",
+     "viser": "12–14 jævn. Under 17 hp reverserer åbner ikke"
+    },
+    {
+     "bud": "2♣",
+     "noegle": "gron",
+     "styrke": "12–16 hp",
+     "viser": "12–16 hp og 5+ klør, ikke jævn med 12–14. Med 5-4 og højst 16 hp gentager åbner åbningsfarven i stedet for at reversere"
+    }
+   ]
+  },
+  {
+   "titel": "Svarer efter 1♦ – 1♠ – 2♥ (5–15 hp)",
+   "auction": [
+    [
+     "Makker",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "2♠",
+     "noegle": "gra",
+     "styrke": "5–7 hp",
+     "viser": "5–7 hp og 6+ spar: svag genmelding i egen farve, ikke krav"
+    },
+    {
+     "bud": "3♦",
+     "noegle": "gra",
+     "styrke": "5–7 hp",
+     "viser": "5–7 hp: svag præference til åbningsfarven (mindst 2 ruder). Det er den eneste melding, åbner kan passe"
+    },
+    {
+     "bud": "3♥",
+     "noegle": "bla",
+     "styrke": "13+ hp",
+     "viser": "13+ hp og 4+ støtte i reversfarven: krav, slemforsøg (3M, slow arrival)",
+     "krav": "Slemforsøg"
+    },
+    {
+     "bud": "4♥",
+     "noegle": "bla",
+     "styrke": "8–12 hp",
+     "viser": "8–12 hp og 4+ støtte i reversfarven: udgang (4M, fast arrival)",
+     "krav": "Udgangskrav"
+    },
+    {
+     "bud": "3♠",
+     "noegle": "bla",
+     "styrke": "8+ hp",
+     "viser": "8+ hp og 6+ spar: udgangskrav i egen farve",
+     "krav": "Udgangskrav"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "styrke": "8+ hp",
+     "viser": "8+ hp og hold i fjerde farve (klør): 3NT",
+     "krav": "Udgangskrav"
+    },
+    {
+     "bud": "3♣",
+     "noegle": "bla",
+     "styrke": "8+ hp",
+     "viser": "8+ hp uden hold i fjerde farve (klør): fjerde farve, udgangskrav",
+     "krav": "Udgangskrav"
+    }
+   ]
+  },
+  {
+   "titel": "Svarer efter 1♣ – 1♠ – 2♥ (5–15 hp)",
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "2♠",
+     "noegle": "gra",
+     "styrke": "5–7 hp",
+     "viser": "5–7 hp og 6+ spar: svag genmelding i egen farve, ikke krav"
+    },
+    {
+     "bud": "3♣",
+     "noegle": "gra",
+     "styrke": "5–7 hp",
+     "viser": "5–7 hp: svag præference til åbningsfarven (mindst 2 klør). Det er den eneste melding, åbner kan passe"
+    },
+    {
+     "bud": "3♥",
+     "noegle": "bla",
+     "styrke": "13+ hp",
+     "viser": "13+ hp og 4+ støtte i reversfarven: krav, slemforsøg (3M, slow arrival)",
+     "krav": "Slemforsøg"
+    },
+    {
+     "bud": "4♥",
+     "noegle": "bla",
+     "styrke": "8–12 hp",
+     "viser": "8–12 hp og 4+ støtte i reversfarven: udgang (4M, fast arrival)",
+     "krav": "Udgangskrav"
+    },
+    {
+     "bud": "3♠",
+     "noegle": "bla",
+     "styrke": "8+ hp",
+     "viser": "8+ hp og 6+ spar: udgangskrav i egen farve",
+     "krav": "Udgangskrav"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "styrke": "8+ hp",
+     "viser": "8+ hp og hold i fjerde farve (ruder): 3NT",
+     "krav": "Udgangskrav"
+    },
+    {
+     "bud": "3♦",
+     "noegle": "bla",
+     "styrke": "8+ hp",
+     "viser": "8+ hp uden hold i fjerde farve (ruder): fjerde farve, udgangskrav",
+     "krav": "Udgangskrav"
+    }
+   ]
+  },
+  {
+   "titel": "Svarer efter 1♣ – 1♠ – 2♦ (5–15 hp)",
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "2♠",
+     "noegle": "gra",
+     "styrke": "5–7 hp",
+     "viser": "5–7 hp og 6+ spar: svag genmelding i egen farve, ikke krav"
+    },
+    {
+     "bud": "3♣",
+     "noegle": "gra",
+     "styrke": "5–7 hp",
+     "viser": "5–7 hp: svag præference til åbningsfarven (mindst 2 klør). Det er den eneste melding, åbner kan passe"
+    },
+    {
+     "bud": "3♦",
+     "noegle": "bla",
+     "styrke": "8+ hp",
+     "viser": "8+ hp og 4+ støtte i reversfarven: krav (4♦ er ikke udgang, så støtten meldes under 3NT)",
+     "krav": "Udgangskrav"
+    },
+    {
+     "bud": "3♠",
+     "noegle": "bla",
+     "styrke": "8+ hp",
+     "viser": "8+ hp og 6+ spar: udgangskrav i egen farve",
+     "krav": "Udgangskrav"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "styrke": "8+ hp",
+     "viser": "8+ hp og hold i fjerde farve (hjerter): 3NT",
+     "krav": "Udgangskrav"
+    },
+    {
+     "bud": "2♥",
+     "noegle": "bla",
+     "styrke": "8+ hp",
+     "viser": "8+ hp uden hold i fjerde farve (hjerter): fjerde farve, udgangskrav (meldes billigt på 2-trinnet)",
+     "krav": "Udgangskrav"
+    }
+   ]
+  },
+  {
+   "titel": "Svarer efter 1♣ – 1♥ – 2♦ (5–15 hp)",
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "2♥",
+     "noegle": "gra",
+     "styrke": "5–7 hp",
+     "viser": "5–7 hp og 6+ hjerter: svag genmelding i egen farve, ikke krav"
+    },
+    {
+     "bud": "3♣",
+     "noegle": "gra",
+     "styrke": "5–7 hp",
+     "viser": "5–7 hp: svag præference til åbningsfarven (mindst 2 klør). Det er den eneste melding, åbner kan passe"
+    },
+    {
+     "bud": "3♦",
+     "noegle": "bla",
+     "styrke": "8+ hp",
+     "viser": "8+ hp og 4+ støtte i reversfarven: krav (4♦ er ikke udgang, så støtten meldes under 3NT)",
+     "krav": "Udgangskrav"
+    },
+    {
+     "bud": "3♥",
+     "noegle": "bla",
+     "styrke": "8+ hp",
+     "viser": "8+ hp og 6+ hjerter: udgangskrav i egen farve",
+     "krav": "Slemforsøg"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "styrke": "8+ hp",
+     "viser": "8+ hp og hold i fjerde farve (spar): 3NT",
+     "krav": "Udgangskrav"
+    },
+    {
+     "bud": "2♠",
+     "noegle": "bla",
+     "styrke": "8+ hp",
+     "viser": "8+ hp uden hold i fjerde farve (spar): fjerde farve, udgangskrav (meldes billigt på 2-trinnet)",
+     "krav": "Udgangskrav"
+    }
+   ]
+  }
+ ],
+ "indmelding": [],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     7,
+     4
+    ],
+    "D": [
+     14,
+     13,
+     10,
+     9,
+     8,
+     3
+    ],
+    "C": []
+   },
+   "svar": "2♥",
+   "forklaring": "17 hp og fordelingen 2-5-6-0: 2♥. Meldingen viser: Revers: 17+ hp, mindst 5 ruder og 4 hjerter (ruder længst). Rundekrav; svarer passer aldrig."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     7
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     13,
+     7,
+     6,
+     4
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     5,
+     2
+    ]
+   },
+   "svar": "2♦",
+   "forklaring": "20 hp og fordelingen 3-1-4-5: 2♦. Meldingen viser: Revers: 17+ hp, mindst 5 klør og 4 ruder (klør længst). Rundekrav; svarer passer aldrig."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [],
+    "H": [
+     14,
+     6
+    ],
+    "D": [
+     14,
+     12,
+     11,
+     9
+    ],
+    "C": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     5,
+     3
+    ]
+   },
+   "svar": "2♦",
+   "forklaring": "21 hp og fordelingen 0-2-4-7: 2♦. Meldingen viser: Revers: 17+ hp, mindst 5 klør og 4 ruder (klør længst). Rundekrav; svarer passer aldrig."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     12,
+     9,
+     6,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     10,
+     8,
+     7,
+     6,
+     5
+    ],
+    "D": [
+     3
+    ],
+    "C": []
+   },
+   "svar": "2♠",
+   "forklaring": "6 hp og fordelingen 7-5-1-0: 2♠. Meldingen viser: 5–7 hp og 6+ spar: svag genmelding i egen farve, ikke krav."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     10,
+     9,
+     8,
+     6,
+     5,
+     3
+    ],
+    "H": [
+     13,
+     12,
+     7,
+     6,
+     4
+    ],
+    "D": [
+     10
+    ],
+    "C": [
+     7
+    ]
+   },
+   "svar": "2♠",
+   "forklaring": "5 hp og fordelingen 6-5-1-1: 2♠. Meldingen viser: 5–7 hp og 6+ spar: svag genmelding i egen farve, ikke krav."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     10,
+     9,
+     7,
+     6,
+     4,
+     3
+    ],
+    "H": [],
+    "D": [
+     9,
+     6,
+     5,
+     4
+    ],
+    "C": [
+     3
+    ]
+   },
+   "svar": "2♠",
+   "forklaring": "7 hp og fordelingen 8-0-4-1: 2♠. Meldingen viser: 5–7 hp og 6+ spar: svag genmelding i egen farve, ikke krav."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [],
+    "H": [
+     13,
+     12,
+     11,
+     7,
+     6,
+     5,
+     4,
+     3
+    ],
+    "D": [],
+    "C": [
+     11,
+     9,
+     8,
+     7,
+     2
+    ]
+   },
+   "svar": "2♥",
+   "forklaring": "7 hp og fordelingen 0-8-0-5: 2♥. Meldingen viser: 5–7 hp og 6+ hjerter: svag genmelding i egen farve, ikke krav."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13
+    ],
+    "H": [
+     12,
+     9
+    ],
+    "D": [
+     11,
+     9,
+     5
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     10,
+     9,
+     6,
+     3
+    ]
+   },
+   "svar": "2♣",
+   "forklaring": "12 hp og fordelingen 1-2-3-7: 2♣. Meldingen viser: 12–16 hp og 5+ klør, ikke jævn med 12–14. Med 5-4 og højst 16 hp gentager åbner åbningsfarven i stedet for at reversere."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [],
+    "H": [
+     10,
+     9,
+     8,
+     3,
+     2
+    ],
+    "D": [
+     13,
+     8,
+     7,
+     6,
+     5
+    ],
+    "C": [
+     13,
+     9,
+     3
+    ]
+   },
+   "svar": "3♣",
+   "forklaring": "6 hp og fordelingen 0-5-5-3: 3♣. Meldingen viser: 5–7 hp: svag præference til åbningsfarven (mindst 2 klør). Det er den eneste melding, åbner kan passe."
+  }
+ ],
+ "faldgruber": [
+  "Revers kræver 17+ hp. Med 5-4 og 12–16 hp gentager åbner åbningsfarven (2♣/2♦) i stedet; en revers uden de ekstra kræfter tvinger svarer op på 3-trinnet.",
+  "Svarer passer aldrig efter en revers: kun præferencen til åbningsfarven (3♣/3♦ med 5–7 hp) kan åbner passe.",
+  "Åbningsfarven skal være længere end reversfarven (mindst 5-4). Med 5-5 åbner man den højere farve, og 4-4 reverserer man ikke på.",
+  "Efter 1♣ – 1♠ – 2♦ meldes fjerde farve (hjerter) billigt på 2-trinnet, og 4♦ er ikke udgang: støtte til ruder meldes 3♦, ikke 4♦."
+ ],
+ "aabne": [
+  "Styrken: specifikationen siger 17+ hp; kilderne (Wikipedia, BIN Standard, BetterBridge) siger 16+, kwbridge 16–17+. Træneren bruger 17+.",
+  "Svarers genmeldinger: specen nævner 3M/4M med 4+ støtte uden at skelne; træneren bruger 3M som slemforsøg (13+ hp) og 4M som udgang (8–12 hp).",
+  "Svage hænder med 6+ i svarerens farve melder 2♠/2♥ (svag genmelding); det står ikke i specen, men i BetterBridge og kwbridge.",
+  "Efter 1♣ – 1♠ med 5-4-4-0 (to 4-farver) er det uafklaret, om åbner melder 2♦ eller 2♥ først; hånden er ikke med.",
+  "1♣ – 1♠ – 2♦ og 1♣ – 1♥ – 2♦ er revers efter Roots definition; efter Bridge Worlds definition er de det ikke, fordi åbner ikke springer over en farve. Træneren følger Root.",
+  "Revers med 22+ hp, springmelding med 19+ hp og slemforsøg med 16+ hp hos svarer er ikke med."
+ ],
+ "relaterede": [
+  "Fjerde farve krav",
+  "Lebensohl",
+  "Splinter"
+ ],
+ "traener": {
+  "url": "traener.html?k=revers",
+  "pool": "pools/revers.json"
+ }
+}
