@@ -161,6 +161,8 @@ const MÅL = `(() => {${FÆLLES}
     if (!e.getClientRects().length || iScroll(e)) continue;
     const h = e.getBoundingClientRect().right;
     if (h > cw + 0.5) fund.push(navn(e) + ' +' + Math.round(h - cw));
+    // Et led i brødkrummen er klippet af elementet selv (overflow: hidden med ...), så dets tekst stikker ikke siden ud.
+    if (getComputedStyle(e).overflowX !== 'visible') continue;
     for (const n of e.childNodes) {
       if (n.nodeType !== 3 || !n.nodeValue.trim()) continue;
       const r = document.createRange(); r.selectNodeContents(n);
