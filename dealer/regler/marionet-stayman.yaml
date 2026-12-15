@@ -1,0 +1,168 @@
+Marionet Stayman (Puppet Stayman over 2NT)
+beskrivelse: Over makkers 2NT (20–21 hp, jævn) spørger 3♣ efter åbners 4- eller 5-korts major. 3♥/3♠ viser 5 kort, 3♦ en 4-korts major, 3NT ingen. Svarer finder fittet med den anden major (3♠ med 4 hjerter, 3♥ med 4 spar) eller 4♦ med begge.
+
+# Regelfilen er bygget af Franks liste (opgave 3 og 8, 15. december 2026) efter kilden ACBL, Puppet Stayman (acbl.org/puppet-stayman):
+#  - kun over 2NT (20–21 hp), som i systembyggerens valg; Puppet over 1NT er ikke med;
+#  - 3♣ lover udgangsværdier og spørger efter en 4- eller 5-korts major; svarer spørger også med kun 3 kort, fordi åbner kan have 5;
+#  - åbner: 3♥ = 5 hjerter, 3♠ = 5 spar, 3♦ = en 4-korts major (eller begge), 3NT = ingen 4- eller 5-korts major;
+#  - efter 3♦: svarer melder den anden major (3♠ med 4 hjerter, 3♥ med 4 spar) og 4♦ med begge; åbner melder 4M med fit, ellers 3NT;
+#  - efter 3♥/3♠: svarer melder 4M med 3+ kort, ellers 3NT;
+#  - hp-grænserne hos svarer (5–10 hp, pas under 5) er træningsskøn, kilden siger kun "udgangsværdier"; de står ikke på kortet;
+#  - ikke med: svarers melding efter 3NT (6-4 i major), overføringer med 6-farve, sleminteresse (11+ hp) og modstandernes indgreb.
+# Modstanderne passer.
+
+situationer:
+
+  # Svarers første melding over 2NT
+  - id: svarer_puppet
+    forloeb: "2NT - Pas - ?"
+    uden_for:
+      # 6+ i en major bruger overføringer (ikke med), og 11+ hp melder slem
+      - "spar >= 6"
+      - "hjerter >= 6"
+      - "hp >= 11"
+    regler:
+      - melding: "3♣"
+        betingelse: "hp >= 5 og (spar >= 3 eller hjerter >= 3)"
+        naeste: "aabner_efter_3kl"
+        viser: "Marionet Stayman: udgangsværdier og et spørgsmål efter åbners 4- eller 5-korts major (mindst 3 kort i en major)"
+        viser_en: "Puppet Stayman: game values and a question about opener's four- or five-card major (at least three cards in a major)"
+      - melding: "3NT"
+        betingelse: "hp >= 5 og spar <= 2 og hjerter <= 2"
+        viser: "Udgangsværdier uden fit i major: 3NT"
+        viser_en: "Game values with no major-suit fit: 3NT"
+      - melding: "Pas"
+        betingelse: "hp <= 4"
+        viser: "For svag til udgang: pas"
+        viser_en: "Too weak for game: pass"
+
+  # Åbners svar på 3♣
+  - id: aabner_efter_3kl
+    forloeb: "2NT - Pas - 3♣ - Pas - ?"
+    forudsaetning: "hp >= 20 og hp <= 21 og jævn"
+    regler:
+      - melding: "3♥"
+        betingelse: "hjerter == 5"
+        naeste: "svarer_efter_3hj"
+        viser: "5 hjerter"
+        viser_en: "Five hearts"
+      - melding: "3♠"
+        betingelse: "spar == 5"
+        naeste: "svarer_efter_3sp"
+        viser: "5 spar"
+        viser_en: "Five spades"
+      - melding: "3♦"
+        betingelse: "hjerter <= 4 og spar <= 4 og (hjerter == 4 eller spar == 4)"
+        naeste: "svarer_efter_3ru"
+        viser: "En 4-korts major, eller begge, og ingen 5-korts major"
+        viser_en: "A four-card major, or both, and no five-card major"
+      - melding: "3NT"
+        betingelse: "hjerter <= 3 og spar <= 3"
+        viser: "Ingen 4- eller 5-korts major"
+        viser_en: "No four- or five-card major"
+
+  # Svarers melding efter 3♦
+  - id: svarer_efter_3ru
+    forloeb: "2NT - Pas - 3♣ - Pas - 3♦ - Pas - ?"
+    uden_for:
+      - "spar >= 6"
+      - "hjerter >= 6"
+      - "hp >= 11"
+    regler:
+      - melding: "4♦"
+        betingelse: "spar >= 4 og hjerter >= 4"
+        naeste: "aabner_efter_4ru"
+        viser: "Begge major med 4+ kort: åbner vælger majorudgangen"
+        viser_en: "Four or more cards in both majors: opener chooses the major game"
+      - melding: "3♠"
+        betingelse: "hjerter >= 4 og spar <= 3"
+        naeste: "aabner_efter_3sp"
+        viser: "4 hjerter: åbner melder 4♥ med fit, ellers 3NT"
+        viser_en: "Four hearts: opener bids 4♥ with a fit, otherwise 3NT"
+      - melding: "3♥"
+        betingelse: "spar >= 4 og hjerter <= 3"
+        naeste: "aabner_efter_3hj"
+        viser: "4 spar: åbner melder 4♠ med fit, ellers 3NT"
+        viser_en: "Four spades: opener bids 4♠ with a fit, otherwise 3NT"
+      - melding: "3NT"
+        betingelse: "spar <= 3 og hjerter <= 3"
+        viser: "Ingen 4-korts major: 3NT"
+        viser_en: "No four-card major: 3NT"
+
+  # Åbners melding efter 3♦ – 3♠ (svarer har 4 hjerter)
+  - id: aabner_efter_3sp
+    forloeb: "2NT - Pas - 3♣ - Pas - 3♦ - Pas - 3♠ - Pas - ?"
+    forudsaetning: "hp >= 20 og hp <= 21 og jævn og (hjerter == 4 eller spar == 4) og hjerter <= 4 og spar <= 4"
+    regler:
+      - melding: "4♥"
+        betingelse: "hjerter == 4"
+        viser: "Fit i hjerter: 4♥, så den stærke hånd spiller"
+        viser_en: "A heart fit: 4♥, so the strong hand declares"
+      - melding: "3NT"
+        betingelse: "hjerter <= 3"
+        viser: "Intet fit i hjerter: 3NT"
+        viser_en: "No heart fit: 3NT"
+
+  # Åbners melding efter 3♦ – 3♥ (svarer har 4 spar)
+  - id: aabner_efter_3hj
+    forloeb: "2NT - Pas - 3♣ - Pas - 3♦ - Pas - 3♥ - Pas - ?"
+    forudsaetning: "hp >= 20 og hp <= 21 og jævn og (hjerter == 4 eller spar == 4) og hjerter <= 4 og spar <= 4"
+    regler:
+      - melding: "4♠"
+        betingelse: "spar == 4"
+        viser: "Fit i spar: 4♠, så den stærke hånd spiller"
+        viser_en: "A spade fit: 4♠, so the strong hand declares"
+      - melding: "3NT"
+        betingelse: "spar <= 3"
+        viser: "Intet fit i spar: 3NT"
+        viser_en: "No spade fit: 3NT"
+
+  # Åbners valg efter 3♦ – 4♦
+  - id: aabner_efter_4ru
+    forloeb: "2NT - Pas - 3♣ - Pas - 3♦ - Pas - 4♦ - Pas - ?"
+    forudsaetning: "hp >= 20 og hp <= 21 og jævn og (hjerter == 4 eller spar == 4) og hjerter <= 4 og spar <= 4"
+    regler:
+      - melding: "4♥"
+        betingelse: "hjerter == 4"
+        viser: "4 hjerter: åbner vælger hjerterudgangen"
+        viser_en: "Four hearts: opener chooses the heart game"
+      - melding: "4♠"
+        betingelse: "hjerter <= 3"
+        viser: "4 spar: åbner vælger sparudgangen"
+        viser_en: "Four spades: opener chooses the spade game"
+
+  # Svarers melding efter 3♥ (5 hjerter)
+  - id: svarer_efter_3hj
+    forloeb: "2NT - Pas - 3♣ - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    uden_for:
+      - "spar >= 6"
+      - "hjerter >= 6"
+      - "hp >= 11"
+    regler:
+      - melding: "4♥"
+        betingelse: "hjerter >= 3"
+        viser: "Fit: 3+ hjerter, åbner har 5, så 4♥"
+        viser_en: "A fit: three or more hearts opposite opener's five, so 4♥"
+      - melding: "3NT"
+        betingelse: "hjerter <= 2"
+        viser: "Intet fit i hjerter: 3NT"
+        viser_en: "No heart fit: 3NT"
+
+  # Svarers melding efter 3♠ (5 spar)
+  - id: svarer_efter_3sp
+    forloeb: "2NT - Pas - 3♣ - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    uden_for:
+      - "spar >= 6"
+      - "hjerter >= 6"
+      - "hp >= 11"
+    regler:
+      - melding: "4♠"
+        betingelse: "spar >= 3"
+        viser: "Fit: 3+ spar, åbner har 5, så 4♠"
+        viser_en: "A fit: three or more spades opposite opener's five, so 4♠"
+      - melding: "3NT"
+        betingelse: "spar <= 2"
+        viser: "Intet fit i spar: 3NT"
+        viser_en: "No spade fit: 3NT"
