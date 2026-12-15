@@ -1,0 +1,8089 @@
+{
+ "situations": {
+  "aabning_hj": {
+   "rolle": "Åbner",
+   "auction": [],
+   "calls": [
+    "Pas",
+    "1♥",
+    "2♥",
+    "3♥",
+    "4♣",
+    "4♦",
+    "4♥"
+   ],
+   "bonus": {
+    "q": "Hvad viser 4♣-åbningen (Namyats)?",
+    "correct": "En stærk 4♥-åbning: 7+ hjerter og 8–9 stik",
+    "options": [
+     "En stærk 4♥-åbning: 7+ hjerter og 8–9 stik",
+     "En naturlig klørspærreåbning",
+     "En stærk hånd med klør og hjerter"
+    ],
+    "why": "4♣ er kunstigt og siger intet om klør. Direkte 4♥ er den svagere spærreåbning."
+   },
+   "en": {
+    "bonus": {
+     "q": "What does a 4♣ opening (Namyats) show?",
+     "correct": "A strong 4♥ opening: 7+ hearts and 8–9 tricks",
+     "options": [
+      "A strong 4♥ opening: 7+ hearts and 8–9 tricks",
+      "A natural club preempt",
+      "A strong hand with clubs and hearts"
+     ],
+     "why": "4♣ is artificial and says nothing about clubs. A direct 4♥ is the weaker preempt."
+    }
+   }
+  },
+  "aabning_sp": {
+   "rolle": "Åbner",
+   "auction": [],
+   "calls": [
+    "Pas",
+    "1♠",
+    "2♠",
+    "3♠",
+    "4♣",
+    "4♦",
+    "4♠"
+   ],
+   "bonus": {
+    "q": "Hvad viser 4♦-åbningen (Namyats)?",
+    "correct": "En stærk 4♠-åbning: 7+ spar og 8–9 stik",
+    "options": [
+     "En stærk 4♠-åbning: 7+ spar og 8–9 stik",
+     "En naturlig ruderspærreåbning",
+     "En stærk hånd med ruder og spar"
+    ],
+    "why": "4♦ er kunstigt og siger intet om ruder. Direkte 4♠ er den svagere spærreåbning."
+   },
+   "en": {
+    "bonus": {
+     "q": "What does a 4♦ opening (Namyats) show?",
+     "correct": "A strong 4♠ opening: 7+ spades and 8–9 tricks",
+     "options": [
+      "A strong 4♠ opening: 7+ spades and 8–9 tricks",
+      "A natural diamond preempt",
+      "A strong hand with diamonds and spades"
+     ],
+     "why": "4♦ is artificial and says nothing about diamonds. A direct 4♠ is the weaker preempt."
+    }
+   }
+  },
+  "svarer_efter_4kl": {
+   "rolle": "Svarer",
+   "auction": [
+    [
+     "Makker",
+     "4♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ]
+   ],
+   "calls": [
+    "Pas",
+    "4♦",
+    "4♥",
+    "4♠",
+    "4NT",
+    "5♥",
+    "6♥"
+   ],
+   "bonus": {
+    "q": "Hvad viser 4♦ over makkers 4♣ (Namyats)?",
+    "correct": "Et relæ: sleminteresse, og åbner uddyber",
+    "options": [
+     "Et relæ: sleminteresse, og åbner uddyber",
+     "Et afslag: åbner skal melde 4♥",
+     "Naturligt: en god ruderfarve"
+    ],
+    "why": "Over 4♣ er 4♥ afslaget (åbner passer), og 4♦ er relæet. Det er netop det, der ofte byttes om."
+   },
+   "en": {
+    "bonus": {
+     "q": "What does 4♦ over partner's 4♣ (Namyats) show?",
+     "correct": "A relay: slam interest, and opener describes",
+     "options": [
+      "A relay: slam interest, and opener describes",
+      "A sign-off: opener must bid 4♥",
+      "Natural: a good diamond suit"
+     ],
+     "why": "Over 4♣ the sign-off is 4♥ (opener passes) and the relay is 4♦. This is the pair that is often swapped."
+    }
+   }
+  },
+  "svarer_efter_4ru": {
+   "rolle": "Svarer",
+   "auction": [
+    [
+     "Makker",
+     "4♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ]
+   ],
+   "calls": [
+    "Pas",
+    "4♥",
+    "4♠",
+    "4NT",
+    "5♦",
+    "5♠",
+    "6♠"
+   ],
+   "bonus": {
+    "q": "Hvad viser 4♥ over makkers 4♦ (Namyats)?",
+    "correct": "Et relæ: sleminteresse, og åbner uddyber",
+    "options": [
+     "Et relæ: sleminteresse, og åbner uddyber",
+     "Et afslag: åbner skal melde 4♠",
+     "Naturligt: en god hjertefarve"
+    ],
+    "why": "Over 4♦ er 4♠ afslaget (åbner passer), og 4♥ er relæet."
+   },
+   "en": {
+    "bonus": {
+     "q": "What does 4♥ over partner's 4♦ (Namyats) show?",
+     "correct": "A relay: slam interest, and opener describes",
+     "options": [
+      "A relay: slam interest, and opener describes",
+      "A sign-off: opener must bid 4♠",
+      "Natural: a good heart suit"
+     ],
+     "why": "Over 4♦ the sign-off is 4♠ (opener passes) and the relay is 4♥."
+    }
+   }
+  },
+  "aabner_efter_relae_hj": {
+   "rolle": "Åbner",
+   "auction": [
+    [
+     "Dig",
+     "4♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "4♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ]
+   ],
+   "calls": [
+    "Pas",
+    "4♥",
+    "4♠",
+    "4NT",
+    "5♣",
+    "5♦",
+    "5♥"
+   ],
+   "bonus": {
+    "q": "Hvad melder åbner efter 4♣ – 4♦ med et minimum?",
+    "correct": "4♥: stop i udgang",
+    "options": [
+     "4♥: stop i udgang",
+     "4♠: cuebid",
+     "4NT: nøglekortsspørgsmål"
+    ],
+    "why": "Relæet beder åbner uddybe. Minimum melder trumffarven; med maksimum og en kontrol i en sidefarve cuebider åbner den billigste."
+   },
+   "en": {
+    "bonus": {
+     "q": "What does opener bid after 4♣ – 4♦ with a minimum?",
+     "correct": "4♥: stop in game",
+     "options": [
+      "4♥: stop in game",
+      "4♠: a cue-bid",
+      "4NT: a key-card ask"
+     ],
+     "why": "The relay asks opener to describe. A minimum bids the trump suit; with a maximum and a side-suit control opener cue-bids the cheapest."
+    }
+   }
+  },
+  "aabner_efter_relae_sp": {
+   "rolle": "Åbner",
+   "auction": [
+    [
+     "Dig",
+     "4♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "4♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ]
+   ],
+   "calls": [
+    "Pas",
+    "4♠",
+    "4NT",
+    "5♣",
+    "5♦",
+    "5♥",
+    "5♠"
+   ],
+   "bonus": {
+    "q": "Hvad melder åbner efter 4♦ – 4♥ med et minimum?",
+    "correct": "4♠: stop i udgang",
+    "options": [
+     "4♠: stop i udgang",
+     "5♣: cuebid",
+     "4NT: nøglekortsspørgsmål"
+    ],
+    "why": "Relæet beder åbner uddybe. Minimum melder trumffarven; med maksimum og en kontrol i en sidefarve cuebider åbner den billigste."
+   },
+   "en": {
+    "bonus": {
+     "q": "What does opener bid after 4♦ – 4♥ with a minimum?",
+     "correct": "4♠: stop in game",
+     "options": [
+      "4♠: stop in game",
+      "5♣: a cue-bid",
+      "4NT: a key-card ask"
+     ],
+     "why": "The relay asks opener to describe. A minimum bids the trump suit; with a maximum and a side-suit control opener cue-bids the cheapest."
+    }
+   }
+  },
+  "svarer_efter_dobl_4kl": {
+   "rolle": "Svarer",
+   "auction": [
+    [
+     "Makker",
+     "4♣"
+    ],
+    [
+     "Modstander",
+     "Dobl"
+    ]
+   ],
+   "calls": [
+    "Pas",
+    "4♦",
+    "4♥",
+    "4♠",
+    "4NT",
+    "5♥",
+    "6♥"
+   ],
+   "bonus": {
+    "q": "Hvad betyder 4♦ over makkers 4♣, når modparten har doblet?",
+    "correct": "Stadig relæet: sleminteresse, og åbner uddyber",
+    "options": [
+     "Stadig relæet: sleminteresse, og åbner uddyber",
+     "Naturligt: en god ruderfarve",
+     "Et afslag: åbner skal melde 4♥"
+    ],
+    "why": "Dobling ændrer ikke svarene: 4♥ er afslag og 4♦ relæ."
+   },
+   "en": {
+    "bonus": {
+     "q": "What does 4♦ over partner's 4♣ mean when the opponents have doubled?",
+     "correct": "Still the relay: slam interest, and opener describes",
+     "options": [
+      "Still the relay: slam interest, and opener describes",
+      "Natural: a good diamond suit",
+      "A sign-off: opener must bid 4♥"
+     ],
+     "why": "A double does not change the responses: 4♥ is the sign-off and 4♦ the relay."
+    }
+   }
+  },
+  "svarer_efter_dobl_4ru": {
+   "rolle": "Svarer",
+   "auction": [
+    [
+     "Makker",
+     "4♦"
+    ],
+    [
+     "Modstander",
+     "Dobl"
+    ]
+   ],
+   "calls": [
+    "Pas",
+    "4♥",
+    "4♠",
+    "4NT",
+    "5♦",
+    "5♠",
+    "6♠"
+   ],
+   "bonus": {
+    "q": "Hvad betyder 4♥ over makkers 4♦, når modparten har doblet?",
+    "correct": "Stadig relæet: sleminteresse, og åbner uddyber",
+    "options": [
+     "Stadig relæet: sleminteresse, og åbner uddyber",
+     "Naturligt: en god hjertefarve",
+     "Et afslag: åbner skal melde 4♠"
+    ],
+    "why": "Dobling ændrer ikke svarene: 4♠ er afslag og 4♥ relæ."
+   },
+   "en": {
+    "bonus": {
+     "q": "What does 4♥ over partner's 4♦ mean when the opponents have doubled?",
+     "correct": "Still the relay: slam interest, and opener describes",
+     "options": [
+      "Still the relay: slam interest, and opener describes",
+      "Natural: a good heart suit",
+      "A sign-off: opener must bid 4♠"
+     ],
+     "why": "A double does not change the responses: 4♠ is the sign-off and 4♥ the relay."
+    }
+   }
+  }
+ },
+ "hands": [
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [
+     12
+    ],
+    "H": [
+     14,
+     13,
+     10,
+     9,
+     6,
+     5,
+     4,
+     3,
+     2
+    ],
+    "D": [],
+    "C": [
+     14,
+     11,
+     6
+    ]
+   },
+   "hp": 14,
+   "sp": 22,
+   "correct": "4♣",
+   "why": "14 hp og fordelingen 1-9-0-3: 4♣. Meldingen viser: Namyats: stærk 4♥-åbning, 7+ hjerter, 8–9 stik og mindst 2 af de tre øverste hjerterhonnører.",
+   "en": {
+    "why": "14 HCP and the shape 1-9-0-3: 4♣. The call shows: Namyats: a strong 4♥ opening, 7+ hearts, 8–9 tricks and at least 2 of the top three heart honours."
+   }
+  },
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [
+     13,
+     7,
+     5,
+     4
+    ],
+    "H": [
+     14,
+     13,
+     10,
+     8,
+     7,
+     4,
+     3
+    ],
+    "D": [
+     11,
+     2
+    ],
+    "C": []
+   },
+   "hp": 11,
+   "sp": 17,
+   "correct": "4♣",
+   "why": "11 hp og fordelingen 4-7-2-0: 4♣. Meldingen viser: Namyats: stærk 4♥-åbning, 7+ hjerter, 8–9 stik og mindst 2 af de tre øverste hjerterhonnører.",
+   "en": {
+    "why": "11 HCP and the shape 4-7-2-0: 4♣. The call shows: Namyats: a strong 4♥ opening, 7+ hearts, 8–9 tricks and at least 2 of the top three heart honours."
+   }
+  },
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [
+     10
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     9,
+     8,
+     3,
+     2
+    ],
+    "D": [],
+    "C": [
+     14,
+     5,
+     4,
+     3,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 21,
+   "correct": "4♣",
+   "why": "13 hp og fordelingen 1-7-0-5: 4♣. Meldingen viser: Namyats: stærk 4♥-åbning, 7+ hjerter, 8–9 stik og mindst 2 af de tre øverste hjerterhonnører.",
+   "en": {
+    "why": "13 HCP and the shape 1-7-0-5: 4♣. The call shows: Namyats: a strong 4♥ opening, 7+ hearts, 8–9 tricks and at least 2 of the top three heart honours."
+   }
+  },
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [
+     9
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     7,
+     6,
+     4,
+     2
+    ],
+    "D": [
+     14,
+     11
+    ],
+    "C": [
+     2
+    ]
+   },
+   "hp": 15,
+   "sp": 22,
+   "correct": "4♣",
+   "why": "15 hp og fordelingen 1-9-2-1: 4♣. Meldingen viser: Namyats: stærk 4♥-åbning, 7+ hjerter, 8–9 stik og mindst 2 af de tre øverste hjerterhonnører.",
+   "en": {
+    "why": "15 HCP and the shape 1-9-2-1: 4♣. The call shows: Namyats: a strong 4♥ opening, 7+ hearts, 8–9 tricks and at least 2 of the top three heart honours."
+   }
+  },
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [],
+    "H": [
+     13,
+     12,
+     8,
+     6,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     12,
+     5
+    ],
+    "C": [
+     13,
+     12,
+     5,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 18,
+   "correct": "4♣",
+   "why": "12 hp og fordelingen 0-7-2-4: 4♣. Meldingen viser: Namyats: stærk 4♥-åbning, 7+ hjerter, 8–9 stik og mindst 2 af de tre øverste hjerterhonnører.",
+   "en": {
+    "why": "12 HCP and the shape 0-7-2-4: 4♣. The call shows: Namyats: a strong 4♥ opening, 7+ hearts, 8–9 tricks and at least 2 of the top three heart honours."
+   }
+  },
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     11,
+     8,
+     6,
+     5,
+     4
+    ],
+    "D": [
+     8,
+     3
+    ],
+    "C": [
+     13,
+     12,
+     6,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 19,
+   "correct": "4♣",
+   "why": "13 hp og fordelingen 0-7-2-4: 4♣. Meldingen viser: Namyats: stærk 4♥-åbning, 7+ hjerter, 8–9 stik og mindst 2 af de tre øverste hjerterhonnører.",
+   "en": {
+    "why": "13 HCP and the shape 0-7-2-4: 4♣. The call shows: Namyats: a strong 4♥ opening, 7+ hearts, 8–9 tricks and at least 2 of the top three heart honours."
+   }
+  },
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     6,
+     5,
+     4
+    ],
+    "D": [],
+    "C": [
+     14,
+     8,
+     5,
+     4,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 24,
+   "correct": "4♣",
+   "why": "14 hp og fordelingen 0-8-0-5: 4♣. Meldingen viser: Namyats: stærk 4♥-åbning, 7+ hjerter, 8–9 stik og mindst 2 af de tre øverste hjerterhonnører.",
+   "en": {
+    "why": "14 HCP and the shape 0-8-0-5: 4♣. The call shows: Namyats: a strong 4♥ opening, 7+ hearts, 8–9 tricks and at least 2 of the top three heart honours."
+   }
+  },
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [
+     13,
+     8,
+     5,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     11,
+     8,
+     6,
+     4
+    ],
+    "D": [
+     11,
+     7
+    ],
+    "C": []
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "4♣",
+   "why": "14 hp og fordelingen 4-7-2-0: 4♣. Meldingen viser: Namyats: stærk 4♥-åbning, 7+ hjerter, 8–9 stik og mindst 2 af de tre øverste hjerterhonnører.",
+   "en": {
+    "why": "14 HCP and the shape 4-7-2-0: 4♣. The call shows: Namyats: a strong 4♥ opening, 7+ hearts, 8–9 tricks and at least 2 of the top three heart honours."
+   }
+  },
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [
+     4
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     9,
+     6,
+     4,
+     2
+    ],
+    "D": [],
+    "C": [
+     13,
+     12,
+     9,
+     3,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 22,
+   "correct": "4♣",
+   "why": "14 hp og fordelingen 1-7-0-5: 4♣. Meldingen viser: Namyats: stærk 4♥-åbning, 7+ hjerter, 8–9 stik og mindst 2 af de tre øverste hjerterhonnører.",
+   "en": {
+    "why": "14 HCP and the shape 1-7-0-5: 4♣. The call shows: Namyats: a strong 4♥ opening, 7+ hearts, 8–9 tricks and at least 2 of the top three heart honours."
+   }
+  },
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [
+     11
+    ],
+    "H": [
+     13,
+     12,
+     11,
+     10,
+     7,
+     5,
+     4,
+     3
+    ],
+    "D": [
+     5
+    ],
+    "C": [
+     14,
+     8,
+     3
+    ]
+   },
+   "hp": 11,
+   "sp": 17,
+   "correct": "4♣",
+   "why": "11 hp og fordelingen 1-8-1-3: 4♣. Meldingen viser: Namyats: stærk 4♥-åbning, 7+ hjerter, 8–9 stik og mindst 2 af de tre øverste hjerterhonnører.",
+   "en": {
+    "why": "11 HCP and the shape 1-8-1-3: 4♣. The call shows: Namyats: a strong 4♥ opening, 7+ hearts, 8–9 tricks and at least 2 of the top three heart honours."
+   }
+  },
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [
+     8,
+     6,
+     3
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     7,
+     6
+    ],
+    "D": [
+     13,
+     11
+    ],
+    "C": []
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "4♣",
+   "why": "14 hp og fordelingen 3-8-2-0: 4♣. Meldingen viser: Namyats: stærk 4♥-åbning, 7+ hjerter, 8–9 stik og mindst 2 af de tre øverste hjerterhonnører.",
+   "en": {
+    "why": "14 HCP and the shape 3-8-2-0: 4♣. The call shows: Namyats: a strong 4♥ opening, 7+ hearts, 8–9 tricks and at least 2 of the top three heart honours."
+   }
+  },
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     12,
+     9,
+     6,
+     5,
+     4,
+     3
+    ],
+    "D": [
+     14
+    ],
+    "C": [
+     11,
+     6,
+     5,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 22,
+   "correct": "4♣",
+   "why": "14 hp og fordelingen 0-8-1-4: 4♣. Meldingen viser: Namyats: stærk 4♥-åbning, 7+ hjerter, 8–9 stik og mindst 2 af de tre øverste hjerterhonnører.",
+   "en": {
+    "why": "14 HCP and the shape 0-8-1-4: 4♣. The call shows: Namyats: a strong 4♥ opening, 7+ hearts, 8–9 tricks and at least 2 of the top three heart honours."
+   }
+  },
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [],
+    "H": [
+     12,
+     11,
+     10,
+     9,
+     8,
+     6,
+     2
+    ],
+    "D": [
+     9,
+     8
+    ],
+    "C": [
+     13,
+     12,
+     4,
+     3
+    ]
+   },
+   "hp": 8,
+   "sp": 14,
+   "correct": "4♥",
+   "why": "8 hp og fordelingen 0-7-2-4: 4♥. Meldingen viser: Spærreåbning: 7+ hjerter og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "8 HCP and the shape 0-7-2-4: 4♥. The call shows: Preemptive opening: 7+ hearts and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [
+     7,
+     5
+    ],
+    "H": [
+     13,
+     11,
+     10,
+     9,
+     8,
+     7,
+     5,
+     4,
+     2
+    ],
+    "D": [
+     3
+    ],
+    "C": [
+     2
+    ]
+   },
+   "hp": 4,
+   "sp": 11,
+   "correct": "4♥",
+   "why": "4 hp og fordelingen 2-9-1-1: 4♥. Meldingen viser: Spærreåbning: 7+ hjerter og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "4 HCP and the shape 2-9-1-1: 4♥. The call shows: Preemptive opening: 7+ hearts and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [
+     11,
+     10
+    ],
+    "H": [
+     14,
+     11,
+     10,
+     7,
+     6,
+     5,
+     4
+    ],
+    "D": [
+     12,
+     11,
+     4,
+     2
+    ],
+    "C": []
+   },
+   "hp": 9,
+   "sp": 15,
+   "correct": "4♥",
+   "why": "9 hp og fordelingen 2-7-4-0: 4♥. Meldingen viser: Spærreåbning: 7+ hjerter og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "9 HCP and the shape 2-7-4-0: 4♥. The call shows: Preemptive opening: 7+ hearts and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     11,
+     9,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     12,
+     11,
+     8,
+     2
+    ],
+    "C": []
+   },
+   "hp": 8,
+   "sp": 18,
+   "correct": "4♥",
+   "why": "8 hp og fordelingen 0-9-4-0: 4♥. Meldingen viser: Spærreåbning: 7+ hjerter og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "8 HCP and the shape 0-9-4-0: 4♥. The call shows: Preemptive opening: 7+ hearts and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     12,
+     11,
+     10,
+     9,
+     7,
+     5,
+     4,
+     3
+    ],
+    "D": [
+     4,
+     2
+    ],
+    "C": [
+     10,
+     4
+    ]
+   },
+   "hp": 7,
+   "sp": 14,
+   "correct": "4♥",
+   "why": "7 hp og fordelingen 0-9-2-2: 4♥. Meldingen viser: Spærreåbning: 7+ hjerter og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "7 HCP and the shape 0-9-2-2: 4♥. The call shows: Preemptive opening: 7+ hearts and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     10,
+     9,
+     8,
+     6,
+     5,
+     2
+    ],
+    "D": [],
+    "C": [
+     14,
+     12,
+     8,
+     7,
+     6,
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 20,
+   "correct": "4♥",
+   "why": "10 hp og fordelingen 0-7-0-6: 4♥. Meldingen viser: Spærreåbning: 7+ hjerter og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "10 HCP and the shape 0-7-0-6: 4♥. The call shows: Preemptive opening: 7+ hearts and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [],
+    "H": [
+     13,
+     12,
+     11,
+     8,
+     7,
+     6,
+     5,
+     4,
+     2
+    ],
+    "D": [
+     7
+    ],
+    "C": [
+     11,
+     7,
+     6
+    ]
+   },
+   "hp": 7,
+   "sp": 15,
+   "correct": "4♥",
+   "why": "7 hp og fordelingen 0-9-1-3: 4♥. Meldingen viser: Spærreåbning: 7+ hjerter og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "7 HCP and the shape 0-9-1-3: 4♥. The call shows: Preemptive opening: 7+ hearts and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [
+     4,
+     3
+    ],
+    "H": [
+     13,
+     12,
+     10,
+     8,
+     7,
+     5,
+     3
+    ],
+    "D": [
+     7,
+     5,
+     3
+    ],
+    "C": [
+     6
+    ]
+   },
+   "hp": 5,
+   "sp": 9,
+   "correct": "4♥",
+   "why": "5 hp og fordelingen 2-7-3-1: 4♥. Meldingen viser: Spærreåbning: 7+ hjerter og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "5 HCP and the shape 2-7-3-1: 4♥. The call shows: Preemptive opening: 7+ hearts and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [
+     8
+    ],
+    "H": [
+     14,
+     10,
+     9,
+     7,
+     5,
+     4,
+     3
+    ],
+    "D": [
+     4
+    ],
+    "C": [
+     12,
+     5,
+     4,
+     3
+    ]
+   },
+   "hp": 6,
+   "sp": 12,
+   "correct": "4♥",
+   "why": "6 hp og fordelingen 1-7-1-4: 4♥. Meldingen viser: Spærreåbning: 7+ hjerter og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "6 HCP and the shape 1-7-1-4: 4♥. The call shows: Preemptive opening: 7+ hearts and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [],
+    "H": [
+     12,
+     11,
+     10,
+     8,
+     7,
+     6,
+     5,
+     2
+    ],
+    "D": [
+     13,
+     7,
+     3,
+     2
+    ],
+    "C": [
+     8
+    ]
+   },
+   "hp": 6,
+   "sp": 14,
+   "correct": "4♥",
+   "why": "6 hp og fordelingen 0-8-4-1: 4♥. Meldingen viser: Spærreåbning: 7+ hjerter og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "6 HCP and the shape 0-8-4-1: 4♥. The call shows: Preemptive opening: 7+ hearts and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [
+     12,
+     3,
+     2
+    ],
+    "H": [
+     14,
+     10,
+     9,
+     8,
+     7,
+     6,
+     4,
+     2
+    ],
+    "D": [
+     2
+    ],
+    "C": [
+     13
+    ]
+   },
+   "hp": 9,
+   "sp": 15,
+   "correct": "4♥",
+   "why": "9 hp og fordelingen 3-8-1-1: 4♥. Meldingen viser: Spærreåbning: 7+ hjerter og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "9 HCP and the shape 3-8-1-1: 4♥. The call shows: Preemptive opening: 7+ hearts and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "aabning_hj",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     9,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     12,
+     11,
+     4,
+     3,
+     2
+    ],
+    "C": []
+   },
+   "hp": 7,
+   "sp": 17,
+   "correct": "4♥",
+   "why": "7 hp og fordelingen 0-8-5-0: 4♥. Meldingen viser: Spærreåbning: 7+ hjerter og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "7 HCP and the shape 0-8-5-0: 4♥. The call shows: Preemptive opening: 7+ hearts and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     8,
+     6,
+     4,
+     2
+    ],
+    "H": [],
+    "D": [],
+    "C": [
+     11,
+     7,
+     5,
+     3
+    ]
+   },
+   "hp": 11,
+   "sp": 21,
+   "correct": "4♦",
+   "why": "11 hp og fordelingen 9-0-0-4: 4♦. Meldingen viser: Namyats: stærk 4♠-åbning, 7+ spar, 8–9 stik og mindst 2 af de tre øverste sparhonnører.",
+   "en": {
+    "why": "11 HCP and the shape 9-0-0-4: 4♦. The call shows: Namyats: a strong 4♠ opening, 7+ spades, 8–9 tricks and at least 2 of the top three spade honours."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     10,
+     9,
+     4,
+     3
+    ],
+    "H": [
+     14,
+     5
+    ],
+    "D": [
+     13,
+     7,
+     2
+    ],
+    "C": [
+     7
+    ]
+   },
+   "hp": 14,
+   "sp": 18,
+   "correct": "4♦",
+   "why": "14 hp og fordelingen 7-2-3-1: 4♦. Meldingen viser: Namyats: stærk 4♠-åbning, 7+ spar, 8–9 stik og mindst 2 af de tre øverste sparhonnører.",
+   "en": {
+    "why": "14 HCP and the shape 7-2-3-1: 4♦. The call shows: Namyats: a strong 4♠ opening, 7+ spades, 8–9 tricks and at least 2 of the top three spade honours."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     9,
+     7,
+     6,
+     5,
+     3,
+     2
+    ],
+    "H": [
+     3
+    ],
+    "D": [
+     13,
+     5
+    ],
+    "C": [
+     9
+    ]
+   },
+   "hp": 12,
+   "sp": 19,
+   "correct": "4♦",
+   "why": "12 hp og fordelingen 9-1-2-1: 4♦. Meldingen viser: Namyats: stærk 4♠-åbning, 7+ spar, 8–9 stik og mindst 2 af de tre øverste sparhonnører.",
+   "en": {
+    "why": "12 HCP and the shape 9-1-2-1: 4♦. The call shows: Namyats: a strong 4♠ opening, 7+ spades, 8–9 tricks and at least 2 of the top three spade honours."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     13,
+     12,
+     10,
+     7,
+     5,
+     4,
+     3
+    ],
+    "H": [],
+    "D": [
+     6,
+     3
+    ],
+    "C": [
+     14,
+     12,
+     10,
+     4
+    ]
+   },
+   "hp": 11,
+   "sp": 17,
+   "correct": "4♦",
+   "why": "11 hp og fordelingen 7-0-2-4: 4♦. Meldingen viser: Namyats: stærk 4♠-åbning, 7+ spar, 8–9 stik og mindst 2 af de tre øverste sparhonnører.",
+   "en": {
+    "why": "11 HCP and the shape 7-0-2-4: 4♦. The call shows: Namyats: a strong 4♠ opening, 7+ spades, 8–9 tricks and at least 2 of the top three spade honours."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     10,
+     9,
+     8,
+     2
+    ],
+    "H": [
+     10,
+     5
+    ],
+    "D": [
+     2
+    ],
+    "C": [
+     13,
+     11,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 17,
+   "correct": "4♦",
+   "why": "13 hp og fordelingen 7-2-1-3: 4♦. Meldingen viser: Namyats: stærk 4♠-åbning, 7+ spar, 8–9 stik og mindst 2 af de tre øverste sparhonnører.",
+   "en": {
+    "why": "13 HCP and the shape 7-2-1-3: 4♦. The call shows: Namyats: a strong 4♠ opening, 7+ spades, 8–9 tricks and at least 2 of the top three spade honours."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     13,
+     12,
+     10,
+     9,
+     5,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     14,
+     4
+    ],
+    "D": [
+     13,
+     12,
+     5
+    ],
+    "C": []
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "4♦",
+   "why": "14 hp og fordelingen 8-2-3-0: 4♦. Meldingen viser: Namyats: stærk 4♠-åbning, 7+ spar, 8–9 stik og mindst 2 af de tre øverste sparhonnører.",
+   "en": {
+    "why": "14 HCP and the shape 8-2-3-0: 4♦. The call shows: Namyats: a strong 4♠ opening, 7+ spades, 8–9 tricks and at least 2 of the top three spade honours."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     10,
+     5,
+     4,
+     3
+    ],
+    "H": [
+     10
+    ],
+    "D": [
+     14,
+     8
+    ],
+    "C": [
+     12,
+     8,
+     6
+    ]
+   },
+   "hp": 15,
+   "sp": 19,
+   "correct": "4♦",
+   "why": "15 hp og fordelingen 7-1-2-3: 4♦. Meldingen viser: Namyats: stærk 4♠-åbning, 7+ spar, 8–9 stik og mindst 2 af de tre øverste sparhonnører.",
+   "en": {
+    "why": "15 HCP and the shape 7-1-2-3: 4♦. The call shows: Namyats: a strong 4♠ opening, 7+ spades, 8–9 tricks and at least 2 of the top three spade honours."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     10,
+     9,
+     7,
+     6,
+     5,
+     4
+    ],
+    "H": [
+     14,
+     11,
+     7,
+     2
+    ],
+    "D": [],
+    "C": []
+   },
+   "hp": 13,
+   "sp": 23,
+   "correct": "4♦",
+   "why": "13 hp og fordelingen 9-4-0-0: 4♦. Meldingen viser: Namyats: stærk 4♠-åbning, 7+ spar, 8–9 stik og mindst 2 af de tre øverste sparhonnører.",
+   "en": {
+    "why": "13 HCP and the shape 9-4-0-0: 4♦. The call shows: Namyats: a strong 4♠ opening, 7+ spades, 8–9 tricks and at least 2 of the top three spade honours."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     8,
+     6,
+     5,
+     4
+    ],
+    "H": [
+     12,
+     4
+    ],
+    "D": [
+     10,
+     2
+    ],
+    "C": [
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 17,
+   "correct": "4♦",
+   "why": "12 hp og fordelingen 8-2-2-1: 4♦. Meldingen viser: Namyats: stærk 4♠-åbning, 7+ spar, 8–9 stik og mindst 2 af de tre øverste sparhonnører.",
+   "en": {
+    "why": "12 HCP and the shape 8-2-2-1: 4♦. The call shows: Namyats: a strong 4♠ opening, 7+ spades, 8–9 tricks and at least 2 of the top three spade honours."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     10,
+     8,
+     6,
+     5,
+     3
+    ],
+    "H": [
+     4
+    ],
+    "D": [],
+    "C": [
+     14,
+     5,
+     3,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 20,
+   "correct": "4♦",
+   "why": "12 hp og fordelingen 8-1-0-4: 4♦. Meldingen viser: Namyats: stærk 4♠-åbning, 7+ spar, 8–9 stik og mindst 2 af de tre øverste sparhonnører.",
+   "en": {
+    "why": "12 HCP and the shape 8-1-0-4: 4♦. The call shows: Namyats: a strong 4♠ opening, 7+ spades, 8–9 tricks and at least 2 of the top three spade honours."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     10,
+     9,
+     4,
+     2
+    ],
+    "H": [
+     6
+    ],
+    "D": [
+     13,
+     5
+    ],
+    "C": [
+     13,
+     11,
+     6
+    ]
+   },
+   "hp": 14,
+   "sp": 18,
+   "correct": "4♦",
+   "why": "14 hp og fordelingen 7-1-2-3: 4♦. Meldingen viser: Namyats: stærk 4♠-åbning, 7+ spar, 8–9 stik og mindst 2 af de tre øverste sparhonnører.",
+   "en": {
+    "why": "14 HCP and the shape 7-1-2-3: 4♦. The call shows: Namyats: a strong 4♠ opening, 7+ spades, 8–9 tricks and at least 2 of the top three spade honours."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     10,
+     6,
+     5,
+     2
+    ],
+    "H": [],
+    "D": [
+     2
+    ],
+    "C": [
+     14,
+     9,
+     7,
+     6,
+     5
+    ]
+   },
+   "hp": 11,
+   "sp": 19,
+   "correct": "4♦",
+   "why": "11 hp og fordelingen 7-0-1-5: 4♦. Meldingen viser: Namyats: stærk 4♠-åbning, 7+ spar, 8–9 stik og mindst 2 af de tre øverste sparhonnører.",
+   "en": {
+    "why": "11 HCP and the shape 7-0-1-5: 4♦. The call shows: Namyats: a strong 4♠ opening, 7+ spades, 8–9 tricks and at least 2 of the top three spade honours."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     13,
+     12,
+     10,
+     8,
+     7,
+     6,
+     5,
+     3
+    ],
+    "H": [],
+    "D": [
+     14,
+     10,
+     4
+    ],
+    "C": [
+     9,
+     8
+    ]
+   },
+   "hp": 9,
+   "sp": 15,
+   "correct": "4♠",
+   "why": "9 hp og fordelingen 8-0-3-2: 4♠. Meldingen viser: Spærreåbning: 7+ spar og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "9 HCP and the shape 8-0-3-2: 4♠. The call shows: Preemptive opening: 7+ spades and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     12,
+     9,
+     6,
+     5,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     10
+    ],
+    "D": [],
+    "C": [
+     14,
+     11,
+     7,
+     4,
+     2
+    ]
+   },
+   "hp": 7,
+   "sp": 15,
+   "correct": "4♠",
+   "why": "7 hp og fordelingen 7-1-0-5: 4♠. Meldingen viser: Spærreåbning: 7+ spar og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "7 HCP and the shape 7-1-0-5: 4♠. The call shows: Preemptive opening: 7+ spades and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     14,
+     11,
+     10,
+     9,
+     8,
+     6,
+     3
+    ],
+    "H": [
+     8,
+     6,
+     3
+    ],
+    "D": [
+     11
+    ],
+    "C": [
+     14,
+     7
+    ]
+   },
+   "hp": 10,
+   "sp": 14,
+   "correct": "4♠",
+   "why": "10 hp og fordelingen 7-3-1-2: 4♠. Meldingen viser: Spærreåbning: 7+ spar og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "10 HCP and the shape 7-3-1-2: 4♠. The call shows: Preemptive opening: 7+ spades and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     13,
+     11,
+     9,
+     7,
+     6,
+     4,
+     2
+    ],
+    "H": [
+     11,
+     7,
+     3,
+     2
+    ],
+    "D": [
+     2
+    ],
+    "C": [
+     14
+    ]
+   },
+   "hp": 9,
+   "sp": 15,
+   "correct": "4♠",
+   "why": "9 hp og fordelingen 7-4-1-1: 4♠. Meldingen viser: Spærreåbning: 7+ spar og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "9 HCP and the shape 7-4-1-1: 4♠. The call shows: Preemptive opening: 7+ spades and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     14,
+     11,
+     10,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3
+    ],
+    "H": [
+     9
+    ],
+    "D": [],
+    "C": [
+     12,
+     10,
+     9
+    ]
+   },
+   "hp": 7,
+   "sp": 15,
+   "correct": "4♠",
+   "why": "7 hp og fordelingen 9-1-0-3: 4♠. Meldingen viser: Spærreåbning: 7+ spar og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "7 HCP and the shape 9-1-0-3: 4♠. The call shows: Preemptive opening: 7+ spades and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10,
+     9,
+     7,
+     6,
+     3,
+     2
+    ],
+    "H": [
+     8
+    ],
+    "D": [
+     9,
+     7
+    ],
+    "C": [
+     6,
+     3
+    ]
+   },
+   "hp": 6,
+   "sp": 11,
+   "correct": "4♠",
+   "why": "6 hp og fordelingen 8-1-2-2: 4♠. Meldingen viser: Spærreåbning: 7+ spar og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "6 HCP and the shape 8-1-2-2: 4♠. The call shows: Preemptive opening: 7+ spades and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     14,
+     10,
+     9,
+     8,
+     7,
+     6,
+     2
+    ],
+    "H": [],
+    "D": [
+     12,
+     7,
+     6,
+     5,
+     4,
+     2
+    ],
+    "C": []
+   },
+   "hp": 6,
+   "sp": 16,
+   "correct": "4♠",
+   "why": "6 hp og fordelingen 7-0-6-0: 4♠. Meldingen viser: Spærreåbning: 7+ spar og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "6 HCP and the shape 7-0-6-0: 4♠. The call shows: Preemptive opening: 7+ spades and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     13,
+     11,
+     7,
+     6,
+     5,
+     4,
+     3
+    ],
+    "H": [
+     10
+    ],
+    "D": [
+     9,
+     2
+    ],
+    "C": [
+     9,
+     8,
+     6
+    ]
+   },
+   "hp": 4,
+   "sp": 8,
+   "correct": "4♠",
+   "why": "4 hp og fordelingen 7-1-2-3: 4♠. Meldingen viser: Spærreåbning: 7+ spar og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "4 HCP and the shape 7-1-2-3: 4♠. The call shows: Preemptive opening: 7+ spades and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     13,
+     11,
+     10,
+     7,
+     6,
+     5,
+     2
+    ],
+    "H": [
+     9
+    ],
+    "D": [
+     12,
+     10,
+     5,
+     2
+    ],
+    "C": [
+     4
+    ]
+   },
+   "hp": 6,
+   "sp": 12,
+   "correct": "4♠",
+   "why": "6 hp og fordelingen 7-1-4-1: 4♠. Meldingen viser: Spærreåbning: 7+ spar og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "6 HCP and the shape 7-1-4-1: 4♠. The call shows: Preemptive opening: 7+ spades and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     8,
+     7,
+     6,
+     5,
+     3,
+     2
+    ],
+    "H": [],
+    "D": [
+     6,
+     5,
+     3,
+     2
+    ],
+    "C": []
+   },
+   "hp": 9,
+   "sp": 19,
+   "correct": "4♠",
+   "why": "9 hp og fordelingen 9-0-4-0: 4♠. Meldingen viser: Spærreåbning: 7+ spar og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "9 HCP and the shape 9-0-4-0: 4♠. The call shows: Preemptive opening: 7+ spades and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     10,
+     7,
+     6,
+     5
+    ],
+    "H": [
+     12,
+     9
+    ],
+    "D": [
+     8,
+     4
+    ],
+    "C": [
+     5,
+     2
+    ]
+   },
+   "hp": 9,
+   "sp": 12,
+   "correct": "4♠",
+   "why": "9 hp og fordelingen 7-2-2-2: 4♠. Meldingen viser: Spærreåbning: 7+ spar og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "9 HCP and the shape 7-2-2-2: 4♠. The call shows: Preemptive opening: 7+ spades and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "aabning_sp",
+   "hand": {
+    "S": [
+     12,
+     11,
+     10,
+     9,
+     8,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     7
+    ],
+    "D": [
+     12
+    ],
+    "C": [
+     9,
+     8,
+     7
+    ]
+   },
+   "hp": 5,
+   "sp": 11,
+   "correct": "4♠",
+   "why": "5 hp og fordelingen 8-1-1-3: 4♠. Meldingen viser: Spærreåbning: 7+ spar og 7–8 stik, svagere end Namyats.",
+   "en": {
+    "why": "5 HCP and the shape 8-1-1-3: 4♠. The call shows: Preemptive opening: 7+ spades and 7–8 tricks, weaker than Namyats."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     10,
+     7,
+     4,
+     3
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     11,
+     8,
+     6,
+     5
+    ],
+    "C": [
+     3
+    ]
+   },
+   "hp": 14,
+   "sp": 22,
+   "correct": "4♦",
+   "why": "14 hp og fordelingen 0-5-7-1: 4♦. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "14 HCP and the shape 0-5-7-1: 4♦. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [],
+    "H": [],
+    "D": [
+     14,
+     13,
+     12,
+     5
+    ],
+    "C": [
+     14,
+     11,
+     10,
+     9,
+     6,
+     5,
+     4,
+     3,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 24,
+   "correct": "4♦",
+   "why": "14 hp og fordelingen 0-0-4-9: 4♦. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "14 HCP and the shape 0-0-4-9: 4♦. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [
+     11,
+     9
+    ],
+    "H": [
+     12,
+     5,
+     4,
+     3
+    ],
+    "D": [
+     14,
+     13,
+     8,
+     3
+    ],
+    "C": [
+     13,
+     11,
+     10
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "4♦",
+   "why": "14 hp og fordelingen 2-4-4-3: 4♦. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "14 HCP and the shape 2-4-4-3: 4♦. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [
+     7,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     7,
+     4,
+     3
+    ],
+    "D": [
+     14,
+     9,
+     5
+    ],
+    "C": []
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "4♦",
+   "why": "14 hp og fordelingen 2-8-3-0: 4♦. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "14 HCP and the shape 2-8-3-0: 4♦. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [],
+    "H": [
+     14
+    ],
+    "D": [
+     13,
+     9,
+     8
+    ],
+    "C": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     7,
+     6,
+     5
+    ]
+   },
+   "hp": 17,
+   "sp": 25,
+   "correct": "4♦",
+   "why": "17 hp og fordelingen 0-1-3-9: 4♦. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "17 HCP and the shape 0-1-3-9: 4♦. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     9,
+     8
+    ],
+    "H": [
+     11,
+     4
+    ],
+    "D": [
+     13,
+     12,
+     5,
+     2
+    ],
+    "C": [
+     14,
+     7
+    ]
+   },
+   "hp": 19,
+   "sp": 21,
+   "correct": "4♦",
+   "why": "19 hp og fordelingen 5-2-4-2: 4♦. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "19 HCP and the shape 5-2-4-2: 4♦. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [
+     11
+    ],
+    "H": [
+     14,
+     9,
+     7
+    ],
+    "D": [
+     13,
+     12,
+     6,
+     3
+    ],
+    "C": [
+     14,
+     12,
+     10,
+     8,
+     2
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "4♦",
+   "why": "16 hp og fordelingen 1-3-4-5: 4♦. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "16 HCP and the shape 1-3-4-5: 4♦. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [
+     13,
+     12,
+     10
+    ],
+    "H": [],
+    "D": [
+     14,
+     13,
+     12,
+     7
+    ],
+    "C": [
+     13,
+     11,
+     6,
+     5,
+     4,
+     2
+    ]
+   },
+   "hp": 18,
+   "sp": 23,
+   "correct": "4♦",
+   "why": "18 hp og fordelingen 3-0-4-6: 4♦. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "18 HCP and the shape 3-0-4-6: 4♦. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [],
+    "H": [
+     13
+    ],
+    "D": [
+     14,
+     12,
+     10,
+     8,
+     7,
+     5,
+     4,
+     3
+    ],
+    "C": [
+     14,
+     13,
+     11,
+     10
+    ]
+   },
+   "hp": 17,
+   "sp": 25,
+   "correct": "4♦",
+   "why": "17 hp og fordelingen 0-1-8-4: 4♦. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "17 HCP and the shape 0-1-8-4: 4♦. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     3,
+     2
+    ],
+    "D": [
+     13,
+     12,
+     6,
+     4
+    ],
+    "C": []
+   },
+   "hp": 15,
+   "sp": 25,
+   "correct": "4♦",
+   "why": "15 hp og fordelingen 0-9-4-0: 4♦. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "15 HCP and the shape 0-9-4-0: 4♦. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [
+     14,
+     11,
+     9,
+     8,
+     2
+    ],
+    "H": [
+     14,
+     11,
+     9,
+     7,
+     2
+    ],
+    "D": [],
+    "C": [
+     14,
+     9,
+     3
+    ]
+   },
+   "hp": 14,
+   "sp": 19,
+   "correct": "4♦",
+   "why": "14 hp og fordelingen 5-5-0-3: 4♦. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "14 HCP and the shape 5-5-0-3: 4♦. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [
+     14,
+     10
+    ],
+    "H": [
+     14,
+     12,
+     11,
+     8,
+     7,
+     6,
+     4,
+     3
+    ],
+    "D": [],
+    "C": [
+     14,
+     6,
+     4
+    ]
+   },
+   "hp": 15,
+   "sp": 21,
+   "correct": "4♦",
+   "why": "15 hp og fordelingen 2-8-0-3: 4♦. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "15 HCP and the shape 2-8-0-3: 4♦. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [
+     14,
+     9,
+     6
+    ],
+    "H": [],
+    "D": [
+     12,
+     11,
+     8,
+     6,
+     4
+    ],
+    "C": [
+     12,
+     10,
+     9,
+     5,
+     3
+    ]
+   },
+   "hp": 9,
+   "sp": 14,
+   "correct": "4♥",
+   "why": "9 hp og fordelingen 3-0-5-5: 4♥. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "9 HCP and the shape 3-0-5-5: 4♥. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [],
+    "H": [
+     13,
+     11,
+     10,
+     9,
+     6,
+     4
+    ],
+    "D": [
+     6,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     12,
+     10,
+     6
+    ]
+   },
+   "hp": 13,
+   "sp": 19,
+   "correct": "4♥",
+   "why": "13 hp og fordelingen 0-6-2-5: 4♥. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "13 HCP and the shape 0-6-2-5: 4♥. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [
+     14,
+     10,
+     6
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     10,
+     8,
+     5,
+     4,
+     2
+    ],
+    "D": [
+     4
+    ],
+    "C": [
+     8
+    ]
+   },
+   "hp": 12,
+   "sp": 18,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 3-8-1-1: 4♥. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "12 HCP and the shape 3-8-1-1: 4♥. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     12,
+     10,
+     9,
+     7,
+     4
+    ],
+    "D": [
+     11,
+     10,
+     5,
+     4,
+     2
+    ],
+    "C": [
+     3
+    ]
+   },
+   "hp": 10,
+   "sp": 18,
+   "correct": "4♥",
+   "why": "10 hp og fordelingen 0-7-5-1: 4♥. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "10 HCP and the shape 0-7-5-1: 4♥. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [
+     7,
+     5
+    ],
+    "H": [
+     3
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     4
+    ],
+    "C": [
+     9
+    ]
+   },
+   "hp": 10,
+   "sp": 17,
+   "correct": "4♥",
+   "why": "10 hp og fordelingen 2-1-9-1: 4♥. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "10 HCP and the shape 2-1-9-1: 4♥. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [
+     14,
+     9,
+     8,
+     4,
+     2
+    ],
+    "H": [
+     2
+    ],
+    "D": [],
+    "C": [
+     13,
+     10,
+     9,
+     7,
+     6,
+     4,
+     3
+    ]
+   },
+   "hp": 7,
+   "sp": 15,
+   "correct": "4♥",
+   "why": "7 hp og fordelingen 5-1-0-7: 4♥. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "7 HCP and the shape 5-1-0-7: 4♥. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [
+     14,
+     10,
+     9,
+     2
+    ],
+    "H": [
+     8,
+     2
+    ],
+    "D": [
+     13,
+     8,
+     6
+    ],
+    "C": [
+     13,
+     11,
+     10,
+     8
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "4♥",
+   "why": "11 hp og fordelingen 4-2-3-4: 4♥. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "11 HCP and the shape 4-2-3-4: 4♥. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [
+     13,
+     10,
+     8,
+     5,
+     4
+    ],
+    "H": [
+     13,
+     10,
+     5
+    ],
+    "D": [],
+    "C": [
+     14,
+     11,
+     7,
+     6,
+     2
+    ]
+   },
+   "hp": 11,
+   "sp": 16,
+   "correct": "4♥",
+   "why": "11 hp og fordelingen 5-3-0-5: 4♥. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "11 HCP and the shape 5-3-0-5: 4♥. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [
+     4
+    ],
+    "H": [
+     14,
+     12,
+     10,
+     9,
+     8,
+     6,
+     5,
+     3
+    ],
+    "D": [
+     10,
+     9,
+     3,
+     2
+    ],
+    "C": []
+   },
+   "hp": 6,
+   "sp": 14,
+   "correct": "4♥",
+   "why": "6 hp og fordelingen 1-8-4-0: 4♥. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "6 HCP and the shape 1-8-4-0: 4♥. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [
+     13,
+     10,
+     6,
+     3
+    ],
+    "H": [],
+    "D": [
+     14,
+     10,
+     9,
+     7,
+     6,
+     4,
+     3,
+     2
+    ],
+    "C": [
+     13
+    ]
+   },
+   "hp": 10,
+   "sp": 18,
+   "correct": "4♥",
+   "why": "10 hp og fordelingen 4-0-8-1: 4♥. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "10 HCP and the shape 4-0-8-1: 4♥. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [
+     14,
+     10,
+     5,
+     4
+    ],
+    "H": [],
+    "D": [],
+    "C": [
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     5,
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 20,
+   "correct": "4♥",
+   "why": "10 hp og fordelingen 4-0-0-9: 4♥. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "10 HCP and the shape 4-0-0-9: 4♥. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_4kl",
+   "hand": {
+    "S": [
+     12,
+     10,
+     8,
+     6,
+     4
+    ],
+    "H": [
+     6,
+     2
+    ],
+    "D": [
+     7,
+     6
+    ],
+    "C": [
+     12,
+     9,
+     8,
+     5
+    ]
+   },
+   "hp": 4,
+   "sp": 6,
+   "correct": "4♥",
+   "why": "4 hp og fordelingen 5-2-2-4: 4♥. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "4 HCP and the shape 5-2-2-4: 4♥. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [
+     14,
+     12,
+     8
+    ],
+    "H": [
+     6,
+     4
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     8,
+     5,
+     4
+    ],
+    "C": []
+   },
+   "hp": 16,
+   "sp": 22,
+   "correct": "4♥",
+   "why": "16 hp og fordelingen 3-2-8-0: 4♥. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "16 HCP and the shape 3-2-8-0: 4♥. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [
+     14,
+     11,
+     9,
+     7,
+     5
+    ],
+    "H": [],
+    "D": [
+     13
+    ],
+    "C": [
+     14,
+     13,
+     12,
+     8,
+     5,
+     4,
+     3
+    ]
+   },
+   "hp": 17,
+   "sp": 25,
+   "correct": "4♥",
+   "why": "17 hp og fordelingen 5-0-1-7: 4♥. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "17 HCP and the shape 5-0-1-7: 4♥. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [],
+    "H": [
+     14
+    ],
+    "D": [
+     14,
+     11,
+     10,
+     8,
+     6,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     6
+    ]
+   },
+   "hp": 19,
+   "sp": 27,
+   "correct": "4♥",
+   "why": "19 hp og fordelingen 0-1-6-6: 4♥. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "19 HCP and the shape 0-1-6-6: 4♥. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [
+     8,
+     2
+    ],
+    "H": [
+     12,
+     11,
+     8,
+     4,
+     3
+    ],
+    "D": [
+     13,
+     11
+    ],
+    "C": [
+     14,
+     13,
+     6,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 16,
+   "correct": "4♥",
+   "why": "14 hp og fordelingen 2-5-2-4: 4♥. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "14 HCP and the shape 2-5-2-4: 4♥. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     10,
+     9,
+     7,
+     6,
+     5,
+     3
+    ],
+    "H": [],
+    "D": [
+     12,
+     2
+    ],
+    "C": [
+     14,
+     4
+    ]
+   },
+   "hp": 15,
+   "sp": 22,
+   "correct": "4♥",
+   "why": "15 hp og fordelingen 9-0-2-2: 4♥. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "15 HCP and the shape 9-0-2-2: 4♥. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [],
+    "H": [
+     13,
+     7,
+     3
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     11,
+     8,
+     7,
+     6,
+     4,
+     3
+    ],
+    "C": [
+     11
+    ]
+   },
+   "hp": 14,
+   "sp": 22,
+   "correct": "4♥",
+   "why": "14 hp og fordelingen 0-3-9-1: 4♥. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "14 HCP and the shape 0-3-9-1: 4♥. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [
+     12
+    ],
+    "H": [
+     14,
+     7
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     6,
+     4,
+     3
+    ],
+    "C": [
+     13
+    ]
+   },
+   "hp": 19,
+   "sp": 26,
+   "correct": "4♥",
+   "why": "19 hp og fordelingen 1-2-9-1: 4♥. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "19 HCP and the shape 1-2-9-1: 4♥. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     10,
+     6,
+     4,
+     2
+    ],
+    "H": [
+     13,
+     2
+    ],
+    "D": [
+     14,
+     7
+    ],
+    "C": [
+     9,
+     8
+    ]
+   },
+   "hp": 15,
+   "sp": 18,
+   "correct": "4♥",
+   "why": "15 hp og fordelingen 7-2-2-2: 4♥. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "15 HCP and the shape 7-2-2-2: 4♥. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [
+     13,
+     12,
+     10,
+     6,
+     2
+    ],
+    "H": [
+     14,
+     9,
+     5,
+     3
+    ],
+    "D": [],
+    "C": [
+     14,
+     12,
+     8,
+     6
+    ]
+   },
+   "hp": 15,
+   "sp": 20,
+   "correct": "4♥",
+   "why": "15 hp og fordelingen 5-4-0-4: 4♥. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "15 HCP and the shape 5-4-0-4: 4♥. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [
+     14,
+     11,
+     9,
+     8
+    ],
+    "H": [
+     13,
+     12,
+     7,
+     3
+    ],
+    "D": [
+     13,
+     10
+    ],
+    "C": [
+     12,
+     6,
+     3
+    ]
+   },
+   "hp": 15,
+   "sp": 16,
+   "correct": "4♥",
+   "why": "15 hp og fordelingen 4-4-2-3: 4♥. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "15 HCP and the shape 4-4-2-3: 4♥. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [
+     13,
+     12,
+     10,
+     7,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     11
+    ],
+    "D": [
+     14,
+     5
+    ],
+    "C": [
+     14,
+     12,
+     4
+    ]
+   },
+   "hp": 16,
+   "sp": 20,
+   "correct": "4♥",
+   "why": "16 hp og fordelingen 7-1-2-3: 4♥. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "16 HCP and the shape 7-1-2-3: 4♥. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [
+     12,
+     9,
+     5,
+     4
+    ],
+    "H": [
+     14,
+     12,
+     11,
+     10,
+     6
+    ],
+    "D": [
+     12,
+     11
+    ],
+    "C": [
+     13,
+     5
+    ]
+   },
+   "hp": 15,
+   "sp": 17,
+   "correct": "4♥",
+   "why": "15 hp og fordelingen 4-5-2-2: 4♥. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd.",
+   "en": {
+    "why": "15 HCP and the shape 4-5-2-2: 4♥. The call shows: Relay: slam interest; opener describes the hand."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     9,
+     8,
+     5,
+     4,
+     3
+    ],
+    "H": [],
+    "D": [
+     11,
+     8
+    ],
+    "C": [
+     9,
+     5,
+     4
+    ]
+   },
+   "hp": 10,
+   "sp": 16,
+   "correct": "4♠",
+   "why": "10 hp og fordelingen 8-0-2-3: 4♠. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "10 HCP and the shape 8-0-2-3: 4♠. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [
+     14,
+     11,
+     9,
+     6,
+     4,
+     3
+    ],
+    "H": [
+     14,
+     9
+    ],
+    "D": [
+     10,
+     6,
+     4,
+     2
+    ],
+    "C": [
+     8
+    ]
+   },
+   "hp": 9,
+   "sp": 13,
+   "correct": "4♠",
+   "why": "9 hp og fordelingen 6-2-4-1: 4♠. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "9 HCP and the shape 6-2-4-1: 4♠. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [
+     14,
+     10,
+     9,
+     8,
+     6,
+     3,
+     2
+    ],
+    "H": [
+     14,
+     6,
+     5
+    ],
+    "D": [
+     12,
+     9,
+     4
+    ],
+    "C": []
+   },
+   "hp": 10,
+   "sp": 15,
+   "correct": "4♠",
+   "why": "10 hp og fordelingen 7-3-3-0: 4♠. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "10 HCP and the shape 7-3-3-0: 4♠. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [
+     12,
+     4,
+     2
+    ],
+    "H": [
+     3
+    ],
+    "D": [
+     12,
+     9,
+     7,
+     5
+    ],
+    "C": [
+     12,
+     11,
+     10,
+     6,
+     2
+    ]
+   },
+   "hp": 7,
+   "sp": 10,
+   "correct": "4♠",
+   "why": "7 hp og fordelingen 3-1-4-5: 4♠. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "7 HCP and the shape 3-1-4-5: 4♠. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [
+     11,
+     10,
+     9
+    ],
+    "H": [],
+    "D": [
+     14,
+     12,
+     5,
+     4,
+     3,
+     2
+    ],
+    "C": [
+     14,
+     11,
+     8,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 17,
+   "correct": "4♠",
+   "why": "12 hp og fordelingen 3-0-6-4: 4♠. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "12 HCP and the shape 3-0-6-4: 4♠. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     7,
+     6,
+     3
+    ],
+    "D": [
+     14,
+     11,
+     10,
+     7,
+     3
+    ],
+    "C": [
+     12,
+     11,
+     8,
+     4
+    ]
+   },
+   "hp": 12,
+   "sp": 17,
+   "correct": "4♠",
+   "why": "12 hp og fordelingen 0-4-5-4: 4♠. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "12 HCP and the shape 0-4-5-4: 4♠. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [
+     10,
+     9,
+     7,
+     5,
+     2
+    ],
+    "H": [
+     2
+    ],
+    "D": [
+     12,
+     11,
+     10,
+     8,
+     7,
+     6,
+     3
+    ],
+    "C": []
+   },
+   "hp": 3,
+   "sp": 11,
+   "correct": "4♠",
+   "why": "3 hp og fordelingen 5-1-7-0: 4♠. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "3 HCP and the shape 5-1-7-0: 4♠. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [
+     9,
+     7,
+     5,
+     2
+    ],
+    "H": [
+     5
+    ],
+    "D": [
+     14,
+     13,
+     9,
+     7,
+     6,
+     4,
+     3,
+     2
+    ],
+    "C": []
+   },
+   "hp": 7,
+   "sp": 15,
+   "correct": "4♠",
+   "why": "7 hp og fordelingen 4-1-8-0: 4♠. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "7 HCP and the shape 4-1-8-0: 4♠. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [
+     8
+    ],
+    "H": [
+     9
+    ],
+    "D": [
+     14,
+     12,
+     10,
+     8,
+     6,
+     5,
+     4,
+     3
+    ],
+    "C": [
+     11,
+     4,
+     3
+    ]
+   },
+   "hp": 7,
+   "sp": 13,
+   "correct": "4♠",
+   "why": "7 hp og fordelingen 1-1-8-3: 4♠. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "7 HCP and the shape 1-1-8-3: 4♠. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10,
+     7,
+     6,
+     5
+    ],
+    "H": [
+     13,
+     12,
+     11,
+     6,
+     2
+    ],
+    "D": [],
+    "C": [
+     5,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 18,
+   "correct": "4♠",
+   "why": "12 hp og fordelingen 6-5-0-2: 4♠. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "12 HCP and the shape 6-5-0-2: 4♠. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [],
+    "H": [
+     12,
+     9
+    ],
+    "D": [
+     13,
+     11,
+     9,
+     7,
+     6,
+     3
+    ],
+    "C": [
+     14,
+     10,
+     9,
+     7,
+     3
+    ]
+   },
+   "hp": 10,
+   "sp": 16,
+   "correct": "4♠",
+   "why": "10 hp og fordelingen 0-2-6-5: 4♠. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "10 HCP and the shape 0-2-6-5: 4♠. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_4ru",
+   "hand": {
+    "S": [
+     14,
+     11,
+     10,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     9
+    ],
+    "D": [],
+    "C": [
+     12,
+     11,
+     5
+    ]
+   },
+   "hp": 8,
+   "sp": 16,
+   "correct": "4♠",
+   "why": "8 hp og fordelingen 9-1-0-3: 4♠. Meldingen viser: Afslag: ingen sleminteresse; åbner passer.",
+   "en": {
+    "why": "8 HCP and the shape 9-1-0-3: 4♠. The call shows: Sign-off: no slam interest; opener passes."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     14,
+     9,
+     6
+    ],
+    "H": [
+     13,
+     12,
+     11,
+     8,
+     7,
+     5,
+     3
+    ],
+    "D": [
+     14,
+     10,
+     4
+    ],
+    "C": []
+   },
+   "hp": 14,
+   "sp": 19,
+   "correct": "4♠",
+   "why": "14 hp og fordelingen 3-7-3-0: 4♠. Meldingen viser: Cuebid: es eller renonce i spar, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 3-7-3-0: 4♠. The call shows: Cue-bid: the ace or a void in spades, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     12,
+     10,
+     8,
+     6,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     3,
+     2
+    ],
+    "C": [
+     13,
+     12
+    ]
+   },
+   "hp": 14,
+   "sp": 21,
+   "correct": "4♠",
+   "why": "14 hp og fordelingen 0-9-2-2: 4♠. Meldingen viser: Cuebid: es eller renonce i spar, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 0-9-2-2: 4♠. The call shows: Cue-bid: the ace or a void in spades, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     14,
+     11,
+     10,
+     7
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     10,
+     9,
+     8,
+     7,
+     5,
+     3
+    ],
+    "D": [],
+    "C": []
+   },
+   "hp": 13,
+   "sp": 23,
+   "correct": "4♠",
+   "why": "13 hp og fordelingen 4-9-0-0: 4♠. Meldingen viser: Cuebid: es eller renonce i spar, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 4-9-0-0: 4♠. The call shows: Cue-bid: the ace or a void in spades, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     8,
+     7,
+     5,
+     4
+    ],
+    "D": [
+     4,
+     3
+    ],
+    "C": [
+     13,
+     12
+    ]
+   },
+   "hp": 15,
+   "sp": 22,
+   "correct": "4♠",
+   "why": "15 hp og fordelingen 0-9-2-2: 4♠. Meldingen viser: Cuebid: es eller renonce i spar, og maksimum.",
+   "en": {
+    "why": "15 HCP and the shape 0-9-2-2: 4♠. The call shows: Cue-bid: the ace or a void in spades, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     10,
+     9,
+     8,
+     5,
+     2
+    ],
+    "D": [],
+    "C": [
+     13,
+     12,
+     11,
+     7,
+     5,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 23,
+   "correct": "4♠",
+   "why": "13 hp og fordelingen 0-7-0-6: 4♠. Meldingen viser: Cuebid: es eller renonce i spar, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 0-7-0-6: 4♠. The call shows: Cue-bid: the ace or a void in spades, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     12,
+     10,
+     6,
+     5,
+     4,
+     3
+    ],
+    "D": [
+     6
+    ],
+    "C": [
+     13,
+     12,
+     7,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 22,
+   "correct": "4♠",
+   "why": "14 hp og fordelingen 0-8-1-4: 4♠. Meldingen viser: Cuebid: es eller renonce i spar, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 0-8-1-4: 4♠. The call shows: Cue-bid: the ace or a void in spades, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     14,
+     8,
+     3
+    ],
+    "H": [
+     14,
+     13,
+     10,
+     9,
+     6,
+     5,
+     4,
+     3
+    ],
+    "D": [
+     13,
+     2
+    ],
+    "C": []
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "4♠",
+   "why": "14 hp og fordelingen 3-8-2-0: 4♠. Meldingen viser: Cuebid: es eller renonce i spar, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 3-8-2-0: 4♠. The call shows: Cue-bid: the ace or a void in spades, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     14
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     10,
+     8,
+     7,
+     6,
+     5,
+     3
+    ],
+    "D": [
+     12,
+     3
+    ],
+    "C": [
+     8
+    ]
+   },
+   "hp": 14,
+   "sp": 21,
+   "correct": "4♠",
+   "why": "14 hp og fordelingen 1-9-2-1: 4♠. Meldingen viser: Cuebid: es eller renonce i spar, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 1-9-2-1: 4♠. The call shows: Cue-bid: the ace or a void in spades, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     10,
+     7,
+     5,
+     4,
+     3
+    ],
+    "D": [],
+    "C": [
+     14,
+     13,
+     8,
+     7,
+     5,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 24,
+   "correct": "4♠",
+   "why": "14 hp og fordelingen 0-7-0-6: 4♠. Meldingen viser: Cuebid: es eller renonce i spar, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 0-7-0-6: 4♠. The call shows: Cue-bid: the ace or a void in spades, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     5,
+     3,
+     2
+    ],
+    "D": [],
+    "C": [
+     13,
+     10,
+     8,
+     4,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 23,
+   "correct": "4♠",
+   "why": "13 hp og fordelingen 0-8-0-5: 4♠. Meldingen viser: Cuebid: es eller renonce i spar, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 0-8-0-5: 4♠. The call shows: Cue-bid: the ace or a void in spades, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     5
+    ],
+    "H": [
+     14,
+     12,
+     10,
+     9,
+     8,
+     7,
+     5,
+     3
+    ],
+    "D": [],
+    "C": [
+     7
+    ]
+   },
+   "hp": 15,
+   "sp": 23,
+   "correct": "4♠",
+   "why": "15 hp og fordelingen 4-8-0-1: 4♠. Meldingen viser: Cuebid: es eller renonce i spar, og maksimum.",
+   "en": {
+    "why": "15 HCP and the shape 4-8-0-1: 4♠. The call shows: Cue-bid: the ace or a void in spades, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10,
+     8
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     10,
+     8,
+     7,
+     6,
+     3
+    ],
+    "D": [],
+    "C": [
+     9
+    ]
+   },
+   "hp": 14,
+   "sp": 22,
+   "correct": "4♠",
+   "why": "14 hp og fordelingen 4-8-0-1: 4♠. Meldingen viser: Cuebid: es eller renonce i spar, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 4-8-0-1: 4♠. The call shows: Cue-bid: the ace or a void in spades, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     8,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     9,
+     7,
+     4,
+     2
+    ],
+    "D": [],
+    "C": [
+     14,
+     6,
+     3,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 19,
+   "correct": "5♣",
+   "why": "13 hp og fordelingen 2-7-0-4: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 2-7-0-4: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     13
+    ],
+    "H": [
+     14,
+     13,
+     10,
+     7,
+     5,
+     4,
+     3
+    ],
+    "D": [
+     12,
+     11,
+     8,
+     5,
+     2
+    ],
+    "C": []
+   },
+   "hp": 13,
+   "sp": 21,
+   "correct": "5♣",
+   "why": "13 hp og fordelingen 1-7-5-0: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 1-7-5-0: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     6
+    ],
+    "H": [
+     14,
+     13,
+     10,
+     9,
+     8,
+     6,
+     4,
+     2
+    ],
+    "D": [],
+    "C": [
+     14,
+     12,
+     7,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 21,
+   "correct": "5♣",
+   "why": "13 hp og fordelingen 1-8-0-4: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 1-8-0-4: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     12,
+     8,
+     7
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     6,
+     5,
+     4,
+     3
+    ],
+    "D": [
+     12
+    ],
+    "C": []
+   },
+   "hp": 14,
+   "sp": 22,
+   "correct": "5♣",
+   "why": "14 hp og fordelingen 3-9-1-0: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 3-9-1-0: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     13,
+     10
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     5,
+     4,
+     2
+    ],
+    "D": [
+     12,
+     9,
+     7
+    ],
+    "C": []
+   },
+   "hp": 15,
+   "sp": 21,
+   "correct": "5♣",
+   "why": "15 hp og fordelingen 2-8-3-0: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "15 HCP and the shape 2-8-3-0: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     10,
+     7
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     9,
+     7,
+     6,
+     5,
+     3
+    ],
+    "D": [
+     14,
+     10,
+     6
+    ],
+    "C": []
+   },
+   "hp": 13,
+   "sp": 19,
+   "correct": "5♣",
+   "why": "13 hp og fordelingen 2-8-3-0: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 2-8-3-0: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     7
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     9,
+     8,
+     7,
+     5,
+     4
+    ],
+    "D": [],
+    "C": [
+     14,
+     12,
+     5,
+     3
+    ]
+   },
+   "hp": 14,
+   "sp": 22,
+   "correct": "5♣",
+   "why": "14 hp og fordelingen 1-8-0-4: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 1-8-0-4: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     11
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     10,
+     8,
+     7,
+     5,
+     3,
+     2
+    ],
+    "D": [],
+    "C": [
+     14,
+     9,
+     3
+    ]
+   },
+   "hp": 13,
+   "sp": 21,
+   "correct": "5♣",
+   "why": "13 hp og fordelingen 1-9-0-3: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 1-9-0-3: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     10,
+     9,
+     5
+    ],
+    "H": [
+     14,
+     13,
+     9,
+     8,
+     6,
+     3,
+     2
+    ],
+    "D": [
+     13
+    ],
+    "C": [
+     14,
+     11
+    ]
+   },
+   "hp": 15,
+   "sp": 19,
+   "correct": "5♣",
+   "why": "15 hp og fordelingen 3-7-1-2: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "15 HCP and the shape 3-7-1-2: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     12,
+     3
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     10,
+     7,
+     5,
+     3
+    ],
+    "D": [],
+    "C": [
+     14,
+     10,
+     4,
+     3
+    ]
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "5♣",
+   "why": "14 hp og fordelingen 2-7-0-4: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 2-7-0-4: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     11,
+     9,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     9,
+     8,
+     6,
+     5,
+     4
+    ],
+    "D": [],
+    "C": [
+     14,
+     8
+    ]
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "5♣",
+   "why": "14 hp og fordelingen 3-8-0-2: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 3-8-0-2: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     5
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     8,
+     7,
+     5,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     13,
+     12,
+     9
+    ],
+    "C": []
+   },
+   "hp": 14,
+   "sp": 22,
+   "correct": "5♣",
+   "why": "14 hp og fordelingen 1-9-3-0: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 1-9-3-0: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     13,
+     8
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     9,
+     7,
+     5,
+     4
+    ],
+    "D": [],
+    "C": [
+     11,
+     9,
+     7,
+     3
+    ]
+   },
+   "hp": 13,
+   "sp": 19,
+   "correct": "5♦",
+   "why": "13 hp og fordelingen 2-7-0-4: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 2-7-0-4: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     5
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     10,
+     7,
+     6,
+     4,
+     3
+    ],
+    "D": [
+     14
+    ],
+    "C": [
+     11,
+     8,
+     5
+    ]
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "5♦",
+   "why": "14 hp og fordelingen 1-8-1-3: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 1-8-1-3: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     12
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     11,
+     6,
+     5,
+     3
+    ],
+    "D": [],
+    "C": [
+     12,
+     11,
+     10,
+     7,
+     3
+    ]
+   },
+   "hp": 15,
+   "sp": 23,
+   "correct": "5♦",
+   "why": "15 hp og fordelingen 1-7-0-5: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "15 HCP and the shape 1-7-0-5: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     13,
+     8,
+     7,
+     4
+    ],
+    "H": [
+     14,
+     13,
+     9,
+     8,
+     5,
+     3,
+     2
+    ],
+    "D": [],
+    "C": [
+     13,
+     7
+    ]
+   },
+   "hp": 13,
+   "sp": 19,
+   "correct": "5♦",
+   "why": "13 hp og fordelingen 4-7-0-2: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 4-7-0-2: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     13,
+     12
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     10,
+     7,
+     6,
+     5,
+     3,
+     2
+    ],
+    "D": [],
+    "C": [
+     3,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 20,
+   "correct": "5♦",
+   "why": "13 hp og fordelingen 2-9-0-2: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 2-9-0-2: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     2
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     11,
+     8,
+     7,
+     4,
+     3,
+     2
+    ],
+    "D": [],
+    "C": [
+     13,
+     8,
+     4
+    ]
+   },
+   "hp": 13,
+   "sp": 21,
+   "correct": "5♦",
+   "why": "13 hp og fordelingen 1-9-0-3: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 1-9-0-3: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     13,
+     11,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     8,
+     6,
+     4,
+     2
+    ],
+    "D": [],
+    "C": [
+     6
+    ]
+   },
+   "hp": 14,
+   "sp": 22,
+   "correct": "5♦",
+   "why": "14 hp og fordelingen 3-9-0-1: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 3-9-0-1: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     12,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     7,
+     6,
+     5
+    ],
+    "D": [],
+    "C": [
+     12,
+     9,
+     5
+    ]
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "5♦",
+   "why": "14 hp og fordelingen 2-8-0-3: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 2-8-0-3: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     5
+    ],
+    "H": [
+     14,
+     12,
+     11,
+     9,
+     8,
+     7,
+     5,
+     4,
+     2
+    ],
+    "D": [],
+    "C": [
+     13,
+     12,
+     11
+    ]
+   },
+   "hp": 13,
+   "sp": 21,
+   "correct": "5♦",
+   "why": "13 hp og fordelingen 1-9-0-3: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 1-9-0-3: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     11,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     10,
+     7,
+     6,
+     5,
+     3
+    ],
+    "D": [
+     14,
+     2
+    ],
+    "C": [
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 18,
+   "correct": "5♦",
+   "why": "13 hp og fordelingen 2-8-2-1: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 2-8-2-1: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     12,
+     6
+    ],
+    "H": [
+     14,
+     12,
+     11,
+     9,
+     8,
+     6,
+     3
+    ],
+    "D": [],
+    "C": [
+     13,
+     12,
+     9,
+     6
+    ]
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "5♦",
+   "why": "14 hp og fordelingen 2-7-0-4: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 2-7-0-4: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     9
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     11,
+     8,
+     5,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     14,
+     6
+    ],
+    "C": [
+     3
+    ]
+   },
+   "hp": 14,
+   "sp": 21,
+   "correct": "5♦",
+   "why": "14 hp og fordelingen 1-9-2-1: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 1-9-2-1: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     11,
+     8,
+     6,
+     4,
+     2
+    ],
+    "D": [
+     14,
+     8,
+     5
+    ],
+    "C": [
+     4,
+     3,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 17,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 0-7-3-3: 4♥. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "12 HCP and the shape 0-7-3-3: 4♥. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     6,
+     5,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     8,
+     6,
+     4,
+     2
+    ],
+    "D": [],
+    "C": [
+     12,
+     6,
+     2
+    ]
+   },
+   "hp": 11,
+   "sp": 16,
+   "correct": "4♥",
+   "why": "11 hp og fordelingen 3-7-0-3: 4♥. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "11 HCP and the shape 3-7-0-3: 4♥. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     8,
+     6,
+     3
+    ],
+    "H": [
+     14,
+     12,
+     11,
+     9,
+     8,
+     7,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     14
+    ],
+    "C": []
+   },
+   "hp": 11,
+   "sp": 19,
+   "correct": "4♥",
+   "why": "11 hp og fordelingen 3-9-1-0: 4♥. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "11 HCP and the shape 3-9-1-0: 4♥. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     13,
+     3
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     9,
+     8,
+     7,
+     6,
+     5
+    ],
+    "D": [
+     10
+    ],
+    "C": [
+     5,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 17,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 2-8-1-2: 4♥. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "12 HCP and the shape 2-8-1-2: 4♥. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     12,
+     11,
+     7,
+     6,
+     4,
+     3
+    ],
+    "D": [],
+    "C": [
+     14,
+     11,
+     8,
+     5,
+     3,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 22,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 0-7-0-6: 4♥. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "12 HCP and the shape 0-7-0-6: 4♥. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     10,
+     8,
+     4,
+     3
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     8,
+     6,
+     3,
+     2
+    ],
+    "D": [],
+    "C": [
+     12,
+     11
+    ]
+   },
+   "hp": 11,
+   "sp": 17,
+   "correct": "4♥",
+   "why": "11 hp og fordelingen 4-7-0-2: 4♥. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "11 HCP and the shape 4-7-0-2: 4♥. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     12,
+     9,
+     8,
+     7,
+     3,
+     2
+    ],
+    "D": [
+     13,
+     12,
+     11,
+     10,
+     9,
+     5
+    ],
+    "C": []
+   },
+   "hp": 12,
+   "sp": 22,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 0-7-6-0: 4♥. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "12 HCP and the shape 0-7-6-0: 4♥. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     11,
+     6
+    ],
+    "H": [
+     14,
+     12,
+     11,
+     10,
+     8,
+     5,
+     4,
+     2
+    ],
+    "D": [
+     13,
+     5,
+     4
+    ],
+    "C": []
+   },
+   "hp": 11,
+   "sp": 17,
+   "correct": "4♥",
+   "why": "11 hp og fordelingen 2-8-3-0: 4♥. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "11 HCP and the shape 2-8-3-0: 4♥. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     7,
+     6,
+     5,
+     2
+    ],
+    "D": [
+     7
+    ],
+    "C": [
+     11,
+     8,
+     3
+    ]
+   },
+   "hp": 11,
+   "sp": 19,
+   "correct": "4♥",
+   "why": "11 hp og fordelingen 0-9-1-3: 4♥. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "11 HCP and the shape 0-9-1-3: 4♥. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     8
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     10,
+     9,
+     8,
+     5,
+     3,
+     2
+    ],
+    "D": [
+     13,
+     11
+    ],
+    "C": [
+     6
+    ]
+   },
+   "hp": 12,
+   "sp": 19,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 1-9-2-1: 4♥. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "12 HCP and the shape 1-9-2-1: 4♥. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     9
+    ],
+    "H": [
+     14,
+     13,
+     8,
+     7,
+     6,
+     4,
+     3
+    ],
+    "D": [
+     14,
+     10,
+     6
+    ],
+    "C": [
+     9,
+     8
+    ]
+   },
+   "hp": 11,
+   "sp": 15,
+   "correct": "4♥",
+   "why": "11 hp og fordelingen 1-7-3-2: 4♥. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "11 HCP and the shape 1-7-3-2: 4♥. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_hj",
+   "hand": {
+    "S": [
+     14,
+     4
+    ],
+    "H": [
+     14,
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5
+    ],
+    "D": [
+     11,
+     9
+    ],
+    "C": []
+   },
+   "hp": 12,
+   "sp": 19,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 2-9-2-0: 4♥. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "12 HCP and the shape 2-9-2-0: 4♥. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     13,
+     12,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     3
+    ],
+    "H": [
+     13
+    ],
+    "D": [
+     13,
+     12,
+     9
+    ],
+    "C": []
+   },
+   "hp": 13,
+   "sp": 21,
+   "correct": "5♣",
+   "why": "13 hp og fordelingen 9-1-3-0: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 9-1-3-0: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     9,
+     6,
+     5,
+     3
+    ],
+    "H": [
+     13
+    ],
+    "D": [],
+    "C": [
+     14,
+     7,
+     5,
+     3,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 22,
+   "correct": "5♣",
+   "why": "14 hp og fordelingen 7-1-0-5: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 7-1-0-5: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     9,
+     6,
+     4,
+     3
+    ],
+    "H": [],
+    "D": [
+     7
+    ],
+    "C": [
+     14,
+     13,
+     11,
+     7,
+     5
+    ]
+   },
+   "hp": 15,
+   "sp": 23,
+   "correct": "5♣",
+   "why": "15 hp og fordelingen 7-0-1-5: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "15 HCP and the shape 7-0-1-5: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     8,
+     7,
+     6,
+     4
+    ],
+    "H": [
+     9
+    ],
+    "D": [
+     12,
+     11,
+     2
+    ],
+    "C": []
+   },
+   "hp": 13,
+   "sp": 21,
+   "correct": "5♣",
+   "why": "13 hp og fordelingen 9-1-3-0: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 9-1-3-0: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     10,
+     9,
+     6,
+     5,
+     3
+    ],
+    "H": [
+     14,
+     12,
+     9,
+     5
+    ],
+    "D": [
+     10
+    ],
+    "C": []
+   },
+   "hp": 14,
+   "sp": 22,
+   "correct": "5♣",
+   "why": "14 hp og fordelingen 8-4-1-0: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 8-4-1-0: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     10,
+     8,
+     3,
+     2
+    ],
+    "H": [],
+    "D": [
+     12,
+     11,
+     10,
+     6
+    ],
+    "C": [
+     14,
+     8
+    ]
+   },
+   "hp": 13,
+   "sp": 19,
+   "correct": "5♣",
+   "why": "13 hp og fordelingen 7-0-4-2: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 7-0-4-2: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     9,
+     8,
+     6,
+     5,
+     4,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     7
+    ],
+    "D": [],
+    "C": []
+   },
+   "hp": 14,
+   "sp": 24,
+   "correct": "5♣",
+   "why": "14 hp og fordelingen 9-4-0-0: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 9-4-0-0: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     7,
+     4
+    ],
+    "H": [
+     12,
+     10,
+     8,
+     6
+    ],
+    "D": [
+     11,
+     8
+    ],
+    "C": []
+   },
+   "hp": 13,
+   "sp": 19,
+   "correct": "5♣",
+   "why": "13 hp og fordelingen 7-4-2-0: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 7-4-2-0: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     9,
+     4,
+     3,
+     2
+    ],
+    "H": [],
+    "D": [
+     6,
+     4
+    ],
+    "C": [
+     14,
+     10,
+     8,
+     4
+    ]
+   },
+   "hp": 13,
+   "sp": 19,
+   "correct": "5♣",
+   "why": "13 hp og fordelingen 7-0-2-4: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 7-0-2-4: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     10,
+     8,
+     6,
+     5,
+     2
+    ],
+    "H": [
+     8
+    ],
+    "D": [
+     13,
+     11,
+     10,
+     3
+    ],
+    "C": []
+   },
+   "hp": 13,
+   "sp": 21,
+   "correct": "5♣",
+   "why": "13 hp og fordelingen 8-1-4-0: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 8-1-4-0: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     8,
+     7,
+     6,
+     4,
+     2
+    ],
+    "H": [
+     13,
+     12
+    ],
+    "D": [
+     7,
+     4
+    ],
+    "C": []
+   },
+   "hp": 15,
+   "sp": 22,
+   "correct": "5♣",
+   "why": "15 hp og fordelingen 9-2-2-0: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "15 HCP and the shape 9-2-2-0: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     10,
+     9,
+     3,
+     2
+    ],
+    "H": [
+     12,
+     9,
+     8,
+     7
+    ],
+    "D": [
+     14,
+     4
+    ],
+    "C": []
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "5♣",
+   "why": "14 hp og fordelingen 7-4-2-0: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 7-4-2-0: 5♣. The call shows: Cue-bid: the ace or a void in clubs, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     7,
+     4,
+     3
+    ],
+    "H": [],
+    "D": [],
+    "C": [
+     13,
+     9,
+     6,
+     4,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 23,
+   "correct": "5♦",
+   "why": "13 hp og fordelingen 8-0-0-5: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 8-0-0-5: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     10,
+     9,
+     8,
+     7,
+     2
+    ],
+    "H": [
+     14,
+     11,
+     7,
+     6
+    ],
+    "D": [],
+    "C": [
+     6
+    ]
+   },
+   "hp": 13,
+   "sp": 21,
+   "correct": "5♦",
+   "why": "13 hp og fordelingen 8-4-0-1: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 8-4-0-1: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     10,
+     8,
+     6,
+     3
+    ],
+    "H": [
+     14,
+     10,
+     8,
+     3
+    ],
+    "D": [],
+    "C": [
+     10,
+     3
+    ]
+   },
+   "hp": 13,
+   "sp": 19,
+   "correct": "5♦",
+   "why": "13 hp og fordelingen 7-4-0-2: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 7-4-0-2: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     10,
+     8,
+     6,
+     4,
+     3
+    ],
+    "H": [
+     14,
+     11,
+     9,
+     8
+    ],
+    "D": [],
+    "C": [
+     13
+    ]
+   },
+   "hp": 15,
+   "sp": 23,
+   "correct": "5♦",
+   "why": "15 hp og fordelingen 8-4-0-1: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "15 HCP and the shape 8-4-0-1: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     10,
+     9,
+     7,
+     6,
+     5,
+     4
+    ],
+    "H": [
+     13
+    ],
+    "D": [],
+    "C": [
+     11,
+     8,
+     3
+    ]
+   },
+   "hp": 13,
+   "sp": 21,
+   "correct": "5♦",
+   "why": "13 hp og fordelingen 9-1-0-3: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 9-1-0-3: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     10,
+     8,
+     7,
+     5,
+     2
+    ],
+    "H": [],
+    "D": [
+     14,
+     12,
+     11,
+     3
+    ],
+    "C": [
+     12
+    ]
+   },
+   "hp": 15,
+   "sp": 23,
+   "correct": "5♦",
+   "why": "15 hp og fordelingen 8-0-4-1: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "15 HCP and the shape 8-0-4-1: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     10,
+     8,
+     6,
+     4
+    ],
+    "H": [
+     13,
+     12,
+     4,
+     2
+    ],
+    "D": [],
+    "C": [
+     6,
+     4
+    ]
+   },
+   "hp": 13,
+   "sp": 19,
+   "correct": "5♦",
+   "why": "13 hp og fordelingen 7-4-0-2: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 7-4-0-2: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     10,
+     9,
+     8,
+     6,
+     4
+    ],
+    "H": [
+     14,
+     13,
+     8,
+     5
+    ],
+    "D": [],
+    "C": [
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 22,
+   "correct": "5♦",
+   "why": "14 hp og fordelingen 8-4-0-1: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 8-4-0-1: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     5,
+     3,
+     2
+    ],
+    "H": [],
+    "D": [
+     14,
+     11,
+     10,
+     7
+    ],
+    "C": [
+     6
+    ]
+   },
+   "hp": 15,
+   "sp": 23,
+   "correct": "5♦",
+   "why": "15 hp og fordelingen 8-0-4-1: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "15 HCP and the shape 8-0-4-1: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     7,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     14,
+     10
+    ],
+    "D": [],
+    "C": [
+     8,
+     5
+    ]
+   },
+   "hp": 14,
+   "sp": 21,
+   "correct": "5♦",
+   "why": "14 hp og fordelingen 9-2-0-2: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 9-2-0-2: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     10,
+     9,
+     7,
+     6,
+     4
+    ],
+    "H": [
+     13,
+     12,
+     8,
+     4
+    ],
+    "D": [],
+    "C": [
+     12
+    ]
+   },
+   "hp": 13,
+   "sp": 21,
+   "correct": "5♦",
+   "why": "13 hp og fordelingen 8-4-0-1: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 8-4-0-1: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     10,
+     8,
+     7,
+     5,
+     4,
+     3
+    ],
+    "H": [],
+    "D": [
+     14
+    ],
+    "C": [
+     8,
+     7,
+     6
+    ]
+   },
+   "hp": 13,
+   "sp": 21,
+   "correct": "5♦",
+   "why": "13 hp og fordelingen 9-0-1-3: 5♦. Meldingen viser: Cuebid: es eller renonce i ruder, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 9-0-1-3: 5♦. The call shows: Cue-bid: the ace or a void in diamonds, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     9,
+     7,
+     5,
+     4,
+     3,
+     2
+    ],
+    "H": [],
+    "D": [
+     12
+    ],
+    "C": [
+     13,
+     12,
+     9
+    ]
+   },
+   "hp": 13,
+   "sp": 21,
+   "correct": "5♥",
+   "why": "13 hp og fordelingen 9-0-1-3: 5♥. Meldingen viser: Cuebid: es eller renonce i hjerter, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 9-0-1-3: 5♥. The call shows: Cue-bid: the ace or a void in hearts, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     10,
+     9,
+     6,
+     3
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     4
+    ],
+    "C": [
+     13,
+     12,
+     4,
+     2
+    ]
+   },
+   "hp": 15,
+   "sp": 21,
+   "correct": "5♥",
+   "why": "15 hp og fordelingen 7-1-1-4: 5♥. Meldingen viser: Cuebid: es eller renonce i hjerter, og maksimum.",
+   "en": {
+    "why": "15 HCP and the shape 7-1-1-4: 5♥. The call shows: Cue-bid: the ace or a void in hearts, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     8,
+     7,
+     3,
+     2
+    ],
+    "H": [],
+    "D": [
+     12,
+     3
+    ],
+    "C": [
+     13,
+     5
+    ]
+   },
+   "hp": 15,
+   "sp": 22,
+   "correct": "5♥",
+   "why": "15 hp og fordelingen 9-0-2-2: 5♥. Meldingen viser: Cuebid: es eller renonce i hjerter, og maksimum.",
+   "en": {
+    "why": "15 HCP and the shape 9-0-2-2: 5♥. The call shows: Cue-bid: the ace or a void in hearts, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     7,
+     5
+    ],
+    "H": [],
+    "D": [
+     12,
+     9,
+     5
+    ],
+    "C": [
+     12,
+     10,
+     6
+    ]
+   },
+   "hp": 14,
+   "sp": 19,
+   "correct": "5♥",
+   "why": "14 hp og fordelingen 7-0-3-3: 5♥. Meldingen viser: Cuebid: es eller renonce i hjerter, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 7-0-3-3: 5♥. The call shows: Cue-bid: the ace or a void in hearts, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     9,
+     7,
+     5,
+     3,
+     2
+    ],
+    "H": [],
+    "D": [
+     13,
+     8,
+     5
+    ],
+    "C": [
+     12,
+     7
+    ]
+   },
+   "hp": 13,
+   "sp": 19,
+   "correct": "5♥",
+   "why": "13 hp og fordelingen 8-0-3-2: 5♥. Meldingen viser: Cuebid: es eller renonce i hjerter, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 8-0-3-2: 5♥. The call shows: Cue-bid: the ace or a void in hearts, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     10,
+     6,
+     5,
+     2
+    ],
+    "H": [],
+    "D": [
+     13,
+     12,
+     10
+    ],
+    "C": [
+     7,
+     6,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 18,
+   "correct": "5♥",
+   "why": "13 hp og fordelingen 7-0-3-3: 5♥. Meldingen viser: Cuebid: es eller renonce i hjerter, og maksimum.",
+   "en": {
+    "why": "13 HCP and the shape 7-0-3-3: 5♥. The call shows: Cue-bid: the ace or a void in hearts, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     8,
+     6,
+     5,
+     4,
+     2
+    ],
+    "H": [],
+    "D": [
+     13,
+     9,
+     4
+    ],
+    "C": [
+     13,
+     7
+    ]
+   },
+   "hp": 15,
+   "sp": 21,
+   "correct": "5♥",
+   "why": "15 hp og fordelingen 8-0-3-2: 5♥. Meldingen viser: Cuebid: es eller renonce i hjerter, og maksimum.",
+   "en": {
+    "why": "15 HCP and the shape 8-0-3-2: 5♥. The call shows: Cue-bid: the ace or a void in hearts, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     9,
+     5,
+     4,
+     3
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     6
+    ],
+    "C": [
+     13,
+     10,
+     8,
+     7
+    ]
+   },
+   "hp": 15,
+   "sp": 21,
+   "correct": "5♥",
+   "why": "15 hp og fordelingen 7-1-1-4: 5♥. Meldingen viser: Cuebid: es eller renonce i hjerter, og maksimum.",
+   "en": {
+    "why": "15 HCP and the shape 7-1-1-4: 5♥. The call shows: Cue-bid: the ace or a void in hearts, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     10,
+     9,
+     6,
+     3
+    ],
+    "H": [
+     14,
+     4,
+     3
+    ],
+    "D": [
+     7
+    ],
+    "C": [
+     13,
+     8
+    ]
+   },
+   "hp": 14,
+   "sp": 18,
+   "correct": "5♥",
+   "why": "14 hp og fordelingen 7-3-1-2: 5♥. Meldingen viser: Cuebid: es eller renonce i hjerter, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 7-3-1-2: 5♥. The call shows: Cue-bid: the ace or a void in hearts, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     12,
+     9,
+     7,
+     6,
+     3,
+     2
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     13,
+     12,
+     10,
+     4
+    ],
+    "C": [
+     9
+    ]
+   },
+   "hp": 15,
+   "sp": 21,
+   "correct": "5♥",
+   "why": "15 hp og fordelingen 7-1-4-1: 5♥. Meldingen viser: Cuebid: es eller renonce i hjerter, og maksimum.",
+   "en": {
+    "why": "15 HCP and the shape 7-1-4-1: 5♥. The call shows: Cue-bid: the ace or a void in hearts, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     9,
+     5,
+     4,
+     2
+    ],
+    "H": [
+     14,
+     5
+    ],
+    "D": [
+     10,
+     3
+    ],
+    "C": [
+     12,
+     8
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "5♥",
+   "why": "14 hp og fordelingen 7-2-2-2: 5♥. Meldingen viser: Cuebid: es eller renonce i hjerter, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 7-2-2-2: 5♥. The call shows: Cue-bid: the ace or a void in hearts, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     5,
+     4,
+     2
+    ],
+    "H": [
+     14,
+     10
+    ],
+    "D": [
+     5,
+     2
+    ],
+    "C": [
+     8
+    ]
+   },
+   "hp": 14,
+   "sp": 19,
+   "correct": "5♥",
+   "why": "14 hp og fordelingen 8-2-2-1: 5♥. Meldingen viser: Cuebid: es eller renonce i hjerter, og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 8-2-2-1: 5♥. The call shows: Cue-bid: the ace or a void in hearts, and a maximum."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     13,
+     12,
+     9,
+     8,
+     7,
+     5,
+     4,
+     2
+    ],
+    "H": [],
+    "D": [
+     14,
+     13,
+     10,
+     9,
+     3
+    ],
+    "C": []
+   },
+   "hp": 12,
+   "sp": 22,
+   "correct": "4♠",
+   "why": "12 hp og fordelingen 8-0-5-0: 4♠. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "12 HCP and the shape 8-0-5-0: 4♠. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     10,
+     9,
+     7,
+     6,
+     2
+    ],
+    "H": [],
+    "D": [
+     13,
+     8,
+     3
+    ],
+    "C": [
+     11,
+     10,
+     8
+    ]
+   },
+   "hp": 11,
+   "sp": 16,
+   "correct": "4♠",
+   "why": "11 hp og fordelingen 7-0-3-3: 4♠. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "11 HCP and the shape 7-0-3-3: 4♠. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     10,
+     9,
+     8,
+     6,
+     3,
+     2
+    ],
+    "H": [
+     14,
+     9,
+     2
+    ],
+    "D": [],
+    "C": [
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 20,
+   "correct": "4♠",
+   "why": "12 hp og fordelingen 9-3-0-1: 4♠. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "12 HCP and the shape 9-3-0-1: 4♠. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     5,
+     2
+    ],
+    "H": [
+     13,
+     12,
+     9
+    ],
+    "D": [
+     5
+    ],
+    "C": [
+     9,
+     6
+    ]
+   },
+   "hp": 15,
+   "sp": 19,
+   "correct": "4♠",
+   "why": "15 hp og fordelingen 7-3-1-2: 4♠. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "15 HCP and the shape 7-3-1-2: 4♠. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     10,
+     9,
+     8,
+     7,
+     5,
+     4
+    ],
+    "H": [
+     11,
+     5
+    ],
+    "D": [
+     8
+    ],
+    "C": [
+     13
+    ]
+   },
+   "hp": 12,
+   "sp": 19,
+   "correct": "4♠",
+   "why": "12 hp og fordelingen 9-2-1-1: 4♠. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "12 HCP and the shape 9-2-1-1: 4♠. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     10,
+     9,
+     7,
+     6,
+     5,
+     3
+    ],
+    "H": [
+     10,
+     6,
+     2
+    ],
+    "D": [],
+    "C": [
+     13,
+     11
+    ]
+   },
+   "hp": 11,
+   "sp": 17,
+   "correct": "4♠",
+   "why": "11 hp og fordelingen 8-3-0-2: 4♠. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "11 HCP and the shape 8-3-0-2: 4♠. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     10,
+     9,
+     8,
+     7,
+     4,
+     2
+    ],
+    "H": [
+     7
+    ],
+    "D": [],
+    "C": [
+     14,
+     10,
+     7
+    ]
+   },
+   "hp": 12,
+   "sp": 20,
+   "correct": "4♠",
+   "why": "12 hp og fordelingen 9-1-0-3: 4♠. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "12 HCP and the shape 9-1-0-3: 4♠. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     10,
+     8,
+     7,
+     3,
+     2
+    ],
+    "H": [
+     12,
+     9,
+     3
+    ],
+    "D": [
+     13,
+     9,
+     8
+    ],
+    "C": []
+   },
+   "hp": 12,
+   "sp": 17,
+   "correct": "4♠",
+   "why": "12 hp og fordelingen 7-3-3-0: 4♠. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "12 HCP and the shape 7-3-3-0: 4♠. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     8,
+     7,
+     5,
+     3
+    ],
+    "H": [
+     10,
+     6
+    ],
+    "D": [
+     11,
+     8
+    ],
+    "C": []
+   },
+   "hp": 11,
+   "sp": 18,
+   "correct": "4♠",
+   "why": "11 hp og fordelingen 9-2-2-0: 4♠. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "11 HCP and the shape 9-2-2-0: 4♠. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     8,
+     7,
+     5,
+     3
+    ],
+    "H": [
+     13
+    ],
+    "D": [
+     9
+    ],
+    "C": [
+     13,
+     10,
+     7,
+     5
+    ]
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "4♠",
+   "why": "14 hp og fordelingen 7-1-1-4: 4♠. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "14 HCP and the shape 7-1-1-4: 4♠. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     9,
+     7,
+     6,
+     5,
+     4,
+     2
+    ],
+    "H": [
+     3
+    ],
+    "D": [
+     13,
+     11,
+     5
+    ],
+    "C": []
+   },
+   "hp": 11,
+   "sp": 19,
+   "correct": "4♠",
+   "why": "11 hp og fordelingen 9-1-3-0: 4♠. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "11 HCP and the shape 9-1-3-0: 4♠. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "aabner_efter_relae_sp",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     10,
+     9,
+     7,
+     6,
+     3
+    ],
+    "H": [
+     13,
+     11,
+     6
+    ],
+    "D": [],
+    "C": [
+     11,
+     7
+    ]
+   },
+   "hp": 11,
+   "sp": 17,
+   "correct": "4♠",
+   "why": "11 hp og fordelingen 8-3-0-2: 4♠. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang.",
+   "en": {
+    "why": "11 HCP and the shape 8-3-0-2: 4♠. The call shows: A minimum, or a maximum without a side-suit control: stop in game."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [
+     13
+    ],
+    "H": [
+     12,
+     9,
+     4
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     10,
+     8,
+     7,
+     6,
+     3,
+     2
+    ],
+    "C": []
+   },
+   "hp": 14,
+   "sp": 22,
+   "correct": "4♦",
+   "why": "14 hp og fordelingen 1-3-9-0: 4♦. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "14 HCP and the shape 1-3-9-0: 4♦. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [
+     14,
+     6,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     14,
+     13
+    ],
+    "D": [
+     11
+    ],
+    "C": [
+     12,
+     11,
+     9,
+     7,
+     4
+    ]
+   },
+   "hp": 15,
+   "sp": 19,
+   "correct": "4♦",
+   "why": "15 hp og fordelingen 5-2-1-5: 4♦. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "15 HCP and the shape 5-2-1-5: 4♦. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     7
+    ],
+    "H": [
+     14,
+     11,
+     10,
+     5,
+     4
+    ],
+    "D": [
+     13,
+     10,
+     3,
+     2
+    ],
+    "C": []
+   },
+   "hp": 14,
+   "sp": 19,
+   "correct": "4♦",
+   "why": "14 hp og fordelingen 4-5-4-0: 4♦. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "14 HCP and the shape 4-5-4-0: 4♦. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [
+     14,
+     10
+    ],
+    "H": [
+     8,
+     6
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     8,
+     6,
+     3,
+     2
+    ],
+    "C": []
+   },
+   "hp": 14,
+   "sp": 21,
+   "correct": "4♦",
+   "why": "14 hp og fordelingen 2-2-9-0: 4♦. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "14 HCP and the shape 2-2-9-0: 4♦. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [
+     11,
+     9,
+     4
+    ],
+    "H": [
+     13
+    ],
+    "D": [
+     9
+    ],
+    "C": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     7,
+     6
+    ]
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "4♦",
+   "why": "14 hp og fordelingen 3-1-1-8: 4♦. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "14 HCP and the shape 3-1-1-8: 4♦. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [
+     10,
+     7,
+     5,
+     4
+    ],
+    "H": [
+     14,
+     10,
+     8,
+     7,
+     6,
+     4
+    ],
+    "D": [
+     14,
+     12
+    ],
+    "C": [
+     14
+    ]
+   },
+   "hp": 14,
+   "sp": 18,
+   "correct": "4♦",
+   "why": "14 hp og fordelingen 4-6-2-1: 4♦. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "14 HCP and the shape 4-6-2-1: 4♦. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [
+     11
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     7,
+     6,
+     4
+    ],
+    "D": [
+     14,
+     9,
+     8,
+     7,
+     5,
+     2
+    ],
+    "C": []
+   },
+   "hp": 14,
+   "sp": 22,
+   "correct": "4♦",
+   "why": "14 hp og fordelingen 1-6-6-0: 4♦. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "14 HCP and the shape 1-6-6-0: 4♦. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [
+     13,
+     12,
+     6,
+     4
+    ],
+    "H": [
+     13,
+     11,
+     6,
+     4
+    ],
+    "D": [
+     13,
+     12,
+     11,
+     10
+    ],
+    "C": [
+     5
+    ]
+   },
+   "hp": 15,
+   "sp": 18,
+   "correct": "4♦",
+   "why": "15 hp og fordelingen 4-4-4-1: 4♦. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "15 HCP and the shape 4-4-4-1: 4♦. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [
+     14,
+     12,
+     7,
+     6
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     10,
+     7
+    ],
+    "D": [
+     12,
+     10,
+     4,
+     3
+    ],
+    "C": []
+   },
+   "hp": 16,
+   "sp": 21,
+   "correct": "4♦",
+   "why": "16 hp og fordelingen 4-5-4-0: 4♦. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "16 HCP and the shape 4-5-4-0: 4♦. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [],
+    "H": [
+     13,
+     5
+    ],
+    "D": [
+     14,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     12,
+     11,
+     8,
+     6,
+     5,
+     4,
+     3
+    ]
+   },
+   "hp": 17,
+   "sp": 24,
+   "correct": "4♦",
+   "why": "17 hp og fordelingen 0-2-2-9: 4♦. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "17 HCP and the shape 0-2-2-9: 4♦. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     4
+    ],
+    "H": [
+     14,
+     12,
+     11,
+     7
+    ],
+    "D": [
+     11,
+     9,
+     7
+    ],
+    "C": [
+     4,
+     3
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "4♦",
+   "why": "14 hp og fordelingen 4-4-3-2: 4♦. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "14 HCP and the shape 4-4-3-2: 4♦. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [
+     11,
+     6
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     8,
+     5,
+     4,
+     3
+    ],
+    "D": [
+     14,
+     9
+    ],
+    "C": [
+     11,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "4♦",
+   "why": "14 hp og fordelingen 2-7-2-2: 4♦. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "14 HCP and the shape 2-7-2-2: 4♦. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [
+     11
+    ],
+    "H": [
+     13,
+     12,
+     8,
+     7,
+     5,
+     4,
+     3
+    ],
+    "D": [
+     12,
+     8,
+     5,
+     4
+    ],
+    "C": [
+     2
+    ]
+   },
+   "hp": 8,
+   "sp": 14,
+   "correct": "4♥",
+   "why": "8 hp og fordelingen 1-7-4-1: 4♥. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "8 HCP and the shape 1-7-4-1: 4♥. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [
+     10
+    ],
+    "H": [
+     7,
+     2
+    ],
+    "D": [
+     2
+    ],
+    "C": [
+     14,
+     11,
+     10,
+     8,
+     6,
+     5,
+     4,
+     3,
+     2
+    ]
+   },
+   "hp": 5,
+   "sp": 12,
+   "correct": "4♥",
+   "why": "5 hp og fordelingen 1-2-1-9: 4♥. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "5 HCP and the shape 1-2-1-9: 4♥. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [
+     12,
+     11,
+     10,
+     7,
+     2
+    ],
+    "H": [
+     12,
+     10,
+     8,
+     4,
+     2
+    ],
+    "D": [],
+    "C": [
+     13,
+     11,
+     6
+    ]
+   },
+   "hp": 9,
+   "sp": 14,
+   "correct": "4♥",
+   "why": "9 hp og fordelingen 5-5-0-3: 4♥. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "9 HCP and the shape 5-5-0-3: 4♥. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [
+     3
+    ],
+    "H": [
+     13,
+     12,
+     11,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     14,
+     6,
+     4
+    ],
+    "C": []
+   },
+   "hp": 10,
+   "sp": 18,
+   "correct": "4♥",
+   "why": "10 hp og fordelingen 1-9-3-0: 4♥. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "10 HCP and the shape 1-9-3-0: 4♥. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [
+     13,
+     12,
+     6
+    ],
+    "H": [
+     12,
+     6
+    ],
+    "D": [
+     7,
+     3,
+     2
+    ],
+    "C": [
+     9,
+     7,
+     5,
+     4,
+     2
+    ]
+   },
+   "hp": 7,
+   "sp": 8,
+   "correct": "4♥",
+   "why": "7 hp og fordelingen 3-2-3-5: 4♥. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "7 HCP and the shape 3-2-3-5: 4♥. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [
+     8,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     11
+    ],
+    "D": [
+     13,
+     12,
+     11,
+     8,
+     4,
+     2
+    ],
+    "C": [
+     14,
+     3
+    ]
+   },
+   "hp": 11,
+   "sp": 15,
+   "correct": "4♥",
+   "why": "11 hp og fordelingen 4-1-6-2: 4♥. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "11 HCP and the shape 4-1-6-2: 4♥. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [
+     10
+    ],
+    "H": [
+     14,
+     8,
+     7
+    ],
+    "D": [],
+    "C": [
+     14,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     3,
+     2
+    ]
+   },
+   "hp": 8,
+   "sp": 16,
+   "correct": "4♥",
+   "why": "8 hp og fordelingen 1-3-0-9: 4♥. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "8 HCP and the shape 1-3-0-9: 4♥. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [
+     12,
+     7,
+     6,
+     3,
+     2
+    ],
+    "H": [
+     12,
+     10,
+     8,
+     5,
+     4
+    ],
+    "D": [
+     10
+    ],
+    "C": [
+     6,
+     5
+    ]
+   },
+   "hp": 4,
+   "sp": 8,
+   "correct": "4♥",
+   "why": "4 hp og fordelingen 5-5-1-2: 4♥. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "4 HCP and the shape 5-5-1-2: 4♥. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [
+     8,
+     6,
+     3
+    ],
+    "H": [],
+    "D": [
+     12,
+     8,
+     4,
+     2
+    ],
+    "C": [
+     11,
+     9,
+     8,
+     7,
+     4,
+     2
+    ]
+   },
+   "hp": 3,
+   "sp": 8,
+   "correct": "4♥",
+   "why": "3 hp og fordelingen 3-0-4-6: 4♥. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "3 HCP and the shape 3-0-4-6: 4♥. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [
+     14,
+     13,
+     6,
+     5,
+     3
+    ],
+    "H": [
+     12,
+     10,
+     9
+    ],
+    "D": [],
+    "C": [
+     13,
+     11,
+     7,
+     6,
+     4
+    ]
+   },
+   "hp": 13,
+   "sp": 18,
+   "correct": "4♥",
+   "why": "13 hp og fordelingen 5-3-0-5: 4♥. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "13 HCP and the shape 5-3-0-5: 4♥. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [
+     10,
+     5
+    ],
+    "H": [
+     11,
+     8,
+     6,
+     5,
+     3
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     10,
+     7,
+     4
+    ],
+    "C": []
+   },
+   "hp": 10,
+   "sp": 16,
+   "correct": "4♥",
+   "why": "10 hp og fordelingen 2-5-6-0: 4♥. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "10 HCP and the shape 2-5-6-0: 4♥. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4kl",
+   "hand": {
+    "S": [
+     12,
+     10,
+     8,
+     7,
+     5
+    ],
+    "H": [],
+    "D": [
+     13,
+     10,
+     8,
+     7,
+     6,
+     5,
+     4
+    ],
+    "C": [
+     7
+    ]
+   },
+   "hp": 5,
+   "sp": 13,
+   "correct": "4♥",
+   "why": "5 hp og fordelingen 5-0-7-1: 4♥. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "5 HCP and the shape 5-0-7-1: 4♥. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [
+     13,
+     11,
+     10,
+     9,
+     6,
+     5,
+     4
+    ],
+    "H": [
+     14,
+     3
+    ],
+    "D": [
+     14,
+     13,
+     8,
+     5
+    ],
+    "C": []
+   },
+   "hp": 15,
+   "sp": 21,
+   "correct": "4♥",
+   "why": "15 hp og fordelingen 7-2-4-0: 4♥. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "15 HCP and the shape 7-2-4-0: 4♥. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [
+     14,
+     13,
+     8,
+     7,
+     5,
+     3
+    ],
+    "H": [
+     13,
+     10
+    ],
+    "D": [
+     13,
+     9,
+     3
+    ],
+    "C": [
+     12,
+     5
+    ]
+   },
+   "hp": 15,
+   "sp": 17,
+   "correct": "4♥",
+   "why": "15 hp og fordelingen 6-2-3-2: 4♥. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "15 HCP and the shape 6-2-3-2: 4♥. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [
+     12
+    ],
+    "H": [],
+    "D": [
+     13,
+     12,
+     9
+    ],
+    "C": [
+     14,
+     12,
+     11,
+     10,
+     9,
+     7,
+     5,
+     4,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 22,
+   "correct": "4♥",
+   "why": "14 hp og fordelingen 1-0-3-9: 4♥. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "14 HCP and the shape 1-0-3-9: 4♥. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [],
+    "H": [
+     14
+    ],
+    "D": [
+     14,
+     13,
+     7,
+     5,
+     3,
+     2
+    ],
+    "C": [
+     14,
+     12,
+     8,
+     6,
+     3,
+     2
+    ]
+   },
+   "hp": 17,
+   "sp": 25,
+   "correct": "4♥",
+   "why": "17 hp og fordelingen 0-1-6-6: 4♥. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "17 HCP and the shape 0-1-6-6: 4♥. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11
+    ],
+    "H": [
+     2
+    ],
+    "D": [
+     14,
+     12,
+     5,
+     3
+    ],
+    "C": [
+     13,
+     10,
+     5,
+     4,
+     2
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "4♥",
+   "why": "16 hp og fordelingen 3-1-4-5: 4♥. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "16 HCP and the shape 3-1-4-5: 4♥. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     10,
+     9,
+     7
+    ],
+    "H": [
+     14,
+     5
+    ],
+    "D": [
+     14,
+     12,
+     9,
+     6,
+     3
+    ],
+    "C": []
+   },
+   "hp": 18,
+   "sp": 24,
+   "correct": "4♥",
+   "why": "18 hp og fordelingen 6-2-5-0: 4♥. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "18 HCP and the shape 6-2-5-0: 4♥. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [
+     14,
+     13,
+     10,
+     8,
+     6,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     5
+    ],
+    "D": [
+     14,
+     6
+    ],
+    "C": [
+     14,
+     8
+    ]
+   },
+   "hp": 15,
+   "sp": 20,
+   "correct": "4♥",
+   "why": "15 hp og fordelingen 8-1-2-2: 4♥. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "15 HCP and the shape 8-1-2-2: 4♥. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [
+     14
+    ],
+    "H": [
+     14,
+     13,
+     10
+    ],
+    "D": [
+     14,
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     3
+    ],
+    "C": []
+   },
+   "hp": 16,
+   "sp": 24,
+   "correct": "4♥",
+   "why": "16 hp og fordelingen 1-3-9-0: 4♥. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "16 HCP and the shape 1-3-9-0: 4♥. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     8,
+     3
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     5,
+     3
+    ],
+    "C": [
+     14
+    ]
+   },
+   "hp": 18,
+   "sp": 26,
+   "correct": "4♥",
+   "why": "18 hp og fordelingen 0-3-9-1: 4♥. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "18 HCP and the shape 0-3-9-1: 4♥. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [
+     14,
+     13,
+     6,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     13
+    ],
+    "C": [
+     14,
+     9,
+     8,
+     7,
+     2
+    ]
+   },
+   "hp": 18,
+   "sp": 24,
+   "correct": "4♥",
+   "why": "18 hp og fordelingen 6-1-1-5: 4♥. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "18 HCP and the shape 6-1-1-5: 4♥. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     7
+    ],
+    "H": [],
+    "D": [
+     14,
+     8,
+     6
+    ],
+    "C": [
+     14,
+     11,
+     8,
+     7,
+     5,
+     2
+    ]
+   },
+   "hp": 15,
+   "sp": 20,
+   "correct": "4♥",
+   "why": "15 hp og fordelingen 4-0-3-6: 4♥. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "15 HCP and the shape 4-0-3-6: 4♥. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     7,
+     5
+    ],
+    "H": [
+     8,
+     6,
+     5,
+     2
+    ],
+    "D": [
+     14,
+     7
+    ],
+    "C": [
+     14,
+     3
+    ]
+   },
+   "hp": 14,
+   "sp": 16,
+   "correct": "4♥",
+   "why": "14 hp og fordelingen 5-4-2-2: 4♥. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber.",
+   "en": {
+    "why": "14 HCP and the shape 5-4-2-2: 4♥. The call shows: Relay: slam interest, also over a double; opener describes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [
+     3
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     13,
+     11,
+     9,
+     8,
+     6,
+     4,
+     3,
+     2
+    ],
+    "C": [
+     11,
+     9,
+     5
+    ]
+   },
+   "hp": 9,
+   "sp": 15,
+   "correct": "4♠",
+   "why": "9 hp og fordelingen 1-1-8-3: 4♠. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "9 HCP and the shape 1-1-8-3: 4♠. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     6,
+     3
+    ],
+    "D": [
+     8,
+     7,
+     6,
+     4,
+     3
+    ],
+    "C": [
+     13,
+     11,
+     6,
+     2
+    ]
+   },
+   "hp": 11,
+   "sp": 16,
+   "correct": "4♠",
+   "why": "11 hp og fordelingen 0-4-5-4: 4♠. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "11 HCP and the shape 0-4-5-4: 4♠. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [
+     13,
+     2
+    ],
+    "H": [],
+    "D": [
+     14,
+     13,
+     12,
+     10,
+     9,
+     8,
+     3,
+     2
+    ],
+    "C": [
+     11,
+     7,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 19,
+   "correct": "4♠",
+   "why": "13 hp og fordelingen 2-0-8-3: 4♠. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "13 HCP and the shape 2-0-8-3: 4♠. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [
+     7,
+     5,
+     3,
+     2
+    ],
+    "H": [
+     11,
+     10
+    ],
+    "D": [],
+    "C": [
+     14,
+     13,
+     12,
+     9,
+     8,
+     7,
+     4
+    ]
+   },
+   "hp": 10,
+   "sp": 16,
+   "correct": "4♠",
+   "why": "10 hp og fordelingen 4-2-0-7: 4♠. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "10 HCP and the shape 4-2-0-7: 4♠. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [
+     12,
+     10
+    ],
+    "H": [
+     12,
+     5
+    ],
+    "D": [
+     11,
+     7
+    ],
+    "C": [
+     14,
+     12,
+     11,
+     8,
+     7,
+     6,
+     4
+    ]
+   },
+   "hp": 12,
+   "sp": 15,
+   "correct": "4♠",
+   "why": "12 hp og fordelingen 2-2-2-7: 4♠. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "12 HCP and the shape 2-2-2-7: 4♠. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [
+     8,
+     6,
+     4,
+     2
+    ],
+    "H": [
+     13,
+     11
+    ],
+    "D": [
+     13,
+     10,
+     9,
+     8,
+     5,
+     4
+    ],
+    "C": [
+     12
+    ]
+   },
+   "hp": 9,
+   "sp": 13,
+   "correct": "4♠",
+   "why": "9 hp og fordelingen 4-2-6-1: 4♠. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "9 HCP and the shape 4-2-6-1: 4♠. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [
+     11,
+     9,
+     7,
+     6,
+     5,
+     3,
+     2
+    ],
+    "H": [],
+    "D": [
+     9,
+     3
+    ],
+    "C": [
+     10,
+     8,
+     6,
+     3
+    ]
+   },
+   "hp": 1,
+   "sp": 7,
+   "correct": "4♠",
+   "why": "1 hp og fordelingen 7-0-2-4: 4♠. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "1 HCP and the shape 7-0-2-4: 4♠. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [
+     9,
+     7,
+     6,
+     5,
+     4
+    ],
+    "H": [
+     14,
+     7,
+     6,
+     3,
+     2
+    ],
+    "D": [
+     11,
+     9
+    ],
+    "C": [
+     13
+    ]
+   },
+   "hp": 8,
+   "sp": 12,
+   "correct": "4♠",
+   "why": "8 hp og fordelingen 5-5-2-1: 4♠. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "8 HCP and the shape 5-5-2-1: 4♠. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     6,
+     5,
+     4,
+     2
+    ],
+    "H": [
+     14,
+     11,
+     7,
+     6,
+     2
+    ],
+    "D": [
+     11
+    ],
+    "C": []
+   },
+   "hp": 12,
+   "sp": 20,
+   "correct": "4♠",
+   "why": "12 hp og fordelingen 7-5-1-0: 4♠. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "12 HCP and the shape 7-5-1-0: 4♠. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [],
+    "H": [
+     10,
+     9,
+     8,
+     4
+    ],
+    "D": [
+     14,
+     13,
+     11,
+     10,
+     8,
+     6,
+     3
+    ],
+    "C": [
+     10,
+     5
+    ]
+   },
+   "hp": 8,
+   "sp": 14,
+   "correct": "4♠",
+   "why": "8 hp og fordelingen 0-4-7-2: 4♠. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "8 HCP and the shape 0-4-7-2: 4♠. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     8,
+     5,
+     4,
+     3,
+     2
+    ],
+    "H": [],
+    "D": [
+     14,
+     12,
+     11,
+     10
+    ],
+    "C": [
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 21,
+   "correct": "4♠",
+   "why": "13 hp og fordelingen 8-0-4-1: 4♠. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "13 HCP and the shape 8-0-4-1: 4♠. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  },
+  {
+   "situation": "svarer_efter_dobl_4ru",
+   "hand": {
+    "S": [
+     14,
+     3,
+     2
+    ],
+    "H": [
+     5,
+     3
+    ],
+    "D": [
+     9,
+     8,
+     5,
+     4
+    ],
+    "C": [
+     13,
+     9,
+     8,
+     2
+    ]
+   },
+   "hp": 7,
+   "sp": 8,
+   "correct": "4♠",
+   "why": "7 hp og fordelingen 3-2-4-4: 4♠. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer.",
+   "en": {
+    "why": "7 HCP and the shape 3-2-4-4: 4♠. The call shows: Sign-off: no slam interest, also over a double; opener passes."
+   }
+  }
+ ]
+}

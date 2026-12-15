@@ -1,0 +1,172 @@
+Namyats (4♣ / 4♦)
+beskrivelse: 4♣ er en stærk 4♥-åbning og 4♦ en stærk 4♠-åbning (8–9 stik, 7+ kort). Direkte 4♥/4♠ er den svagere spærreåbning. Svarer afviser med at melde farven og viser sleminteresse med relæet.
+
+# Regelfilen er bygget af Franks liste (opgave 3, 15. december 2026) og rettet efter kildetjek mod Wikipedia og BridgeBum:
+#  - svarene er ikke byttet: over 4♣ er 4♥ afslag (åbner passer) og 4♦ relæet med sleminteresse; over 4♦ er 4♠ afslag og 4♥ relæet;
+#  - styrken er stik og trumfkvalitet (7+ kort, mindst 2 af de 3 øverste honnører); hp-grænserne i filen er træningsskøn (kilderne giver ingen hp-tal)
+#    og står ikke på kortet: Namyats 11–15 hp, direkte 4M 4–10 hp, relæ med 14+ hp hos svarer, åbners maksimum 13+ hp;
+#  - efter dobling af 4♣/4♦ gælder svarene som før (BridgeBum: "Conventional Namyats responses still apply over a double"); redobling og naturlige svar over indmelding er ikke med;
+#  - 4♠ over 4♣ (naturligt, meget lang spar) og 4NT/6M direkte er ikke med;
+#  - åbners genmelding efter relæet er efter aftale i kilderne: her 4M med minimum, ellers cuebid af den billigste kontrol (es eller renonce) i
+#    sidefarverne, og 4M også med maksimum uden kontrol.
+# `trumf:` er åbningsfarven. Modstanderne passer, undtagen i de to situationer efter dobling.
+
+situationer:
+
+  # Åbningen med hjerter
+  - id: aabning_hj
+    forloeb: "?"
+    trumf: hjerter
+    uden_for:
+      # Kræver 7+ hjerter og en hånd uden egen spar
+      - "hjerter <= 6"
+      - "spar >= 5"
+      # For svag til en spærreåbning
+      - "hp <= 3"
+      # For stærk (åbner 2♣) eller for dårlig trumf til Namyats
+      - "hp >= 16"
+      - "hp >= 11 og toppe(trumf) <= 1"
+    regler:
+      - melding: "4♣"
+        betingelse: "hp >= 11 og toppe(trumf) >= 2"
+        naeste: "svarer_efter_4kl"
+        viser: "Namyats: stærk 4♥-åbning, 7+ hjerter, 8–9 stik og mindst 2 af de tre øverste hjerterhonnører"
+        viser_en: "Namyats: a strong 4♥ opening, 7+ hearts, 8–9 tricks and at least 2 of the top three heart honours"
+      - melding: "4♥"
+        betingelse: "hp <= 10"
+        viser: "Spærreåbning: 7+ hjerter og 7–8 stik, svagere end Namyats"
+        viser_en: "Preemptive opening: 7+ hearts and 7–8 tricks, weaker than Namyats"
+
+  # Åbningen med spar
+  - id: aabning_sp
+    forloeb: "?"
+    trumf: spar
+    uden_for:
+      - "spar <= 6"
+      - "hjerter >= 5"
+      - "hp <= 3"
+      - "hp >= 16"
+      - "hp >= 11 og toppe(trumf) <= 1"
+    regler:
+      - melding: "4♦"
+        betingelse: "hp >= 11 og toppe(trumf) >= 2"
+        naeste: "svarer_efter_4ru"
+        viser: "Namyats: stærk 4♠-åbning, 7+ spar, 8–9 stik og mindst 2 af de tre øverste sparhonnører"
+        viser_en: "Namyats: a strong 4♠ opening, 7+ spades, 8–9 tricks and at least 2 of the top three spade honours"
+      - melding: "4♠"
+        betingelse: "hp <= 10"
+        viser: "Spærreåbning: 7+ spar og 7–8 stik, svagere end Namyats"
+        viser_en: "Preemptive opening: 7+ spades and 7–8 tricks, weaker than Namyats"
+
+  # Svarers melding efter 4♣
+  - id: svarer_efter_4kl
+    forloeb: "4♣ - Pas - ?"
+    trumf: hjerter
+    uden_for:
+      # Meget lang spar melder 4♠ naturligt (ikke med)
+      - "spar >= 6"
+    regler:
+      - melding: "4♦"
+        betingelse: "hp >= 14"
+        naeste: "aabner_efter_relae_hj"
+        viser: "Relæ: sleminteresse; åbner uddyber sin hånd"
+        viser_en: "Relay: slam interest; opener describes the hand"
+      - melding: "4♥"
+        betingelse: "hp <= 13"
+        viser: "Afslag: ingen sleminteresse; åbner passer"
+        viser_en: "Sign-off: no slam interest; opener passes"
+
+  # Svarers melding efter 4♦
+  - id: svarer_efter_4ru
+    forloeb: "4♦ - Pas - ?"
+    trumf: spar
+    uden_for:
+      - "hjerter >= 6"
+    regler:
+      - melding: "4♥"
+        betingelse: "hp >= 14"
+        naeste: "aabner_efter_relae_sp"
+        viser: "Relæ: sleminteresse; åbner uddyber sin hånd"
+        viser_en: "Relay: slam interest; opener describes the hand"
+      - melding: "4♠"
+        betingelse: "hp <= 13"
+        viser: "Afslag: ingen sleminteresse; åbner passer"
+        viser_en: "Sign-off: no slam interest; opener passes"
+
+  # Åbners genmelding efter 4♣ – 4♦
+  - id: aabner_efter_relae_hj
+    forloeb: "4♣ - Pas - 4♦ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 11 og hp <= 15 og hjerter >= 7 og spar <= 4 og toppe(trumf) >= 2"
+    regler:
+      - melding: "4♠"
+        betingelse: "hp >= 13 og kontrol(spar) == 1"
+        viser: "Cuebid: es eller renonce i spar, og maksimum"
+        viser_en: "Cue-bid: the ace or a void in spades, and a maximum"
+      - melding: "5♣"
+        betingelse: "hp >= 13 og kontrol(spar) != 1 og kontrol(kloer) == 1"
+        viser: "Cuebid: es eller renonce i klør, og maksimum"
+        viser_en: "Cue-bid: the ace or a void in clubs, and a maximum"
+      - melding: "5♦"
+        betingelse: "hp >= 13 og kontrol(spar) != 1 og kontrol(kloer) != 1 og kontrol(ruder) == 1"
+        viser: "Cuebid: es eller renonce i ruder, og maksimum"
+        viser_en: "Cue-bid: the ace or a void in diamonds, and a maximum"
+      - melding: "4♥"
+        betingelse: "hp <= 12 eller (hp >= 13 og kontrol(spar) != 1 og kontrol(kloer) != 1 og kontrol(ruder) != 1)"
+        viser: "Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang"
+        viser_en: "A minimum, or a maximum without a side-suit control: stop in game"
+
+  # Åbners genmelding efter 4♦ – 4♥
+  - id: aabner_efter_relae_sp
+    forloeb: "4♦ - Pas - 4♥ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 11 og hp <= 15 og spar >= 7 og hjerter <= 4 og toppe(trumf) >= 2"
+    regler:
+      - melding: "5♣"
+        betingelse: "hp >= 13 og kontrol(kloer) == 1"
+        viser: "Cuebid: es eller renonce i klør, og maksimum"
+        viser_en: "Cue-bid: the ace or a void in clubs, and a maximum"
+      - melding: "5♦"
+        betingelse: "hp >= 13 og kontrol(kloer) != 1 og kontrol(ruder) == 1"
+        viser: "Cuebid: es eller renonce i ruder, og maksimum"
+        viser_en: "Cue-bid: the ace or a void in diamonds, and a maximum"
+      - melding: "5♥"
+        betingelse: "hp >= 13 og kontrol(kloer) != 1 og kontrol(ruder) != 1 og kontrol(hjerter) == 1"
+        viser: "Cuebid: es eller renonce i hjerter, og maksimum"
+        viser_en: "Cue-bid: the ace or a void in hearts, and a maximum"
+      - melding: "4♠"
+        betingelse: "hp <= 12 eller (hp >= 13 og kontrol(kloer) != 1 og kontrol(ruder) != 1 og kontrol(hjerter) != 1)"
+        viser: "Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang"
+        viser_en: "A minimum, or a maximum without a side-suit control: stop in game"
+
+  # Svarers melding, når modparten dobler 4♣ (efter aftale en udspilsdobling)
+  - id: svarer_efter_dobl_4kl
+    forloeb: "4♣ - Dobl - ?"
+    trumf: hjerter
+    uden_for:
+      - "spar >= 6"
+    regler:
+      - melding: "4♦"
+        betingelse: "hp >= 14"
+        viser: "Relæ: sleminteresse, også efter dobling; åbner uddyber"
+        viser_en: "Relay: slam interest, also over a double; opener describes"
+      - melding: "4♥"
+        betingelse: "hp <= 13"
+        viser: "Afslag: ingen sleminteresse, også efter dobling; åbner passer"
+        viser_en: "Sign-off: no slam interest, also over a double; opener passes"
+
+  # Svarers melding, når modparten dobler 4♦
+  - id: svarer_efter_dobl_4ru
+    forloeb: "4♦ - Dobl - ?"
+    trumf: spar
+    uden_for:
+      - "hjerter >= 6"
+    regler:
+      - melding: "4♥"
+        betingelse: "hp >= 14"
+        viser: "Relæ: sleminteresse, også efter dobling; åbner uddyber"
+        viser_en: "Relay: slam interest, also over a double; opener describes"
+      - melding: "4♠"
+        betingelse: "hp <= 13"
+        viser: "Afslag: ingen sleminteresse, også efter dobling; åbner passer"
+        viser_en: "Sign-off: no slam interest, also over a double; opener passes"
