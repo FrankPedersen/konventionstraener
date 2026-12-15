@@ -109,6 +109,8 @@
   .btn.primary{ background:var(--sg-primary); color:var(--sg-on-primary); }
   .btn.primary:hover{ background:var(--sg-primary-active); box-shadow:none; }
   .source{ margin-top:var(--sg-space-lg); }
+  .omfang{ font-size:.8125rem; color:var(--sg-body); margin:calc(-1 * var(--sg-space-sm)) 0 var(--sg-space-md); }
+  .omfang:empty{ display:none; }
 
   /* profilvalg (Kampen om kontrakten) */
   .profiles{ display:none; gap:var(--sg-space-sm); align-items:center; flex-wrap:wrap; font-size:.875rem; margin:var(--sg-space-sm) 0 0; }
@@ -170,6 +172,7 @@
     <p class="eyebrow" id="group"></p>
     <h1 id="title" data-en="Training">Træning</h1>
     <p class="deck" id="desc"></p>
+    <p class="omfang" id="omfang"></p>
     <div class="profiles" id="profiles"><span class="lbl" data-en="Profile:">Profil:</span></div>
   </section>
 
@@ -511,6 +514,10 @@ function startRound(){
   remember(id);
   let hands = POOL.hands;
   if (PROFILE) hands = hands.map(h => resolveForProfile(h, PROFILE)).filter(Boolean);
+  // Antal forskellige situationer beregnes af puljen, så nye konventioner og nye situationer tæller med af sig selv
+  const antal = new Set(hands.map(h => h.situation)).size;
+  $('omfang').textContent = antal === 1 ? T('1 situation i denne træner', '1 situation in this trainer')
+    : T(`${antal} forskellige situationer i denne træner`, `${antal} different situations in this trainer`);
   Q = shuffle(hands).slice(0, ROUND_SIZE).map(h => buildQuestion(h, POOL.situations[h.situation]));
   render();
 }
