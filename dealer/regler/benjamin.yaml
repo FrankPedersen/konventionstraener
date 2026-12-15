@@ -1,0 +1,104 @@
+Benjamin Twos (2♣ / 2♦ åbning, Acol)
+beskrivelse: I Benjamin-Acol er 2♣ en stærk, forcerende åbning, 2♦ den allerstærkeste (kunstig, krav til udgang), og 2♥/2♠ er svage. Over 2♣ er 2♦ det negative svar (0–7 hp); andre svar er positive.
+
+# Regelfilen er bygget af Franks liste (opgave 3, 15. december 2026) og rettet efter kildetjek mod Wikipedia (Benjamin Twos) og Jolly Good Bridge (The Benjamin 2♣/2♦ Bridge Bidding System):
+#  - 2♣ er forcerende og 2♦ den stærkeste åbning (AI-forslagets styrker og svar over 2♣ var forkerte); 2♥/2♠ er svage (Jolly Good: 6–10 hp, ordentlig 6-farve);
+#  - styrkerne følger Jolly Good Bridges tabel (2♣: 17–18 hp med 7+ farve, 19–20 med 6+, 21–22 jævn med 5+ farve, 23–24 ubalanceret; 2♦: 23+ jævn); kilderne er indbyrdes uenige om grænserne, og Wikipedia har 2♣ som 17–23 hp med 6+ farve eller jævn 22–24. Hænder uden for tabellen (fx 2♦ med 10 stik) er ikke med;
+#  - svar over 2♣: 2♦ negativt 0–7 hp (Jolly Good); de positive svar (8+ hp, 5+ farve, 2NT uden 5-farve) er et træningsskøn, kilderne giver kun eksempler;
+#  - åbners genmelding efter 2♣ – 2♦: naturlig farve (5+ i major, 6+ i minor; Jolly Good). Svar på 2♦-åbningen, stikangivelserne og åbners videre meldinger er ikke med: kilderne beskriver dem ikke ens;
+#  - Benjamin er uforenelig med Multi 2♦ og de andre systemer her og er derfor en egen Acol-træner. Modstanderne passer.
+
+situationer:
+
+  # Åbningen med stærk hånd eller svag to
+  - id: aabning
+    forloeb: "?"
+    uden_for:
+      - "ikke ((jævn og hp >= 23) eller (jævn og hp >= 21 og hp <= 22 og (spar >= 5 eller hjerter >= 5 eller ruder >= 5 eller kloer >= 5)) eller (ikke jævn og hp >= 23 og hp <= 24) eller (ikke jævn og hp >= 19 og hp <= 20 og (spar >= 6 eller hjerter >= 6 eller ruder >= 6 eller kloer >= 6)) eller (ikke jævn og hp >= 17 og hp <= 18 og (spar >= 7 eller hjerter >= 7 eller ruder >= 7 eller kloer >= 7)) eller (hjerter >= 6 og spar <= 5 og hp >= 6 og hp <= 10 og toppe(hjerter) >= 2) eller (spar >= 6 og hjerter <= 5 og hp >= 6 og hp <= 10 og toppe(spar) >= 2))"
+    regler:
+      - melding: "2♦"
+        betingelse: "jævn og hp >= 23"
+        viser: "Kunstig og krav: 23+ hp og jævn (meget stærk, ikke nødvendigvis ruder)"
+        viser_en: "Artificial and game forcing: 23+ HCP and balanced (very strong, says nothing about diamonds)"
+      - melding: "2♣"
+        betingelse: "jævn og hp >= 21 og hp <= 22 og (spar >= 5 eller hjerter >= 5 eller ruder >= 5 eller kloer >= 5)"
+        naeste: "svarer_efter_2kl"
+        viser: "Krav: jævn hånd med 21–22 hp og en 5-farve"
+        viser_en: "Forcing: a balanced hand with 21–22 HCP and a five-card suit"
+      - melding: "2♣"
+        betingelse: "ikke jævn og hp >= 23 og hp <= 24"
+        naeste: "svarer_efter_2kl"
+        viser: "Krav: ubalanceret hånd med 23–24 hp"
+        viser_en: "Forcing: an unbalanced hand with 23–24 HCP"
+      - melding: "2♣"
+        betingelse: "ikke jævn og hp >= 19 og hp <= 20 og (spar >= 6 eller hjerter >= 6 eller ruder >= 6 eller kloer >= 6)"
+        naeste: "svarer_efter_2kl"
+        viser: "Krav: 19–20 hp og en 6-farve"
+        viser_en: "Forcing: 19–20 HCP and a six-card suit"
+      - melding: "2♣"
+        betingelse: "ikke jævn og hp >= 17 og hp <= 18 og (spar >= 7 eller hjerter >= 7 eller ruder >= 7 eller kloer >= 7)"
+        naeste: "svarer_efter_2kl"
+        viser: "Krav: 17–18 hp og en 7-farve"
+        viser_en: "Forcing: 17–18 HCP and a seven-card suit"
+      - melding: "2♥"
+        betingelse: "hjerter >= 6 og spar <= 5 og hp >= 6 og hp <= 10 og toppe(hjerter) >= 2"
+        viser: "Svag: 6+ hjerter med to af de tre øverste honnører, 6–10 hp"
+        viser_en: "Weak: six or more hearts with two of the top three honours, 6–10 HCP"
+      - melding: "2♠"
+        betingelse: "spar >= 6 og hjerter <= 5 og hp >= 6 og hp <= 10 og toppe(spar) >= 2"
+        viser: "Svag: 6+ spar med to af de tre øverste honnører, 6–10 hp"
+        viser_en: "Weak: six or more spades with two of the top three honours, 6–10 HCP"
+
+  # Svarers melding efter 2♣
+  - id: svarer_efter_2kl
+    forloeb: "2♣ - Pas - ?"
+    regler:
+      - melding: "2♦"
+        betingelse: "hp <= 7"
+        naeste: "aabner_efter_2ru"
+        viser: "Negativt svar: 0–7 hp"
+        viser_en: "Negative response: 0–7 HCP"
+      - melding: "2♠"
+        betingelse: "hp >= 8 og spar >= 5"
+        viser: "Positivt: 8+ hp og mindst 5 spar"
+        viser_en: "Positive: 8+ HCP and at least five spades"
+      - melding: "2♥"
+        betingelse: "hp >= 8 og hjerter >= 5 og spar <= 4"
+        viser: "Positivt: 8+ hp og mindst 5 hjerter"
+        viser_en: "Positive: 8+ HCP and at least five hearts"
+      - melding: "3♦"
+        betingelse: "hp >= 8 og ruder >= 5 og spar <= 4 og hjerter <= 4 og ikke (kloer længere end ruder)"
+        viser: "Positivt: 8+ hp og mindst 5 ruder"
+        viser_en: "Positive: 8+ HCP and at least five diamonds"
+      - melding: "3♣"
+        betingelse: "hp >= 8 og kloer >= 5 og spar <= 4 og hjerter <= 4 og kloer længere end ruder"
+        viser: "Positivt: 8+ hp og mindst 5 klør"
+        viser_en: "Positive: 8+ HCP and at least five clubs"
+      - melding: "2NT"
+        betingelse: "hp >= 8 og spar <= 4 og hjerter <= 4 og ruder <= 4 og kloer <= 4"
+        viser: "Positivt: 8+ hp uden 5-farve"
+        viser_en: "Positive: 8+ HCP without a five-card suit"
+
+  # Åbners genmelding efter det negative svar
+  - id: aabner_efter_2ru
+    forloeb: "2♣ - Pas - 2♦ - Pas - ?"
+    uden_for:
+      - "ikke ((hjerter >= 5 og ikke (spar længere end hjerter)) eller (spar >= 5 og spar længere end hjerter) eller (spar <= 4 og hjerter <= 4 og ruder >= 6 og ikke (kloer længere end ruder)) eller (spar <= 4 og hjerter <= 4 og kloer >= 6 og kloer længere end ruder))"
+    regler:
+      - melding: "2♥"
+        betingelse: "hjerter >= 5 og ikke (spar længere end hjerter)"
+        viser: "Naturligt: 5+ hjerter"
+        viser_en: "Natural: five or more hearts"
+      - melding: "2♠"
+        betingelse: "spar >= 5 og spar længere end hjerter"
+        viser: "Naturligt: 5+ spar"
+        viser_en: "Natural: five or more spades"
+      - melding: "3♦"
+        betingelse: "spar <= 4 og hjerter <= 4 og ruder >= 6 og ikke (kloer længere end ruder)"
+        viser: "Naturligt: 6+ ruder"
+        viser_en: "Natural: six or more diamonds"
+      - melding: "3♣"
+        betingelse: "spar <= 4 og hjerter <= 4 og kloer >= 6 og kloer længere end ruder"
+        viser: "Naturligt: 6+ klør"
+        viser_en: "Natural: six or more clubs"
+
