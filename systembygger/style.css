@@ -56,13 +56,37 @@
   .sb table.sb-kort td[data-l]::before{ content:attr(data-l) ": "; font-weight:600; }
 }
 
-/* Udskrift: kun aftalen */
+/* Valgfelter */
+.sb-felt{ border:0; background:var(--sg-canvas); border-radius:var(--sg-radius-md); padding:var(--sg-space-md) var(--sg-space-lg); margin:var(--sg-space-sm) 0; min-width:0; }
+.sb-felt legend{ font-weight:600; padding:0 var(--sg-space-xs); max-width:100%; }
+.sb-valg{ display:flex; gap:var(--sg-space-sm); align-items:flex-start; margin:var(--sg-space-xxs) 0; min-height:32px; }
+.sb-valg input{ margin-top:.3rem; width:1.1rem; height:1.1rem; flex:none; }
+.sb-valg small, .sb-felt small{ margin-left:.4rem; color:var(--sg-body); }
+.sb-eget{ display:flex; flex-wrap:wrap; gap:var(--sg-space-xs); margin-top:var(--sg-space-sm); }
+.sb-eget input{ flex:1 1 12rem; min-width:0; }
+.sb-advar{ color:#8a5a00; }
+.sb-intet{ color:var(--sg-body); }
+.sb-chip{ display:inline-block; padding:1px 8px; margin:1px 4px 1px 0; border-radius:var(--sg-radius-md); }
+.sb-chip small{ display:block; font-size:.7rem; color:var(--sg-body); margin:0; }
+.sb-noegle{ margin:var(--sg-space-sm) 0; }
+.sb-visning{ margin:var(--sg-space-md) 0; overflow-x:auto; }
+.sb-dok h1,.sb-ovs h1{ font-size:1.25rem; }
+.sb-dok h2,.sb-ovs h2{ font-size:1.05rem; }
+.sb-dokafsnit{ padding:var(--sg-space-xs) var(--sg-space-sm); border-radius:var(--sg-radius-md); }
+
+/* Udskrift: kun det valgte ark */
 #sb-print{ display:none; }
 @media print{
-  body > *:not(main){ display:none !important; }
-  .sb > *:not(#sb-print){ display:none !important; }
-  #sb-print{ display:block; }
-  #sb-print table{ font-size:9pt; }
-  #sb-print h2{ break-after:avoid; }
+  body[data-print] > *:not(main){ display:none !important; }
+  body[data-print] .sb > *:not(#sb-print){ display:none !important; }
+  body[data-print] #sb-print{ display:block; }
+  #sb-print{ color:#000; }
+  #sb-print table{ font-size:8.5pt; width:100%; }
+  #sb-print td,#sb-print th{ padding:1px 4px; }
+  #sb-print h1{ font-size:13pt; margin:0 0 4pt; }
+  #sb-print h2{ font-size:10pt; margin:6pt 0 2pt; break-after:avoid; }
   #sb-print tr{ break-inside:avoid; }
+  #sb-print .sb-chip{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  #sb-print .sb-dokafsnit{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  @page{ size:A4; margin:10mm; }
 }

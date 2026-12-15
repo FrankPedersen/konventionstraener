@@ -100,3 +100,98 @@ test('Bilag A samles af de valgte modulers kort', () => {
   assert.ok(rækker.length >= 1);
   assert.equal(alerteringer([], moduler, kort).length, 0);
 });
+
+// ---------- Opgave 2: 56 felter med valg (SPEC-systembygger-valg.md) ----------
+import { valgLinjer, effektiveSvar, valgStatus, oversigt } from '../systembygger/logik.js';
+const valgData = laes('data/valg.json');
+
+test('der er 56 felter med unikke id, nummer 1–56 og et mål, der findes', () => {
+  const ids = new Set(rubrikker.map((r) => r.id));
+  assert.equal(valgData.felter.length, 56);
+  assert.deepEqual(valgData.felter.map((f) => f.nr), Array.from({ length: 56 }, (_, i) => i + 1));
+  assert.equal(new Set(valgData.felter.map((f) => f.id)).size, 56);
+  for (const f of valgData.felter) {
+    assert.ok(ids.has(f.maal), `${f.id}: mål ${f.maal}`);
+    assert.ok(f.valg.length >= 2, f.id);
+  }
+});
+
+test('hvert valg har label, kortTekst højst 35 tegn, dokumentTekst og kendt type; kortId findes', () => {
+  for (const f of valgData.felter) {
+    const ids = new Set(f.valg.map((o) => o.id));
+    assert.equal(ids.size, f.valg.length, `${f.id}: unikke valg-id`);
+    for (const o of f.valg) {
+      assert.ok(o.label && o.kort && o.dok, `${f.id}${o.id}`);
+      assert.ok(o.kort.length <= 35, `${f.id}${o.id}: kortTekst ${o.kort.length} tegn`);
+      assert.ok(o.dok.length > o.kort.length || o.dok.length > 20, `${f.id}${o.id}: dokumentTekst`);
+      assert.ok(Object.hasOwn(valgData.typer, o.type), `${f.id}${o.id}: type`);
+      if (o.kortId) assert.ok(kort(o.kortId).id, `${f.id}${o.id}: kortId ${o.kortId}`);
+      for (const u of o.udelukker || []) assert.ok(ids.has(u) && u !== o.id, `${f.id}${o.id}: udelukker ${u}`);
+    }
+  }
+});
+
+test('valget overføres til kortets rubrik og til dokumentet; Eget valg bruges begge steder', () => {
+  const s = tomtSystem();
+  const f = valgData.felter.find((x) => x.nr === 3);
+  s.valg = { [f.id]: { v: ['a'], eget: '' } };
+  const l = valgLinjer(s, valgData)[0];
+  assert.equal(l.felt.id, f.id);
+  assert.equal(l.kortTekst, f.valg[0].kort);
+  assert.equal(l.dokTekst, f.valg[0].dok);
+  assert.equal(effektiveSvar(s, valgData, rubrikker)[f.maal], f.valg[0].kort);
+  s.valg[f.id].eget = 'Min egen tekst på mere end femogtredive tegn i alt';
+  const l2 = valgLinjer(s, valgData)[0];
+  assert.equal(l2.overflow, true);
+  assert.match(l2.kortTekst, /Min egen tekst/);
+  assert.match(l2.dokTekst, /Min egen tekst/);
+  s.valg[f.id] = { v: [], eget: 'Kort' };
+  assert.equal(valgLinjer(s, valgData)[0].overflow, false);
+});
+
+test('eget svar i guiden bevares sammen med valgenes tekst, og status tæller begge', () => {
+  const s = tomtSystem();
+  const f = valgData.felter[2];
+  s.valg = { [f.id]: { v: ['a'], eget: '' } };
+  s.svar[f.maal] = 'Noter';
+  const e = effektiveSvar(s, valgData, rubrikker);
+  assert.ok(e[f.maal].includes(f.valg[0].kort) && e[f.maal].includes('Noter'));
+  assert.equal(status({ svar: e }, rubrikker).udfyldt, 1);
+  assert.deepEqual(valgStatus(s, valgData), { besvaret: 1, i_alt: 56 });
+});
+
+test('import afviser ukendte felter og valg, flere valg i et enkeltvalg og udelukkede valg', () => {
+  const f20 = valgData.felter.find((x) => x.nr === 20);
+  const f1 = valgData.felter[0];
+  const ok = (valg) => validerSystem({ ...tomtSystem(), valg }, rubrikker, moduler, valgData);
+  assert.deepEqual(ok({ [f1.id]: { v: ['a'], eget: '' } }), []);
+  assert.ok(ok({ findes: { v: ['a'], eget: '' } }).length);
+  assert.ok(ok({ [f1.id]: { v: ['z'], eget: '' } }).length);
+  assert.ok(ok({ [f1.id]: { v: ['a', 'b'], eget: '' } }).length, 'enkeltvalg');
+  assert.deepEqual(ok({ [f20.id]: { v: ['a', 'c', 'g'], eget: '' } }), [], 'multivalg');
+  assert.ok(ok({ [f20.id]: { v: ['a', 'b'], eget: '' } }).length, 'Stayman og ASS udelukker hinanden');
+  assert.ok(ok({ [f1.id]: { v: [], eget: 'x'.repeat(201) } }).length);
+});
+
+test('Markdown og oversigt indeholder valgene; typen giver farven; rå HTML undgås', () => {
+  const s = tomtSystem();
+  const f = valgData.felter.find((x) => x.nr === 12);
+  s.valg = { [f.id]: { v: ['a'], eget: '<b>x</b>' } };
+  const md = tilMarkdown(s, rubrikker, valgData);
+  assert.match(md, /Namyats/);
+  assert.doesNotMatch(md, /<b>/);
+  const o = oversigt(s, valgData);
+  assert.equal(o.reduce((n, g) => n + g.rader.length, 0), 56);
+  const r = o.flatMap((g) => g.rader).find((x) => x.nr === 12);
+  assert.equal(r.type, 's');
+  assert.equal(o.flatMap((g) => g.rader).find((x) => x.nr === 1).tekst, '');
+});
+
+test('Bilag A tager valgenes kort med', () => {
+  const s = tomtSystem();
+  const f = valgData.felter.find((x) => x.nr === 6);
+  s.valg = { [f.id]: { v: ['a'], eget: '' } };
+  const rk = alerteringer([], moduler, kort, valgLinjer(s, valgData).flatMap((l) => l.valgte.map((o) => o.kortId).filter(Boolean)));
+  assert.equal(rk.length, 1);
+  assert.match(rk[0].alert, /2♦/);
+});

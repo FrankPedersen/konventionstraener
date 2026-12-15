@@ -1,5 +1,5 @@
 // Systembygger: siden (SPEC-systembygger.md). Al tekst sættes med textContent, aldrig som HTML.
-import { status, niveau, konflikter, validerSystem, tilMarkdown, tomtSystem, alerteringer, MAX_SVAR } from './logik.js';
+import { status, niveau, konflikter, validerSystem, tilMarkdown, tomtSystem, alerteringer, valgLinjer, effektiveSvar, valgStatus, oversigt } from './logik.js';
 
 const NOEGLE = 'systembygger:v1';
 const NIVEAUNAVN = { 1: 'Basis', 2: 'Let videregående', 3: 'Videregående', 4: 'Avanceret', 5: 'Ekspert' };
@@ -18,14 +18,14 @@ function el(tag, a = {}, ...b) {
   return e;
 }
 
-let rubrikker, moduler, skabeloner, sys, fane = 'start', gIndex = 0, vis = 5, besked = null;
+let rubrikker, moduler, valgData, skabeloner, sys, fane = 'start', gIndex = 0, vis = 5, besked = null, farver = false;
 const kortCache = {};
 
-function gem() { try { localStorage.setItem(NOEGLE, JSON.stringify({ system: sys, vis })); } catch { /* lageret er slået fra */ } }
+function gem() { try { localStorage.setItem(NOEGLE, JSON.stringify({ system: sys, vis, farver })); } catch { /* lageret er slået fra */ } }
 function laes() {
   try {
     const d = JSON.parse(localStorage.getItem(NOEGLE) || 'null');
-    if (d && validerSystem(d.system, rubrikker, moduler).length === 0) { sys = d.system; vis = [1, 2, 3, 4, 5].includes(d.vis) ? d.vis : 5; return; }
+    if (d && validerSystem(d.system, rubrikker, moduler, valgData).length === 0) { sys = d.system; vis = [1, 2, 3, 4, 5].includes(d.vis) ? d.vis : 5; farver = d.farver === true; return; }
   } catch { /* ugyldigt gemt system */ }
   sys = tomtSystem();
 }
@@ -54,10 +54,10 @@ function laesSkabelon(navn) {
 }
 
 function statuslinje() {
-  const s = status({ svar: sys.svar }, synlige());
+  const s = status({ svar: effektiveSvar(sys, valgData, rubrikker) }, synlige());
   const n = niveau(sys.moduler, moduler);
   return el('div', { class: 'sb-status', role: 'region', 'aria-label': 'Status' },
-    el('div', { class: 'sb-raekke' }, el('span', { class: 'sb-tal' }, `${s.udfyldt} af ${s.i_alt} rubrikker udfyldt (${s.pct} %)`),
+    el('div', { class: 'sb-raekke' }, el('span', { class: 'sb-tal' }, `${s.udfyldt} af ${s.i_alt} rubrikker udfyldt (${s.pct} %)`), el('span', {}, `${valgStatus(sys, valgData).besvaret} af ${valgData.felter.length} valgfelter besvaret`),
       n.niveau ? el('span', {}, `Jeres niveau: ${n.niveau} (${NIVEAUNAVN[n.niveau]})`) : null),
     el('progress', { max: s.i_alt, value: s.udfyldt, 'aria-label': 'Udfyldte rubrikker' }),
     el('div', { class: 'sb-niv' }, [1, 2, 3, 4, 5].filter((k) => k <= vis && s.niveauer[k].i_alt).map((k) => el('span', {}, `${k} ${NIVEAUNAVN[k]}: ${s.niveauer[k].udfyldt}/${s.niveauer[k].i_alt}`))));
@@ -119,59 +119,178 @@ function guide() {
       el('button', { type: 'button', class: 'sb-knap', onclick: () => { const i = liste.findIndex((x, j) => j > gIndex && !(sys.svar[x.id] || '').trim()); if (i >= 0) { gIndex = i; tegn(); } } }, 'Næste tomme')));
 }
 
-function aftalen() {
-  const s = status({ svar: sys.svar }, synlige());
-  const ud = [el('h2', {}, 'Aftalen')];
-  if (s.mangler.length) ud.push(el('div', { class: 'sb-besked advar' }, `Mangler: ${s.mangler.slice(0, 5).map((m) => m.dbf).join('; ')}${s.mangler.length > 5 ? ` og ${s.mangler.length - 5} flere` : ''}.`));
-  else ud.push(el('div', { class: 'sb-besked' }, 'Alle rubrikker på dette niveau er udfyldt.'));
-  ud.push(...tabel(true));
+const FARVE = { n: '#EDF3E9', k: '#E9EEF6', s: '#FAF3E0', u: '#F7EBE0', p: '#F4E3E3', d: '#F2F2F2' };
+const KORTMAX = 35;
+
+function chip(type, tekst, medFarver) {
+  if (!tekst) return el('span', { class: 'sb-intet' }, '–');
+  if (!medFarver || !type) return el('span', {}, tekst);
+  return el('span', { class: 'sb-chip', style: 'background:' + FARVE[type] }, tekst, el('small', {}, valgData.typer[type]));
+}
+
+function farvenoegle() {
+  return el('p', { class: 'sb-noegle' }, 'Farvenøgle: ', Object.entries(valgData.typer).map(([t, n]) => el('span', { class: 'sb-chip', style: 'background:' + FARVE[t] }, n)));
+}
+
+// ---------- Valgfane: de 56 felter ----------
+function feltEl(f) {
+  const x = (sys.valg || {})[f.id] || { v: [], eget: '' };
+  const udelukket = new Set();
+  for (const o of f.valg) if (x.v.includes(o.id)) for (const u of o.udelukker || []) udelukket.add(u);
+  const l = valgLinjer(sys, valgData).find((y) => y.felt.id === f.id);
+  const gem2 = (ny) => {
+    sys.valg = sys.valg || {};
+    if (ny.v.length || ny.eget.trim()) sys.valg[f.id] = ny; else delete sys.valg[f.id];
+    if (!Object.keys(sys.valg).length) delete sys.valg;
+    gem(); const nyt = feltEl(f); fs0.replaceWith(nyt); fs0 = nyt; stat();
+  };
+  let fs0;
+  fs0 = el('fieldset', { class: 'sb-felt', id: 'felt-' + f.nr },
+    el('legend', {}, el('b', {}, f.nr + '. '), f.rubrik, f.multi ? el('small', {}, ' (flere valg)') : null),
+    f.valg.map((o) => el('label', { class: 'sb-valg' },
+      el('input', { type: 'checkbox', checked: x.v.includes(o.id), disabled: udelukket.has(o.id), title: udelukket.has(o.id) ? 'Kan ikke vælges sammen med et valgt valg' : null,
+        onchange: (e) => gem2({ v: e.target.checked ? (f.multi ? [...x.v, o.id] : [o.id]) : x.v.filter((v) => v !== o.id), eget: x.eget }) }),
+      el('span', {}, o.label, o.kortId ? el('small', {}, el('a', { href: '../viden/konventionskort.html#' + o.kortId }, ' Kort')) : null))),
+    el('label', { class: 'sb-eget' }, 'Eget valg ',
+      el('input', { type: 'text', maxlength: 200, value: x.eget || '', 'aria-label': 'Eget valg til felt ' + f.nr, onchange: (e) => gem2({ v: x.v, eget: e.target.value }) })),
+    l ? el('p', { class: 'sb-forklaring sb-lille' }, 'På kortet: ', el('b', {}, l.kortTekst), l.overflow ? el('span', { class: 'sb-advar' }, ' Eget valg er længere end ' + KORTMAX + ' tegn og kan blive afkortet på kortet.') : null) : null);
+  return fs0;
+}
+
+function valgFane() {
+  const ud = [el('h2', {}, 'Valg'), el('p', {}, 'Hvert felt har valg, som overføres til kortets rubrik og til dokumentet. Eget valg bruges begge steder.')];
+  let sek = 0;
+  for (const f of valgData.felter) {
+    if (f.sektion !== sek) { sek = f.sektion; ud.push(el('h3', {}, 'Sektion ' + sek + ': ' + f.sektionsnavn)); }
+    ud.push(feltEl(f));
+  }
   return el('section', {}, ud);
 }
 
-function tabel(redigerbar) {
+// ---------- Dokument og oversigtsark ----------
+const kortIdFraValg = () => valgLinjer(sys, valgData).flatMap((l) => l.valgte.map((o) => o.kortId).filter(Boolean));
+function bilagRaekker() { return alerteringer(sys.moduler, moduler, (k) => kortCache[k], kortIdFraValg()); }
+function indlaesKort() {
+  const ids = [...new Set([...sys.moduler.map((id) => moduler.find((m) => m.id === id).kort), ...kortIdFraValg()].filter(Boolean))];
+  return Promise.all(ids.map((k) => (kortCache[k] ? 0 : hent('../data/kort/' + k + '.json').then((d) => { kortCache[k] = d; }).catch(() => { kortCache[k] = {}; }))));
+}
+const navneTekst = () => ((sys.navne || {}).spiller1 || 'Spiller 1') + ' og ' + ((sys.navne || {}).spiller2 || 'Spiller 2');
+
+function dokumentDOM(medFarver) {
+  const rod2 = el('div', { class: 'sb-dok' }, el('h1', {}, 'Systemaftale: ' + navneTekst()));
+  if (medFarver) rod2.append(farvenoegle());
+  let del = '';
+  for (const l of valgLinjer(sys, valgData)) {
+    if (l.felt.dokumentdel !== del) { del = l.felt.dokumentdel; rod2.append(el('h2', {}, del)); }
+    const farve = medFarver && l.valgte[0] ? 'background:' + FARVE[l.valgte[0].type] : null;
+    rod2.append(el('p', { class: 'sb-dokafsnit', style: farve }, el('b', {}, l.felt.nr + '. ' + l.felt.rubrik + ': '), l.dokTekst));
+  }
+  const tb = tabel(false);
+  if (tb.length) rod2.append(el('h2', {}, 'Øvrige rubrikker'), ...tb);
+  const rk = bilagRaekker();
+  rod2.append(el('h2', {}, 'Bilag A: Alerteres'), rk.length ? el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Konvention'), el('th', {}, 'Alerteres'))), el('tbody', {}, rk.map((x) => el('tr', {}, el('td', {}, x.titel), el('td', {}, x.alert))))) : el('p', {}, 'Ingen alerteringer fra de valgte konventioner.'));
+  return rod2;
+}
+
+function oversigtDOM(medFarver) {
+  const rod2 = el('div', { class: 'sb-ovs' }, el('h1', {}, 'Oversigtsark: ' + navneTekst()));
+  if (medFarver) rod2.append(farvenoegle());
+  for (const g of oversigt(sys, valgData)) {
+    rod2.append(el('h2', {}, 'Sektion ' + g.sektion + ': ' + g.navn),
+      el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Nr.'), el('th', {}, 'Felt'), el('th', {}, 'Valg'))),
+        el('tbody', {}, g.rader.map((r) => el('tr', {}, el('td', {}, r.nr), el('td', {}, r.rubrik), el('td', {}, chip(r.type, r.tekst, medFarver)))))));
+  }
+  return rod2;
+}
+
+function aftalen() {
+  const sec = el('section', {}, el('h2', {}, 'Aftalen'));
+  const s = status({ svar: effektiveSvar(sys, valgData, rubrikker) }, synlige());
+  sec.append(s.mangler.length ? el('div', { class: 'sb-besked advar' }, 'Mangler: ' + s.mangler.slice(0, 5).map((m) => m.dbf).join('; ') + (s.mangler.length > 5 ? ' og ' + (s.mangler.length - 5) + ' flere.' : '.')) : el('div', { class: 'sb-besked' }, 'Alle rubrikker på dette niveau er udfyldt.'));
+  const boks = el('div', { class: 'sb-visning' });
+  sec.append(el('label', {}, el('input', { type: 'checkbox', checked: farver, onchange: (e) => { farver = e.target.checked; gem(); tegn(); } }), ' Med beskrivende farver'), boks);
+  indlaesKort().then(() => boks.append(dokumentDOM(farver)));
+  return sec;
+}
+
+function oversigtFane() {
+  const boks = el('div', { class: 'sb-visning' }, oversigtDOM(farver));
+  return el('section', {}, el('h2', {}, 'Oversigtsark'),
+    el('p', {}, 'Ét ark med alle 56 felter og det valgte. Arket kan udskrives.'),
+    el('div', { class: 'sb-raekke' },
+      el('label', {}, el('input', { type: 'checkbox', checked: farver, onchange: (e) => { farver = e.target.checked; gem(); tegn(); } }), ' Med beskrivende farver'),
+      el('button', { type: 'button', class: 'sb-knap pri', onclick: () => udskriv('ovs') }, 'Udskriv oversigtsark')), boks);
+}
+
+function tabel(medNoter) {
   const ud = [];
   let gruppe = null, tbody = null;
   for (const r of synlige()) {
     const v = (sys.svar[r.id] || '').trim();
     if (!v) continue;
     if (r.gruppe !== gruppe) {
-      gruppe = r.gruppe;
-      tbody = el('tbody');
+      gruppe = r.gruppe; tbody = el('tbody');
       ud.push(el('h3', {}, gruppe), el('div', { class: 'sb-tw' }, el('table', { class: 'sb-kort' }, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Rubrik'), el('th', { scope: 'col' }, 'Aftale'))), tbody)));
     }
     tbody.append(el('tr', {}, el('td', { 'data-l': 'Rubrik' }, r.dbf), el('td', { 'data-l': 'Aftale' }, v.split('\n').flatMap((l, i) => (i ? [el('br'), l] : [l])))));
   }
-  if (!ud.length) ud.push(el('p', { class: 'sb-forklaring' }, 'Ingen rubrikker er udfyldt endnu.'));
   return ud;
 }
 
+// ---------- Forhåndsvisning af DBf-kortets rubrikker ----------
+function kortFane() {
+  const eff = effektiveSvar(sys, valgData, rubrikker);
+  const over = valgLinjer(sys, valgData).filter((l) => l.overflow);
+  const ud = [el('h2', {}, 'DBf-kort: rubrikkerne'), el('p', {}, 'Her ses, hvad valgene giver i kortets rubrikker. Selve kortets tegnede form kommer senere.')];
+  if (over.length) ud.push(el('div', { class: 'sb-besked advar' }, 'Eget valg er længere end ' + KORTMAX + ' tegn og kan blive afkortet på kortet: ' + over.map((l) => 'felt ' + l.felt.nr).join(', ') + '.'));
+  let gruppe = null, tbody = null;
+  for (const r of rubrikker) {
+    if (!eff[r.id]) continue;
+    if (r.gruppe !== gruppe) {
+      gruppe = r.gruppe; tbody = el('tbody');
+      ud.push(el('h3', {}, gruppe), el('div', { class: 'sb-tw' }, el('table', { class: 'sb-kort' }, el('thead', {}, el('tr', {}, el('th', {}, 'Rubrik'), el('th', {}, 'På kortet'))), tbody)));
+    }
+    tbody.append(el('tr', {}, el('td', { 'data-l': 'Rubrik' }, r.dbf), el('td', { 'data-l': 'På kortet' }, eff[r.id].split('\n').flatMap((l, i) => (i ? [el('br'), l] : [l])))));
+  }
+  if (!gruppe) ud.push(el('p', { class: 'sb-forklaring' }, 'Ingen rubrikker er udfyldt endnu.'));
+  return el('section', {}, ud);
+}
+
 function alerter() {
-  const sec = el('section', {}, el('h2', {}, 'Alerteringer'), el('p', {}, 'Bilag A: meldinger, der skal alerteres, samlet fra de valgte modulers kort.'));
-  const ids = sys.moduler.filter((id) => moduler.find((m) => m.id === id).kort);
-  Promise.all(ids.map((id) => { const k = moduler.find((m) => m.id === id).kort; return kortCache[k] ? 0 : hent(`../data/kort/${k}.json`).then((d) => { kortCache[k] = d; }).catch(() => { kortCache[k] = {}; }); })).then(() => {
-    const rk = alerteringer(sys.moduler, moduler, (k) => kortCache[k]);
+  const sec = el('section', {}, el('h2', {}, 'Alerteringer'), el('p', {}, 'Bilag A: meldinger, der skal alerteres, samlet fra de valgte moduler og valg.'));
+  indlaesKort().then(() => {
+    const rk = bilagRaekker();
     sec.append(rk.length ? el('div', { class: 'sb-tw' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Konvention'), el('th', {}, 'Alerteres'))),
-      el('tbody', {}, rk.map((x) => el('tr', {}, el('td', {}, x.titel), el('td', {}, x.alert)))))) : el('p', { class: 'sb-forklaring' }, 'Ingen af de valgte moduler har en tekst om alertering.'));
+      el('tbody', {}, rk.map((x) => el('tr', {}, el('td', {}, x.titel), el('td', {}, x.alert)))))) : el('p', { class: 'sb-forklaring' }, 'Ingen af de valgte moduler og valg har en tekst om alertering.'));
   });
   return sec;
 }
 
+// ---------- Hent, gem og udskriv ----------
 function hentFil(navn, tekst, type) {
-  const a = el('a', { href: URL.createObjectURL(new Blob([tekst], { type: `${type};charset=utf-8` })), download: navn });
+  const a = el('a', { href: URL.createObjectURL(new Blob([tekst], { type: type + ';charset=utf-8' })), download: navn });
   document.body.append(a); a.click(); a.remove();
 }
-const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-function wordHtml() {
-  let h = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Systemaftale</title></head><body>';
-  h += `<h1>Systemaftale: ${esc((sys.navne || {}).spiller1 || 'Spiller 1')} og ${esc((sys.navne || {}).spiller2 || 'Spiller 2')}</h1>`;
-  let g = '';
-  for (const r of rubrikker) {
-    const v = (sys.svar[r.id] || '').trim();
-    if (!v) continue;
-    if (r.gruppe !== g) { if (g) h += '</table>'; g = r.gruppe; h += `<h2>${esc(g)}</h2><table border="1" cellpadding="4" style="border-collapse:collapse">`; }
-    h += `<tr><td>${esc(r.dbf)}</td><td>${esc(v).replace(/\n/g, '<br>')}</td></tr>`;
-  }
-  return h + (g ? '</table>' : '') + '</body></html>';
+const STIL = 'body{font-family:Arial,sans-serif;font-size:10pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:3px 5px;text-align:left;vertical-align:top}.sb-chip{display:inline-block;padding:1px 6px;margin:1px 4px 1px 0}.sb-chip small{display:block;font-size:7pt}.sb-dokafsnit{padding:3px 6px}';
+const jsonSikker = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
+
+async function dokumentFil(type) {
+  await indlaesKort();
+  const d = dokumentDOM(farver);
+  const html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Systemaftale</title><style>' + STIL + '</style></head><body>' + d.outerHTML
+    + (type === 'html' ? '<script id="system-data" type="application/json">' + jsonSikker(sys) + '<\/script>' : '') + '</body></html>';
+  if (type === 'html') hentFil('Systemaftale.html', html, 'text/html'); else hentFil('Systemaftale.doc', '﻿' + html, 'application/msword');
+}
+
+async function udskriv(hvad) {
+  await indlaesKort();
+  let p = document.getElementById('sb-print');
+  if (!p) { p = el('div', { id: 'sb-print' }); rod.append(p); }
+  p.replaceChildren(hvad === 'ovs' ? oversigtDOM(farver) : dokumentDOM(farver));
+  document.body.dataset.print = hvad;
+  const ryd = () => { delete document.body.dataset.print; window.removeEventListener('afterprint', ryd); };
+  window.addEventListener('afterprint', ryd);
+  window.print();
 }
 
 function hentOgGem() {
@@ -181,8 +300,8 @@ function hentOgGem() {
     if (f.size > 500000) { besked = 'Filen er for stor.'; return tegn(); }
     try {
       const d = JSON.parse(await f.text());
-      const fejl = validerSystem(d, rubrikker, moduler);
-      if (fejl.length) { besked = `Filen kunne ikke bruges: ${fejl.slice(0, 3).join(' ')}`; return tegn(); }
+      const fejl = validerSystem(d, rubrikker, moduler, valgData);
+      if (fejl.length) { besked = 'Filen kunne ikke bruges: ' + fejl.slice(0, 3).join(' '); return tegn(); }
       sys = d; gem(); besked = 'Systemet er indlæst.'; tegn();
     } catch { besked = 'Filen er ikke gyldig JSON.'; tegn(); }
   } });
@@ -190,22 +309,21 @@ function hentOgGem() {
   return el('section', {},
     el('h2', {}, 'Hent og gem'),
     el('p', {}, 'Ændringerne gemmes automatisk i denne browser. En fil giver en kopi eller flytter systemet til en anden enhed.'),
+    el('label', {}, el('input', { type: 'checkbox', checked: farver, onchange: (e) => { farver = e.target.checked; gem(); } }), ' Med beskrivende farver i oversigtsark og dokument'),
+    el('h3', {}, 'Oversigtsark'),
+    el('div', { class: 'sb-raekke' }, k('Udskriv oversigtsark', () => udskriv('ovs'), true)),
+    el('h3', {}, 'Dokumentet med Bilag A'),
     el('div', { class: 'sb-raekke' },
-      k('Udskriv eller gem som PDF', () => { opdaterPrint(); window.print(); }, true),
-      k('Hent som Word', () => hentFil('Systemaftale.doc', '﻿' + wordHtml(), 'application/msword')),
-      k('Hent som Markdown', () => hentFil('Systemaftale.md', tilMarkdown(sys, rubrikker), 'text/markdown')),
+      k('Udskriv eller gem som PDF', () => udskriv('dok'), true),
+      k('Hent som Word', () => dokumentFil('doc')),
+      k('Hent som HTML', () => dokumentFil('html')),
+      k('Hent som Markdown', () => hentFil('Systemaftale.md', tilMarkdown(sys, rubrikker, valgData), 'text/markdown')),
       k('Hent som systemfil', () => hentFil('Systemaftale.json', JSON.stringify(sys, null, 1), 'application/json'))),
     el('h3', {}, 'Indlæs en systemfil'), el('p', { class: 'sb-lille sb-forklaring' }, 'Kun filer fra Systembyggeren. Filen læses som tekst og kontrolleres, før den bruges.'), fil,
     el('h3', {}, 'Sletning'), el('button', { type: 'button', class: 'sb-knap', onclick: () => { if (confirm('Alt, der er udfyldt, slettes fra denne browser.')) { sys = tomtSystem(); gem(); besked = 'Alt er slettet.'; tegn(); } } }, 'Slet alt'));
 }
 
-function opdaterPrint() {
-  let p = document.getElementById('sb-print');
-  if (!p) { p = el('div', { id: 'sb-print' }); rod.append(p); }
-  p.replaceChildren(el('h1', {}, `Systemaftale: ${(sys.navne || {}).spiller1 || 'Spiller 1'} og ${(sys.navne || {}).spiller2 || 'Spiller 2'}`), ...tabel(false));
-}
-
-const FANER = [['start', 'Start', start], ['moduler', 'Moduler', modulerFane], ['guide', 'Guide', guide], ['aftalen', 'Aftalen', aftalen], ['alerter', 'Alerteringer', alerter], ['hent', 'Hent og gem', hentOgGem]];
+const FANER = [['start', 'Start', start], ['valg', 'Valg', valgFane], ['moduler', 'Moduler', modulerFane], ['guide', 'Guide', guide], ['aftalen', 'Aftalen', aftalen], ['ovs', 'Oversigtsark', oversigtFane], ['kort', 'DBf-kort', kortFane], ['alerter', 'Alerteringer', alerter], ['hent', 'Hent og gem', hentOgGem]];
 let statEl;
 function stat() { const ny = statuslinje(); statEl.replaceWith(ny); statEl = ny; }
 
@@ -222,7 +340,7 @@ function tegn() {
     side].filter(Boolean));
 }
 
-Promise.all([hent('data/rubrikker.json'), hent('data/moduler.json'), hent('data/skabeloner/makker2.json'), hent('data/skabeloner/tomt.json')]).then(([r, m, a, t]) => {
-  rubrikker = r; moduler = m; skabeloner = { makker2: a, tomt: t };
+Promise.all([hent('data/rubrikker.json'), hent('data/moduler.json'), hent('data/valg.json'), hent('data/skabeloner/makker2.json'), hent('data/skabeloner/tomt.json')]).then(([r, m, v, a, t]) => {
+  rubrikker = r; moduler = m; valgData = v; skabeloner = { makker2: a, tomt: t };
   laes(); tegn();
 }).catch(() => { rod.replaceChildren(el('div', { class: 'sb-besked fejl' }, 'Siden kunne ikke hente sine data. Det kan prøves igen senere.')); });

@@ -73,7 +73,7 @@ UNDTAGELSER = [
     # Meldebordet (SPEC-meldebord.md): knapperne, meldeboksens Dobl og valget Øv alene
     'Start spillet', 'Meld', 'Dobl', 'Kopiér link', 'Kopiér meldeforløb', 'Eksportér PBN', 'Afbryd spillet', 'Øv alene (begge pladser)',
     # Systembygger (SPEC-systembygger.md): fanerne og knapperne
-    'Start', 'Hent og gem', 'Slet alt', 'Hent som systemfil', 'Hent som Word', 'Hent som Markdown', 'Udskriv eller gem som PDF', 'Næste tomme', 'Forrige', 'Næste',
+    'Start', 'Hent og gem', 'Slet alt', 'Hent som systemfil', 'Hent som Word', 'Hent som HTML', 'Udskriv oversigtsark', 'Hent som Markdown', 'Udskriv eller gem som PDF', 'Næste tomme', 'Forrige', 'Næste',
     'Gå til bordet', 'Prøv igen', 'Kopiér rumlinket', 'Skift til link på skift', 'Spil med link på skift',
 ]
 
