@@ -35,7 +35,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;color:var(--ink)}
 
 /* top bar */
 .top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
-.top h1{font-size:clamp(1.4rem,3.5vw,1.8rem);font-weight:800;letter-spacing:-.02em}
+.top h1,.top .h1{font-size:clamp(1.4rem,3.5vw,1.8rem);font-weight:800;letter-spacing:-.02em}
 .top p{margin:2px 0 0;color:var(--body);font-size:.92rem}
 .bar{display:flex;gap:10px}
 .bar input,.bar select{font:500 .95rem var(--sans);height:44px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:0 16px;min-width:0}
@@ -59,7 +59,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;color:var(--ink)}
 .kort{background:var(--card);border-radius:var(--r-xl);padding:clamp(20px,4vw,40px);display:grid;gap:28px;min-width:0}
 .head{display:grid;gap:10px}
 .eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.head h2{font-size:clamp(2rem,6vw,2.8rem);font-weight:800;line-height:1;letter-spacing:-.03em}
+.head h1,.head h2{font-size:clamp(2rem,6vw,2.8rem);font-weight:800;line-height:1;letter-spacing:-.03em}
 .head .sub{color:var(--body);font-size:1.05rem;margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--body);white-space:nowrap}
@@ -135,7 +135,7 @@ ul.liste{margin:0;padding-left:1.2rem;display:grid;gap:6px;max-width:62ch}
 
 /* kompakt */
 .kompakt{max-width:26rem;width:100%;justify-self:center;padding:20px;gap:16px;border:1px solid var(--line)}
-.kompakt .head h2{font-size:1.5rem}
+.kompakt .head h1,.kompakt .head h2{font-size:1.5rem}
 .kompakt table{font-size:.9rem}
 .kompakt td.bud{width:5.5rem}
 .kompakt .mere{font-size:.85rem;color:var(--accent-ink);font-weight:600;text-decoration:none}
@@ -158,6 +158,7 @@ button.chip{font-family:var(--sans);background:var(--card);cursor:pointer}
 /* Modspilsaftalerne (SPEC-modspilsaftaler.md): den valgte variant og linkene til Modspil og quizzen */
 a.chip{text-decoration:none;color:var(--ink);background:var(--card)}
 a.chip:hover{border-color:var(--ink)}
+a.chip.lnk{font-family:var(--sans)}
 .chip.din{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink);letter-spacing:0;text-transform:none;margin-left:6px}
 .ms-andre{margin:14px 0 0}
 /* Kortene ms-* har lange rækkenavne (fx "Makker spiller E ud; du har D 8 3"): de brækker, så tabellen ikke skal rulles. */
@@ -176,13 +177,13 @@ button.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:398px){ .chip{white-space:normal} }
 @media (max-width:389px){ .fod{overflow-wrap:anywhere} }
 @media (max-width:519px){ .bar{flex-direction:column} .tophoejre{left:14px;right:14px} .tabs{justify-content:space-between} .kort.med-tabs > .head{padding-top:44px} }
-@media (max-width:359px){ .tabs button{padding:5px 6px;font-size:.72rem} .head h2{font-size:1.4rem} }
+@media (max-width:359px){ .tabs button{padding:5px 6px;font-size:.72rem} .head h1,.head h2{font-size:1.4rem} }
 </style>
 
 <div class="wrap">
   <div class="top">
     <div>
-      <h1>Konventionskortet</h1>
+      <h1 id="kk-h1">Konventionskortet</h1>
       <p>Én fast skabelon for alle konventioner, uafhængig af makker.</p>
     </div>
   </div>
@@ -200,7 +201,13 @@ button.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <script>
 const KORT = '../data/kort/';
 let ALLE = JSON.parse(document.getElementById('data').textContent);
-let K;
+let K, START_ID;
+/* De rigtige adresser (SEO): kort/<id>.html er statiske sider med samme indhold (tools/byg_seo_kort.py). Siderne sætter
+   KK_ID; på viden/konventionskort.html skifter valget adressen med pushState, og titel, beskrivelse og canonical følger med. */
+const DOKUMENT = document;
+const KK_ID = globalThis.KK_ID || null;
+const metaTag = sel => DOKUMENT.head.querySelector(sel);
+const START_META = { title: DOKUMENT.title, d: metaTag('meta[name="description"]')?.content, c: metaTag('link[rel="canonical"]')?.href };
 /* Uden indlejrede data læses kortene fra konventioner/index.json (repo-versionen). */
 async function hent(){
   const idx = await fetch(KORT + 'index.json').then(r => r.json());
@@ -216,6 +223,29 @@ const HP = {14:4,13:3,12:2,11:1};
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const kort = s => esc(s).replace(/♥|♦/g, m => `<span class="rd">${m}</span>`).replace(/♠|♣/g, m => `<span class="bk">${m}</span>`);
+
+/* SEO: titel, beskrivelse og JSON-LD for et kort. Byggescriptet tools/byg_seo_kort.py (statiske sider under kort/) og
+   siden selv, når kortet skiftes, bruger de samme funktioner, så de to ikke glider fra hinanden. */
+const SIDE_URL = 'https://www.kontraktbridge.dk/konventionstraener/kort/';
+const KORTSTI = '../kort/';
+let H = 'h2';
+const klip = (t, n) => { t = String(t || '').replace(/\s+/g, ' ').trim(); if (t.length <= n) return t; const u = t.slice(0, n - 1); return u.slice(0, Math.max(u.lastIndexOf(' '), 40)).replace(/[ ,;:–-]+$/, '') + '…'; };
+function seoMeta(k){
+  return { title: k.navn + ' – konventionskort | Kontraktbridge',
+           beskrivelse: klip([k.undertitel, k.kortfortalt].filter(Boolean).join('. '), 155),
+           url: SIDE_URL + encodeURIComponent(k.id) + '.html' };
+}
+function jsonLd(k){
+  const m = seoMeta(k);
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Article', headline: k.navn, description: m.beskrivelse, inLanguage: 'da', mainEntityOfPage: m.url, url: m.url,
+      isPartOf: { '@type': 'WebSite', name: 'Kontraktbridge', url: 'https://www.kontraktbridge.dk/' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Kontraktbridge', item: 'https://www.kontraktbridge.dk/' },
+      { '@type': 'ListItem', position: 2, name: 'Konventionstræner', item: 'https://www.kontraktbridge.dk/konventionstraener/' },
+      { '@type': 'ListItem', position: 3, name: 'Konventionskortet', item: 'https://www.kontraktbridge.dk/konventionstraener/viden/konventionskort.html' },
+      { '@type': 'ListItem', position: 4, name: k.navn, item: m.url } ] } ] });
+}
 
 function seq(auction){
   return `<div class="seq">${auction.map(([who, bid]) => {
@@ -338,7 +368,7 @@ const AFSNIT = [
 function hoved(k, compact){
   return `<div class="head">
     <span class="eyebrow">${esc(KATEGORI[k.kategori] || k.kategori)}${k.type === 'modspil' && k.kategori !== 'modspil' ? ' · Modspil' : ''}</span>
-    <h2>${kort(k.navn)}</h2>
+    <${compact ? 'h2' : H}>${kort(k.navn)}</${compact ? 'h2' : H}>
     ${k.undertitel ? `<p class="sub">${kort(k.undertitel)}</p>` : ''}
     ${k.alert ? `<div class="chips"><span class="chip alert">Alertér</span></div>` : ''}
   </div>`;
@@ -348,7 +378,7 @@ function links(liste, label, cls=''){
   if (!liste?.length) return '';
   return `<div class="rel ${cls}"><b class="lbl">${label}</b>${liste.map(r => {
     const m = ALLE.find(x => x.navn.toLowerCase().startsWith(r.toLowerCase()));
-    return m ? `<button class="chip lnk" data-k="${esc(m.id)}">${kort(m.navn)}</button>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
+    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
 }
 
 /* Tabellerne på kortene ms-* får klassen ms. */
@@ -429,14 +459,9 @@ function skabelon(){
   </article>`;
 }
 
-function vaelg(id, fraSoeg){
-  K = ALLE.find(x => x.id === id) || ALLE[0];
-  document.getElementById('v-fuld').innerHTML = fuld(K);
-  document.getElementById('v-kompakt').innerHTML = kompakt(K);
-  pynt(K);
-  if (!fraSoeg) { const sel = document.getElementById('sel'); if (!sel.querySelector(`option[value="${K.id}"]`)) { document.getElementById('q').value = ''; } fyldListe(); }
-  else document.getElementById('sel').value = K.id;
-  try { localStorage.setItem('kk-konv', K.id); } catch(e){}
+function trainerUrl(k){
+  if (String(k.id).startsWith('ms-')) return '../modspilsaftaler.html?k=' + encodeURIComponent(k.id);
+  return k.traener?.url ? '../' + k.traener.url : '';
 }
 const GRUPPER = ['Åbninger','Svar og genmeldinger','Forsvar og indmeldinger','Doblinger','Slem','Udspil og modspil'];
 function gruppe(k){
@@ -446,6 +471,43 @@ function gruppe(k){
   if (k.kategori === 'modspil') return GRUPPER[5];
   return /dobling/i.test(k.navn) ? GRUPPER[3] : GRUPPER[2];
 }
+function vaelg(id, fraSoeg){
+  K = ALLE.find(x => x.id === id) || ALLE[0];
+  document.getElementById('v-fuld').innerHTML = fuld(K);
+  document.getElementById('v-kompakt').innerHTML = kompakt(K);
+  pynt(K);
+  if (!fraSoeg) { const sel = document.getElementById('sel'); if (!sel.querySelector(`option[value="${K.id}"]`)) { document.getElementById('q').value = ''; } fyldListe(); }
+  else document.getElementById('sel').value = K.id;
+  try { localStorage.setItem('kk-konv', K.id); } catch(e){}
+}
+/* Titel, beskrivelse, canonical og JSON-LD følger det viste kort; skub = true lægger kortets rigtige adresse i historikken. */
+function synk(k, skub){
+  const m = seoMeta(k);
+  DOKUMENT.title = m.title;
+  metaTag('meta[name="description"]')?.setAttribute('content', m.beskrivelse);
+  metaTag('link[rel="canonical"]')?.setAttribute('href', m.url);
+  metaTag('meta[property="og:title"]')?.setAttribute('content', m.title);
+  metaTag('meta[property="og:description"]')?.setAttribute('content', m.beskrivelse);
+  metaTag('meta[property="og:url"]')?.setAttribute('content', m.url);
+  const ld = metaTag('script#kk-ld'); if (ld) ld.textContent = jsonLd(k);
+  if (KK_ID) { /* brødkrummens sidste led (kun på kortsiderne; viden/konventionskort.html viser stadig Konventionskortet) */
+    const nu = DOKUMENT.querySelector('.tb-krumme [aria-current="page"]'); if (nu) nu.textContent = k.navn;
+    DOKUMENT.getElementById('topbjaelke')?.setAttribute('data-side', k.navn);
+  }
+  const sti = KORTSTI + encodeURIComponent(k.id) + '.html';
+  if (skub && decodeURIComponent(location.pathname.split('/').pop()) !== k.id + '.html') history.pushState({ k: k.id }, '', sti);
+}
+/* Tilbage og frem: kortet i historikkens tilstand, ellers sidens eget kort (med sidens egen titel, beskrivelse og canonical). */
+window.addEventListener('popstate', e => {
+  if (!ALLE) return;
+  const id = e.state?.k;
+  if (id) { vaelg(id); synk(K, false); return; }
+  if (KK_ID) { vaelg(KK_ID); synk(K, false); return; }
+  DOKUMENT.title = START_META.title;
+  metaTag('meta[name="description"]')?.setAttribute('content', START_META.d);
+  metaTag('link[rel="canonical"]')?.setAttribute('href', START_META.c);
+  vaelg(START_ID);
+});
 const plain = s => String(s).toLowerCase();
 /* Rullelisten og træffene; det valgte kort bevares, når det stadig er blandt træffene, ellers vælges første træf. */
 function fyldListe(){
@@ -465,10 +527,6 @@ function fyldListe(){
 function tabsHtml(v){
   return `<div class="tophoejre"><div class="tabs" role="tablist" aria-label="Visning">${[['fuld','Fuld visning'],['kompakt','Kompakt'],['skabelon','Skabelonen']]
     .map(([id, t]) => `<button role="tab" aria-selected="${id === v}" data-v="${id}">${t}</button>`).join('')}</div></div>`;
-}
-function trainerUrl(k){
-  if (String(k.id).startsWith('ms-')) return '../modspilsaftaler.html?k=' + encodeURIComponent(k.id);
-  return k.traener?.url ? '../' + k.traener.url : '';
 }
 /* Visningsvælger og træn-genvej sættes ind i de viste kort (ikke i trænernes ⓘ, der bruger de samme visningsfunktioner). */
 function pynt(k){
@@ -503,13 +561,20 @@ document.getElementById('v-skabelon').querySelector('.kort').insertAdjacentHTML(
   let start = ALLE[0].id;
   try { start = localStorage.getItem('kk-konv') || start; } catch(e){}
   const h = location.hash.slice(1);
-  if (h && ALLE.some(x => x.id === h)) start = h;
+  if (KK_ID && ALLE.some(x => x.id === KK_ID)) {
+    start = KK_ID;
+    H = 'h1';
+    const o = document.getElementById('kk-h1');
+    if (o) { const p = DOKUMENT.createElement('p'); p.className = 'h1'; p.textContent = o.textContent; o.replaceWith(p); }
+  } else if (h && ALLE.some(x => x.id === h)) { location.replace(KORTSTI + encodeURIComponent(h) + '.html'); return; }
+  START_ID = start;
   vaelg(start);
+  DOKUMENT.getElementById('kk-seo')?.remove();
 })();
-document.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b){ vaelg(b.dataset.k); if (document.getElementById('v-skabelon').hidden === false) vis('fuld'); window.scrollTo({top:0}); } });
+document.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b){ if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); vaelg(b.dataset.k); synk(K, true); if (document.getElementById('v-skabelon').hidden === false) vis('fuld'); window.scrollTo({top:0}); } });
 document.getElementById('q').addEventListener('input', fyldListe);
 document.getElementById('q').addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); });
-document.getElementById('sel').addEventListener('change', e => { vaelg(e.target.value, true); });
+document.getElementById('sel').addEventListener('change', e => { vaelg(e.target.value, true); synk(K, true); });
 
 function vis(v){
   VISNING = v;

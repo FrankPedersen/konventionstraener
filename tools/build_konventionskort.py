@@ -4,7 +4,7 @@ tools/konventionskort-shell.html og tools/konventionskort-hint-shell.js.
 Kør fra repoets rod:  python3 tools/build_konventionskort.py
 Ret aldrig i viden/konventionskort.html eller assets/konventionskort-hint.js direkte. Kortenes indhold ligger i data/kort/ og læses af siden, når den åbnes.
 """
-import re, pathlib
+import re, pathlib, json, subprocess
 
 HER = pathlib.Path(__file__).resolve().parent
 ROD = HER.parent
@@ -31,6 +31,10 @@ shell = (HER / 'konventionskort-shell.html').read_text(encoding='utf-8')
 side = (shell.replace('/*CSS*/', css.replace('`', '\\`').replace('${', '\\${'))
             .replace('<!--MARKUP-->', markup.replace('`', '\\`'))
             .replace('/*SCRIPT*/', script))
+# Oversigten over alle kort (rigtige links til kort/<id>.html) og den lille stil til den og til de statiske kortsider
+html = json.loads(subprocess.run(['node', str(HER / 'kort_html.mjs')], check=True, capture_output=True, text=True, encoding='utf-8').stdout)
+SEOCSS = (HER / 'konventionskort-seo.css').read_text(encoding='utf-8').strip()
+side = side.replace('<!--SEO-->\n', '').replace('<!--OVERSIGT-->', html['oversigt']).replace('/*SEOCSS*/', SEOCSS)
 out = ROD / 'viden' / 'konventionskort.html'
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(side, encoding='utf-8', newline='\n')

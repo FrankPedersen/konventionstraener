@@ -16,6 +16,29 @@ const HP = {14:4,13:3,12:2,11:1};
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const kort = s => esc(s).replace(/♥|♦/g, m => `<span class="rd">${m}</span>`).replace(/♠|♣/g, m => `<span class="bk">${m}</span>`);
 
+/* SEO: titel, beskrivelse og JSON-LD for et kort. Byggescriptet tools/byg_seo_kort.py (statiske sider under kort/) og
+   siden selv, når kortet skiftes, bruger de samme funktioner, så de to ikke glider fra hinanden. */
+const SIDE_URL = 'https://www.kontraktbridge.dk/konventionstraener/kort/';
+const KORTSTI = '../kort/';
+let H = 'h2';
+const klip = (t, n) => { t = String(t || '').replace(/\s+/g, ' ').trim(); if (t.length <= n) return t; const u = t.slice(0, n - 1); return u.slice(0, Math.max(u.lastIndexOf(' '), 40)).replace(/[ ,;:–-]+$/, '') + '…'; };
+function seoMeta(k){
+  return { title: k.navn + ' – konventionskort | Kontraktbridge',
+           beskrivelse: klip([k.undertitel, k.kortfortalt].filter(Boolean).join('. '), 155),
+           url: SIDE_URL + encodeURIComponent(k.id) + '.html' };
+}
+function jsonLd(k){
+  const m = seoMeta(k);
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Article', headline: k.navn, description: m.beskrivelse, inLanguage: 'da', mainEntityOfPage: m.url, url: m.url,
+      isPartOf: { '@type': 'WebSite', name: 'Kontraktbridge', url: 'https://www.kontraktbridge.dk/' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Kontraktbridge', item: 'https://www.kontraktbridge.dk/' },
+      { '@type': 'ListItem', position: 2, name: 'Konventionstræner', item: 'https://www.kontraktbridge.dk/konventionstraener/' },
+      { '@type': 'ListItem', position: 3, name: 'Konventionskortet', item: 'https://www.kontraktbridge.dk/konventionstraener/viden/konventionskort.html' },
+      { '@type': 'ListItem', position: 4, name: k.navn, item: m.url } ] } ] });
+}
+
 function seq(auction){
   return `<div class="seq">${auction.map(([who, bid]) => {
     const cls = bid === '?' ? 'q' : who === 'Modstander' ? 'op' : 'os';
@@ -137,7 +160,7 @@ const AFSNIT = [
 function hoved(k, compact){
   return `<div class="head">
     <span class="eyebrow">${esc(KATEGORI[k.kategori] || k.kategori)}${k.type === 'modspil' && k.kategori !== 'modspil' ? ' · Modspil' : ''}</span>
-    <h2>${kort(k.navn)}</h2>
+    <${compact ? 'h2' : H}>${kort(k.navn)}</${compact ? 'h2' : H}>
     ${k.undertitel ? `<p class="sub">${kort(k.undertitel)}</p>` : ''}
     ${k.alert ? `<div class="chips"><span class="chip alert">Alertér</span></div>` : ''}
   </div>`;
@@ -147,7 +170,7 @@ function links(liste, label, cls=''){
   if (!liste?.length) return '';
   return `<div class="rel ${cls}"><b class="lbl">${label}</b>${liste.map(r => {
     const m = ALLE.find(x => x.navn.toLowerCase().startsWith(r.toLowerCase()));
-    return m ? `<button class="chip lnk" data-k="${esc(m.id)}">${kort(m.navn)}</button>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
+    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
 }
 
 /* Tabellerne på kortene ms-* får klassen ms. */
@@ -228,6 +251,18 @@ function skabelon(){
   </article>`;
 }
 
+function trainerUrl(k){
+  if (String(k.id).startsWith('ms-')) return '../modspilsaftaler.html?k=' + encodeURIComponent(k.id);
+  return k.traener?.url ? '../' + k.traener.url : '';
+}
+const GRUPPER = ['Åbninger','Svar og genmeldinger','Forsvar og indmeldinger','Doblinger','Slem','Udspil og modspil'];
+function gruppe(k){
+  if (k.kategori === 'aabning') return GRUPPER[0];
+  if (k.kategori === 'svar' || k.kategori === 'genmelding') return GRUPPER[1];
+  if (k.kategori === 'slem') return GRUPPER[4];
+  if (k.kategori === 'modspil') return GRUPPER[5];
+  return /dobling/i.test(k.navn) ? GRUPPER[3] : GRUPPER[2];
+}
 
   var CSS = `
 /* Layout: én konvention = ét kort med faste, nummererede afsnit; samme rækkefølge i alle konventioner. */
@@ -250,7 +285,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;color:var(--ink)}
 
 /* top bar */
 .top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
-.top h1{font-size:clamp(1.4rem,3.5vw,1.8rem);font-weight:800;letter-spacing:-.02em}
+.top h1,.top .h1{font-size:clamp(1.4rem,3.5vw,1.8rem);font-weight:800;letter-spacing:-.02em}
 .top p{margin:2px 0 0;color:var(--body);font-size:.92rem}
 .bar{display:flex;gap:10px}
 .bar input,.bar select{font:500 .95rem var(--sans);height:44px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:0 16px;min-width:0}
@@ -274,7 +309,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;color:var(--ink)}
 .kort{background:var(--card);border-radius:var(--r-xl);padding:clamp(20px,4vw,40px);display:grid;gap:28px;min-width:0}
 .head{display:grid;gap:10px}
 .eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.head h2{font-size:clamp(2rem,6vw,2.8rem);font-weight:800;line-height:1;letter-spacing:-.03em}
+.head h1,.head h2{font-size:clamp(2rem,6vw,2.8rem);font-weight:800;line-height:1;letter-spacing:-.03em}
 .head .sub{color:var(--body);font-size:1.05rem;margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--body);white-space:nowrap}
@@ -350,7 +385,7 @@ ul.liste{margin:0;padding-left:1.2rem;display:grid;gap:6px;max-width:62ch}
 
 /* kompakt */
 .kompakt{max-width:26rem;width:100%;justify-self:center;padding:20px;gap:16px;border:1px solid var(--line)}
-.kompakt .head h2{font-size:1.5rem}
+.kompakt .head h1,.kompakt .head h2{font-size:1.5rem}
 .kompakt table{font-size:.9rem}
 .kompakt td.bud{width:5.5rem}
 .kompakt .mere{font-size:.85rem;color:var(--accent-ink);font-weight:600;text-decoration:none}
@@ -373,6 +408,7 @@ button.chip{font-family:var(--sans);background:var(--card);cursor:pointer}
 /* Modspilsaftalerne (SPEC-modspilsaftaler.md): den valgte variant og linkene til Modspil og quizzen */
 a.chip{text-decoration:none;color:var(--ink);background:var(--card)}
 a.chip:hover{border-color:var(--ink)}
+a.chip.lnk{font-family:var(--sans)}
 .chip.din{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink);letter-spacing:0;text-transform:none;margin-left:6px}
 .ms-andre{margin:14px 0 0}
 /* Kortene ms-* har lange rækkenavne (fx "Makker spiller E ud; du har D 8 3"): de brækker, så tabellen ikke skal rulles. */
@@ -391,7 +427,7 @@ button.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:398px){ .chip{white-space:normal} }
 @media (max-width:389px){ .fod{overflow-wrap:anywhere} }
 @media (max-width:519px){ .bar{flex-direction:column} .tophoejre{left:14px;right:14px} .tabs{justify-content:space-between} .kort.med-tabs > .head{padding-top:44px} }
-@media (max-width:359px){ .tabs button{padding:5px 6px;font-size:.72rem} .head h2{font-size:1.4rem} }
+@media (max-width:359px){ .tabs button{padding:5px 6px;font-size:.72rem} .head h1,.head h2{font-size:1.4rem} }
 `;
   // Kortet står til venstre under titlen i stedet for centreret som på Viden, og uden noten under kortet
   var HINT_CSS = '.kk-body{padding:0}.ramme{justify-items:start}.ramme > p{display:none}.kompakt{justify-self:start;max-width:40rem}'
@@ -421,7 +457,7 @@ button.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       + (document.documentElement.lang === 'en' ? '<p class="kk-sprog">The convention card is in Danish.</p>' : '') + kompakt(k) + '</div>';
     var mere = R.querySelector('.mere');
     mere.removeAttribute('data-goto');
-    mere.href = root + 'viden/konventionskort.html#' + encodeURIComponent(k.id);
+    mere.href = root + 'kort/' + encodeURIComponent(k.id) + '.html';
     mere.textContent = 'Hele konventionen →';
     return ydre;
   }

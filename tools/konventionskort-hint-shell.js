@@ -39,7 +39,7 @@
       + (document.documentElement.lang === 'en' ? '<p class="kk-sprog">The convention card is in Danish.</p>' : '') + kompakt(k) + '</div>';
     var mere = R.querySelector('.mere');
     mere.removeAttribute('data-goto');
-    mere.href = root + 'viden/konventionskort.html#' + encodeURIComponent(k.id);
+    mere.href = root + 'kort/' + encodeURIComponent(k.id) + '.html';
     mere.textContent = 'Hele konventionen →';
     return ydre;
   }

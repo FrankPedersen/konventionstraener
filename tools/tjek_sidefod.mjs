@@ -19,6 +19,9 @@ const BILLEDER = process.argv.find((a) => a.startsWith('--billeder='))?.slice('-
 const LIVE = process.argv.includes('--live');
 const SITE = 'https://www.kontraktbridge.dk/konventionstraener/';
 const SIDER = ['index.html', 'traener.html', 'multi-svar-traener.html', 'viden/index.html', 'makkeraftaler.html', 'modspilsaftaler.html', 'mine-konventioner.html', 'meldebord/index.html', 'systembygger/index.html', 'viden/2-over-1.html'];
+// Kortsiderne (kort/<id>.html, bygget af tools/byg_seo_kort.py) står på listen over sider og tjekkes med de andre.
+const KORTSIDER = JSON.parse(readFileSync(join(ROD, 'tools', 'topbjaelke-sider.json'), 'utf8')).sider.filter((s) => s.genereret).map((s) => s.sti);
+SIDER.push(...KORTSIDER);
 const CHROME = [
   process.env.CHROME,
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
