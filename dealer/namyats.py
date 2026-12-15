@@ -3,7 +3,7 @@ Namyats (4♣ / 4♦) – træner bygget af regelfilen dealer/regler/namyats.yam
 regler selv, dealer/regelmotor.py læser filen og finder de rigtige svar. Ret reglerne i regelfilen og kør `python3 build_pools.py namyats`.
 
 Meldeforløbet er uforstyrret (modstanderne passer), og rollen er hånden: Åbner (åbningen 4♣/4♥ eller 4♦/4♠ og genmeldingen efter relæet)
-eller Svarer (afslag eller relæ). Huller i reglerne findes med `python3 tools/tjek_namyats.py --huller`.
+eller Svarer (afslag eller relæ, også efter dobling af 4♣/4♦). Huller i reglerne findes med `python3 tools/tjek_namyats.py --huller`.
 """
 import os
 import random
@@ -25,12 +25,15 @@ CALLS = {
     'aabning_sp': ['Pas', '1♠', '2♠', '3♠', '4♣', '4♦', '4♠'],
     'svarer_efter_4kl': ['Pas', '4♦', '4♥', '4♠', '4NT', '5♥', '6♥'],
     'svarer_efter_4ru': ['Pas', '4♥', '4♠', '4NT', '5♦', '5♠', '6♠'],
+    'svarer_efter_dobl_4kl': ['Pas', '4♦', '4♥', '4♠', '4NT', '5♥', '6♥'],
+    'svarer_efter_dobl_4ru': ['Pas', '4♥', '4♠', '4NT', '5♦', '5♠', '6♠'],
     'aabner_efter_relae_hj': ['Pas', '4♥', '4♠', '4NT', '5♣', '5♦', '5♥'],
     'aabner_efter_relae_sp': ['Pas', '4♠', '4NT', '5♣', '5♦', '5♥', '5♠'],
 }
 
 # hp-intervallet, hænderne trækkes i
 HP = {'aabning_hj': (4, 16), 'aabning_sp': (4, 16), 'svarer_efter_4kl': (0, 19), 'svarer_efter_4ru': (0, 19),
+      'svarer_efter_dobl_4kl': (0, 19), 'svarer_efter_dobl_4ru': (0, 19),
       'aabner_efter_relae_hj': (11, 15), 'aabner_efter_relae_sp': (11, 15)}
 
 
@@ -54,7 +57,7 @@ def classify_for(sid):
 
 
 def _major(sid):
-    return 'H' if sid.endswith('hj') or sid.endswith('4kl') else 'S'
+    return 'H' if sid.endswith(('hj', '4kl')) else 'S'
 
 
 def _form_passer(sid, form):
@@ -153,6 +156,17 @@ BONUS = {
         ("Relæet beder åbner uddybe. Minimum melder trumffarven; med maksimum og en kontrol i en sidefarve cuebider åbner den billigste.",
          "The relay asks opener to describe. A minimum bids the trump suit; with a maximum and a side-suit control opener cue-bids the cheapest.")),
 }
+
+BONUS['svarer_efter_dobl_4kl'] = _spoergsmaal(
+    ("Hvad betyder 4♦ over makkers 4♣, når modparten har doblet?", "What does 4♦ over partner's 4♣ mean when the opponents have doubled?"),
+    ("Stadig relæet: sleminteresse, og åbner uddyber", "Still the relay: slam interest, and opener describes"),
+    [("Naturligt: en god ruderfarve", "Natural: a good diamond suit"), ("Et afslag: åbner skal melde 4♥", "A sign-off: opener must bid 4♥")],
+    ("Dobling ændrer ikke svarene: 4♥ er afslag og 4♦ relæ.", "A double does not change the responses: 4♥ is the sign-off and 4♦ the relay."))
+BONUS['svarer_efter_dobl_4ru'] = _spoergsmaal(
+    ("Hvad betyder 4♥ over makkers 4♦, når modparten har doblet?", "What does 4♥ over partner's 4♦ mean when the opponents have doubled?"),
+    ("Stadig relæet: sleminteresse, og åbner uddyber", "Still the relay: slam interest, and opener describes"),
+    [("Naturligt: en god hjertefarve", "Natural: a good heart suit"), ("Et afslag: åbner skal melde 4♠", "A sign-off: opener must bid 4♠")],
+    ("Dobling ændrer ikke svarene: 4♠ er afslag og 4♥ relæ.", "A double does not change the responses: 4♠ is the sign-off and 4♥ the relay."))
 
 SITUATIONS, CLASSIFIERS, SAMPLERS, PER = {}, {}, {}, {}
 for sid in K.raekkefoelge:

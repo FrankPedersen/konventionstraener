@@ -8,9 +8,9 @@ En træner for **Namyats (4♣ / 4♦)**, bygget som Ekren 2♦ og Josephine: re
 
 | Sted | Ændring |
 | --- | --- |
-| `dealer/regler/namyats.yaml`, `dealer/namyats.py` (nye) | 6 situationer: åbning med hjerter og spar (rolle Åbner), svarers afslag eller relæ over 4♣ og 4♦ (rolle Svarer), åbners genmelding efter relæet (rolle Åbner). Modstanderne passer |
-| `build_pools.py`, `pools/namyats.json` | pulje genereret med `python3 build_pools.py namyats`: 16 meldinger × 7 + 100 ekstra = 212 hænder |
-| `data/konventioner.json`, `data/kort/namyats.json`, `data/kort/index.json` | post og kort (kun dansk), 9 eksempler fra puljen |
+| `dealer/regler/namyats.yaml`, `dealer/namyats.py` (nye) | 8 situationer: åbning med hjerter og spar (rolle Åbner), svarers afslag eller relæ over 4♣ og 4♦ (rolle Svarer), åbners genmelding efter relæet (rolle Åbner) og svarers afslag eller relæ, når modparten har doblet 4♣/4♦ (rolle Svarer). Ellers passer modstanderne |
+| `build_pools.py`, `pools/namyats.json` | pulje genereret med `python3 build_pools.py namyats`: 20 meldinger × 7 + 100 ekstra = 240 hænder |
+| `data/konventioner.json`, `data/kort/namyats.json`, `data/kort/index.json` | post og kort (kun dansk), 11 eksempler fra puljen |
 | `tools/tjek_namyats.py` (ny) | accepttest; 0 huller, 0 overlap og 0 døde regler på 10.000 hænder pr. situation |
 
 Regelmotoren er uændret.
@@ -21,7 +21,8 @@ Regelmotoren er uændret.
 2. **Styrken er stik og kvalitet**, ikke 13–18 hp: 7+ kort og 8–9 stik (BridgeBum), her mindst to af de tre øverste trumfhonnører. Direkte 4♥/4♠ er 7–8 stik.
 3. **hp-grænserne i regelfilen er skøn** (kilderne giver ingen): Namyats 11–15 hp, direkte 4M 4–10 hp, relæ fra 14 hp, åbners maksimum fra 13 hp. De står kun i regelfilen og i håndenes hp, ikke på kortet.
 4. **Åbners genmelding efter relæet** er "efter aftale" i kilderne. Her: 4M med minimum, ellers cuebid af den billigste kontrol (es eller renonce) i sidefarverne, og 4M også med maksimum uden kontrol.
-5. **Ikke med:** 4♠ over 4♣ (naturligt, meget lang spar), 4NT/6M direkte, svarers melding efter cuebid, dobling og indmelding over 4♣/4♦.
+5. **Efter dobling** af 4♣/4♦ gælder svarene som før (BridgeBum); det er de to ekstra situationer.
+5b. **Ikke med:** 4♠ over 4♣ (naturligt, meget lang spar), 4NT/6M direkte, svarers melding efter cuebid, redobling og indmelding over 4♣/4♦, 3. og 4. hånd. Kilderne bærer ikke flere situationer; konventionen har derfor et begrænset antal.
 6. Reglerne er `uden_for` for hænder med 16+ hp (2♣), 11+ hp med højst én af de tre øverste trumfhonnører, og for hænder med egen anden major.
 
 ## Kilder

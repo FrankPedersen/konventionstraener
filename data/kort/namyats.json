@@ -148,7 +148,18 @@
    ]
   }
  ],
- "indmelding": [],
+ "indmelding": [
+  {
+   "situation": "Modparten doblerer 4♣ eller 4♦",
+   "noegle": "gra",
+   "regel": "Svarene gælder som før: afslag med farven, relæ med sleminteresse. Dobbelten er normalt en udspilsdobling (4♣ beder om klørudspil)."
+  },
+  {
+   "situation": "Modparten melder ind over 4♣ eller 4♦",
+   "noegle": "gul",
+   "regel": "Ikke med i træneren; svarers meldinger er da naturlige."
+  }
+ ],
  "eksempler": [
   {
    "auction": [
@@ -158,28 +169,29 @@
     ]
    ],
    "haand": {
-    "S": [],
+    "S": [
+     12
+    ],
     "H": [
      14,
      13,
-     12,
-     11,
      10,
-     8,
+     9,
+     6,
      5,
      4,
+     3,
      2
     ],
     "D": [],
     "C": [
-     12,
+     14,
      11,
-     10,
-     4
+     6
     ]
    },
    "svar": "4♣",
-   "forklaring": "13 hp og fordelingen 0-9-0-4: 4♣. Meldingen viser: Namyats: stærk 4♥-åbning, 7+ hjerter, 8–9 stik og mindst 2 af de tre øverste hjerterhonnører."
+   "forklaring": "14 hp og fordelingen 1-9-0-3: 4♣. Meldingen viser: Namyats: stærk 4♥-åbning, 7+ hjerter, 8–9 stik og mindst 2 af de tre øverste hjerterhonnører."
   },
   {
    "auction": [
@@ -191,27 +203,58 @@
    "haand": {
     "S": [],
     "H": [
-     13,
      12,
+     11,
      10,
+     9,
      8,
-     5,
-     4,
-     3,
+     6,
      2
     ],
     "D": [
-     6,
-     5,
-     2
+     9,
+     8
     ],
     "C": [
-     11,
-     5
+     13,
+     12,
+     4,
+     3
     ]
    },
    "svar": "4♥",
-   "forklaring": "6 hp og fordelingen 0-8-3-2: 4♥. Meldingen viser: Spærreåbning: 7+ hjerter og 7–8 stik, svagere end Namyats."
+   "forklaring": "8 hp og fordelingen 0-7-2-4: 4♥. Meldingen viser: Spærreåbning: 7+ hjerter og 7–8 stik, svagere end Namyats."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     8,
+     6,
+     4,
+     2
+    ],
+    "H": [],
+    "D": [],
+    "C": [
+     11,
+     7,
+     5,
+     3
+    ]
+   },
+   "svar": "4♦",
+   "forklaring": "11 hp og fordelingen 9-0-0-4: 4♦. Meldingen viser: Namyats: stærk 4♠-åbning, 7+ spar, 8–9 stik og mindst 2 af de tre øverste sparhonnører."
   },
   {
    "auction": [
@@ -224,59 +267,26 @@
     "S": [
      13,
      12,
-     11,
      10,
+     8,
      7,
      6,
-     5
+     5,
+     3
     ],
     "H": [],
     "D": [
      14,
-     8,
-     4,
-     3,
-     2
-    ],
-    "C": [
-     14
-    ]
-   },
-   "svar": "4♦",
-   "forklaring": "14 hp og fordelingen 7-0-5-1: 4♦. Meldingen viser: Namyats: stærk 4♠-åbning, 7+ spar, 8–9 stik og mindst 2 af de tre øverste sparhonnører."
-  },
-  {
-   "auction": [
-    [
-     "Dig",
-     "?"
-    ]
-   ],
-   "haand": {
-    "S": [
-     13,
-     9,
-     8,
-     7,
-     5,
-     3,
-     2
-    ],
-    "H": [
-     9
-    ],
-    "D": [
      10,
-     8,
-     7
+     4
     ],
     "C": [
-     13,
-     5
+     9,
+     8
     ]
    },
    "svar": "4♠",
-   "forklaring": "6 hp og fordelingen 7-1-3-2: 4♠. Meldingen viser: Spærreåbning: 7+ spar og 7–8 stik, svagere end Namyats."
+   "forklaring": "9 hp og fordelingen 8-0-3-2: 4♠. Meldingen viser: Spærreåbning: 7+ spar og 7–8 stik, svagere end Namyats."
   },
   {
    "auction": [
@@ -294,30 +304,29 @@
     ]
    ],
    "haand": {
-    "S": [
-     7
-    ],
+    "S": [],
     "H": [
      14,
-     13,
-     12,
-     8,
-     6
+     10,
+     7,
+     4,
+     3
     ],
     "D": [
-     9
-    ],
-    "C": [
+     14,
      13,
      12,
      11,
      8,
-     3,
-     2
+     6,
+     5
+    ],
+    "C": [
+     3
     ]
    },
    "svar": "4♦",
-   "forklaring": "15 hp og fordelingen 1-5-1-6: 4♦. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd."
+   "forklaring": "14 hp og fordelingen 0-5-7-1: 4♦. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd."
   },
   {
    "auction": [
@@ -336,81 +345,31 @@
    ],
    "haand": {
     "S": [
-     7
-    ],
-    "H": [
      14,
-     12,
-     7,
-     5,
-     3
-    ],
-    "D": [
-     9
-    ],
-    "C": [
-     10,
      9,
+     6
+    ],
+    "H": [],
+    "D": [
+     12,
+     11,
      8,
-     7,
      6,
-     5
-    ]
-   },
-   "svar": "4♥",
-   "forklaring": "6 hp og fordelingen 1-5-1-6: 4♥. Meldingen viser: Afslag: ingen sleminteresse; åbner passer."
-  },
-  {
-   "auction": [
-    [
-     "Makker",
-     "4♦"
-    ],
-    [
-     "Modstander",
-     "Pas"
-    ],
-    [
-     "Dig",
-     "?"
-    ]
-   ],
-   "haand": {
-    "S": [
-     14,
-     13,
-     12,
-     10,
-     9
-    ],
-    "H": [
-     13,
      4
-    ],
-    "D": [
-     9
     ],
     "C": [
      12,
      10,
      9,
-     7,
-     4
+     5,
+     3
     ]
    },
    "svar": "4♥",
-   "forklaring": "14 hp og fordelingen 5-2-1-5: 4♥. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd."
+   "forklaring": "9 hp og fordelingen 3-0-5-5: 4♥. Meldingen viser: Afslag: ingen sleminteresse; åbner passer."
   },
   {
    "auction": [
-    [
-     "Dig",
-     "4♣"
-    ],
-    [
-     "Modstander",
-     "Pas"
-    ],
     [
      "Makker",
      "4♦"
@@ -426,28 +385,76 @@
    ],
    "haand": {
     "S": [
-     5,
-     3
+     14,
+     12,
+     8
     ],
     "H": [
-     14,
-     13,
-     9,
-     7,
-     5,
-     4,
-     3,
-     2
+     6,
+     4
     ],
     "D": [
+     14,
      13,
      12,
+     11,
+     10,
+     8,
+     5,
      4
     ],
     "C": []
    },
    "svar": "4♥",
-   "forklaring": "12 hp og fordelingen 2-8-3-0: 4♥. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang."
+   "forklaring": "16 hp og fordelingen 3-2-8-0: 4♥. Meldingen viser: Relæ: sleminteresse; åbner uddyber sin hånd."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "4♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "4♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     11,
+     8,
+     6,
+     4,
+     2
+    ],
+    "D": [
+     14,
+     8,
+     5
+    ],
+    "C": [
+     4,
+     3,
+     2
+    ]
+   },
+   "svar": "4♥",
+   "forklaring": "12 hp og fordelingen 0-7-3-3: 4♥. Meldingen viser: Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang."
   },
   {
    "auction": [
@@ -474,13 +481,13 @@
    ],
    "haand": {
     "S": [
-     9,
-     4
+     8,
+     2
     ],
     "H": [
+     14,
      13,
      12,
-     11,
      9,
      7,
      4,
@@ -489,13 +496,94 @@
     "D": [],
     "C": [
      14,
-     12,
-     11,
-     10
+     6,
+     3,
+     2
     ]
    },
    "svar": "5♣",
    "forklaring": "13 hp og fordelingen 2-7-0-4: 5♣. Meldingen viser: Cuebid: es eller renonce i klør, og maksimum."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "4♣"
+    ],
+    [
+     "Modstander",
+     "Dobl"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13
+    ],
+    "H": [
+     12,
+     9,
+     4
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     10,
+     8,
+     7,
+     6,
+     3,
+     2
+    ],
+    "C": []
+   },
+   "svar": "4♦",
+   "forklaring": "14 hp og fordelingen 1-3-9-0: 4♦. Meldingen viser: Relæ: sleminteresse, også efter dobling; åbner uddyber."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "4♦"
+    ],
+    [
+     "Modstander",
+     "Dobl"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     3
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     13,
+     11,
+     9,
+     8,
+     6,
+     4,
+     3,
+     2
+    ],
+    "C": [
+     11,
+     9,
+     5
+    ]
+   },
+   "svar": "4♠",
+   "forklaring": "9 hp og fordelingen 1-1-8-3: 4♠. Meldingen viser: Afslag: ingen sleminteresse, også efter dobling; åbner passer."
   }
  ],
  "faldgruber": [
@@ -506,10 +594,11 @@
   "Efter relæet er åbners genmelding aftalt parvis: træneren bruger 4M med minimum og cuebid af den billigste kontrol med maksimum."
  ],
  "aabne": [
+  "Svar efter dobling af 4♣/4♦ er med; kilderne siger kun, at svarene gælder som før (BridgeBum), og at dobbelten normalt er en udspilsdobling.",
   "Kilderne giver ingen hp-tal for Namyats; trænerens hænder er trukket med skønnede grænser, og kortet nævner derfor kun stik og honnører.",
   "Direkte 6M, 4NT og 4♠ som naturligt svar på 4♣ (meget lang spar) er ikke med.",
   "Åbners genmelding efter relæet og svarers videre melding efter cuebid er ikke med.",
-  "Positionsforskelle (3. og 4. hånd) og modstandernes indmelding eller dobling af 4♣/4♦ er ikke med."
+  "Positionsforskelle (3. og 4. hånd) og modstandernes indmelding over 4♣/4♦ og redobling er ikke med."
  ],
  "relaterede": [
   "Leaping Michaels",

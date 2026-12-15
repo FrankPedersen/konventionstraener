@@ -5,10 +5,11 @@ beskrivelse: 4♣ er en stærk 4♥-åbning og 4♦ en stærk 4♠-åbning (8–
 #  - svarene er ikke byttet: over 4♣ er 4♥ afslag (åbner passer) og 4♦ relæet med sleminteresse; over 4♦ er 4♠ afslag og 4♥ relæet;
 #  - styrken er stik og trumfkvalitet (7+ kort, mindst 2 af de 3 øverste honnører); hp-grænserne i filen er træningsskøn (kilderne giver ingen hp-tal)
 #    og står ikke på kortet: Namyats 11–15 hp, direkte 4M 4–10 hp, relæ med 14+ hp hos svarer, åbners maksimum 13+ hp;
+#  - efter dobling af 4♣/4♦ gælder svarene som før (BridgeBum: "Conventional Namyats responses still apply over a double"); redobling og naturlige svar over indmelding er ikke med;
 #  - 4♠ over 4♣ (naturligt, meget lang spar) og 4NT/6M direkte er ikke med;
 #  - åbners genmelding efter relæet er efter aftale i kilderne: her 4M med minimum, ellers cuebid af den billigste kontrol (es eller renonce) i
 #    sidefarverne, og 4M også med maksimum uden kontrol.
-# `trumf:` er åbningsfarven. Modstanderne passer.
+# `trumf:` er åbningsfarven. Modstanderne passer, undtagen i de to situationer efter dobling.
 
 situationer:
 
@@ -137,3 +138,35 @@ situationer:
         betingelse: "hp <= 12 eller (hp >= 13 og kontrol(kloer) != 1 og kontrol(ruder) != 1 og kontrol(hjerter) != 1)"
         viser: "Minimum, eller maksimum uden kontrol i sidefarverne: stop i udgang"
         viser_en: "A minimum, or a maximum without a side-suit control: stop in game"
+
+  # Svarers melding, når modparten dobler 4♣ (efter aftale en udspilsdobling)
+  - id: svarer_efter_dobl_4kl
+    forloeb: "4♣ - Dobl - ?"
+    trumf: hjerter
+    uden_for:
+      - "spar >= 6"
+    regler:
+      - melding: "4♦"
+        betingelse: "hp >= 14"
+        viser: "Relæ: sleminteresse, også efter dobling; åbner uddyber"
+        viser_en: "Relay: slam interest, also over a double; opener describes"
+      - melding: "4♥"
+        betingelse: "hp <= 13"
+        viser: "Afslag: ingen sleminteresse, også efter dobling; åbner passer"
+        viser_en: "Sign-off: no slam interest, also over a double; opener passes"
+
+  # Svarers melding, når modparten dobler 4♦
+  - id: svarer_efter_dobl_4ru
+    forloeb: "4♦ - Dobl - ?"
+    trumf: spar
+    uden_for:
+      - "hjerter >= 6"
+    regler:
+      - melding: "4♥"
+        betingelse: "hp >= 14"
+        viser: "Relæ: sleminteresse, også efter dobling; åbner uddyber"
+        viser_en: "Relay: slam interest, also over a double; opener describes"
+      - melding: "4♠"
+        betingelse: "hp <= 13"
+        viser: "Afslag: ingen sleminteresse, også efter dobling; åbner passer"
+        viser_en: "Sign-off: no slam interest, also over a double; opener passes"

@@ -4,10 +4,10 @@ Accepttest for Namyats-træneren (docs/specs/SPEC-namyats-traener.md).
     python3 tools/tjek_namyats.py            # tjekker regelfil, klassiske eksempler, puljen og 10.000 genererede spil pr. situation
     python3 tools/tjek_namyats.py --huller   # skriver desuden hullerne, overlap og døde regler på 200.000 helt tilfældige hænder
 
-Tjekker: regelfilens opbygning (6 situationer, 16 meldinger), at svarene ikke er byttet (over 4♣ er 4♥ afslag og 4♦ relæ; over 4♦ er 4♠ afslag og
+Tjekker: regelfilens opbygning (8 situationer, 20 meldinger), at svarene ikke er byttet (over 4♣ er 4♥ afslag og 4♦ relæ; over 4♦ er 4♠ afslag og
 4♥ relæ), klassiske eksempler, 10.000 hænder pr. situation trukket af trænerens egen stikprøve (0 huller, 0 overlap, 0 døde regler), at
 modstanderne altid passer, at puljen er bygget af regelfilen (13 kort, rigtigt hp, hånden kan stå i situationen, svaret er det, reglerne giver;
-112 + 100 ekstra = 212 hænder), og at konventionen står i data/konventioner.json.
+140 + 100 ekstra = 240 hænder), og at konventionen står i data/konventioner.json.
 """
 import json
 import os
@@ -44,11 +44,14 @@ SITUATIONER = {
     'svarer_efter_4ru': ['4♥', '4♠'],
     'aabner_efter_relae_hj': ['4♠', '5♣', '5♦', '4♥'],
     'aabner_efter_relae_sp': ['5♣', '5♦', '5♥', '4♠'],
+    'svarer_efter_dobl_4kl': ['4♦', '4♥'],
+    'svarer_efter_dobl_4ru': ['4♥', '4♠'],
 }
 FORLOEB = {
     'aabning_hj': ['?'], 'aabning_sp': ['?'],
     'svarer_efter_4kl': ['4♣', 'Pas', '?'], 'svarer_efter_4ru': ['4♦', 'Pas', '?'],
     'aabner_efter_relae_hj': ['4♣', 'Pas', '4♦', 'Pas', '?'], 'aabner_efter_relae_sp': ['4♦', 'Pas', '4♥', 'Pas', '?'],
+    'svarer_efter_dobl_4kl': ['4♣', 'Dobl', '?'], 'svarer_efter_dobl_4ru': ['4♦', 'Dobl', '?'],
 }
 skal(K.titel == 'Namyats (4♣ / 4♦)', f'Titlen blev {K.titel!r}')
 skal(K.raekkefoelge == list(SITUATIONER), f'Situationerne blev {K.raekkefoelge}')
@@ -59,9 +62,9 @@ for sid, bud in SITUATIONER.items():
     skal(K.rolle(sid) == ('Svarer' if sid.startswith('svarer') else 'Åbner'), f'{sid}: forkert rolle {K.rolle(sid)}')
     skal(K.forloeb(sid) == FORLOEB[sid], f'{sid}: meldeforløbet er {K.forloeb(sid)}')
 # Svarene er ikke byttet om
-for sid, relae, afslag in (('svarer_efter_4kl', '4♦', '4♥'), ('svarer_efter_4ru', '4♥', '4♠')):
+for sid, relae, afslag in (('svarer_efter_4kl', '4♦', '4♥'), ('svarer_efter_4ru', '4♥', '4♠'), ('svarer_efter_dobl_4kl', '4♦', '4♥'), ('svarer_efter_dobl_4ru', '4♥', '4♠')):
     regler = {r['melding']: r for r in K.situationer[sid]['regler']}
-    skal(regler[relae].get('naeste'), f'{sid}: {relae} skal være relæet (fører videre)')
+    skal(regler[relae].get('naeste') or 'dobl' in sid, f'{sid}: {relae} skal være relæet (fører videre)')
     skal(not regler[afslag].get('naeste'), f'{sid}: {afslag} skal være afslaget (ingen fortsættelse)')
 
 # --- Klassiske eksempler ------------------------------------------------------------------------------------------
@@ -74,6 +77,8 @@ EKS = [
     ('svarer_efter_4kl', H('J742', 'Q4', 'K852', 'J73'), '4♥'),     # 6 hp: afslag
     ('svarer_efter_4ru', H('Q4', 'AK32', 'KQ52', 'J73'), '4♥'),
     ('svarer_efter_4ru', H('Q4', 'J742', 'K852', 'J73'), '4♠'),
+    ('svarer_efter_dobl_4kl', H('AK32', 'Q4', 'KQ52', 'J73'), '4♦'),
+    ('svarer_efter_dobl_4ru', H('Q4', 'J742', 'K852', 'J73'), '4♠'),
     ('aabner_efter_relae_hj', H('A3', 'KQJ9876', '4', 'KQ3'), '4♠'),   # maksimum med spar es
     ('aabner_efter_relae_hj', H('93', 'AKQT865', '4', 'AJ7'), '5♣'),
     ('aabner_efter_relae_hj', H('93', 'AKQT865', 'A', 'J74'), '5♦'),
@@ -115,7 +120,7 @@ for sid in K.raekkefoelge:
     skal(overlap == 0, f'{sid}: {overlap} hænder passer til mere end én regel')
     dod = [r['melding'] for i, r in enumerate(s['regler']) if i not in daek]
     skal(not dod, f'{sid}: døde regler {dod}')
-    skal(all(b == 'Pas' for rl, b in M.auction(sid) if rl == 'Modstander'), f'{sid}: modstanderne skal altid passe')
+    skal(all(b == ('Dobl' if 'dobl' in sid else 'Pas') for rl, b in M.auction(sid) if rl == 'Modstander'), f'{sid}: modstanderne skal passe (eller doble i dobl-situationerne)')
 
 # --- Puljen -------------------------------------------------------------------------------------------------------
 sti = os.path.join(ROD, 'pools', 'namyats.json')
@@ -124,7 +129,7 @@ if os.path.exists(sti):
     pulje = json.load(open(sti, encoding='utf-8'))
     skal(set(pulje['situations']) == set(K.situationer), 'Puljens situationer er ikke regelfilens')
     kald = sum(len({r['melding'] for r in s['regler']}) for s in K.situationer.values())
-    skal(kald == 16, f'Der skulle være 16 meldinger i alt, der er {kald}')
+    skal(kald == 20, f'Der skulle være 20 meldinger i alt, der er {kald}')
     skal(len(pulje['hands']) == kald * 7 + 100, f'Puljen har {len(pulje["hands"])} hænder, ikke {kald * 7 + 100} (7 pr. melding og 100 ekstra)')
     set_meld = {}
     for i, h in enumerate(pulje['hands']):
