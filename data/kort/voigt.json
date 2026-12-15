@@ -1,0 +1,617 @@
+{
+ "skabelon": "konvention/2",
+ "type": "melding",
+ "id": "voigt",
+ "navn": "Voigt (forsvar mod Multi 2♦)",
+ "undertitel": "Dobling = hjerter, 2♥ = spar, 2♠ = 5-5 i minorfarverne, 2NT = 16–18 hp, 3♣/3♦ = 16+ hp med 6-farve",
+ "kilde": "Dansk tekst om Axel Voigts forsvar mod Multi, sendt af Frank 15. december 2026 (ingen anden kilde fundet)",
+ "kategori": "forsvar",
+ "noegle": "gul",
+ "alert": "Voigt: dobling viser hjerter, 2♥ viser spar",
+ "formaal": "Have et fast forsvar mod modstandernes Multi 2♦ i 2. hånd, hvor dobling og 2♥ viser de to majors og makker kan svare efter styrke og hold.",
+ "forveksles": [
+  "Crowhurst",
+  "Oplysningsdobling",
+  "Michaels cuebid"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Modstander",
+    "2♦"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Anvendes kun i 2. hånd direkte efter Multi 2♦. Dobling viser mindst 4 hjerter, 2♥ mindst 4 spar, 2♠ 5-5 i minorfarverne og 2NT 16–18 hp med hold i begge majors.",
+  "gaelderFor": "Modstandernes Multi 2♦, når du melder direkte (2. hånd)"
+ },
+ "kortfortalt": "Over Multi 2♦ viser dobling en åbningshånd med mindst 4 hjerter og 2♥ en åbningshånd med mindst 4 spar; begge kan have en længere minor. 2♠ viser mindst 5-5 i minorfarverne, 2NT 16–18 hp med hold i begge majors, og 3♣/3♦ mindst 16 hp med en 6-farve uden major 4-farve. 3NT er naturlig, ofte med en god minor. Makker svarer efter styrke og hold.",
+ "meldinger": [
+  {
+   "gruppe": "Indmelderen"
+  },
+  {
+   "bud": "Dobl",
+   "noegle": "gul",
+   "viser": "Åbningshånd med mindst 4 hjerter; kan have en længere minor"
+  },
+  {
+   "bud": "2♥",
+   "noegle": "gul",
+   "viser": "Åbningshånd med mindst 4 spar; kan have en længere minor"
+  },
+  {
+   "bud": "2♠",
+   "noegle": "gul",
+   "viser": "Åbningshånd med mindst 5-5 i minorfarverne"
+  },
+  {
+   "bud": "2NT",
+   "noegle": "gul",
+   "viser": "16–18 hp og hold i begge majors"
+  },
+  {
+   "bud": "3♣ / 3♦",
+   "noegle": "gul",
+   "viser": "Mindst 16 hp og en 6-farve; benægter major 4-farve",
+   "krav": "Runde"
+  },
+  {
+   "bud": "3NT",
+   "noegle": "gul",
+   "viser": "Naturligt; ofte baseret på en god minor"
+  },
+  {
+   "gruppe": "Makkers svar efter dobling"
+  },
+  {
+   "bud": "2♥",
+   "noegle": "gul",
+   "viser": "Svag"
+  },
+  {
+   "bud": "Andre støttemeldinger",
+   "noegle": "gul",
+   "viser": "Limit"
+  },
+  {
+   "bud": "2♠",
+   "noegle": "gul",
+   "viser": "Udgangskrav; lover ikke sparhold"
+  },
+  {
+   "bud": "2NT",
+   "noegle": "gul",
+   "viser": "10–11 hp og sparhold"
+  },
+  {
+   "bud": "3NT",
+   "noegle": "gul",
+   "viser": "12–16 hp og sparhold"
+  },
+  {
+   "bud": "3♣ / 3♦",
+   "noegle": "gul",
+   "viser": "Naturlige, 10–12 hp; ikke rundekrav"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Makkers svar efter 2♥ (mindst 4 spar)",
+   "auction": [
+    [
+     "Modstander",
+     "2♦"
+    ],
+    [
+     "Makker",
+     "2♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "2♠",
+     "noegle": "gul",
+     "viser": "Svag"
+    },
+    {
+     "bud": "3♥",
+     "noegle": "gul",
+     "viser": "Udgangskrav; lover ikke hjerterhold"
+    },
+    {
+     "bud": "2NT / 3NT",
+     "noegle": "gul",
+     "viser": "Hold i hjerter, som efter dobling"
+    }
+   ]
+  },
+  {
+   "titel": "Makkers svar efter 2♠ (5-5 i minorfarverne)",
+   "auction": [
+    [
+     "Modstander",
+     "2♦"
+    ],
+    [
+     "Makker",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "3♣ / 3♦",
+     "noegle": "gul",
+     "viser": "Svaghed"
+    },
+    {
+     "bud": "3♥ / 3♠",
+     "noegle": "gul",
+     "viser": "Mindst en god 5-farve; rundekrav"
+    },
+    {
+     "bud": "2NT",
+     "noegle": "gul",
+     "viser": "10–11 hp og hold i begge majors"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "gul",
+     "viser": "12–16 hp og hold i begge majors"
+    }
+   ]
+  },
+  {
+   "titel": "Makkers svar efter 3♣ eller 3♦",
+   "auction": [
+    [
+     "Modstander",
+     "2♦"
+    ],
+    [
+     "Makker",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "4. trin i farven",
+     "noegle": "gul",
+     "viser": "Støtte; svaghed"
+    },
+    {
+     "bud": "5. trin i farven",
+     "noegle": "gul",
+     "viser": "Støtte og 10–12 hp"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "gul",
+     "viser": "10–12 hp og hold i begge majors"
+    }
+   ]
+  }
+ ],
+ "indmelding": [],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Modstander",
+     "2♦"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     9
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     10,
+     5,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     12
+    ],
+    "C": [
+     14,
+     12,
+     11
+    ]
+   },
+   "svar": "Dobl",
+   "forklaring": "18 hp og fordelingen 1-8-1-3: Dobl. Meldingen viser: Åbningshånd med mindst 4 hjerter (kan have en længere minor)."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "2♦"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     6,
+     3
+    ],
+    "H": [
+     5
+    ],
+    "D": [
+     13,
+     8,
+     7,
+     5,
+     4,
+     3
+    ],
+    "C": [
+     12,
+     2
+    ]
+   },
+   "svar": "2♥",
+   "forklaring": "12 hp og fordelingen 4-1-6-2: 2♥. Meldingen viser: Åbningshånd med mindst 4 spar (kan have en længere minor)."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "2♦"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     3
+    ],
+    "H": [
+     8
+    ],
+    "D": [
+     14,
+     13,
+     10,
+     9,
+     8,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     7,
+     6,
+     3
+    ]
+   },
+   "svar": "2♠",
+   "forklaring": "14 hp og fordelingen 1-1-6-5: 2♠. Meldingen viser: Åbningshånd med mindst 5-5 i minorfarverne."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "2♦"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     12
+    ],
+    "H": [
+     13,
+     10,
+     8
+    ],
+    "D": [
+     13,
+     12,
+     11,
+     8,
+     3
+    ],
+    "C": [
+     12,
+     10,
+     2
+    ]
+   },
+   "svar": "2NT",
+   "forklaring": "16 hp og fordelingen 2-3-5-3: 2NT. Meldingen viser: Naturligt: 16–18 hp, jævn og hold i begge majors."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "2♦"
+    ],
+    [
+     "Makker",
+     "X"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     9,
+     6,
+     4,
+     2
+    ],
+    "D": [
+     11,
+     8,
+     3
+    ],
+    "C": [
+     8,
+     3
+    ]
+   },
+   "svar": "2♥",
+   "forklaring": "3 hp og fordelingen 4-4-3-2: 2♥. Meldingen viser: Svag støtte: 3+ hjerter og højst 9 hp."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "2♦"
+    ],
+    [
+     "Makker",
+     "X"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12
+    ],
+    "H": [
+     13,
+     6
+    ],
+    "D": [
+     12,
+     11,
+     10,
+     6,
+     5,
+     4,
+     3
+    ],
+    "C": [
+     14,
+     12,
+     9
+    ]
+   },
+   "svar": "2♠",
+   "forklaring": "14 hp og fordelingen 1-2-7-3: 2♠. Meldingen viser: Udgangskrav; lover ikke sparhold."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "2♦"
+    ],
+    [
+     "Makker",
+     "2♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11,
+     7
+    ],
+    "H": [
+     6
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     8,
+     5
+    ],
+    "C": [
+     12,
+     11,
+     6
+    ]
+   },
+   "svar": "3♥",
+   "forklaring": "14 hp og fordelingen 2-1-7-3: 3♥. Meldingen viser: Udgangskrav; lover ikke hjerterhold."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "2♦"
+    ],
+    [
+     "Makker",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11,
+     9,
+     7,
+     6,
+     5
+    ],
+    "H": [
+     8,
+     7
+    ],
+    "D": [],
+    "C": [
+     13,
+     11,
+     10,
+     8,
+     4,
+     3
+    ]
+   },
+   "svar": "3♣",
+   "forklaring": "5 hp og fordelingen 5-2-0-6: 3♣. Meldingen viser: Svag: foretrækker klør."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "2♦"
+    ],
+    [
+     "Makker",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     8,
+     2
+    ],
+    "H": [
+     8
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     11,
+     9
+    ],
+    "C": [
+     12,
+     10,
+     6,
+     4,
+     3
+    ]
+   },
+   "svar": "5♣",
+   "forklaring": "12 hp og fordelingen 2-1-5-5: 5♣. Meldingen viser: Støtte til 5. trin viser 10–12 hp: 3+ kloer."
+  }
+ ],
+ "faldgruber": [
+  "Dobling viser hjerter og 2♥ viser spar: det er ikke en oplysningsdobling og ikke en naturlig 2♥.",
+  "Konventionen bruges kun i 2. hånd direkte efter Multi 2♦; i 4. hånd og i 2. melderunde meldes naturligt.",
+  "3♣/3♦ lover en 6-farve og mindst 16 hp og benægter major 4-farve; 5-5 i minorfarverne melder 2♠.",
+  "2♠ og 3♥ efter dobling er udgangskrav uden løfte om hold i den major, der ikke er meldt."
+ ],
+ "aabne": [
+  "Teksten er den eneste kilde; symbolerne var tabt og er læst efter rækkefølgen i teksten.",
+  "Svar efter 2NT, svar efter 3NT (4♣ er Gerber), ny farve efter 3♣/3♦, spærremeldingerne 3♥/3♠ og 4♣/4♦ samt 4. hånd er ikke med.",
+  "Styrkerne for indmeldingerne, 'svag' som højst 9 hp og støtte som 3 kort er træningsskøn og står ikke på kortet."
+ ],
+ "relaterede": [
+  "Crowhurst (forsvar mod Multi 2♦)",
+  "Oplysningsdobling",
+  "Michaels cuebid"
+ ],
+ "traener": {
+  "url": "traener.html?k=voigt",
+  "pool": "pools/voigt.json"
+ }
+}

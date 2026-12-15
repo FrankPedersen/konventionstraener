@@ -1,0 +1,199 @@
+Voigt (forsvar mod Multi 2♦)
+beskrivelse: Når modstanderne åbner Multi 2♦ og du melder direkte i 2. hånd: dobling viser mindst 4 hjerter, 2♥ mindst 4 spar, 2♠ 5-5 i minorfarverne, 2NT 16–18 hp med hold i begge majors, og 3♣/3♦ mindst 16 hp med en 6-farve. 3NT er naturligt, ofte med en god minor.
+
+# Regelfilen er bygget af den danske tekst, Frank sendte 15. december 2026 (Axel Voigt, "Forsvar mod Multi"; ingen anden kilde fundet). Symbolerne var tabt i teksten og er læst ' = ♥, " = ♠, § = ♣, ¤ = ♦, UT = NT, og meldingerne taget i tekstens rækkefølge (Frank bekræftede læsningen):
+#  - dobling = mindst 4 hjerter (åbningshånd, kan have en længere minor); 2♥ = mindst 4 spar; 2♠ = mindst 5-5 i minorfarverne; 2NT = 16–18 hp med hold i begge majors; 3♣/3♦ = mindst 16 hp med en 6-farve, ingen major 4-farve, rundekrav; 3NT = naturlig, ofte baseret på en god minor; 3♥/3♠ og 4♣/4♦ er spærremeldinger (ikke med);
+#  - svar efter dobling: 2♥ svag, andre støttemeldinger limit, 2♠ udgangskrav uden sparhold, 2NT 10–11 hp og sparhold, 3NT 12–16 hp og sparhold, 3♣/3♦ naturlige 10–12 hp og ikke rundekrav; efter 2♥ tilsvarende med spar og hjerterhold;
+#  - efter 2♠: 3♣/3♦ er svaghed, 3♥/3♠ god 5-farve og rundekrav, 2NT 10–11 hp og 3NT 12–16 hp med hold i begge majors; efter 3♣/3♦: støtte til 4. trin er svaghed, støtte til 5. trin viser 10–12 hp, 3NT 10–12 hp med hold i begge majors;
+#  - ikke med (teksten er uklar eller tier): svar efter 2NT, svar på 3NT (4♣ Gerber), ny farve efter 3♣/3♦, spærremeldingerne, 4. hånd og 2. melderunde;
+#  - hp-grænserne for indmeldingerne (12–18 hp til dobling, 2♥ og 2♠, 10–15 hp til 3NT, pas under 12), "svag" som højst 9 hp, støtte som mindst 3 kort og udgang som 13+ hp er træningsskøn og står ikke på kortet.
+# Den første regel, der passer, gælder. Modstanderne åbner Multi 2♦ og passer. En hånd, der ingen regel passer til, er uden for træneren.
+
+situationer:
+
+  # Indmelderens melding over Multi 2♦
+  - id: vg_indm
+    forloeb: "2♦ - ?"
+    uden_for:
+      - "ikke ((jævn og hp >= 16 og hp <= 18 og stop(hjerter) og stop(spar)) eller (hp >= 12 og hp <= 18 og hjerter >= 4 og ikke (spar længere end hjerter) og ikke (jævn og hp >= 16 og hp <= 18 og stop(hjerter) og stop(spar))) eller (hp >= 12 og hp <= 18 og spar >= 4 og spar længere end hjerter og ikke (jævn og hp >= 16 og hp <= 18 og stop(hjerter) og stop(spar))) eller (hp >= 12 og hp <= 18 og kloer >= 5 og ruder >= 5) eller (hp >= 16 og kloer >= 6 og spar <= 3 og hjerter <= 3 og ikke (ruder længere end kloer) og ikke (kloer >= 5 og ruder >= 5)) eller (hp >= 16 og ruder >= 6 og spar <= 3 og hjerter <= 3 og ruder længere end kloer og ikke (kloer >= 5 og ruder >= 5)) eller (hp >= 10 og hp <= 15 og spar <= 3 og hjerter <= 3 og ikke (kloer >= 5 og ruder >= 5) og ((kloer >= 7 og toppe(kloer) >= 3) eller (ruder >= 7 og toppe(ruder) >= 3))) eller (hp <= 11 og spar <= 6 og hjerter <= 6 og ruder <= 6 og kloer <= 6))"
+    regler:
+      - melding: "2NT"
+        betingelse: "jævn og hp >= 16 og hp <= 18 og stop(hjerter) og stop(spar)"
+        viser: "Naturligt: 16–18 hp, jævn og hold i begge majors"
+        viser_en: "Natural: 16–18 HCP, balanced with stoppers in both majors"
+      - melding: "Dobl"
+        betingelse: "hp >= 12 og hp <= 18 og hjerter >= 4 og ikke (spar længere end hjerter) og ikke (jævn og hp >= 16 og hp <= 18 og stop(hjerter) og stop(spar))"
+        viser: "Åbningshånd med mindst 4 hjerter (kan have en længere minor)"
+        viser_en: "An opening hand with at least four hearts (may hold a longer minor)"
+      - melding: "2♥"
+        betingelse: "hp >= 12 og hp <= 18 og spar >= 4 og spar længere end hjerter og ikke (jævn og hp >= 16 og hp <= 18 og stop(hjerter) og stop(spar))"
+        viser: "Åbningshånd med mindst 4 spar (kan have en længere minor)"
+        viser_en: "An opening hand with at least four spades (may hold a longer minor)"
+      - melding: "2♠"
+        betingelse: "hp >= 12 og hp <= 18 og kloer >= 5 og ruder >= 5"
+        viser: "Åbningshånd med mindst 5-5 i minorfarverne"
+        viser_en: "An opening hand with at least 5-5 in the minors"
+      - melding: "3♣"
+        betingelse: "hp >= 16 og kloer >= 6 og spar <= 3 og hjerter <= 3 og ikke (ruder længere end kloer) og ikke (kloer >= 5 og ruder >= 5)"
+        viser: "Mindst 16 hp og en 6-farve i klør, ingen major 4-farve, rundekrav"
+        viser_en: "At least 16 HCP and a six-card club suit, no four-card major, forcing for a round"
+      - melding: "3♦"
+        betingelse: "hp >= 16 og ruder >= 6 og spar <= 3 og hjerter <= 3 og ruder længere end kloer og ikke (kloer >= 5 og ruder >= 5)"
+        viser: "Mindst 16 hp og en 6-farve i ruder, ingen major 4-farve, rundekrav"
+        viser_en: "At least 16 HCP and a six-card diamond suit, no four-card major, forcing for a round"
+      - melding: "3NT"
+        betingelse: "hp >= 10 og hp <= 15 og spar <= 3 og hjerter <= 3 og ikke (kloer >= 5 og ruder >= 5) og ((kloer >= 7 og toppe(kloer) >= 3) eller (ruder >= 7 og toppe(ruder) >= 3))"
+        viser: "Naturligt, baseret på en god lang minor"
+        viser_en: "Natural, based on a good long minor"
+      - melding: "Pas"
+        betingelse: "hp <= 11 og spar <= 6 og hjerter <= 6 og ruder <= 6 og kloer <= 6"
+        viser: "Pas: under åbningsstyrke"
+        viser_en: "Pass: below opening values"
+
+  # Makkers svar efter dobling (mindst 4 hjerter)
+  - id: vg_svar_dobl
+    forloeb: "2♦ - Dobl - Pas - ?"
+    uden_for:
+      - "ikke ((hjerter >= 3 og hp <= 9) eller (hjerter >= 3 og hp >= 10 og hp <= 12) eller (hjerter >= 3 og hp >= 13) eller (hjerter <= 2 og hp >= 10 og hp <= 11 og stop(spar) og kloer <= 4 og ruder <= 4) eller (hjerter <= 2 og hp >= 12 og hp <= 16 og stop(spar) og kloer <= 4 og ruder <= 4) eller (hjerter <= 2 og hp >= 10 og hp <= 12 og kloer >= 5 og ikke (ruder længere end kloer)) eller (hjerter <= 2 og hp >= 10 og hp <= 12 og ruder >= 5 og ruder længere end kloer) eller (hjerter <= 2 og hp >= 13 og ikke stop(spar)))"
+    regler:
+      - melding: "2♥"
+        betingelse: "hjerter >= 3 og hp <= 9"
+        viser: "Svag støtte: 3+ hjerter og højst 9 hp"
+        viser_en: "Weak support: three or more hjerter and at most 9 HCP"
+      - melding: "3♥"
+        betingelse: "hjerter >= 3 og hp >= 10 og hp <= 12"
+        viser: "Limit: støtte i hjerter og 10–12 hp"
+        viser_en: "Limit raise: hjerter support and 10–12 HCP"
+      - melding: "4♥"
+        betingelse: "hjerter >= 3 og hp >= 13"
+        viser: "Støtte i hjerter og udgangsværdier"
+        viser_en: "hjerter support and game values"
+      - melding: "2NT"
+        betingelse: "hjerter <= 2 og hp >= 10 og hp <= 11 og stop(spar) og kloer <= 4 og ruder <= 4"
+        viser: "10–11 hp og hold i spar"
+        viser_en: "10–11 HCP and a stopper"
+      - melding: "3NT"
+        betingelse: "hjerter <= 2 og hp >= 12 og hp <= 16 og stop(spar) og kloer <= 4 og ruder <= 4"
+        viser: "12–16 hp og hold i spar"
+        viser_en: "12–16 HCP and a stopper"
+      - melding: "3♣"
+        betingelse: "hjerter <= 2 og hp >= 10 og hp <= 12 og kloer >= 5 og ikke (ruder længere end kloer)"
+        viser: "Naturligt: 10–12 hp, ikke rundekrav"
+        viser_en: "Natural: 10–12 HCP, not forcing a round"
+      - melding: "3♦"
+        betingelse: "hjerter <= 2 og hp >= 10 og hp <= 12 og ruder >= 5 og ruder længere end kloer"
+        viser: "Naturligt: 10–12 hp, ikke rundekrav"
+        viser_en: "Natural: 10–12 HCP, not forcing a round"
+      - melding: "2♠"
+        betingelse: "hjerter <= 2 og hp >= 13 og ikke stop(spar)"
+        viser: "Udgangskrav; lover ikke sparhold"
+        viser_en: "Game forcing; does not promise a spade stopper"
+
+  # Makkers svar efter 2♥ (mindst 4 spar)
+  - id: vg_svar_2hj
+    forloeb: "2♦ - 2♥ - Pas - ?"
+    uden_for:
+      - "ikke ((spar >= 3 og hp <= 9) eller (spar >= 3 og hp >= 10 og hp <= 12) eller (spar >= 3 og hp >= 13) eller (spar <= 2 og hp >= 10 og hp <= 11 og stop(hjerter) og kloer <= 4 og ruder <= 4) eller (spar <= 2 og hp >= 12 og hp <= 16 og stop(hjerter) og kloer <= 4 og ruder <= 4) eller (spar <= 2 og hp >= 10 og hp <= 12 og kloer >= 5 og ikke (ruder længere end kloer)) eller (spar <= 2 og hp >= 10 og hp <= 12 og ruder >= 5 og ruder længere end kloer) eller (spar <= 2 og hp >= 13 og ikke stop(hjerter)))"
+    regler:
+      - melding: "2♠"
+        betingelse: "spar >= 3 og hp <= 9"
+        viser: "Svag støtte: 3+ spar og højst 9 hp"
+        viser_en: "Weak support: three or more spar and at most 9 HCP"
+      - melding: "3♠"
+        betingelse: "spar >= 3 og hp >= 10 og hp <= 12"
+        viser: "Limit: støtte i spar og 10–12 hp"
+        viser_en: "Limit raise: spar support and 10–12 HCP"
+      - melding: "4♠"
+        betingelse: "spar >= 3 og hp >= 13"
+        viser: "Støtte i spar og udgangsværdier"
+        viser_en: "spar support and game values"
+      - melding: "2NT"
+        betingelse: "spar <= 2 og hp >= 10 og hp <= 11 og stop(hjerter) og kloer <= 4 og ruder <= 4"
+        viser: "10–11 hp og hold i hjerter"
+        viser_en: "10–11 HCP and a stopper"
+      - melding: "3NT"
+        betingelse: "spar <= 2 og hp >= 12 og hp <= 16 og stop(hjerter) og kloer <= 4 og ruder <= 4"
+        viser: "12–16 hp og hold i hjerter"
+        viser_en: "12–16 HCP and a stopper"
+      - melding: "3♣"
+        betingelse: "spar <= 2 og hp >= 10 og hp <= 12 og kloer >= 5 og ikke (ruder længere end kloer)"
+        viser: "Naturligt: 10–12 hp, ikke rundekrav"
+        viser_en: "Natural: 10–12 HCP, not forcing a round"
+      - melding: "3♦"
+        betingelse: "spar <= 2 og hp >= 10 og hp <= 12 og ruder >= 5 og ruder længere end kloer"
+        viser: "Naturligt: 10–12 hp, ikke rundekrav"
+        viser_en: "Natural: 10–12 HCP, not forcing a round"
+      - melding: "3♥"
+        betingelse: "spar <= 2 og hp >= 13 og ikke stop(hjerter)"
+        viser: "Udgangskrav; lover ikke hjerterhold"
+        viser_en: "Game forcing; does not promise a heart stopper"
+
+  # Makkers svar efter 2♠ (5-5 i minorfarverne)
+  - id: vg_svar_2sp
+    forloeb: "2♦ - 2♠ - Pas - ?"
+    uden_for:
+      - "ikke (((hjerter >= 5 og toppe(hjerter) >= 2)  og hp >= 12) eller ((spar >= 5 og toppe(spar) >= 2) og hp >= 12 og ikke (hjerter >= 5 og toppe(hjerter) >= 2)) eller (hp >= 10 og hp <= 11 og stop(hjerter) og stop(spar) og ikke (hjerter >= 5 og toppe(hjerter) >= 2) og ikke (spar >= 5 og toppe(spar) >= 2)) eller (hp >= 12 og hp <= 16 og stop(hjerter) og stop(spar) og ikke (hjerter >= 5 og toppe(hjerter) >= 2) og ikke (spar >= 5 og toppe(spar) >= 2)) eller (hp <= 9 og ikke (ruder længere end kloer)) eller (hp <= 9 og ruder længere end kloer))"
+    regler:
+      - melding: "3♥"
+        betingelse: "(hjerter >= 5 og toppe(hjerter) >= 2)  og hp >= 12"
+        viser: "God 5-farve i hjerter, rundekrav"
+        viser_en: "A good five-card heart suit, forcing for a round"
+      - melding: "3♠"
+        betingelse: "(spar >= 5 og toppe(spar) >= 2) og hp >= 12 og ikke (hjerter >= 5 og toppe(hjerter) >= 2)"
+        viser: "God 5-farve i spar, rundekrav"
+        viser_en: "A good five-card spade suit, forcing for a round"
+      - melding: "2NT"
+        betingelse: "hp >= 10 og hp <= 11 og stop(hjerter) og stop(spar) og ikke (hjerter >= 5 og toppe(hjerter) >= 2) og ikke (spar >= 5 og toppe(spar) >= 2)"
+        viser: "10–11 hp og hold i begge majors"
+        viser_en: "10–11 HCP and stoppers in both majors"
+      - melding: "3NT"
+        betingelse: "hp >= 12 og hp <= 16 og stop(hjerter) og stop(spar) og ikke (hjerter >= 5 og toppe(hjerter) >= 2) og ikke (spar >= 5 og toppe(spar) >= 2)"
+        viser: "12–16 hp og hold i begge majors"
+        viser_en: "12–16 HCP and stoppers in both majors"
+      - melding: "3♣"
+        betingelse: "hp <= 9 og ikke (ruder længere end kloer)"
+        viser: "Svag: foretrækker klør"
+        viser_en: "Weak: prefers clubs"
+      - melding: "3♦"
+        betingelse: "hp <= 9 og ruder længere end kloer"
+        viser: "Svag: foretrækker ruder"
+        viser_en: "Weak: prefers diamonds"
+
+  # Makkers svar efter 3♣ (16+ hp og 6 klør)
+  - id: vg_svar_3kl
+    forloeb: "2♦ - 3♣ - Pas - ?"
+    uden_for:
+      - "ikke ((kloer >= 3 og hp <= 9) eller (kloer >= 3 og hp >= 10 og hp <= 12) eller (kloer <= 2 og hp >= 10 og hp <= 12 og stop(hjerter) og stop(spar)))"
+    regler:
+      - melding: "4♣"
+        betingelse: "kloer >= 3 og hp <= 9"
+        viser: "Støtte til 4. trin er svaghed: 3+ kloer"
+        viser_en: "Support at the four level is weak"
+      - melding: "5♣"
+        betingelse: "kloer >= 3 og hp >= 10 og hp <= 12"
+        viser: "Støtte til 5. trin viser 10–12 hp: 3+ kloer"
+        viser_en: "Support at the five level shows 10–12 HCP"
+      - melding: "3NT"
+        betingelse: "kloer <= 2 og hp >= 10 og hp <= 12 og stop(hjerter) og stop(spar)"
+        viser: "10–12 hp og hold i begge majors"
+        viser_en: "10–12 HCP and stoppers in both majors"
+
+  # Makkers svar efter 3♦ (16+ hp og 6 ruder)
+  - id: vg_svar_3ru
+    forloeb: "2♦ - 3♦ - Pas - ?"
+    uden_for:
+      - "ikke ((ruder >= 3 og hp <= 9) eller (ruder >= 3 og hp >= 10 og hp <= 12) eller (ruder <= 2 og hp >= 10 og hp <= 12 og stop(hjerter) og stop(spar)))"
+    regler:
+      - melding: "4♦"
+        betingelse: "ruder >= 3 og hp <= 9"
+        viser: "Støtte til 4. trin er svaghed: 3+ ruder"
+        viser_en: "Support at the four level is weak"
+      - melding: "5♦"
+        betingelse: "ruder >= 3 og hp >= 10 og hp <= 12"
+        viser: "Støtte til 5. trin viser 10–12 hp: 3+ ruder"
+        viser_en: "Support at the five level shows 10–12 HCP"
+      - melding: "3NT"
+        betingelse: "ruder <= 2 og hp >= 10 og hp <= 12 og stop(hjerter) og stop(spar)"
+        viser: "10–12 hp og hold i begge majors"
+        viser_en: "10–12 HCP and stoppers in both majors"
+
