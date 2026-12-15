@@ -1,0 +1,481 @@
+{
+ "skabelon": "konvention/2",
+ "type": "melding",
+ "id": "leaping-michaels",
+ "navn": "Leaping Michaels (4♣ / 4♦)",
+ "undertitel": "Spring til 4♣ eller 4♦ over modstandernes spærreåbning i major: minor og den anden major, mindst 5-5",
+ "kilde": "Opgaveliste 15. december 2026, rettet efter kildetjek (Wikipedia: Leaping Michaels; BridgeBum: Leaping Michaels)",
+ "kategori": "konkurrence",
+ "noegle": "gul",
+ "alert": "Leaping Michaels: 4♣/4♦ er to-farvet, krav til udgang",
+ "formaal": "Vise en stærk to-farvet hånd med minor og major over en spærreåbning, så makker kan vælge udgangen i den bedste farve.",
+ "forveksles": [
+  "Michaels cuebid",
+  "Naturligt spring til 4♣/4♦",
+  "Usædvanlig 2NT",
+  "Crowhurst mod Multi 2♦"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Modstander",
+    "2♥"
+   ],
+   [
+    "Makker",
+    "4♣"
+   ]
+  ],
+  "tekst": "Efter modstandernes 2♥ viser 4♣ klør og spar, og 4♦ viser ruder og spar: mindst 5-5 og krav til udgang. Over 2♠ er det hjerter, som er den anden major.",
+  "gaelderFor": "2♥, 2♠, 3♥ og 3♠ som modstandernes åbning, i uforstyrret meldeforløb"
+ },
+ "kortfortalt": "Over en spærreåbning i major viser 4♣ klør og den anden major, og 4♦ ruder og den anden major, mindst 5-5 og krav til udgang. Makker må ikke passe og vælger udgangen i majoren (med 3+ kort eller højst 2 i minoren) eller i minoren.",
+ "meldinger": [
+  {
+   "gruppe": "Indmelderen"
+  },
+  {
+   "bud": "4♣",
+   "noegle": "gul",
+   "styrke": "Udgangskrav",
+   "viser": "Klør og den anden major, mindst 5-5",
+   "krav": "Udgang"
+  },
+  {
+   "bud": "4♦",
+   "noegle": "gul",
+   "styrke": "Udgangskrav",
+   "viser": "Ruder og den anden major, mindst 5-5",
+   "krav": "Udgang"
+  },
+  {
+   "gruppe": "Makkers svar"
+  },
+  {
+   "bud": "4 i majoren",
+   "noegle": "gul",
+   "viser": "Mindst 3 kort i majoren, eller højst 2 kort i minoren"
+  },
+  {
+   "bud": "5 i minoren",
+   "noegle": "gul",
+   "viser": "Højst 2 kort i majoren og mindst 3 i minoren"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Makkers svar efter 2♥ – 4♣",
+   "auction": [
+    [
+     "Modstander",
+     "2♥"
+    ],
+    [
+     "Makker",
+     "4♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "4♠",
+     "noegle": "gul",
+     "viser": "3+ spar, eller højst 2 klør"
+    },
+    {
+     "bud": "5♣",
+     "noegle": "gul",
+     "viser": "Højst 2 spar og mindst 3 klør"
+    }
+   ]
+  },
+  {
+   "titel": "Makkers svar efter 2♠ – 4♦",
+   "auction": [
+    [
+     "Modstander",
+     "2♠"
+    ],
+    [
+     "Makker",
+     "4♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "4♥",
+     "noegle": "gul",
+     "viser": "3+ hjerter, eller højst 2 ruder"
+    },
+    {
+     "bud": "5♦",
+     "noegle": "gul",
+     "viser": "Højst 2 hjerter og mindst 3 ruder"
+    }
+   ]
+  }
+ ],
+ "indmelding": [],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Modstander",
+     "2♥"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     12,
+     10,
+     6,
+     4
+    ],
+    "H": [
+     7
+    ],
+    "D": [],
+    "C": [
+     14,
+     13,
+     11,
+     10,
+     9,
+     8,
+     6
+    ]
+   },
+   "svar": "4♣",
+   "forklaring": "14 hp og fordelingen 5-1-0-7: 4♣. Meldingen viser: Leaping Michaels: klør og spar, mindst 5-5; krav til udgang."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "2♠"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     10,
+     7,
+     6,
+     3
+    ],
+    "D": [
+     13,
+     11,
+     9,
+     8,
+     6,
+     5
+    ],
+    "C": [
+     13
+    ]
+   },
+   "svar": "4♦",
+   "forklaring": "14 hp og fordelingen 0-6-6-1: 4♦. Meldingen viser: Leaping Michaels: ruder og hjerter, mindst 5-5; krav til udgang."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "3♥"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     11,
+     6,
+     5,
+     4,
+     2
+    ],
+    "H": [],
+    "D": [
+     2
+    ],
+    "C": [
+     14,
+     12,
+     11,
+     10,
+     3
+    ]
+   },
+   "svar": "4♣",
+   "forklaring": "15 hp og fordelingen 7-0-1-5: 4♣. Meldingen viser: Leaping Michaels: klør og spar, mindst 5-5; krav til udgang."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "3♠"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14
+    ],
+    "H": [
+     13,
+     12,
+     9,
+     8,
+     5
+    ],
+    "D": [
+     14,
+     11,
+     10,
+     9,
+     3,
+     2
+    ],
+    "C": [
+     11
+    ]
+   },
+   "svar": "4♦",
+   "forklaring": "15 hp og fordelingen 1-5-6-1: 4♦. Meldingen viser: Leaping Michaels: ruder og hjerter, mindst 5-5; krav til udgang."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "2♥"
+    ],
+    [
+     "Makker",
+     "4♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     7,
+     5,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     9,
+     7
+    ],
+    "D": [],
+    "C": [
+     13,
+     12,
+     11,
+     6,
+     4
+    ]
+   },
+   "svar": "4♠",
+   "forklaring": "10 hp og fordelingen 6-2-0-5: 4♠. Meldingen viser: Udgang i spar: mindst 3 kort, eller højst 2 i minoren."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "2♥"
+    ],
+    [
+     "Makker",
+     "4♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11
+    ],
+    "H": [
+     6,
+     5
+    ],
+    "D": [
+     14,
+     12,
+     4,
+     3,
+     2
+    ],
+    "C": [
+     14,
+     12,
+     10,
+     6,
+     3
+    ]
+   },
+   "svar": "5♣",
+   "forklaring": "13 hp og fordelingen 1-2-5-5: 5♣. Meldingen viser: Udgang i minoren: højst 2 kort i majoren og mindst 3 i minoren."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "2♠"
+    ],
+    [
+     "Makker",
+     "4♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [],
+    "H": [
+     12,
+     11,
+     10,
+     9,
+     5,
+     4
+    ],
+    "D": [
+     11,
+     10,
+     6,
+     4,
+     2
+    ],
+    "C": [
+     14,
+     2
+    ]
+   },
+   "svar": "4♥",
+   "forklaring": "8 hp og fordelingen 0-6-5-2: 4♥. Meldingen viser: Udgang i hjerter: mindst 3 kort, eller højst 2 i minoren."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "3♠"
+    ],
+    [
+     "Makker",
+     "4♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     10,
+     4
+    ],
+    "H": [
+     9,
+     8
+    ],
+    "D": [
+     13,
+     11,
+     6,
+     5,
+     4,
+     3
+    ],
+    "C": [
+     13,
+     10,
+     9
+    ]
+   },
+   "svar": "5♦",
+   "forklaring": "7 hp og fordelingen 2-2-6-3: 5♦. Meldingen viser: Udgang i minoren: højst 2 kort i majoren og mindst 3 i minoren."
+  }
+ ],
+ "faldgruber": [
+  "4♣ og 4♦ viser den anden major, ikke modstandernes: over 2♥ og 3♥ er det spar, over 2♠ og 3♠ er det hjerter.",
+  "Meldingen er krav til udgang; makker må aldrig passe, heller ikke med en svag hånd.",
+  "4♣ og 4♦ er ikke naturlige kløråbninger og ruderåbninger til udgang; de er to-farvede.",
+  "Med mindre end udgangsstyrke melder man ikke 4♣/4♦ (kilderne giver ingen tal: træneren bruger 14+ hp som skøn).",
+  "Efter spær i minor og Multi 2♦ er meldingerne andre; kilderne er uenige, og de er ikke med her."
+ ],
+ "aabne": [
+  "Spærreåbninger i minor (3♣, 3♦) og Multi 2♦ er ikke med; kilderne er uenige om, hvad 4♣/4♦ betyder dér.",
+  "Kilderne giver ingen hp-tal; træneren trækker hænder med 14+ hp som skøn, og kortet nævner ingen tal.",
+  "Svarers valg er ikke fuldt beskrevet i kilderne; træneren bruger udgang i majoren med 3+ kort (eller højst 2 i minoren), ellers udgang i minoren.",
+  "Slemmeldinger (4NT, cuebid) og modstandernes indgreb efter 4♣/4♦ er ikke med."
+ ],
+ "relaterede": [
+  "Michaels cuebid",
+  "Usædvanlig 2NT",
+  "Forsvar mod Multi 2♦ (Crowhurst)"
+ ],
+ "traener": {
+  "url": "traener.html?k=leaping-michaels",
+  "pool": "pools/leaping-michaels.json"
+ }
+}

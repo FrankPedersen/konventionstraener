@@ -1,0 +1,211 @@
+Leaping Michaels (4♣ / 4♦ mod spær i major)
+beskrivelse: Over modstandernes spærreåbning i major (2♥, 2♠, 3♥, 3♠) viser 4♣ klør og den anden major, og 4♦ ruder og den anden major: mindst 5-5 og krav til udgang. Makker vælger udgang i en af de to farver.
+
+# Regelfilen er bygget af Franks liste (opgave 3, 15. december 2026) og rettet efter kildetjek mod Wikipedia og BridgeBum:
+#  - kun spærreåbninger i major (2♥, 2♠, 3♥, 3♠), hvor begge kilder er enige; spær i minor og Multi 2♦ er ikke med (kilderne er uenige om 3♣/3♦, og Crowhurst dækker Multi);
+#  - 4♣ = klør + den anden major, 4♦ = ruder + den anden major, mindst 5-5, krav til udgang;
+#  - hp-grænsen (14+) og svarers regler er træningsskøn: kilderne giver kun "god hånd", 5-5 og krav til udgang, og står ikke på kortet;
+#  - svarer vælger udgangen i majoren med 3+ kort (eller højst 2 i minoren), ellers 5 i minoren; 4NT og slemmeldinger er ikke med.
+# Den første regel, der passer, gælder.
+
+situationer:
+
+  # Indmelderens melding over 2♥
+  - id: lm_2hj
+    forloeb: "2♥ - ?"
+    uden_for:
+      # Under udgangsstyrke (skøn)
+      - "hp <= 13"
+      # Uden mindst 5-5 i den anden major og en minor
+      - "ikke (spar >= 5 og (kloer >= 5 eller ruder >= 5))"
+    regler:
+      - melding: "4♣"
+        betingelse: "kloer >= 5 og spar >= 5"
+        naeste: "lm_svar_2hj_4kl"
+        viser: "Leaping Michaels: klør og spar, mindst 5-5; krav til udgang"
+        viser_en: "Leaping Michaels: clubs and spades, at least 5-5; game forcing"
+      - melding: "4♦"
+        betingelse: "ruder >= 5 og spar >= 5"
+        naeste: "lm_svar_2hj_4ru"
+        viser: "Leaping Michaels: ruder og spar, mindst 5-5; krav til udgang"
+        viser_en: "Leaping Michaels: diamonds and spades, at least 5-5; game forcing"
+
+  # Indmelderens melding over 2♠
+  - id: lm_2sp
+    forloeb: "2♠ - ?"
+    uden_for:
+      # Under udgangsstyrke (skøn)
+      - "hp <= 13"
+      # Uden mindst 5-5 i den anden major og en minor
+      - "ikke (hjerter >= 5 og (kloer >= 5 eller ruder >= 5))"
+    regler:
+      - melding: "4♣"
+        betingelse: "kloer >= 5 og hjerter >= 5"
+        naeste: "lm_svar_2sp_4kl"
+        viser: "Leaping Michaels: klør og hjerter, mindst 5-5; krav til udgang"
+        viser_en: "Leaping Michaels: clubs and hearts, at least 5-5; game forcing"
+      - melding: "4♦"
+        betingelse: "ruder >= 5 og hjerter >= 5"
+        naeste: "lm_svar_2sp_4ru"
+        viser: "Leaping Michaels: ruder og hjerter, mindst 5-5; krav til udgang"
+        viser_en: "Leaping Michaels: diamonds and hearts, at least 5-5; game forcing"
+
+  # Indmelderens melding over 3♥
+  - id: lm_3hj
+    forloeb: "3♥ - ?"
+    uden_for:
+      # Under udgangsstyrke (skøn)
+      - "hp <= 13"
+      # Uden mindst 5-5 i den anden major og en minor
+      - "ikke (spar >= 5 og (kloer >= 5 eller ruder >= 5))"
+    regler:
+      - melding: "4♣"
+        betingelse: "kloer >= 5 og spar >= 5"
+        naeste: "lm_svar_3hj_4kl"
+        viser: "Leaping Michaels: klør og spar, mindst 5-5; krav til udgang"
+        viser_en: "Leaping Michaels: clubs and spades, at least 5-5; game forcing"
+      - melding: "4♦"
+        betingelse: "ruder >= 5 og spar >= 5"
+        naeste: "lm_svar_3hj_4ru"
+        viser: "Leaping Michaels: ruder og spar, mindst 5-5; krav til udgang"
+        viser_en: "Leaping Michaels: diamonds and spades, at least 5-5; game forcing"
+
+  # Indmelderens melding over 3♠
+  - id: lm_3sp
+    forloeb: "3♠ - ?"
+    uden_for:
+      # Under udgangsstyrke (skøn)
+      - "hp <= 13"
+      # Uden mindst 5-5 i den anden major og en minor
+      - "ikke (hjerter >= 5 og (kloer >= 5 eller ruder >= 5))"
+    regler:
+      - melding: "4♣"
+        betingelse: "kloer >= 5 og hjerter >= 5"
+        naeste: "lm_svar_3sp_4kl"
+        viser: "Leaping Michaels: klør og hjerter, mindst 5-5; krav til udgang"
+        viser_en: "Leaping Michaels: clubs and hearts, at least 5-5; game forcing"
+      - melding: "4♦"
+        betingelse: "ruder >= 5 og hjerter >= 5"
+        naeste: "lm_svar_3sp_4ru"
+        viser: "Leaping Michaels: ruder og hjerter, mindst 5-5; krav til udgang"
+        viser_en: "Leaping Michaels: diamonds and hearts, at least 5-5; game forcing"
+
+  # Makkers melding efter 2♥ – 4♣
+  - id: lm_svar_2hj_4kl
+    forloeb: "2♥ - 4♣ - Pas - ?"
+    uden_for:
+      - "hjerter >= 5"
+    regler:
+      - melding: "4♠"
+        betingelse: "spar >= 3 eller kloer <= 2"
+        viser: "Udgang i spar: mindst 3 kort, eller højst 2 i minoren"
+        viser_en: "Game in the major: at least 3 cards, or at most 2 in the minor"
+      - melding: "5♣"
+        betingelse: "spar <= 2 og kloer >= 3"
+        viser: "Udgang i minoren: højst 2 kort i majoren og mindst 3 i minoren"
+        viser_en: "Game in the minor: at most 2 cards in the major and at least 3 in the minor"
+
+  # Makkers melding efter 2♥ – 4♦
+  - id: lm_svar_2hj_4ru
+    forloeb: "2♥ - 4♦ - Pas - ?"
+    uden_for:
+      - "hjerter >= 5"
+    regler:
+      - melding: "4♠"
+        betingelse: "spar >= 3 eller ruder <= 2"
+        viser: "Udgang i spar: mindst 3 kort, eller højst 2 i minoren"
+        viser_en: "Game in the major: at least 3 cards, or at most 2 in the minor"
+      - melding: "5♦"
+        betingelse: "spar <= 2 og ruder >= 3"
+        viser: "Udgang i minoren: højst 2 kort i majoren og mindst 3 i minoren"
+        viser_en: "Game in the minor: at most 2 cards in the major and at least 3 in the minor"
+
+  # Makkers melding efter 2♠ – 4♣
+  - id: lm_svar_2sp_4kl
+    forloeb: "2♠ - 4♣ - Pas - ?"
+    uden_for:
+      - "spar >= 5"
+    regler:
+      - melding: "4♥"
+        betingelse: "hjerter >= 3 eller kloer <= 2"
+        viser: "Udgang i hjerter: mindst 3 kort, eller højst 2 i minoren"
+        viser_en: "Game in the major: at least 3 cards, or at most 2 in the minor"
+      - melding: "5♣"
+        betingelse: "hjerter <= 2 og kloer >= 3"
+        viser: "Udgang i minoren: højst 2 kort i majoren og mindst 3 i minoren"
+        viser_en: "Game in the minor: at most 2 cards in the major and at least 3 in the minor"
+
+  # Makkers melding efter 2♠ – 4♦
+  - id: lm_svar_2sp_4ru
+    forloeb: "2♠ - 4♦ - Pas - ?"
+    uden_for:
+      - "spar >= 5"
+    regler:
+      - melding: "4♥"
+        betingelse: "hjerter >= 3 eller ruder <= 2"
+        viser: "Udgang i hjerter: mindst 3 kort, eller højst 2 i minoren"
+        viser_en: "Game in the major: at least 3 cards, or at most 2 in the minor"
+      - melding: "5♦"
+        betingelse: "hjerter <= 2 og ruder >= 3"
+        viser: "Udgang i minoren: højst 2 kort i majoren og mindst 3 i minoren"
+        viser_en: "Game in the minor: at most 2 cards in the major and at least 3 in the minor"
+
+  # Makkers melding efter 3♥ – 4♣
+  - id: lm_svar_3hj_4kl
+    forloeb: "3♥ - 4♣ - Pas - ?"
+    uden_for:
+      - "hjerter >= 5"
+    regler:
+      - melding: "4♠"
+        betingelse: "spar >= 3 eller kloer <= 2"
+        viser: "Udgang i spar: mindst 3 kort, eller højst 2 i minoren"
+        viser_en: "Game in the major: at least 3 cards, or at most 2 in the minor"
+      - melding: "5♣"
+        betingelse: "spar <= 2 og kloer >= 3"
+        viser: "Udgang i minoren: højst 2 kort i majoren og mindst 3 i minoren"
+        viser_en: "Game in the minor: at most 2 cards in the major and at least 3 in the minor"
+
+  # Makkers melding efter 3♥ – 4♦
+  - id: lm_svar_3hj_4ru
+    forloeb: "3♥ - 4♦ - Pas - ?"
+    uden_for:
+      - "hjerter >= 5"
+    regler:
+      - melding: "4♠"
+        betingelse: "spar >= 3 eller ruder <= 2"
+        viser: "Udgang i spar: mindst 3 kort, eller højst 2 i minoren"
+        viser_en: "Game in the major: at least 3 cards, or at most 2 in the minor"
+      - melding: "5♦"
+        betingelse: "spar <= 2 og ruder >= 3"
+        viser: "Udgang i minoren: højst 2 kort i majoren og mindst 3 i minoren"
+        viser_en: "Game in the minor: at most 2 cards in the major and at least 3 in the minor"
+
+  # Makkers melding efter 3♠ – 4♣
+  - id: lm_svar_3sp_4kl
+    forloeb: "3♠ - 4♣ - Pas - ?"
+    uden_for:
+      - "spar >= 5"
+    regler:
+      - melding: "4♥"
+        betingelse: "hjerter >= 3 eller kloer <= 2"
+        viser: "Udgang i hjerter: mindst 3 kort, eller højst 2 i minoren"
+        viser_en: "Game in the major: at least 3 cards, or at most 2 in the minor"
+      - melding: "5♣"
+        betingelse: "hjerter <= 2 og kloer >= 3"
+        viser: "Udgang i minoren: højst 2 kort i majoren og mindst 3 i minoren"
+        viser_en: "Game in the minor: at most 2 cards in the major and at least 3 in the minor"
+
+  # Makkers melding efter 3♠ – 4♦
+  - id: lm_svar_3sp_4ru
+    forloeb: "3♠ - 4♦ - Pas - ?"
+    uden_for:
+      - "spar >= 5"
+    regler:
+      - melding: "4♥"
+        betingelse: "hjerter >= 3 eller ruder <= 2"
+        viser: "Udgang i hjerter: mindst 3 kort, eller højst 2 i minoren"
+        viser_en: "Game in the major: at least 3 cards, or at most 2 in the minor"
+      - melding: "5♦"
+        betingelse: "hjerter <= 2 og ruder >= 3"
+        viser: "Udgang i minoren: højst 2 kort i majoren og mindst 3 i minoren"
+        viser_en: "Game in the minor: at most 2 cards in the major and at least 3 in the minor"

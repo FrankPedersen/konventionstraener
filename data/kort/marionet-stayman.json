@@ -1,0 +1,824 @@
+{
+ "skabelon": "konvention/2",
+ "type": "melding",
+ "id": "marionet-stayman",
+ "navn": "Marionet Stayman (Puppet Stayman)",
+ "undertitel": "3♣ over makkers 2NT spørger efter en 4- eller 5-korts major, og svarer finder fittet i næste runde",
+ "kilde": "Opgaveliste 15. december 2026 (opgave 3 og 8), kilde: ACBL, Puppet Stayman",
+ "kategori": "svar",
+ "noegle": "gul",
+ "alert": "Marionet Stayman: 3♣ spørger efter 4- eller 5-korts major",
+ "formaal": "Finde et 5-3, 4-4 eller 5-4 majorfit efter 2NT, så den stærke hånd bliver spiller, og stoppe i 3NT uden fit.",
+ "forveksles": [
+  "Stayman (spørger kun efter en 4-korts major)",
+  "Jacoby-overføringer",
+  "Puppet Stayman over 1NT (ikke med)"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Makker",
+    "2NT"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "3♣"
+   ]
+  ],
+  "tekst": "2NT er 20–21 hp og jævn. 3♣ lover udgangsværdier og spørger, om åbner har en 4- eller 5-korts major.",
+  "gaelderFor": "2NT og svarene i uforstyrret meldeforløb"
+ },
+ "kortfortalt": "3♣ spørger efter åbners 4- eller 5-korts major. 3♥/3♠ viser 5 kort, 3♦ en 4-korts major (eller begge) og 3NT ingen. Efter 3♦ melder svarer den anden major (3♠ med 4 hjerter, 3♥ med 4 spar) eller 4♦ med begge; åbner melder 4M med fit, ellers 3NT. Efter 3♥/3♠ melder svarer 4M med 3+ kort, ellers 3NT.",
+ "meldinger": [
+  {
+   "gruppe": "Svarer"
+  },
+  {
+   "bud": "3♣",
+   "noegle": "gul",
+   "styrke": "Udgangsværdier",
+   "viser": "Spørger efter åbners 4- eller 5-korts major; mindst 3 kort i en major",
+   "krav": "Udgang"
+  },
+  {
+   "bud": "3NT",
+   "noegle": "gra",
+   "viser": "Udgangsværdier uden fit i major"
+  },
+  {
+   "gruppe": "Åbners svar på 3♣"
+  },
+  {
+   "bud": "3♥ / 3♠",
+   "noegle": "gul",
+   "viser": "5 kort i den meldte major"
+  },
+  {
+   "bud": "3♦",
+   "noegle": "gul",
+   "viser": "En 4-korts major, eller begge, og ingen 5-korts major"
+  },
+  {
+   "bud": "3NT",
+   "noegle": "gra",
+   "viser": "Ingen 4- eller 5-korts major"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Svarer efter 3♣ – 3♦",
+   "auction": [
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "3♠",
+     "noegle": "gul",
+     "viser": "4 hjerter, højst 3 spar"
+    },
+    {
+     "bud": "3♥",
+     "noegle": "gul",
+     "viser": "4 spar, højst 3 hjerter"
+    },
+    {
+     "bud": "4♦",
+     "noegle": "gul",
+     "viser": "Begge major med 4+ kort: åbner vælger udgangen"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "gul",
+     "viser": "Ingen 4-korts major"
+    }
+   ]
+  },
+  {
+   "titel": "Åbner efter 3♣ – 3♦ – 3♠",
+   "auction": [
+    [
+     "Dig",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "4♥",
+     "noegle": "gul",
+     "viser": "Fit i hjerter (4 hjerter)"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "gul",
+     "viser": "Intet fit i hjerter"
+    }
+   ]
+  },
+  {
+   "titel": "Svarer efter 3♣ – 3♥",
+   "auction": [
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "4♥",
+     "noegle": "gul",
+     "viser": "3+ hjerter: fit"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "gul",
+     "viser": "Højst 2 hjerter"
+    }
+   ]
+  },
+  {
+   "titel": "Svarer efter 3♣ – 3♠",
+   "auction": [
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "4♠",
+     "noegle": "gul",
+     "viser": "3+ spar: fit"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "gul",
+     "viser": "Højst 2 spar"
+    }
+   ]
+  }
+ ],
+ "indmelding": [],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     9,
+     8
+    ],
+    "H": [
+     9,
+     7,
+     4
+    ],
+    "D": [
+     10,
+     9,
+     7,
+     6,
+     4
+    ],
+    "C": [
+     13,
+     12,
+     9
+    ]
+   },
+   "svar": "3♣",
+   "forklaring": "5 hp og fordelingen 2-3-5-3: 3♣. Meldingen viser: Marionet Stayman: udgangsværdier og et spørgsmål efter åbners 4- eller 5-korts major (mindst 3 kort i en major)."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     10,
+     2
+    ],
+    "H": [
+     11,
+     3
+    ],
+    "D": [
+     13,
+     10,
+     7,
+     6,
+     2
+    ],
+    "C": [
+     13,
+     7,
+     3,
+     2
+    ]
+   },
+   "svar": "3NT",
+   "forklaring": "7 hp og fordelingen 2-2-5-4: 3NT. Meldingen viser: Udgangsværdier uden fit i major: 3NT."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12,
+     11,
+     3
+    ],
+    "H": [
+     13,
+     12,
+     11,
+     4
+    ],
+    "D": [
+     13,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     11,
+     7
+    ]
+   },
+   "svar": "3♦",
+   "forklaring": "20 hp og fordelingen 3-4-2-4: 3♦. Meldingen viser: En 4-korts major, eller begge, og ingen 5-korts major."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     12,
+     11
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     9,
+     3
+    ],
+    "D": [
+     11,
+     9
+    ],
+    "C": [
+     14,
+     8,
+     2
+    ]
+   },
+   "svar": "3♥",
+   "forklaring": "21 hp og fordelingen 3-5-2-3: 3♥. Meldingen viser: 5 hjerter."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     12,
+     4
+    ],
+    "H": [
+     14,
+     12,
+     2
+    ],
+    "D": [
+     14,
+     13,
+     9,
+     4
+    ],
+    "C": [
+     12,
+     9,
+     5
+    ]
+   },
+   "svar": "3NT",
+   "forklaring": "20 hp og fordelingen 3-3-4-3: 3NT. Meldingen viser: Ingen 4- eller 5-korts major."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [],
+    "H": [
+     9,
+     8,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     14,
+     6,
+     5,
+     3
+    ],
+    "C": [
+     14,
+     10,
+     9,
+     5
+    ]
+   },
+   "svar": "3♠",
+   "forklaring": "8 hp og fordelingen 0-5-4-4: 3♠. Meldingen viser: 4 hjerter: åbner melder 4♥ med fit, ellers 3NT."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     10,
+     6,
+     5,
+     2
+    ],
+    "H": [
+     10,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     11,
+     10,
+     3,
+     2
+    ],
+    "C": []
+   },
+   "svar": "4♦",
+   "forklaring": "5 hp og fordelingen 5-4-4-0: 4♦. Meldingen viser: Begge major med 4+ kort: åbner vælger majorudgangen."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     12
+    ],
+    "H": [
+     14,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     14,
+     13,
+     8,
+     2
+    ],
+    "C": [
+     14,
+     4,
+     3
+    ]
+   },
+   "svar": "4♥",
+   "forklaring": "21 hp og fordelingen 2-4-4-3: 4♥. Meldingen viser: Fit i hjerter: 4♥, så den stærke hånd spiller."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "4♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     7,
+     6,
+     3
+    ],
+    "H": [
+     11,
+     3
+    ],
+    "D": [
+     14,
+     13,
+     7,
+     4
+    ],
+    "C": [
+     14,
+     13,
+     12
+    ]
+   },
+   "svar": "4♠",
+   "forklaring": "20 hp og fordelingen 4-2-4-3: 4♠. Meldingen viser: 4 spar: åbner vælger sparudgangen."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12,
+     7,
+     4
+    ],
+    "H": [
+     14,
+     5,
+     4
+    ],
+    "D": [
+     2
+    ],
+    "C": [
+     13,
+     11,
+     10,
+     7,
+     5,
+     2
+    ]
+   },
+   "svar": "4♥",
+   "forklaring": "10 hp og fordelingen 3-3-1-6: 4♥. Meldingen viser: Fit: 3+ hjerter, åbner har 5, så 4♥."
+  }
+ ],
+ "faldgruber": [
+  "3♦ er ikke naturligt: det viser en 4-korts major (eller begge), ikke ruder.",
+  "3♣ spørger også efter en 5-korts major, så svarer melder 3♣ med kun 3 kort i en major: åbner kan have 5.",
+  "Efter 3♦ viser svarers 3♠ 4 hjerter, og 3♥ viser 4 spar (den anden major); 4♦ viser begge.",
+  "Åbner melder 4M med fit efter 3♦, så den stærke hånd spiller; uden fit melder åbner 3NT.",
+  "Efter åbners 3NT (ingen major) stopper træneren; svarers melding med 6-4 i major er ikke med."
+ ],
+ "aabne": [
+  "Puppet Stayman over 1NT er ikke med: konventionen står kun over 2NT (20–21 hp), som i systembyggerens valg.",
+  "Kilden giver ingen hp-tal for svarer ud over \"udgangsværdier\"; træneren bruger skønnet 5–10 hp, og kortet nævner ingen tal.",
+  "Overføringer med 6-farve, sleminteresse (11+ hp) og modstandernes indgreb er ikke med.",
+  "Navnet \"Marionet Stayman\" er en dansk gengivelse af Puppet Stayman; kilden bruger det engelske navn."
+ ],
+ "relaterede": [
+  "Stayman",
+  "Jacoby-overføringer",
+  "Texas"
+ ],
+ "traener": {
+  "url": "traener.html?k=marionet-stayman",
+  "pool": "pools/marionet-stayman.json"
+ }
+}
