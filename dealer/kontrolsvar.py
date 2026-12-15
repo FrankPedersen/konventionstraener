@@ -14,6 +14,7 @@ Antagelser: H-H = præcis to af E, K, D i en 6-farve; gående = E K D B i 6+ kor
 overføringshænder har ingen kontroller uden for farven; »hæderlig 5-farve« = 5+ kort med mindst to af
 E, K, D, B. Splinter, relæ og spring i konkurrence er ikke med.
 """
+import random
 from .core import SUITS, SUIT_SYM, SUIT_NAME, SUIT_NAME_EN, lengths_of, tpl, rnd, either, build_pool, tx
 
 ORDER = ['C', 'D', 'H', 'S']
@@ -73,11 +74,25 @@ def classify_first(hand, hp):
 
 BALANCED = ([3, 3, 3, 4], [2, 3, 4, 4], [2, 3, 3, 5])
 
+# Makkers svar lover kontroller; der findes 12 i alt (4 es à 2 + 4 konger à 1), så åbners hånd må højst have resten.
+# 2♦ = 0–1 kontrol (åbner kan have op til 12), 2♥ = præcis 2 (højst 10), 2♠ = præcis 3 (højst 9).
+PARTNER_CTRL = {"2♦": (0, 1), "2♥": (2, 2), "2♠": (3, 3)}
+TOTAL_CTRL = 12
+
+def partner_possible(hand, after):
+    """Kan makker have det antal kontroller, svaret `after` lover, med de es og konger, åbner ikke selv har?"""
+    aces = 4 - sum(1 for s in SUITS for r in hand[s] if r == 14)
+    kings = 4 - sum(1 for s in SUITS for r in hand[s] if r == 13)
+    lo, hi = PARTNER_CTRL[after]
+    return any(2 * a + k == n for n in range(lo, hi + 1) for a in range(aces + 1) for k in range(kings + 1))
+
 def opener_nt(after):
     def classify(hand, hp):
         L = lengths_of(hand)
         if sorted(L.values()) not in BALANCED or not (22 <= hp <= 29):
             return None
+        if not partner_possible(hand, after):
+            return None      # makkers melding kan ikke passe til kontrollerne på åbners hånd
         if after == "2♦":
             call = "2NT" if hp <= 23 else "3NT" if hp <= 25 else "4NT" if hp <= 27 else "5NT"
             rng = {"2NT": "22–23", "3NT": "24–25", "4NT": "26–27", "5NT": "28–29"}[call]
@@ -240,3 +255,36 @@ for X, key in (('D', 'ru'), ('H', 'hj'), ('S', 'sp')):
 
 def export_pool(path):
     return build_pool(path, SITUATIONS, CLASSIFIERS, SAMPLERS, PER_CALL)
+
+
+# --- Konsistente fire hænder (bruges af invariantstesten) ----------------------------------
+
+PARTNER_CALL = {"aabner_2ru": "2♦", "aabner_2hj": "2♥", "aabner_2sp": "2♠"}
+
+def claimed_controls(situation, call):
+    """(min, max) kontroller, som meldeforløbets melding fra makker i situationen lover om makkers hånd; ellers None."""
+    return PARTNER_CTRL[PARTNER_CALL[situation]] if situation in PARTNER_CALL else None
+
+def own_claim(situation, call):
+    """(min, max) kontroller, som svarerens egen facit-melding lover om hans hånd i svar_1; ellers None."""
+    if situation == "svar_1":
+        return {"2♦": (0, 1), "2♥": (2, 2), "2♠": (3, 3), "2NT": (4, 4), "3♣": (5, 12)}.get(call)
+    return None
+
+def deal_consistent(entry, rng=random, tries=5000):
+    """Fire hænder, der passer til meldeforløbet i en puljepost: spillerens hånd er fast, og de øvrige 39 kort
+    deles, til makkers hånd opfylder det, makkers melding lover. Returnerer {'Dig','Makker','V','Ø'} eller None."""
+    sit, hand = entry["situation"], entry["hand"]
+    own = {(s, r) for s in SUITS for r in hand[s]}
+    rest = [(s, r) for s in SUITS for r in range(2, 15) if (s, r) not in own]
+    lo_hi = claimed_controls(sit, entry["correct"])
+    for _ in range(tries):
+        rng.shuffle(rest)
+        hands = {}
+        for name, chunk in zip(("Makker", "V", "Ø"), (rest[:13], rest[13:26], rest[26:])):
+            hands[name] = {s: sorted((r for x, r in chunk if x == s), reverse=True) for s in SUITS}
+        if lo_hi and not lo_hi[0] <= controls(hands["Makker"]) <= lo_hi[1]:
+            continue
+        hands["Dig"] = {s: sorted(hand[s], reverse=True) for s in SUITS}
+        return hands
+    return None
