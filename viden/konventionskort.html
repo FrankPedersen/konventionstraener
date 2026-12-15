@@ -36,7 +36,7 @@ R.innerHTML = `<style>
 
 *,*::before,*::after{box-sizing:border-box}
 .kk-body{color:var(--ink);font:16px/1.6 var(--sans);padding:24px 0 64px}
-.wrap{max-width:52rem;margin:0 auto;display:grid;gap:20px}
+.wrap{max-width:52rem;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;color:var(--ink)}
 .s,.su{font-family:var(--sans)} .rd{color:var(--red)} .bk{color:var(--black)}
 .rd,.bk{font-family:var(--sg-sym,inherit);font-variant-emoji:text}
@@ -45,10 +45,23 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;color:var(--ink)}
 .top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
 .top h1{font-size:clamp(1.4rem,3.5vw,1.8rem);font-weight:800;letter-spacing:-.02em}
 .top p{margin:2px 0 0;color:var(--body);font-size:.92rem}
-.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
-.tabs button{font:600 .86rem var(--sans);border:0;background:none;color:var(--body);padding:7px 14px;border-radius:999px;cursor:pointer}
+.bar{display:flex;gap:10px}
+.bar input,.bar select{font:500 .95rem var(--sans);height:44px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:0 16px;min-width:0}
+.bar input{flex:1 1 55%}
+.bar select{flex:1 1 45%;padding-right:10px;text-overflow:ellipsis}
+.bar :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hit{font-size:.85rem;color:var(--body);margin:-10px 4px 0;min-height:1.4em}
+.hit.ingen{color:var(--accent-ink)}
+.tophoejre{position:absolute;top:14px;right:14px}
+.tabs{display:flex;gap:2px;background:var(--canvas);border:1px solid var(--line);border-radius:999px;padding:3px}
+.tabs button{font:600 .78rem var(--sans);border:0;background:none;color:var(--body);padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--card)}
 .tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kort.med-tabs{position:relative}
+.kort.med-tabs > .head,.kort.med-tabs > .tophoejre + .head{padding-top:36px}
+.traen{justify-self:start;font-size:.9rem;font-weight:600;color:var(--accent-ink);text-decoration:none;border-bottom:1px solid transparent}
+.traen:hover{border-bottom-color:currentColor}
+.traen:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* kort */
 .kort{background:var(--card);border-radius:var(--r-xl);padding:clamp(20px,4vw,40px);display:grid;gap:28px;min-width:0}
@@ -170,20 +183,20 @@ button.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
    (SPEC-crowhurst-390.md). En chip, der kan stå på én linje, er uændret. */
 @media (max-width:398px){ .chip{white-space:normal} }
 @media (max-width:389px){ .fod{overflow-wrap:anywhere} }
-@media (max-width:359px){ .tabs button{padding:7px 10px} .head h2{font-size:1.4rem} }
+@media (max-width:519px){ .bar{flex-direction:column} .tophoejre{left:14px;right:14px} .tabs{justify-content:space-between} .kort.med-tabs > .head{padding-top:44px} }
+@media (max-width:359px){ .tabs button{padding:5px 6px;font-size:.72rem} .head h2{font-size:1.4rem} }
 </style><div class="kk-body"><div class="wrap">
   <div class="top">
     <div>
       <h1>Konventionskortet</h1>
       <p>Én fast skabelon for alle konventioner, uafhængig af makker.</p>
-      <div class="valg" id="valg" role="group" aria-label="Konvention"></div>
-    </div>
-    <div class="tabs" role="tablist" aria-label="Visning">
-      <button role="tab" id="t-fuld" aria-selected="true" data-v="fuld">Fuld visning</button>
-      <button role="tab" id="t-kompakt" aria-selected="false" data-v="kompakt">Kompakt</button>
-      <button role="tab" id="t-skabelon" aria-selected="false" data-v="skabelon">Skabelonen</button>
     </div>
   </div>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Søg konvention…" aria-label="Søg konvention" autocomplete="off">
+    <select id="sel" aria-label="Vælg konvention"></select>
+  </div>
+  <div class="hit" id="hit" role="status" aria-live="polite"></div>
   <section id="v-fuld"></section>
   <section id="v-kompakt" hidden></section>
   <section id="v-skabelon" hidden></section>
@@ -419,14 +432,66 @@ function skabelon(){
   </article>`;
 }
 
-function vaelg(id){
+function vaelg(id, fraSoeg){
   K = ALLE.find(x => x.id === id) || ALLE[0];
-  R.getElementById('valg').innerHTML = ALLE.map(x => `<button class="chip lnk" aria-pressed="${x.id === K.id}" data-k="${esc(x.id)}">${kort(x.navn)}</button>`).join('');
   R.getElementById('v-fuld').innerHTML = fuld(K);
   R.getElementById('v-kompakt').innerHTML = kompakt(K);
+  pynt(K);
+  if (!fraSoeg) { const sel = R.getElementById('sel'); if (!sel.querySelector(`option[value="${K.id}"]`)) { R.getElementById('q').value = ''; } fyldListe(); }
+  else R.getElementById('sel').value = K.id;
   try { localStorage.setItem('kk-konv', K.id); } catch(e){}
 }
+const GRUPPER = ['Åbninger','Svar og genmeldinger','Forsvar og indmeldinger','Doblinger','Slem','Udspil og modspil'];
+function gruppe(k){
+  if (k.kategori === 'aabning') return GRUPPER[0];
+  if (k.kategori === 'svar' || k.kategori === 'genmelding') return GRUPPER[1];
+  if (k.kategori === 'slem') return GRUPPER[4];
+  if (k.kategori === 'modspil') return GRUPPER[5];
+  return /dobling/i.test(k.navn) ? GRUPPER[3] : GRUPPER[2];
+}
+const plain = s => String(s).toLowerCase();
+/* Rullelisten og træffene; det valgte kort bevares, når det stadig er blandt træffene, ellers vælges første træf. */
+function fyldListe(){
+  const t = plain(R.getElementById('q').value.trim());
+  const sel = R.getElementById('sel');
+  const hits = ALLE.filter(x => !t || plain(x.navn).includes(t) || plain(x.id).includes(t));
+  sel.innerHTML = GRUPPER.map(g => {
+    const xs = hits.filter(x => gruppe(x) === g);
+    return xs.length ? `<optgroup label="${esc(g)}">${xs.map(x => `<option value="${esc(x.id)}"${K && x.id === K.id ? ' selected' : ''}>${esc(x.navn)}</option>`).join('')}</optgroup>` : '';
+  }).join('');
+  const hit = R.getElementById('hit');
+  hit.className = 'hit' + (t && !hits.length ? ' ingen' : '');
+  hit.textContent = !t ? '' : !hits.length ? 'Ingen konventioner matcher "' + R.getElementById('q').value.trim() + '". Prøv et kortere ord, fx "stayman" eller "dobling".'
+    : hits.length === 1 ? '1 konvention matcher' : hits.length + ' konventioner matcher';
+  if (hits.length && !hits.some(x => K && x.id === K.id)) vaelg(hits[0].id, true);
+}
+function tabsHtml(v){
+  return `<div class="tophoejre"><div class="tabs" role="tablist" aria-label="Visning">${[['fuld','Fuld visning'],['kompakt','Kompakt'],['skabelon','Skabelonen']]
+    .map(([id, t]) => `<button role="tab" aria-selected="${id === v}" data-v="${id}">${t}</button>`).join('')}</div></div>`;
+}
+function trainerUrl(k){
+  if (String(k.id).startsWith('ms-')) return '../modspilsaftaler.html?k=' + encodeURIComponent(k.id);
+  return k.traener?.url ? '../' + k.traener.url : '';
+}
+/* Visningsvælger og træn-genvej sættes ind i de viste kort (ikke i trænernes ⓘ, der bruger de samme visningsfunktioner). */
+function pynt(k){
+  const v = VISNING;
+  ['fuld','kompakt','skabelon'].forEach(x => {
+    const kortet = R.getElementById('v-' + x).querySelector('.kort');
+    if (!kortet || kortet.querySelector('.tophoejre')) return;
+    kortet.classList.add('med-tabs');
+    kortet.insertAdjacentHTML('afterbegin', tabsHtml(v));
+  });
+  const u = trainerUrl(k);
+  if (u) ['fuld','kompakt'].forEach(x => {
+    const h = R.getElementById('v-' + x).querySelector('.head');
+    if (h) h.insertAdjacentHTML('beforeend', `<a class="traen" href="${esc(u)}">Træn denne konvention →</a>`);
+  });
+}
+let VISNING = 'fuld';
 R.getElementById('v-skabelon').innerHTML = skabelon();
+R.getElementById('v-skabelon').querySelector('.kort').classList.add('med-tabs');
+R.getElementById('v-skabelon').querySelector('.kort').insertAdjacentHTML('afterbegin', tabsHtml('fuld'));
 (async () => {
   if (!ALLE) {
     try { ALLE = await hent(); }
@@ -445,13 +510,17 @@ R.getElementById('v-skabelon').innerHTML = skabelon();
   vaelg(start);
 })();
 R.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b){ vaelg(b.dataset.k); if (R.getElementById('v-skabelon').hidden === false) vis('fuld'); window.scrollTo({top:0}); } });
+R.getElementById('q').addEventListener('input', fyldListe);
+R.getElementById('q').addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); });
+R.getElementById('sel').addEventListener('change', e => { vaelg(e.target.value, true); });
 
 function vis(v){
+  VISNING = v;
   R.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
   ['fuld','kompakt','skabelon'].forEach(x => R.getElementById('v-' + x).hidden = x !== v);
   try { localStorage.setItem('kk-visning', v); } catch(e){}
 }
-R.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => vis(b.dataset.v)));
+R.addEventListener('click', e => { const b = e.target.closest('.tabs button'); if (b) vis(b.dataset.v); });
 R.addEventListener('click', e => { const a = e.target.closest('[data-goto]'); if (a){ e.preventDefault(); vis(a.dataset.goto); R.getElementById('a-meldinger').scrollIntoView(); } });
 try { const v = localStorage.getItem('kk-visning'); if (v && R.getElementById('v-' + v)) vis(v); } catch(e){}
 
