@@ -243,7 +243,7 @@ function skabelon(){
 
 *,*::before,*::after{box-sizing:border-box}
 .kk-body{color:var(--ink);font:16px/1.6 var(--sans);padding:24px 0 64px}
-.wrap{max-width:52rem;margin:0 auto;display:grid;gap:20px}
+.wrap{max-width:52rem;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;color:var(--ink)}
 .s,.su{font-family:var(--sans)} .rd{color:var(--red)} .bk{color:var(--black)}
 .rd,.bk{font-family:var(--sg-sym,inherit);font-variant-emoji:text}
@@ -252,10 +252,23 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;color:var(--ink)}
 .top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
 .top h1{font-size:clamp(1.4rem,3.5vw,1.8rem);font-weight:800;letter-spacing:-.02em}
 .top p{margin:2px 0 0;color:var(--body);font-size:.92rem}
-.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
-.tabs button{font:600 .86rem var(--sans);border:0;background:none;color:var(--body);padding:7px 14px;border-radius:999px;cursor:pointer}
+.bar{display:flex;gap:10px}
+.bar input,.bar select{font:500 .95rem var(--sans);height:44px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:0 16px;min-width:0}
+.bar input{flex:1 1 55%}
+.bar select{flex:1 1 45%;padding-right:10px;text-overflow:ellipsis}
+.bar :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hit{font-size:.85rem;color:var(--body);margin:-10px 4px 0;min-height:1.4em}
+.hit.ingen{color:var(--accent-ink)}
+.tophoejre{position:absolute;top:14px;right:14px}
+.tabs{display:flex;gap:2px;background:var(--canvas);border:1px solid var(--line);border-radius:999px;padding:3px}
+.tabs button{font:600 .78rem var(--sans);border:0;background:none;color:var(--body);padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--card)}
 .tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kort.med-tabs{position:relative}
+.kort.med-tabs > .head,.kort.med-tabs > .tophoejre + .head{padding-top:36px}
+.traen{justify-self:start;font-size:.9rem;font-weight:600;color:var(--accent-ink);text-decoration:none;border-bottom:1px solid transparent}
+.traen:hover{border-bottom-color:currentColor}
+.traen:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* kort */
 .kort{background:var(--card);border-radius:var(--r-xl);padding:clamp(20px,4vw,40px);display:grid;gap:28px;min-width:0}
@@ -377,7 +390,8 @@ button.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
    (SPEC-crowhurst-390.md). En chip, der kan stå på én linje, er uændret. */
 @media (max-width:398px){ .chip{white-space:normal} }
 @media (max-width:389px){ .fod{overflow-wrap:anywhere} }
-@media (max-width:359px){ .tabs button{padding:7px 10px} .head h2{font-size:1.4rem} }
+@media (max-width:519px){ .bar{flex-direction:column} .tophoejre{left:14px;right:14px} .tabs{justify-content:space-between} .kort.med-tabs > .head{padding-top:44px} }
+@media (max-width:359px){ .tabs button{padding:5px 6px;font-size:.72rem} .head h2{font-size:1.4rem} }
 `;
   // Kortet står til venstre under titlen i stedet for centreret som på Viden, og uden noten under kortet
   var HINT_CSS = '.kk-body{padding:0}.ramme{justify-items:start}.ramme > p{display:none}.kompakt{justify-self:start;max-width:40rem}'
