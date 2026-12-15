@@ -48,7 +48,7 @@ export function konflikter(valgte, moduler) {
 }
 
 /** Fejltekster for et system; tom liste, når det er gyldigt. Indholdet bruges kun som tekst. */
-export function validerSystem(s, rubrikker, moduler) {
+export function validerSystem(s, rubrikker, moduler, valgData) {
   const fejl = [];
   if (!s || typeof s !== 'object' || Array.isArray(s)) return ['Filen er ikke et system.'];
   if (s.format !== FORMAT) fejl.push('Ukendt format.');
@@ -68,15 +68,93 @@ export function validerSystem(s, rubrikker, moduler) {
     if (!s.navne || typeof s.navne !== 'object') fejl.push('Navnene er ugyldige.');
     else for (const [k, v] of Object.entries(s.navne)) if (!NAVNEFELTER.includes(k) || typeof v !== 'string' || v.length > 100) fejl.push(`Ugyldigt navn: ${k}.`);
   }
+  if (s.valg !== undefined) fejl.push(...validerValg(s.valg, valgData));
   return fejl;
+}
+
+const MAX_EGET = 200;
+const OVERFLOW = 35;
+
+function validerValg(valg, valgData) {
+  const fejl = [];
+  if (!valg || typeof valg !== 'object' || Array.isArray(valg)) return ['Valgene er ugyldige.'];
+  if (!valgData) return fejl;
+  const felter = new Map(valgData.felter.map((f) => [f.id, f]));
+  for (const [fid, x] of Object.entries(valg)) {
+    const f = felter.get(fid);
+    if (!f) { fejl.push(`Ukendt felt: ${fid.slice(0, 20)}.`); continue; }
+    if (!x || typeof x !== 'object' || !Array.isArray(x.v)) { fejl.push(`Valget i ${fid} er ugyldigt.`); continue; }
+    const ids = new Set(f.valg.map((o) => o.id));
+    for (const v of x.v) if (!ids.has(v)) fejl.push(`Ukendt valg i ${fid}.`);
+    if (new Set(x.v).size !== x.v.length) fejl.push(`Dobbelt valg i ${fid}.`);
+    if (!f.multi && x.v.length > 1) fejl.push(`Kun ét valg er tilladt i ${fid}.`);
+    for (const v of x.v) for (const u of (f.valg.find((o) => o.id === v)?.udelukker || [])) if (x.v.includes(u)) fejl.push(`Valgene i ${fid} kan ikke vælges sammen.`);
+    if (x.eget !== undefined && (typeof x.eget !== 'string' || x.eget.length > MAX_EGET)) fejl.push(`Eget valg i ${fid} er ugyldigt eller for langt.`);
+  }
+  return fejl;
+}
+
+/** Valgene pr. felt i feltets rækkefølge: valgte valg, Eget valg, kortTekst (til kortet), dokTekst (til dokumentet) og overløb. */
+export function valgLinjer(system, valgData) {
+  const ud = [];
+  for (const f of valgData.felter) {
+    const x = (system.valg || {})[f.id];
+    if (!x) continue;
+    const valgte = f.valg.filter((o) => (x.v || []).includes(o.id));
+    const eget = typeof x.eget === 'string' ? x.eget.trim() : '';
+    if (!valgte.length && !eget) continue;
+    ud.push({
+      felt: f, valgte, eget,
+      kortTekst: [...valgte.map((o) => o.kort), ...(eget ? [eget] : [])].join('; '),
+      dokTekst: [...valgte.map((o) => o.dok), ...(eget ? [eget] : [])].join(' '),
+      overflow: eget.length > OVERFLOW,
+    });
+  }
+  return ud;
+}
+
+/** Rubrikkernes tekst: valgenes kortTekst først, derefter det, parret selv har skrevet i guiden. */
+export function effektiveSvar(system, valgData, rubrikker) {
+  const ud = {};
+  for (const [k, v] of Object.entries(system.svar || {})) if (udfyldt(v)) ud[k] = v.trim();
+  const ids = new Set(rubrikker.map((r) => r.id));
+  const fraValg = {};
+  for (const l of valgLinjer(system, valgData)) if (ids.has(l.felt.maal)) (fraValg[l.felt.maal] ||= []).push(l.kortTekst);
+  for (const [k, t] of Object.entries(fraValg)) ud[k] = [t.join('; '), ud[k]].filter(Boolean).join('\n');
+  return ud;
+}
+
+export function valgStatus(system, valgData) {
+  return { besvaret: valgLinjer(system, valgData).length, i_alt: valgData.felter.length };
+}
+
+/** Oversigtsarket: alle felter efter sektion med valgets kortTekst (tom, når feltet ikke er besvaret) og valgets type. */
+export function oversigt(system, valgData) {
+  const pr = new Map(valgLinjer(system, valgData).map((l) => [l.felt.id, l]));
+  const grupper = [];
+  for (const f of valgData.felter) {
+    let g = grupper.find((x) => x.sektion === f.sektion);
+    if (!g) grupper.push((g = { sektion: f.sektion, navn: f.sektionsnavn, rader: [] }));
+    const l = pr.get(f.id);
+    g.rader.push({ nr: f.nr, rubrik: f.rubrik, tekst: l ? l.kortTekst : '', type: l && l.valgte[0] ? l.valgte[0].type : '', overflow: l ? l.overflow : false });
+  }
+  return grupper;
 }
 
 const md = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\r?\n/g, ' ');
 
 /** Systemet som Markdown; al tekst gøres sikker, så der aldrig står rå HTML. */
-export function tilMarkdown(system, rubrikker) {
+export function tilMarkdown(system, rubrikker, valgData) {
   const n = system.navne || {};
   const ud = [`# Systemaftale: ${md(n.spiller1 || 'Spiller 1')} og ${md(n.spiller2 || 'Spiller 2')}`, ''];
+  if (valgData) {
+    let del = '';
+    for (const l of valgLinjer(system, valgData)) {
+      if (l.felt.dokumentdel !== del) { del = l.felt.dokumentdel; ud.push(`## ${md(del)}`, ''); }
+      ud.push(`- **${l.felt.nr}. ${md(l.felt.rubrik)}:** ${md(l.dokTekst)}`);
+    }
+    if (del) ud.push('');
+  }
   let gruppe = '';
   for (const r of rubrikker) {
     const v = system.svar[r.id];
@@ -88,13 +166,18 @@ export function tilMarkdown(system, rubrikker) {
 }
 
 /** Rækkerne til Bilag A: modulernes alerteringer fra kortene. `kort` er en funktion fra kort-id til kortet. */
-export function alerteringer(valgte, moduler, kort) {
+export function alerteringer(valgte, moduler, kort, ekstra = []) {
   const ud = [];
+  const set = new Set();
   for (const id of valgte) {
     const m = moduler.find((x) => x.id === id);
     if (!m || !m.kort) continue;
     const k = kort(m.kort);
-    if (k && k.alert) ud.push({ modul: m.id, titel: m.titel, alert: k.alert });
+    if (k && k.alert && !set.has(m.kort)) { set.add(m.kort); ud.push({ modul: m.id, titel: m.titel, alert: k.alert }); }
+  }
+  for (const id of ekstra) {
+    const k = set.has(id) ? null : kort(id);
+    if (k && k.alert) { set.add(id); ud.push({ modul: id, titel: k.navn, alert: k.alert }); }
   }
   return ud;
 }
