@@ -1,0 +1,183 @@
+Marionet Stayman, dansk version (2♣ over 1NT)
+beskrivelse: Over makkers 1NT (15–17 hp) viser 2♣ med mindst 9 hp en eller to major 4-farver. Åbner svarer altid 2♦ (relæ). Svarer melder derefter den major, han ikke har, og åbner melder sin major med 4 kort, så sanshånden ikke kommer på bordet.
+
+# Regelfilen er bygget kun af den danske tekst, Frank sendte 15. december 2026 (kilden er ikke fundet; teksten kalder konventionen Marionet Stayman). Den er en anden aftale end PR 37 (Pestaina: 2♣ Stayman, 3♣ puppet).
+#  - 2♣ over 1NT med mindst 9 hp og en eller to major 4-farver (ikke længere: så bruges Jacoby); åbner svarer altid 2♦;
+#  - svarer melder den major, han ikke har, og åbner svarer med sin 4-farve i den anden major; svarer melder så 4M (udgangsværdier) eller 3M med 9 hp, og åbner passer med minimum (15 hp) og hæver til 4M med maksimum (16–17 hp);
+#  - begge majors: 2NT med 9 hp og 3NT med 10–14 hp; åbner passer, melder 3NT, 3M eller 4M efter minimum/maksimum og major 4-farve;
+#  - svag hånd med lang ruder: 2♣, og svarer passer efter 2♦;
+#  - teksten tier om: åbners svar med 4 kort i den major, svarer meldte, åbners svar uden 4-farve, åbner med 4-4 i begge majors efter 2NT, åbners svar efter 3NT, og svagere ruderhåndes præcise styrke og længde. Det er ikke med; grænserne 14 hp (øvre) og 8 hp og 5 ruder (ruderhånd) er træningsskøn og står ikke på kortet;
+#  - 4♠/4♥ med 10+ hp efter fit er et skøn (teksten viser 12 hp og 9 hp).
+# Modstanderne passer.
+
+situationer:
+
+  # Svarers 2♣ over makkers 1NT
+  - id: svarer_2kl
+    forloeb: "1NT - Pas - ?"
+    uden_for:
+      - "ikke ((hp >= 9 og hp <= 14 og spar <= 4 og hjerter <= 4 og (spar >= 4 eller hjerter >= 4)) eller (hp <= 8 og ruder >= 5 og spar <= 3 og hjerter <= 3))"
+    regler:
+      - melding: "2♣"
+        betingelse: "hp >= 9 og hp <= 14 og spar <= 4 og hjerter <= 4 og (spar >= 4 eller hjerter >= 4)"
+        naeste: "aabner_2ru"
+        viser: "Marionet: mindst 9 hp og en eller to major 4-farver (ikke længere)"
+        viser_en: "Puppet: at least 9 HCP and one or two four-card majors (not longer)"
+      - melding: "2♣"
+        betingelse: "hp <= 8 og ruder >= 5 og spar <= 3 og hjerter <= 3"
+        naeste: "aabner_2ru"
+        viser: "Svag hånd med lang ruder: åbner svarer 2♦, og svarer passer"
+        viser_en: "A weak hand with long diamonds: opener answers 2♦ and responder passes"
+
+  # Åbners svar på 2♣
+  - id: aabner_2ru
+    forloeb: "1NT - Pas - 2♣ - Pas - ?"
+    forudsaetning: "jævn og hp >= 15 og hp <= 17"
+    uden_for:
+      - "ikke ((hp >= 0))"
+    regler:
+      - melding: "2♦"
+        betingelse: "hp >= 0"
+        naeste: "svarer_efter_2ru"
+        viser: "Relæ: melder altid 2♦, uanset om han har en major 4-farve eller ej"
+        viser_en: "Relay: always 2♦, whether or not he has a four-card major"
+
+  # Svarers melding efter relæet
+  - id: svarer_efter_2ru
+    forloeb: "1NT - Pas - 2♣ - Pas - 2♦ - Pas - ?"
+    uden_for:
+      - "ikke ((hp <= 8 og ruder >= 5 og spar <= 3 og hjerter <= 3) eller (hp >= 9 og hp <= 14 og spar >= 4 og hjerter <= 3) eller (hp >= 9 og hp <= 14 og hjerter >= 4 og spar <= 3) eller (hp >= 9 og hp <= 9 og spar >= 4 og hjerter >= 4) eller (hp >= 10 og hp <= 14 og spar >= 4 og hjerter >= 4))"
+    regler:
+      - melding: "Pas"
+        betingelse: "hp <= 8 og ruder >= 5 og spar <= 3 og hjerter <= 3"
+        viser: "Pas: svag hånd med lang ruder, 2♦ er kontrakten"
+        viser_en: "Pass: a weak hand with long diamonds, 2♦ is the contract"
+      - melding: "2♥"
+        betingelse: "hp >= 9 og hp <= 14 og spar >= 4 og hjerter <= 3"
+        naeste: "aabner_efter_2hj"
+        viser: "Har 4 spar og melder hjerter, den major han ikke har: spørger efter spar"
+        viser_en: "Has four spades and bids hearts, the major he does not hold: asks for spades"
+      - melding: "2♠"
+        betingelse: "hp >= 9 og hp <= 14 og hjerter >= 4 og spar <= 3"
+        naeste: "aabner_efter_2sp"
+        viser: "Har 4 hjerter og melder spar, den major han ikke har: spørger efter hjerter"
+        viser_en: "Has four hearts and bids spades, the major he does not hold: asks for hearts"
+      - melding: "2NT"
+        betingelse: "hp >= 9 og hp <= 9 og spar >= 4 og hjerter >= 4"
+        naeste: "aabner_efter_2sans"
+        viser: "Begge majors og 9 hp"
+        viser_en: "Both majors and 9 HCP"
+      - melding: "3NT"
+        betingelse: "hp >= 10 og hp <= 14 og spar >= 4 og hjerter >= 4"
+        viser: "Begge majors og 10–14 hp"
+        viser_en: "Both majors and 10–14 HCP"
+
+  # Åbner efter svarers 2♥
+  - id: aabner_efter_2hj
+    forloeb: "1NT - Pas - 2♣ - Pas - 2♦ - Pas - 2♥ - Pas - ?"
+    forudsaetning: "spar >= 4"
+    regler:
+      - melding: "2♠"
+        betingelse: "spar >= 4"
+        naeste: "svarer_efter_fit_sp"
+        viser: "Har 4 spar og melder dem"
+        viser_en: "Has four spades and bids them"
+
+  # Åbner efter svarers 2♠
+  - id: aabner_efter_2sp
+    forloeb: "1NT - Pas - 2♣ - Pas - 2♦ - Pas - 2♠ - Pas - ?"
+    forudsaetning: "hjerter >= 4"
+    regler:
+      - melding: "2♥"
+        betingelse: "hjerter >= 4"
+        naeste: "svarer_efter_fit_hj"
+        viser: "Har 4 hjerter og melder dem"
+        viser_en: "Has four hearts and bids them"
+
+  # Svarer efter åbners 2♠ (fit i spar)
+  - id: svarer_efter_fit_sp
+    forloeb: "1NT - Pas - 2♣ - Pas - 2♦ - Pas - 2♥ - Pas - 2♠ - Pas - ?"
+    regler:
+      - melding: "3♠"
+        betingelse: "hp <= 9"
+        naeste: "aabner_efter_3sp"
+        viser: "Fit i spar og kun 9 hp: opfordring til udgang"
+        viser_en: "A spade fit and only 9 HCP: an invitation to game"
+      - melding: "4♠"
+        betingelse: "hp >= 10"
+        viser: "Fit i spar og udgangsværdier: udgangen i spar"
+        viser_en: "A spade fit and values for game: game in spades"
+
+  # Svarer efter åbners 2♥ (fit i hjerter)
+  - id: svarer_efter_fit_hj
+    forloeb: "1NT - Pas - 2♣ - Pas - 2♦ - Pas - 2♠ - Pas - 2♥ - Pas - ?"
+    regler:
+      - melding: "3♥"
+        betingelse: "hp <= 9"
+        naeste: "aabner_efter_3hj"
+        viser: "Fit i hjerter og kun 9 hp: opfordring til udgang"
+        viser_en: "A heart fit and only 9 HCP: an invitation to game"
+      - melding: "4♥"
+        betingelse: "hp >= 10"
+        viser: "Fit i hjerter og udgangsværdier: udgangen i hjerter"
+        viser_en: "A heart fit and values for game: game in hearts"
+
+  # Åbner efter opfordringen 3♠
+  - id: aabner_efter_3sp
+    forloeb: "1NT - Pas - 2♣ - Pas - 2♦ - Pas - 2♥ - Pas - 2♠ - Pas - 3♠ - Pas - ?"
+    forudsaetning: "spar >= 4"
+    regler:
+      - melding: "Pas"
+        betingelse: "hp <= 15"
+        viser: "Minimum (15 hp): pas"
+        viser_en: "Minimum (15 HCP): pass"
+      - melding: "4♠"
+        betingelse: "hp >= 16"
+        viser: "Maksimum (16–17 hp): udgangen"
+        viser_en: "Maximum (16–17 HCP): game"
+
+  # Åbner efter opfordringen 3♥
+  - id: aabner_efter_3hj
+    forloeb: "1NT - Pas - 2♣ - Pas - 2♦ - Pas - 2♠ - Pas - 2♥ - Pas - 3♥ - Pas - ?"
+    forudsaetning: "hjerter >= 4"
+    regler:
+      - melding: "Pas"
+        betingelse: "hp <= 15"
+        viser: "Minimum (15 hp): pas"
+        viser_en: "Minimum (15 HCP): pass"
+      - melding: "4♥"
+        betingelse: "hp >= 16"
+        viser: "Maksimum (16–17 hp): udgangen"
+        viser_en: "Maximum (16–17 HCP): game"
+
+  # Åbner efter svarers 2NT (begge majors, 9 hp)
+  - id: aabner_efter_2sans
+    forloeb: "1NT - Pas - 2♣ - Pas - 2♦ - Pas - 2NT - Pas - ?"
+    uden_for:
+      - "spar >= 4 og hjerter >= 4"
+    regler:
+      - melding: "Pas"
+        betingelse: "hp <= 15 og spar <= 3 og hjerter <= 3"
+        viser: "Minimum og ingen major 4-farve: pas"
+        viser_en: "Minimum and no four-card major: pass"
+      - melding: "3NT"
+        betingelse: "hp >= 16 og spar <= 3 og hjerter <= 3"
+        viser: "Maksimum og ingen major 4-farve: 3NT"
+        viser_en: "Maximum and no four-card major: 3NT"
+      - melding: "3♠"
+        betingelse: "hp <= 15 og spar >= 4 og hjerter <= 3"
+        viser: "Minimum og en major 4-farve: 3 i majoren"
+        viser_en: "Minimum and a four-card major: three of the major"
+      - melding: "3♥"
+        betingelse: "hp <= 15 og hjerter >= 4 og spar <= 3"
+        viser: "Minimum og en major 4-farve: 3 i majoren"
+        viser_en: "Minimum and a four-card major: three of the major"
+      - melding: "4♠"
+        betingelse: "hp >= 16 og spar >= 4 og hjerter <= 3"
+        viser: "Maksimum og en major 4-farve: 4 i majoren"
+        viser_en: "Maximum and a four-card major: four of the major"
+      - melding: "4♥"
+        betingelse: "hp >= 16 og hjerter >= 4 og spar <= 3"
+        viser: "Maksimum og en major 4-farve: 4 i majoren"
+        viser_en: "Maximum and a four-card major: four of the major"
+
