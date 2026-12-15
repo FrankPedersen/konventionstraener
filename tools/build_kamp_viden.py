@@ -127,7 +127,7 @@ def main():
 <link rel="stylesheet" href="../assets/topbjaelke.css">
 </head>
 <body>
-<header id="topbjaelke" data-sektion="konventionstraener" data-under></header>
+<header id="topbjaelke" data-sektion="konventionstraener" data-under data-side="Kampen om kontrakten"></header>
 <script src="../assets/topbjaelke.js"></script>
 <div id="lokalraekke" data-aktiv="viden"></div>
 <script src="../assets/lokalraekke.js"></script>
