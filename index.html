@@ -103,7 +103,7 @@ function suits(s){
 }
 function recent(){ try { const a = JSON.parse(localStorage.getItem('senest') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 
-// Træn er neutral (Afklaret 24): ingen filtre og ingen systemmærker; makkerskaberne står på Mine makkeraftaler.
+// Træn er neutral (Afklaret 24): ingen filtre og ingen systemmærker; makkerskabernes aftaler står under Om mig.
 const ROUND_SIZE = 8;
 let SHOWN = [], PARTS = [];
 const $ = id => document.getElementById(id);

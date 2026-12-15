@@ -78,7 +78,7 @@ function start() {
     el('div', { class: 'sb-raekke' }, navnefelt('spiller1', 'Spiller 1 '), navnefelt('spiller2', 'Spiller 2 ')),
     el('h3', {}, 'Begynd med en skabelon'),
     el('div', { class: 'sb-raekke' },
-      el('button', { type: 'button', class: 'sb-knap', onclick: () => { laesSkabelon('makker2'); besked = 'Skabelonen Makker 2 er indlæst.'; tegn(); } }, 'Makker 2'),
+      el('button', { type: 'button', class: 'sb-knap', onclick: () => { laesSkabelon('makker2'); besked = 'Eksemplet Two over One er indlæst.'; tegn(); } }, 'Eksempel: Two over One'),
       el('button', { type: 'button', class: 'sb-knap', onclick: () => { if (Object.keys(sys.svar).length && !confirm('Alt, der er udfyldt nu, slettes.')) return; laesSkabelon('tomt'); besked = 'Tomt system.'; tegn(); } }, 'Tomt system')),
     el('p', { class: 'sb-lille sb-forklaring' }, 'Skabelonen vælger modulerne; svarene i rubrikkerne udfylder I selv.'),
     el('h3', {}, 'Niveau'), el('div', { class: 'sb-raekke' }, visFilter()));

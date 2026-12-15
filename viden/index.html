@@ -22,7 +22,6 @@
     <p class="eyebrow" data-en="Reference">Viden</p>
     <h1 data-en="References and notes">Referencer og notater</h1>
     <p class="deck" data-en="References and notes on the conventions: the convention cards, The battle for the contract, proposals and notes. The documents are in Danish.">Referencer og notater om konventionerne: konventionskortene, Kampen om kontrakten, forslag og notater.</p>
-    <p class="small"><a href="../makkeraftaler.html" data-en="Our own partnership agreements are under My partnerships →">Vores egne makkeraftaler står under Mine makkeraftaler →</a></p>
   </section>
 
   <!-- Konventionskortene: én fast skabelon for alle konventioner, uafhængigt af makker (SPEC-konventionskort, trin 4) -->
@@ -36,7 +35,7 @@ Promise.all(['../data/systemer.json', '../data/viden.json'].map(u => fetch(u).th
   .then(([systems, docs]) => {
     systems = L(systems); docs = L(docs);
     const tile = d => `<a class="tile" href="../${esc(d.href)}"><div class="grp">${esc(d.type)}${T('', ' · in Danish')}</div><h3>${esc(d.titel)}</h3><p>${esc(d.beskrivelse)}</p></a>`;
-    // Makkerskabernes egne aftaler står på Mine makkeraftaler; her er Kampen om kontrakten, forslagene og notaterne.
+    // Makkerskabernes egne aftaler står under Om mig; her er Kampen om kontrakten, forslagene og notaterne.
     const sections = systems.filter(s => s.id === 'kamp' || s.id === 'forslag').map(s => ({ id: s.id, navn: s.navn, docs: docs.filter(d => d.system === s.id) }));
     sections.push({ id: 'notater', navn: T('Notater', 'Notes'), docs: docs.filter(d => (d.system === 'kf' || d.system === 'ff') && d.type === T('Notat', 'Note')) });
     document.getElementById('docs').innerHTML = sections.filter(s => s.docs.length).map(s => `
