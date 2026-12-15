@@ -44,3 +44,4 @@ Konventionstrænerens specer. De ligger på GitHub, men ikke på www.kontraktbri
 - [SPEC-marionet-stayman-traener.md](SPEC-marionet-stayman-traener.md) – træneren Marionet Stayman (Puppet Stayman over 2NT), bygget af regelfilen `dealer/regler/marionet-stayman.yaml`; 15 situationer, 366 hænder, over 2NT og 1NT.
 - [SPEC-fishbein-traener.md](SPEC-fishbein-traener.md) – træneren Fishbein (forsvar mod spær på 3-trinnet), bygget af regelfilen `dealer/regler/fishbein.yaml`; 8 situationer, 296 hænder, oplysning/straf efter kildetjek.
 - [SPEC-benjamin-traener.md](SPEC-benjamin-traener.md) – træneren Benjamin Twos (Acol), bygget af regelfilen `dealer/regler/benjamin.yaml`; 3 situationer, 198 hænder, kun efter kilderne.
+- [SPEC-voigt-traener.md](SPEC-voigt-traener.md) – træneren Voigt (forsvar mod Multi 2♦), efter Franks tekst; 6 situationer, 352 hænder.
