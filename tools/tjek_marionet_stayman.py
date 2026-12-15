@@ -4,9 +4,9 @@ Accepttest for Marionet Stayman-træneren (docs/specs/SPEC-marionet-stayman-trae
     python3 tools/tjek_marionet_stayman.py            # tjekker regelfil, klassiske eksempler, puljen og 10.000 genererede spil pr. situation
     python3 tools/tjek_marionet_stayman.py --huller   # skriver desuden hullerne, overlap og døde regler på 200.000 helt tilfældige hænder
 
-Tjekker: regelfilens opbygning (8 situationer, 21 meldinger), klassiske eksempler efter ACBL (3♦ = en 4-korts major, svarer melder den anden
+Tjekker: regelfilens opbygning (15 situationer, 38 meldinger), klassiske eksempler efter ACBL (3♦ = en 4-korts major, svarer melder den anden
 major, 4♦ med begge), 10.000 hænder pr. situation (0 huller, 0 overlap, 0 døde regler), at puljen er bygget af regelfilen (13 kort, rigtigt hp,
-hånden kan stå i situationen, svaret er det, reglerne giver; 147 + 100 ekstra = 247 hænder), og at konventionen står i data/konventioner.json.
+hånden kan stå i situationen, svaret er det, reglerne giver; 266 + 100 ekstra = 366 hænder), og at konventionen står i data/konventioner.json.
 """
 import json
 import os
@@ -45,6 +45,13 @@ SITUATIONER = {
     'aabner_efter_4ru': ['4♥', '4♠'],
     'svarer_efter_3hj': ['4♥', '3NT'],
     'svarer_efter_3sp': ['4♠', '3NT'],
+    'svarer_puppet_1nt': ['2♣', '3♣', '3NT'],
+    'aabner_efter_3kl_1nt': ['3♥', '3♠', '3♦'],
+    'svarer_efter_3ru_1nt': ['3♠', '3♥', '3NT'],
+    'aabner_efter_3sp_1nt': ['4♥', '3NT'],
+    'aabner_efter_3hj_1nt': ['4♠', '3NT'],
+    'svarer_efter_3hj_1nt': ['4♥', '3NT'],
+    'svarer_efter_3sp_1nt': ['4♠', '3NT'],
 }
 FORLOEB = {
     'svarer_puppet': ['2NT', 'Pas', '?'],
@@ -55,6 +62,13 @@ FORLOEB = {
     'aabner_efter_4ru': ['2NT', 'Pas', '3♣', 'Pas', '3♦', 'Pas', '4♦', 'Pas', '?'],
     'svarer_efter_3hj': ['2NT', 'Pas', '3♣', 'Pas', '3♥', 'Pas', '?'],
     'svarer_efter_3sp': ['2NT', 'Pas', '3♣', 'Pas', '3♠', 'Pas', '?'],
+    'svarer_puppet_1nt': ['1NT', 'Pas', '?'],
+    'aabner_efter_3kl_1nt': ['1NT', 'Pas', '3♣', 'Pas', '?'],
+    'svarer_efter_3ru_1nt': ['1NT', 'Pas', '3♣', 'Pas', '3♦', 'Pas', '?'],
+    'aabner_efter_3sp_1nt': ['1NT', 'Pas', '3♣', 'Pas', '3♦', 'Pas', '3♠', 'Pas', '?'],
+    'aabner_efter_3hj_1nt': ['1NT', 'Pas', '3♣', 'Pas', '3♦', 'Pas', '3♥', 'Pas', '?'],
+    'svarer_efter_3hj_1nt': ['1NT', 'Pas', '3♣', 'Pas', '3♥', 'Pas', '?'],
+    'svarer_efter_3sp_1nt': ['1NT', 'Pas', '3♣', 'Pas', '3♠', 'Pas', '?'],
 }
 skal(K.titel == 'Marionet Stayman (Puppet Stayman over 2NT)', f'Titlen blev {K.titel!r}')
 skal(K.raekkefoelge == list(SITUATIONER), f'Situationerne blev {K.raekkefoelge}')
@@ -86,6 +100,19 @@ EKS = [
     ('svarer_efter_3hj', H('J732', 'Q84', 'J94', 'J74'), '4♥'),
     ('svarer_efter_3hj', H('KJ73', 'Q8', 'J943', 'J74'), '3NT'),
     ('svarer_efter_3sp', H('Q84', 'J732', 'J94', 'J74'), '4♠'),
+    # over 1NT (15–17 hp): 10+ hp hos svarer
+    ('svarer_puppet_1nt', H('KQ73', 'KJ82', 'J94', 'J7'), '2♣'),        # 4-4 i major: Stayman
+    ('svarer_puppet_1nt', H('KJ73', 'Q82', 'KJ4', 'J74'), '3♣'),        # 4 spar og 3 hjerter: puppet
+    ('svarer_puppet_1nt', H('K7', 'Q8', 'KJ943', 'KJ73'), '3NT'),       # højst 2 i begge major
+    ('aabner_efter_3kl_1nt', H('AQ3', 'KJ742', 'KJ3', 'Q3'), '3♥'),
+    ('aabner_efter_3kl_1nt', H('AQ3', 'KQ42', 'KJ3', 'Q32'), '3♦'),
+    ('svarer_efter_3ru_1nt', H('KJ73', 'Q82', 'KJ4', 'J74'), '3♥'),
+    ('svarer_efter_3ru_1nt', H('K73', 'QJ82', 'KJ4', 'J74'), '3♠'),
+    ('svarer_efter_3ru_1nt', H('K73', 'Q82', 'KJ4', 'J742'), '3NT'),
+    ('aabner_efter_3sp_1nt', H('AQ3', 'KQ42', 'KJ3', 'Q32'), '4♥'),
+    ('aabner_efter_3hj_1nt', H('AQ3', 'KQ42', 'KJ3', 'Q32'), '3NT'),
+    ('svarer_efter_3hj_1nt', H('KJ73', 'Q82', 'KJ4', 'J74'), '4♥'),
+    ('svarer_efter_3sp_1nt', H('K7', 'QJ8', 'KJ43', 'J742'), '3NT'),
 ]
 for sid, h, forventet in EKS:
     mål = R.Haand(h)
@@ -132,7 +159,7 @@ if os.path.exists(sti):
     pulje = json.load(open(sti, encoding='utf-8'))
     skal(set(pulje['situations']) == set(K.situationer), 'Puljens situationer er ikke regelfilens')
     kald = sum(len({r['melding'] for r in s['regler']}) for s in K.situationer.values())
-    skal(kald == 21, f'Der skulle være 21 meldinger i alt, der er {kald}')
+    skal(kald == 38, f'Der skulle være 38 meldinger i alt, der er {kald}')
     skal(len(pulje['hands']) == kald * 7 + 100, f'Puljen har {len(pulje["hands"])} hænder, ikke {kald * 7 + 100} (7 pr. melding og 100 ekstra)')
     set_meld = {}
     for i, h in enumerate(pulje['hands']):
@@ -154,7 +181,8 @@ if os.path.exists(sti):
         skal(b2['correct'] in b2['options'], f'{sid}: bonusspørgsmålets rigtige svar er ikke blandt valgmulighederne')
         set_meld.setdefault(sid, set()).add(h['correct'])
         if sid.startswith('aabn'):
-            skal(20 <= m.hp <= 21 and m.jaevn, f'{mærke}: åbner skal have jævn hånd med 20–21 hp')
+            lo, hi = (15, 17) if sid.endswith('_1nt') else (20, 21)
+            skal(lo <= m.hp <= hi and m.jaevn, f'{mærke}: åbner skal have jævn hånd med {lo}–{hi} hp')
     for sid, s in K.situationer.items():
         mangler = {r['melding'] for r in s['regler']} - set_meld.get(sid, set())
         skal(not mangler, f'{sid}: ingen hænder til {sorted(mangler)}')
