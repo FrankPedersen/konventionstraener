@@ -83,6 +83,12 @@ def sider_json(alle, kort):
     return fil, ud
 
 
+def med_csp(html_tekst, sti):
+    # Content-Security-Policy og referrer som meta-tags (docs/specs/SPEC-sikkerhed-csp.md), samme regler som tools/csp.mjs
+    r = subprocess.run(['node', str(HER / 'csp.mjs'), '--stdin', sti], input=html_tekst, check=True, capture_output=True, text=True, encoding='utf-8')
+    return r.stdout
+
+
 def main():
     tjek = '--tjek' in sys.argv
     data = laes_kort()
@@ -91,7 +97,7 @@ def main():
     assert '<!--SEO-->' not in skabelon, 'viden/konventionskort.html skal bygges først (python3 tools/build_konventionskort.py)'
     # Skabelonen har ikke <!--SEO-->-mærket mere; sæt det ind igen foran oversigten
     skabelon = skabelon.replace('<nav class="kk-oversigt"', '<!--SEO-->\n<nav class="kk-oversigt"', 1)
-    maal = {ROD / 'kort' / f'{id}.html': side(skabelon, id, kort[id]) for id in alle}
+    maal = {ROD / 'kort' / f'{id}.html': med_csp(side(skabelon, id, kort[id]), f'kort/{id}.html') for id in alle}
     maal[ROD / 'kort' / 'sitemap.xml'] = sitemap(alle, '--lastmod' in sys.argv)
     fil, ud = sider_json(alle, kort)
     maal[fil] = ud

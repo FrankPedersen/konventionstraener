@@ -35,6 +35,8 @@ side = (shell.replace('/*CSS*/', css.replace('`', '\\`').replace('${', '\\${'))
 html = json.loads(subprocess.run(['node', str(HER / 'kort_html.mjs')], check=True, capture_output=True, text=True, encoding='utf-8').stdout)
 SEOCSS = (HER / 'konventionskort-seo.css').read_text(encoding='utf-8').strip()
 side = side.replace('<!--SEO-->\n', '').replace('<!--OVERSIGT-->', html['oversigt']).replace('/*SEOCSS*/', SEOCSS)
+# Content-Security-Policy og referrer som meta-tags (docs/specs/SPEC-sikkerhed-csp.md)
+side = subprocess.run(['node', str(HER / 'csp.mjs'), '--stdin', 'viden/konventionskort.html'], input=side, check=True, capture_output=True, text=True, encoding='utf-8').stdout
 out = ROD / 'viden' / 'konventionskort.html'
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(side, encoding='utf-8', newline='\n')
