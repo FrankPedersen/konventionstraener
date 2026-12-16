@@ -24,7 +24,8 @@ def filer():
 
 
 def udgivet(f):
-    return not any(del_.startswith(('_', '.')) for del_ in f.split('/'))
+    # docs/ udelukkes af _config.yml (exclude) og ligger ikke på sitet.
+    return f.split('/')[0] != 'docs' and not any(del_.startswith(('_', '.')) for del_ in f.split('/'))
 
 
 def main():

@@ -33,13 +33,17 @@ kontrollér vær bliv gør glem sørg gennemgå lån sælg udskriv
 '''.split())
 
 # A2–A4: kortene, puljerne, skabelonerne og systemdokumenterne.
-SPRING_OVER = re.compile(r'^(data/kort/|data/sitets-konventioner\.json$|pools/|dealer/|docs/)|^viden/(?!index\.html$)|^assets/konventionskort-hint\.js$')
+SPRING_OVER = re.compile(r'^(data/kort/|kort/|data/sitets-konventioner\.json$|pools/|dealer/|docs/)|^viden/(?!index\.html$)|^assets/konventionskort-hint\.js$')
 
 # Knapper, links og navne, der bliver i bydeform (gruppe 1 og 2 i docs/beskrivende-form.md). Et regulært udtryk
 # dækker en tekst med et indsat navn eller tal.
 UNDTAGELSER = [
     # Knapper og links
     'Vis alle trænere',
+    'Øv konventioner og meldesekvenser',
+    'Slå en konvention op',
+    'Åbn menuen',
+    'Luk menuen',
     'Se resultat →',
     'Gå til',
     'Hent som Word',
@@ -79,6 +83,10 @@ UNDTAGELSER = [
 
 # Sætninger, der begynder med et af ordene, men ikke er bydeform: "spring" og "hold" som navneord.
 FALSKE_TRÆF = [
+    # Navne på valg og felter i systembyggeren og trænerne (navneord, ikke instruktioner).
+    re.compile(r'^Spring (er naturlige|i (en )?ny farve|til \d)', re.I),
+    re.compile(r'^Svar og (genmeldinger|fortsættelse beskrives)'),
+    re.compile(r'^Svar på (1NT|2NT|stærk 2♣)'),
     re.compile(r'^Spring i ny farve er\b', re.I),
     re.compile(r'^Hold i farven\b'),
 ]
