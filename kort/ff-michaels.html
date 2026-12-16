@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WC3xnUjqF6p5RJwt7wqH7+ehpxL9vcMcHqTXBfVvFb8=' 'sha256-Zc3/EkZI0bMDnRUaK+HLRNhuWEZUfCphailozPokcHg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WC3xnUjqF6p5RJwt7wqH7+ehpxL9vcMcHqTXBfVvFb8=' 'sha256-N+prrETpmPmQoaL3E+5cXsQOkjXjggKfLok/oKp9T54='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Michaels cuebid og usædvanlig 2NT – konventionskort | Kontraktbridge</title>
@@ -49,7 +49,7 @@
     <span class="eyebrow">Konkurrence</span>
     <h1>Michaels cuebid og usædvanlig 2NT</h1>
     <p class="sub">To-farvede indmeldinger: majorerne eller en major plus minor, og de to laveste</p>
-    <div class="chips"><span class="chip alert">Alertér</span></div>
+    <div class="chips"><span class="chip alert">Alerteres</span></div>
   </div>
     <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="michaels" href="../kort/michaels.html">Michaels cuebid</a><a class="chip lnk" data-k="usaedvanlig-2nt" href="../kort/usaedvanlig-2nt.html">Usædvanlig 2NT</a></div>
     <div class="sit"><div class="seq"><div class="call op"><b>(1<span class="rd">♦</span>)</b><small>Modst.</small></div><div class="call q"><b>?</b><small>Dig</small></div></div><p>Modparten åbner 1 i farve, og du har mindst 5-5 i to farver. Cuebid og 2NT alerteres.</p><p><b class="lbl">Gælder for</b> Direkte indmelding over en åbning på 1-trinnet – også over en forberedende 1<span class="bk">♣</span></p></div>
@@ -413,7 +413,7 @@ function hoved(k, compact){
     <span class="eyebrow">${esc(KATEGORI[k.kategori] || k.kategori)}${k.type === 'modspil' && k.kategori !== 'modspil' ? ' · Modspil' : ''}</span>
     <${compact ? 'h2' : H}>${kort(k.navn)}</${compact ? 'h2' : H}>
     ${k.undertitel ? `<p class="sub">${kort(k.undertitel)}</p>` : ''}
-    ${k.alert ? `<div class="chips"><span class="chip alert">Alertér</span></div>` : ''}
+    ${k.alert ? `<div class="chips"><span class="chip alert">Alerteres</span></div>` : ''}
   </div>`;
 }
 

@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pCwnLTOeEm1MiyYcKOJ/zBuaCFymzgY0FzvXWbeIrMo=' 'sha256-Zc3/EkZI0bMDnRUaK+HLRNhuWEZUfCphailozPokcHg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pCwnLTOeEm1MiyYcKOJ/zBuaCFymzgY0FzvXWbeIrMo=' 'sha256-N+prrETpmPmQoaL3E+5cXsQOkjXjggKfLok/oKp9T54='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Benjamin Twos (2♣ / 2♦, Acol) – konventionskort | Kontraktbridge</title>
@@ -49,7 +49,7 @@
     <span class="eyebrow">Åbning</span>
     <h1>Benjamin Twos (2<span class="bk">♣</span> / 2<span class="rd">♦</span>, Acol)</h1>
     <p class="sub">Stærke åbninger i 2<span class="bk">♣</span> og 2<span class="rd">♦</span> og svage toere i 2<span class="rd">♥</span>/2<span class="bk">♠</span>; 2<span class="rd">♦</span> er det negative svar over 2<span class="bk">♣</span></p>
-    <div class="chips"><span class="chip alert">Alertér</span></div>
+    <div class="chips"><span class="chip alert">Alerteres</span></div>
   </div>
     <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="multi-2ru" href="../kort/multi-2ru.html">Multi 2<span class="rd">♦</span></a><span class="chip">Stærk 2<span class="bk">♣</span> (Standard)</span><span class="chip">Svag 2<span class="rd">♦</span></span></div>
     <div class="sit"><div class="seq"><div class="call os"><b>2<span class="bk">♣</span></b><small>Dig</small></div></div><p>2<span class="bk">♣</span> er stærk og forcerende. Makker svarer 2<span class="rd">♦</span> med 0–7 hp, ellers positivt med en farve eller 2NT. 2<span class="rd">♦</span> er åbningen med de allerstærkeste hænder. Benjamin: 2♣ stærk og forcerende, 2♦ kunstig og stærkest, 2♥/2♠ svage.</p><p><b class="lbl">Gælder for</b> Aftalen Benjamin-Acol; modstanderne melder ikke</p></div>
@@ -413,7 +413,7 @@ function hoved(k, compact){
     <span class="eyebrow">${esc(KATEGORI[k.kategori] || k.kategori)}${k.type === 'modspil' && k.kategori !== 'modspil' ? ' · Modspil' : ''}</span>
     <${compact ? 'h2' : H}>${kort(k.navn)}</${compact ? 'h2' : H}>
     ${k.undertitel ? `<p class="sub">${kort(k.undertitel)}</p>` : ''}
-    ${k.alert ? `<div class="chips"><span class="chip alert">Alertér</span></div>` : ''}
+    ${k.alert ? `<div class="chips"><span class="chip alert">Alerteres</span></div>` : ''}
   </div>`;
 }
 

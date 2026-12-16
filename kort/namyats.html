@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0wEsji1P2+RyWZFvpE+LYEiWTRYThk2Y3T676W4ziNE=' 'sha256-Zc3/EkZI0bMDnRUaK+HLRNhuWEZUfCphailozPokcHg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0wEsji1P2+RyWZFvpE+LYEiWTRYThk2Y3T676W4ziNE=' 'sha256-N+prrETpmPmQoaL3E+5cXsQOkjXjggKfLok/oKp9T54='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Namyats (4♣ / 4♦) – konventionskort | Kontraktbridge</title>
@@ -49,7 +49,7 @@
     <span class="eyebrow">Åbning</span>
     <h1>Namyats (4<span class="bk">♣</span> / 4<span class="rd">♦</span>)</h1>
     <p class="sub">Stærk 4<span class="rd">♥</span>- og 4<span class="bk">♠</span>-åbning: 4<span class="bk">♣</span> viser hjerter og 4<span class="rd">♦</span> viser spar, og makker afviser eller viser sleminteresse</p>
-    <div class="chips"><span class="chip alert">Alertér</span></div>
+    <div class="chips"><span class="chip alert">Alerteres</span></div>
   </div>
     <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><span class="chip">Direkte 4<span class="rd">♥</span>/4<span class="bk">♠</span> (spær)</span><span class="chip">Naturlig 4<span class="bk">♣</span>/4<span class="rd">♦</span></span><a class="chip lnk" data-k="leaping-michaels" href="../kort/leaping-michaels.html">Leaping Michaels (4<span class="bk">♣</span> / 4<span class="rd">♦</span>)</a><span class="chip">2<span class="bk">♣</span> (stærk åbning)</span></div>
     <div class="sit"><div class="seq"><div class="call os"><b>4<span class="bk">♣</span></b><small>Dig</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call q"><b>?</b><small>Makker</small></div></div><p>4<span class="bk">♣</span> er kunstigt og siger intet om klør: åbner har en stærk 4<span class="rd">♥</span>-hånd med 7+ hjerter. Tilsvarende er 4<span class="rd">♦</span> en stærk 4<span class="bk">♠</span>-hånd. Namyats: 4♣ = stærk 4♥, 4♦ = stærk 4♠.</p><p><b class="lbl">Gælder for</b> 4<span class="bk">♣</span> og 4<span class="rd">♦</span> i åbningen og svarene i uforstyrret meldeforløb</p></div>
@@ -413,7 +413,7 @@ function hoved(k, compact){
     <span class="eyebrow">${esc(KATEGORI[k.kategori] || k.kategori)}${k.type === 'modspil' && k.kategori !== 'modspil' ? ' · Modspil' : ''}</span>
     <${compact ? 'h2' : H}>${kort(k.navn)}</${compact ? 'h2' : H}>
     ${k.undertitel ? `<p class="sub">${kort(k.undertitel)}</p>` : ''}
-    ${k.alert ? `<div class="chips"><span class="chip alert">Alertér</span></div>` : ''}
+    ${k.alert ? `<div class="chips"><span class="chip alert">Alerteres</span></div>` : ''}
   </div>`;
 }
 

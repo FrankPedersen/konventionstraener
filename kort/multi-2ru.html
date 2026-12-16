@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Hf0zrg4TziWnTeZR5o5WMPLXzWV7ujDB+WhPMHiQdQ4=' 'sha256-Zc3/EkZI0bMDnRUaK+HLRNhuWEZUfCphailozPokcHg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Hf0zrg4TziWnTeZR5o5WMPLXzWV7ujDB+WhPMHiQdQ4=' 'sha256-N+prrETpmPmQoaL3E+5cXsQOkjXjggKfLok/oKp9T54='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Multi 2♦ – konventionskort | Kontraktbridge</title>
@@ -49,7 +49,7 @@
     <span class="eyebrow">Åbning</span>
     <h1>Multi 2<span class="rd">♦</span></h1>
     <p class="sub">2<span class="rd">♦</span> viser en svag 2 i hjerter eller spar</p>
-    <div class="chips"><span class="chip alert">Alertér</span></div>
+    <div class="chips"><span class="chip alert">Alerteres</span></div>
   </div>
     <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="crowhurst" href="../kort/crowhurst.html">Forsvar mod Multi 2<span class="rd">♦</span> (Crowhurst)</a><a class="chip lnk" data-k="multiforsvar" href="../kort/multiforsvar.html">Multiforsvar</a></div>
     <div class="sit"><div class="seq"><div class="call q"><b>?</b><small>Dig</small></div></div><p>Du åbner med en svag hånd og en seksfarve i hjerter eller spar. 2♦ alerteres.</p><p><b class="lbl">Gælder for</b> Åbning med en seksfarve i en major og 5–10 hp</p></div>
@@ -413,7 +413,7 @@ function hoved(k, compact){
     <span class="eyebrow">${esc(KATEGORI[k.kategori] || k.kategori)}${k.type === 'modspil' && k.kategori !== 'modspil' ? ' · Modspil' : ''}</span>
     <${compact ? 'h2' : H}>${kort(k.navn)}</${compact ? 'h2' : H}>
     ${k.undertitel ? `<p class="sub">${kort(k.undertitel)}</p>` : ''}
-    ${k.alert ? `<div class="chips"><span class="chip alert">Alertér</span></div>` : ''}
+    ${k.alert ? `<div class="chips"><span class="chip alert">Alerteres</span></div>` : ''}
   </div>`;
 }
 
