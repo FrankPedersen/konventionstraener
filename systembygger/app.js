@@ -150,7 +150,7 @@ function feltEl(f) {
     f.valg.map((o) => el('label', { class: 'sb-valg' },
       el('input', { type: 'checkbox', checked: x.v.includes(o.id), disabled: udelukket.has(o.id), title: udelukket.has(o.id) ? 'Kan ikke vælges sammen med et valgt valg' : null,
         onchange: (e) => gem2({ v: e.target.checked ? (f.multi ? [...x.v, o.id] : [o.id]) : x.v.filter((v) => v !== o.id), eget: x.eget }) }),
-      el('span', {}, o.label, o.kortId ? el('small', {}, el('a', { href: '../viden/konventionskort.html#' + o.kortId }, ' Kort')) : null))),
+      el('span', {}, o.label, o.kortId ? el('small', {}, el('a', { href: '../kort/' + encodeURIComponent(o.kortId) + '.html' }, ' Kort')) : null))),
     el('label', { class: 'sb-eget' }, 'Eget valg ',
       el('input', { type: 'text', maxlength: 200, value: x.eget || '', 'aria-label': 'Eget valg til felt ' + f.nr, onchange: (e) => gem2({ v: x.v, eget: e.target.value }) })),
     l ? el('p', { class: 'sb-forklaring sb-lille' }, 'På kortet: ', el('b', {}, l.kortTekst), l.overflow ? el('span', { class: 'sb-advar' }, ' Eget valg er længere end ' + KORTMAX + ' tegn og kan blive afkortet på kortet.') : null) : null);

@@ -917,7 +917,7 @@ function editorHtml(k, i) {
     return r ? ` · ${r.daekning.hul > 0 ? `${pct(r.daekning.hul)} ${T('huller', 'holes')}` : T('ingen huller', 'no holes')}` : '';
   };
   const kilde = k.kilde?.skabelon ? T(`Kopieret fra skabelonen ${k.kilde.skabelon === 'multi-2ru' ? 'Multi 2♦' : 'Stayman'}`, `Copied from the template ${k.kilde.skabelon === 'multi-2ru' ? 'Multi 2♦' : 'Stayman'}`)
-    : k.kilde?.kort ? `${T('Kopieret fra', 'Copied from')} <a href="viden/konventionskort.html#${encodeURIComponent(k.kilde.kort)}">${T('konventionskortet', 'the convention card')}</a>` : T('Egen konvention', 'Own convention');
+    : k.kilde?.kort ? `${T('Kopieret fra', 'Copied from')} <a href="kort/${encodeURIComponent(k.kilde.kort)}.html">${T('konventionskortet', 'the convention card')}</a>` : T('Egen konvention', 'Own convention');
   const s = k.situationer[i];
   return `<div class="editor">
     <div class="mk-hoved"><div class="mk-titel">
