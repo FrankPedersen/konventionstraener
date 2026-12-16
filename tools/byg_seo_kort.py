@@ -36,6 +36,8 @@ def side(skabelon, id, k):
         nonlocal s
         s, n = re.subn(mønster, lambda m: ny, s, count=antal, flags=re.S)
         assert n == 1, (id, mønster)
+    # Siden fra skabelonen har selv og:-tags og billedet (konventionskort-shell.html); kortet skriver dem forfra
+    s = re.sub(r'<meta (?:property="og:[^"]*"|name="twitter:[^"]*") content="[^"]*">\n', '', s)
     sub(r'<title>.*?</title>', f'<title>{html.escape(k["title"], quote=False)}</title>')
     sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{attr(k["url"])}">')
     sub(r'<meta name="description" content="[^"]*">',
@@ -45,6 +47,10 @@ def side(skabelon, id, k):
         f'<meta property="og:title" content="{attr(k["title"])}">\n'
         f'<meta property="og:description" content="{attr(k["beskrivelse"])}">\n'
         f'<meta property="og:url" content="{attr(k["url"])}">\n'
+        f'<meta property="og:image" content="https://www.kontraktbridge.dk/assets/og-kontraktbridge.png">\n'
+        f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+        f'<meta property="og:image:alt" content="7NT-logoet og teksten Kontraktbridge: gratis bridgetræning">\n'
+        f'<meta name="twitter:card" content="summary_large_image">\n'
         f'<script type="application/ld+json" id="kk-ld">{k["ld"].replace("</", "<\\/")}</script>')
     # Brødkrummen: Kontraktbridge / Konventionstræner / kortets navn (kortene findes kun på dansk, så ingen sprogknap)
     sub(r'data-side="Konventionskortet" data-side-en="Convention cards" data-sprog', f'data-side="{attr(k["navn"])}"')
