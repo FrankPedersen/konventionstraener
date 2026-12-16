@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rXNGfEhLWPKC73T8nYaPBq8C0oRH5uxORVmD/eJ46kc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GOFMfdukJRhredsjj9P9GGxaM7GA+LACK3l7IDc2/UA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Træning — Konventionstræner</title>
@@ -509,7 +509,7 @@ function setupChooser(k, list, systems){
     document.title = `${k.titel}: ${v.navn} — Konventionstræner`;
     $('desc').innerHTML = `${suits(v.k.beskrivelse)} <span class="switch">· <a href="${location.href}">${T('Skift forsvar', 'Change defence')}</a></span>`;
     // Landy står i referencelaget Kampen om kontrakten; de andre henviser til deres konventionskort
-    const ref = v.k.viden && v.k.viden.startsWith('viden/kampen-om-kontrakten') ? v.k.viden : `viden/konventionskort.html#${encodeURIComponent(v.id)}`;
+    const ref = v.k.viden && v.k.viden.startsWith('viden/kampen-om-kontrakten') ? v.k.viden : `kort/${encodeURIComponent(v.id)}.html`;
     $('source').innerHTML = T(`Beskrivelsen står i <a href="${ref}">${ref.startsWith('viden/kampen') ? 'referencelaget Kampen om kontrakten' : 'konventionskortet for ' + v.navn}</a>.`,
                               `The description is in <a href="${ref}">${ref.startsWith('viden/kampen') ? 'the reference layer The battle for the contract' : 'the convention card for ' + v.navn}</a> (in Danish).`);
     fetch(`pools/${v.id}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -554,8 +554,8 @@ Promise.all(['data/konventioner.json', 'data/systemer.json'].map(u => fetch(u).t
     // En træner med system "generel" er ikke en makkeraftale: kilden er konventionskortet (SPEC-truscott-traener.md, Afklaret 4)
     // Makkerskabernes aftaler står kun på Om mig; trænerne henviser til konventionskortet (opgave 4)
     if (ids.some(x => x === 'kf' || x === 'ff')) $('source').innerHTML = T(
-      `Beskrivelsen står i <a href="viden/konventionskort.html#${encodeURIComponent(k.id)}">konventionskortet</a>.`,
-      `The description is in <a href="viden/konventionskort.html#${encodeURIComponent(k.id)}">the convention card</a> (in Danish).`);
+      `Beskrivelsen står i <a href="kort/${encodeURIComponent(k.id)}.html">konventionskortet</a>.`,
+      `The description is in <a href="kort/${encodeURIComponent(k.id)}.html">the convention card</a> (in Danish).`);
     else if (k.viden && ids[0] === 'generel') $('source').innerHTML = T(
       `Beskrivelsen står i <a href="${k.viden}">konventionskortet</a>.`,
       `The description is in <a href="${k.viden}">the convention card</a> (in Danish).`);

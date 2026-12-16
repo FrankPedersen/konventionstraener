@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xmmu9LP+qKj3fZlEswPiIzvkgqai76vmHUYsRKcQasE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KXDX3d4sd6bj3jXgtbuwpUyS0qIedXanBbt8JfGYCtU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Markeringer — Konventionstræner</title>
@@ -335,8 +335,8 @@ Promise.all(['data/konventioner.json', 'data/systemer.json'].map(u => fetch(u).t
     $('desc').innerHTML = suits(k.beskrivelse);
     // ⓘ ved titlen, når konventionen har et konventionskort (SPEC-konventionskort, Afklaret 5)
     konventionskortHint(k.id, $('title'), $('desc'));
-    $('source').innerHTML = T(`Beskrivelsen står i <a href="viden/konventionskort.html#${encodeURIComponent(k.id)}">konventionskortet</a>.`,
-          `The description is in <a href="viden/konventionskort.html#${encodeURIComponent(k.id)}">the convention card</a> (in Danish).`);
+    $('source').innerHTML = T(`Beskrivelsen står i <a href="kort/${encodeURIComponent(k.id)}.html">konventionskortet</a>.`,
+          `The description is in <a href="kort/${encodeURIComponent(k.id)}.html">the convention card</a> (in Danish).`);
     return fetch(`pools/${k.id}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
   })
   .then(pool => {
