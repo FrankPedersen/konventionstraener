@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vCSIbTONwu2vCROjrMQR/cayaExJvBgK1CkcswpDhjM=' 'sha256-Zc3/EkZI0bMDnRUaK+HLRNhuWEZUfCphailozPokcHg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vCSIbTONwu2vCROjrMQR/cayaExJvBgK1CkcswpDhjM=' 'sha256-N+prrETpmPmQoaL3E+5cXsQOkjXjggKfLok/oKp9T54='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Longsuit trial bids – konventionskort | Kontraktbridge</title>
@@ -413,7 +413,7 @@ function hoved(k, compact){
     <span class="eyebrow">${esc(KATEGORI[k.kategori] || k.kategori)}${k.type === 'modspil' && k.kategori !== 'modspil' ? ' · Modspil' : ''}</span>
     <${compact ? 'h2' : H}>${kort(k.navn)}</${compact ? 'h2' : H}>
     ${k.undertitel ? `<p class="sub">${kort(k.undertitel)}</p>` : ''}
-    ${k.alert ? `<div class="chips"><span class="chip alert">Alertér</span></div>` : ''}
+    ${k.alert ? `<div class="chips"><span class="chip alert">Alerteres</span></div>` : ''}
   </div>`;
 }
 

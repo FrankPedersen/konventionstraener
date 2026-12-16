@@ -1,3 +1,4 @@
+# Arkiveret 16. dec. 2026 (Franks valg): sammenligner med tagget v-foer-muiderberg og kan ikke være grøn efter senere ændringer. Kør kun fra repoets rod mod den gren, der blev godkendt.
 """Accepttest for SPEC-muiderberg.md: træneren Muiderberg (Bikini) 2♥/2♠ efter Franks tekst (F), med hullerne udfyldt
 fra dokumentet "Ruder Multi" (W).
 

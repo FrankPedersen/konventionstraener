@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZG6VL3QcmVFUdVFrOrxnkJpMt8I4zo4Yz37IpJkIH0U=' 'sha256-Zc3/EkZI0bMDnRUaK+HLRNhuWEZUfCphailozPokcHg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZG6VL3QcmVFUdVFrOrxnkJpMt8I4zo4Yz37IpJkIH0U=' 'sha256-N+prrETpmPmQoaL3E+5cXsQOkjXjggKfLok/oKp9T54='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Multiforsvar – konventionskort | Kontraktbridge</title>
@@ -49,7 +49,7 @@
     <span class="eyebrow">Forsvar</span>
     <h1>Multiforsvar</h1>
     <p class="sub">Forsvar mod modstandernes 1NT</p>
-    <div class="chips"><span class="chip alert">Alertér</span></div>
+    <div class="chips"><span class="chip alert">Alerteres</span></div>
   </div>
     
     <div class="sit"><div class="seq"><div class="call op"><b>(1NT)</b><small>Modst.</small></div><div class="call q"><b>?</b><small>Dig</small></div></div><p>Modstanderne åbner 1NT, og du melder direkte efter åbneren. Alle meldinger på 2-trinnet alerteres.</p><p><b class="lbl">Gælder for</b> Direkte efter modstandernes 1NT-åbning</p></div>
@@ -413,7 +413,7 @@ function hoved(k, compact){
     <span class="eyebrow">${esc(KATEGORI[k.kategori] || k.kategori)}${k.type === 'modspil' && k.kategori !== 'modspil' ? ' · Modspil' : ''}</span>
     <${compact ? 'h2' : H}>${kort(k.navn)}</${compact ? 'h2' : H}>
     ${k.undertitel ? `<p class="sub">${kort(k.undertitel)}</p>` : ''}
-    ${k.alert ? `<div class="chips"><span class="chip alert">Alertér</span></div>` : ''}
+    ${k.alert ? `<div class="chips"><span class="chip alert">Alerteres</span></div>` : ''}
   </div>`;
 }
 

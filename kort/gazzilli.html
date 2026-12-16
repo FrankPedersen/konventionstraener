@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MYvvijrJbVX+/QmRkpJSKWuqII+/FT7w7xsBERa7bwk=' 'sha256-Zc3/EkZI0bMDnRUaK+HLRNhuWEZUfCphailozPokcHg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MYvvijrJbVX+/QmRkpJSKWuqII+/FT7w7xsBERa7bwk=' 'sha256-N+prrETpmPmQoaL3E+5cXsQOkjXjggKfLok/oKp9T54='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gazzilli (Aggarwal-struktur) – konventionskort | Kontraktbridge</title>
@@ -49,7 +49,7 @@
     <span class="eyebrow">Genmelding</span>
     <h1>Gazzilli (Aggarwal-struktur)</h1>
     <p class="sub">Kunstigt 2<span class="bk">♣</span> efter 1<span class="rd">♥</span>/1<span class="bk">♠</span> – 1<span class="bk">♠</span>/1NT</p>
-    <div class="chips"><span class="chip alert">Alertér</span></div>
+    <div class="chips"><span class="chip alert">Alerteres</span></div>
   </div>
     
     <div class="sit"><div class="seq"><div class="call os"><b>1<span class="rd">♥</span></b><small>Dig</small></div><div class="call os"><b>1<span class="bk">♠</span></b><small>Makker</small></div><div class="call q"><b>?</b><small>Dig</small></div></div><p>Åbner har mindst 11 hp og mindst 5 kort i åbningsfarven; makker har svaret 1<span class="bk">♠</span> eller 1NT. Jævne hænder på 15–17 hp hører ikke med. 2♣ og 2♦ er kunstige.</p><p><b class="lbl">Gælder for</b> 1<span class="rd">♥</span> – 1<span class="bk">♠</span>, 1<span class="rd">♥</span> – 1NT og 1<span class="bk">♠</span> – 1NT</p></div>
@@ -413,7 +413,7 @@ function hoved(k, compact){
     <span class="eyebrow">${esc(KATEGORI[k.kategori] || k.kategori)}${k.type === 'modspil' && k.kategori !== 'modspil' ? ' · Modspil' : ''}</span>
     <${compact ? 'h2' : H}>${kort(k.navn)}</${compact ? 'h2' : H}>
     ${k.undertitel ? `<p class="sub">${kort(k.undertitel)}</p>` : ''}
-    ${k.alert ? `<div class="chips"><span class="chip alert">Alertér</span></div>` : ''}
+    ${k.alert ? `<div class="chips"><span class="chip alert">Alerteres</span></div>` : ''}
   </div>`;
 }
 

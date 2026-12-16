@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qTvMq4o4pmgZHAC1cIdBi59u0vOt0oYWjvRcdteVAtQ=' 'sha256-Zc3/EkZI0bMDnRUaK+HLRNhuWEZUfCphailozPokcHg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qTvMq4o4pmgZHAC1cIdBi59u0vOt0oYWjvRcdteVAtQ=' 'sha256-N+prrETpmPmQoaL3E+5cXsQOkjXjggKfLok/oKp9T54='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rubensohl – konventionskort | Kontraktbridge</title>
@@ -49,7 +49,7 @@
     <span class="eyebrow">Konkurrence</span>
     <h1>Rubensohl</h1>
     <p class="sub">Transfer Lebensohl efter makkers 1NT og indmeldingen 2<span class="rd">♥</span> eller 2<span class="bk">♠</span></p>
-    <div class="chips"><span class="chip alert">Alertér</span></div>
+    <div class="chips"><span class="chip alert">Alerteres</span></div>
   </div>
     <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="lebensohl" href="../kort/lebensohl.html">Lebensohl</a><span class="chip">Rubinsohl i andre udgaver</span></div>
     <div class="sit"><div class="seq"><div class="call os"><b>1NT</b><small>Makker</small></div><div class="call op"><b>(2<span class="bk">♠</span>)</b><small>Modst.</small></div><div class="call q"><b>?</b><small>Dig</small></div></div><p>Makker har åbnet 1NT (15–17 hp), og modstanderen har meldt 2<span class="bk">♠</span> eller 2<span class="rd">♥</span> naturligt ind. Rubensohl: transfers fra 2NT og op.</p><p><b class="lbl">Gælder for</b> Naturlige indmeldinger 2<span class="rd">♥</span> og 2<span class="bk">♠</span> over 1NT</p></div>
@@ -413,7 +413,7 @@ function hoved(k, compact){
     <span class="eyebrow">${esc(KATEGORI[k.kategori] || k.kategori)}${k.type === 'modspil' && k.kategori !== 'modspil' ? ' · Modspil' : ''}</span>
     <${compact ? 'h2' : H}>${kort(k.navn)}</${compact ? 'h2' : H}>
     ${k.undertitel ? `<p class="sub">${kort(k.undertitel)}</p>` : ''}
-    ${k.alert ? `<div class="chips"><span class="chip alert">Alertér</span></div>` : ''}
+    ${k.alert ? `<div class="chips"><span class="chip alert">Alerteres</span></div>` : ''}
   </div>`;
 }
 
