@@ -1,0 +1,94 @@
+Grundsystem Nordisk Standard
+beskrivelse: Nordisk Standard (NBU): svarers melding over makkers 1♥ eller 1♠. 6–9 hp: enkelt hævning, egen farve på 1-trinnet eller afvisende 1NT; 10–12 hp med støtte: dobbelthævning; 11+ hp: to over en (rundekrav). Kilder: lathund Nordisk Standard (SPF Seniorerna, 2019) og Nordisk Bridge Standard (bridge.no).
+
+# Regelfilen er bygget efter kritisk gennemgang og kildetjek (se docs/specs/SPEC-grundsystem-nordisk-standard.md).
+# De to kilder er uenige om 2-trinnets grænse (10+ / 11+), 1NT (6–9 / 6–10), 13+ hp med støtte (Stenberg 2NT / 4M) og 2NT (11–12 jævn / ikke nævnt); uenige og uklare hænder står i uden_for.
+
+situationer:
+
+  # ---------------- 1♥: svarers melding ----------------
+  - id: svarer_1hj
+    forloeb: "1♥ - Pas - ?"
+    trumf: hjerter
+    uden_for:
+      - "hp >= 16"
+      - "hp >= 13 og trumf >= 4"
+      - "hp >= 10 og trumf == 3"
+      - "hp <= 9 og trumf >= 5"
+      - "hp >= 10 og trumf <= 2 og spar <= 3 og ruder <= 4 og kloer <= 4"
+      - "hp == 10 og trumf <= 2 og spar <= 3"
+      - "hp <= 9 og trumf == 3 og spar >= 4"
+      - "hp >= 10 og ruder >= 5 og kloer >= 5 og ikke (ruder længere end kloer) og ikke (kloer længere end ruder)"
+    regler:
+      - melding: "Pas"
+        betingelse: "hp <= 5"
+        viser: "For få point til at svare"
+        viser_en: "Too few points to respond"
+      - melding: "2♥"
+        betingelse: "hp >= 6 og hp <= 9 og trumf >= 3"
+        viser: "Enkelt hævning: 6–9 hp og 3+ hjerter"
+        viser_en: "Single raise: 6–9 HCP and 3+ hearts"
+      - melding: "3♥"
+        betingelse: "hp >= 10 og hp <= 12 og trumf >= 4"
+        viser: "Dobbelthævning: 10–12 hp og 4+ hjerter; inviterer til udgang"
+        viser_en: "Double raise: 10–12 HCP and 4+ hearts; invites game"
+      - melding: "1♠"
+        betingelse: "hp >= 6 og spar >= 4 og ikke (hp <= 9 og trumf >= 3) og ikke (hp >= 10 og trumf >= 4)"
+        viser: "Egen farve på 1-trinnet: 4+ spar og 6+ hp; rundekrav"
+        viser_en: "Own suit at the one level: 4+ spades and 6+ HCP; forcing for one round"
+      - melding: "2♦"
+        betingelse: "hp >= 11 og trumf <= 3 og ruder >= 5 og ruder længere end kloer og spar <= 3"
+        viser: "To over en: 11+ hp og 5+ ruder; rundekrav"
+        viser_en: "Two over one: 11+ HCP and 5+ diamonds; forcing for one round"
+      - melding: "2♣"
+        betingelse: "hp >= 11 og trumf <= 3 og kloer >= 5 og kloer længere end ruder og spar <= 3"
+        viser: "To over en: 11+ hp og 5+ klør; rundekrav"
+        viser_en: "Two over one: 11+ HCP and 5+ clubs; forcing for one round"
+      - melding: "1NT"
+        betingelse: "hp >= 6 og hp <= 9 og trumf <= 2 og spar <= 3"
+        viser: "6–9 hp uden støtte og uden en farve på 1-trinnet; afvisende"
+        viser_en: "6–9 HCP without support and without a suit at the one level; discouraging"
+
+  # ---------------- 1♠: svarers melding ----------------
+  - id: svarer_1sp
+    forloeb: "1♠ - Pas - ?"
+    trumf: spar
+    uden_for:
+      - "hp >= 16"
+      - "hp >= 13 og trumf >= 4"
+      - "hp >= 10 og trumf == 3"
+      - "hp <= 9 og trumf >= 5"
+      - "hp >= 10 og trumf <= 2 og hjerter <= 4 og ruder <= 4 og kloer <= 4"
+      - "hp == 10 og trumf <= 2"
+      - "hp >= 10 og hjerter >= 5 og ruder >= 5 og ikke (hjerter længere end ruder) og ikke (ruder længere end hjerter)"
+      - "hp >= 10 og hjerter >= 5 og kloer >= 5 og ikke (hjerter længere end kloer) og ikke (kloer længere end hjerter)"
+      - "hp >= 10 og ruder >= 5 og kloer >= 5 og ikke (ruder længere end kloer) og ikke (kloer længere end ruder)"
+    regler:
+      - melding: "Pas"
+        betingelse: "hp <= 5"
+        viser: "For få point til at svare"
+        viser_en: "Too few points to respond"
+      - melding: "2♠"
+        betingelse: "hp >= 6 og hp <= 9 og trumf >= 3"
+        viser: "Enkelt hævning: 6–9 hp og 3+ spar"
+        viser_en: "Single raise: 6–9 HCP and 3+ spades"
+      - melding: "3♠"
+        betingelse: "hp >= 10 og hp <= 12 og trumf >= 4"
+        viser: "Dobbelthævning: 10–12 hp og 4+ spar; inviterer til udgang"
+        viser_en: "Double raise: 10–12 HCP and 4+ spades; invites game"
+      - melding: "2♥"
+        betingelse: "hp >= 11 og trumf <= 3 og hjerter >= 5 og hjerter længere end ruder og hjerter længere end kloer"
+        viser: "To over en: 11+ hp og 5+ hjerter; rundekrav"
+        viser_en: "Two over one: 11+ HCP and 5+ hearts; forcing for one round"
+      - melding: "2♦"
+        betingelse: "hp >= 11 og trumf <= 3 og ruder >= 5 og ruder længere end hjerter og ruder længere end kloer"
+        viser: "To over en: 11+ hp og 5+ ruder; rundekrav"
+        viser_en: "Two over one: 11+ HCP and 5+ diamonds; forcing for one round"
+      - melding: "2♣"
+        betingelse: "hp >= 11 og trumf <= 3 og kloer >= 5 og kloer længere end hjerter og kloer længere end ruder"
+        viser: "To over en: 11+ hp og 5+ klør; rundekrav"
+        viser_en: "Two over one: 11+ HCP and 5+ clubs; forcing for one round"
+      - melding: "1NT"
+        betingelse: "hp >= 6 og hp <= 9 og trumf <= 2"
+        viser: "6–9 hp uden støtte og uden en farve på 1-trinnet; afvisende"
+        viser_en: "6–9 HCP without support and without a suit at the one level; discouraging"

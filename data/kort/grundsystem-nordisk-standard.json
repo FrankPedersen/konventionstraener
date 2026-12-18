@@ -1,0 +1,672 @@
+{
+ "skabelon": "konvention/2",
+ "type": "melding",
+ "id": "grundsystem-nordisk-standard",
+ "navn": "Grundsystem: Nordisk Standard (svar på 1♥/1♠)",
+ "undertitel": "Svar på 1♥/1♠: 1NT er afvisende 6–9 hp, 3M er dobbelthævning med 10–12 hp, og en ny farve på 2-trinnet har 11+ hp og er rundekrav",
+ "kilde": "Lathund Nordisk Standard (SPF Seniorerna, 2019) og Nordisk Bridge Standard (bridge.no); kildetjek 18. december 2026",
+ "kategori": "svar",
+ "noegle": "bla",
+ "alert": "1NT (6–9 hp) er afvisende; en ny farve på 2-trinnet er rundekrav",
+ "formaal": "At svare på makkers 1♥ eller 1♠ efter Nordisk Standard: styrken afgør, om svarer hæver, melder egen farve eller melder 1NT.",
+ "forveksles": [
+  "Dansk Bridge Standard (ny farve på 2-trinnet med 10–12 hp, hævning med spring med 12+ hp)",
+  "2 over 1 game force (ny farve på 2-trinnet er udgangskrav med 13+ hp, og 1NT er forcerende)",
+  "Hos Makker 1 spilles 2/1 med 10+ hp som rundekrav – det er en anden aftale"
+ ],
+ "kortfortalt": "Efter åbningen 1♥ eller 1♠ melder svarer Pas med 0–5 hp. Med støtte hæver svarer til 2M med 6–9 hp og til 3M med 10–12 hp og 4+ trumf. Uden støtte melder svarer egen farve på 1-trinnet med 6+ hp (rundekrav), egen 5-farve på 2-trinnet med 11+ hp (rundekrav) eller 1NT med 6–9 hp (afvisende).",
+ "situation": {
+  "auction": [
+   [
+    "Makker",
+    "1♥"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Makker åbner 1♥ eller 1♠ (5+ kort). Modparten passer. Du har ikke meldt før.",
+  "gaelderFor": "Svar på 1♥ og 1♠ i uforstyrret meldeforløb"
+ },
+ "meldinger": [
+  {
+   "gruppe": "Svarers melding over 1♥ eller 1♠"
+  },
+  {
+   "bud": "Pas",
+   "noegle": "gra",
+   "styrke": "0–5 hp",
+   "viser": "For svag til at svare"
+  },
+  {
+   "bud": "2M",
+   "noegle": "gron",
+   "styrke": "6–9 hp",
+   "viser": "3+ trumf: enkelt hævning"
+  },
+  {
+   "bud": "3M",
+   "noegle": "gron",
+   "styrke": "10–12 hp",
+   "viser": "4+ trumf: dobbelthævning, inviterer til udgang"
+  },
+  {
+   "bud": "1♠ (over 1♥)",
+   "noegle": "bla",
+   "styrke": "6+ hp",
+   "viser": "4+ spar; egen farve på 1-trinnet, rundekrav"
+  },
+  {
+   "bud": "2♣ / 2♦ (over 1♠ også 2♥)",
+   "noegle": "bla",
+   "styrke": "11+ hp",
+   "viser": "5+ kort i den længste lavere farve; to over en, rundekrav"
+  },
+  {
+   "bud": "1NT",
+   "noegle": "bla",
+   "styrke": "6–9 hp",
+   "viser": "Uden støtte og uden en farve på 1-trinnet; afvisende"
+  }
+ ],
+ "fortsaettelser": [],
+ "indmelding": [
+  {
+   "situation": "Modparten melder ind eller dobler efter åbningen",
+   "noegle": "gra",
+   "regel": "Træneren dækker kun uforstyrret meldeforløb; kilden beskriver ikke svar i konkurrence."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [],
+    "H": [
+     8,
+     4,
+     2
+    ],
+    "D": [
+     10,
+     6,
+     3
+    ],
+    "C": [
+     13,
+     10,
+     9,
+     8,
+     6,
+     4,
+     2
+    ]
+   },
+   "svar": "Pas",
+   "forklaring": "3 hp og fordelingen 0-3-3-7: Pas. Meldingen viser: For få point til at svare."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     5
+    ],
+    "H": [
+     13,
+     11,
+     3,
+     2
+    ],
+    "D": [
+     13,
+     11,
+     9,
+     3,
+     2
+    ],
+    "C": [
+     10,
+     6,
+     5
+    ]
+   },
+   "svar": "2♥",
+   "forklaring": "8 hp og fordelingen 1-4-5-3: 2♥. Meldingen viser: Enkelt hævning: 6–9 hp og 3+ hjerter."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     11,
+     9,
+     3
+    ],
+    "H": [
+     13,
+     12,
+     11,
+     4,
+     3
+    ],
+    "D": [],
+    "C": [
+     11,
+     10,
+     8,
+     3
+    ]
+   },
+   "svar": "3♥",
+   "forklaring": "12 hp og fordelingen 4-5-0-4: 3♥. Meldingen viser: Dobbelthævning: 10–12 hp og 4+ hjerter; inviterer til udgang."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     7,
+     5,
+     3
+    ],
+    "H": [],
+    "D": [
+     6
+    ],
+    "C": [
+     13,
+     12,
+     9,
+     8,
+     7,
+     6,
+     5,
+     3
+    ]
+   },
+   "svar": "1♠",
+   "forklaring": "8 hp og fordelingen 4-0-1-8: 1♠. Meldingen viser: Egen farve på 1-trinnet: 4+ spar og 6+ hp; rundekrav."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     8
+    ],
+    "H": [
+     11,
+     4
+    ],
+    "D": [
+     11,
+     10,
+     9,
+     5,
+     2
+    ],
+    "C": [
+     14,
+     12,
+     11,
+     9
+    ]
+   },
+   "svar": "2♦",
+   "forklaring": "12 hp og fordelingen 2-2-5-4: 2♦. Meldingen viser: To over en: 11+ hp og 5+ ruder; rundekrav."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [],
+    "H": [
+     13,
+     2
+    ],
+    "D": [
+     14,
+     12,
+     11,
+     8
+    ],
+    "C": [
+     13,
+     12,
+     8,
+     7,
+     5,
+     4,
+     3
+    ]
+   },
+   "svar": "2♣",
+   "forklaring": "15 hp og fordelingen 0-2-4-7: 2♣. Meldingen viser: To over en: 11+ hp og 5+ klør; rundekrav."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11,
+     8,
+     2
+    ],
+    "H": [
+     11,
+     2
+    ],
+    "D": [
+     9,
+     2
+    ],
+    "C": [
+     13,
+     12,
+     7,
+     6,
+     5,
+     2
+    ]
+   },
+   "svar": "1NT",
+   "forklaring": "7 hp og fordelingen 3-2-2-6: 1NT. Meldingen viser: 6–9 hp uden støtte og uden en farve på 1-trinnet; afvisende."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     10,
+     6,
+     4,
+     3
+    ],
+    "H": [
+     8,
+     5,
+     2
+    ],
+    "D": [
+     10,
+     8,
+     7,
+     5,
+     3
+    ],
+    "C": [
+     11
+    ]
+   },
+   "svar": "Pas",
+   "forklaring": "1 hp og fordelingen 4-3-5-1: Pas. Meldingen viser: For få point til at svare."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     9,
+     7,
+     3
+    ],
+    "H": [
+     13,
+     9,
+     3
+    ],
+    "D": [],
+    "C": [
+     13,
+     12,
+     11,
+     10,
+     8,
+     6,
+     4
+    ]
+   },
+   "svar": "2♠",
+   "forklaring": "9 hp og fordelingen 3-3-0-7: 2♠. Meldingen viser: Enkelt hævning: 6–9 hp og 3+ spar."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     10,
+     6,
+     4,
+     3
+    ],
+    "H": [
+     14,
+     9,
+     7,
+     5
+    ],
+    "D": [
+     13,
+     3
+    ],
+    "C": [
+     11,
+     6
+    ]
+   },
+   "svar": "3♠",
+   "forklaring": "12 hp og fordelingen 5-4-2-2: 3♠. Meldingen viser: Dobbelthævning: 10–12 hp og 4+ spar; inviterer til udgang."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     5
+    ],
+    "D": [
+     11,
+     9,
+     4
+    ],
+    "C": [
+     11,
+     10,
+     5,
+     4
+    ]
+   },
+   "svar": "2♥",
+   "forklaring": "12 hp og fordelingen 0-6-3-4: 2♥. Meldingen viser: To over en: 11+ hp og 5+ hjerter; rundekrav."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     4
+    ],
+    "H": [
+     12,
+     10,
+     6
+    ],
+    "D": [
+     14,
+     12,
+     11,
+     10,
+     6,
+     5,
+     4,
+     2
+    ],
+    "C": []
+   },
+   "svar": "2♦",
+   "forklaring": "13 hp og fordelingen 2-3-8-0: 2♦. Meldingen viser: To over en: 11+ hp og 5+ ruder; rundekrav."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     7,
+     3
+    ],
+    "H": [
+     14,
+     12,
+     7,
+     3
+    ],
+    "D": [
+     4
+    ],
+    "C": [
+     14,
+     13,
+     11,
+     10,
+     7,
+     3
+    ]
+   },
+   "svar": "2♣",
+   "forklaring": "14 hp og fordelingen 2-4-1-6: 2♣. Meldingen viser: To over en: 11+ hp og 5+ klør; rundekrav."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     10
+    ],
+    "H": [
+     9,
+     3
+    ],
+    "D": [
+     7
+    ],
+    "C": [
+     13,
+     12,
+     10,
+     8,
+     7,
+     6,
+     5,
+     2
+    ]
+   },
+   "svar": "1NT",
+   "forklaring": "8 hp og fordelingen 2-2-1-8: 1NT. Meldingen viser: 6–9 hp uden støtte og uden en farve på 1-trinnet; afvisende."
+  }
+ ],
+ "faldgruber": [
+  "Nordisk Standard har 11+ hp for en ny farve på 2-trinnet i denne træner; kilderne er uenige (10+ eller 11+), så 10 hp uden støtte og uden en farve på 1-trinnet er ikke med.",
+  "1NT er afvisende (6–9 hp) og ikke forcerende; med 10–12 hp uden farve og støtte har kilderne ikke samme svar.",
+  "Med 13+ hp og 4+ trumf er svaret Stenberg 2NT (den ene kilde) eller 4M (den anden); hånden er ikke med."
+ ],
+ "aabne": [
+  "Hænder med 10+ hp og præcis 3 trumf er ikke med: kilderne angiver ikke, hvor mange trumf dobbelthævningen kræver.",
+  "Kilderne er uenige om 1NT (6–9 eller 6–10 hp), 2NT med 11–12 jævne hp (kun den ene nævner den) og 13+ hp med støtte; de hænder er holdt uden for.",
+  "Åbners genmeldinger og svar på 1NT er ikke med (version 1)."
+ ],
+ "relaterede": [
+  "Dansk Bridge Standard (grundsystem)",
+  "2 over 1 (grundsystem)"
+ ],
+ "traener": {
+  "url": "traener.html?k=grundsystem-nordisk-standard",
+  "pool": "pools/grundsystem-nordisk-standard.json"
+ }
+}
