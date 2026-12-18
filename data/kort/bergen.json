@@ -1,0 +1,804 @@
+{
+ "skabelon": "konvention/2",
+ "type": "melding",
+ "id": "bergen",
+ "navn": "Bergen-hævninger (3♣ / 3♦)",
+ "undertitel": "Støtte til 1♥/1♠ med 4+ trumf: 3♣ = 7–10 støttepoint, 3♦ = 11–12 støttepoint",
+ "kilde": "Wikipedia (Bergen raises), Larry Cohen og et EM-systemkort 2026; kildetjek 18. december 2026",
+ "kategori": "svar",
+ "noegle": "gul",
+ "alert": "3♣ og 3♦ alerteres",
+ "formaal": "At vise 4+ korts støtte og styrken i ét træk, så åbner kan afmelde, spørge eller melde udgang.",
+ "forveksles": [
+  "Omvendt Bergen (3♦ og 3♣ har byttet styrke)",
+  "Revideret omvendt Bergen (3♣ = 3 trumf, 3♦ = 4+)",
+  "Jacoby 2NT (13+ hp)",
+  "Splinter"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Makker",
+    "1♠"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Makker åbner 1♥ eller 1♠, og modparten passer. Du har 4 eller flere kort i majoren.",
+  "gaelderFor": "Svar på 1♥/1♠ uden indmelding"
+ },
+ "kortfortalt": "Med 4+ trumf viser 3♣ en konstruktiv hævning (7–10 støttepoint) og 3♦ en inviterende (11–12). 3M viser 4 trumf og under 7 støttepoint, 4M 5 trumf og under 7. Med 3 trumf er 2M 7–10 hp. Åbner afmelder i 3M, spørger med 3♦ efter 3♣ eller melder udgang.",
+ "meldinger": [
+  {
+   "gruppe": "Svarers melding over 1♥/1♠"
+  },
+  {
+   "bud": "3♦",
+   "noegle": "gul",
+   "styrke": "11–12 sp",
+   "viser": "Inviterende hævning (alerteres): 4+ trumf; åbner melder udgang eller afmelder i 3M"
+  },
+  {
+   "bud": "3♣",
+   "noegle": "gul",
+   "styrke": "7–10 sp",
+   "viser": "Konstruktiv hævning (alerteres): 4+ trumf"
+  },
+  {
+   "bud": "2M",
+   "noegle": "gron",
+   "styrke": "7–10 hp",
+   "viser": "3 trumf; almindelig hævning"
+  },
+  {
+   "bud": "3M",
+   "noegle": "rosa",
+   "styrke": "under 7 sp",
+   "viser": "4 trumf; spærmelding"
+  },
+  {
+   "bud": "4M",
+   "noegle": "rosa",
+   "styrke": "under 7 sp",
+   "viser": "5 trumf; spærmelding"
+  },
+  {
+   "bud": "Pas",
+   "noegle": "gra",
+   "styrke": "0–6 hp",
+   "viser": "For svag til at hæve med 3 trumf"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Åbner efter 3♣",
+   "auction": [
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "3M",
+     "noegle": "gron",
+     "styrke": "afmelding",
+     "viser": "Åbner afmelder; svarer passer"
+    },
+    {
+     "bud": "3♦",
+     "noegle": "gul",
+     "styrke": "spørgsmål",
+     "viser": "Spørger, om svarer har et minimum eller et maksimum for 3♣ (alerteres)"
+    },
+    {
+     "bud": "4M",
+     "noegle": "bla",
+     "styrke": "udgang",
+     "viser": "Åbner melder udgang"
+    }
+   ],
+   "note": "Åbners grænser er ikke fastlagt i kilderne; træneren bruger støttepoint (se spec)."
+  },
+  {
+   "titel": "Svarer efter 3♣ – 3♦",
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "3M",
+     "noegle": "gron",
+     "styrke": "7–8 sp",
+     "viser": "Minimum for 3♣"
+    },
+    {
+     "bud": "4M",
+     "noegle": "bla",
+     "styrke": "9–10 sp",
+     "viser": "Maksimum for 3♣"
+    }
+   ],
+   "note": "Wikipedia: 3M med 7–8 point, 4M med 9–10."
+  },
+  {
+   "titel": "Åbner efter 3♦",
+   "auction": [
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "3M",
+     "noegle": "gron",
+     "styrke": "afmelding",
+     "viser": "Åbner afmelder; svarer passer"
+    },
+    {
+     "bud": "4M",
+     "noegle": "bla",
+     "styrke": "udgang",
+     "viser": "Åbner melder udgang"
+    }
+   ],
+   "note": "Kilderne fastlægger ikke åbners rebud efter 3♦."
+  }
+ ],
+ "indmelding": [
+  {
+   "situation": "Modparten dobler eller melder ind",
+   "noegle": "gra",
+   "regel": "Kilderne nævner flere ordninger (fx 2♣/2♦ med 3 trumf efter en dobling, Jordan 2NT); parret aftaler dem på forhånd. Træneren dækker kun uforstyrret meldeforløb."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11,
+     6,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     13,
+     10,
+     7,
+     3,
+     2
+    ],
+    "D": [],
+    "C": [
+     9,
+     4,
+     2
+    ]
+   },
+   "svar": "3♣",
+   "forklaring": "4 hp og fordelingen 5-5-0-3: 3♣. Meldingen viser: Bergen, konstruktiv hævning (alerteres): 4+ spar og 7–10 støttepoint. Åbner afmelder i 3♠, spørger med 3♦ eller melder udgang."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     10,
+     9,
+     2
+    ],
+    "D": [
+     9,
+     6,
+     4,
+     3
+    ],
+    "C": [
+     10,
+     9,
+     7,
+     6
+    ]
+   },
+   "svar": "3♦",
+   "forklaring": "7 hp og fordelingen 0-5-4-4: 3♦. Meldingen viser: Bergen, inviterende hævning (alerteres): 4+ hjerter og 11–12 støttepoint. Åbner melder udgang med 15+ støttepoint og afmelder i 3♥ med færre."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     10,
+     6,
+     4,
+     3
+    ],
+    "H": [
+     8,
+     4,
+     2
+    ],
+    "D": [
+     5
+    ],
+    "C": [
+     11,
+     9,
+     7,
+     3,
+     2
+    ]
+   },
+   "svar": "3♠",
+   "forklaring": "1 hp og fordelingen 4-3-1-5: 3♠. Meldingen viser: Spærmelding: 4 spar og under 7 støttepoint. Åbner passer."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11,
+     2
+    ],
+    "H": [
+     10,
+     9,
+     2
+    ],
+    "D": [
+     13,
+     11,
+     10,
+     5
+    ],
+    "C": [
+     13,
+     7,
+     6,
+     5
+    ]
+   },
+   "svar": "2♥",
+   "forklaring": "8 hp og fordelingen 2-3-4-4: 2♥. Meldingen viser: Almindelig hævning: 3 hjerter og 7–10 hp. Åbner ved, at svarer har tre trumf."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     9,
+     6,
+     2
+    ],
+    "H": [
+     7,
+     4
+    ],
+    "D": [
+     14,
+     11,
+     9,
+     5
+    ],
+    "C": [
+     10,
+     7,
+     4,
+     3
+    ]
+   },
+   "svar": "Pas",
+   "forklaring": "5 hp og fordelingen 3-2-4-4: Pas. Meldingen viser: Svag hånd: 3 spar og højst 6 hp. Hævning kræver mindst 7 hp."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     10,
+     8,
+     7,
+     5
+    ],
+    "H": [
+     12,
+     10,
+     8
+    ],
+    "D": [
+     14,
+     8
+    ],
+    "C": [
+     14,
+     4,
+     2
+    ]
+   },
+   "svar": "3♠",
+   "forklaring": "13 hp og fordelingen 5-3-2-3: 3♠. Meldingen viser: Afmelding: højst 15 støttepoint. Svarer passer."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     5
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     7,
+     4,
+     3
+    ],
+    "D": [
+     6,
+     3
+    ],
+    "C": [
+     13,
+     11,
+     10,
+     4
+    ]
+   },
+   "svar": "3♦",
+   "forklaring": "12 hp og fordelingen 1-6-2-4: 3♦. Meldingen viser: Spørgsmål (alerteres): 16–17 støttepoint. Svarer melder 3♥ med 7–8 og 4♥ med 9–10 støttepoint."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     12,
+     10,
+     7,
+     6
+    ],
+    "H": [
+     14,
+     12,
+     5,
+     4,
+     2
+    ],
+    "D": [],
+    "C": [
+     12,
+     4
+    ]
+   },
+   "svar": "4♠",
+   "forklaring": "17 hp og fordelingen 6-5-0-2: 4♠. Meldingen viser: Udgang: mindst 18 støttepoint. Også med svarers 7 støttepoint er der omkring 25."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     6,
+     5
+    ],
+    "H": [
+     12,
+     9,
+     8,
+     6,
+     3,
+     2
+    ],
+    "D": [
+     10,
+     9,
+     5,
+     4,
+     3
+    ],
+    "C": []
+   },
+   "svar": "3♥",
+   "forklaring": "2 hp og fordelingen 2-6-5-0: 3♥. Meldingen viser: Minimum: 7–8 støttepoint. Parret stopper i delkontrakt."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12,
+     8,
+     7,
+     6,
+     5
+    ],
+    "H": [
+     11
+    ],
+    "D": [
+     12,
+     10,
+     6,
+     5,
+     3
+    ],
+    "C": [
+     7,
+     4
+    ]
+   },
+   "svar": "4♠",
+   "forklaring": "5 hp og fordelingen 5-1-5-2: 4♠. Meldingen viser: Maksimum: 9–10 støttepoint. Udgang."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11,
+     10
+    ],
+    "H": [
+     14,
+     9,
+     7,
+     5,
+     3
+    ],
+    "D": [
+     12,
+     5
+    ],
+    "C": [
+     13,
+     12,
+     9,
+     7
+    ]
+   },
+   "svar": "3♥",
+   "forklaring": "12 hp og fordelingen 2-5-2-4: 3♥. Meldingen viser: Afmelding: højst 14 støttepoint. Svarer passer."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     12,
+     11,
+     10,
+     9,
+     6,
+     5,
+     2
+    ],
+    "H": [
+     13
+    ],
+    "D": [
+     14,
+     11,
+     8,
+     6
+    ],
+    "C": []
+   },
+   "svar": "4♠",
+   "forklaring": "14 hp og fordelingen 8-1-4-0: 4♠. Meldingen viser: Udgang: mindst 15 støttepoint. Sammen med svarers 11–12 er der mindst 26."
+  }
+ ],
+ "faldgruber": [
+  "Bergen findes i to retninger: i Bergen er 3♣ den svage (7–10) og 3♦ den stærke (11–12); i Omvendt Bergen er det omvendt. Aftal og alerter, hvilken I spiller.",
+  "Kilderne har lidt forskellige grænser: Larry Cohen regner 3♣ som 6–10, et EM-systemkort 2026 spiller 7–9 og 10–11. Træneren bruger 7–10 og 11–12 (Wikipedia).",
+  "3♦ er ikke naturligt, og efter 3♣ er åbners 3♦ et spørgsmål, ikke en ruderfarve.",
+  "Støttepoint tæller korthed: renonce 5, singleton 3, dobbeltkort 1. Med 3 trumf melder du 2M efter hp og ikke 3♣."
+ ],
+ "aabne": [
+  "Åbners grænser efter 3♣ (afmelding, spørgsmål, udgang) og efter 3♦ står ikke i kilderne; træneren bruger 25–26 støttepoint samlet som skøn.",
+  "Hænder med 13+ støttepoint (Jacoby 2NT eller splinter), 3 trumf med 11+ hp og lange sidefarver er ikke med i træneren.",
+  "Bergen af passet hånd og efter dobling eller indmelding er ikke med; kilderne nævner flere ordninger.",
+  "Larry Cohen anbefaler ikke selv Bergen: han foretrækker et naturligt spring i en lavere farve som inviterende bud."
+ ],
+ "relaterede": [
+  "Omvendt Bergen",
+  "Revideret omvendt Bergen",
+  "Jacoby 2NT",
+  "Splinter"
+ ],
+ "traener": {
+  "url": "traener.html?k=bergen",
+  "pool": "pools/bergen.json"
+ }
+}

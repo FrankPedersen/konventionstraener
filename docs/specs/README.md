@@ -49,3 +49,4 @@ Konventionstrænerens specer. De ligger på GitHub, men ikke på www.kontraktbri
 - [SPEC-voigt-traener.md](SPEC-voigt-traener.md) – træneren Voigt (forsvar mod Multi 2♦), efter Franks tekst; 6 situationer, 352 hænder.
 - [SPEC-marionet-stayman-dk-traener.md](SPEC-marionet-stayman-dk-traener.md) – træneren Marionet Stayman, dansk version (2♣ over 1NT med relæ 2♦), efter Franks tekst; 10 situationer, 261 hænder.
 - [SPEC-bluff.md](SPEC-bluff.md): siden Bluff: regler og god kutyme under Viden (opgave Å), kildetjek af udkastet.
+- [SPEC-bergen-traener.md](SPEC-bergen-traener.md) – træneren Bergen-hævninger (3♣/3♦, oprindelig version), bygget af regelfilen `dealer/regler/bergen.yaml`; 8 situationer, pulje med 282 hænder, kort `bergen`.
