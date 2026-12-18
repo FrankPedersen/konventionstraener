@@ -23,7 +23,7 @@ from dealer import (ass, bekkasin, cuebids, dont, fjerde_farve, kontrolsvar, leb
                     ff_michaels, ff_genaabning, ff_doblinger, ff_kravpas, ff_lebensohl, ff_flannery, ff_revers,
                     landy, kamp_stoette, kamp_konk, markering, truscott, crowhurst, multi_2ru, muiderberg, brozel, okuneff, gazzilli, smolen, texas, trelde, splinter, exclusion_blackwood, jacoby_2nt, josephine_5nt,
                     ekren_2ru, rubensohl, namyats, leaping_michaels, marionet_stayman, marionet_stayman_dk, fishbein, voigt, benjamin,
-                    cappelletti, revers, omvendt_drury)
+                    cappelletti, revers, omvendt_drury, bergen)
 
 CONVENTIONS = {
     "multiforsvar": multiforsvar,
@@ -97,6 +97,7 @@ CONVENTIONS = {
     "cappelletti": cappelletti,
     "revers": revers,
     "omvendt-drury": omvendt_drury,
+    "bergen": bergen,
 }
 
 def main(names):

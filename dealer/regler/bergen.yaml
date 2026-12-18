@@ -1,0 +1,200 @@
+Bergen-hævninger (3♣ og 3♦ efter 1♥/1♠)
+beskrivelse: Efter makkers 1♥ eller 1♠ (uforstyrret) viser 3♣ en konstruktiv hævning med 4+ trumf og 7–10 støttepoint, og 3♦ en inviterende hævning med 4+ trumf og 11–12 støttepoint. Åbner afmelder i 3M, spørger med 3♦ efter 3♣ eller melder udgang. Den oprindelige Bergen (Marty Bergen, 1982); Franks Omvendt Bergen har de to meldinger byttet om.
+
+# Regelfilen er bygget efter kritisk gennemgang og kildetjek (se docs/specs/SPEC-bergen-traener.md):
+#  - Oprindelig Bergen efter Wikipedia og bridgehands: 3♣ = 7–10 med 4+ trumf, 3♦ = 11–12 med 4+ trumf, 3M = under 7 med 4 trumf (spærmelding), 4M = under 7 med 5 trumf, 2M = 7–10 med 3 trumf. Larry Cohen (6–10 / 11–12) og et EM-systemkort 2026 (7–9 / 10–11) har små afvigelser; træneren følger Wikipedia, og grænsen 10 ligger i 3♣, så 3♣ og 3♦ ikke overlapper.
+#  - Støttepoint er hp plus korthed (5/3/1 for renonce/singleton/dobbeltkort), som i regelmotorens `sp`. Svarer bruger `sp` med 4+ trumf og `hp` med 3 trumf.
+#  - Udenfor afgrænsningen: 13+ støttepoint (Jacoby 2NT eller splinter, egne trænere), 3 trumf med 11+ hp (1NT og derefter 3M, eller 2-over-1), lange sidefarver (egen farve), 20+ hp hos åbner. Bergen i konkurrence (BROMAD, efter dobling eller indmelding) og af passet hånd er ikke med.
+#  - Åbners grænser efter 3♣ og 3♦ står ikke i kilderne (Wikipedia: kun at åbner kan afmelde i 3M eller spørge med 3♦). De er mit skøn efter 25–26 støttepoint samlet: efter 3♣ (7–10) afmelder åbner med højst 15, spørger med 16–17 og melder udgang med 18+; efter 3♦ (11–12) afmelder åbner med højst 14 og melder udgang med 15+. Efter spørgsmålet 3♦ viser svarer 3M med 7–8 og 4M med 9–10 (Wikipedia).
+#  - Meldeforløbet er uforstyrret (modstanderne passer). `rolle` følger hånden: Åbner/Svarer.
+
+situationer:
+
+  # ---------------- 1♠: svarers melding ----------------
+  - id: svarer_1sp
+    forloeb: "1♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "trumf >= 3"
+    uden_for:
+      - "hp >= 13"
+      - "trumf >= 4 og sp >= 13"
+      - "trumf >= 7"
+      - "trumf == 3 og hp >= 11"
+      - "trumf == 3 og (hjerter >= 5 eller ruder >= 5 eller kloer >= 5)"
+      - "hjerter >= 6 eller ruder >= 6 eller kloer >= 6"
+    regler:
+      - melding: "3♦"
+        betingelse: "trumf >= 4 og sp >= 11"
+        viser: "Bergen, inviterende hævning (alerteres): 4+ spar og 11–12 støttepoint. Åbner melder udgang med 15+ støttepoint og afmelder i 3♠ med færre"
+        viser_en: "Bergen limit raise (alerted): four or more trumps and 11–12 support points. Opener bids game with 15+ support points and signs off in 3♠ with fewer"
+      - melding: "3♣"
+        betingelse: "trumf >= 4 og sp >= 7 og sp <= 10"
+        viser: "Bergen, konstruktiv hævning (alerteres): 4+ spar og 7–10 støttepoint. Åbner afmelder i 3♠, spørger med 3♦ eller melder udgang"
+        viser_en: "Bergen constructive raise (alerted): four or more trumps and 7–10 support points. Opener signs off in 3♠, asks with 3♦ or bids game"
+      - melding: "4♠"
+        betingelse: "trumf >= 5 og sp <= 6"
+        viser: "Spærmelding: 5 spar og under 7 støttepoint. Hænder med 5 trumf og 7–10 støttepoint melder 3♣"
+        viser_en: "Preemptive: five trumps and under 7 support points. With five trumps and 7–10 support points bid 3♣"
+      - melding: "3♠"
+        betingelse: "trumf == 4 og sp <= 6"
+        viser: "Spærmelding: 4 spar og under 7 støttepoint. Åbner passer"
+        viser_en: "Preemptive: four trumps and under 7 support points. Opener passes"
+      - melding: "2♠"
+        betingelse: "trumf == 3 og hp >= 7 og hp <= 10"
+        viser: "Almindelig hævning: 3 spar og 7–10 hp. Åbner ved, at svarer har tre trumf"
+        viser_en: "Simple raise: three trumps and 7–10 HCP. Opener knows responder has exactly three trumps"
+      - melding: "Pas"
+        betingelse: "trumf == 3 og hp <= 6"
+        viser: "Svag hånd: 3 spar og højst 6 hp. Hævning kræver mindst 7 hp"
+        viser_en: "Weak hand: three trumps and at most 6 HCP. A raise needs at least 7 HCP"
+
+  # ---------------- 1♠ - 3♣: åbners svar ----------------
+  - id: aabner_3kl_1sp
+    forloeb: "1♠ - Pas - 3♣ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 12 og spar >= 5"
+    uden_for:
+      - "hp >= 20"
+    regler:
+      - melding: "4♠"
+        betingelse: "sp >= 18"
+        viser: "Udgang: mindst 18 støttepoint. Også med svarers 7 støttepoint er der omkring 25"
+        viser_en: "Game: at least 18 support points. Even opposite responder's minimum of 7 the hands have about 25 between them"
+      - melding: "3♦"
+        betingelse: "sp >= 16 og sp <= 17"
+        viser: "Spørgsmål (alerteres): 16–17 støttepoint. Svarer melder 3♠ med 7–8 og 4♠ med 9–10 støttepoint"
+        viser_en: "Ask (alerted): 16–17 support points. Responder bids 3♠ with 7–8 and 4♠ with 9–10 support points"
+      - melding: "3♠"
+        betingelse: "sp <= 15"
+        viser: "Afmelding: højst 15 støttepoint. Svarer passer"
+        viser_en: "Sign-off: at most 15 support points. Responder passes"
+
+  # ---------------- 1♠ - 3♣ - 3♦: svarers svar på spørgsmålet ----------------
+  - id: svarer_spm_1sp
+    forloeb: "1♠ - Pas - 3♣ - Pas - 3♦ - Pas - ?"
+    trumf: spar
+    forudsaetning: "trumf >= 4 og sp >= 7 og sp <= 10"
+    uden_for:
+      - "hp >= 13"
+      - "hjerter >= 6 eller ruder >= 6 eller kloer >= 6"
+    regler:
+      - melding: "4♠"
+        betingelse: "sp >= 9"
+        viser: "Maksimum: 9–10 støttepoint. Udgang"
+        viser_en: "Maximum: 9–10 support points. Game"
+      - melding: "3♠"
+        betingelse: "sp <= 8"
+        viser: "Minimum: 7–8 støttepoint. Parret stopper i delkontrakt"
+        viser_en: "Minimum: 7–8 support points. The partnership stops in a part-score"
+
+  # ---------------- 1♠ - 3♦: åbners svar ----------------
+  - id: aabner_3ru_1sp
+    forloeb: "1♠ - Pas - 3♦ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 12 og spar >= 5"
+    uden_for:
+      - "hp >= 20"
+    regler:
+      - melding: "4♠"
+        betingelse: "sp >= 15"
+        viser: "Udgang: mindst 15 støttepoint. Sammen med svarers 11–12 er der mindst 26"
+        viser_en: "Game: at least 15 support points. With responder's 11–12 there are at least 26 between the hands"
+      - melding: "3♠"
+        betingelse: "sp <= 14"
+        viser: "Afmelding: højst 14 støttepoint. Svarer passer"
+        viser_en: "Sign-off: at most 14 support points. Responder passes"
+
+
+  # ---------------- 1♥: svarers melding ----------------
+  - id: svarer_1hj
+    forloeb: "1♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "trumf >= 3"
+    uden_for:
+      - "hp >= 13"
+      - "trumf >= 4 og sp >= 13"
+      - "trumf >= 7"
+      - "trumf == 3 og hp >= 11"
+      - "trumf == 3 og (spar >= 5 eller ruder >= 5 eller kloer >= 5)"
+      - "spar >= 6 eller ruder >= 6 eller kloer >= 6"
+    regler:
+      - melding: "3♦"
+        betingelse: "trumf >= 4 og sp >= 11"
+        viser: "Bergen, inviterende hævning (alerteres): 4+ hjerter og 11–12 støttepoint. Åbner melder udgang med 15+ støttepoint og afmelder i 3♥ med færre"
+        viser_en: "Bergen limit raise (alerted): four or more trumps and 11–12 support points. Opener bids game with 15+ support points and signs off in 3♥ with fewer"
+      - melding: "3♣"
+        betingelse: "trumf >= 4 og sp >= 7 og sp <= 10"
+        viser: "Bergen, konstruktiv hævning (alerteres): 4+ hjerter og 7–10 støttepoint. Åbner afmelder i 3♥, spørger med 3♦ eller melder udgang"
+        viser_en: "Bergen constructive raise (alerted): four or more trumps and 7–10 support points. Opener signs off in 3♥, asks with 3♦ or bids game"
+      - melding: "4♥"
+        betingelse: "trumf >= 5 og sp <= 6"
+        viser: "Spærmelding: 5 hjerter og under 7 støttepoint. Hænder med 5 trumf og 7–10 støttepoint melder 3♣"
+        viser_en: "Preemptive: five trumps and under 7 support points. With five trumps and 7–10 support points bid 3♣"
+      - melding: "3♥"
+        betingelse: "trumf == 4 og sp <= 6"
+        viser: "Spærmelding: 4 hjerter og under 7 støttepoint. Åbner passer"
+        viser_en: "Preemptive: four trumps and under 7 support points. Opener passes"
+      - melding: "2♥"
+        betingelse: "trumf == 3 og hp >= 7 og hp <= 10"
+        viser: "Almindelig hævning: 3 hjerter og 7–10 hp. Åbner ved, at svarer har tre trumf"
+        viser_en: "Simple raise: three trumps and 7–10 HCP. Opener knows responder has exactly three trumps"
+      - melding: "Pas"
+        betingelse: "trumf == 3 og hp <= 6"
+        viser: "Svag hånd: 3 hjerter og højst 6 hp. Hævning kræver mindst 7 hp"
+        viser_en: "Weak hand: three trumps and at most 6 HCP. A raise needs at least 7 HCP"
+
+  # ---------------- 1♥ - 3♣: åbners svar ----------------
+  - id: aabner_3kl_1hj
+    forloeb: "1♥ - Pas - 3♣ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 12 og hjerter >= 5"
+    uden_for:
+      - "hp >= 20"
+    regler:
+      - melding: "4♥"
+        betingelse: "sp >= 18"
+        viser: "Udgang: mindst 18 støttepoint. Også med svarers 7 støttepoint er der omkring 25"
+        viser_en: "Game: at least 18 support points. Even opposite responder's minimum of 7 the hands have about 25 between them"
+      - melding: "3♦"
+        betingelse: "sp >= 16 og sp <= 17"
+        viser: "Spørgsmål (alerteres): 16–17 støttepoint. Svarer melder 3♥ med 7–8 og 4♥ med 9–10 støttepoint"
+        viser_en: "Ask (alerted): 16–17 support points. Responder bids 3♥ with 7–8 and 4♥ with 9–10 support points"
+      - melding: "3♥"
+        betingelse: "sp <= 15"
+        viser: "Afmelding: højst 15 støttepoint. Svarer passer"
+        viser_en: "Sign-off: at most 15 support points. Responder passes"
+
+  # ---------------- 1♥ - 3♣ - 3♦: svarers svar på spørgsmålet ----------------
+  - id: svarer_spm_1hj
+    forloeb: "1♥ - Pas - 3♣ - Pas - 3♦ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "trumf >= 4 og sp >= 7 og sp <= 10"
+    uden_for:
+      - "hp >= 13"
+      - "spar >= 6 eller ruder >= 6 eller kloer >= 6"
+    regler:
+      - melding: "4♥"
+        betingelse: "sp >= 9"
+        viser: "Maksimum: 9–10 støttepoint. Udgang"
+        viser_en: "Maximum: 9–10 support points. Game"
+      - melding: "3♥"
+        betingelse: "sp <= 8"
+        viser: "Minimum: 7–8 støttepoint. Parret stopper i delkontrakt"
+        viser_en: "Minimum: 7–8 support points. The partnership stops in a part-score"
+
+  # ---------------- 1♥ - 3♦: åbners svar ----------------
+  - id: aabner_3ru_1hj
+    forloeb: "1♥ - Pas - 3♦ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 12 og hjerter >= 5"
+    uden_for:
+      - "hp >= 20"
+    regler:
+      - melding: "4♥"
+        betingelse: "sp >= 15"
+        viser: "Udgang: mindst 15 støttepoint. Sammen med svarers 11–12 er der mindst 26"
+        viser_en: "Game: at least 15 support points. With responder's 11–12 there are at least 26 between the hands"
+      - melding: "3♥"
+        betingelse: "sp <= 14"
+        viser: "Afmelding: højst 14 støttepoint. Svarer passer"
+        viser_en: "Sign-off: at most 14 support points. Responder passes"
