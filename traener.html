@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GOFMfdukJRhredsjj9P9GGxaM7GA+LACK3l7IDc2/UA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-clp7Iksiwvq0u5q3ABq/rNOTWuK7UZPdIZVMA/rIEJQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Træning — Konventionstræner</title>
@@ -528,10 +528,10 @@ function startRound(){
   remember(id);
   let hands = POOL.hands;
   if (PROFILE) hands = hands.map(h => resolveForProfile(h, PROFILE)).filter(Boolean);
-  // Antal forskellige situationer beregnes af puljen, så nye konventioner og nye situationer tæller med af sig selv
-  const antal = new Set(hands.map(h => h.situation)).size;
-  $('omfang').textContent = antal === 1 ? T('1 situation i denne træner', '1 situation in this trainer')
-    : T(`${antal} forskellige situationer i denne træner`, `${antal} different situations in this trainer`);
+  // Samlet antal opgaver (hænder i puljen efter profilfilter) beregnes af puljen, så nye konventioner og nye hænder tæller med af sig selv
+  const antal = hands.length;
+  $('omfang').textContent = antal === 1 ? T('1 opgave i denne træner', '1 task in this trainer')
+    : T(`${antal} opgaver i denne træner`, `${antal} tasks in this trainer`);
   Q = shuffle(hands).slice(0, ROUND_SIZE).map(h => buildQuestion(h, POOL.situations[h.situation]));
   render();
 }
