@@ -1,0 +1,63 @@
+Grundsystem Præcisionsklør (åbningsvalg)
+beskrivelse: Præcisionsklør (Precision Club): åbningsvalget som 1. hånd. 1♣ er kunstig og stærk (16+ hp), 1NT er jævn 13–15, 1♥/1♠ er 5+ kort med 11–15 hp, 2♣ er 6+ klør eller 5 klør med en 4-korts major, 2♦ er kort ruder (0–1) i fire bestemte fordelinger, 1♦ er opsamlingsåbningen, 2♥/2♠ er svage (6–10 hp) og 2NT er jævn 22–24. Wikipedia (Precision Club).
+
+# Regelfilen er bygget efter kritisk gennemgang og kildetjek (se docs/specs/SPEC-grundsystem-praecisionskloer.md; Franks valg 18. december 2026).
+# Kilden er Wikipedias Precision Club (læst). Franks valg: 2NT er 22–24, så jævne 16–21 åbner 1♣; 2♦ går forud for 2♣ ved 4-3-1-5 og 3-4-1-5 (2♣ med 5 klør og en 4-korts major kræver 2+ ruder); jævn 13–15 med 5-korts major åbner 1NT.
+# Uden for er hænder, som kilden ikke beskriver: 5-5 i majorerne, 5-korts major med 6+ klør, 6-korts major (6–10 hp) med en anden 5+ farve, 6-korts major under 6 hp, og 7+ farve under 11 hp (3-åbninger og 3NT).
+
+situationer:
+
+  - id: aabning
+    forloeb: "?"
+    uden_for:
+      - "hp <= 5 og (spar >= 6 eller hjerter >= 6)"
+      - "hp <= 10 og (spar >= 7 eller hjerter >= 7 eller ruder >= 7 eller kloer >= 7)"
+      - "hp >= 6 og hp <= 10 og spar >= 6 og (hjerter >= 5 eller ruder >= 5 eller kloer >= 5)"
+      - "hp >= 6 og hp <= 10 og hjerter >= 6 og (spar >= 5 eller ruder >= 5 eller kloer >= 5)"
+      - "hp >= 11 og hp <= 15 og spar >= 5 og hjerter >= 5 og ikke (spar længere end hjerter) og ikke (hjerter længere end spar)"
+      - "hp >= 11 og hp <= 15 og (spar >= 5 eller hjerter >= 5) og kloer >= 6"
+    regler:
+      - melding: "1♣"
+        betingelse: "hp >= 16 og ikke (jævn og hp >= 22 og hp <= 24)"
+        viser: "Kunstig og stærk: 16+ hp, enhver fordeling (alerteres)"
+        viser_en: "Artificial and strong: 16+ HCP, any shape (alertable)"
+      - melding: "2NT"
+        betingelse: "jævn og hp >= 22 og hp <= 24"
+        viser: "Jævn hånd med 22–24 hp"
+        viser_en: "Balanced hand with 22–24 HCP"
+      - melding: "1NT"
+        betingelse: "jævn og hp >= 13 og hp <= 15"
+        viser: "Jævn hånd med 13–15 hp (kan have en 5-korts major)"
+        viser_en: "Balanced hand with 13–15 HCP (may have a five-card major)"
+      - melding: "1♠"
+        betingelse: "hp >= 11 og hp <= 15 og spar >= 5 og spar længere end hjerter og ikke (jævn og hp >= 13)"
+        viser: "Naturlig spar: 5+ spar og 11–15 hp"
+        viser_en: "Natural spades: 5+ spades and 11–15 HCP"
+      - melding: "1♥"
+        betingelse: "hp >= 11 og hp <= 15 og hjerter >= 5 og hjerter længere end spar og ikke (jævn og hp >= 13)"
+        viser: "Naturlig hjerter: 5+ hjerter og 11–15 hp"
+        viser_en: "Natural hearts: 5+ hearts and 11–15 HCP"
+      - melding: "2♦"
+        betingelse: "hp >= 11 og hp <= 15 og ruder <= 1 og spar <= 4 og hjerter <= 4 og kloer <= 5"
+        viser: "Kunstig, 11–15 hp: 0–1 ruder i fordelingen 4-4-1-4, 4-4-0-5, 4-3-1-5 eller 3-4-1-5 (alerteres)"
+        viser_en: "Artificial, 11–15 HCP: 0–1 diamonds with the shape 4-4-1-4, 4-4-0-5, 4-3-1-5 or 3-4-1-5 (alertable)"
+      - melding: "2♣"
+        betingelse: "hp >= 11 og hp <= 15 og spar <= 4 og hjerter <= 4 og (kloer >= 6 eller (kloer == 5 og (spar == 4 eller hjerter == 4) og ruder >= 2))"
+        viser: "11–15 hp: 6+ klør, eller 5 klør og en 4-korts major med 2+ ruder (alerteres)"
+        viser_en: "11–15 HCP: 6+ clubs, or 5 clubs and a four-card major with 2+ diamonds (alertable)"
+      - melding: "1♦"
+        betingelse: "hp >= 11 og hp <= 15 og spar <= 4 og hjerter <= 4 og ruder >= 2 og kloer <= 5 og ikke (jævn og hp >= 13) og ikke (kloer == 5 og (spar == 4 eller hjerter == 4))"
+        viser: "Opsamlingsåbning: 11–15 hp, 2+ ruder, ingen 5-korts major og ikke en af de andre åbninger"
+        viser_en: "Catch-all opening: 11–15 HCP, 2+ diamonds, no five-card major and none of the other openings"
+      - melding: "2♠"
+        betingelse: "hp >= 6 og hp <= 10 og spar >= 6"
+        viser: "Svag to: 6–10 hp og 6+ spar"
+        viser_en: "Weak two: 6–10 HCP and 6+ spades"
+      - melding: "2♥"
+        betingelse: "hp >= 6 og hp <= 10 og hjerter >= 6"
+        viser: "Svag to: 6–10 hp og 6+ hjerter"
+        viser_en: "Weak two: 6–10 HCP and 6+ hearts"
+      - melding: "Pas"
+        betingelse: "hp <= 10 og ikke (hp >= 6 og (spar >= 6 eller hjerter >= 6))"
+        viser: "Ingen åbning: højst 10 hp uden en 6-korts major"
+        viser_en: "No opening: at most 10 HCP and no six-card major"
