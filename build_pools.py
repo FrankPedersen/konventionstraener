@@ -71,6 +71,7 @@ CONVENTIONS = {
     "kamp-1ut-forsvar": SimpleNamespace(export_pool=kamp_konk.exporter("ut9")),
     "markeringer": SimpleNamespace(export_pool=markering.exporter("markeringer")),
     "lavinthal": SimpleNamespace(export_pool=markering.exporter("lavinthal")),
+    "lightner-dobling": SimpleNamespace(export_pool=markering.exporter("lightner-dobling")),
     "truscott": truscott,
     "crowhurst": crowhurst,
     "multi-2ru": multi_2ru,

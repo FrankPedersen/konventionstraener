@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KXDX3d4sd6bj3jXgtbuwpUyS0qIedXanBbt8JfGYCtU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-uR9TwXHr2WGs8R5pwuQXmcxdfbCgSEcahsQ1CNkMrdQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Markeringer — Konventionstræner</title>
@@ -237,7 +237,7 @@ function render(){
   const q = Q[idx];
   renderProgress();
   $('role').textContent = T(`Du er ${q.du}`, `You are ${W(q.du)}`);
-  $('mode').textContent = q.mode === 'giv' ? T('Giv markering', 'Give the signal') : T('Læs markering', 'Read the signal');
+  $('mode').textContent = (SITS[q.situation] || {})[q.mode] || (q.mode === 'giv' ? T('Giv markering', 'Give the signal') : T('Læs markering', 'Read the signal'));
   $('sitname').textContent = (SITS[q.situation] || {}).titel || '';
   $('ctx').innerHTML = suits(q.tekst);
   $('hist').innerHTML = historyHtml(q);

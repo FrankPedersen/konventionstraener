@@ -534,6 +534,101 @@ def lav_afkast(H0, mode):
                   tx(f"Makker kaster {kort(u, card)}. Hvad beder makker om?", f"Partner discards {kort_en(u, card)}. What is partner asking for?"),
                   valg, [valg[0] if hi else valg[1]], why)
 
+
+# ---------- Lightner-dobling (dobling af slem) ----------
+
+def lightner_deal(T, X):
+    """En deling til Lightner-situationen: Syd har 6+ i T og 2–3 i X, Nord har 5–6 i X og 2–3 i T, Øst har renonce i X, og Vest har 1–5 i X. Bygget kort for kort, ikke ved at kassere hele delinger."""
+    for _ in range(2000):
+        deck = {s: list(range(2, 15)) for s in SUITS}
+        for h in deck.values():
+            random.shuffle(h)
+        Sd = {s: [] for s in SUITS}
+        n_t = random.choice([6, 6, 7])
+        Sd[T] = [deck[T].pop() for _ in range(n_t)]
+        n_sx = random.choice([2, 3, 3])
+        Sd[X] = [deck[X].pop() for _ in range(n_sx)]
+        rest = [(s, r) for s in SUITS if s not in (T, X) for r in deck[s]]
+        random.shuffle(rest)
+        for s, r in rest[:13 - n_t - n_sx]:
+            Sd[s].append(r)
+            deck[s].remove(r)
+        if hp({**Sd}) < 15:
+            continue
+        Nd = {s: [] for s in SUITS}
+        n_x = random.choice([5, 5, 6])
+        n_t2 = random.choice([2, 3, 3])
+        if len(deck[X]) < n_x or len(deck[T]) < n_t2:
+            continue
+        Nd[X] = [deck[X].pop() for _ in range(n_x)]
+        Nd[T] = [deck[T].pop() for _ in range(n_t2)]
+        rest = [(s, r) for s in SUITS if s not in (T, X) for r in deck[s]]
+        random.shuffle(rest)
+        for s, r in rest[:13 - n_x - n_t2]:
+            Nd[s].append(r)
+            deck[s].remove(r)
+        if hp(Nd) < 12 or hp(Sd) + hp(Nd) < 28:
+            continue
+        pool = [(s, r) for s in SUITS if s != X for r in deck[s]]
+        if len(pool) < 13:
+            continue
+        random.shuffle(pool)
+        Ed = {s: [] for s in SUITS}
+        for s, r in pool[:13]:
+            Ed[s].append(r)
+            deck[s].remove(r)
+        Wd = {s: list(deck[s]) for s in SUITS}
+        if not 1 <= len(Wd[X]) <= 5 or sum(len(v) for v in Wd.values()) != 13:
+            continue
+        out = {'N': Nd, 'E': Ed, 'S': Sd, 'W': Wd}
+        for h in out.values():
+            for s in SUITS:
+                h[s].sort(reverse=True)
+        return out
+    return None
+
+
+def lightner_udspil(H0, mode):
+    """Vest skal spille ud mod 6 i en major, doblet af Øst (Lightner). Bordet (Nord) har meldt en sidefarve X, og Øst har renonce i X.
+    Forløbet er fast: Syd 1T, Nord 2X, Syd 3T, Nord 6T, Øst dobler, resten pas. Bordet vises ikke (udspillet er ikke spillet)."""
+    T = random.choice(['S', 'H'])
+    X = random.choice(['C', 'D', 'H'] if T == 'S' else ['C', 'D'])
+    H0 = lightner_deal(T, X)
+    if not H0:
+        return None
+    H = H0
+    S, N, E, W = H['S'], H['N'], H['E'], H['W']
+    kon = f"6{SUIT_SYM[T]}"
+    forloeb = f"Syd 1{SUIT_SYM[T]}, Nord 2{SUIT_SYM[X]}, Syd 3{SUIT_SYM[T]}, Nord {kon}, Øst dobler"
+    forloeb_en = f"South 1{SUIT_SYM[T]}, North 2{SUIT_SYM[X]}, South 3{SUIT_SYM[T]}, North {kon}, East doubles"
+    tekst = tx(f"Meldingerne: {forloeb}; alle andre passer. Kontrakten er {kon} doblet af Syd. Du er Vest og skal spille ud, og bordet er endnu ikke vist.",
+               f"The auction: {forloeb_en}; everyone else passes. The contract is {kon} doubled by South. You are West and on lead, and dummy is not yet shown.")
+    sp = Spil(H0)
+    if mode == 'giv':
+        why = tx(f"Makkers dobling af {kon} er en Lightner-dobling: den beder om et usædvanligt udspil og ikke om det, du ellers ville spille. "
+                 f"Bordet har meldt {navn(X)} som første sidefarve, så spil {navn(X)}: makker har oftest en renonce dér og kan stikke. "
+                 f"Alle kort i {navn(X)} er rigtige; kilderne siger ikke, hvilket kort du skal vælge.",
+                 f"Partner's double of {kon} is a Lightner double: it asks for an unusual lead and not for the lead you would otherwise make. "
+                 f"The dummy bid {name(X)} as its first side suit, so lead {name(X)}: partner usually has a void there and can ruff. "
+                 f"Every card in {name(X)} is correct; the sources do not say which card to choose.")
+        r = sp.rec('lightner_udspil', 'giv', kon, T, 'Vest', [], tekst, tx("Hvilket kort spiller du ud?", "Which card do you lead?"),
+                   cards_of(W), [code(X, c) for c in W[X]], why)
+    else:
+        valg = [tx("Bordets først meldte sidefarve", "The dummy's first-bid side suit"),
+                tx("Trumf", "A trump"),
+                tx("Din længste sidefarve", "Your longest side suit"),
+                tx("Dit sædvanlige udspil, fx top af en sekvens", "Your normal lead, such as the top of a sequence")]
+        why = tx(f"Makkers dobling af slem er en Lightner-dobling: den beder om et usædvanligt udspil, oftest den farve, bordet meldte først ({navn(X)} her, ikke trumf). "
+                 f"Makker har typisk en renonce i farven og vil stikke.",
+                 f"Partner's double of a slam is a Lightner double: it asks for an unusual lead, most often the suit the dummy bid first ({name(X)} here, not trumps). "
+                 f"Partner typically has a void in the suit and wants to ruff.")
+        r = sp.rec('lightner_udspil', 'laes', kon, T, 'Vest', [], tekst, tx(f"Makker har doblet {kon}. Hvad beder doblingen om?", f"Partner has doubled {kon}. What does the double ask for?"),
+                   valg, [valg[0]], why)
+    # Bordet er ikke vist ved udspillet; de skjulte hænder bruges kun af accepttesten (tools/tjek_lightner_dobling.py)
+    r['skjult'] = {"bordet": H0['N'], "oest": H0['E'], "syd": H0['S'], "farve": X}
+    r['bordet'] = None
+    return r
+
 # ---------- puljer ----------
 
 SITUATIONER = {
@@ -555,6 +650,12 @@ SITUATIONER = {
                         "regel": tx("Første afkast mod sans: kast i den farve, du ikke er interesseret i.",
                                     "First discard against notrump: discard in the suit you are not interested in.")},
     },
+    "lightner-dobling": {
+        "lightner_udspil": {"titel": tx("Lightner-dobling af slem", "Lightner double of a slam"),
+                            "regel": tx("Makkers dobling af frivilligt slem er Lightner: et usædvanligt udspil, oftest bordets først meldte sidefarve (ikke trumf).",
+                                        "Partner's double of a voluntarily bid slam is Lightner: an unusual lead, most often the dummy's first-bid side suit (not trumps)."),
+                            "giv": tx("Spil ud", "Lead"), "laes": tx("Læs doblingen", "Read the double")},
+    },
     "lavinthal": {
         "ruff_retur": {"titel": tx("Trumfning og retur", "Ruff and return"),
                        "regel": tx("Kortet, du spiller til makkers trumfning, viser returfarven: højt = den højeste af de to sidefarver, lavt = den laveste.",
@@ -570,7 +671,7 @@ SITUATIONER = {
     },
 }
 GEN = {"es_kald": es_kald, "k_antal": k_antal, "ny_farve_antal": ny_farve_antal, "afkast_farve": afkast_farve,
-       "afkast_sans": afkast_sans, "ruff_retur": ruff_retur, "doed_udspil": doed_udspil, "lav_afkast": lav_afkast}
+       "afkast_sans": afkast_sans, "ruff_retur": ruff_retur, "doed_udspil": doed_udspil, "lav_afkast": lav_afkast, "lightner_udspil": lightner_udspil}
 PER = 12   # hænder pr. situation og øvelsestype – plus puljens andel af core.EKSTRA
 
 def exporter(pool):

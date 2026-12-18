@@ -1,0 +1,223 @@
+{
+ "skabelon": "konvention/2",
+ "type": "modspil",
+ "id": "lightner-dobling",
+ "navn": "Lightner-dobling",
+ "undertitel": "Makkers dobling af slem beder om et usædvanligt udspil: oftest den farve, bordet meldte først",
+ "kilde": "Wikipedia (Lightner double), kwbridge.com (Relearning bridge 68) og International standard, jf. Makker 2-aftalen; kildetjek 18. december 2026 · træneren pools/lightner-dobling.json",
+ "kategori": "modspil",
+ "noegle": "udspil",
+ "formaal": "At lade makker, der kender slemmen bedre end modparten tror, styre udspillet til en farve, hvor makker kan stikke.",
+ "forveksles": [
+  "Strafdobling af en ofring eller en kontrakt, modparten er skubbet op i",
+  "Utspilsdirigerende dobling i øvrigt (fx dobling af 3NT)",
+  "Støttedobling og responsiv dobling"
+ ],
+ "situation": {
+  "tekst": "Modparten har frivilligt meldt et slem, og din makker dobler. Du skal spille ud.",
+  "gaelderFor": "Udspil mod dobling af slem i en farve; kun tre trin: ordinært, ikke trumf, bordets først meldte sidefarve"
+ },
+ "kortfortalt": "Dobler makker et slem, som modparten har meldt frivilligt, beder doblingen om et usædvanligt udspil: oftest den farve, bordet meldte først, ikke trumf. Makker har typisk en renonce dér.",
+ "meldinger": [
+  {
+   "gruppe": "Doblingen af et slem"
+  },
+  {
+   "kort": "Dobling af frivilligt slem",
+   "noegle": "udspil",
+   "viser": "Beder om et usædvanligt udspil, ikke det naturlige og ikke trumf"
+  },
+  {
+   "kort": "Bordets først meldte sidefarve",
+   "noegle": "udspil",
+   "viser": "Det mest almindelige udspil: første farve, modparten har meldt, ikke trumf"
+  },
+  {
+   "kort": "Renonce",
+   "noegle": "gra",
+   "viser": "Doblerens typiske hånd: en renonce i en sidefarve, eller sommetider E-D eller K-D i den farve, bordet meldte"
+  },
+  {
+   "gruppe": "Når bordet ikke har meldt en sidefarve"
+  },
+  {
+   "kort": "Dobling uden en bordfarve",
+   "noegle": "gra",
+   "viser": "Find doblerens renonce; spil din længste farve (kwbridge; ikke med i træneren)"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Dobling af sans",
+   "meldinger": [
+    {
+     "kort": "Dobling af sansslem eller 3NT",
+     "noegle": "gra",
+     "viser": "Find min farve, medmindre andet er aftalt; en dobling af 3NT kaldes sommetider Lightner-dobling af udgang og beder om bordets først meldte farve (kwbridge)"
+    }
+   ],
+   "note": "Kun en kort omtale: træneren træner ikke dobling af sans."
+  }
+ ],
+ "indmelding": [
+  {
+   "situation": "Modparten ofrer eller er skubbet op i slemmen",
+   "noegle": "gra",
+   "regel": "Doblingen er en almindelig strafdobling, og du spiller ud som normalt (Wikipedia, kwbridge)."
+  },
+  {
+   "situation": "Dobling i konkurrence af et lavere bud",
+   "noegle": "gra",
+   "regel": "Doblingen er straf eller oplysning efter aftale og ikke Lightner."
+  }
+ ],
+ "eksempler": [
+  {
+   "kontrakt": "6♠",
+   "trumf": "S",
+   "du": "Vest",
+   "haand": {
+    "S": [
+     9,
+     3
+    ],
+    "H": [
+     11,
+     7,
+     6,
+     2
+    ],
+    "D": [
+     6,
+     2
+    ],
+    "C": [
+     12,
+     10,
+     9,
+     6,
+     2
+    ]
+   },
+   "stik": [],
+   "tekst": "Meldingerne: Syd 1♠, Nord 2♣, Syd 3♠, Nord 6♠, Øst dobler; alle andre passer. Kontrakten er 6♠ doblet af Syd. Du er Vest og skal spille ud, og bordet er endnu ikke vist.",
+   "svar": "C2",
+   "forklaring": "Makkers dobling af 6♠ er en Lightner-dobling: den beder om et usædvanligt udspil og ikke om det, du ellers ville spille. Bordet har meldt klør som første sidefarve, så spil klør: makker har oftest en renonce dér og kan stikke. Alle kort i klør er rigtige; kilderne siger ikke, hvilket kort du skal vælge."
+  },
+  {
+   "kontrakt": "6♠",
+   "trumf": "S",
+   "du": "Vest",
+   "haand": {
+    "S": [
+     10
+    ],
+    "H": [
+     11,
+     8,
+     7
+    ],
+    "D": [
+     12,
+     10,
+     8,
+     4
+    ],
+    "C": [
+     10,
+     9,
+     5,
+     4,
+     2
+    ]
+   },
+   "stik": [],
+   "tekst": "Meldingerne: Syd 1♠, Nord 2♦, Syd 3♠, Nord 6♠, Øst dobler; alle andre passer. Kontrakten er 6♠ doblet af Syd. Du er Vest og skal spille ud, og bordet er endnu ikke vist.",
+   "svar": "D4",
+   "forklaring": "Makkers dobling af 6♠ er en Lightner-dobling: den beder om et usædvanligt udspil og ikke om det, du ellers ville spille. Bordet har meldt ruder som første sidefarve, så spil ruder: makker har oftest en renonce dér og kan stikke. Alle kort i ruder er rigtige; kilderne siger ikke, hvilket kort du skal vælge."
+  },
+  {
+   "kontrakt": "6♥",
+   "trumf": "H",
+   "du": "Vest",
+   "haand": {
+    "S": [
+     6,
+     3
+    ],
+    "H": [
+     7
+    ],
+    "D": [
+     14,
+     9,
+     8,
+     6,
+     4
+    ],
+    "C": [
+     12,
+     7,
+     6,
+     4,
+     2
+    ]
+   },
+   "stik": [],
+   "tekst": "Meldingerne: Syd 1♥, Nord 2♦, Syd 3♥, Nord 6♥, Øst dobler; alle andre passer. Kontrakten er 6♥ doblet af Syd. Du er Vest og skal spille ud, og bordet er endnu ikke vist.",
+   "svar": "D4",
+   "forklaring": "Makkers dobling af 6♥ er en Lightner-dobling: den beder om et usædvanligt udspil og ikke om det, du ellers ville spille. Bordet har meldt ruder som første sidefarve, så spil ruder: makker har oftest en renonce dér og kan stikke. Alle kort i ruder er rigtige; kilderne siger ikke, hvilket kort du skal vælge."
+  },
+  {
+   "kontrakt": "6♠",
+   "trumf": "S",
+   "du": "Vest",
+   "haand": {
+    "S": [
+     10,
+     5
+    ],
+    "H": [
+     12,
+     7,
+     6,
+     5,
+     2
+    ],
+    "D": [
+     12,
+     11,
+     9,
+     8
+    ],
+    "C": [
+     8,
+     7
+    ]
+   },
+   "stik": [],
+   "tekst": "Meldingerne: Syd 1♠, Nord 2♥, Syd 3♠, Nord 6♠, Øst dobler; alle andre passer. Kontrakten er 6♠ doblet af Syd. Du er Vest og skal spille ud, og bordet er endnu ikke vist.",
+   "svar": "H2",
+   "forklaring": "Makkers dobling af 6♠ er en Lightner-dobling: den beder om et usædvanligt udspil og ikke om det, du ellers ville spille. Bordet har meldt hjerter som første sidefarve, så spil hjerter: makker har oftest en renonce dér og kan stikke. Alle kort i hjerter er rigtige; kilderne siger ikke, hvilket kort du skal vælge."
+  }
+ ],
+ "faldgruber": [
+  "Doblingen er kun Lightner, når modparten har meldt slemmen frivilligt. Ofrer de, eller er de skubbet op, er den straf.",
+  "Spil ikke trumf og ikke dit sædvanlige udspil af vane: doblingen beder om det usædvanlige.",
+  "Har bordet ikke meldt en sidefarve, er der ingen bordfarve at pege på; så skal du finde doblerens renonce (kwbridge)."
+ ],
+ "aabne": [
+  "Hvilket kort i farven du spiller: kilderne siger det ikke, og træneren accepterer alle kort i farven.",
+  "Dobling af 3NT eller sansslem: omtalt, men ikke trænet; varianter som Fisher-dobling og spar-dobling findes (kwbridge).",
+  "Træneren bruger ét forløb: Syd 1♠/1♥, Nord 2X, Syd 3♠/3♥, Nord 6♠/6♥, Øst dobler. Forløbet er træningens valg, ikke kildernes, og bordet vises ikke."
+ ],
+ "relaterede": [
+  "Markeringer",
+  "Lavinthal",
+  "Udspil"
+ ],
+ "traener": {
+  "url": "markering.html?k=lightner-dobling",
+  "pool": "pools/lightner-dobling.json"
+ }
+}
