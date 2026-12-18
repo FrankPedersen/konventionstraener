@@ -52,3 +52,4 @@ Konventionstrænerens specer. De ligger på GitHub, men ikke på www.kontraktbri
 - [SPEC-bergen-traener.md](SPEC-bergen-traener.md) – træneren Bergen-hævninger (3♣/3♦, oprindelig version), bygget af regelfilen `dealer/regler/bergen.yaml`; 8 situationer, pulje med 282 hænder, kort `bergen`.
 - [SPEC-kokish-traener.md](SPEC-kokish-traener.md) – træneren Kokish-relæ (2♥ efter 2♣ – 2♦), bygget af regelfilen `dealer/regler/kokish.yaml`; 3 situationer, pulje med 156 hænder, kort `kokish`.
 - [SPEC-feature-ask-traener.md](SPEC-feature-ask-traener.md) – træneren 2NT-feature-spørgsmål efter svag 2, bygget af regelfilen `dealer/regler/feature-ask.yaml`; 6 situationer, pulje med 289 hænder, kort `feature-ask`.
+- [SPEC-serious-3nt-traener.md](SPEC-serious-3nt-traener.md) – træneren Serious 3NT efter 1♠ – 2♣ – 2♠ – 3♠, bygget af regelfilen `dealer/regler/serious-3nt.yaml`; 2 situationer, pulje med 163 hænder, kort `serious-3nt`.
