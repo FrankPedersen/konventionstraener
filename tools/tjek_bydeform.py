@@ -43,6 +43,7 @@ UNDTAGELSER = [
     'Øv konventioner og meldesekvenser',
     'Slå en konvention op',
     'Åbn menuen',
+    'Åbn træneren →',
     'Luk menuen',
     'Se resultat →',
     'Gå til',

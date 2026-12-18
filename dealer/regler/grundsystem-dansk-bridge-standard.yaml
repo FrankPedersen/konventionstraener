@@ -1,0 +1,101 @@
+Grundsystem Dansk Bridge Standard (5-korts major)
+beskrivelse: Dansk Bridge Standard (DBS): svarers melding over makkers 1♥ eller 1♠. 6–9 hp: hævning til 2M, ny farve på 1-trinnet eller 1NT; 10–12 hp: ny farve på 2-trinnet eller 2NT; 12+ hp: hævning med spring. Torben Erlandsson, Dansk Bridge Standard (revideret 5. august 2009).
+
+# Regelfilen er bygget efter kritisk gennemgang og kildetjek (se docs/specs/SPEC-grundsystem-dansk-bridge-standard.md).
+# Kilden er ét dokument, og det har uenige grænser, så grænserne 10–12 og 12+ overlapper ved 12 hp; 12 hp med 4+ trumf er hævning med spring, 12 hp med en 5-farve ellers ny farve.
+# Uden for er hænder, som kilden ikke beskriver: 13+ hp uden 4+ trumf, 10+ hp med præcis 3 trumf, 10–11 hp med 4 trumf og uden 5-farve, 16+ hp.
+
+situationer:
+
+  # ---------------- 1♥: svarers melding ----------------
+  - id: svarer_1hj
+    forloeb: "1♥ - Pas - ?"
+    trumf: hjerter
+    uden_for:
+      - "hp >= 16"
+      - "hp >= 10 og trumf == 3"
+      - "hp <= 9 og trumf >= 5"
+      - "hp >= 13 og trumf <= 3"
+      - "hp >= 10 og hp <= 11 og trumf >= 4 og ruder <= 4 og kloer <= 4"
+      - "hp <= 9 og trumf == 3 og spar >= 4"
+      - "hp >= 10 og ruder >= 5 og kloer >= 5 og ikke (ruder længere end kloer) og ikke (kloer længere end ruder)"
+    regler:
+      - melding: "Pas"
+        betingelse: "hp <= 5"
+        viser: "For få point til at svare"
+        viser_en: "Too few points to respond"
+      - melding: "2♥"
+        betingelse: "hp >= 6 og hp <= 9 og trumf >= 3"
+        viser: "Simpel hævning: 6–9 hp og 3+ hjerter"
+        viser_en: "Simple raise: 6–9 HCP and 3+ hearts"
+      - melding: "3♥"
+        betingelse: "hp >= 12 og hp <= 15 og trumf >= 4"
+        viser: "Hævning med spring: 12+ hp og 4+ hjerter"
+        viser_en: "Jump raise: 12+ HCP and 4+ hearts"
+      - melding: "1♠"
+        betingelse: "hp >= 6 og spar >= 4 og ikke (hp <= 9 og trumf >= 3) og ikke (hp >= 12 og trumf >= 4)"
+        viser: "Ny farve på 1-trinnet: 4+ spar og 6+ hp"
+        viser_en: "New suit at the one level: 4+ spades and 6+ HCP"
+      - melding: "2♦"
+        betingelse: "hp >= 10 og hp <= 12 og ikke (hp == 12 og trumf >= 4) og ruder >= 5 og ruder længere end kloer og spar <= 3"
+        viser: "Ny farve på 2-trinnet: 10+ hp og 5+ ruder"
+        viser_en: "New suit at the two level: 10+ HCP and 5+ diamonds"
+      - melding: "2♣"
+        betingelse: "hp >= 10 og hp <= 12 og ikke (hp == 12 og trumf >= 4) og kloer >= 5 og kloer længere end ruder og spar <= 3"
+        viser: "Ny farve på 2-trinnet: 10+ hp og 5+ klør"
+        viser_en: "New suit at the two level: 10+ HCP and 5+ clubs"
+      - melding: "1NT"
+        betingelse: "hp >= 6 og hp <= 9 og trumf <= 2 og spar <= 3"
+        viser: "6–9 hp uden støtte og uden en farve på 1-trinnet; ikke krav"
+        viser_en: "6–9 HCP without support and without a suit at the one level; not forcing"
+      - melding: "2NT"
+        betingelse: "hp >= 10 og hp <= 12 og trumf <= 2 og spar <= 3 og ruder <= 4 og kloer <= 4"
+        viser: "10–12 hp uden støtte og uden en farve på 5 kort; inviterer til udgang"
+        viser_en: "10–12 HCP without support and no five-card suit; invites game"
+
+  # ---------------- 1♠: svarers melding ----------------
+  - id: svarer_1sp
+    forloeb: "1♠ - Pas - ?"
+    trumf: spar
+    uden_for:
+      - "hp >= 16"
+      - "hp >= 10 og trumf == 3"
+      - "hp <= 9 og trumf >= 5"
+      - "hp >= 13 og trumf <= 3"
+      - "hp >= 10 og hp <= 11 og trumf >= 4 og hjerter <= 4 og ruder <= 4 og kloer <= 4"
+      - "hp >= 10 og hjerter >= 5 og ruder >= 5 og ikke (hjerter længere end ruder) og ikke (ruder længere end hjerter)"
+      - "hp >= 10 og hjerter >= 5 og kloer >= 5 og ikke (hjerter længere end kloer) og ikke (kloer længere end hjerter)"
+      - "hp >= 10 og ruder >= 5 og kloer >= 5 og ikke (ruder længere end kloer) og ikke (kloer længere end ruder)"
+    regler:
+      - melding: "Pas"
+        betingelse: "hp <= 5"
+        viser: "For få point til at svare"
+        viser_en: "Too few points to respond"
+      - melding: "2♠"
+        betingelse: "hp >= 6 og hp <= 9 og trumf >= 3"
+        viser: "Simpel hævning: 6–9 hp og 3+ spar"
+        viser_en: "Simple raise: 6–9 HCP and 3+ spades"
+      - melding: "3♠"
+        betingelse: "hp >= 12 og hp <= 15 og trumf >= 4"
+        viser: "Hævning med spring: 12+ hp og 4+ spar"
+        viser_en: "Jump raise: 12+ HCP and 4+ spades"
+      - melding: "2♥"
+        betingelse: "hp >= 10 og hp <= 12 og ikke (hp == 12 og trumf >= 4) og hjerter >= 5 og hjerter længere end ruder og hjerter længere end kloer"
+        viser: "Ny farve på 2-trinnet: 10+ hp og 5+ hjerter"
+        viser_en: "New suit at the two level: 10+ HCP and 5+ hearts"
+      - melding: "2♦"
+        betingelse: "hp >= 10 og hp <= 12 og ikke (hp == 12 og trumf >= 4) og ruder >= 5 og ruder længere end hjerter og ruder længere end kloer"
+        viser: "Ny farve på 2-trinnet: 10+ hp og 5+ ruder"
+        viser_en: "New suit at the two level: 10+ HCP and 5+ diamonds"
+      - melding: "2♣"
+        betingelse: "hp >= 10 og hp <= 12 og ikke (hp == 12 og trumf >= 4) og kloer >= 5 og kloer længere end hjerter og kloer længere end ruder"
+        viser: "Ny farve på 2-trinnet: 10+ hp og 5+ klør"
+        viser_en: "New suit at the two level: 10+ HCP and 5+ clubs"
+      - melding: "1NT"
+        betingelse: "hp >= 6 og hp <= 9 og trumf <= 2"
+        viser: "6–9 hp uden støtte og uden en farve på 1-trinnet; ikke krav"
+        viser_en: "6–9 HCP without support and without a suit at the one level; not forcing"
+      - melding: "2NT"
+        betingelse: "hp >= 10 og hp <= 12 og trumf <= 2 og hjerter <= 4 og ruder <= 4 og kloer <= 4"
+        viser: "10–12 hp uden støtte og uden en farve på 5 kort; inviterer til udgang"
+        viser_en: "10–12 HCP without support and no five-card suit; invites game"
