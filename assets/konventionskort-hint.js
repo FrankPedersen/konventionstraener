@@ -257,11 +257,12 @@ function trainerUrl(k){
 }
 const GRUPPER = ['Åbninger','Svar og genmeldinger','Forsvar og indmeldinger','Doblinger','Slem','Udspil og modspil'];
 function gruppe(k){
+  if (/dobling/i.test(k.navn)) return GRUPPER[3];
   if (k.kategori === 'aabning') return GRUPPER[0];
   if (k.kategori === 'svar' || k.kategori === 'genmelding') return GRUPPER[1];
   if (k.kategori === 'slem') return GRUPPER[4];
   if (k.kategori === 'modspil') return GRUPPER[5];
-  return /dobling/i.test(k.navn) ? GRUPPER[3] : GRUPPER[2];
+  return GRUPPER[2];
 }
 
   var CSS = `
