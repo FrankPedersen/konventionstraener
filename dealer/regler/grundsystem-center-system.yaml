@@ -5,6 +5,8 @@ beskrivelse: Center-systemet (Sven Gerlith): åbningsvalget som 1. hånd (1 i fa
 # Valg af farve ved åbning og ny farve: den længste farve, den højeste 5-farve eller den laveste 4-farve (dokumentets egen regel).
 # Uden for: svage åbninger med 6-farve eller 5-5 (spærremeldinger), 16+ hp som svarer (spring i ny farve), 6–9 hp med en kort trumffarve uden honnør ("god 3-farve") og de hænder, hvor dokumentet ikke afgør valget mellem støtte og en 4-farve i spar.
 
+# 3M-hævningen (10–12 hp) er en ren invit: hænder med en 5-farve ved siden af eller en renonce er uden for og med 6+ trumf er uden for (hænderne melder direkte udgang; Franks finpudsning 18. december 2026).
+
 situationer:
 
   - id: aabning
@@ -49,6 +51,7 @@ situationer:
     forloeb: "1♥ - Pas - ?"
     trumf: hjerter
     uden_for:
+      - "hp >= 10 og hp <= 12 og trumf >= 4 og (trumf >= 6 eller spar >= 5 eller ruder >= 5 eller kloer >= 5 eller spar == 0 eller ruder == 0 eller kloer == 0)"
       - "hp >= 16"
       - "hp <= 9 og trumf == 3 og toppe(hjerter) == 0"
       - "hp <= 9 og trumf >= 3 og spar >= 4"
@@ -91,6 +94,7 @@ situationer:
     forloeb: "1♠ - Pas - ?"
     trumf: spar
     uden_for:
+      - "hp >= 10 og hp <= 12 og trumf >= 4 og (trumf >= 6 eller hjerter >= 5 eller ruder >= 5 eller kloer >= 5 eller hjerter == 0 eller ruder == 0 eller kloer == 0)"
       - "hp >= 16"
       - "hp <= 9 og trumf == 3 og toppe(spar) == 0"
     regler:

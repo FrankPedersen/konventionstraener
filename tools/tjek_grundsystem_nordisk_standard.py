@@ -134,7 +134,7 @@ for sid in K.raekkefoelge:
         elif melding == '2' + sym:
             skal(6 <= hp <= 9 and n >= 3, f'{sid}: {melding} med {hp} hp og {n} trumf')
         elif melding == '3' + sym:
-            skal(10 <= hp <= 12 and n >= 4, f'{sid}: {melding} med {hp} hp og {n} trumf')
+            skal(10 <= hp <= 12 and n >= 4 and n <= 5 and all(1 <= len(v) <= 4 for s, v in hand.items() if s != trumf), f'{sid}: {melding} med {hp} hp og {n} trumf (en ren invit har 4–5 trumf, ingen renonce og ingen 5-farve ved siden af)')
         elif melding == '1NT':
             skal(6 <= hp <= 9 and n <= 2, f'{sid}: 1NT med {hp} hp og {n} trumf')
         elif melding == '1♠':

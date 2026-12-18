@@ -463,8 +463,9 @@ function trainerUrl(k){
   if (String(k.id).startsWith('ms-')) return '../modspilsaftaler.html?k=' + encodeURIComponent(k.id);
   return k.traener?.url ? '../' + k.traener.url : '';
 }
-const GRUPPER = ['Åbninger','Svar og genmeldinger','Forsvar og indmeldinger','Doblinger','Slem','Udspil og modspil'];
+const GRUPPER = ['Åbninger','Svar og genmeldinger','Forsvar og indmeldinger','Doblinger','Slem','Udspil og modspil','Grundsystemer'];
 function gruppe(k){
+  if (String(k.id).startsWith('grundsystem-')) return GRUPPER[6];
   if (/dobling/i.test(k.navn)) return GRUPPER[3];
   if (k.kategori === 'aabning') return GRUPPER[0];
   if (k.kategori === 'svar' || k.kategori === 'genmelding') return GRUPPER[1];

@@ -4,6 +4,8 @@ beskrivelse: Nordisk Standard (NBU): svarers melding over makkers 1♥ eller 1�
 # Regelfilen er bygget efter kritisk gennemgang og kildetjek (se docs/specs/SPEC-grundsystem-nordisk-standard.md).
 # De to kilder er uenige om 2-trinnets grænse (10+ / 11+), 1NT (6–9 / 6–10), 13+ hp med støtte (Stenberg 2NT / 4M) og 2NT (11–12 jævn / ikke nævnt); uenige og uklare hænder står i uden_for.
 
+# 3M-hævningen (10–12 hp) er en ren invit: hænder med en 5-farve ved siden af eller en renonce er uden for og med 6+ trumf er uden for (hænderne melder direkte udgang; Franks finpudsning 18. december 2026).
+
 situationer:
 
   # ---------------- 1♥: svarers melding ----------------
@@ -11,6 +13,7 @@ situationer:
     forloeb: "1♥ - Pas - ?"
     trumf: hjerter
     uden_for:
+      - "hp >= 10 og hp <= 12 og trumf >= 4 og (trumf >= 6 eller spar >= 5 eller ruder >= 5 eller kloer >= 5 eller spar == 0 eller ruder == 0 eller kloer == 0)"
       - "hp >= 16"
       - "hp >= 13 og trumf >= 4"
       - "hp >= 10 og trumf == 3"
@@ -54,6 +57,7 @@ situationer:
     forloeb: "1♠ - Pas - ?"
     trumf: spar
     uden_for:
+      - "hp >= 10 og hp <= 12 og trumf >= 4 og (trumf >= 6 eller hjerter >= 5 eller ruder >= 5 eller kloer >= 5 eller hjerter == 0 eller ruder == 0 eller kloer == 0)"
       - "hp >= 16"
       - "hp >= 13 og trumf >= 4"
       - "hp >= 10 og trumf == 3"
