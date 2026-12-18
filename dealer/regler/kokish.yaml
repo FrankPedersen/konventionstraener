@@ -1,0 +1,76 @@
+Kokish-relæ (2♥ efter 2♣ – 2♦)
+beskrivelse: Efter 2♣ – 2♦ er åbners 2♥ kunstigt: svarer melder 2♠ (relæ). Derefter viser åbner 2NT med en jævn hånd på 25+ hp, eller hjerter med 3♥ (6+ kort) eller en ny farve (5+ hjerter og 4+ i den nye farve). 2NT direkte viser en jævn hånd på 22–24 hp. Kokish-relæet er Eric Kokishs.
+
+# Regelfilen er bygget efter kritisk gennemgang og kildetjek (se docs/specs/SPEC-kokish-traener.md):
+#  - Kokish: efter 2♣ – 2♦ (venteklap/negativ) er åbners 2♥ et relæ (Larry Cohen, bridgebum.com, pfdubois.github.io). Svarer melder 2♠. Åbner viser derefter 2NT (jævn, 25+; Larry Cohen 24/25+, bridgebum 25+, kan lempes til 24+), 3♥ (6+ hjerter), eller en ny farve (5+ hjerter og 4+ i farven, krav).
+#  - 2NT direkte: 22–24 hp (bridgebum; Larry Cohen 22–23/24). Det er også Franks tal i 2♣-kortet ("2♣ stærkåbning og 2♦ waiting": 22–24).
+#  - Styrken af åbners hjertehånd er ikke angivet i kilderne. Træneren tager hænder med mindst 22 hp (2♣-åbning) og lader hænder under 22 hp og over 27 hp ligge uden for.
+#  - Uden for: ujævne hænder uden 5+ hjerter (de melder deres egen farve naturligt), hjerter 6+ med 4+ i en anden farve (3♥ eller den nye farve; kilderne siger ikke hvilken), og to sidefarver med 4+ (med 5 hjerter).
+#  - Svarer melder altid 2♠ efter 2♥; han har ikke et positivt svar (højst 7 hp), for ellers havde han meldt en farve eller 2NT i stedet for 2♦.
+#  - Meldeforløbet er uforstyrret. `rolle` følger hånden: Svarer/Åbner.
+
+situationer:
+
+  # Åbners rebud efter 2♣ – 2♦
+  - id: aabner_efter_2ru
+    forloeb: "2♣ - Pas - 2♦ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 22"
+    uden_for:
+      - "hp >= 28"
+      - "ikke jævn og hjerter <= 4"
+    regler:
+      - melding: "2NT"
+        betingelse: "jævn og hp <= 24"
+        viser: "Jævn hånd med 22–24 hp. Ingen relæ er nødvendigt"
+        viser_en: "Balanced hand with 22–24 HCP. No relay is needed"
+      - melding: "2♥"
+        betingelse: "jævn og hp >= 25"
+        viser: "Kokish-relæ (alerteres): 25+ hp og jævn. Svarer melder 2♠; åbner melder derefter 2NT (krav)"
+        viser_en: "Kokish relay (alerted): 25+ HCP and balanced. Responder bids 2♠; opener then bids 2NT (forcing)"
+      - melding: "2♥"
+        betingelse: "ikke jævn og hjerter >= 5"
+        viser: "Kokish-relæ (alerteres): ujævn hånd med 5+ hjerter. Svarer melder 2♠; åbner viser derefter hjerterne eller en ny farve (krav)"
+        viser_en: "Kokish relay (alerted): unbalanced hand with five or more hearts. Responder bids 2♠; opener then shows the hearts or a new suit (forcing)"
+
+  # Svarers 2♠ efter 2♥
+  - id: svarer_relae
+    forloeb: "2♣ - Pas - 2♦ - Pas - 2♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp <= 7"
+    regler:
+      - melding: "2♠"
+        betingelse: "hp >= 0"
+        viser: "Relæ (alerteres): svarer melder altid 2♠ og siger intet om spar. Åbner viser derefter sin hånd"
+        viser_en: "Relay (alerted): responder always bids 2♠ and says nothing about spades. Opener then shows the hand"
+
+  # Åbners rebud efter 2♣ – 2♦ – 2♥ – 2♠
+  - id: aabner_efter_relae
+    forloeb: "2♣ - Pas - 2♦ - Pas - 2♥ - Pas - 2♠ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 22 og ((jævn og hp >= 25) eller (ikke jævn og hjerter >= 5))"
+    uden_for:
+      - "hp >= 28"
+      - "hjerter >= 6 og (spar >= 4 eller ruder >= 4 eller kloer >= 4)"
+      - "(spar >= 4 og ruder >= 4) eller (spar >= 4 og kloer >= 4) eller (ruder >= 4 og kloer >= 4)"
+    regler:
+      - melding: "2NT"
+        betingelse: "jævn og hp >= 25"
+        viser: "Jævn hånd med 25+ hp (krav): svarer må melde, også uden point. Systemet er på (Stayman og overføringer)"
+        viser_en: "Balanced hand with 25+ HCP (forcing): responder must bid, even with no points. The system is on (Stayman and transfers)"
+      - melding: "3♥"
+        betingelse: "hjerter >= 6"
+        viser: "6+ hjerter (krav til udgang). Ingen ny farve at vise"
+        viser_en: "Six or more hearts (game forcing). No new suit to show"
+      - melding: "3♣"
+        betingelse: "hjerter == 5 og kloer >= 4"
+        viser: "5+ hjerter og 4+ klør (krav): meldingen ophæver relæets budskab"
+        viser_en: "Five or more hearts and four or more clubs (forcing): the bid cancels the message of the relay"
+      - melding: "3♦"
+        betingelse: "hjerter == 5 og ruder >= 4"
+        viser: "5+ hjerter og 4+ ruder (krav): meldingen ophæver relæets budskab"
+        viser_en: "Five or more hearts and four or more diamonds (forcing): the bid cancels the message of the relay"
+      - melding: "3♠"
+        betingelse: "hjerter == 5 og spar >= 4"
+        viser: "5+ hjerter og 4+ spar (krav): meldingen ophæver relæets budskab"
+        viser_en: "Five or more hearts and four or more spades (forcing): the bid cancels the message of the relay"
