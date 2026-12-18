@@ -1,0 +1,477 @@
+{
+ "skabelon": "konvention/2",
+ "type": "melding",
+ "id": "grundsystem-praecisionskloer",
+ "navn": "Grundsystem: Præcisionsklør (åbningsvalg)",
+ "undertitel": "1♣ er kunstig og stærk (16+ hp), 1NT er jævn 13–15, 1♥/1♠ viser 5+ kort med 11–15 hp, og 2♣ og 2♦ er kunstige åbninger med 11–15 hp",
+ "kilde": "Wikipedia (Precision Club), læst 18. december 2026. C.C. Wei (Precision System of Contract Bridge Bidding), Truscott/Garozzo og BridgeHands er ikke læst og er ikke kilde endnu",
+ "kategori": "aabning",
+ "noegle": "bla",
+ "alert": "1♣, 2♣ og 2♦ alerteres (kunstige)",
+ "formaal": "At vælge åbningsmelding i Præcisionsklør: alle hænder med 16+ hp samles i den kunstige 1♣, så alle andre åbninger er begrænset til 15 hp.",
+ "forveksles": [
+  "Polsk klør (1♣ er også flertydig med svag jævn og naturlig klør, og 1NT er 15–17)",
+  "Standard 5-korts major (1♣ er naturlig, 1NT er 15–17 og en jævn hånd med 16+ hp åbner ikke 1♣ som her)",
+  "Hos Makker 1 og Makker 2 er åbningerne en anden aftale"
+ ],
+ "kortfortalt": "Med 16+ hp åbner man 1♣ uanset fordeling, undtagen jævn 22–24 hp, som er 2NT. Med 11–15 hp og jævn 13–15 hp åbner man 1NT, også med en 5-korts major. Ellers åbner man 1♠ eller 1♥ med 5+ kort, 2♣ med 6+ klør (eller 5 klør og en 4-korts major med 2+ ruder), 2♦ med 0–1 ruder i fordelingerne 4-4-1-4, 4-4-0-5, 4-3-1-5 og 3-4-1-5, og ellers 1♦. Med 6–10 hp og en 6-korts major åbner man 2♥ eller 2♠ (svag to); under 11 hp ellers er der ingen åbning.",
+ "situation": {
+  "auction": [
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Du er første hånd. Du åbner meldingerne.",
+  "gaelderFor": "Åbningsvalget som 1. hånd i uforstyrret meldeforløb"
+ },
+ "meldinger": [
+  {
+   "gruppe": "Åbningsvalg"
+  },
+  {
+   "bud": "1♣",
+   "noegle": "bla",
+   "styrke": "16+ hp",
+   "viser": "Kunstig og stærk: enhver fordeling med 16+ hp (alerteres)"
+  },
+  {
+   "bud": "1♦",
+   "noegle": "gron",
+   "styrke": "11–15 hp",
+   "viser": "Opsamlingsåbning: 2+ ruder, ingen 5-korts major og ikke en af de andre åbninger"
+  },
+  {
+   "bud": "1♥ / 1♠",
+   "noegle": "gron",
+   "styrke": "11–15 hp",
+   "viser": "5+ hjerter eller 5+ spar"
+  },
+  {
+   "bud": "1NT",
+   "noegle": "brun",
+   "styrke": "13–15 hp",
+   "viser": "Jævn hånd (kan have en 5-korts major)"
+  },
+  {
+   "bud": "2♣",
+   "noegle": "bla",
+   "styrke": "11–15 hp",
+   "viser": "6+ klør, eller 5 klør og en 4-korts major med 2+ ruder (alerteres)"
+  },
+  {
+   "bud": "2♦",
+   "noegle": "bla",
+   "styrke": "11–15 hp",
+   "viser": "0–1 ruder i fordelingerne 4-4-1-4, 4-4-0-5, 4-3-1-5 og 3-4-1-5 (alerteres)"
+  },
+  {
+   "bud": "2♥ / 2♠",
+   "noegle": "gul",
+   "styrke": "6–10 hp",
+   "viser": "Svag to med 6+ kort i majoren"
+  },
+  {
+   "bud": "2NT",
+   "noegle": "brun",
+   "styrke": "22–24 hp",
+   "viser": "Jævn hånd"
+  },
+  {
+   "bud": "Pas",
+   "noegle": "gra",
+   "styrke": "0–10 hp",
+   "viser": "Ingen åbning: højst 10 hp uden en 6-korts major"
+  }
+ ],
+ "fortsaettelser": [],
+ "indmelding": [
+  {
+   "situation": "Modparten melder ind efter åbningen",
+   "noegle": "gra",
+   "regel": "Træneren dækker kun åbningsvalget; svarene på 1♣ og åbners genmeldinger er ikke med."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     12,
+     4
+    ],
+    "H": [
+     14,
+     12,
+     9,
+     7,
+     5,
+     3,
+     2
+    ],
+    "D": [
+     14
+    ],
+    "C": [
+     11,
+     4
+    ]
+   },
+   "svar": "1♣",
+   "forklaring": "17 hp og fordelingen 3-7-1-2: 1♣. Meldingen viser: Kunstig og stærk: 16+ hp, enhver fordeling (alerteres)."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     12,
+     11
+    ],
+    "H": [
+     13,
+     12,
+     11,
+     7
+    ],
+    "D": [
+     14,
+     11,
+     8
+    ],
+    "C": [
+     14,
+     8,
+     7
+    ]
+   },
+   "svar": "2NT",
+   "forklaring": "22 hp og fordelingen 3-4-3-3: 2NT. Meldingen viser: Jævn hånd med 22–24 hp."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     6,
+     4
+    ],
+    "H": [
+     13,
+     11,
+     9
+    ],
+    "D": [
+     14,
+     13,
+     10,
+     8,
+     2
+    ],
+    "C": [
+     13,
+     11,
+     9
+    ]
+   },
+   "svar": "1NT",
+   "forklaring": "15 hp og fordelingen 2-3-5-3: 1NT. Meldingen viser: Jævn hånd med 13–15 hp (kan have en 5-korts major)."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     11,
+     10,
+     8,
+     5,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     10,
+     5
+    ],
+    "D": [
+     13,
+     10
+    ],
+    "C": [
+     13
+    ]
+   },
+   "svar": "1♠",
+   "forklaring": "11 hp og fordelingen 8-2-2-1: 1♠. Meldingen viser: Naturlig spar: 5+ spar og 11–15 hp."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     10
+    ],
+    "H": [
+     12,
+     10,
+     9,
+     8,
+     7,
+     6,
+     4,
+     2
+    ],
+    "D": [
+     14,
+     11
+    ],
+    "C": [
+     12
+    ]
+   },
+   "svar": "1♥",
+   "forklaring": "13 hp og fordelingen 2-8-2-1: 1♥. Meldingen viser: Naturlig hjerter: 5+ hjerter og 11–15 hp."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     9,
+     6,
+     3
+    ],
+    "H": [
+     13,
+     11,
+     9,
+     5
+    ],
+    "D": [
+     4
+    ],
+    "C": [
+     13,
+     12,
+     7,
+     2
+    ]
+   },
+   "svar": "2♦",
+   "forklaring": "13 hp og fordelingen 4-4-1-4: 2♦. Meldingen viser: Kunstig, 11–15 hp: 0–1 ruder i fordelingen 4-4-1-4, 4-4-0-5, 4-3-1-5 eller 3-4-1-5 (alerteres)."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     5
+    ],
+    "H": [
+     12,
+     6
+    ],
+    "D": [
+     11,
+     10
+    ],
+    "C": [
+     14,
+     13,
+     11,
+     9,
+     7,
+     6,
+     3
+    ]
+   },
+   "svar": "2♣",
+   "forklaring": "15 hp og fordelingen 2-2-2-7: 2♣. Meldingen viser: 11–15 hp: 6+ klør, eller 5 klør og en 4-korts major med 2+ ruder (alerteres)."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12
+    ],
+    "H": [
+     11,
+     8,
+     7,
+     5
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     10,
+     8,
+     5,
+     4,
+     3
+    ],
+    "C": []
+   },
+   "svar": "1♦",
+   "forklaring": "12 hp og fordelingen 1-4-8-0: 1♦. Meldingen viser: Opsamlingsåbning: 11–15 hp, 2+ ruder, ingen 5-korts major og ikke en af de andre åbninger."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     12,
+     9,
+     8,
+     4,
+     3
+    ],
+    "H": [
+     7
+    ],
+    "D": [
+     8,
+     3
+    ],
+    "C": [
+     13,
+     10,
+     9,
+     6
+    ]
+   },
+   "svar": "2♠",
+   "forklaring": "9 hp og fordelingen 6-1-2-4: 2♠. Meldingen viser: Svag to: 6–10 hp og 6+ spar."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     11,
+     7,
+     4
+    ],
+    "H": [
+     13,
+     12,
+     10,
+     7,
+     6,
+     2
+    ],
+    "D": [
+     6,
+     4
+    ],
+    "C": [
+     7
+    ]
+   },
+   "svar": "2♥",
+   "forklaring": "10 hp og fordelingen 4-6-2-1: 2♥. Meldingen viser: Svag to: 6–10 hp og 6+ hjerter."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     7,
+     6,
+     4,
+     2
+    ],
+    "H": [
+     13,
+     8,
+     4
+    ],
+    "D": [
+     3
+    ],
+    "C": [
+     14,
+     9,
+     5,
+     4,
+     3
+    ]
+   },
+   "svar": "Pas",
+   "forklaring": "7 hp og fordelingen 4-3-1-5: Pas. Meldingen viser: Ingen åbning: højst 10 hp uden en 6-korts major."
+  }
+ ],
+ "faldgruber": [
+  "En jævn hånd med 16–21 hp åbner 1♣, ikke 1NT eller 2NT; 2NT er kun jævn 22–24.",
+  "4-3-1-5 og 3-4-1-5 åbner 2♦ (kort ruder), ikke 2♣, selv om hånden har 5 klør og en 4-korts major.",
+  "1♦ lover 2+ ruder: 0–1 ruder er enten 2♦ eller 2♣ eller en 5-korts major."
+ ],
+ "aabne": [
+  "5-5 i majorerne og en 5-korts major med 6+ klør er ikke med: kilden beskriver dem ikke.",
+  "6-korts major under 6 hp, 6-korts major med en anden 5+ farve ved 6–10 hp og 7+ farve under 11 hp (3-åbninger og 3NT) er ikke med.",
+  "Kilderne har 1NT 12–15 eller 14–16 i varianter og 2NT 20–21 eller 21–22 hos andre: træneren bruger 13–15 og 22–24."
+ ],
+ "relaterede": [
+  "Polsk klør (grundsystem)",
+  "Dansk Bridge Standard (grundsystem)"
+ ],
+ "traener": {
+  "url": "traener.html?k=grundsystem-praecisionskloer",
+  "pool": "pools/grundsystem-praecisionskloer.json"
+ }
+}

@@ -1,0 +1,200 @@
+"""
+Accepttest for Grundsystem-træneren Præcisionsklør (docs/specs/SPEC-grundsystem-praecisionskloer.md).
+
+    python3 tools/tjek_grundsystem_praecisionskloer.py            # regelfil, klassiske eksempler, puljen, 10.000 genererede hænder pr. situation og 200.000 tilfældige hænder pr. situation
+    python3 tools/tjek_grundsystem_praecisionskloer.py --hurtig   # springer de 200.000 tilfældige hænder over
+
+Tjekker: regelfilens opbygning (1 situation: åbningsvalget som 1. hånd), styrkegrænserne (1♣ 16+ hp; 2NT jævn 22–24; 1NT jævn 13–15; 1♥/1♠ 11–15 hp og 5+ kort; 2♦ 0–1 ruder i de fire
+fordelinger; 2♣ 6+ klør eller 5 klør med 4-korts major og 2+ ruder; svag to 6–10 hp og 6+ kort; Pas højst 10 hp), klassiske eksempler, 10.000 genererede hænder og 200.000 tilfældige hænder
+(0 huller, 0 overlap, 0 døde regler), at puljen er bygget af regelfilen, og at konventionen står i data/konventioner.json og har et kort.
+"""
+import json
+import os
+import random
+import sys
+
+HER = os.path.dirname(os.path.abspath(__file__))
+ROD = os.path.dirname(HER)
+sys.path.insert(0, ROD)
+from dealer import regelmotor as R  # noqa: E402
+from dealer import grundsystem_praecisionskloer as M  # noqa: E402
+
+K = M.K
+fejl = []
+
+
+def skal(ok, tekst):
+    if not ok:
+        fejl.append(tekst)
+
+
+VAL = {'A': 14, 'K': 13, 'Q': 12, 'J': 11, 'T': 10}
+
+
+def H(s, h, d, c):
+    return {f: [VAL.get(x) or int(x) for x in t] for f, t in zip('SHDC', (s, h, d, c))}
+
+
+# --- Regelfilen ---------------------------------------------------------------------------------------------------
+SIDS = ['aabning']
+skal(K.titel.startswith('Grundsystem'), f'Titlen blev {K.titel!r}')
+skal(set(K.raekkefoelge) == set(SIDS), f'Situationerne er {K.raekkefoelge}')
+skal(not K.manglende_mål(), f'Løse naeste-henvisninger: {K.manglende_mål()}')
+FORV = {'aabning': ['1♣', '2NT', '1NT', '1♠', '1♥', '2♦', '2♣', '1♦', '2♠', '2♥', 'Pas']}
+for sid in SIDS:
+    skal(K.situationer[sid]['forloeb'] == '?', f'{sid}: meldeforløbet er {K.situationer[sid]["forloeb"]!r}')
+    skal(K.rolle(sid) == 'Åbner', f'{sid}: forkert rolle')
+    kald = [r['melding'] for r in K.situationer[sid]['regler']]
+    skal(kald == FORV[sid], f'{sid}: meldingerne er {kald}, ikke {FORV[sid]}')
+    skal(all(r.get('viser') and r.get('viser_en') for r in K.situationer[sid]['regler']), f'{sid}: viser/viser_en mangler')
+
+# --- Klassiske eksempler ------------------------------------------------------------------------------------------
+EKS = [
+    ('aabning', H('K4', 'AQ2', 'AKJ3', 'QT97'), '1♣'),     # 18 hp
+    ('aabning', H('AK4', 'KJ2', 'AQJ3', 'K96'), '1♣'),     # 21 hp jævn: 1♣, ikke 2NT
+    ('aabning', H('AKQ', 'KJ2', 'KJ73', 'AQ6'), '2NT'),    # 23 hp jævn
+    ('aabning', H('AQ4', 'J92', 'KJ73', 'KT6'), '1NT'),    # 14 hp jævn
+    ('aabning', H('KQ972', 'AJ2', 'K7', 'T96'), '1NT'),   # 13 hp jævn med 5 spar
+    ('aabning', H('KQJ72', 'A842', 'K7', '63'), '1♠'),     # 5 spar, 14 hp
+    ('aabning', H('K8', 'KQJ72', 'A743', 'Q6'), '1♥'),     # 5 hjerter, 15 hp
+    ('aabning', H('KQ84', 'AJ72', '6', 'K973'), '2♦'),     # 4-4-1-4
+    ('aabning', H('KQ84', 'AJ72', '', 'K9732'), '2♦'),     # 4-4-0-5
+    ('aabning', H('KQ84', 'AJ7', '6', 'K9732'), '2♦'),     # 4-3-1-5 går i 2♦, ikke 2♣
+    ('aabning', H('KQ6', 'AJ7', '8', 'K97432'), '2♣'),    # 6 klør
+    ('aabning', H('K984', 'A', 'T63', 'KQ972'), '2♣'),    # 5 klør + 4 spar
+    ('aabning', H('K84', 'Q92', 'KJ73', 'QJ6'), '1♦'),     # 12 hp jævn: 1♦
+    ('aabning', H('K8', 'Q9', 'AQJ73', 'KT62'), '1♦'),     # 5 ruder
+    ('aabning', H('KJ9872', '62', 'Q73', '96'), '2♠'),     # 6 spar, 6 hp
+    ('aabning', H('K84', 'Q92', 'J73', 'QJ62'), 'Pas'),    # 6 hp
+]
+EKS = [e for e in EKS if e[2]]
+for sid, h, forventet in EKS:
+    mål = R.Haand(h)
+    if sum(len(v) for v in h.values()) != 13:
+        skal(False, f'Prøvehånden {forventet} i {sid} har ikke 13 kort')
+        continue
+    if not K.naar_frem(sid, mål) or K.uden_for(sid, mål):
+        skal(False, f'Prøvehånden {forventet} i {sid} skal kunne stå i situationen (hp {mål.hp})')
+        continue
+    skal(K.svar(sid, mål)[0] == forventet, f'{sid}: forventede {forventet}, fik {K.svar(sid, mål)[0]} (hp {mål.hp})')
+# Uden for afgrænsningen: 5-5 i majorerne, 5 major med 6 klør, 6 spar med 5 hjerter (6–10 hp), 6 spar under 6 hp, 7 ruder under 11 hp
+UDEN = [('aabning', H('KQJ72', 'AQ872', 'K7', '6')), ('aabning', H('KQJ72', 'A', 'K', 'Q96432')),
+        ('aabning', H('KQJ872', 'K8765', '23', '')), ('aabning', H('J98752', '82', 'K7', '643')),
+        ('aabning', H('K4', '82', 'QJ98532', '64'))]
+for sid, h in UDEN:
+    mål = R.Haand(h)
+    skal(sum(len(v) for v in h.values()) == 13, f'Uden-hånden i {sid} har ikke 13 kort')
+    skal(not K.naar_frem(sid, mål) or K.uden_for(sid, mål), f'{sid}: hånden (hp {mål.hp}) skulle være uden for')
+
+# --- 10.000 genererede hænder pr. situation: 0 huller, 0 overlap, 0 døde regler; modstanderne passer -------------------
+random.seed(7)
+for sid in K.raekkefoelge:
+    s = K.situationer[sid]
+    base = M.sampler_for(sid)
+    n = hul = overlap = 0
+    daek = {}
+    while n < 10000:
+        hand, hp, _ = base()
+        h = R.Haand(hand)
+        skal(K.naar_frem(sid, h) and not K.uden_for(sid, h), f'{sid}: stikprøven gav en hånd uden for situationen')
+        n += 1
+        pas = K.passer(sid, h)
+        if not pas:
+            hul += 1
+            continue
+        if len(pas) > 1:
+            overlap += 1
+        i = s['regler'].index(pas[0])
+        daek[i] = daek.get(i, 0) + 1
+    skal(hul == 0, f'{sid}: {hul} huller af {n} hænder')
+    skal(overlap == 0, f'{sid}: {overlap} hænder passer til mere end én regel')
+    dod = [r['melding'] for i, r in enumerate(s['regler']) if i not in daek]
+    skal(not dod, f'{sid}: døde regler {dod}')
+    auk = M.auction(sid)
+    skal(all(b == 'Pas' for rl, b in auk if rl == 'Modstander'), f'{sid}: modstanderne skal altid passe')
+    skal(all(rl in ('Modstander', 'Dig', 'Makker') for rl, _ in auk), f'{sid}: ukendt rolle i meldeforløbet')
+    skal(auk == [], f'{sid}: åbningen har intet meldeforløb før ?')
+    skal('Pas' in M.SITUATIONS[sid]['calls'], f'{sid}: Pas skal stå på meldeknapperne')
+    skal(len(M.SITUATIONS[sid]['calls']) >= 4, f'{sid}: mindre end fire meldeknapper')
+    dak = ', '.join(f"{s['regler'][i]['melding']} {c}" for i, c in sorted(daek.items()))
+    print(f'  {sid}: {n} hænder, {hul} huller, {overlap} overlap ({dak})')
+
+# --- Styrkegrænserne: ingen hånd i stikprøven bryder dem -----------------------------------------------------------
+base = M.sampler_for('aabning')
+for _ in range(5000):
+    hand, hp, sp = base()
+    h = R.Haand(hand)
+    melding = K.svar('aabning', h)[0]
+    lens = {s: len(hand[s]) for s in 'SHDC'}
+    if melding == 'Pas':
+        skal(hp <= 10 and lens['S'] <= 5 and lens['H'] <= 5 or hp <= 5, f'Pas med {hp} hp')
+    elif melding == '1NT':
+        skal(13 <= hp <= 15 and h.jaevn, f'1NT med {hp} hp')
+    elif melding == '2NT':
+        skal(22 <= hp <= 24 and h.jaevn, f'2NT med {hp} hp')
+    elif melding == '1♣':
+        skal(hp >= 16 and not (h.jaevn and 22 <= hp <= 24), f'1♣ med {hp} hp')
+    elif melding == '2♦':
+        skal(11 <= hp <= 15 and lens['D'] <= 1 and lens['S'] <= 4 and lens['H'] <= 4 and lens['C'] <= 5, f'2♦ med {hp} hp')
+    elif melding == '2♣':
+        skal(11 <= hp <= 15 and lens['S'] <= 4 and lens['H'] <= 4 and (lens['C'] >= 6 or (lens['C'] == 5 and max(lens['S'], lens['H']) == 4 and lens['D'] >= 2)), f'2♣ med {hp} hp')
+    elif melding == '1♦':
+        skal(11 <= hp <= 15 and lens['D'] >= 2 and max(lens['S'], lens['H']) <= 4, f'1♦ med {hp} hp')
+    elif melding in ('2♠', '2♥'):
+        skal(6 <= hp <= 10 and lens['S' if melding == '2♠' else 'H'] >= 6, f'{melding} med {hp} hp')
+    else:
+        skal(11 <= hp <= 15 and lens['S' if melding == '1♠' else 'H'] >= 5, f'{melding} med {hp} hp')
+
+# --- Puljen -------------------------------------------------------------------------------------------------------
+sti = os.path.join(ROD, 'pools', 'grundsystem-praecisionskloer.json')
+skal(os.path.exists(sti), 'pools/grundsystem-praecisionskloer.json findes ikke – kør python3 build_pools.py grundsystem-praecisionskloer')
+if os.path.exists(sti):
+    pulje = json.load(open(sti, encoding='utf-8'))
+    skal(set(pulje['situations']) == set(K.situationer), 'Puljens situationer er ikke regelfilens')
+    kald = sum(len({r['melding'] for r in s['regler']}) for s in K.situationer.values())
+    skal(len(pulje['hands']) == kald * 7 + 100, f'Puljen har {len(pulje["hands"])} hænder, ikke {kald * 7 + 100} (7 pr. melding og 100 ekstra)')
+    set_meld = {}
+    for i, h in enumerate(pulje['hands']):
+        sid = h['situation']
+        hånd = {s: h['hand'][s] for s in R.SUITS}
+        kort = [(s, r) for s in R.SUITS for r in hånd[s]]
+        mærke = f'hånd {i} ({sid})'
+        skal(len(kort) == 13 and len(set(kort)) == 13, f'{mærke}: ikke 13 forskellige kort')
+        m = R.Haand(hånd)
+        skal(m.hp == h['hp'], f'{mærke}: hp {h["hp"]} skulle være {m.hp}')
+        skal(K.naar_frem(sid, m) and not K.uden_for(sid, m), f'{mærke}: hånden kan ikke stå i situationen')
+        svar, regel = K.svar(sid, m)
+        skal(regel is not None, f'{mærke}: {svar}')
+        skal(svar == h['correct'], f'{mærke}: rigtigt svar {h["correct"]}, reglerne giver {svar}')
+        skal(h['correct'] in pulje['situations'][sid]['calls'], f'{mærke}: svaret står ikke på meldeknapperne')
+        skal(f'{m.hp} hp' in h['why'], f'{mærke}: forklaringen nævner ikke {m.hp} hp')
+        b2 = pulje['situations'][sid]['bonus']
+        skal(b2['correct'] in b2['options'], f'{sid}: bonusspørgsmålets rigtige svar er ikke blandt valgmulighederne')
+        set_meld.setdefault(sid, set()).add(h['correct'])
+    for sid, s in K.situationer.items():
+        mangler = {r['melding'] for r in s['regler']} - set_meld.get(sid, set())
+        skal(not mangler, f'{sid}: ingen hænder til {sorted(mangler)}')
+
+# --- Konventionen -------------------------------------------------------------------------------------------------
+liste = json.load(open(os.path.join(ROD, 'data', 'konventioner.json'), encoding='utf-8'))
+post = [k for k in liste if k['id'] == 'grundsystem-praecisionskloer']
+skal(len(post) == 1, 'data/konventioner.json skal have én post med id "grundsystem-praecisionskloer"')
+if post:
+    skal(post[0].get('status') == 'klar' and 'en' in post[0], 'Posten skal være klar og have et en-felt')
+    skal(post[0].get('roller') == ['Åbner'], 'Posten skal have rollen Åbner')
+    skal(post[0].get('system') == 'generel', 'Posten skal være generel')
+
+if '--hurtig' not in sys.argv:
+    print('Huller og overlap (200.000 helt tilfældige hænder pr. situation; kun hænder, der kan stå i situationen og ikke er uden for):')
+    for sid in K.raekkefoelge:
+        r = R.huljaeger(K, sid, antal=200000)
+        print(f"  {sid}: {r['n']} hænder, heraf {r['uden_for']} uden for, {r['hul_i_alt']} huller, {r['overlap']} overlap")
+        skal(r['hul_i_alt'] == 0 and r['overlap'] == 0, f'{sid}: huller eller overlap')
+        skal(r['n'] - r['uden_for'] >= 100, f'{sid}: for få tilfældige hænder inden for situationen ({r["n"] - r["uden_for"]})')
+
+if fejl:
+    print('FEJL:')
+    for f in [x for x in fejl if x][:40]:
+        print(' -', f)
+    sys.exit(1)
+print('Grundsystem Præcisionsklør: i orden')
