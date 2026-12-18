@@ -1,0 +1,731 @@
+{
+ "skabelon": "konvention/2",
+ "type": "melding",
+ "id": "omvendt-drury",
+ "navn": "Omvendt Drury (2♣ af passet hånd)",
+ "undertitel": "Svar: 2♣ af passet hånd viser 10–11 hp og 3+ trumf; åbner melder 2M med let åbning og 2♦ med fuld åbning",
+ "kilde": "Specifikation af Omvendt Drury, rettet efter kildetjek 18. december 2026 (Wikipedia, kwbridge.com, bridgehands.com, Larry Cohen, Portland Unit)",
+ "kategori": "svar",
+ "noegle": "gul",
+ "alert": "Omvendt Drury: 2♣ af passet hånd, 10–11 hp og 3+ trumf; åbners 2♦ er fuld åbning",
+ "formaal": "Skelne en inviterende støtte (10–11 hp) fra en almindelig 2M-støtte (6–9 hp), så åbner kan stoppe på 2-trinnet med en let åbning.",
+ "forveksles": [
+  "Klassisk Drury (2♦ = let åbning, 2M = fuld åbning)",
+  "2-vejs Drury (2♣ = 3 trumf, 2♦ = 4+ trumf)",
+  "Truscott 2NT (efter modpartens dobling)",
+  "Jacoby 2NT (upasset hånd, 13+ hp)"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Dig",
+    "Pas"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Makker",
+    "1♠"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Du har passet i 1. eller 2. hånd, og makker åbner 1♥ eller 1♠ i 3. eller 4. hånd. Modstanderne passer.",
+  "gaelderFor": "1♥ og 1♠ i 3. og 4. hånd i uforstyrret meldeforløb"
+ },
+ "kortfortalt": "2♣ viser 10–11 hp og mindst 3 kort i åbners major. Omvendt Drury: åbners 2M er en let åbning, som svarer passer, og åbners 2♦ er fuld åbning, som parret fortsætter mod udgang med.",
+ "meldinger": [
+  {
+   "gruppe": "Svarers melding som passet hånd"
+  },
+  {
+   "bud": "2♣",
+   "noegle": "gul",
+   "styrke": "10–11 hp",
+   "viser": "Omvendt Drury (alerteres): mindst 3 kort i åbners major; spørger, om åbner har en let eller en fuld åbning",
+   "krav": "Krav i én runde"
+  },
+  {
+   "bud": "2♠ / 2♥",
+   "noegle": "gron",
+   "styrke": "6–9 hp",
+   "viser": "Almindelig støtte: mindst 3 kort i åbners major; åbner ved, at svarer højst har 9 hp"
+  },
+  {
+   "bud": "Pas",
+   "noegle": "gra",
+   "styrke": "0–5 hp",
+   "viser": "Svag hånd; støtte i åbners major er ikke nok til at melde"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Åbner efter 2♣",
+   "auction": [
+    [
+     "Makker",
+     "Pas"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "2♠ / 2♥",
+     "noegle": "gron",
+     "styrke": "10–11 hp",
+     "viser": "Let åbning (ville ikke åbne i 1. eller 2. hånd): ingen interesse i udgang; svarer passer normalt"
+    },
+    {
+     "bud": "2♦",
+     "noegle": "gul",
+     "styrke": "12–14 hp",
+     "viser": "Fuld åbningsstyrke (alerteres): udgang er stadig mulig; svarer melder videre"
+    }
+   ],
+   "note": "I klassisk Drury er det omvendt: 2♦ er den lette åbning og 2M den fulde."
+  },
+  {
+   "titel": "Svarer efter 2♣ – 2♦",
+   "auction": [
+    [
+     "Makker",
+     "Pas"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "3♠ / 3♥",
+     "noegle": "bla",
+     "styrke": "10 hp",
+     "viser": "Invitation til udgang; også med 11 hp og kun 3 trumf"
+    },
+    {
+     "bud": "4♠ / 4♥",
+     "noegle": "bla",
+     "styrke": "11 hp",
+     "viser": "Udgang: mindst 4 trumf, øverst i Drury-styrken"
+    }
+   ],
+   "note": "Svarerens 3M og 4M efter 2♦ er en aftale, som kilderne ikke fastlægger."
+  }
+ ],
+ "indmelding": [
+  {
+   "situation": "Modparten melder ind, før svarer kan melde 2♣",
+   "noegle": "gra",
+   "regel": "Parret aftaler på forhånd, om Drury gælder altid, kun efter dobling eller aldrig. Træneren dækker kun uforstyrret meldeforløb."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Dig",
+     "Pas"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     6,
+     4,
+     3
+    ],
+    "H": [
+     8,
+     6,
+     4
+    ],
+    "D": [
+     13,
+     11,
+     5
+    ],
+    "C": [
+     13,
+     6,
+     3
+    ]
+   },
+   "svar": "2♣",
+   "forklaring": "10 hp og fordelingen 4-3-3-3: 2♣. Omvendt Drury er inviterende støtte; åbner melder 2M med en let åbning og 2♦ med fuld åbning."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "Pas"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     9,
+     4
+    ],
+    "H": [
+     13,
+     9,
+     7
+    ],
+    "D": [
+     12,
+     11,
+     10,
+     8,
+     2
+    ],
+    "C": [
+     12,
+     7,
+     2
+    ]
+   },
+   "svar": "2♥",
+   "forklaring": "8 hp og fordelingen 2-3-5-3: 2♥. Almindelig støtte, så åbner ved, at svarer er svag."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "Pas"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     2
+    ],
+    "H": [
+     9,
+     6
+    ],
+    "D": [],
+    "C": [
+     13,
+     9,
+     8
+    ]
+   },
+   "svar": "Pas",
+   "forklaring": "3 hp og fordelingen 8-2-0-3: Pas. Støtten er for svag til at melde."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "Pas"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     8,
+     6,
+     5
+    ],
+    "H": [],
+    "D": [
+     11,
+     9,
+     2
+    ],
+    "C": [
+     9,
+     6
+    ]
+   },
+   "svar": "2♠",
+   "forklaring": "11 hp og fordelingen 8-0-3-2: 2♠. Let åbning: ingen interesse i udgang, og svarer passer normalt."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "Pas"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     9,
+     3
+    ],
+    "H": [
+     14,
+     11,
+     10,
+     5,
+     4
+    ],
+    "D": [
+     12,
+     5
+    ],
+    "C": [
+     12,
+     11,
+     3
+    ]
+   },
+   "svar": "2♦",
+   "forklaring": "13 hp og fordelingen 3-5-2-3: 2♦. Fuld åbningsstyrke: parret fortsætter mod udgang."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "Pas"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     10,
+     7,
+     3,
+     2
+    ],
+    "H": [
+     13,
+     12
+    ],
+    "D": [
+     14,
+     12,
+     5,
+     2
+    ],
+    "C": [
+     7,
+     6
+    ]
+   },
+   "svar": "2♦",
+   "forklaring": "14 hp og fordelingen 5-2-4-2: 2♦. Fuld åbningsstyrke: parret fortsætter mod udgang."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "Pas"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     7,
+     2
+    ],
+    "H": [
+     14,
+     12,
+     9,
+     6
+    ],
+    "D": [
+     9
+    ],
+    "C": [
+     10,
+     8,
+     5,
+     4,
+     2
+    ]
+   },
+   "svar": "3♠",
+   "forklaring": "10 hp og fordelingen 3-4-1-5: 3♠. Invitation til udgang over for åbners fulde åbning."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "Pas"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     12,
+     11,
+     5
+    ],
+    "H": [
+     13,
+     11,
+     8,
+     3
+    ],
+    "D": [
+     10,
+     8
+    ],
+    "C": [
+     11,
+     9,
+     8
+    ]
+   },
+   "svar": "4♥",
+   "forklaring": "11 hp og fordelingen 4-4-2-3: 4♥. Udgang med mindst fire trumf over for åbners fulde åbning."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "Pas"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     9,
+     6,
+     5
+    ],
+    "H": [
+     14,
+     4,
+     2
+    ],
+    "D": [
+     14,
+     11,
+     8
+    ],
+    "C": [
+     12,
+     9,
+     7,
+     6
+    ]
+   },
+   "svar": "3♥",
+   "forklaring": "11 hp og fordelingen 3-3-3-4: 3♥. Invitation til udgang over for åbners fulde åbning."
+  }
+ ],
+ "faldgruber": [
+  "Omvendt Drury er det omvendte af klassisk Drury: åbners 2♦ er fuld åbning (ikke let), og 2M er den lette åbning. Aftal hvilken udgave, I spiller, og alertér 2♣ og 2♦.",
+  "Kun en passet hånd bruger 2♣: for en upasset hånd er 1♠ – 2♣ et naturligt 2-over-1.",
+  "Grænserne overlapper ikke: 0–5 hp passer, 6–9 hp melder 2M, 10–11 hp melder 2♣. En passet hånd har højst 11 hp, så 2♣ viser aldrig 12.",
+  "3NT er ikke en splinter. Med 4+ trumf og en singleton eller renonce kan støttepoint afgøre, om hånden er Drury, 2M eller splinter; sådanne hænder er ikke med i træneren."
+ ],
+ "aabne": [
+  "Støtten: kilderne taler om 10–12 støttepoint (kwbridge, bridgehands) og 10+ hp med form (Larry Cohen). Træneren tæller hp: 10–11 hp.",
+  "Tre trumf eller fire: 2-vejs Drury skelner 2♣ (3 trumf) fra 2♦ (4+ trumf). Træneren spiller enkel Drury: 2♣ med 3+ trumf.",
+  "Åbners 12+ hp: træneren melder 2♦ med 12–14 hp. Med 15+ hp kan åbner melde udgang direkte; det er en aftale, og hænderne er ikke med.",
+  "Åbner med 12+ hp og 4 kort i den anden major: nogle melder 2♥ efter 1♠ – 2♣ (kilderne er uenige om, hvad den viser); hænderne er ikke med.",
+  "Passet hånd med fordelingshånd: splinter af passet hånd er ikke beskrevet i kilderne; hænder med 4+ trumf og singleton er ikke med.",
+  "3M af passet hånd som spærmelding (fire til fem trumf, højst 9 hp) nævnes af Larry Cohen og er ikke med i træneren.",
+  "Svarers valg efter 2♦ (3M ved 10 hp, 4M ved 11 hp med 4+ trumf) er en aftale; kilderne siger kun, at den skal aftales."
+ ],
+ "relaterede": [
+  "Truscott",
+  "Jacoby 2NT",
+  "Splinter"
+ ],
+ "traener": {
+  "url": "traener.html?k=omvendt-drury",
+  "pool": "pools/omvendt-drury.json"
+ }
+}

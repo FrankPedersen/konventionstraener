@@ -1,0 +1,241 @@
+Omvendt Drury (2♣ af passet hånd efter 1♥/1♠ i 3. eller 4. hånd)
+beskrivelse: Svarer har passet i 1. eller 2. hånd, og åbner har åbnet 1♥ eller 1♠ i 3. eller 4. hånd. 2♣ (alerteres) viser 10–11 hp og mindst 3 kort i åbners farve. Omvendt Drury: åbner melder 2M med en let åbning (10–11 hp) og 2♦ med fuld åbningsstyrke (12+ hp).
+
+# Regelfilen er bygget af Franks specifikation "Omvendt Drury" (18. december 2026) efter kritisk gennemgang og kildetjek (se docs/specs/SPEC-omvendt-drury-traener.md):
+#  - Omvendt Drury: åbners 2M = let åbning (afviser udgang), 2♦ = fuld åbning (Wikipedia, bridgehands.com, kwbridge.com, Larry Cohen, Portland Unit). Klassisk Drury er omvendt: 2♦ = let, 2M = fuld.
+#  - Svarers styrker uden overlap: Pas 0–5, 2M 6–9 (kwbridge), 2♣ 10–11 (specen; kilderne siger 10–12 støttepoint, og en passet hånd har højst 11 hp).
+#  - Hænder med 4+ trumf og en renonce eller singleton (fra 5 hp) er uden for: de kan være splinter eller Drury efter støttepoint, og kilderne dækker ikke passet hånd (3NT er ikke en splinter).
+#  - Svarers hånd har 3+ trumf, højst 11 hp og ingen sidefarve på 6+ (så tæller hånden som støtte og ikke som egen farve eller spærmelding).
+#  - Åbner har 10–14 hp, 5+ i åbningsfarven og højst 4 i den anden major. 4. hånd følger Rule of 15 (hp + spar mindst 15). 15+ hp (valg mellem 2♦, 4M og slemforsøg) og 12+ hp med 4-korts anden major (kilderne er uenige om 2♥/2♠) er uden for.
+#  - Efter 2♦: Franks aftale 3M (10 hp, eller 11 hp med kun 3 trumf) og 4M (11 hp og 4+ trumf); kilderne lader det være aftale.
+#  - Meldeforløbet er uforstyrret (modstanderne passer). `rolle` følger hånden: Åbner/Svarer.
+
+situationer:
+
+  # ---------------- 1♠ i 3. hånd: svarers melding ----------------
+  - id: svarer_1sp_3
+    forloeb: "Pas - Pas - 1♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp <= 11 og trumf >= 3"
+    uden_for:
+      - "trumf >= 4 og hp >= 5 og (hjerter <= 1 eller ruder <= 1 eller kloer <= 1)"
+      - "hjerter >= 6 eller ruder >= 6 eller kloer >= 6"
+    regler:
+      - melding: "2♣"
+        betingelse: "hp >= 10"
+        viser: "Omvendt Drury (alerteres): 10–11 hp og mindst 3 spar. Åbner melder 2♠ med en let åbning og 2♦ med fuld åbningsstyrke"
+        viser_en: "Reverse Drury (alerted): 10–11 HCP and at least 3 spades. Opener bids 2♠ with a light opening and 2♦ with a full opening"
+      - melding: "2♠"
+        betingelse: "hp >= 6 og hp <= 9"
+        viser: "Almindelig støtte: 6–9 hp og mindst 3 spar. Åbner ved, at svarer højst har 9 hp"
+        viser_en: "Simple raise: 6–9 HCP and at least 3 spades. Opener knows responder has at most 9 HCP"
+      - melding: "Pas"
+        betingelse: "hp <= 5"
+        viser: "Svag hånd: 0–5 hp. Støtte i spar er ikke nok til at melde"
+        viser_en: "Weak hand: 0–5 HCP. Support in spades is not enough to bid"
+
+  # 1♠ i 3. hånd: åbners svar på 2♣
+  - id: aabner_1sp_3
+    forloeb: "Pas - Pas - 1♠ - Pas - 2♣ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 10 og hp <= 14 og spar >= 5 og ikke (hjerter længere end spar)"
+    uden_for:
+      - "hjerter >= 4 og hp >= 12"
+    regler:
+      - melding: "2♠"
+        betingelse: "hp <= 11"
+        viser: "Let åbning: 10–11 hp (ville ikke åbne i 1. eller 2. hånd). Ingen interesse i udgang; svarer passer normalt"
+        viser_en: "Light opening: 10–11 HCP (would not open in 1st or 2nd seat). No interest in game; responder normally passes"
+      - melding: "2♦"
+        betingelse: "hp >= 12"
+        viser: "Fuld åbningsstyrke (alerteres): 12–14 hp (ville åbne i 1. eller 2. hånd). Udgang er stadig mulig; svarer melder videre"
+        viser_en: "Full opening strength (alerted): 12–14 HCP (would open in 1st or 2nd seat). Game is still possible; responder continues"
+
+  # 1♠ i 3. hånd: svarers valg efter 2♦
+  - id: videre_1sp_3
+    forloeb: "Pas - Pas - 1♠ - Pas - 2♣ - Pas - 2♦ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 10 og hp <= 11 og trumf >= 3"
+    uden_for:
+      - "hjerter >= 6 eller ruder >= 6 eller kloer >= 6"
+      - "trumf >= 4 og (hjerter <= 1 eller ruder <= 1 eller kloer <= 1)"
+    regler:
+      - melding: "4♠"
+        betingelse: "hp == 11 og trumf >= 4"
+        viser: "Udgang: 11 hp og mindst 4 spar, øverst i Drury-styrken over for åbners fulde åbning"
+        viser_en: "Game: 11 HCP and at least 4 spades, the top of the Drury range opposite opener's full opening"
+      - melding: "3♠"
+        betingelse: "hp == 10 eller (hp == 11 og trumf == 3)"
+        viser: "Invitation til udgang: 10 hp (eller 11 hp med kun 3 spar). Åbner melder 4♠ med mere end 12 hp"
+        viser_en: "Game invitation: 10 HCP (or 11 HCP with only 3 spades). Opener bids 4♠ with more than a minimum"
+
+  # ---------------- 1♠ i 4. hånd: svarers melding ----------------
+  - id: svarer_1sp_4
+    forloeb: "Pas - Pas - Pas - 1♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp <= 11 og trumf >= 3"
+    uden_for:
+      - "trumf >= 4 og hp >= 5 og (hjerter <= 1 eller ruder <= 1 eller kloer <= 1)"
+      - "hjerter >= 6 eller ruder >= 6 eller kloer >= 6"
+    regler:
+      - melding: "2♣"
+        betingelse: "hp >= 10"
+        viser: "Omvendt Drury (alerteres): 10–11 hp og mindst 3 spar. Åbner melder 2♠ med en let åbning og 2♦ med fuld åbningsstyrke"
+        viser_en: "Reverse Drury (alerted): 10–11 HCP and at least 3 spades. Opener bids 2♠ with a light opening and 2♦ with a full opening"
+      - melding: "2♠"
+        betingelse: "hp >= 6 og hp <= 9"
+        viser: "Almindelig støtte: 6–9 hp og mindst 3 spar. Åbner ved, at svarer højst har 9 hp"
+        viser_en: "Simple raise: 6–9 HCP and at least 3 spades. Opener knows responder has at most 9 HCP"
+      - melding: "Pas"
+        betingelse: "hp <= 5"
+        viser: "Svag hånd: 0–5 hp. Støtte i spar er ikke nok til at melde"
+        viser_en: "Weak hand: 0–5 HCP. Support in spades is not enough to bid"
+
+  # 1♠ i 4. hånd: åbners svar på 2♣
+  - id: aabner_1sp_4
+    forloeb: "Pas - Pas - Pas - 1♠ - Pas - 2♣ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 10 og hp <= 14 og spar >= 5 og ikke (hjerter længere end spar)"
+    uden_for:
+      - "hjerter >= 4 og hp >= 12"
+    regler:
+      - melding: "2♠"
+        betingelse: "hp <= 11"
+        viser: "Let åbning: 10–11 hp (ville ikke åbne i 1. eller 2. hånd). Ingen interesse i udgang; svarer passer normalt"
+        viser_en: "Light opening: 10–11 HCP (would not open in 1st or 2nd seat). No interest in game; responder normally passes"
+      - melding: "2♦"
+        betingelse: "hp >= 12"
+        viser: "Fuld åbningsstyrke (alerteres): 12–14 hp (ville åbne i 1. eller 2. hånd). Udgang er stadig mulig; svarer melder videre"
+        viser_en: "Full opening strength (alerted): 12–14 HCP (would open in 1st or 2nd seat). Game is still possible; responder continues"
+
+  # 1♠ i 4. hånd: svarers valg efter 2♦
+  - id: videre_1sp_4
+    forloeb: "Pas - Pas - Pas - 1♠ - Pas - 2♣ - Pas - 2♦ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 10 og hp <= 11 og trumf >= 3"
+    uden_for:
+      - "hjerter >= 6 eller ruder >= 6 eller kloer >= 6"
+      - "trumf >= 4 og (hjerter <= 1 eller ruder <= 1 eller kloer <= 1)"
+    regler:
+      - melding: "4♠"
+        betingelse: "hp == 11 og trumf >= 4"
+        viser: "Udgang: 11 hp og mindst 4 spar, øverst i Drury-styrken over for åbners fulde åbning"
+        viser_en: "Game: 11 HCP and at least 4 spades, the top of the Drury range opposite opener's full opening"
+      - melding: "3♠"
+        betingelse: "hp == 10 eller (hp == 11 og trumf == 3)"
+        viser: "Invitation til udgang: 10 hp (eller 11 hp med kun 3 spar). Åbner melder 4♠ med mere end 12 hp"
+        viser_en: "Game invitation: 10 HCP (or 11 HCP with only 3 spades). Opener bids 4♠ with more than a minimum"
+
+  # ---------------- 1♥ i 3. hånd: svarers melding ----------------
+  - id: svarer_1hj_3
+    forloeb: "Pas - Pas - 1♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp <= 11 og trumf >= 3"
+    uden_for:
+      - "trumf >= 4 og hp >= 5 og (spar <= 1 eller ruder <= 1 eller kloer <= 1)"
+      - "spar >= 6 eller ruder >= 6 eller kloer >= 6"
+    regler:
+      - melding: "2♣"
+        betingelse: "hp >= 10"
+        viser: "Omvendt Drury (alerteres): 10–11 hp og mindst 3 hjerter. Åbner melder 2♥ med en let åbning og 2♦ med fuld åbningsstyrke"
+        viser_en: "Reverse Drury (alerted): 10–11 HCP and at least 3 hearts. Opener bids 2♥ with a light opening and 2♦ with a full opening"
+      - melding: "2♥"
+        betingelse: "hp >= 6 og hp <= 9"
+        viser: "Almindelig støtte: 6–9 hp og mindst 3 hjerter. Åbner ved, at svarer højst har 9 hp"
+        viser_en: "Simple raise: 6–9 HCP and at least 3 hearts. Opener knows responder has at most 9 HCP"
+      - melding: "Pas"
+        betingelse: "hp <= 5"
+        viser: "Svag hånd: 0–5 hp. Støtte i hjerter er ikke nok til at melde"
+        viser_en: "Weak hand: 0–5 HCP. Support in hearts is not enough to bid"
+
+  # 1♥ i 3. hånd: åbners svar på 2♣
+  - id: aabner_1hj_3
+    forloeb: "Pas - Pas - 1♥ - Pas - 2♣ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 10 og hp <= 14 og hjerter >= 5 og spar <= 4"
+    uden_for:
+      - "spar >= 4 og hp >= 12"
+    regler:
+      - melding: "2♥"
+        betingelse: "hp <= 11"
+        viser: "Let åbning: 10–11 hp (ville ikke åbne i 1. eller 2. hånd). Ingen interesse i udgang; svarer passer normalt"
+        viser_en: "Light opening: 10–11 HCP (would not open in 1st or 2nd seat). No interest in game; responder normally passes"
+      - melding: "2♦"
+        betingelse: "hp >= 12"
+        viser: "Fuld åbningsstyrke (alerteres): 12–14 hp (ville åbne i 1. eller 2. hånd). Udgang er stadig mulig; svarer melder videre"
+        viser_en: "Full opening strength (alerted): 12–14 HCP (would open in 1st or 2nd seat). Game is still possible; responder continues"
+
+  # 1♥ i 3. hånd: svarers valg efter 2♦
+  - id: videre_1hj_3
+    forloeb: "Pas - Pas - 1♥ - Pas - 2♣ - Pas - 2♦ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 10 og hp <= 11 og trumf >= 3"
+    uden_for:
+      - "spar >= 6 eller ruder >= 6 eller kloer >= 6"
+      - "trumf >= 4 og (spar <= 1 eller ruder <= 1 eller kloer <= 1)"
+    regler:
+      - melding: "4♥"
+        betingelse: "hp == 11 og trumf >= 4"
+        viser: "Udgang: 11 hp og mindst 4 hjerter, øverst i Drury-styrken over for åbners fulde åbning"
+        viser_en: "Game: 11 HCP and at least 4 hearts, the top of the Drury range opposite opener's full opening"
+      - melding: "3♥"
+        betingelse: "hp == 10 eller (hp == 11 og trumf == 3)"
+        viser: "Invitation til udgang: 10 hp (eller 11 hp med kun 3 hjerter). Åbner melder 4♥ med mere end 12 hp"
+        viser_en: "Game invitation: 10 HCP (or 11 HCP with only 3 hearts). Opener bids 4♥ with more than a minimum"
+
+  # ---------------- 1♥ i 4. hånd: svarers melding ----------------
+  - id: svarer_1hj_4
+    forloeb: "Pas - Pas - Pas - 1♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp <= 11 og trumf >= 3"
+    uden_for:
+      - "trumf >= 4 og hp >= 5 og (spar <= 1 eller ruder <= 1 eller kloer <= 1)"
+      - "spar >= 6 eller ruder >= 6 eller kloer >= 6"
+    regler:
+      - melding: "2♣"
+        betingelse: "hp >= 10"
+        viser: "Omvendt Drury (alerteres): 10–11 hp og mindst 3 hjerter. Åbner melder 2♥ med en let åbning og 2♦ med fuld åbningsstyrke"
+        viser_en: "Reverse Drury (alerted): 10–11 HCP and at least 3 hearts. Opener bids 2♥ with a light opening and 2♦ with a full opening"
+      - melding: "2♥"
+        betingelse: "hp >= 6 og hp <= 9"
+        viser: "Almindelig støtte: 6–9 hp og mindst 3 hjerter. Åbner ved, at svarer højst har 9 hp"
+        viser_en: "Simple raise: 6–9 HCP and at least 3 hearts. Opener knows responder has at most 9 HCP"
+      - melding: "Pas"
+        betingelse: "hp <= 5"
+        viser: "Svag hånd: 0–5 hp. Støtte i hjerter er ikke nok til at melde"
+        viser_en: "Weak hand: 0–5 HCP. Support in hearts is not enough to bid"
+
+  # 1♥ i 4. hånd: åbners svar på 2♣
+  - id: aabner_1hj_4
+    forloeb: "Pas - Pas - Pas - 1♥ - Pas - 2♣ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "(hp >= 12 eller (hp == 11 og spar == 4)) og hp <= 14 og hjerter >= 5 og spar <= 4"
+    uden_for:
+      - "spar >= 4 og hp >= 12"
+    regler:
+      - melding: "2♥"
+        betingelse: "hp <= 11"
+        viser: "Let åbning: 10–11 hp (ville ikke åbne i 1. eller 2. hånd). Ingen interesse i udgang; svarer passer normalt"
+        viser_en: "Light opening: 10–11 HCP (would not open in 1st or 2nd seat). No interest in game; responder normally passes"
+      - melding: "2♦"
+        betingelse: "hp >= 12"
+        viser: "Fuld åbningsstyrke (alerteres): 12–14 hp (ville åbne i 1. eller 2. hånd). Udgang er stadig mulig; svarer melder videre"
+        viser_en: "Full opening strength (alerted): 12–14 HCP (would open in 1st or 2nd seat). Game is still possible; responder continues"
+
+  # 1♥ i 4. hånd: svarers valg efter 2♦
+  - id: videre_1hj_4
+    forloeb: "Pas - Pas - Pas - 1♥ - Pas - 2♣ - Pas - 2♦ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 10 og hp <= 11 og trumf >= 3"
+    uden_for:
+      - "spar >= 6 eller ruder >= 6 eller kloer >= 6"
+      - "trumf >= 4 og (spar <= 1 eller ruder <= 1 eller kloer <= 1)"
+    regler:
+      - melding: "4♥"
+        betingelse: "hp == 11 og trumf >= 4"
+        viser: "Udgang: 11 hp og mindst 4 hjerter, øverst i Drury-styrken over for åbners fulde åbning"
+        viser_en: "Game: 11 HCP and at least 4 hearts, the top of the Drury range opposite opener's full opening"
+      - melding: "3♥"
+        betingelse: "hp == 10 eller (hp == 11 og trumf == 3)"
+        viser: "Invitation til udgang: 10 hp (eller 11 hp med kun 3 hjerter). Åbner melder 4♥ med mere end 12 hp"
+        viser_en: "Game invitation: 10 HCP (or 11 HCP with only 3 hearts). Opener bids 4♥ with more than a minimum"
