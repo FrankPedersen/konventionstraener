@@ -1,0 +1,58 @@
+Grundsystem Polsk klør (WJ, åbningsvalg)
+beskrivelse: Polsk klør (Polish Club, WJ): åbningsvalget som 1. hånd. 1♣ er flertydig (svag jævn 12–14, naturlig klør med 16–17 hp eller enhver hånd med 18+ hp), 1♦/1♥/1♠ er naturlige med 12–17 hp og 1NT er jævn 15–17. Jassem (Polish Club for Encyclopedia), Wikipedia, WJ-beskrivelserne fra Bridge Bot Analyzer og jdh8.
+
+# Regelfilen er bygget efter kritisk gennemgang og kildetjek (se docs/specs/SPEC-grundsystem-polsk-klor.md).
+# Kilderne er enige om: 1♣ = svag jævn 12–14 uden 5-korts major, naturlig klør (16–17 hp, 5+ klør, ubalanceret) og enhver hånd med 18+ hp; 1♥/1♠ = 5+ kort og 12–17 hp; 1NT = 15–17 jævn; 1♦ = 5+ ruder eller 4-4-4-1 med klør som singleton.
+# Uenigheder og huller står i uden_for: 11 hp (11 eller 12 som nedre grænse), 15 hp med klør (15+ eller 16+), jævn hånd med 5-farve i 1NT-området eller i 12–14, 5-5 og 4-4-4-1 med anden singleton, svage åbninger (2-trinnet), 22+ hp.
+
+situationer:
+
+  - id: aabning
+    forloeb: "?"
+    uden_for:
+      - "hp == 11"
+      - "hp >= 22"
+      - "hp <= 10 og (spar >= 5 eller hjerter >= 5 eller ruder >= 5 eller kloer >= 5 eller (spar >= 4 og hjerter >= 4))"
+      - "hp >= 12 og hp <= 17 og spar >= 5 og hjerter >= 5"
+      - "hp >= 12 og hp <= 17 og spar >= 5 og ruder >= 5"
+      - "hp >= 12 og hp <= 17 og spar >= 5 og kloer >= 5"
+      - "hp >= 12 og hp <= 17 og hjerter >= 5 og ruder >= 5"
+      - "hp >= 12 og hp <= 17 og hjerter >= 5 og kloer >= 5"
+      - "hp >= 12 og hp <= 17 og ruder >= 5 og kloer >= 5"
+      - "hp >= 12 og hp <= 17 og spar <= 4 og hjerter <= 4 og ruder <= 4 og kloer <= 4 og (spar == 1 eller hjerter == 1 eller ruder == 1)"
+      - "jævn og hp >= 12 og hp <= 14 og (ruder >= 5 eller kloer >= 5)"
+      - "jævn og hp >= 15 og hp <= 17 og (spar >= 5 eller hjerter >= 5 eller ruder >= 5 eller kloer >= 5)"
+      - "ikke jævn og hp >= 12 og hp <= 15 og kloer >= 5"
+    regler:
+      - melding: "1♣"
+        betingelse: "hp >= 18"
+        viser: "Enhver hånd med 18+ hp (stærk, kunstig og alerteres)"
+        viser_en: "Any hand with 18+ HCP (strong, artificial and alertable)"
+      - melding: "1NT"
+        betingelse: "jævn og hp >= 15 og hp <= 17"
+        viser: "Jævn hånd med 15–17 hp uden 5-farve"
+        viser_en: "Balanced hand with 15–17 HCP and no five-card suit"
+      - melding: "1♣"
+        betingelse: "jævn og hp >= 12 og hp <= 14 og spar <= 4 og hjerter <= 4"
+        viser: "Svag jævn hånd med 12–14 hp uden 5-korts major (kunstig, alerteres)"
+        viser_en: "Weak balanced hand with 12–14 HCP and no five-card major (artificial, alertable)"
+      - melding: "1♣"
+        betingelse: "ikke jævn og hp >= 16 og hp <= 17 og kloer >= 5"
+        viser: "Naturlig klør: 16–17 hp, 5+ klør og ubalanceret (alerteres)"
+        viser_en: "Natural clubs: 16–17 HCP, 5+ clubs and unbalanced (alertable)"
+      - melding: "1♠"
+        betingelse: "hp >= 12 og hp <= 17 og spar >= 5"
+        viser: "Naturlig spar: 5+ spar og 12–17 hp"
+        viser_en: "Natural spades: 5+ spades and 12–17 HCP"
+      - melding: "1♥"
+        betingelse: "hp >= 12 og hp <= 17 og hjerter >= 5"
+        viser: "Naturlig hjerter: 5+ hjerter og 12–17 hp"
+        viser_en: "Natural hearts: 5+ hearts and 12–17 HCP"
+      - melding: "1♦"
+        betingelse: "hp >= 12 og hp <= 17 og ((ruder >= 5 og ikke jævn) eller (spar == 4 og hjerter == 4 og ruder == 4 og kloer == 1))"
+        viser: "Naturlig ruder: 5+ ruder eller 4-4-4-1 med klør som singleton, 12–17 hp"
+        viser_en: "Natural diamonds: 5+ diamonds or 4-4-4-1 with a singleton club, 12–17 HCP"
+      - melding: "Pas"
+        betingelse: "hp <= 10"
+        viser: "Ingen åbning: højst 10 hp uden en 5-farve"
+        viser_en: "No opening: at most 10 HCP and no five-card suit"
