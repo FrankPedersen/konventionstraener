@@ -1,9 +1,11 @@
-Grundsystem Præcisionsklør (åbningsvalg)
-beskrivelse: Præcisionsklør (Precision Club): åbningsvalget som 1. hånd. 1♣ er kunstig og stærk (16+ hp), 1NT er jævn 13–15, 1♥/1♠ er 5+ kort med 11–15 hp, 2♣ er 6+ klør eller 5 klør med en 4-korts major, 2♦ er kort ruder (0–1) i fire bestemte fordelinger, 1♦ er opsamlingsåbningen, 2♥/2♠ er svage (6–10 hp) og 2NT er jævn 22–24. Wikipedia (Precision Club).
+Grundsystem Præcisionsklør (åbning og svar på 1♣)
+beskrivelse: Præcisionsklør (Precision Club): åbningsvalget som 1. hånd og svarers melding på den stærke 1♣. 1♣ er kunstig og stærk (16+ hp), 1NT er jævn 13–15, 1♥/1♠ er 5+ kort med 11–15 hp, 2♣ er 6+ klør eller 5 klør med en 4-korts major, 2♦ er kort ruder (0–1) i fire bestemte fordelinger, 1♦ er opsamlingsåbningen, 2♥/2♠ er svage (6–10 hp) og 2NT er jævn 22–24. Wikipedia (Precision Club). Svar på 1♣: Wikipedia og Hildebrand (hildjj.github.io/bidding/precision.htm, bygget på C.C. Wei).
 
 # Regelfilen er bygget efter kritisk gennemgang og kildetjek (se docs/specs/SPEC-grundsystem-praecisionskloer.md; Franks valg 18. december 2026).
 # Kilden er Wikipedias Precision Club (læst). Franks valg: 2NT er 22–24, så jævne 16–21 åbner 1♣; 2♦ går forud for 2♣ ved 4-3-1-5 og 3-4-1-5 (2♣ med 5 klør og en 4-korts major kræver 2+ ruder); jævn 13–15 med 5-korts major åbner 1NT.
 # Uden for er hænder, som kilden ikke beskriver: 5-5 i majorerne, 5-korts major med 6+ klør, 6-korts major (6–10 hp) med en anden 5+ farve, 6-korts major under 6 hp, og 7+ farve under 11 hp (3-åbninger og 3NT).
+
+# Svar på 1♣ (version 2, Franks valg 19. december 2026): kernen hvor Wikipedia og Hildebrand er enige; 2♣/2♦ er 8+ hp; overførselssvar og åbners genmeldinger efter 1♣–1♦ er ikke med (kilderne er uenige). Uden for er 4-4-4-1 med 8+ hp (ingen 5-farve, ikke jævn), 4–7 hp med 7+ farve (3-trinsåbning) og 4–7 hp med 6-6 i majorerne.
 
 situationer:
 
@@ -61,3 +63,54 @@ situationer:
         betingelse: "hp <= 10 og ikke (hp >= 6 og (spar >= 6 eller hjerter >= 6))"
         viser: "Ingen åbning: højst 10 hp uden en 6-korts major"
         viser_en: "No opening: at most 10 HCP and no six-card major"
+
+  # ---------------- Svar på 1♣ ----------------
+  - id: svar_1kl
+    forloeb: "1♣ - Pas - ?"
+    uden_for:
+      - "hp >= 8 og spar <= 4 og hjerter <= 4 og ruder <= 4 og kloer <= 4 og ikke jævn"
+      - "hp >= 4 og hp <= 7 og (spar >= 7 eller hjerter >= 7 eller ruder >= 7 eller kloer >= 7)"
+      - "hp >= 4 og hp <= 7 og spar >= 6 og hjerter >= 6"
+      - "hp >= 8 og spar >= 5 og hjerter >= 5 og ikke (spar længere end hjerter) og ikke (hjerter længere end spar)"
+      - "hp >= 8 og spar <= 4 og hjerter <= 4 og ruder >= 5 og kloer >= 5 og ikke (ruder længere end kloer) og ikke (kloer længere end ruder)"
+    regler:
+      - melding: "1♦"
+        betingelse: "hp <= 7 og ikke (hp >= 4 og (spar >= 6 eller hjerter >= 6))"
+        viser: "Negativt svar: 0–7 hp (alerteres)"
+        viser_en: "Negative response: 0–7 HCP (alertable)"
+      - melding: "2♠"
+        betingelse: "hp >= 4 og hp <= 7 og spar >= 6"
+        viser: "4–7 hp og 6+ spar"
+        viser_en: "4–7 HCP and 6+ spades"
+      - melding: "2♥"
+        betingelse: "hp >= 4 og hp <= 7 og hjerter >= 6"
+        viser: "4–7 hp og 6+ hjerter"
+        viser_en: "4–7 HCP and 6+ hearts"
+      - melding: "1NT"
+        betingelse: "hp >= 8 og hp <= 10 og jævn og spar <= 4 og hjerter <= 4 og ruder <= 4 og kloer <= 4"
+        viser: "8–10 hp, jævn hånd uden 5-farve"
+        viser_en: "8–10 HCP, balanced hand with no five-card suit"
+      - melding: "2NT"
+        betingelse: "((hp >= 11 og hp <= 13) eller hp >= 16) og jævn og spar <= 4 og hjerter <= 4 og ruder <= 4 og kloer <= 4"
+        viser: "11–13 eller 16+ hp, jævn hånd uden 5-farve"
+        viser_en: "11–13 or 16+ HCP, balanced hand with no five-card suit"
+      - melding: "3NT"
+        betingelse: "hp >= 14 og hp <= 15 og jævn og spar <= 4 og hjerter <= 4 og ruder <= 4 og kloer <= 4"
+        viser: "14–15 hp, jævn hånd uden 5-farve"
+        viser_en: "14–15 HCP, balanced hand with no five-card suit"
+      - melding: "1♠"
+        betingelse: "hp >= 8 og spar >= 5 og spar længere end hjerter"
+        viser: "8+ hp og 5+ spar (længste major)"
+        viser_en: "8+ HCP and 5+ spades (longest major)"
+      - melding: "1♥"
+        betingelse: "hp >= 8 og hjerter >= 5 og hjerter længere end spar"
+        viser: "8+ hp og 5+ hjerter (længste major)"
+        viser_en: "8+ HCP and 5+ hearts (longest major)"
+      - melding: "2♦"
+        betingelse: "hp >= 8 og spar <= 4 og hjerter <= 4 og ruder >= 5 og ruder længere end kloer"
+        viser: "8+ hp og 5+ ruder, uden 5-korts major (alerteres ikke)"
+        viser_en: "8+ HCP and 5+ diamonds, no five-card major"
+      - melding: "2♣"
+        betingelse: "hp >= 8 og spar <= 4 og hjerter <= 4 og kloer >= 5 og kloer længere end ruder"
+        viser: "8+ hp og 5+ klør, uden 5-korts major"
+        viser_en: "8+ HCP and 5+ clubs, no five-card major"
