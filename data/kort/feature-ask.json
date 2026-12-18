@@ -1,0 +1,688 @@
+{
+ "skabelon": "konvention/2",
+ "type": "melding",
+ "id": "feature-ask",
+ "navn": "2NT-feature-spørgsmål efter svag 2",
+ "undertitel": "2NT spørger, om åbner kan lide sin hånd: 3 i farven er minimum, en ny farve er en feature, 3NT en solid farve",
+ "kilde": "Larry Cohen (Feature Ask (2NT) og Responding to Weak 2-bids), bridge-tips.co.il; kildetjek 18. december 2026",
+ "kategori": "svar",
+ "noegle": "gul",
+ "alert": "2NT og åbners svar alerteres",
+ "formaal": "At finde ud af, om en svag 2-åbning er et minimum eller bedre, og hvor åbners es eller konge står, så svarer kan vælge udgang, sans eller afmelding.",
+ "forveksles": [
+  "Ogust 2NT (spørger om styrke og tophonnører i trumf)",
+  "Naturlig 2NT",
+  "Spærmelding efter Loven"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Makker",
+    "2♠"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Makker åbner svag 2 (2♦, 2♥ eller 2♠): 6-farve og 5–11 hp. Modparten passer.",
+  "gaelderFor": "Svar på 2♦, 2♥ og 2♠ i uforstyrret meldeforløb"
+ },
+ "kortfortalt": "2NT viser udgangsinteresse og spørger, om åbner kan lide sin hånd. Åbner melder 3 i sin farve med et minimum, en ny farve på 3-trinnet med et ikke-minimum og en feature (es eller konge, aldrig singleton eller renonce) i farven, og 3NT med et ikke-minimum og en solid farve uden feature. En ny farve er krav.",
+ "meldinger": [
+  {
+   "gruppe": "Svarers melding over svag 2"
+  },
+  {
+   "bud": "2NT",
+   "noegle": "gul",
+   "styrke": "15+ hp",
+   "viser": "Feature-spørgsmål (alerteres): udgangsinteresse; rundekrav"
+  },
+  {
+   "bud": "4 i farven",
+   "noegle": "rosa",
+   "styrke": "højst 13 hp",
+   "viser": "4+ trumf: spærmelding efter Loven"
+  },
+  {
+   "bud": "3 i farven",
+   "noegle": "rosa",
+   "styrke": "højst 13 hp",
+   "viser": "3 trumf: spærmelding efter Loven"
+  },
+  {
+   "bud": "Pas",
+   "noegle": "gra",
+   "styrke": "højst 13 hp",
+   "viser": "Højst 2 trumf og ingen udgangsinteresse"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Åbner efter 2NT",
+   "auction": [
+    [
+     "Makker",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "3 i farven",
+     "noegle": "gron",
+     "styrke": "minimum",
+     "viser": "Minimum (cirka 6–8 hp); også med en feature"
+    },
+    {
+     "bud": "Ny farve",
+     "noegle": "bla",
+     "styrke": "ikke-minimum",
+     "viser": "Feature (es eller konge, aldrig singleton eller renonce) i farven; krav"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "styrke": "ikke-minimum",
+     "viser": "Solid eller meget god farve uden feature"
+    }
+   ],
+   "note": "Grænsen mellem minimum og ikke-minimum afhænger af plads, zone og farvens kvalitet (Larry Cohen: cirka 6–8 og 9–11 hp). Træneren bruger højst 8 hp som minimum."
+  }
+ ],
+ "indmelding": [
+  {
+   "situation": "Modparten melder ind eller dobler efter svag 2",
+   "noegle": "gra",
+   "regel": "Træneren dækker kun uforstyrret meldeforløb; kilderne beskriver ikke 2NT i konkurrence."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Makker",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     12,
+     11,
+     9,
+     7,
+     5
+    ],
+    "H": [
+     14,
+     3
+    ],
+    "D": [
+     14,
+     11,
+     9,
+     8
+    ],
+    "C": [
+     13
+    ]
+   },
+   "svar": "2NT",
+   "forklaring": "19 hp og fordelingen 6-2-4-1: 2NT. Meldingen viser: Feature-spørgsmål (alerteres): udgangsinteresse, 15+ hp. Åbner viser, om han er minimum, og hvor hans feature er. Rundekrav."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "2♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11
+    ],
+    "H": [
+     13,
+     12,
+     5
+    ],
+    "D": [
+     14,
+     13,
+     8,
+     6
+    ],
+    "C": [
+     13,
+     9,
+     6,
+     4,
+     2
+    ]
+   },
+   "svar": "2NT",
+   "forklaring": "16 hp og fordelingen 1-3-4-5: 2NT. Meldingen viser: Feature-spørgsmål (alerteres): udgangsinteresse, 15+ hp. Åbner viser, om han er minimum, og hvor hans feature er. Rundekrav."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     12,
+     2
+    ],
+    "H": [
+     7,
+     6,
+     4,
+     2
+    ],
+    "D": [
+     13,
+     11,
+     9,
+     2
+    ],
+    "C": [
+     10,
+     7
+    ]
+   },
+   "svar": "3♠",
+   "forklaring": "10 hp og fordelingen 3-4-4-2: 3♠. Meldingen viser: Spærmelding efter Loven: 3 spar giver 9 trumf, så parret melder i 3-trinnet uden udgangsinteresse."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "2♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12,
+     11,
+     8
+    ],
+    "H": [
+     12,
+     11,
+     10,
+     9,
+     7,
+     4
+    ],
+    "D": [
+     10,
+     9,
+     7,
+     5
+    ],
+    "C": []
+   },
+   "svar": "4♥",
+   "forklaring": "6 hp og fordelingen 3-6-4-0: 4♥. Meldingen viser: Spærmelding efter Loven: 4+ hjerter giver 10 trumf, så parret melder i 4-trinnet uden udgangsinteresse."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     8,
+     7,
+     3
+    ],
+    "H": [
+     13,
+     7,
+     6,
+     3
+    ],
+    "D": [
+     14,
+     8
+    ],
+    "C": [
+     13,
+     6,
+     4,
+     2
+    ]
+   },
+   "svar": "Pas",
+   "forklaring": "10 hp og fordelingen 3-4-2-4: Pas. Meldingen viser: Ingen udgangsinteresse og højst 2 ruder: ingen støtte at spærre med."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     12,
+     9,
+     6,
+     5,
+     3
+    ],
+    "H": [
+     13,
+     8,
+     5
+    ],
+    "D": [
+     8,
+     7,
+     5
+    ],
+    "C": [
+     9
+    ]
+   },
+   "svar": "3♠",
+   "forklaring": "8 hp og fordelingen 6-3-3-1: 3♠. Meldingen viser: Minimum (højst 8 hp): åbner melder sin farve på 3-trinnet, også med en feature. Svarer vælger udgang eller afmelder."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "2♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12
+    ],
+    "H": [
+     10,
+     9,
+     8,
+     6,
+     5,
+     3
+    ],
+    "D": [
+     14,
+     8,
+     7,
+     4
+    ],
+    "C": [
+     11,
+     8
+    ]
+   },
+   "svar": "3♥",
+   "forklaring": "7 hp og fordelingen 1-6-4-2: 3♥. Meldingen viser: Minimum (højst 8 hp): åbner melder sin farve på 3-trinnet, også med en feature. Svarer vælger udgang eller afmelder."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     11,
+     10,
+     8,
+     6,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     10,
+     3
+    ],
+    "D": [
+     6,
+     5,
+     4
+    ],
+    "C": []
+   },
+   "svar": "3♥",
+   "forklaring": "11 hp og fordelingen 6-4-3-0: 3♥. Meldingen viser: Ikke-minimum (9–11 hp) med en feature i hjerter: es eller konge, aldrig singleton eller renonce. Krav."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     8,
+     7,
+     5,
+     4,
+     2
+    ],
+    "H": [
+     11,
+     5
+    ],
+    "D": [
+     14,
+     7
+    ],
+    "C": [
+     11,
+     6,
+     3
+    ]
+   },
+   "svar": "3♦",
+   "forklaring": "9 hp og fordelingen 6-2-2-3: 3♦. Meldingen viser: Ikke-minimum (9–11 hp) med en feature i ruder: es eller konge, aldrig singleton eller renonce. Krav."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "2♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     12,
+     9,
+     8,
+     7,
+     3
+    ],
+    "H": [
+     11,
+     8,
+     5,
+     4,
+     3,
+     2
+    ],
+    "D": [],
+    "C": []
+   },
+   "svar": "3♠",
+   "forklaring": "10 hp og fordelingen 7-6-0-0: 3♠. Meldingen viser: Ikke-minimum (9–11 hp) med en feature i spar: es eller konge, aldrig singleton eller renonce. Krav."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12
+    ],
+    "H": [
+     12,
+     10,
+     3
+    ],
+    "D": [
+     14,
+     10,
+     9,
+     8,
+     6,
+     3
+    ],
+    "C": [
+     13,
+     9,
+     2
+    ]
+   },
+   "svar": "3♣",
+   "forklaring": "11 hp og fordelingen 1-3-6-3: 3♣. Meldingen viser: Ikke-minimum (9–11 hp) med en feature i klør: es eller konge, aldrig singleton eller renonce. Krav."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     12,
+     9,
+     5,
+     2
+    ],
+    "H": [
+     9,
+     6
+    ],
+    "D": [
+     10,
+     2
+    ],
+    "C": [
+     10,
+     7,
+     4
+    ]
+   },
+   "svar": "3NT",
+   "forklaring": "9 hp og fordelingen 6-2-2-3: 3NT. Meldingen viser: Ikke-minimum med en solid farve (E-K-D) og ingen feature: åbner foreslår 3NT."
+  }
+ ],
+ "faldgruber": [
+  "2NT er ikke naturligt og ikke Ogust: det spørger, om åbner kan lide sin hånd. Aftal og alerter, om I spiller feature-spørgsmål eller Ogust; et par kan ikke spille begge.",
+  "En feature er et es eller en konge, aldrig en singleton eller renonce (og kun sjældent en dame eller knægt med længde). Åbner melder derfor ikke en singleton som ny farve.",
+  "Med et minimum melder åbner 3 i sin farve, også med en feature. En ny farve lover både et ikke-minimum og en feature.",
+  "Svarers spærmeldinger følger Loven (3 i farven med 3 trumf, 4 med 4+), ikke 2NT. 2NT er til udgangsinteresse."
+ ],
+ "aabne": [
+  "Grænsen mellem minimum og ikke-minimum er ikke fast: Larry Cohen siger cirka 6–8 og 9–11 hp, men plads, zone og farvens kvalitet kan flytte den. Træneren sætter minimum til højst 8 hp.",
+  "Svarer med 14 hp og med 20+ hp, egen 6-farve (en ny farve er krav) og åbnerhænder uden feature men med et ikke-minimum uden solid farve er ikke med i træneren; kilderne afgør dem ikke.",
+  "Åbnerhænder med features i flere farver eller med både en solid farve og en feature er ikke med; kilderne siger ikke, hvilket bud åbner vælger.",
+  "Svarers rebud efter åbners svar og 4-trinnsspring efter 2NT (en 5-farve ved 6-5) er ikke med.",
+  "Larry Cohen anbefaler feature-spørgsmålet; en mindre del af spillerne bruger Ogust (se Ogust-kortet)."
+ ],
+ "relaterede": [
+  "Ogust 2NT og svar på svag 2",
+  "Multi 2♦",
+  "Muiderberg (Bikini) 2♥/2♠"
+ ],
+ "traener": {
+  "url": "traener.html?k=feature-ask",
+  "pool": "pools/feature-ask.json"
+ }
+}

@@ -1,0 +1,184 @@
+2NT-feature-spørgsmål efter svag 2 (2♦, 2♥ og 2♠)
+beskrivelse: Efter makkers svage 2 (2♦, 2♥ eller 2♠) spørger 2NT: "Kan du lide din hånd?" Åbner melder 3 i sin farve med et minimum, en ny farve på 3-trinnet med et ikke-minimum og en feature (es eller konge, aldrig singleton eller renonce) i farven, og 3NT med et ikke-minimum med en solid farve (E-K-D) uden feature. Larry Cohens standard; Ogust er den anden udgave.
+
+# Regelfilen er bygget efter kritisk gennemgang og kildetjek (se docs/specs/SPEC-feature-ask-traener.md):
+#  - Larry Cohen (Feature Ask (2NT) og Responding to Weak 2-bids): de fleste bruger 2NT som feature-spørgsmål, en lille del som Ogust. Åbner melder 3 i farven med et minimum (også med en feature), en ny farve med en feature (es eller konge) og et ikke-minimum, og 3NT med et ikke-minimum og en solid eller meget god farve uden feature. Minimum er cirka 6–8 hp, maksimum 9–11 (afhænger af plads, zone og farvens kvalitet).
+#  - Svagt 2-åbning: 6-farve og 5–11 hp, som Franks Ogust-kort (grænsen mellem minimum og ikke-minimum sat til 8/9 hp efter Larry Cohen).
+#  - Svarer: 2NT med udgangsinteresse; Larry Cohen siger pas med højst 13 hp uden 3-korts støtte, og ellers hævning efter Loven (3 i farven med 3 trumf, 4 i farven med 4+). 2NT sættes til 15+ hp (som Franks Ogust-kort); 14 hp er uden for, fordi kilden ikke afgør dem. Hænder med egen 6-farve (ny farve, krav) og 20+ hp er uden for.
+#  - Åbner: hænder med et ikke-minimum uden feature og uden solid farve (kilden siger ikke, hvad åbner melder), hænder med solid farve og en feature (3NT eller feature) og hænder med features i flere farver (kilden siger ikke, hvilken åbner melder) er uden for.
+#  - Meldeforløbet er uforstyrret. `rolle` følger hånden: Svarer/Åbner.
+
+situationer:
+
+  # ---------------- 2♠: svarers melding ----------------
+  - id: svarer_2sp
+    forloeb: "2♠ - Pas - ?"
+    trumf: spar
+    uden_for:
+      - "hp == 14"
+      - "hp >= 20"
+      - "hjerter >= 6 eller ruder >= 6 eller kloer >= 6"
+    regler:
+      - melding: "2NT"
+        betingelse: "hp >= 15"
+        viser: "Feature-spørgsmål (alerteres): udgangsinteresse, 15+ hp. Åbner viser, om han er minimum, og hvor hans feature er. Rundekrav"
+        viser_en: "Feature ask (alerted): game interest, 15+ HCP. Opener shows whether he is minimum and where his feature is. Forcing for a round"
+      - melding: "4♠"
+        betingelse: "hp <= 13 og trumf >= 4"
+        viser: "Spærmelding efter Loven: 4+ spar giver 10 trumf, så parret melder i 4-trinnet uden udgangsinteresse"
+        viser_en: "Preempt by the Law: four or more spades make ten trumps, so the partnership bids at the four level without game interest"
+      - melding: "3♠"
+        betingelse: "hp <= 13 og trumf == 3"
+        viser: "Spærmelding efter Loven: 3 spar giver 9 trumf, så parret melder i 3-trinnet uden udgangsinteresse"
+        viser_en: "Preempt by the Law: three spades make nine trumps, so the partnership bids at the three level without game interest"
+      - melding: "Pas"
+        betingelse: "hp <= 13 og trumf <= 2"
+        viser: "Ingen udgangsinteresse og højst 2 spar: ingen støtte at spærre med"
+        viser_en: "No game interest and at most two spades: no support to preempt with"
+
+  # ---------------- 2♠ - 2NT: åbners svar ----------------
+  - id: aabner_2sp
+    forloeb: "2♠ - Pas - 2NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "spar == 6 og hp >= 5 og hp <= 11"
+    uden_for:
+      - "hp >= 9 og ikke (kontrol(hjerter) > 0 og hjerter >= 2) og ikke (kontrol(ruder) > 0 og ruder >= 2) og ikke (kontrol(kloer) > 0 og kloer >= 2) og trumftoppe(spar) < 3"
+      - "hp >= 9 og trumftoppe(spar) == 3 og ((kontrol(hjerter) > 0 og hjerter >= 2) eller (kontrol(ruder) > 0 og ruder >= 2) eller (kontrol(kloer) > 0 og kloer >= 2))"
+      - "((kontrol(hjerter) > 0 og hjerter >= 2) og (kontrol(ruder) > 0 og ruder >= 2)) eller ((kontrol(hjerter) > 0 og hjerter >= 2) og (kontrol(kloer) > 0 og kloer >= 2)) eller ((kontrol(ruder) > 0 og ruder >= 2) og (kontrol(kloer) > 0 og kloer >= 2))"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 9 og trumftoppe(spar) == 3"
+        viser: "Ikke-minimum med en solid farve (E-K-D) og ingen feature: åbner foreslår 3NT"
+        viser_en: "Not a minimum, with a solid suit (A-K-Q) and no feature: opener suggests 3NT"
+      - melding: "3♥"
+        betingelse: "hp >= 9 og (kontrol(hjerter) > 0 og hjerter >= 2)"
+        viser: "Ikke-minimum (9–11 hp) med en feature i hjerter: es eller konge, aldrig singleton eller renonce. Krav"
+        viser_en: "Not a minimum (9–11 HCP) with a feature in hearts: an ace or a king, never a singleton or void. Forcing"
+      - melding: "3♦"
+        betingelse: "hp >= 9 og (kontrol(ruder) > 0 og ruder >= 2)"
+        viser: "Ikke-minimum (9–11 hp) med en feature i ruder: es eller konge, aldrig singleton eller renonce. Krav"
+        viser_en: "Not a minimum (9–11 HCP) with a feature in diamonds: an ace or a king, never a singleton or void. Forcing"
+      - melding: "3♣"
+        betingelse: "hp >= 9 og (kontrol(kloer) > 0 og kloer >= 2)"
+        viser: "Ikke-minimum (9–11 hp) med en feature i klør: es eller konge, aldrig singleton eller renonce. Krav"
+        viser_en: "Not a minimum (9–11 HCP) with a feature in clubs: an ace or a king, never a singleton or void. Forcing"
+      - melding: "3♠"
+        betingelse: "hp <= 8"
+        viser: "Minimum (højst 8 hp): åbner melder sin farve på 3-trinnet, også med en feature. Svarer vælger udgang eller afmelder"
+        viser_en: "A minimum (at most 8 HCP): opener rebids his suit at the three level, even with a feature. Responder chooses game or signs off"
+
+
+  # ---------------- 2♥: svarers melding ----------------
+  - id: svarer_2hj
+    forloeb: "2♥ - Pas - ?"
+    trumf: hjerter
+    uden_for:
+      - "hp == 14"
+      - "hp >= 20"
+      - "spar >= 6 eller ruder >= 6 eller kloer >= 6"
+    regler:
+      - melding: "2NT"
+        betingelse: "hp >= 15"
+        viser: "Feature-spørgsmål (alerteres): udgangsinteresse, 15+ hp. Åbner viser, om han er minimum, og hvor hans feature er. Rundekrav"
+        viser_en: "Feature ask (alerted): game interest, 15+ HCP. Opener shows whether he is minimum and where his feature is. Forcing for a round"
+      - melding: "4♥"
+        betingelse: "hp <= 13 og trumf >= 4"
+        viser: "Spærmelding efter Loven: 4+ hjerter giver 10 trumf, så parret melder i 4-trinnet uden udgangsinteresse"
+        viser_en: "Preempt by the Law: four or more hearts make ten trumps, so the partnership bids at the four level without game interest"
+      - melding: "3♥"
+        betingelse: "hp <= 13 og trumf == 3"
+        viser: "Spærmelding efter Loven: 3 hjerter giver 9 trumf, så parret melder i 3-trinnet uden udgangsinteresse"
+        viser_en: "Preempt by the Law: three hearts make nine trumps, so the partnership bids at the three level without game interest"
+      - melding: "Pas"
+        betingelse: "hp <= 13 og trumf <= 2"
+        viser: "Ingen udgangsinteresse og højst 2 hjerter: ingen støtte at spærre med"
+        viser_en: "No game interest and at most two hearts: no support to preempt with"
+
+  # ---------------- 2♥ - 2NT: åbners svar ----------------
+  - id: aabner_2hj
+    forloeb: "2♥ - Pas - 2NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hjerter == 6 og hp >= 5 og hp <= 11"
+    uden_for:
+      - "hp >= 9 og ikke (kontrol(spar) > 0 og spar >= 2) og ikke (kontrol(ruder) > 0 og ruder >= 2) og ikke (kontrol(kloer) > 0 og kloer >= 2) og trumftoppe(hjerter) < 3"
+      - "hp >= 9 og trumftoppe(hjerter) == 3 og ((kontrol(spar) > 0 og spar >= 2) eller (kontrol(ruder) > 0 og ruder >= 2) eller (kontrol(kloer) > 0 og kloer >= 2))"
+      - "((kontrol(spar) > 0 og spar >= 2) og (kontrol(ruder) > 0 og ruder >= 2)) eller ((kontrol(spar) > 0 og spar >= 2) og (kontrol(kloer) > 0 og kloer >= 2)) eller ((kontrol(ruder) > 0 og ruder >= 2) og (kontrol(kloer) > 0 og kloer >= 2))"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 9 og trumftoppe(hjerter) == 3"
+        viser: "Ikke-minimum med en solid farve (E-K-D) og ingen feature: åbner foreslår 3NT"
+        viser_en: "Not a minimum, with a solid suit (A-K-Q) and no feature: opener suggests 3NT"
+      - melding: "3♠"
+        betingelse: "hp >= 9 og (kontrol(spar) > 0 og spar >= 2)"
+        viser: "Ikke-minimum (9–11 hp) med en feature i spar: es eller konge, aldrig singleton eller renonce. Krav"
+        viser_en: "Not a minimum (9–11 HCP) with a feature in spades: an ace or a king, never a singleton or void. Forcing"
+      - melding: "3♦"
+        betingelse: "hp >= 9 og (kontrol(ruder) > 0 og ruder >= 2)"
+        viser: "Ikke-minimum (9–11 hp) med en feature i ruder: es eller konge, aldrig singleton eller renonce. Krav"
+        viser_en: "Not a minimum (9–11 HCP) with a feature in diamonds: an ace or a king, never a singleton or void. Forcing"
+      - melding: "3♣"
+        betingelse: "hp >= 9 og (kontrol(kloer) > 0 og kloer >= 2)"
+        viser: "Ikke-minimum (9–11 hp) med en feature i klør: es eller konge, aldrig singleton eller renonce. Krav"
+        viser_en: "Not a minimum (9–11 HCP) with a feature in clubs: an ace or a king, never a singleton or void. Forcing"
+      - melding: "3♥"
+        betingelse: "hp <= 8"
+        viser: "Minimum (højst 8 hp): åbner melder sin farve på 3-trinnet, også med en feature. Svarer vælger udgang eller afmelder"
+        viser_en: "A minimum (at most 8 HCP): opener rebids his suit at the three level, even with a feature. Responder chooses game or signs off"
+
+
+  # ---------------- 2♦: svarers melding ----------------
+  - id: svarer_2ru
+    forloeb: "2♦ - Pas - ?"
+    trumf: ruder
+    uden_for:
+      - "hp == 14"
+      - "hp >= 20"
+      - "spar >= 6 eller hjerter >= 6 eller kloer >= 6"
+    regler:
+      - melding: "2NT"
+        betingelse: "hp >= 15"
+        viser: "Feature-spørgsmål (alerteres): udgangsinteresse, 15+ hp. Åbner viser, om han er minimum, og hvor hans feature er. Rundekrav"
+        viser_en: "Feature ask (alerted): game interest, 15+ HCP. Opener shows whether he is minimum and where his feature is. Forcing for a round"
+      - melding: "4♦"
+        betingelse: "hp <= 13 og trumf >= 4"
+        viser: "Spærmelding efter Loven: 4+ ruder giver 10 trumf, så parret melder i 4-trinnet uden udgangsinteresse"
+        viser_en: "Preempt by the Law: four or more diamonds make ten trumps, so the partnership bids at the four level without game interest"
+      - melding: "3♦"
+        betingelse: "hp <= 13 og trumf == 3"
+        viser: "Spærmelding efter Loven: 3 ruder giver 9 trumf, så parret melder i 3-trinnet uden udgangsinteresse"
+        viser_en: "Preempt by the Law: three diamonds make nine trumps, so the partnership bids at the three level without game interest"
+      - melding: "Pas"
+        betingelse: "hp <= 13 og trumf <= 2"
+        viser: "Ingen udgangsinteresse og højst 2 ruder: ingen støtte at spærre med"
+        viser_en: "No game interest and at most two diamonds: no support to preempt with"
+
+  # ---------------- 2♦ - 2NT: åbners svar ----------------
+  - id: aabner_2ru
+    forloeb: "2♦ - Pas - 2NT - Pas - ?"
+    trumf: ruder
+    forudsaetning: "ruder == 6 og hp >= 5 og hp <= 11"
+    uden_for:
+      - "hp >= 9 og ikke (kontrol(spar) > 0 og spar >= 2) og ikke (kontrol(hjerter) > 0 og hjerter >= 2) og ikke (kontrol(kloer) > 0 og kloer >= 2) og trumftoppe(ruder) < 3"
+      - "hp >= 9 og trumftoppe(ruder) == 3 og ((kontrol(spar) > 0 og spar >= 2) eller (kontrol(hjerter) > 0 og hjerter >= 2) eller (kontrol(kloer) > 0 og kloer >= 2))"
+      - "((kontrol(spar) > 0 og spar >= 2) og (kontrol(hjerter) > 0 og hjerter >= 2)) eller ((kontrol(spar) > 0 og spar >= 2) og (kontrol(kloer) > 0 og kloer >= 2)) eller ((kontrol(hjerter) > 0 og hjerter >= 2) og (kontrol(kloer) > 0 og kloer >= 2))"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 9 og trumftoppe(ruder) == 3"
+        viser: "Ikke-minimum med en solid farve (E-K-D) og ingen feature: åbner foreslår 3NT"
+        viser_en: "Not a minimum, with a solid suit (A-K-Q) and no feature: opener suggests 3NT"
+      - melding: "3♠"
+        betingelse: "hp >= 9 og (kontrol(spar) > 0 og spar >= 2)"
+        viser: "Ikke-minimum (9–11 hp) med en feature i spar: es eller konge, aldrig singleton eller renonce. Krav"
+        viser_en: "Not a minimum (9–11 HCP) with a feature in spades: an ace or a king, never a singleton or void. Forcing"
+      - melding: "3♥"
+        betingelse: "hp >= 9 og (kontrol(hjerter) > 0 og hjerter >= 2)"
+        viser: "Ikke-minimum (9–11 hp) med en feature i hjerter: es eller konge, aldrig singleton eller renonce. Krav"
+        viser_en: "Not a minimum (9–11 HCP) with a feature in hearts: an ace or a king, never a singleton or void. Forcing"
+      - melding: "3♣"
+        betingelse: "hp >= 9 og (kontrol(kloer) > 0 og kloer >= 2)"
+        viser: "Ikke-minimum (9–11 hp) med en feature i klør: es eller konge, aldrig singleton eller renonce. Krav"
+        viser_en: "Not a minimum (9–11 HCP) with a feature in clubs: an ace or a king, never a singleton or void. Forcing"
+      - melding: "3♦"
+        betingelse: "hp <= 8"
+        viser: "Minimum (højst 8 hp): åbner melder sin farve på 3-trinnet, også med en feature. Svarer vælger udgang eller afmelder"
+        viser_en: "A minimum (at most 8 HCP): opener rebids his suit at the three level, even with a feature. Responder chooses game or signs off"
