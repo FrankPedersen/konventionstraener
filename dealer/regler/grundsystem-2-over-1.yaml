@@ -1,0 +1,173 @@
+Grundsystem 2 over 1 (2/1 game force)
+beskrivelse: Standard 2/1 game force: svarers melding over makkers 1♥ eller 1♠ (hævning, 1♠, 1NT forcerende 6–12 hp, to over en med 13+ hp og udgangskrav) og åbners genmelding efter 1NT. Larry Cohen, Fred Gitelman, Wikipedia, Bath City og Dubois.
+
+# Regelfilen er bygget efter kritisk gennemgang og kildetjek (se docs/specs/SPEC-grundsystem-2-over-1.md):
+#  - To over en (2♣/2♦, over 1♠ også 2♥) har 13+ hp og 5+ kort i den længste lavere farve (Larry Cohen: 13 for 2-trinnet); udgangskrav.
+#  - 1NT er forcerende og viser 6–12 hp uden støtte og uden en farve på 1-trinnet (Cohen, Dubois); hænder med 10–12 hp og 3 trumf er uden for, fordi kilderne er uenige.
+#  - Hævning: 2M 6–9 hp med 3+ trumf, 3M 10–12 hp med 4+ trumf (Wikipedia, Bath City). 13+ hp med 4+ trumf er Jacoby 2NT eller splinter (egne trænere).
+#  - Åbners genmelding efter 1NT (Cohen, Dubois): 2NT 18–19 jævn, 3M 15–17 med 6+ kort, 2M med 6+ kort og højst 14 hp, reverse 17+, ellers den længste minor (mindst 3 kort).
+#  - 15–17 hp jævn med en 5-farve i major åbner 1NT og er derfor ikke med. Meldeforløbet er uforstyrret.
+
+situationer:
+
+  # ---------------- 1♥: svarers melding ----------------
+  - id: svarer_1hj
+    forloeb: "1♥ - Pas - ?"
+    trumf: hjerter
+    uden_for:
+      - "hp >= 18"
+      - "hp >= 13 og trumf >= 4"
+      - "hp >= 10 og hp <= 12 og trumf == 3"
+      - "hp <= 9 og trumf >= 5"
+      - "hp <= 9 og trumf == 3 og spar >= 4"
+      - "hp >= 13 og spar >= 4 og (ruder >= 5 eller kloer >= 5)"
+      - "hp >= 13 og spar <= 3 og ruder <= 4 og kloer <= 4"
+      - "hp >= 13 og ruder >= 5 og kloer >= 5 og ikke (ruder længere end kloer) og ikke (kloer længere end ruder)"
+    regler:
+      - melding: "Pas"
+        betingelse: "hp <= 5"
+        viser: "For få point til at svare"
+        viser_en: "Too few points to respond"
+      - melding: "2♥"
+        betingelse: "hp >= 6 og hp <= 9 og trumf >= 3"
+        viser: "Simpel hævning: 6–9 hp og 3+ hjerter"
+        viser_en: "Simple raise: 6–9 HCP and 3+ hearts"
+      - melding: "3♥"
+        betingelse: "hp >= 10 og hp <= 12 og trumf >= 4"
+        viser: "Begrænset hævning: 10–12 hp og 4+ hjerter (inviterer til udgang)"
+        viser_en: "Limit raise: 10–12 HCP and 4+ hearts (invites game)"
+      - melding: "1♠"
+        betingelse: "hp >= 6 og spar >= 4 og ikke (hp <= 9 og trumf >= 3) og ikke (hp >= 10 og trumf >= 4)"
+        viser: "Naturlig ny farve på 1-trinnet: 4+ spar, 6+ hp; rundekrav"
+        viser_en: "Natural new suit at the one level: 4+ spades, 6+ HCP; forcing for one round"
+      - melding: "2♦"
+        betingelse: "hp >= 13 og ruder >= 5 og ruder længere end kloer"
+        viser: "To over en: 13+ hp, 5+ ruder (den længste farve); udgangskrav"
+        viser_en: "Two over one: 13+ HCP, 5+ diamonds (the longest suit); game forcing"
+      - melding: "2♣"
+        betingelse: "hp >= 13 og kloer >= 5 og kloer længere end ruder"
+        viser: "To over en: 13+ hp, 5+ klør (den længste farve); udgangskrav"
+        viser_en: "Two over one: 13+ HCP, 5+ clubs (the longest suit); game forcing"
+      - melding: "1NT"
+        betingelse: "hp >= 6 og hp <= 12 og spar <= 3 og ikke (hp <= 9 og trumf >= 3) og ikke (hp >= 10 og trumf >= 4)"
+        viser: "Forcerende 1NT: 6–12 hp uden støtte og uden en farve på 1-trinnet; rundekrav"
+        viser_en: "Forcing 1NT: 6–12 HCP without support and without a suit at the one level; forcing for one round"
+
+  # ---------------- 1♠: svarers melding ----------------
+  - id: svarer_1sp
+    forloeb: "1♠ - Pas - ?"
+    trumf: spar
+    uden_for:
+      - "hp >= 18"
+      - "hp >= 13 og trumf >= 4"
+      - "hp >= 10 og hp <= 12 og trumf == 3"
+      - "hp <= 9 og trumf >= 5"
+      - "hp >= 13 og hjerter <= 4 og ruder <= 4 og kloer <= 4"
+      - "hp >= 13 og hjerter >= 5 og ruder >= 5 og ikke (hjerter længere end ruder) og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)"
+      - "hp >= 13 og hjerter >= 5 og kloer >= 5 og ikke (hjerter længere end kloer) og ikke (kloer længere end hjerter) og ikke (ruder længere end hjerter)"
+      - "hp >= 13 og kloer >= 5 og ruder >= 5 og ikke (kloer længere end ruder) og ikke (ruder længere end kloer) og ikke (hjerter længere end kloer)"
+    regler:
+      - melding: "Pas"
+        betingelse: "hp <= 5"
+        viser: "For få point til at svare"
+        viser_en: "Too few points to respond"
+      - melding: "2♠"
+        betingelse: "hp >= 6 og hp <= 9 og trumf >= 3"
+        viser: "Simpel hævning: 6–9 hp og 3+ spar"
+        viser_en: "Simple raise: 6–9 HCP and 3+ spades"
+      - melding: "3♠"
+        betingelse: "hp >= 10 og hp <= 12 og trumf >= 4"
+        viser: "Begrænset hævning: 10–12 hp og 4+ spar (inviterer til udgang)"
+        viser_en: "Limit raise: 10–12 HCP and 4+ spades (invites game)"
+      - melding: "2♥"
+        betingelse: "hp >= 13 og hjerter >= 5 og hjerter længere end ruder og hjerter længere end kloer"
+        viser: "To over en: 13+ hp, 5+ hjerter (den længste farve); udgangskrav"
+        viser_en: "Two over one: 13+ HCP, 5+ hearts (the longest suit); game forcing"
+      - melding: "2♦"
+        betingelse: "hp >= 13 og ruder >= 5 og ruder længere end hjerter og ruder længere end kloer"
+        viser: "To over en: 13+ hp, 5+ ruder (den længste farve); udgangskrav"
+        viser_en: "Two over one: 13+ HCP, 5+ diamonds (the longest suit); game forcing"
+      - melding: "2♣"
+        betingelse: "hp >= 13 og kloer >= 5 og kloer længere end hjerter og kloer længere end ruder"
+        viser: "To over en: 13+ hp, 5+ klør (den længste farve); udgangskrav"
+        viser_en: "Two over one: 13+ HCP, 5+ clubs (the longest suit); game forcing"
+      - melding: "1NT"
+        betingelse: "hp >= 6 og hp <= 12 og ikke (hp <= 9 og trumf >= 3) og ikke (hp >= 10 og trumf >= 4)"
+        viser: "Forcerende 1NT: 6–12 hp uden støtte og uden en farve på 1-trinnet; rundekrav"
+        viser_en: "Forcing 1NT: 6–12 HCP without support and without a suit at the one level; forcing for one round"
+
+  # ---------------- 1♥ - 1NT: åbners genmelding ----------------
+  - id: aabner_1hj
+    forloeb: "1♥ - Pas - 1NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "trumf >= 5 og hp >= 12 og hp <= 19 og ikke (jævn og hp >= 15 og hp <= 17)"
+    uden_for:
+      - "hp == 15 og trumf >= 6"
+      - "trumf >= 6 og spar >= 4"
+      - "trumf >= 6 og hp >= 18"
+      - "spar >= 4 og hp <= 16"
+      - "hp >= 19 og ikke jævn"
+      - "kloer >= 4 og ruder >= 4 og ikke (ruder længere end kloer) og ikke (kloer længere end ruder)"
+    regler:
+      - melding: "2NT"
+        betingelse: "jævn og hp >= 18 og hp <= 19"
+        viser: "Jævn 18–19 hp (mere end en 1NT-åbning); inviterer til udgang"
+        viser_en: "Balanced 18–19 HCP (more than a 1NT opening); invites game"
+      - melding: "3♥"
+        betingelse: "trumf >= 6 og hp >= 15 og hp <= 17"
+        viser: "6+ hjerter og 15–17 hp; inviterer til udgang"
+        viser_en: "6+ hearts and 15–17 HCP; invites game"
+      - melding: "2♥"
+        betingelse: "trumf >= 6 og hp <= 14"
+        viser: "6+ hjerter og højst 14 hp; ikke krav"
+        viser_en: "6+ hearts and at most 14 HCP; not forcing"
+      - melding: "2♠"
+        betingelse: "spar >= 4 og hp >= 17"
+        viser: "Reverse: 4+ spar og 17+ hp; krav i en runde"
+        viser_en: "Reverse: 4+ spades and 17+ HCP; forcing for one round"
+      - melding: "2♦"
+        betingelse: "ruder >= 3 og ruder længere end kloer og trumf <= 5 og ikke (jævn og hp >= 18) og ikke (spar >= 4 og hp >= 17)"
+        viser: "Naturlig: mindst 3 ruder (den længste minor); kan være kort, hvis åbner er jævn"
+        viser_en: "Natural: at least 3 diamonds (the longer minor); may be short if opener is balanced"
+      - melding: "2♣"
+        betingelse: "kloer >= 3 og ikke (ruder længere end kloer) og trumf <= 5 og ikke (jævn og hp >= 18) og ikke (spar >= 4 og hp >= 17)"
+        viser: "Naturlig: mindst 3 klør (den længste minor, ved 3-3 klør); kan være kort, hvis åbner er jævn"
+        viser_en: "Natural: at least 3 clubs (the longer minor, clubs with 3-3); may be short if opener is balanced"
+
+  # ---------------- 1♠ - 1NT: åbners genmelding ----------------
+  - id: aabner_1sp
+    forloeb: "1♠ - Pas - 1NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "trumf >= 5 og hp >= 12 og hp <= 19 og ikke (jævn og hp >= 15 og hp <= 17)"
+    uden_for:
+      - "hp == 15 og trumf >= 6"
+      - "trumf >= 6 og hjerter >= 4"
+      - "trumf >= 6 og hp >= 18"
+      - "hjerter >= 4 og hp <= 16"
+      - "hp >= 19 og ikke jævn"
+      - "kloer >= 4 og ruder >= 4 og ikke (ruder længere end kloer) og ikke (kloer længere end ruder)"
+    regler:
+      - melding: "2NT"
+        betingelse: "jævn og hp >= 18 og hp <= 19"
+        viser: "Jævn 18–19 hp (mere end en 1NT-åbning); inviterer til udgang"
+        viser_en: "Balanced 18–19 HCP (more than a 1NT opening); invites game"
+      - melding: "3♠"
+        betingelse: "trumf >= 6 og hp >= 15 og hp <= 17"
+        viser: "6+ spar og 15–17 hp; inviterer til udgang"
+        viser_en: "6+ spades and 15–17 HCP; invites game"
+      - melding: "2♠"
+        betingelse: "trumf >= 6 og hp <= 14"
+        viser: "6+ spar og højst 14 hp; ikke krav"
+        viser_en: "6+ spades and at most 14 HCP; not forcing"
+      - melding: "2♥"
+        betingelse: "hjerter >= 4 og hp >= 17"
+        viser: "Reverse: 4+ hjerter og 17+ hp; krav i en runde"
+        viser_en: "Reverse: 4+ hearts and 17+ HCP; forcing for one round"
+      - melding: "2♦"
+        betingelse: "ruder >= 3 og ruder længere end kloer og trumf <= 5 og ikke (jævn og hp >= 18) og ikke (hjerter >= 4 og hp >= 17)"
+        viser: "Naturlig: mindst 3 ruder (den længste minor); kan være kort, hvis åbner er jævn"
+        viser_en: "Natural: at least 3 diamonds (the longer minor); may be short if opener is balanced"
+      - melding: "2♣"
+        betingelse: "kloer >= 3 og ikke (ruder længere end kloer) og trumf <= 5 og ikke (jævn og hp >= 18) og ikke (hjerter >= 4 og hp >= 17)"
+        viser: "Naturlig: mindst 3 klør (den længste minor, ved 3-3 klør); kan være kort, hvis åbner er jævn"
+        viser_en: "Natural: at least 3 clubs (the longer minor, clubs with 3-3); may be short if opener is balanced"
