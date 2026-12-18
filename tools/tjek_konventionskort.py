@@ -53,6 +53,15 @@ for navn in index:
     if not (ROD / navn).exists():
         fejl.append(f"index.json: {navn} findes ikke")
 
+# Træn-emnet "Doblinger" (data/konventioner.json) og kortets gruppe "Doblinger" (navn med "dobling") skal være de samme kort.
+_konv = json.loads((ROD.parent / "konventioner.json").read_text(encoding="utf-8"))
+_emne = {k["id"] for k in _konv if k.get("emne") == "doblinger"}
+_gruppe = {k["id"] for p in filer for k in [json.loads(p.read_text(encoding="utf-8"))]
+           if k.get("type") != "modspil" and k.get("kategori") not in ("aabning", "svar", "genmelding", "slem", "modspil")
+           and "dobling" in k.get("navn", "").lower()}
+if _emne != _gruppe:
+    fejl.append(f"Træn-emnet Doblinger og kortets gruppe Doblinger er forskellige: kun i emnet {sorted(_emne - _gruppe)}, kun i gruppen {sorted(_gruppe - _emne)}")
+
 if fejl:
     print("\n".join(fejl))
     sys.exit(1)
