@@ -1,0 +1,1118 @@
+{
+  "skabelon": "konvention/2",
+  "type": "melding",
+  "id": "xyz",
+  "navn": "XYZ (2♣ relæ og 2♦ udgangskrav)",
+  "undertitel": "Efter tre ettrins-meldinger i træk: 2♣ er relæ til 2♦, og 2♦ er kunstigt udgangskrav",
+  "kilde": "Wikipedia (XYZ convention), Cuebids, BBO-forummet (XYZ convention), Larry Cohen, Ocala-notatet X-Y-Z Convention og bridgetricks.com; kildetjek 18. december 2026",
+  "kategori": "genmelding",
+  "noegle": "gul",
+  "alert": "2♣ og 2♦ alerteres",
+  "formaal": "At købe en ekstra melderunde på 2-trinnet, så svarer kan vise en invitationshånd eller et udgangskrav, før kontrakten vælges.",
+  "forveksles": [
+    "XY-sans (efter åbners 1NT-genmelding)",
+    "Fjerde farve krav",
+    "New Minor Forcing",
+    "Crowhurst"
+  ],
+  "situation": {
+    "auction": [
+      [
+        "Makker",
+        "1♦"
+      ],
+      [
+        "Modstander",
+        "Pas"
+      ],
+      [
+        "Dig",
+        "1♥"
+      ],
+      [
+        "Modstander",
+        "Pas"
+      ],
+      [
+        "Makker",
+        "1♠"
+      ],
+      [
+        "Modstander",
+        "Pas"
+      ],
+      [
+        "Dig",
+        "?"
+      ]
+    ],
+    "tekst": "Åbner, svarer og åbner har meldt tre ettrins-meldinger i træk. Modstanderne passer.",
+    "gaelderFor": "1♦ – 1♥ – 1♠ og 1♣ – 1♥ – 1♠ (åbners tredje melding er en farve på ettrinnet) i uforstyrret meldeforløb"
+  },
+  "kortfortalt": "Svarers 2♣ er et kunstigt relæ: åbner melder 2♦, og svarer passer med en svag hånd med ruder eller beskriver bagefter en invitationshånd. Svarers 2♦ er kunstigt udgangskrav, og åbner beskriver sin hånd.",
+  "meldinger": [
+    {
+      "gruppe": "Svarers melding efter 1♦ – 1♥ – 1♠ (samme efter 1♣ – 1♥ – 1♠)"
+    },
+    {
+      "bud": "2♣",
+      "noegle": "gul",
+      "viser": "Relæ (alerteres): åbner melder 2♦. Svag hånd med ruder (svarer passer) eller en invitationshånd, der beskrives bagefter"
+    },
+    {
+      "bud": "2♦",
+      "noegle": "bla",
+      "viser": "Kunstigt udgangskrav (alerteres): siger intet om ruder; åbner beskriver sin hånd"
+    },
+    {
+      "bud": "2♥",
+      "noegle": "gron",
+      "viser": "Svagt afslag med mindst 5 hjerter"
+    },
+    {
+      "bud": "Pas",
+      "noegle": "gra",
+      "viser": "Svag hånd, hvor 1♠ er en fin kontrakt"
+    },
+    {
+      "bud": "3♣",
+      "noegle": "gra",
+      "viser": "Svagt afslag med lang kløver (altid til spil)"
+    }
+  ],
+  "fortsaettelser": [
+    {
+      "titel": "Åbner efter 2♣",
+      "auction": [
+        [
+          "Dig",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "2♦",
+          "noegle": "gul",
+          "viser": "Tvunget svar (alerteres): åbner melder altid 2♦ og siger intet om ruder"
+        }
+      ]
+    },
+    {
+      "titel": "Svarer efter 2♣ – 2♦ (invitationshænder)",
+      "auction": [
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "2♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Svag hånd med ruder (relæets svage betydning)"
+        },
+        {
+          "bud": "2♥",
+          "noegle": "gron",
+          "viser": "Invitation med 5+ hjerter"
+        },
+        {
+          "bud": "2NT",
+          "noegle": "brun",
+          "viser": "Naturlig invitation uden 5-farve"
+        },
+        {
+          "bud": "3♣",
+          "noegle": "gron",
+          "viser": "Invitation med 6+ klør"
+        },
+        {
+          "bud": "3♦",
+          "noegle": "gron",
+          "viser": "Invitation med 4+ ruder (efter 1♦)"
+        }
+      ],
+      "note": "Åbner passer med minimum og melder udgang med maksimum; kilderne beskriver ikke åbners afgørelse nærmere."
+    },
+    {
+      "titel": "Åbner efter 2♦ (udgangskrav)",
+      "auction": [
+        [
+          "Dig",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "2♥",
+          "noegle": "gron",
+          "viser": "Tre hjerter: støtte til svarers farve først"
+        },
+        {
+          "bud": "2NT",
+          "noegle": "brun",
+          "viser": "Jævn hånd uden støtte til hjerter"
+        },
+        {
+          "bud": "3♦ / 3♣",
+          "noegle": "gron",
+          "viser": "Hånden i trin: lang ruder eller en lang sidefarve i klør"
+        }
+      ],
+      "note": "Kilderne giver kun hovedlinjen: tre kort støtte først, så 2NT med jævn hånd og ellers hånden i trin."
+    }
+  ],
+  "indmelding": [
+    {
+      "situation": "Modparten melder ind efter åbners eller svarers ettrins-melding",
+      "noegle": "gra",
+      "regel": "Træneren dækker kun uforstyrret meldeforløb. Larry Cohen slår XYZ fra efter indmelding eller dobling, og de fleste par gør det samme; Wikipedia holder den tændt efter visse dobler og efter en ettrins-indmelding, indtil 1NT er passeret."
+    }
+  ],
+  "eksempler": [
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          13
+        ],
+        "H": [
+          14,
+          12,
+          11,
+          5,
+          3,
+          2
+        ],
+        "D": [
+          5,
+          4
+        ],
+        "C": [
+          12,
+          11,
+          8
+        ]
+      },
+      "svar": "2♦",
+      "forklaring": "17 hp og fordelingen 2-6-2-3: 2♦. Meldingen viser: Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          10
+        ],
+        "H": [
+          11,
+          10,
+          8,
+          7
+        ],
+        "D": [
+          13,
+          12,
+          8,
+          5
+        ],
+        "C": [
+          11,
+          10,
+          6,
+          5
+        ]
+      },
+      "svar": "2♣",
+      "forklaring": "7 hp og fordelingen 1-4-4-4: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): svag hånd med ruder. Åbner melder 2♦, og svarer passer."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [],
+        "H": [
+          13,
+          12,
+          10,
+          8,
+          6,
+          5
+        ],
+        "D": [
+          11,
+          7
+        ],
+        "C": [
+          12,
+          9,
+          8,
+          7,
+          2
+        ]
+      },
+      "svar": "2♥",
+      "forklaring": "8 hp og fordelingen 0-6-2-5: 2♥. Meldingen viser: Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          10,
+          8,
+          7
+        ],
+        "H": [
+          14,
+          8,
+          4,
+          2
+        ],
+        "D": [
+          5
+        ],
+        "C": [
+          13,
+          7,
+          6,
+          4,
+          2
+        ]
+      },
+      "svar": "Pas",
+      "forklaring": "7 hp og fordelingen 3-4-1-5: Pas. Meldingen viser: Svag hånd med 3 spar: 1♠ er en fin kontrakt."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          6
+        ],
+        "H": [
+          9,
+          7,
+          6,
+          4
+        ],
+        "D": [
+          14
+        ],
+        "C": [
+          12,
+          10,
+          9,
+          8,
+          6,
+          3,
+          2
+        ]
+      },
+      "svar": "3♣",
+      "forklaring": "6 hp og fordelingen 1-4-1-7: 3♣. Meldingen viser: Svagt afslag med lang kløver (altid til spil)."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          13,
+          12,
+          6,
+          4
+        ],
+        "H": [
+          6
+        ],
+        "D": [
+          14,
+          13,
+          10,
+          9,
+          5,
+          2
+        ],
+        "C": [
+          12,
+          10
+        ]
+      },
+      "svar": "2♦",
+      "forklaring": "14 hp og fordelingen 4-1-6-2: 2♦. Meldingen viser: Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "2♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          11
+        ],
+        "H": [
+          13,
+          12,
+          11,
+          10,
+          7,
+          6,
+          5,
+          4
+        ],
+        "D": [
+          12,
+          2
+        ],
+        "C": [
+          11,
+          9
+        ]
+      },
+      "svar": "2♥",
+      "forklaring": "10 hp og fordelingen 1-8-2-2: 2♥. Meldingen viser: Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "2♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          6,
+          4
+        ],
+        "H": [
+          13,
+          8,
+          3,
+          2
+        ],
+        "D": [
+          4,
+          2
+        ],
+        "C": [
+          14,
+          12,
+          11,
+          6,
+          5
+        ]
+      },
+      "svar": "2NT",
+      "forklaring": "10 hp og fordelingen 2-4-2-5: 2NT. Meldingen viser: Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "2♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          12,
+          8,
+          7
+        ],
+        "H": [
+          13,
+          12,
+          10,
+          7
+        ],
+        "D": [
+          9,
+          8,
+          4,
+          3
+        ],
+        "C": [
+          13,
+          8
+        ]
+      },
+      "svar": "3♦",
+      "forklaring": "10 hp og fordelingen 3-4-4-2: 3♦. Meldingen viser: Invitation med 4+ ruder (støtte til åbners farve)."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          13,
+          6,
+          4,
+          2
+        ],
+        "H": [
+          13,
+          12,
+          11
+        ],
+        "D": [
+          13,
+          12,
+          11,
+          8,
+          7,
+          4
+        ],
+        "C": []
+      },
+      "svar": "2♥",
+      "forklaring": "15 hp og fordelingen 4-3-6-0: 2♥. Meldingen viser: Tre hjerter: støtte til svarers farve kommer først."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          12,
+          11,
+          7,
+          3
+        ],
+        "H": [
+          11,
+          8
+        ],
+        "D": [
+          14,
+          12,
+          9,
+          7
+        ],
+        "C": [
+          13,
+          11,
+          6
+        ]
+      },
+      "svar": "2NT",
+      "forklaring": "14 hp og fordelingen 4-2-4-3: 2NT. Meldingen viser: Jævn hånd uden støtte til hjerter."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          11,
+          9,
+          7
+        ],
+        "H": [
+          14,
+          4
+        ],
+        "D": [
+          13,
+          10,
+          7,
+          5,
+          2
+        ],
+        "C": [
+          14,
+          9
+        ]
+      },
+      "svar": "3♦",
+      "forklaring": "16 hp og fordelingen 4-2-5-2: 3♦. Meldingen viser: Ujævn hånd uden støtte til hjerter: 5+ ruder."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [],
+        "H": [
+          14,
+          13,
+          11,
+          10,
+          6,
+          5,
+          3,
+          2
+        ],
+        "D": [
+          12,
+          9,
+          8,
+          6,
+          2
+        ],
+        "C": []
+      },
+      "svar": "2♣",
+      "forklaring": "10 hp og fordelingen 0-8-5-0: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): invitationshånd. Åbner melder 2♦, og svarer beskriver bagefter hånden. Alle invitationshænder går gennem 2♣."
+    }
+  ],
+  "faldgruber": [
+    "XYZ gælder kun efter tre ettrins-meldinger i træk. Efter 1♣ – 1♦ – 1♥ – 1♠ er 1♠ svarers fjerde melding, og så er 2♣ og 2♦ ikke XYZ. Det er ikke åbner, men svarer, der har 2♣ og 2♦ i XYZ; der er intet rollebytte.",
+    "2♣ er ikke naturligt og lover ikke klør. Åbner melder 2♦, også med en minimumshånd og uden ruder, og svarer må ikke tolke 2♦ som en farve.",
+    "Svarers 2♦ er udgangskrav med enhver hånd og lover ikke ruder. Svarer må ikke springe til 3♦ eller 3♥ med en hånd, der skal beskrives først.",
+    "Efter åbners 1NT-genmelding hører 2♣ og 2♦ til XY-sans, ikke til XYZ. Larry Cohen holder XYZ til 1♥- og 1♠-genmeldingerne og bruger New Minor Forcing efter 1NT; andre bruger 2♣/2♦ efter 1NT også (Cuebids, bridgetricks).",
+    "Styrkegrænserne (svag, invitation, udgangskrav) står ikke i kilderne; kun eksemplerne 7 og 11 hp hos bridgetricks. Parret aftaler dem selv."
+  ],
+  "aabne": [
+    "1♣ – 1♦ – 1♥ og 1♣ – 1♦ – 1♠: Wikipedia, Cuebids og bridgetricks tager dem med, Ocala-notatet anbefaler naturligt 2♣ dér. De er ikke med i træneren.",
+    "Svarer med 4 spar efter åbners 1♠ (4-4 pasform): støtte i spar, 2♣ med invitation og derefter 2♠ eller et andet forløb; kilderne er ikke ens.",
+    "Direkte spring til 3♦, 3♥ eller 3♠ med en god farve og mindstestyrke (BBO-forummet) og 3NT: træneren bruger 2♦ med alle udgangshænder (Wikipedia: udgangskrav med enhver hånd).",
+    "Åbners fortsættelse efter svarers invitation (pas, 3♥, udgang) og åbners svar på 2♦ med 5 spar eller en stærk hånd er ikke med.",
+    "Om XYZ gælder efter et pas fra svarer, og om 2♣/2♦ efter 1NT-genmelding skal være XYZ eller XY-sans, aftales af parret."
+  ],
+  "relaterede": [
+    "XY-sans",
+    "Fjerde farve krav",
+    "Crowhurst"
+  ],
+  "traener": {
+    "url": "traener.html?k=xyz",
+    "pool": "pools/xyz.json"
+  }
+}

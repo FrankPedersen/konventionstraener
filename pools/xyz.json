@@ -1,0 +1,9742 @@
+{
+ "situations": {
+  "svarer_ru": {
+   "rolle": "Svarer",
+   "auction": [
+    [
+     "Makker",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ]
+   ],
+   "calls": [
+    "Pas",
+    "2♣",
+    "2♦",
+    "2♥",
+    "2♠",
+    "2NT",
+    "3♣",
+    "3♦"
+   ],
+   "bonus": {
+    "q": "Hvad viser svarers 2♦ efter 1♦ – 1♥ – 1♠ i XYZ?",
+    "correct": "Kunstigt udgangskrav (alerteres)",
+    "options": [
+     "Kunstigt udgangskrav (alerteres)",
+     "Naturlig melding med ruder",
+     "Et relæ til 2♣"
+    ],
+    "why": "2♦ siger intet om ruder: svarer vil til udgang og vil høre åbners hånd først. Relæet til 2♦ er 2♣."
+   },
+   "en": {
+    "bonus": {
+     "q": "What does responder's 2♦ show after 1♦ – 1♥ – 1♠ in XYZ?",
+     "correct": "An artificial game force (alerted)",
+     "options": [
+      "An artificial game force (alerted)",
+      "A natural bid showing diamonds",
+      "A relay to 2♣"
+     ],
+     "why": "2♦ says nothing about diamonds: responder wants game and wants to hear opener's hand first. The relay to 2♦ is 2♣."
+    }
+   }
+  },
+  "aabner_relae_ru": {
+   "rolle": "Åbner",
+   "auction": [
+    [
+     "Dig",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ]
+   ],
+   "calls": [
+    "Pas",
+    "2♦",
+    "2♥",
+    "2♠",
+    "2NT",
+    "3♣",
+    "3♦",
+    "3♥"
+   ],
+   "bonus": {
+    "q": "Hvad melder åbner efter 1♦ – 1♥ – 1♠ – 2♣ i XYZ?",
+    "correct": "2♦ med enhver hånd",
+    "options": [
+     "2♦ med enhver hånd",
+     "Pas med en minimumshånd",
+     "2♠ med fire spar"
+    ],
+    "why": "2♣ er et relæ, ikke en naturlig melding med klør. Åbner melder altid 2♦, så svarer kan passe med en svag hånd med ruder eller beskrive en invitationshånd."
+   },
+   "en": {
+    "bonus": {
+     "q": "What does opener bid after 1♦ – 1♥ – 1♠ – 2♣ in XYZ?",
+     "correct": "2♦ with any hand",
+     "options": [
+      "2♦ with any hand",
+      "Pass with a minimum hand",
+      "2♠ with four spades"
+     ],
+     "why": "2♣ is a relay, not a natural club bid. Opener always bids 2♦, so responder can pass with a weak hand with diamonds or describe an invitational hand."
+    }
+   }
+  },
+  "svarer_invit_ru": {
+   "rolle": "Svarer",
+   "auction": [
+    [
+     "Makker",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ]
+   ],
+   "calls": [
+    "Pas",
+    "2♥",
+    "2♠",
+    "2NT",
+    "3♣",
+    "3♦",
+    "3♥",
+    "3♠"
+   ],
+   "bonus": {
+    "q": "Hvad viser 2♥ efter 1♦ – 1♥ – 1♠ – 2♣ – 2♦ i XYZ?",
+    "correct": "En invitationshånd med 5+ hjerter",
+    "options": [
+     "En invitationshånd med 5+ hjerter",
+     "Et svagt afslag i hjerter",
+     "Udgangskrav med hjerter"
+    ],
+    "why": "2♣ er relæet for alle invitationshænder. Efter åbners 2♦ er svarers 2♥ derfor en invitation, ikke et svagt afslag. Det svage afslag i hjerter melder svarer direkte i stedet for 2♣."
+   },
+   "en": {
+    "bonus": {
+     "q": "What does 2♥ show after 1♦ – 1♥ – 1♠ – 2♣ – 2♦ in XYZ?",
+     "correct": "An invitational hand with five or more hearts",
+     "options": [
+      "An invitational hand with five or more hearts",
+      "A weak sign-off in hearts",
+      "A game force with hearts"
+     ],
+     "why": "2♣ is the relay for all invitational hands. After opener's 2♦ responder's 2♥ is therefore an invitation, not a weak sign-off. The weak sign-off in hearts is bid directly instead of 2♣."
+    }
+   }
+  },
+  "aabner_gf_ru": {
+   "rolle": "Åbner",
+   "auction": [
+    [
+     "Dig",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ]
+   ],
+   "calls": [
+    "Pas",
+    "2♥",
+    "2♠",
+    "2NT",
+    "3♣",
+    "3♦",
+    "3♥",
+    "3♠"
+   ],
+   "bonus": {
+    "q": "Hvad kommer først efter 1♦ – 1♥ – 1♠ – 2♦ i XYZ?",
+    "correct": "Tre hjerter: åbner melder 2♥ som støtte",
+    "options": [
+     "Tre hjerter: åbner melder 2♥ som støtte",
+     "Fire spar: åbner melder 2♠",
+     "Jævn hånd: åbner melder altid 2NT"
+    ],
+    "why": "Åbner viser først støtte til svarers farve (tre hjerter, 2♥), og ellers 2NT med en jævn hånd eller sin hånd i trin."
+   },
+   "en": {
+    "bonus": {
+     "q": "What comes first after 1♦ – 1♥ – 1♠ – 2♦ in XYZ?",
+     "correct": "Three hearts: opener bids 2♥ as support",
+     "options": [
+      "Three hearts: opener bids 2♥ as support",
+      "Four spades: opener bids 2♠",
+      "A balanced hand: opener always bids 2NT"
+     ],
+     "why": "Opener first shows support for responder's suit (three hearts, 2♥), and otherwise 2NT with a balanced hand or the hand in steps."
+    }
+   }
+  },
+  "svarer_kl": {
+   "rolle": "Svarer",
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ]
+   ],
+   "calls": [
+    "Pas",
+    "2♣",
+    "2♦",
+    "2♥",
+    "2♠",
+    "2NT",
+    "3♣",
+    "3♦"
+   ],
+   "bonus": {
+    "q": "Hvad viser svarers 2♦ efter 1♣ – 1♥ – 1♠ i XYZ?",
+    "correct": "Kunstigt udgangskrav (alerteres)",
+    "options": [
+     "Kunstigt udgangskrav (alerteres)",
+     "Naturlig melding med ruder",
+     "Et relæ til 2♣"
+    ],
+    "why": "2♦ siger intet om ruder: svarer vil til udgang og vil høre åbners hånd først. Relæet til 2♦ er 2♣."
+   },
+   "en": {
+    "bonus": {
+     "q": "What does responder's 2♦ show after 1♣ – 1♥ – 1♠ in XYZ?",
+     "correct": "An artificial game force (alerted)",
+     "options": [
+      "An artificial game force (alerted)",
+      "A natural bid showing diamonds",
+      "A relay to 2♣"
+     ],
+     "why": "2♦ says nothing about diamonds: responder wants game and wants to hear opener's hand first. The relay to 2♦ is 2♣."
+    }
+   }
+  },
+  "aabner_relae_kl": {
+   "rolle": "Åbner",
+   "auction": [
+    [
+     "Dig",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ]
+   ],
+   "calls": [
+    "Pas",
+    "2♦",
+    "2♥",
+    "2♠",
+    "2NT",
+    "3♣",
+    "3♦",
+    "3♥"
+   ],
+   "bonus": {
+    "q": "Hvad melder åbner efter 1♣ – 1♥ – 1♠ – 2♣ i XYZ?",
+    "correct": "2♦ med enhver hånd",
+    "options": [
+     "2♦ med enhver hånd",
+     "Pas med en minimumshånd",
+     "2♠ med fire spar"
+    ],
+    "why": "2♣ er et relæ, ikke en naturlig melding med klør. Åbner melder altid 2♦, så svarer kan passe med en svag hånd med ruder eller beskrive en invitationshånd."
+   },
+   "en": {
+    "bonus": {
+     "q": "What does opener bid after 1♣ – 1♥ – 1♠ – 2♣ in XYZ?",
+     "correct": "2♦ with any hand",
+     "options": [
+      "2♦ with any hand",
+      "Pass with a minimum hand",
+      "2♠ with four spades"
+     ],
+     "why": "2♣ is a relay, not a natural club bid. Opener always bids 2♦, so responder can pass with a weak hand with diamonds or describe an invitational hand."
+    }
+   }
+  },
+  "svarer_invit_kl": {
+   "rolle": "Svarer",
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ]
+   ],
+   "calls": [
+    "Pas",
+    "2♥",
+    "2♠",
+    "2NT",
+    "3♣",
+    "3♦",
+    "3♥",
+    "3♠"
+   ],
+   "bonus": {
+    "q": "Hvad viser 2♥ efter 1♣ – 1♥ – 1♠ – 2♣ – 2♦ i XYZ?",
+    "correct": "En invitationshånd med 5+ hjerter",
+    "options": [
+     "En invitationshånd med 5+ hjerter",
+     "Et svagt afslag i hjerter",
+     "Udgangskrav med hjerter"
+    ],
+    "why": "2♣ er relæet for alle invitationshænder. Efter åbners 2♦ er svarers 2♥ derfor en invitation, ikke et svagt afslag. Det svage afslag i hjerter melder svarer direkte i stedet for 2♣."
+   },
+   "en": {
+    "bonus": {
+     "q": "What does 2♥ show after 1♣ – 1♥ – 1♠ – 2♣ – 2♦ in XYZ?",
+     "correct": "An invitational hand with five or more hearts",
+     "options": [
+      "An invitational hand with five or more hearts",
+      "A weak sign-off in hearts",
+      "A game force with hearts"
+     ],
+     "why": "2♣ is the relay for all invitational hands. After opener's 2♦ responder's 2♥ is therefore an invitation, not a weak sign-off. The weak sign-off in hearts is bid directly instead of 2♣."
+    }
+   }
+  },
+  "aabner_gf_kl": {
+   "rolle": "Åbner",
+   "auction": [
+    [
+     "Dig",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ]
+   ],
+   "calls": [
+    "Pas",
+    "2♥",
+    "2♠",
+    "2NT",
+    "3♣",
+    "3♦",
+    "3♥",
+    "3♠"
+   ],
+   "bonus": {
+    "q": "Hvad kommer først efter 1♣ – 1♥ – 1♠ – 2♦ i XYZ?",
+    "correct": "Tre hjerter: åbner melder 2♥ som støtte",
+    "options": [
+     "Tre hjerter: åbner melder 2♥ som støtte",
+     "Fire spar: åbner melder 2♠",
+     "Jævn hånd: åbner melder altid 2NT"
+    ],
+    "why": "Åbner viser først støtte til svarers farve (tre hjerter, 2♥), og ellers 2NT med en jævn hånd eller sin hånd i trin."
+   },
+   "en": {
+    "bonus": {
+     "q": "What comes first after 1♣ – 1♥ – 1♠ – 2♦ in XYZ?",
+     "correct": "Three hearts: opener bids 2♥ as support",
+     "options": [
+      "Three hearts: opener bids 2♥ as support",
+      "Four spades: opener bids 2♠",
+      "A balanced hand: opener always bids 2NT"
+     ],
+     "why": "Opener first shows support for responder's suit (three hearts, 2♥), and otherwise 2NT with a balanced hand or the hand in steps."
+    }
+   }
+  }
+ },
+ "hands": [
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     12,
+     11,
+     10,
+     8,
+     6
+    ],
+    "D": [
+     13
+    ],
+    "C": [
+     14,
+     11,
+     8,
+     5,
+     4,
+     2
+    ]
+   },
+   "hp": 15,
+   "sp": 23,
+   "correct": "2♦",
+   "why": "15 hp og fordelingen 0-6-1-6: 2♦. Meldingen viser: Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin.",
+   "en": {
+    "why": "15 HCP and the shape 0-6-1-6: 2♦. The bid shows: Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     2
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     10,
+     8,
+     5
+    ],
+    "D": [
+     13,
+     9,
+     5,
+     3
+    ],
+    "C": [
+     14,
+     4
+    ]
+   },
+   "hp": 15,
+   "sp": 19,
+   "correct": "2♦",
+   "why": "15 hp og fordelingen 1-6-4-2: 2♦. Meldingen viser: Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin.",
+   "en": {
+    "why": "15 HCP and the shape 1-6-4-2: 2♦. The bid shows: Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     5,
+     3
+    ],
+    "D": [
+     4
+    ],
+    "C": [
+     14,
+     12,
+     11,
+     8,
+     7
+    ]
+   },
+   "hp": 17,
+   "sp": 25,
+   "correct": "2♦",
+   "why": "17 hp og fordelingen 0-7-1-5: 2♦. Meldingen viser: Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin.",
+   "en": {
+    "why": "17 HCP and the shape 0-7-1-5: 2♦. The bid shows: Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     14,
+     3
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     10,
+     9,
+     8,
+     6,
+     3
+    ],
+    "D": [
+     4
+    ],
+    "C": [
+     9,
+     7
+    ]
+   },
+   "hp": 12,
+   "sp": 17,
+   "correct": "2♦",
+   "why": "12 hp og fordelingen 2-8-1-2: 2♦. Meldingen viser: Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin.",
+   "en": {
+    "why": "12 HCP and the shape 2-8-1-2: 2♦. The bid shows: Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     13,
+     12,
+     11,
+     10,
+     8,
+     3
+    ],
+    "D": [
+     14,
+     12,
+     11,
+     10,
+     5,
+     3
+    ],
+    "C": [
+     10
+    ]
+   },
+   "hp": 13,
+   "sp": 21,
+   "correct": "2♦",
+   "why": "13 hp og fordelingen 0-6-6-1: 2♦. Meldingen viser: Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin.",
+   "en": {
+    "why": "13 HCP and the shape 0-6-6-1: 2♦. The bid shows: Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12
+    ],
+    "H": [
+     14,
+     12,
+     11,
+     8,
+     4
+    ],
+    "D": [
+     11,
+     7
+    ],
+    "C": [
+     9,
+     7,
+     6
+    ]
+   },
+   "hp": 17,
+   "sp": 18,
+   "correct": "2♦",
+   "why": "17 hp og fordelingen 3-5-2-3: 2♦. Meldingen viser: Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin.",
+   "en": {
+    "why": "17 HCP and the shape 3-5-2-3: 2♦. The bid shows: Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     13,
+     8
+    ],
+    "H": [
+     13,
+     12,
+     11,
+     10,
+     8,
+     7,
+     5,
+     3
+    ],
+    "D": [
+     13,
+     12,
+     3
+    ],
+    "C": []
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "2♦",
+   "why": "14 hp og fordelingen 2-8-3-0: 2♦. Meldingen viser: Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin.",
+   "en": {
+    "why": "14 HCP and the shape 2-8-3-0: 2♦. The bid shows: Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     13,
+     5,
+     2
+    ],
+    "H": [
+     12,
+     11,
+     10,
+     8,
+     6,
+     4
+    ],
+    "D": [
+     12,
+     10,
+     5
+    ],
+    "C": [
+     14
+    ]
+   },
+   "hp": 12,
+   "sp": 15,
+   "correct": "2♦",
+   "why": "12 hp og fordelingen 3-6-3-1: 2♦. Meldingen viser: Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin.",
+   "en": {
+    "why": "12 HCP and the shape 3-6-3-1: 2♦. The bid shows: Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     12,
+     7,
+     6
+    ],
+    "D": [],
+    "C": [
+     14,
+     13,
+     11,
+     8,
+     7,
+     6,
+     4,
+     3
+    ]
+   },
+   "hp": 17,
+   "sp": 27,
+   "correct": "2♦",
+   "why": "17 hp og fordelingen 0-5-0-8: 2♦. Meldingen viser: Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin.",
+   "en": {
+    "why": "17 HCP and the shape 0-5-0-8: 2♦. The bid shows: Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     9,
+     4,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     4
+    ],
+    "D": [
+     14,
+     11,
+     10,
+     6
+    ],
+    "C": [
+     12,
+     11
+    ]
+   },
+   "hp": 16,
+   "sp": 17,
+   "correct": "2♦",
+   "why": "16 hp og fordelingen 3-4-4-2: 2♦. Meldingen viser: Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin.",
+   "en": {
+    "why": "16 HCP and the shape 3-4-4-2: 2♦. The bid shows: Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     14,
+     13
+    ],
+    "H": [
+     14,
+     12,
+     11,
+     5,
+     3,
+     2
+    ],
+    "D": [
+     5,
+     4
+    ],
+    "C": [
+     12,
+     11,
+     8
+    ]
+   },
+   "hp": 17,
+   "sp": 19,
+   "correct": "2♦",
+   "why": "17 hp og fordelingen 2-6-2-3: 2♦. Meldingen viser: Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin.",
+   "en": {
+    "why": "17 HCP and the shape 2-6-2-3: 2♦. The bid shows: Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     12,
+     5,
+     4
+    ],
+    "H": [
+     10,
+     6,
+     5,
+     4
+    ],
+    "D": [
+     12,
+     11,
+     6,
+     4
+    ],
+    "C": [
+     12,
+     6
+    ]
+   },
+   "hp": 7,
+   "sp": 8,
+   "correct": "2♣",
+   "why": "7 hp og fordelingen 3-4-4-2: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): svag hånd med ruder. Åbner melder 2♦, og svarer passer.",
+   "en": {
+    "why": "7 HCP and the shape 3-4-4-2: 2♣. The bid shows: Relay to 2♦ (alerted): a weak hand with diamonds. Opener bids 2♦, and responder passes."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     12,
+     2
+    ],
+    "H": [
+     13,
+     8,
+     7,
+     5
+    ],
+    "D": [
+     7,
+     4,
+     3,
+     2
+    ],
+    "C": [
+     14,
+     7,
+     2
+    ]
+   },
+   "hp": 9,
+   "sp": 10,
+   "correct": "2♣",
+   "why": "9 hp og fordelingen 2-4-4-3: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): svag hånd med ruder. Åbner melder 2♦, og svarer passer.",
+   "en": {
+    "why": "9 HCP and the shape 2-4-4-3: 2♣. The bid shows: Relay to 2♦ (alerted): a weak hand with diamonds. Opener bids 2♦, and responder passes."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     12,
+     10
+    ],
+    "H": [
+     14,
+     11,
+     10,
+     9,
+     7,
+     6
+    ],
+    "D": [
+     12,
+     11,
+     6,
+     4
+    ],
+    "C": [
+     5
+    ]
+   },
+   "hp": 10,
+   "sp": 14,
+   "correct": "2♣",
+   "why": "10 hp og fordelingen 2-6-4-1: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): invitationshånd. Åbner melder 2♦, og svarer beskriver bagefter hånden. Alle invitationshænder går gennem 2♣.",
+   "en": {
+    "why": "10 HCP and the shape 2-6-4-1: 2♣. The bid shows: Relay to 2♦ (alerted): an invitational hand. Opener bids 2♦, and responder then describes the hand. All invitational hands go through 2♣."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     3
+    ],
+    "H": [
+     13,
+     12,
+     11,
+     10,
+     7,
+     5,
+     4,
+     2
+    ],
+    "D": [
+     14,
+     8,
+     4
+    ],
+    "C": [
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 16,
+   "correct": "2♣",
+   "why": "10 hp og fordelingen 1-8-3-1: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): invitationshånd. Åbner melder 2♦, og svarer beskriver bagefter hånden. Alle invitationshænder går gennem 2♣.",
+   "en": {
+    "why": "10 HCP and the shape 1-8-3-1: 2♣. The bid shows: Relay to 2♦ (alerted): an invitational hand. Opener bids 2♦, and responder then describes the hand. All invitational hands go through 2♣."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     8,
+     2
+    ],
+    "H": [
+     12,
+     11,
+     9,
+     8,
+     7,
+     5,
+     3
+    ],
+    "D": [
+     13,
+     2
+    ],
+    "C": [
+     13,
+     11
+    ]
+   },
+   "hp": 10,
+   "sp": 13,
+   "correct": "2♣",
+   "why": "10 hp og fordelingen 2-7-2-2: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): invitationshånd. Åbner melder 2♦, og svarer beskriver bagefter hånden. Alle invitationshænder går gennem 2♣.",
+   "en": {
+    "why": "10 HCP and the shape 2-7-2-2: 2♣. The bid shows: Relay to 2♦ (alerted): an invitational hand. Opener bids 2♦, and responder then describes the hand. All invitational hands go through 2♣."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     8
+    ],
+    "H": [
+     8,
+     5,
+     4,
+     2
+    ],
+    "D": [
+     14,
+     12,
+     5,
+     3
+    ],
+    "C": [
+     9,
+     8,
+     3,
+     2
+    ]
+   },
+   "hp": 6,
+   "sp": 9,
+   "correct": "2♣",
+   "why": "6 hp og fordelingen 1-4-4-4: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): svag hånd med ruder. Åbner melder 2♦, og svarer passer.",
+   "en": {
+    "why": "6 HCP and the shape 1-4-4-4: 2♣. The bid shows: Relay to 2♦ (alerted): a weak hand with diamonds. Opener bids 2♦, and responder passes."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     13,
+     6,
+     3
+    ],
+    "H": [
+     10,
+     8,
+     5,
+     4
+    ],
+    "D": [
+     14,
+     10,
+     5,
+     4
+    ],
+    "C": [
+     7,
+     4
+    ]
+   },
+   "hp": 7,
+   "sp": 8,
+   "correct": "2♣",
+   "why": "7 hp og fordelingen 3-4-4-2: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): svag hånd med ruder. Åbner melder 2♦, og svarer passer.",
+   "en": {
+    "why": "7 HCP and the shape 3-4-4-2: 2♣. The bid shows: Relay to 2♦ (alerted): a weak hand with diamonds. Opener bids 2♦, and responder passes."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     11,
+     6,
+     5
+    ],
+    "H": [
+     11,
+     9,
+     8,
+     6
+    ],
+    "D": [
+     13,
+     11,
+     5,
+     4
+    ],
+    "C": [
+     9,
+     2
+    ]
+   },
+   "hp": 6,
+   "sp": 7,
+   "correct": "2♣",
+   "why": "6 hp og fordelingen 3-4-4-2: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): svag hånd med ruder. Åbner melder 2♦, og svarer passer.",
+   "en": {
+    "why": "6 HCP and the shape 3-4-4-2: 2♣. The bid shows: Relay to 2♦ (alerted): a weak hand with diamonds. Opener bids 2♦, and responder passes."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     10
+    ],
+    "H": [
+     11,
+     10,
+     8,
+     7
+    ],
+    "D": [
+     13,
+     12,
+     8,
+     5
+    ],
+    "C": [
+     11,
+     10,
+     6,
+     5
+    ]
+   },
+   "hp": 7,
+   "sp": 10,
+   "correct": "2♣",
+   "why": "7 hp og fordelingen 1-4-4-4: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): svag hånd med ruder. Åbner melder 2♦, og svarer passer.",
+   "en": {
+    "why": "7 HCP and the shape 1-4-4-4: 2♣. The bid shows: Relay to 2♦ (alerted): a weak hand with diamonds. Opener bids 2♦, and responder passes."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     12,
+     11,
+     10,
+     6
+    ],
+    "D": [
+     11,
+     9,
+     7,
+     4
+    ],
+    "C": [
+     13,
+     11,
+     9,
+     5,
+     3
+    ]
+   },
+   "hp": 8,
+   "sp": 13,
+   "correct": "2♣",
+   "why": "8 hp og fordelingen 0-4-4-5: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): svag hånd med ruder. Åbner melder 2♦, og svarer passer.",
+   "en": {
+    "why": "8 HCP and the shape 0-4-4-5: 2♣. The bid shows: Relay to 2♦ (alerted): a weak hand with diamonds. Opener bids 2♦, and responder passes."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     13
+    ],
+    "H": [
+     13,
+     12,
+     11,
+     6,
+     3,
+     2
+    ],
+    "D": [
+     2
+    ],
+    "C": [
+     11,
+     9,
+     6,
+     5,
+     4
+    ]
+   },
+   "hp": 10,
+   "sp": 16,
+   "correct": "2♣",
+   "why": "10 hp og fordelingen 1-6-1-5: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): invitationshånd. Åbner melder 2♦, og svarer beskriver bagefter hånden. Alle invitationshænder går gennem 2♣.",
+   "en": {
+    "why": "10 HCP and the shape 1-6-1-5: 2♣. The bid shows: Relay to 2♦ (alerted): an invitational hand. Opener bids 2♦, and responder then describes the hand. All invitational hands go through 2♣."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     9,
+     8,
+     4
+    ],
+    "H": [
+     14,
+     11,
+     8,
+     7,
+     5,
+     2
+    ],
+    "D": [
+     13,
+     11,
+     8
+    ],
+    "C": [
+     5
+    ]
+   },
+   "hp": 9,
+   "sp": 12,
+   "correct": "2♥",
+   "why": "9 hp og fordelingen 3-6-3-1: 2♥. Meldingen viser: Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer.",
+   "en": {
+    "why": "9 HCP and the shape 3-6-3-1: 2♥. The bid shows: Weak sign-off: five or more hearts. Not an invitation, and opener passes."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     11,
+     7,
+     6,
+     5,
+     3,
+     2
+    ],
+    "D": [],
+    "C": [
+     14,
+     12,
+     11,
+     8,
+     6,
+     3,
+     2
+    ]
+   },
+   "hp": 8,
+   "sp": 18,
+   "correct": "2♥",
+   "why": "8 hp og fordelingen 0-6-0-7: 2♥. Meldingen viser: Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer.",
+   "en": {
+    "why": "8 HCP and the shape 0-6-0-7: 2♥. The bid shows: Weak sign-off: five or more hearts. Not an invitation, and opener passes."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     12,
+     7
+    ],
+    "H": [
+     13,
+     12,
+     11,
+     9,
+     8,
+     5,
+     4,
+     2
+    ],
+    "D": [],
+    "C": [
+     11,
+     9,
+     5
+    ]
+   },
+   "hp": 9,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "9 hp og fordelingen 2-8-0-3: 2♥. Meldingen viser: Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer.",
+   "en": {
+    "why": "9 HCP and the shape 2-8-0-3: 2♥. The bid shows: Weak sign-off: five or more hearts. Not an invitation, and opener passes."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     13,
+     12,
+     9,
+     7,
+     3
+    ],
+    "D": [
+     11,
+     8,
+     6,
+     2
+    ],
+    "C": [
+     10,
+     8,
+     7,
+     6
+    ]
+   },
+   "hp": 6,
+   "sp": 11,
+   "correct": "2♥",
+   "why": "6 hp og fordelingen 0-5-4-4: 2♥. Meldingen viser: Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer.",
+   "en": {
+    "why": "6 HCP and the shape 0-5-4-4: 2♥. The bid shows: Weak sign-off: five or more hearts. Not an invitation, and opener passes."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     10,
+     9,
+     8,
+     6,
+     5
+    ],
+    "D": [
+     10,
+     8,
+     6,
+     5,
+     3
+    ],
+    "C": [
+     4
+    ]
+   },
+   "hp": 7,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "7 hp og fordelingen 0-7-5-1: 2♥. Meldingen viser: Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer.",
+   "en": {
+    "why": "7 HCP and the shape 0-7-5-1: 2♥. The bid shows: Weak sign-off: five or more hearts. Not an invitation, and opener passes."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     8,
+     4
+    ],
+    "H": [
+     13,
+     12,
+     11,
+     10,
+     8,
+     2
+    ],
+    "D": [
+     6
+    ],
+    "C": [
+     12,
+     10,
+     8,
+     3
+    ]
+   },
+   "hp": 8,
+   "sp": 12,
+   "correct": "2♥",
+   "why": "8 hp og fordelingen 2-6-1-4: 2♥. Meldingen viser: Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer.",
+   "en": {
+    "why": "8 HCP and the shape 2-6-1-4: 2♥. The bid shows: Weak sign-off: five or more hearts. Not an invitation, and opener passes."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     12,
+     8,
+     7,
+     5,
+     4,
+     3
+    ],
+    "D": [],
+    "C": [
+     14,
+     12,
+     10,
+     9,
+     8,
+     5,
+     2
+    ]
+   },
+   "hp": 8,
+   "sp": 18,
+   "correct": "2♥",
+   "why": "8 hp og fordelingen 0-6-0-7: 2♥. Meldingen viser: Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer.",
+   "en": {
+    "why": "8 HCP and the shape 0-6-0-7: 2♥. The bid shows: Weak sign-off: five or more hearts. Not an invitation, and opener passes."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     9,
+     5,
+     3
+    ],
+    "H": [
+     14,
+     13,
+     9,
+     8,
+     5,
+     3,
+     2
+    ],
+    "D": [
+     8,
+     5,
+     3
+    ],
+    "C": []
+   },
+   "hp": 7,
+   "sp": 12,
+   "correct": "2♥",
+   "why": "7 hp og fordelingen 3-7-3-0: 2♥. Meldingen viser: Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer.",
+   "en": {
+    "why": "7 HCP and the shape 3-7-3-0: 2♥. The bid shows: Weak sign-off: five or more hearts. Not an invitation, and opener passes."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     9
+    ],
+    "H": [
+     9,
+     8,
+     7,
+     5,
+     4,
+     2
+    ],
+    "D": [],
+    "C": [
+     13,
+     12,
+     11,
+     8,
+     7,
+     6
+    ]
+   },
+   "hp": 6,
+   "sp": 14,
+   "correct": "2♥",
+   "why": "6 hp og fordelingen 1-6-0-6: 2♥. Meldingen viser: Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer.",
+   "en": {
+    "why": "6 HCP and the shape 1-6-0-6: 2♥. The bid shows: Weak sign-off: five or more hearts. Not an invitation, and opener passes."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     13,
+     12,
+     10,
+     8,
+     6,
+     5
+    ],
+    "D": [
+     11,
+     7
+    ],
+    "C": [
+     12,
+     9,
+     8,
+     7,
+     2
+    ]
+   },
+   "hp": 8,
+   "sp": 14,
+   "correct": "2♥",
+   "why": "8 hp og fordelingen 0-6-2-5: 2♥. Meldingen viser: Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer.",
+   "en": {
+    "why": "8 HCP and the shape 0-6-2-5: 2♥. The bid shows: Weak sign-off: five or more hearts. Not an invitation, and opener passes."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     8,
+     7,
+     6,
+     4,
+     2
+    ],
+    "D": [],
+    "C": [
+     13,
+     12,
+     10,
+     9,
+     8,
+     3,
+     2
+    ]
+   },
+   "hp": 9,
+   "sp": 19,
+   "correct": "2♥",
+   "why": "9 hp og fordelingen 0-6-0-7: 2♥. Meldingen viser: Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer.",
+   "en": {
+    "why": "9 HCP and the shape 0-6-0-7: 2♥. The bid shows: Weak sign-off: five or more hearts. Not an invitation, and opener passes."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     9,
+     6,
+     4
+    ],
+    "H": [
+     12,
+     11,
+     8,
+     4
+    ],
+    "D": [
+     14,
+     6
+    ],
+    "C": [
+     12,
+     7,
+     4,
+     3
+    ]
+   },
+   "hp": 9,
+   "sp": 10,
+   "correct": "Pas",
+   "why": "9 hp og fordelingen 3-4-2-4: Pas. Meldingen viser: Svag hånd med 3 spar: 1♠ er en fin kontrakt.",
+   "en": {
+    "why": "9 HCP and the shape 3-4-2-4: Pas. The bid shows: Weak hand with three spades: 1♠ is a fine contract."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     11,
+     10,
+     6
+    ],
+    "H": [
+     14,
+     10,
+     8,
+     7
+    ],
+    "D": [
+     11,
+     8,
+     3
+    ],
+    "C": [
+     9,
+     7,
+     5
+    ]
+   },
+   "hp": 6,
+   "sp": 6,
+   "correct": "Pas",
+   "why": "6 hp og fordelingen 3-4-3-3: Pas. Meldingen viser: Svag hånd med 3 spar: 1♠ er en fin kontrakt.",
+   "en": {
+    "why": "6 HCP and the shape 3-4-3-3: Pas. The bid shows: Weak hand with three spades: 1♠ is a fine contract."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     14,
+     8,
+     4
+    ],
+    "H": [
+     8,
+     6,
+     4,
+     3
+    ],
+    "D": [
+     4,
+     2
+    ],
+    "C": [
+     13,
+     12,
+     4,
+     3
+    ]
+   },
+   "hp": 9,
+   "sp": 10,
+   "correct": "Pas",
+   "why": "9 hp og fordelingen 3-4-2-4: Pas. Meldingen viser: Svag hånd med 3 spar: 1♠ er en fin kontrakt.",
+   "en": {
+    "why": "9 HCP and the shape 3-4-2-4: Pas. The bid shows: Weak hand with three spades: 1♠ is a fine contract."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     7,
+     5,
+     4
+    ],
+    "H": [
+     14,
+     10,
+     5,
+     2
+    ],
+    "D": [],
+    "C": [
+     13,
+     9,
+     8,
+     7,
+     4,
+     3
+    ]
+   },
+   "hp": 7,
+   "sp": 12,
+   "correct": "Pas",
+   "why": "7 hp og fordelingen 3-4-0-6: Pas. Meldingen viser: Svag hånd med 3 spar: 1♠ er en fin kontrakt.",
+   "en": {
+    "why": "7 HCP and the shape 3-4-0-6: Pas. The bid shows: Weak hand with three spades: 1♠ is a fine contract."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     13,
+     7,
+     5
+    ],
+    "H": [
+     14,
+     7,
+     5,
+     3
+    ],
+    "D": [
+     11,
+     9,
+     2
+    ],
+    "C": [
+     8,
+     5,
+     2
+    ]
+   },
+   "hp": 8,
+   "sp": 8,
+   "correct": "Pas",
+   "why": "8 hp og fordelingen 3-4-3-3: Pas. Meldingen viser: Svag hånd med 3 spar: 1♠ er en fin kontrakt.",
+   "en": {
+    "why": "8 HCP and the shape 3-4-3-3: Pas. The bid shows: Weak hand with three spades: 1♠ is a fine contract."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     10,
+     8,
+     7
+    ],
+    "H": [
+     14,
+     8,
+     4,
+     2
+    ],
+    "D": [
+     5
+    ],
+    "C": [
+     13,
+     7,
+     6,
+     4,
+     2
+    ]
+   },
+   "hp": 7,
+   "sp": 10,
+   "correct": "Pas",
+   "why": "7 hp og fordelingen 3-4-1-5: Pas. Meldingen viser: Svag hånd med 3 spar: 1♠ er en fin kontrakt.",
+   "en": {
+    "why": "7 HCP and the shape 3-4-1-5: Pas. The bid shows: Weak hand with three spades: 1♠ is a fine contract."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     5,
+     4,
+     3
+    ],
+    "H": [
+     11,
+     8,
+     6,
+     4
+    ],
+    "D": [],
+    "C": [
+     14,
+     13,
+     9,
+     8,
+     7,
+     5
+    ]
+   },
+   "hp": 8,
+   "sp": 13,
+   "correct": "Pas",
+   "why": "8 hp og fordelingen 3-4-0-6: Pas. Meldingen viser: Svag hånd med 3 spar: 1♠ er en fin kontrakt.",
+   "en": {
+    "why": "8 HCP and the shape 3-4-0-6: Pas. The bid shows: Weak hand with three spades: 1♠ is a fine contract."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     13,
+     12,
+     7
+    ],
+    "H": [
+     12,
+     11,
+     6,
+     2
+    ],
+    "D": [],
+    "C": [
+     11,
+     10,
+     9,
+     5,
+     4,
+     2
+    ]
+   },
+   "hp": 9,
+   "sp": 14,
+   "correct": "Pas",
+   "why": "9 hp og fordelingen 3-4-0-6: Pas. Meldingen viser: Svag hånd med 3 spar: 1♠ er en fin kontrakt.",
+   "en": {
+    "why": "9 HCP and the shape 3-4-0-6: Pas. The bid shows: Weak hand with three spades: 1♠ is a fine contract."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     5,
+     4,
+     3
+    ],
+    "H": [
+     12,
+     11,
+     10,
+     2
+    ],
+    "D": [
+     4
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     5,
+     4
+    ]
+   },
+   "hp": 9,
+   "sp": 12,
+   "correct": "Pas",
+   "why": "9 hp og fordelingen 3-4-1-5: Pas. Meldingen viser: Svag hånd med 3 spar: 1♠ er en fin kontrakt.",
+   "en": {
+    "why": "9 HCP and the shape 3-4-1-5: Pas. The bid shows: Weak hand with three spades: 1♠ is a fine contract."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     13,
+     12,
+     9
+    ],
+    "H": [
+     14,
+     8,
+     5,
+     3
+    ],
+    "D": [
+     4,
+     2
+    ],
+    "C": [
+     10,
+     6,
+     5,
+     3
+    ]
+   },
+   "hp": 9,
+   "sp": 10,
+   "correct": "Pas",
+   "why": "9 hp og fordelingen 3-4-2-4: Pas. Meldingen viser: Svag hånd med 3 spar: 1♠ er en fin kontrakt.",
+   "en": {
+    "why": "9 HCP and the shape 3-4-2-4: Pas. The bid shows: Weak hand with three spades: 1♠ is a fine contract."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     7,
+     6,
+     4
+    ],
+    "H": [
+     8,
+     5,
+     4,
+     2
+    ],
+    "D": [
+     2
+    ],
+    "C": [
+     14,
+     13,
+     11,
+     10,
+     5
+    ]
+   },
+   "hp": 8,
+   "sp": 11,
+   "correct": "Pas",
+   "why": "8 hp og fordelingen 3-4-1-5: Pas. Meldingen viser: Svag hånd med 3 spar: 1♠ er en fin kontrakt.",
+   "en": {
+    "why": "8 HCP and the shape 3-4-1-5: Pas. The bid shows: Weak hand with three spades: 1♠ is a fine contract."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     13,
+     9
+    ],
+    "H": [
+     9,
+     7,
+     3,
+     2
+    ],
+    "D": [],
+    "C": [
+     13,
+     11,
+     7,
+     6,
+     4,
+     3,
+     2
+    ]
+   },
+   "hp": 7,
+   "sp": 13,
+   "correct": "3♣",
+   "why": "7 hp og fordelingen 2-4-0-7: 3♣. Meldingen viser: Svagt afslag med lang kløver (altid til spil).",
+   "en": {
+    "why": "7 HCP and the shape 2-4-0-7: 3♣. The bid shows: Weak sign-off with a long club suit (always to play)."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     3
+    ],
+    "H": [
+     12,
+     8,
+     6,
+     2
+    ],
+    "D": [],
+    "C": [
+     13,
+     12,
+     11,
+     10,
+     6,
+     5,
+     4,
+     3
+    ]
+   },
+   "hp": 8,
+   "sp": 16,
+   "correct": "3♣",
+   "why": "8 hp og fordelingen 1-4-0-8: 3♣. Meldingen viser: Svagt afslag med lang kløver (altid til spil).",
+   "en": {
+    "why": "8 HCP and the shape 1-4-0-8: 3♣. The bid shows: Weak sign-off with a long club suit (always to play)."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     13,
+     9,
+     8,
+     5
+    ],
+    "D": [
+     8,
+     6,
+     4
+    ],
+    "C": [
+     12,
+     11,
+     10,
+     6,
+     5,
+     3
+    ]
+   },
+   "hp": 6,
+   "sp": 11,
+   "correct": "3♣",
+   "why": "6 hp og fordelingen 0-4-3-6: 3♣. Meldingen viser: Svagt afslag med lang kløver (altid til spil).",
+   "en": {
+    "why": "6 HCP and the shape 0-4-3-6: 3♣. The bid shows: Weak sign-off with a long club suit (always to play)."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     12,
+     9,
+     8,
+     5
+    ],
+    "D": [
+     8
+    ],
+    "C": [
+     13,
+     11,
+     10,
+     8,
+     7,
+     5,
+     3,
+     2
+    ]
+   },
+   "hp": 6,
+   "sp": 14,
+   "correct": "3♣",
+   "why": "6 hp og fordelingen 0-4-1-8: 3♣. Meldingen viser: Svagt afslag med lang kløver (altid til spil).",
+   "en": {
+    "why": "6 HCP and the shape 0-4-1-8: 3♣. The bid shows: Weak sign-off with a long club suit (always to play)."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     11,
+     10,
+     4,
+     2
+    ],
+    "D": [
+     13,
+     6
+    ],
+    "C": [
+     12,
+     10,
+     8,
+     7,
+     6,
+     5,
+     4
+    ]
+   },
+   "hp": 6,
+   "sp": 12,
+   "correct": "3♣",
+   "why": "6 hp og fordelingen 0-4-2-7: 3♣. Meldingen viser: Svagt afslag med lang kløver (altid til spil).",
+   "en": {
+    "why": "6 HCP and the shape 0-4-2-7: 3♣. The bid shows: Weak sign-off with a long club suit (always to play)."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     6
+    ],
+    "H": [
+     9,
+     7,
+     6,
+     4
+    ],
+    "D": [
+     14
+    ],
+    "C": [
+     12,
+     10,
+     9,
+     8,
+     6,
+     3,
+     2
+    ]
+   },
+   "hp": 6,
+   "sp": 12,
+   "correct": "3♣",
+   "why": "6 hp og fordelingen 1-4-1-7: 3♣. Meldingen viser: Svagt afslag med lang kløver (altid til spil).",
+   "en": {
+    "why": "6 HCP and the shape 1-4-1-7: 3♣. The bid shows: Weak sign-off with a long club suit (always to play)."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     7,
+     6
+    ],
+    "H": [
+     5,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     8
+    ],
+    "C": [
+     14,
+     12,
+     11,
+     8,
+     7,
+     3
+    ]
+   },
+   "hp": 7,
+   "sp": 11,
+   "correct": "3♣",
+   "why": "7 hp og fordelingen 2-4-1-6: 3♣. Meldingen viser: Svagt afslag med lang kløver (altid til spil).",
+   "en": {
+    "why": "7 HCP and the shape 2-4-1-6: 3♣. The bid shows: Weak sign-off with a long club suit (always to play)."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     2
+    ],
+    "H": [
+     14,
+     11,
+     7,
+     4
+    ],
+    "D": [
+     6
+    ],
+    "C": [
+     11,
+     10,
+     9,
+     6,
+     4,
+     3,
+     2
+    ]
+   },
+   "hp": 6,
+   "sp": 12,
+   "correct": "3♣",
+   "why": "6 hp og fordelingen 1-4-1-7: 3♣. Meldingen viser: Svagt afslag med lang kløver (altid til spil).",
+   "en": {
+    "why": "6 HCP and the shape 1-4-1-7: 3♣. The bid shows: Weak sign-off with a long club suit (always to play)."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     10,
+     6,
+     4,
+     3
+    ],
+    "D": [
+     11,
+     10,
+     5
+    ],
+    "C": [
+     14,
+     12,
+     9,
+     8,
+     5,
+     3
+    ]
+   },
+   "hp": 7,
+   "sp": 12,
+   "correct": "3♣",
+   "why": "7 hp og fordelingen 0-4-3-6: 3♣. Meldingen viser: Svagt afslag med lang kløver (altid til spil).",
+   "en": {
+    "why": "7 HCP and the shape 0-4-3-6: 3♣. The bid shows: Weak sign-off with a long club suit (always to play)."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     10,
+     5
+    ],
+    "H": [
+     12,
+     11,
+     9,
+     3
+    ],
+    "D": [
+     9
+    ],
+    "C": [
+     13,
+     9,
+     7,
+     6,
+     4,
+     2
+    ]
+   },
+   "hp": 6,
+   "sp": 10,
+   "correct": "3♣",
+   "why": "6 hp og fordelingen 2-4-1-6: 3♣. Meldingen viser: Svagt afslag med lang kløver (altid til spil).",
+   "en": {
+    "why": "6 HCP and the shape 2-4-1-6: 3♣. The bid shows: Weak sign-off with a long club suit (always to play)."
+   }
+  },
+  {
+   "situation": "svarer_ru",
+   "hand": {
+    "S": [
+     4
+    ],
+    "H": [
+     14,
+     9,
+     7,
+     3
+    ],
+    "D": [
+     12,
+     3
+    ],
+    "C": [
+     12,
+     11,
+     10,
+     8,
+     3,
+     2
+    ]
+   },
+   "hp": 9,
+   "sp": 13,
+   "correct": "3♣",
+   "why": "9 hp og fordelingen 1-4-2-6: 3♣. Meldingen viser: Svagt afslag med lang kløver (altid til spil).",
+   "en": {
+    "why": "9 HCP and the shape 1-4-2-6: 3♣. The bid shows: Weak sign-off with a long club suit (always to play)."
+   }
+  },
+  {
+   "situation": "aabner_relae_ru",
+   "hand": {
+    "S": [
+     13,
+     12,
+     8,
+     3
+    ],
+    "H": [
+     12
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     4
+    ],
+    "C": []
+   },
+   "hp": 17,
+   "sp": 25,
+   "correct": "2♦",
+   "why": "17 hp og fordelingen 4-1-8-0: 2♦. Meldingen viser: Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd.",
+   "en": {
+    "why": "17 HCP and the shape 4-1-8-0: 2♦. The bid shows: Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand."
+   }
+  },
+  {
+   "situation": "aabner_relae_ru",
+   "hand": {
+    "S": [
+     11,
+     10,
+     6,
+     5
+    ],
+    "H": [
+     14,
+     12,
+     2
+    ],
+    "D": [
+     14,
+     13,
+     11,
+     7,
+     6,
+     2
+    ],
+    "C": []
+   },
+   "hp": 15,
+   "sp": 20,
+   "correct": "2♦",
+   "why": "15 hp og fordelingen 4-3-6-0: 2♦. Meldingen viser: Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd.",
+   "en": {
+    "why": "15 HCP and the shape 4-3-6-0: 2♦. The bid shows: Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand."
+   }
+  },
+  {
+   "situation": "aabner_relae_ru",
+   "hand": {
+    "S": [
+     14,
+     9,
+     8,
+     7
+    ],
+    "H": [
+     9,
+     7,
+     2
+    ],
+    "D": [
+     13,
+     12,
+     11,
+     9,
+     6
+    ],
+    "C": [
+     14
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "2♦",
+   "why": "14 hp og fordelingen 4-3-5-1: 2♦. Meldingen viser: Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd.",
+   "en": {
+    "why": "14 HCP and the shape 4-3-5-1: 2♦. The bid shows: Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand."
+   }
+  },
+  {
+   "situation": "aabner_relae_ru",
+   "hand": {
+    "S": [
+     13,
+     12,
+     6,
+     4
+    ],
+    "H": [
+     6
+    ],
+    "D": [
+     14,
+     13,
+     10,
+     9,
+     5,
+     2
+    ],
+    "C": [
+     12,
+     10
+    ]
+   },
+   "hp": 14,
+   "sp": 18,
+   "correct": "2♦",
+   "why": "14 hp og fordelingen 4-1-6-2: 2♦. Meldingen viser: Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd.",
+   "en": {
+    "why": "14 HCP and the shape 4-1-6-2: 2♦. The bid shows: Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand."
+   }
+  },
+  {
+   "situation": "aabner_relae_ru",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     5
+    ],
+    "H": [],
+    "D": [
+     13,
+     11,
+     9,
+     8,
+     7,
+     6,
+     3
+    ],
+    "C": [
+     7,
+     3
+    ]
+   },
+   "hp": 13,
+   "sp": 19,
+   "correct": "2♦",
+   "why": "13 hp og fordelingen 4-0-7-2: 2♦. Meldingen viser: Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd.",
+   "en": {
+    "why": "13 HCP and the shape 4-0-7-2: 2♦. The bid shows: Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand."
+   }
+  },
+  {
+   "situation": "aabner_relae_ru",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     4
+    ],
+    "H": [
+     8
+    ],
+    "D": [
+     13,
+     12,
+     10,
+     9,
+     7,
+     6,
+     5,
+     2
+    ],
+    "C": []
+   },
+   "hp": 12,
+   "sp": 20,
+   "correct": "2♦",
+   "why": "12 hp og fordelingen 4-1-8-0: 2♦. Meldingen viser: Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd.",
+   "en": {
+    "why": "12 HCP and the shape 4-1-8-0: 2♦. The bid shows: Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand."
+   }
+  },
+  {
+   "situation": "aabner_relae_ru",
+   "hand": {
+    "S": [
+     14,
+     13,
+     9,
+     2
+    ],
+    "H": [],
+    "D": [
+     13,
+     12,
+     11,
+     10,
+     6,
+     5,
+     4,
+     3
+    ],
+    "C": [
+     12
+    ]
+   },
+   "hp": 15,
+   "sp": 23,
+   "correct": "2♦",
+   "why": "15 hp og fordelingen 4-0-8-1: 2♦. Meldingen viser: Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd.",
+   "en": {
+    "why": "15 HCP and the shape 4-0-8-1: 2♦. The bid shows: Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand."
+   }
+  },
+  {
+   "situation": "aabner_relae_ru",
+   "hand": {
+    "S": [
+     13,
+     6,
+     5,
+     3
+    ],
+    "H": [
+     13,
+     12,
+     9
+    ],
+    "D": [
+     13,
+     12,
+     9,
+     6,
+     3
+    ],
+    "C": [
+     11
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "2♦",
+   "why": "14 hp og fordelingen 4-3-5-1: 2♦. Meldingen viser: Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd.",
+   "en": {
+    "why": "14 HCP and the shape 4-3-5-1: 2♦. The bid shows: Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand."
+   }
+  },
+  {
+   "situation": "aabner_relae_ru",
+   "hand": {
+    "S": [
+     13,
+     7,
+     5,
+     4
+    ],
+    "H": [],
+    "D": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     4,
+     2
+    ],
+    "C": [
+     8,
+     5
+    ]
+   },
+   "hp": 13,
+   "sp": 19,
+   "correct": "2♦",
+   "why": "13 hp og fordelingen 4-0-7-2: 2♦. Meldingen viser: Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd.",
+   "en": {
+    "why": "13 HCP and the shape 4-0-7-2: 2♦. The bid shows: Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand."
+   }
+  },
+  {
+   "situation": "aabner_relae_ru",
+   "hand": {
+    "S": [
+     13,
+     12,
+     9,
+     7
+    ],
+    "H": [
+     8
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     11,
+     8,
+     7
+    ],
+    "C": [
+     7,
+     6
+    ]
+   },
+   "hp": 15,
+   "sp": 19,
+   "correct": "2♦",
+   "why": "15 hp og fordelingen 4-1-6-2: 2♦. Meldingen viser: Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd.",
+   "en": {
+    "why": "15 HCP and the shape 4-1-6-2: 2♦. The bid shows: Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand."
+   }
+  },
+  {
+   "situation": "aabner_relae_ru",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10,
+     7
+    ],
+    "H": [],
+    "D": [
+     13,
+     12,
+     11,
+     10,
+     8,
+     5,
+     4
+    ],
+    "C": [
+     7,
+     4
+    ]
+   },
+   "hp": 12,
+   "sp": 18,
+   "correct": "2♦",
+   "why": "12 hp og fordelingen 4-0-7-2: 2♦. Meldingen viser: Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd.",
+   "en": {
+    "why": "12 HCP and the shape 4-0-7-2: 2♦. The bid shows: Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     2
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     10,
+     9,
+     6,
+     5,
+     3
+    ],
+    "D": [],
+    "C": [
+     12,
+     7,
+     4,
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 18,
+   "correct": "2♥",
+   "why": "10 hp og fordelingen 1-8-0-4: 2♥. Meldingen viser: Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum.",
+   "en": {
+    "why": "10 HCP and the shape 1-8-0-4: 2♥. The bid shows: Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     13,
+     11,
+     10,
+     8,
+     7,
+     5,
+     2
+    ],
+    "D": [
+     12,
+     11,
+     8,
+     7
+    ],
+    "C": [
+     13,
+     5
+    ]
+   },
+   "hp": 10,
+   "sp": 16,
+   "correct": "2♥",
+   "why": "10 hp og fordelingen 0-7-4-2: 2♥. Meldingen viser: Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum.",
+   "en": {
+    "why": "10 HCP and the shape 0-7-4-2: 2♥. The bid shows: Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     13,
+     8,
+     7,
+     6,
+     5,
+     3
+    ],
+    "D": [
+     14,
+     13,
+     10,
+     8,
+     6,
+     2
+    ],
+    "C": [
+     8
+    ]
+   },
+   "hp": 10,
+   "sp": 18,
+   "correct": "2♥",
+   "why": "10 hp og fordelingen 0-6-6-1: 2♥. Meldingen viser: Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum.",
+   "en": {
+    "why": "10 HCP and the shape 0-6-6-1: 2♥. The bid shows: Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     10,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     7,
+     6,
+     4,
+     3
+    ],
+    "D": [],
+    "C": [
+     13,
+     10,
+     8,
+     5
+    ]
+   },
+   "hp": 11,
+   "sp": 17,
+   "correct": "2♥",
+   "why": "11 hp og fordelingen 2-7-0-4: 2♥. Meldingen viser: Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum.",
+   "en": {
+    "why": "11 HCP and the shape 2-7-0-4: 2♥. The bid shows: Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     12,
+     11,
+     10
+    ],
+    "H": [
+     13,
+     9,
+     8,
+     7,
+     5,
+     4,
+     3
+    ],
+    "D": [],
+    "C": [
+     14,
+     6,
+     4
+    ]
+   },
+   "hp": 10,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "10 hp og fordelingen 3-7-0-3: 2♥. Meldingen viser: Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum.",
+   "en": {
+    "why": "10 HCP and the shape 3-7-0-3: 2♥. The bid shows: Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     3
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     10,
+     2
+    ],
+    "D": [
+     5
+    ],
+    "C": [
+     12,
+     9,
+     8,
+     7,
+     5,
+     3
+    ]
+   },
+   "hp": 11,
+   "sp": 17,
+   "correct": "2♥",
+   "why": "11 hp og fordelingen 1-5-1-6: 2♥. Meldingen viser: Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum.",
+   "en": {
+    "why": "11 HCP and the shape 1-5-1-6: 2♥. The bid shows: Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     9,
+     7,
+     3
+    ],
+    "H": [
+     13,
+     11,
+     8,
+     7,
+     6,
+     2
+    ],
+    "D": [
+     14,
+     12,
+     6,
+     4
+    ],
+    "C": []
+   },
+   "hp": 10,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "10 hp og fordelingen 3-6-4-0: 2♥. Meldingen viser: Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum.",
+   "en": {
+    "why": "10 HCP and the shape 3-6-4-0: 2♥. The bid shows: Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     9,
+     5,
+     4
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     8,
+     7,
+     6,
+     2
+    ],
+    "D": [],
+    "C": [
+     12,
+     8,
+     5
+    ]
+   },
+   "hp": 10,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "10 hp og fordelingen 3-7-0-3: 2♥. Meldingen viser: Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum.",
+   "en": {
+    "why": "10 HCP and the shape 3-7-0-3: 2♥. The bid shows: Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     13
+    ],
+    "H": [
+     13,
+     9,
+     8,
+     5,
+     2
+    ],
+    "D": [
+     7
+    ],
+    "C": [
+     14,
+     7,
+     6,
+     5,
+     3,
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 16,
+   "correct": "2♥",
+   "why": "10 hp og fordelingen 1-5-1-6: 2♥. Meldingen viser: Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum.",
+   "en": {
+    "why": "10 HCP and the shape 1-5-1-6: 2♥. The bid shows: Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     11
+    ],
+    "H": [
+     13,
+     12,
+     11,
+     10,
+     7,
+     6,
+     5,
+     4
+    ],
+    "D": [
+     12,
+     2
+    ],
+    "C": [
+     11,
+     9
+    ]
+   },
+   "hp": 10,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "10 hp og fordelingen 1-8-2-2: 2♥. Meldingen viser: Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum.",
+   "en": {
+    "why": "10 HCP and the shape 1-8-2-2: 2♥. The bid shows: Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     8,
+     6,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     8,
+     7,
+     4,
+     3
+    ],
+    "D": [],
+    "C": [
+     13,
+     5,
+     4
+    ]
+   },
+   "hp": 11,
+   "sp": 16,
+   "correct": "2♥",
+   "why": "11 hp og fordelingen 3-7-0-3: 2♥. Meldingen viser: Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum.",
+   "en": {
+    "why": "11 HCP and the shape 3-7-0-3: 2♥. The bid shows: Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     11,
+     5,
+     4,
+     2
+    ],
+    "D": [
+     9,
+     6,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     12,
+     11,
+     4,
+     2
+    ]
+   },
+   "hp": 11,
+   "sp": 16,
+   "correct": "3♣",
+   "why": "11 hp og fordelingen 0-4-3-6: 3♣. Meldingen viser: Invitation med 6+ klør (spring).",
+   "en": {
+    "why": "11 HCP and the shape 0-4-3-6: 3♣. The bid shows: Invitation with six or more clubs (a jump)."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     6
+    ],
+    "H": [
+     14,
+     12,
+     5,
+     4
+    ],
+    "D": [
+     6,
+     3
+    ],
+    "C": [
+     13,
+     12,
+     7,
+     6,
+     5,
+     3
+    ]
+   },
+   "hp": 11,
+   "sp": 15,
+   "correct": "3♣",
+   "why": "11 hp og fordelingen 1-4-2-6: 3♣. Meldingen viser: Invitation med 6+ klør (spring).",
+   "en": {
+    "why": "11 HCP and the shape 1-4-2-6: 3♣. The bid shows: Invitation with six or more clubs (a jump)."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     12,
+     9,
+     5,
+     3
+    ],
+    "D": [
+     13,
+     8
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     10,
+     6,
+     4,
+     3
+    ]
+   },
+   "hp": 11,
+   "sp": 17,
+   "correct": "3♣",
+   "why": "11 hp og fordelingen 0-4-2-7: 3♣. Meldingen viser: Invitation med 6+ klør (spring).",
+   "en": {
+    "why": "11 HCP and the shape 0-4-2-7: 3♣. The bid shows: Invitation with six or more clubs (a jump)."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     14
+    ],
+    "H": [
+     11,
+     10,
+     9,
+     7
+    ],
+    "D": [],
+    "C": [
+     14,
+     11,
+     10,
+     8,
+     6,
+     5,
+     4,
+     3
+    ]
+   },
+   "hp": 10,
+   "sp": 18,
+   "correct": "3♣",
+   "why": "10 hp og fordelingen 1-4-0-8: 3♣. Meldingen viser: Invitation med 6+ klør (spring).",
+   "en": {
+    "why": "10 HCP and the shape 1-4-0-8: 3♣. The bid shows: Invitation with six or more clubs (a jump)."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     9,
+     8,
+     6
+    ],
+    "D": [
+     10,
+     7,
+     2
+    ],
+    "C": [
+     14,
+     12,
+     11,
+     10,
+     3,
+     2
+    ]
+   },
+   "hp": 11,
+   "sp": 16,
+   "correct": "3♣",
+   "why": "11 hp og fordelingen 0-4-3-6: 3♣. Meldingen viser: Invitation med 6+ klør (spring).",
+   "en": {
+    "why": "11 HCP and the shape 0-4-3-6: 3♣. The bid shows: Invitation with six or more clubs (a jump)."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     3,
+     2
+    ],
+    "H": [
+     13,
+     11,
+     9,
+     6
+    ],
+    "D": [],
+    "C": [
+     13,
+     12,
+     11,
+     9,
+     7,
+     6,
+     4
+    ]
+   },
+   "hp": 10,
+   "sp": 16,
+   "correct": "3♣",
+   "why": "10 hp og fordelingen 2-4-0-7: 3♣. Meldingen viser: Invitation med 6+ klør (spring).",
+   "en": {
+    "why": "10 HCP and the shape 2-4-0-7: 3♣. The bid shows: Invitation with six or more clubs (a jump)."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     8,
+     4
+    ],
+    "H": [
+     12,
+     11,
+     8,
+     7
+    ],
+    "D": [
+     7
+    ],
+    "C": [
+     14,
+     13,
+     7,
+     5,
+     3,
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 14,
+   "correct": "3♣",
+   "why": "10 hp og fordelingen 2-4-1-6: 3♣. Meldingen viser: Invitation med 6+ klør (spring).",
+   "en": {
+    "why": "10 HCP and the shape 2-4-1-6: 3♣. The bid shows: Invitation with six or more clubs (a jump)."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     13,
+     7,
+     5
+    ],
+    "H": [
+     10,
+     9,
+     4,
+     2
+    ],
+    "D": [],
+    "C": [
+     14,
+     13,
+     7,
+     5,
+     3,
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 15,
+   "correct": "3♣",
+   "why": "10 hp og fordelingen 3-4-0-6: 3♣. Meldingen viser: Invitation med 6+ klør (spring).",
+   "en": {
+    "why": "10 HCP and the shape 3-4-0-6: 3♣. The bid shows: Invitation with six or more clubs (a jump)."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     13,
+     12,
+     11,
+     6
+    ],
+    "D": [
+     13,
+     9,
+     5
+    ],
+    "C": [
+     12,
+     9,
+     8,
+     7,
+     4,
+     2
+    ]
+   },
+   "hp": 11,
+   "sp": 16,
+   "correct": "3♣",
+   "why": "11 hp og fordelingen 0-4-3-6: 3♣. Meldingen viser: Invitation med 6+ klør (spring).",
+   "en": {
+    "why": "11 HCP and the shape 0-4-3-6: 3♣. The bid shows: Invitation with six or more clubs (a jump)."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     11,
+     10,
+     4,
+     2
+    ],
+    "D": [
+     13,
+     8
+    ],
+    "C": [
+     14,
+     12,
+     11,
+     10,
+     9,
+     5,
+     4
+    ]
+   },
+   "hp": 11,
+   "sp": 17,
+   "correct": "3♣",
+   "why": "11 hp og fordelingen 0-4-2-7: 3♣. Meldingen viser: Invitation med 6+ klør (spring).",
+   "en": {
+    "why": "11 HCP and the shape 0-4-2-7: 3♣. The bid shows: Invitation with six or more clubs (a jump)."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     13,
+     11
+    ],
+    "H": [
+     14,
+     8,
+     6,
+     4
+    ],
+    "D": [],
+    "C": [
+     12,
+     10,
+     8,
+     7,
+     6,
+     5,
+     3
+    ]
+   },
+   "hp": 10,
+   "sp": 16,
+   "correct": "3♣",
+   "why": "10 hp og fordelingen 2-4-0-7: 3♣. Meldingen viser: Invitation med 6+ klør (spring).",
+   "en": {
+    "why": "10 HCP and the shape 2-4-0-7: 3♣. The bid shows: Invitation with six or more clubs (a jump)."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     12,
+     8,
+     7
+    ],
+    "H": [
+     13,
+     12,
+     10,
+     7
+    ],
+    "D": [
+     9,
+     8,
+     4,
+     3
+    ],
+    "C": [
+     13,
+     8
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "3♦",
+   "why": "10 hp og fordelingen 3-4-4-2: 3♦. Meldingen viser: Invitation med 4+ ruder (støtte til åbners farve).",
+   "en": {
+    "why": "10 HCP and the shape 3-4-4-2: 3♦. The bid shows: Invitation with four or more diamonds (support for opener's suit)."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     8,
+     6,
+     5,
+     3
+    ],
+    "D": [
+     12,
+     11,
+     9,
+     6
+    ],
+    "C": [
+     14,
+     13,
+     8,
+     5,
+     4
+    ]
+   },
+   "hp": 10,
+   "sp": 15,
+   "correct": "3♦",
+   "why": "10 hp og fordelingen 0-4-4-5: 3♦. Meldingen viser: Invitation med 4+ ruder (støtte til åbners farve).",
+   "en": {
+    "why": "10 HCP and the shape 0-4-4-5: 3♦. The bid shows: Invitation with four or more diamonds (support for opener's suit)."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     11,
+     6,
+     2
+    ],
+    "H": [
+     9,
+     8,
+     7,
+     2
+    ],
+    "D": [
+     14,
+     11,
+     9,
+     5
+    ],
+    "C": [
+     14,
+     6
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "3♦",
+   "why": "10 hp og fordelingen 3-4-4-2: 3♦. Meldingen viser: Invitation med 4+ ruder (støtte til åbners farve).",
+   "en": {
+    "why": "10 HCP and the shape 3-4-4-2: 3♦. The bid shows: Invitation with four or more diamonds (support for opener's suit)."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     10,
+     7,
+     2
+    ],
+    "D": [
+     12,
+     11,
+     10,
+     7
+    ],
+    "C": [
+     13,
+     11,
+     5,
+     4,
+     3
+    ]
+   },
+   "hp": 11,
+   "sp": 16,
+   "correct": "3♦",
+   "why": "11 hp og fordelingen 0-4-4-5: 3♦. Meldingen viser: Invitation med 4+ ruder (støtte til åbners farve).",
+   "en": {
+    "why": "11 HCP and the shape 0-4-4-5: 3♦. The bid shows: Invitation with four or more diamonds (support for opener's suit)."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     11,
+     3
+    ],
+    "H": [
+     14,
+     12,
+     10,
+     5
+    ],
+    "D": [
+     10,
+     7,
+     3,
+     2
+    ],
+    "C": [
+     13,
+     8,
+     4
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "3♦",
+   "why": "10 hp og fordelingen 2-4-4-3: 3♦. Meldingen viser: Invitation med 4+ ruder (støtte til åbners farve).",
+   "en": {
+    "why": "10 HCP and the shape 2-4-4-3: 3♦. The bid shows: Invitation with four or more diamonds (support for opener's suit)."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     13,
+     8,
+     2
+    ],
+    "H": [
+     14,
+     10,
+     7,
+     6
+    ],
+    "D": [
+     14,
+     9,
+     6,
+     4
+    ],
+    "C": [
+     8,
+     4
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "3♦",
+   "why": "11 hp og fordelingen 3-4-4-2: 3♦. Meldingen viser: Invitation med 4+ ruder (støtte til åbners farve).",
+   "en": {
+    "why": "11 HCP and the shape 3-4-4-2: 3♦. The bid shows: Invitation with four or more diamonds (support for opener's suit)."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     12,
+     10,
+     8
+    ],
+    "H": [
+     13,
+     8,
+     4,
+     2
+    ],
+    "D": [
+     14,
+     12,
+     7,
+     2
+    ],
+    "C": [
+     4,
+     3
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "3♦",
+   "why": "11 hp og fordelingen 3-4-4-2: 3♦. Meldingen viser: Invitation med 4+ ruder (støtte til åbners farve).",
+   "en": {
+    "why": "11 HCP and the shape 3-4-4-2: 3♦. The bid shows: Invitation with four or more diamonds (support for opener's suit)."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     12
+    ],
+    "H": [
+     12,
+     6,
+     5,
+     3
+    ],
+    "D": [
+     14,
+     7,
+     5,
+     2
+    ],
+    "C": [
+     13,
+     10,
+     8,
+     7
+    ]
+   },
+   "hp": 11,
+   "sp": 14,
+   "correct": "3♦",
+   "why": "11 hp og fordelingen 1-4-4-4: 3♦. Meldingen viser: Invitation med 4+ ruder (støtte til åbners farve).",
+   "en": {
+    "why": "11 HCP and the shape 1-4-4-4: 3♦. The bid shows: Invitation with four or more diamonds (support for opener's suit)."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     8
+    ],
+    "H": [
+     14,
+     11,
+     9,
+     4
+    ],
+    "D": [
+     13,
+     11,
+     10,
+     7
+    ],
+    "C": [
+     12,
+     7,
+     6,
+     5
+    ]
+   },
+   "hp": 11,
+   "sp": 14,
+   "correct": "3♦",
+   "why": "11 hp og fordelingen 1-4-4-4: 3♦. Meldingen viser: Invitation med 4+ ruder (støtte til åbners farve).",
+   "en": {
+    "why": "11 HCP and the shape 1-4-4-4: 3♦. The bid shows: Invitation with four or more diamonds (support for opener's suit)."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     13,
+     11,
+     7
+    ],
+    "H": [
+     14,
+     10,
+     8,
+     4
+    ],
+    "D": [
+     12,
+     6,
+     5,
+     2
+    ],
+    "C": [
+     6,
+     5
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "3♦",
+   "why": "10 hp og fordelingen 3-4-4-2: 3♦. Meldingen viser: Invitation med 4+ ruder (støtte til åbners farve).",
+   "en": {
+    "why": "10 HCP and the shape 3-4-4-2: 3♦. The bid shows: Invitation with four or more diamonds (support for opener's suit)."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     6,
+     3
+    ],
+    "H": [
+     13,
+     12,
+     5,
+     2
+    ],
+    "D": [
+     14,
+     9,
+     8,
+     5
+    ],
+    "C": [
+     12,
+     7,
+     2
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "3♦",
+   "why": "11 hp og fordelingen 2-4-4-3: 3♦. Meldingen viser: Invitation med 4+ ruder (støtte til åbners farve).",
+   "en": {
+    "why": "11 HCP and the shape 2-4-4-3: 3♦. The bid shows: Invitation with four or more diamonds (support for opener's suit)."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     13,
+     7,
+     4
+    ],
+    "H": [
+     12,
+     7,
+     6,
+     5
+    ],
+    "D": [
+     13,
+     3
+    ],
+    "C": [
+     12,
+     8,
+     7,
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "2NT",
+   "why": "10 hp og fordelingen 3-4-2-4: 2NT. Meldingen viser: Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve.",
+   "en": {
+    "why": "10 HCP and the shape 3-4-2-4: 2NT. The bid shows: Natural invitation (to 3NT) without a five-card suit: four hearts and no other long suit."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     12
+    ],
+    "H": [
+     13,
+     10,
+     9,
+     2
+    ],
+    "D": [
+     12,
+     7,
+     4
+    ],
+    "C": [
+     12,
+     11,
+     6,
+     5,
+     4
+    ]
+   },
+   "hp": 10,
+   "sp": 13,
+   "correct": "2NT",
+   "why": "10 hp og fordelingen 1-4-3-5: 2NT. Meldingen viser: Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve.",
+   "en": {
+    "why": "10 HCP and the shape 1-4-3-5: 2NT. The bid shows: Natural invitation (to 3NT) without a five-card suit: four hearts and no other long suit."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     8
+    ],
+    "H": [
+     11,
+     10,
+     6,
+     2
+    ],
+    "D": [
+     14,
+     12,
+     8
+    ],
+    "C": [
+     13,
+     8,
+     6,
+     5,
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 13,
+   "correct": "2NT",
+   "why": "10 hp og fordelingen 1-4-3-5: 2NT. Meldingen viser: Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve.",
+   "en": {
+    "why": "10 HCP and the shape 1-4-3-5: 2NT. The bid shows: Natural invitation (to 3NT) without a five-card suit: four hearts and no other long suit."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     5,
+     4
+    ],
+    "H": [
+     14,
+     12,
+     5,
+     4
+    ],
+    "D": [
+     13,
+     7
+    ],
+    "C": [
+     11,
+     10,
+     8,
+     4,
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "10 hp og fordelingen 2-4-2-5: 2NT. Meldingen viser: Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve.",
+   "en": {
+    "why": "10 HCP and the shape 2-4-2-5: 2NT. The bid shows: Natural invitation (to 3NT) without a five-card suit: four hearts and no other long suit."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     12,
+     8,
+     2
+    ],
+    "H": [
+     14,
+     12,
+     4,
+     2
+    ],
+    "D": [
+     10,
+     6
+    ],
+    "C": [
+     13,
+     9,
+     7,
+     2
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 3-4-2-4: 2NT. Meldingen viser: Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve.",
+   "en": {
+    "why": "11 HCP and the shape 3-4-2-4: 2NT. The bid shows: Natural invitation (to 3NT) without a five-card suit: four hearts and no other long suit."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     12,
+     4,
+     2
+    ],
+    "H": [
+     12,
+     11,
+     8,
+     2
+    ],
+    "D": [
+     4
+    ],
+    "C": [
+     14,
+     11,
+     9,
+     8,
+     3
+    ]
+   },
+   "hp": 10,
+   "sp": 13,
+   "correct": "2NT",
+   "why": "10 hp og fordelingen 3-4-1-5: 2NT. Meldingen viser: Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve.",
+   "en": {
+    "why": "10 HCP and the shape 3-4-1-5: 2NT. The bid shows: Natural invitation (to 3NT) without a five-card suit: four hearts and no other long suit."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     13,
+     11
+    ],
+    "H": [
+     14,
+     9,
+     4,
+     2
+    ],
+    "D": [
+     12,
+     5,
+     2
+    ],
+    "C": [
+     11,
+     10,
+     8,
+     2
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-4-3-4: 2NT. Meldingen viser: Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve.",
+   "en": {
+    "why": "11 HCP and the shape 2-4-3-4: 2NT. The bid shows: Natural invitation (to 3NT) without a five-card suit: four hearts and no other long suit."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     6,
+     4
+    ],
+    "H": [
+     13,
+     8,
+     3,
+     2
+    ],
+    "D": [
+     4,
+     2
+    ],
+    "C": [
+     14,
+     12,
+     11,
+     6,
+     5
+    ]
+   },
+   "hp": 10,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "10 hp og fordelingen 2-4-2-5: 2NT. Meldingen viser: Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve.",
+   "en": {
+    "why": "10 HCP and the shape 2-4-2-5: 2NT. The bid shows: Natural invitation (to 3NT) without a five-card suit: four hearts and no other long suit."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     14,
+     10,
+     4
+    ],
+    "H": [
+     11,
+     10,
+     5,
+     2
+    ],
+    "D": [
+     11,
+     7
+    ],
+    "C": [
+     14,
+     10,
+     7,
+     3
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "2NT",
+   "why": "10 hp og fordelingen 3-4-2-4: 2NT. Meldingen viser: Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve.",
+   "en": {
+    "why": "10 HCP and the shape 3-4-2-4: 2NT. The bid shows: Natural invitation (to 3NT) without a five-card suit: four hearts and no other long suit."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     9,
+     3
+    ],
+    "H": [
+     9,
+     7,
+     6,
+     4
+    ],
+    "D": [
+     13,
+     12,
+     3
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     10
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-4-3-4: 2NT. Meldingen viser: Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve.",
+   "en": {
+    "why": "11 HCP and the shape 2-4-3-4: 2NT. The bid shows: Natural invitation (to 3NT) without a five-card suit: four hearts and no other long suit."
+   }
+  },
+  {
+   "situation": "svarer_invit_ru",
+   "hand": {
+    "S": [
+     11,
+     7
+    ],
+    "H": [
+     13,
+     12,
+     8,
+     5
+    ],
+    "D": [
+     12,
+     8,
+     6
+    ],
+    "C": [
+     12,
+     11,
+     7,
+     5
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-4-3-4: 2NT. Meldingen viser: Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve.",
+   "en": {
+    "why": "11 HCP and the shape 2-4-3-4: 2NT. The bid shows: Natural invitation (to 3NT) without a five-card suit: four hearts and no other long suit."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     14,
+     10,
+     6,
+     5
+    ],
+    "H": [
+     13,
+     12,
+     5
+    ],
+    "D": [
+     14,
+     13,
+     11,
+     8,
+     7,
+     3
+    ],
+    "C": []
+   },
+   "hp": 17,
+   "sp": 22,
+   "correct": "2♥",
+   "why": "17 hp og fordelingen 4-3-6-0: 2♥. Meldingen viser: Tre hjerter: støtte til svarers farve kommer først.",
+   "en": {
+    "why": "17 HCP and the shape 4-3-6-0: 2♥. The bid shows: Three hearts: support for responder's suit comes first."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     12,
+     10,
+     6,
+     3
+    ],
+    "H": [
+     14,
+     5,
+     3
+    ],
+    "D": [
+     14,
+     13,
+     9,
+     6,
+     3,
+     2
+    ],
+    "C": []
+   },
+   "hp": 13,
+   "sp": 18,
+   "correct": "2♥",
+   "why": "13 hp og fordelingen 4-3-6-0: 2♥. Meldingen viser: Tre hjerter: støtte til svarers farve kommer først.",
+   "en": {
+    "why": "13 HCP and the shape 4-3-6-0: 2♥. The bid shows: Three hearts: support for responder's suit comes first."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     6
+    ],
+    "H": [
+     11,
+     9,
+     6
+    ],
+    "D": [
+     11,
+     9,
+     4,
+     3
+    ],
+    "C": [
+     14,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 13,
+   "correct": "2♥",
+   "why": "12 hp og fordelingen 4-3-4-2: 2♥. Meldingen viser: Tre hjerter: støtte til svarers farve kommer først.",
+   "en": {
+    "why": "12 HCP and the shape 4-3-4-2: 2♥. The bid shows: Three hearts: support for responder's suit comes first."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     13,
+     6,
+     4,
+     2
+    ],
+    "H": [
+     13,
+     12,
+     11
+    ],
+    "D": [
+     13,
+     12,
+     11,
+     8,
+     7,
+     4
+    ],
+    "C": []
+   },
+   "hp": 15,
+   "sp": 20,
+   "correct": "2♥",
+   "why": "15 hp og fordelingen 4-3-6-0: 2♥. Meldingen viser: Tre hjerter: støtte til svarers farve kommer først.",
+   "en": {
+    "why": "15 HCP and the shape 4-3-6-0: 2♥. The bid shows: Three hearts: support for responder's suit comes first."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     14,
+     11,
+     9,
+     5
+    ],
+    "H": [
+     12,
+     11,
+     10
+    ],
+    "D": [
+     13,
+     11,
+     6,
+     5
+    ],
+    "C": [
+     12,
+     9
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 4-3-4-2: 2♥. Meldingen viser: Tre hjerter: støtte til svarers farve kommer først.",
+   "en": {
+    "why": "14 HCP and the shape 4-3-4-2: 2♥. The bid shows: Three hearts: support for responder's suit comes first."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     14,
+     6,
+     5,
+     2
+    ],
+    "H": [
+     13,
+     10,
+     5
+    ],
+    "D": [
+     13,
+     11,
+     9,
+     3
+    ],
+    "C": [
+     13,
+     6
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 4-3-4-2: 2♥. Meldingen viser: Tre hjerter: støtte til svarers farve kommer først.",
+   "en": {
+    "why": "14 HCP and the shape 4-3-4-2: 2♥. The bid shows: Three hearts: support for responder's suit comes first."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     13,
+     9,
+     6,
+     2
+    ],
+    "H": [
+     14,
+     3,
+     2
+    ],
+    "D": [
+     14,
+     11,
+     10,
+     9,
+     8,
+     6
+    ],
+    "C": []
+   },
+   "hp": 12,
+   "sp": 17,
+   "correct": "2♥",
+   "why": "12 hp og fordelingen 4-3-6-0: 2♥. Meldingen viser: Tre hjerter: støtte til svarers farve kommer først.",
+   "en": {
+    "why": "12 HCP and the shape 4-3-6-0: 2♥. The bid shows: Three hearts: support for responder's suit comes first."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     9,
+     8,
+     7,
+     3
+    ],
+    "H": [
+     14,
+     13,
+     7
+    ],
+    "D": [
+     11,
+     8,
+     6,
+     3
+    ],
+    "C": [
+     14,
+     5
+    ]
+   },
+   "hp": 12,
+   "sp": 13,
+   "correct": "2♥",
+   "why": "12 hp og fordelingen 4-3-4-2: 2♥. Meldingen viser: Tre hjerter: støtte til svarers farve kommer først.",
+   "en": {
+    "why": "12 HCP and the shape 4-3-4-2: 2♥. The bid shows: Three hearts: support for responder's suit comes first."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     13,
+     12,
+     7,
+     5
+    ],
+    "H": [
+     11,
+     10,
+     9
+    ],
+    "D": [
+     13,
+     12,
+     11,
+     9,
+     6,
+     2
+    ],
+    "C": []
+   },
+   "hp": 12,
+   "sp": 17,
+   "correct": "2♥",
+   "why": "12 hp og fordelingen 4-3-6-0: 2♥. Meldingen viser: Tre hjerter: støtte til svarers farve kommer først.",
+   "en": {
+    "why": "12 HCP and the shape 4-3-6-0: 2♥. The bid shows: Three hearts: support for responder's suit comes first."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     11,
+     8,
+     5,
+     2
+    ],
+    "H": [
+     13,
+     12,
+     11
+    ],
+    "D": [
+     14,
+     11,
+     9,
+     5,
+     3
+    ],
+    "C": [
+     14
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "2♥",
+   "why": "16 hp og fordelingen 4-3-5-1: 2♥. Meldingen viser: Tre hjerter: støtte til svarers farve kommer først.",
+   "en": {
+    "why": "16 HCP and the shape 4-3-5-1: 2♥. The bid shows: Three hearts: support for responder's suit comes first."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     13,
+     12,
+     6,
+     4
+    ],
+    "H": [
+     12,
+     11,
+     2
+    ],
+    "D": [
+     14,
+     10,
+     6,
+     2
+    ],
+    "C": [
+     8,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 13,
+   "correct": "2♥",
+   "why": "12 hp og fordelingen 4-3-4-2: 2♥. Meldingen viser: Tre hjerter: støtte til svarers farve kommer først.",
+   "en": {
+    "why": "12 HCP and the shape 4-3-4-2: 2♥. The bid shows: Three hearts: support for responder's suit comes first."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     14,
+     12,
+     8,
+     7
+    ],
+    "H": [
+     12,
+     9
+    ],
+    "D": [
+     13,
+     10,
+     6,
+     4
+    ],
+    "C": [
+     12,
+     11,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2NT",
+   "why": "14 hp og fordelingen 4-2-4-3: 2NT. Meldingen viser: Jævn hånd uden støtte til hjerter.",
+   "en": {
+    "why": "14 HCP and the shape 4-2-4-3: 2NT. The bid shows: Balanced hand without heart support."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     13,
+     12,
+     10,
+     5
+    ],
+    "H": [
+     12,
+     8
+    ],
+    "D": [
+     12,
+     11,
+     9,
+     7
+    ],
+    "C": [
+     13,
+     11,
+     10
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2NT",
+   "why": "14 hp og fordelingen 4-2-4-3: 2NT. Meldingen viser: Jævn hånd uden støtte til hjerter.",
+   "en": {
+    "why": "14 HCP and the shape 4-2-4-3: 2NT. The bid shows: Balanced hand without heart support."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     13,
+     12,
+     10,
+     7
+    ],
+    "H": [
+     13,
+     12
+    ],
+    "D": [
+     13,
+     11,
+     4,
+     3
+    ],
+    "C": [
+     8,
+     7,
+     3
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2NT",
+   "why": "14 hp og fordelingen 4-2-4-3: 2NT. Meldingen viser: Jævn hånd uden støtte til hjerter.",
+   "en": {
+    "why": "14 HCP and the shape 4-2-4-3: 2NT. The bid shows: Balanced hand without heart support."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     13,
+     12,
+     10,
+     8
+    ],
+    "H": [
+     9,
+     2
+    ],
+    "D": [
+     12,
+     6,
+     5,
+     2
+    ],
+    "C": [
+     13,
+     12,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 13,
+   "correct": "2NT",
+   "why": "12 hp og fordelingen 4-2-4-3: 2NT. Meldingen viser: Jævn hånd uden støtte til hjerter.",
+   "en": {
+    "why": "12 HCP and the shape 4-2-4-3: 2NT. The bid shows: Balanced hand without heart support."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     13,
+     10,
+     7,
+     2
+    ],
+    "H": [
+     11,
+     8
+    ],
+    "D": [
+     13,
+     12,
+     11,
+     2
+    ],
+    "C": [
+     13,
+     6,
+     3
+    ]
+   },
+   "hp": 13,
+   "sp": 14,
+   "correct": "2NT",
+   "why": "13 hp og fordelingen 4-2-4-3: 2NT. Meldingen viser: Jævn hånd uden støtte til hjerter.",
+   "en": {
+    "why": "13 HCP and the shape 4-2-4-3: 2NT. The bid shows: Balanced hand without heart support."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     13,
+     10,
+     6,
+     2
+    ],
+    "H": [
+     13,
+     3
+    ],
+    "D": [
+     13,
+     11,
+     10,
+     8
+    ],
+    "C": [
+     12,
+     8,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 13,
+   "correct": "2NT",
+   "why": "12 hp og fordelingen 4-2-4-3: 2NT. Meldingen viser: Jævn hånd uden støtte til hjerter.",
+   "en": {
+    "why": "12 HCP and the shape 4-2-4-3: 2NT. The bid shows: Balanced hand without heart support."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     13,
+     12,
+     8,
+     3
+    ],
+    "H": [
+     14,
+     2
+    ],
+    "D": [
+     12,
+     11,
+     10,
+     3
+    ],
+    "C": [
+     7,
+     6,
+     5
+    ]
+   },
+   "hp": 12,
+   "sp": 13,
+   "correct": "2NT",
+   "why": "12 hp og fordelingen 4-2-4-3: 2NT. Meldingen viser: Jævn hånd uden støtte til hjerter.",
+   "en": {
+    "why": "12 HCP and the shape 4-2-4-3: 2NT. The bid shows: Balanced hand without heart support."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     12,
+     11,
+     9,
+     5
+    ],
+    "H": [
+     13,
+     11
+    ],
+    "D": [
+     9,
+     4,
+     3,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2NT",
+   "why": "14 hp og fordelingen 4-2-4-3: 2NT. Meldingen viser: Jævn hånd uden støtte til hjerter.",
+   "en": {
+    "why": "14 HCP and the shape 4-2-4-3: 2NT. The bid shows: Balanced hand without heart support."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     14,
+     11,
+     4,
+     2
+    ],
+    "H": [
+     10,
+     9
+    ],
+    "D": [
+     12,
+     11,
+     10,
+     7
+    ],
+    "C": [
+     14,
+     11,
+     4
+    ]
+   },
+   "hp": 13,
+   "sp": 14,
+   "correct": "2NT",
+   "why": "13 hp og fordelingen 4-2-4-3: 2NT. Meldingen viser: Jævn hånd uden støtte til hjerter.",
+   "en": {
+    "why": "13 HCP and the shape 4-2-4-3: 2NT. The bid shows: Balanced hand without heart support."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     12,
+     11,
+     7,
+     3
+    ],
+    "H": [
+     11,
+     8
+    ],
+    "D": [
+     14,
+     12,
+     9,
+     7
+    ],
+    "C": [
+     13,
+     11,
+     6
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2NT",
+   "why": "14 hp og fordelingen 4-2-4-3: 2NT. Meldingen viser: Jævn hånd uden støtte til hjerter.",
+   "en": {
+    "why": "14 HCP and the shape 4-2-4-3: 2NT. The bid shows: Balanced hand without heart support."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     9
+    ],
+    "H": [
+     6,
+     3
+    ],
+    "D": [
+     13,
+     12,
+     11,
+     10
+    ],
+    "C": [
+     11,
+     8,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2NT",
+   "why": "14 hp og fordelingen 4-2-4-3: 2NT. Meldingen viser: Jævn hånd uden støtte til hjerter.",
+   "en": {
+    "why": "14 HCP and the shape 4-2-4-3: 2NT. The bid shows: Balanced hand without heart support."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     4
+    ],
+    "H": [
+     14,
+     2
+    ],
+    "D": [
+     11,
+     10,
+     7,
+     6,
+     4,
+     3
+    ],
+    "C": [
+     13
+    ]
+   },
+   "hp": 15,
+   "sp": 19,
+   "correct": "3♦",
+   "why": "15 hp og fordelingen 4-2-6-1: 3♦. Meldingen viser: Ujævn hånd uden støtte til hjerter: 5+ ruder.",
+   "en": {
+    "why": "15 HCP and the shape 4-2-6-1: 3♦. The bid shows: Unbalanced hand without heart support: five or more diamonds."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     12,
+     7,
+     5,
+     4
+    ],
+    "H": [],
+    "D": [
+     14,
+     13,
+     11,
+     7,
+     2
+    ],
+    "C": [
+     14,
+     8,
+     6,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 19,
+   "correct": "3♦",
+   "why": "14 hp og fordelingen 4-0-5-4: 3♦. Meldingen viser: Ujævn hånd uden støtte til hjerter: 5+ ruder.",
+   "en": {
+    "why": "14 HCP and the shape 4-0-5-4: 3♦. The bid shows: Unbalanced hand without heart support: five or more diamonds."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     14,
+     12,
+     9,
+     2
+    ],
+    "H": [
+     13,
+     6
+    ],
+    "D": [
+     13,
+     11,
+     10,
+     9,
+     8,
+     7
+    ],
+    "C": [
+     5
+    ]
+   },
+   "hp": 13,
+   "sp": 17,
+   "correct": "3♦",
+   "why": "13 hp og fordelingen 4-2-6-1: 3♦. Meldingen viser: Ujævn hånd uden støtte til hjerter: 5+ ruder.",
+   "en": {
+    "why": "13 HCP and the shape 4-2-6-1: 3♦. The bid shows: Unbalanced hand without heart support: five or more diamonds."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     14,
+     13,
+     9,
+     2
+    ],
+    "H": [
+     6,
+     3
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     11,
+     8,
+     5,
+     4
+    ],
+    "C": []
+   },
+   "hp": 17,
+   "sp": 23,
+   "correct": "3♦",
+   "why": "17 hp og fordelingen 4-2-7-0: 3♦. Meldingen viser: Ujævn hånd uden støtte til hjerter: 5+ ruder.",
+   "en": {
+    "why": "17 HCP and the shape 4-2-7-0: 3♦. The bid shows: Unbalanced hand without heart support: five or more diamonds."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     13,
+     12,
+     7,
+     4
+    ],
+    "H": [
+     13
+    ],
+    "D": [
+     14,
+     13,
+     9,
+     8,
+     4,
+     3,
+     2
+    ],
+    "C": [
+     6
+    ]
+   },
+   "hp": 15,
+   "sp": 21,
+   "correct": "3♦",
+   "why": "15 hp og fordelingen 4-1-7-1: 3♦. Meldingen viser: Ujævn hånd uden støtte til hjerter: 5+ ruder.",
+   "en": {
+    "why": "15 HCP and the shape 4-1-7-1: 3♦. The bid shows: Unbalanced hand without heart support: five or more diamonds."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     14,
+     11,
+     3,
+     2
+    ],
+    "H": [
+     12,
+     7
+    ],
+    "D": [
+     14,
+     13,
+     11,
+     10,
+     8
+    ],
+    "C": [
+     12,
+     4
+    ]
+   },
+   "hp": 17,
+   "sp": 19,
+   "correct": "3♦",
+   "why": "17 hp og fordelingen 4-2-5-2: 3♦. Meldingen viser: Ujævn hånd uden støtte til hjerter: 5+ ruder.",
+   "en": {
+    "why": "17 HCP and the shape 4-2-5-2: 3♦. The bid shows: Unbalanced hand without heart support: five or more diamonds."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10,
+     9
+    ],
+    "H": [],
+    "D": [
+     14,
+     13,
+     12,
+     10,
+     7,
+     4,
+     3
+    ],
+    "C": [
+     12,
+     8
+    ]
+   },
+   "hp": 17,
+   "sp": 23,
+   "correct": "3♦",
+   "why": "17 hp og fordelingen 4-0-7-2: 3♦. Meldingen viser: Ujævn hånd uden støtte til hjerter: 5+ ruder.",
+   "en": {
+    "why": "17 HCP and the shape 4-0-7-2: 3♦. The bid shows: Unbalanced hand without heart support: five or more diamonds."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     14,
+     13,
+     5,
+     3
+    ],
+    "H": [],
+    "D": [
+     14,
+     12,
+     11,
+     10,
+     9,
+     6,
+     4,
+     2
+    ],
+    "C": [
+     11
+    ]
+   },
+   "hp": 15,
+   "sp": 23,
+   "correct": "3♦",
+   "why": "15 hp og fordelingen 4-0-8-1: 3♦. Meldingen viser: Ujævn hånd uden støtte til hjerter: 5+ ruder.",
+   "en": {
+    "why": "15 HCP and the shape 4-0-8-1: 3♦. The bid shows: Unbalanced hand without heart support: five or more diamonds."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     14,
+     11,
+     9,
+     7
+    ],
+    "H": [
+     14,
+     4
+    ],
+    "D": [
+     13,
+     10,
+     7,
+     5,
+     2
+    ],
+    "C": [
+     14,
+     9
+    ]
+   },
+   "hp": 16,
+   "sp": 18,
+   "correct": "3♦",
+   "why": "16 hp og fordelingen 4-2-5-2: 3♦. Meldingen viser: Ujævn hånd uden støtte til hjerter: 5+ ruder.",
+   "en": {
+    "why": "16 HCP and the shape 4-2-5-2: 3♦. The bid shows: Unbalanced hand without heart support: five or more diamonds."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     11,
+     7,
+     5,
+     3
+    ],
+    "H": [
+     14,
+     12
+    ],
+    "D": [
+     14,
+     12,
+     11,
+     8,
+     5,
+     4
+    ],
+    "C": [
+     13
+    ]
+   },
+   "hp": 17,
+   "sp": 21,
+   "correct": "3♦",
+   "why": "17 hp og fordelingen 4-2-6-1: 3♦. Meldingen viser: Ujævn hånd uden støtte til hjerter: 5+ ruder.",
+   "en": {
+    "why": "17 HCP and the shape 4-2-6-1: 3♦. The bid shows: Unbalanced hand without heart support: five or more diamonds."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     14,
+     11,
+     7,
+     4
+    ],
+    "H": [
+     10,
+     5
+    ],
+    "D": [
+     14,
+     13,
+     9,
+     8,
+     5,
+     4,
+     2
+    ],
+    "C": []
+   },
+   "hp": 12,
+   "sp": 18,
+   "correct": "3♦",
+   "why": "12 hp og fordelingen 4-2-7-0: 3♦. Meldingen viser: Ujævn hånd uden støtte til hjerter: 5+ ruder.",
+   "en": {
+    "why": "12 HCP and the shape 4-2-7-0: 3♦. The bid shows: Unbalanced hand without heart support: five or more diamonds."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     14,
+     11,
+     6,
+     2
+    ],
+    "H": [
+     8
+    ],
+    "D": [
+     12,
+     11,
+     7,
+     4
+    ],
+    "C": [
+     14,
+     13,
+     8,
+     5
+    ]
+   },
+   "hp": 15,
+   "sp": 18,
+   "correct": "3♣",
+   "why": "15 hp og fordelingen 4-1-4-4: 3♣. Meldingen viser: Ujævn hånd uden støtte til hjerter: 4+ klør (den lange sidefarve).",
+   "en": {
+    "why": "15 HCP and the shape 4-1-4-4: 3♣. The bid shows: Unbalanced hand without heart support: four or more clubs (the long side suit)."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     12,
+     9,
+     7,
+     5
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     13,
+     5,
+     4,
+     3
+    ],
+    "C": [
+     13,
+     9,
+     6,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 15,
+   "correct": "3♣",
+   "why": "12 hp og fordelingen 4-1-4-4: 3♣. Meldingen viser: Ujævn hånd uden støtte til hjerter: 4+ klør (den lange sidefarve).",
+   "en": {
+    "why": "12 HCP and the shape 4-1-4-4: 3♣. The bid shows: Unbalanced hand without heart support: four or more clubs (the long side suit)."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     6
+    ],
+    "H": [
+     11
+    ],
+    "D": [
+     7,
+     4,
+     3,
+     2
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "3♣",
+   "why": "14 hp og fordelingen 4-1-4-4: 3♣. Meldingen viser: Ujævn hånd uden støtte til hjerter: 4+ klør (den lange sidefarve).",
+   "en": {
+    "why": "14 HCP and the shape 4-1-4-4: 3♣. The bid shows: Unbalanced hand without heart support: four or more clubs (the long side suit)."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     13,
+     9,
+     8,
+     5
+    ],
+    "H": [
+     11
+    ],
+    "D": [
+     14,
+     11,
+     9,
+     4
+    ],
+    "C": [
+     14,
+     12,
+     10,
+     8
+    ]
+   },
+   "hp": 15,
+   "sp": 18,
+   "correct": "3♣",
+   "why": "15 hp og fordelingen 4-1-4-4: 3♣. Meldingen viser: Ujævn hånd uden støtte til hjerter: 4+ klør (den lange sidefarve).",
+   "en": {
+    "why": "15 HCP and the shape 4-1-4-4: 3♣. The bid shows: Unbalanced hand without heart support: four or more clubs (the long side suit)."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     14,
+     9,
+     5,
+     3
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     13,
+     12,
+     7,
+     5
+    ],
+    "C": [
+     12,
+     11,
+     10,
+     2
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "3♣",
+   "why": "16 hp og fordelingen 4-1-4-4: 3♣. Meldingen viser: Ujævn hånd uden støtte til hjerter: 4+ klør (den lange sidefarve).",
+   "en": {
+    "why": "16 HCP and the shape 4-1-4-4: 3♣. The bid shows: Unbalanced hand without heart support: four or more clubs (the long side suit)."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     12,
+     11,
+     3,
+     2
+    ],
+    "H": [
+     13
+    ],
+    "D": [
+     12,
+     11,
+     8,
+     3
+    ],
+    "C": [
+     14,
+     12,
+     11,
+     4
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "3♣",
+   "why": "16 hp og fordelingen 4-1-4-4: 3♣. Meldingen viser: Ujævn hånd uden støtte til hjerter: 4+ klør (den lange sidefarve).",
+   "en": {
+    "why": "16 HCP and the shape 4-1-4-4: 3♣. The bid shows: Unbalanced hand without heart support: four or more clubs (the long side suit)."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     6
+    ],
+    "H": [
+     10
+    ],
+    "D": [
+     13,
+     10,
+     9,
+     8
+    ],
+    "C": [
+     12,
+     8,
+     4,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "3♣",
+   "why": "14 hp og fordelingen 4-1-4-4: 3♣. Meldingen viser: Ujævn hånd uden støtte til hjerter: 4+ klør (den lange sidefarve).",
+   "en": {
+    "why": "14 HCP and the shape 4-1-4-4: 3♣. The bid shows: Unbalanced hand without heart support: four or more clubs (the long side suit)."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     13,
+     12,
+     8,
+     5
+    ],
+    "H": [
+     13
+    ],
+    "D": [
+     14,
+     12,
+     4,
+     2
+    ],
+    "C": [
+     13,
+     9,
+     6,
+     4
+    ]
+   },
+   "hp": 17,
+   "sp": 20,
+   "correct": "3♣",
+   "why": "17 hp og fordelingen 4-1-4-4: 3♣. Meldingen viser: Ujævn hånd uden støtte til hjerter: 4+ klør (den lange sidefarve).",
+   "en": {
+    "why": "17 HCP and the shape 4-1-4-4: 3♣. The bid shows: Unbalanced hand without heart support: four or more clubs (the long side suit)."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     14,
+     13,
+     8,
+     4
+    ],
+    "H": [
+     9
+    ],
+    "D": [
+     14,
+     12,
+     11,
+     6
+    ],
+    "C": [
+     13,
+     9,
+     7,
+     5
+    ]
+   },
+   "hp": 17,
+   "sp": 20,
+   "correct": "3♣",
+   "why": "17 hp og fordelingen 4-1-4-4: 3♣. Meldingen viser: Ujævn hånd uden støtte til hjerter: 4+ klør (den lange sidefarve).",
+   "en": {
+    "why": "17 HCP and the shape 4-1-4-4: 3♣. The bid shows: Unbalanced hand without heart support: four or more clubs (the long side suit)."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     14,
+     12,
+     8,
+     4
+    ],
+    "H": [
+     8
+    ],
+    "D": [
+     13,
+     7,
+     4,
+     2
+    ],
+    "C": [
+     14,
+     10,
+     9,
+     8
+    ]
+   },
+   "hp": 13,
+   "sp": 16,
+   "correct": "3♣",
+   "why": "13 hp og fordelingen 4-1-4-4: 3♣. Meldingen viser: Ujævn hånd uden støtte til hjerter: 4+ klør (den lange sidefarve).",
+   "en": {
+    "why": "13 HCP and the shape 4-1-4-4: 3♣. The bid shows: Unbalanced hand without heart support: four or more clubs (the long side suit)."
+   }
+  },
+  {
+   "situation": "aabner_gf_ru",
+   "hand": {
+    "S": [
+     14,
+     11,
+     5,
+     4
+    ],
+    "H": [
+     9
+    ],
+    "D": [
+     14,
+     12,
+     8,
+     3
+    ],
+    "C": [
+     12,
+     10,
+     7,
+     4
+    ]
+   },
+   "hp": 13,
+   "sp": 16,
+   "correct": "3♣",
+   "why": "13 hp og fordelingen 4-1-4-4: 3♣. Meldingen viser: Ujævn hånd uden støtte til hjerter: 4+ klør (den lange sidefarve).",
+   "en": {
+    "why": "13 HCP and the shape 4-1-4-4: 3♣. The bid shows: Unbalanced hand without heart support: four or more clubs (the long side suit)."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     11,
+     8,
+     5
+    ],
+    "H": [
+     14,
+     13,
+     10,
+     5,
+     4
+    ],
+    "D": [
+     13,
+     12,
+     7
+    ],
+    "C": [
+     7,
+     3
+    ]
+   },
+   "hp": 13,
+   "sp": 14,
+   "correct": "2♦",
+   "why": "13 hp og fordelingen 3-5-3-2: 2♦. Meldingen viser: Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin.",
+   "en": {
+    "why": "13 HCP and the shape 3-5-3-2: 2♦. The bid shows: Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     12,
+     11,
+     7,
+     4,
+     3
+    ],
+    "D": [
+     14,
+     4
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     10,
+     3
+    ]
+   },
+   "hp": 17,
+   "sp": 23,
+   "correct": "2♦",
+   "why": "17 hp og fordelingen 0-6-2-5: 2♦. Meldingen viser: Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin.",
+   "en": {
+    "why": "17 HCP and the shape 0-6-2-5: 2♦. The bid shows: Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     12,
+     11,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     12,
+     10,
+     8
+    ],
+    "C": [
+     13,
+     11,
+     7
+    ]
+   },
+   "hp": 16,
+   "sp": 21,
+   "correct": "2♦",
+   "why": "16 hp og fordelingen 0-7-3-3: 2♦. Meldingen viser: Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin.",
+   "en": {
+    "why": "16 HCP and the shape 0-7-3-3: 2♦. The bid shows: Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     8,
+     6,
+     5
+    ],
+    "H": [
+     14,
+     12,
+     9,
+     7,
+     5,
+     3
+    ],
+    "D": [
+     13,
+     12
+    ],
+    "C": [
+     12,
+     7
+    ]
+   },
+   "hp": 13,
+   "sp": 15,
+   "correct": "2♦",
+   "why": "13 hp og fordelingen 3-6-2-2: 2♦. Meldingen viser: Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin.",
+   "en": {
+    "why": "13 HCP and the shape 3-6-2-2: 2♦. The bid shows: Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     13,
+     12
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     10,
+     4,
+     2
+    ],
+    "D": [
+     13,
+     6,
+     5,
+     3,
+     2
+    ],
+    "C": []
+   },
+   "hp": 17,
+   "sp": 23,
+   "correct": "2♦",
+   "why": "17 hp og fordelingen 2-6-5-0: 2♦. Meldingen viser: Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin.",
+   "en": {
+    "why": "17 HCP and the shape 2-6-5-0: 2♦. The bid shows: Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     11,
+     8
+    ],
+    "H": [
+     14,
+     12,
+     10,
+     8,
+     5,
+     3
+    ],
+    "D": [
+     3
+    ],
+    "C": [
+     14,
+     13,
+     11,
+     8
+    ]
+   },
+   "hp": 15,
+   "sp": 19,
+   "correct": "2♦",
+   "why": "15 hp og fordelingen 2-6-1-4: 2♦. Meldingen viser: Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin.",
+   "en": {
+    "why": "15 HCP and the shape 2-6-1-4: 2♦. The bid shows: Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     13
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     9,
+     6,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     8,
+     6
+    ],
+    "C": [
+     14,
+     9
+    ]
+   },
+   "hp": 15,
+   "sp": 20,
+   "correct": "2♦",
+   "why": "15 hp og fordelingen 1-8-2-2: 2♦. Meldingen viser: Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin.",
+   "en": {
+    "why": "15 HCP and the shape 1-8-2-2: 2♦. The bid shows: Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     13,
+     12,
+     8
+    ],
+    "H": [
+     9,
+     7,
+     5,
+     2
+    ],
+    "D": [
+     14,
+     12
+    ],
+    "C": [
+     13,
+     6,
+     4,
+     3
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2♦",
+   "why": "14 hp og fordelingen 3-4-2-4: 2♦. Meldingen viser: Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin.",
+   "en": {
+    "why": "14 HCP and the shape 3-4-2-4: 2♦. The bid shows: Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     3
+    ],
+    "H": [
+     12,
+     11,
+     10,
+     6
+    ],
+    "D": [
+     14,
+     11,
+     9
+    ],
+    "C": [
+     13,
+     11,
+     10,
+     9,
+     4
+    ]
+   },
+   "hp": 12,
+   "sp": 15,
+   "correct": "2♦",
+   "why": "12 hp og fordelingen 1-4-3-5: 2♦. Meldingen viser: Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin.",
+   "en": {
+    "why": "12 HCP and the shape 1-4-3-5: 2♦. The bid shows: Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     12,
+     11,
+     2
+    ],
+    "H": [
+     14,
+     11,
+     10,
+     7,
+     3
+    ],
+    "D": [],
+    "C": [
+     14,
+     13,
+     10,
+     3,
+     2
+    ]
+   },
+   "hp": 15,
+   "sp": 20,
+   "correct": "2♦",
+   "why": "15 hp og fordelingen 3-5-0-5: 2♦. Meldingen viser: Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin.",
+   "en": {
+    "why": "15 HCP and the shape 3-5-0-5: 2♦. The bid shows: Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     14,
+     12,
+     2
+    ],
+    "H": [
+     11,
+     8,
+     7,
+     4
+    ],
+    "D": [
+     12
+    ],
+    "C": [
+     13,
+     9,
+     7,
+     4,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 15,
+   "correct": "2♦",
+   "why": "12 hp og fordelingen 3-4-1-5: 2♦. Meldingen viser: Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin.",
+   "en": {
+    "why": "12 HCP and the shape 3-4-1-5: 2♦. The bid shows: Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     12,
+     9,
+     3
+    ],
+    "H": [
+     13,
+     11,
+     5,
+     4,
+     3
+    ],
+    "D": [],
+    "C": [
+     13,
+     12,
+     8,
+     7,
+     3
+    ]
+   },
+   "hp": 11,
+   "sp": 16,
+   "correct": "2♣",
+   "why": "11 hp og fordelingen 3-5-0-5: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): invitationshånd. Åbner melder 2♦, og svarer beskriver bagefter hånden. Alle invitationshænder går gennem 2♣.",
+   "en": {
+    "why": "11 HCP and the shape 3-5-0-5: 2♣. The bid shows: Relay to 2♦ (alerted): an invitational hand. Opener bids 2♦, and responder then describes the hand. All invitational hands go through 2♣."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     9,
+     8,
+     4
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     8,
+     7,
+     2
+    ],
+    "D": [
+     10,
+     3
+    ],
+    "C": [
+     12,
+     3
+    ]
+   },
+   "hp": 11,
+   "sp": 13,
+   "correct": "2♣",
+   "why": "11 hp og fordelingen 3-6-2-2: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): invitationshånd. Åbner melder 2♦, og svarer beskriver bagefter hånden. Alle invitationshænder går gennem 2♣.",
+   "en": {
+    "why": "11 HCP and the shape 3-6-2-2: 2♣. The bid shows: Relay to 2♦ (alerted): an invitational hand. Opener bids 2♦, and responder then describes the hand. All invitational hands go through 2♣."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     9,
+     3
+    ],
+    "H": [
+     13,
+     12,
+     11,
+     10,
+     9,
+     8,
+     6,
+     4
+    ],
+    "D": [
+     9
+    ],
+    "C": [
+     14,
+     3
+    ]
+   },
+   "hp": 10,
+   "sp": 15,
+   "correct": "2♣",
+   "why": "10 hp og fordelingen 2-8-1-2: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): invitationshånd. Åbner melder 2♦, og svarer beskriver bagefter hånden. Alle invitationshænder går gennem 2♣.",
+   "en": {
+    "why": "10 HCP and the shape 2-8-1-2: 2♣. The bid shows: Relay to 2♦ (alerted): an invitational hand. Opener bids 2♦, and responder then describes the hand. All invitational hands go through 2♣."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [],
+    "H": [
+     13,
+     11,
+     7,
+     5,
+     4,
+     3,
+     2
+    ],
+    "D": [],
+    "C": [
+     14,
+     12,
+     11,
+     5,
+     4,
+     2
+    ]
+   },
+   "hp": 11,
+   "sp": 21,
+   "correct": "2♣",
+   "why": "11 hp og fordelingen 0-7-0-6: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): invitationshånd. Åbner melder 2♦, og svarer beskriver bagefter hånden. Alle invitationshænder går gennem 2♣.",
+   "en": {
+    "why": "11 HCP and the shape 0-7-0-6: 2♣. The bid shows: Relay to 2♦ (alerted): an invitational hand. Opener bids 2♦, and responder then describes the hand. All invitational hands go through 2♣."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     10
+    ],
+    "H": [
+     12,
+     10,
+     8,
+     6,
+     5,
+     3,
+     2
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     8,
+     5
+    ],
+    "C": []
+   },
+   "hp": 11,
+   "sp": 19,
+   "correct": "2♣",
+   "why": "11 hp og fordelingen 1-7-5-0: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): invitationshånd. Åbner melder 2♦, og svarer beskriver bagefter hånden. Alle invitationshænder går gennem 2♣.",
+   "en": {
+    "why": "11 HCP and the shape 1-7-5-0: 2♣. The bid shows: Relay to 2♦ (alerted): an invitational hand. Opener bids 2♦, and responder then describes the hand. All invitational hands go through 2♣."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     3
+    ],
+    "H": [
+     14,
+     12,
+     11,
+     9,
+     7,
+     6,
+     4,
+     2
+    ],
+    "D": [],
+    "C": [
+     13,
+     11,
+     10,
+     9
+    ]
+   },
+   "hp": 11,
+   "sp": 19,
+   "correct": "2♣",
+   "why": "11 hp og fordelingen 1-8-0-4: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): invitationshånd. Åbner melder 2♦, og svarer beskriver bagefter hånden. Alle invitationshænder går gennem 2♣.",
+   "en": {
+    "why": "11 HCP and the shape 1-8-0-4: 2♣. The bid shows: Relay to 2♦ (alerted): an invitational hand. Opener bids 2♦, and responder then describes the hand. All invitational hands go through 2♣."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     11,
+     5
+    ],
+    "H": [
+     13,
+     11,
+     10,
+     8,
+     7,
+     5,
+     4
+    ],
+    "D": [
+     14,
+     12,
+     10,
+     2
+    ],
+    "C": []
+   },
+   "hp": 11,
+   "sp": 17,
+   "correct": "2♣",
+   "why": "11 hp og fordelingen 2-7-4-0: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): invitationshånd. Åbner melder 2♦, og svarer beskriver bagefter hånden. Alle invitationshænder går gennem 2♣.",
+   "en": {
+    "why": "11 HCP and the shape 2-7-4-0: 2♣. The bid shows: Relay to 2♦ (alerted): an invitational hand. Opener bids 2♦, and responder then describes the hand. All invitational hands go through 2♣."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     13,
+     11,
+     10,
+     6,
+     5,
+     3,
+     2
+    ],
+    "D": [
+     12,
+     9,
+     8,
+     6,
+     2
+    ],
+    "C": []
+   },
+   "hp": 10,
+   "sp": 20,
+   "correct": "2♣",
+   "why": "10 hp og fordelingen 0-8-5-0: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): invitationshånd. Åbner melder 2♦, og svarer beskriver bagefter hånden. Alle invitationshænder går gennem 2♣.",
+   "en": {
+    "why": "10 HCP and the shape 0-8-5-0: 2♣. The bid shows: Relay to 2♦ (alerted): an invitational hand. Opener bids 2♦, and responder then describes the hand. All invitational hands go through 2♣."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     9
+    ],
+    "H": [
+     14,
+     13,
+     10,
+     9,
+     5,
+     2
+    ],
+    "D": [
+     13,
+     11,
+     5,
+     3,
+     2
+    ],
+    "C": [
+     8
+    ]
+   },
+   "hp": 11,
+   "sp": 17,
+   "correct": "2♣",
+   "why": "11 hp og fordelingen 1-6-5-1: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): invitationshånd. Åbner melder 2♦, og svarer beskriver bagefter hånden. Alle invitationshænder går gennem 2♣.",
+   "en": {
+    "why": "11 HCP and the shape 1-6-5-1: 2♣. The bid shows: Relay to 2♦ (alerted): an invitational hand. Opener bids 2♦, and responder then describes the hand. All invitational hands go through 2♣."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     7,
+     6
+    ],
+    "H": [
+     14,
+     12,
+     11,
+     10,
+     9,
+     6,
+     5,
+     4
+    ],
+    "D": [],
+    "C": [
+     14,
+     9,
+     8
+    ]
+   },
+   "hp": 11,
+   "sp": 17,
+   "correct": "2♣",
+   "why": "11 hp og fordelingen 2-8-0-3: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): invitationshånd. Åbner melder 2♦, og svarer beskriver bagefter hånden. Alle invitationshænder går gennem 2♣.",
+   "en": {
+    "why": "11 HCP and the shape 2-8-0-3: 2♣. The bid shows: Relay to 2♦ (alerted): an invitational hand. Opener bids 2♦, and responder then describes the hand. All invitational hands go through 2♣."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     14
+    ],
+    "H": [
+     12,
+     11,
+     10,
+     5,
+     3
+    ],
+    "D": [
+     9,
+     3,
+     2
+    ],
+    "C": [
+     13,
+     10,
+     7,
+     3
+    ]
+   },
+   "hp": 10,
+   "sp": 13,
+   "correct": "2♣",
+   "why": "10 hp og fordelingen 1-5-3-4: 2♣. Meldingen viser: Relæ til 2♦ (alerteres): invitationshånd. Åbner melder 2♦, og svarer beskriver bagefter hånden. Alle invitationshænder går gennem 2♣.",
+   "en": {
+    "why": "10 HCP and the shape 1-5-3-4: 2♣. The bid shows: Relay to 2♦ (alerted): an invitational hand. Opener bids 2♦, and responder then describes the hand. All invitational hands go through 2♣."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     2
+    ],
+    "H": [
+     14,
+     12,
+     10,
+     8,
+     4,
+     2
+    ],
+    "D": [
+     9,
+     6,
+     5,
+     3
+    ],
+    "C": [
+     11,
+     8
+    ]
+   },
+   "hp": 7,
+   "sp": 11,
+   "correct": "2♥",
+   "why": "7 hp og fordelingen 1-6-4-2: 2♥. Meldingen viser: Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer.",
+   "en": {
+    "why": "7 HCP and the shape 1-6-4-2: 2♥. The bid shows: Weak sign-off: five or more hearts. Not an invitation, and opener passes."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     12,
+     11
+    ],
+    "H": [
+     12,
+     11,
+     10,
+     9,
+     5,
+     4,
+     3
+    ],
+    "D": [
+     13,
+     10,
+     3
+    ],
+    "C": [
+     6
+    ]
+   },
+   "hp": 9,
+   "sp": 13,
+   "correct": "2♥",
+   "why": "9 hp og fordelingen 2-7-3-1: 2♥. Meldingen viser: Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer.",
+   "en": {
+    "why": "9 HCP and the shape 2-7-3-1: 2♥. The bid shows: Weak sign-off: five or more hearts. Not an invitation, and opener passes."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     10
+    ],
+    "H": [
+     14,
+     13,
+     9,
+     8,
+     7,
+     6,
+     3,
+     2
+    ],
+    "D": [
+     9,
+     8,
+     7
+    ],
+    "C": [
+     10
+    ]
+   },
+   "hp": 7,
+   "sp": 13,
+   "correct": "2♥",
+   "why": "7 hp og fordelingen 1-8-3-1: 2♥. Meldingen viser: Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer.",
+   "en": {
+    "why": "7 HCP and the shape 1-8-3-1: 2♥. The bid shows: Weak sign-off: five or more hearts. Not an invitation, and opener passes."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     8,
+     5
+    ],
+    "H": [
+     11,
+     10,
+     9,
+     8,
+     4,
+     3,
+     2
+    ],
+    "D": [],
+    "C": [
+     13,
+     12,
+     5,
+     3
+    ]
+   },
+   "hp": 6,
+   "sp": 12,
+   "correct": "2♥",
+   "why": "6 hp og fordelingen 2-7-0-4: 2♥. Meldingen viser: Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer.",
+   "en": {
+    "why": "6 HCP and the shape 2-7-0-4: 2♥. The bid shows: Weak sign-off: five or more hearts. Not an invitation, and opener passes."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     11,
+     7
+    ],
+    "H": [
+     13,
+     12,
+     11,
+     8,
+     7,
+     6,
+     4
+    ],
+    "D": [
+     3
+    ],
+    "C": [
+     11,
+     10,
+     6
+    ]
+   },
+   "hp": 8,
+   "sp": 12,
+   "correct": "2♥",
+   "why": "8 hp og fordelingen 2-7-1-3: 2♥. Meldingen viser: Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer.",
+   "en": {
+    "why": "8 HCP and the shape 2-7-1-3: 2♥. The bid shows: Weak sign-off: five or more hearts. Not an invitation, and opener passes."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     7
+    ],
+    "H": [
+     12,
+     11,
+     10,
+     7,
+     6,
+     3
+    ],
+    "D": [
+     12,
+     9,
+     8,
+     3
+    ],
+    "C": [
+     13,
+     7
+    ]
+   },
+   "hp": 8,
+   "sp": 12,
+   "correct": "2♥",
+   "why": "8 hp og fordelingen 1-6-4-2: 2♥. Meldingen viser: Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer.",
+   "en": {
+    "why": "8 HCP and the shape 1-6-4-2: 2♥. The bid shows: Weak sign-off: five or more hearts. Not an invitation, and opener passes."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     12,
+     9,
+     8,
+     5,
+     4,
+     3
+    ],
+    "D": [
+     3
+    ],
+    "C": [
+     13,
+     8,
+     7,
+     5,
+     2
+    ]
+   },
+   "hp": 9,
+   "sp": 17,
+   "correct": "2♥",
+   "why": "9 hp og fordelingen 0-7-1-5: 2♥. Meldingen viser: Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer.",
+   "en": {
+    "why": "9 HCP and the shape 0-7-1-5: 2♥. The bid shows: Weak sign-off: five or more hearts. Not an invitation, and opener passes."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [],
+    "H": [
+     13,
+     11,
+     9,
+     8,
+     7,
+     6,
+     5,
+     2
+    ],
+    "D": [],
+    "C": [
+     14,
+     9,
+     8,
+     4,
+     2
+    ]
+   },
+   "hp": 8,
+   "sp": 18,
+   "correct": "2♥",
+   "why": "8 hp og fordelingen 0-8-0-5: 2♥. Meldingen viser: Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer.",
+   "en": {
+    "why": "8 HCP and the shape 0-8-0-5: 2♥. The bid shows: Weak sign-off: five or more hearts. Not an invitation, and opener passes."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     5,
+     3
+    ],
+    "H": [
+     14,
+     12,
+     11,
+     7,
+     5,
+     4,
+     3
+    ],
+    "D": [
+     11,
+     10,
+     8,
+     2
+    ],
+    "C": []
+   },
+   "hp": 8,
+   "sp": 14,
+   "correct": "2♥",
+   "why": "8 hp og fordelingen 2-7-4-0: 2♥. Meldingen viser: Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer.",
+   "en": {
+    "why": "8 HCP and the shape 2-7-4-0: 2♥. The bid shows: Weak sign-off: five or more hearts. Not an invitation, and opener passes."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     13,
+     6
+    ],
+    "H": [
+     9,
+     8,
+     7,
+     6,
+     3
+    ],
+    "D": [
+     13
+    ],
+    "C": [
+     10,
+     9,
+     7,
+     4,
+     2
+    ]
+   },
+   "hp": 6,
+   "sp": 10,
+   "correct": "2♥",
+   "why": "6 hp og fordelingen 2-5-1-5: 2♥. Meldingen viser: Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer.",
+   "en": {
+    "why": "6 HCP and the shape 2-5-1-5: 2♥. The bid shows: Weak sign-off: five or more hearts. Not an invitation, and opener passes."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     12,
+     9,
+     8,
+     6,
+     5,
+     4,
+     3
+    ],
+    "D": [
+     13,
+     4,
+     2
+    ],
+    "C": [
+     3,
+     2
+    ]
+   },
+   "hp": 9,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "9 hp og fordelingen 0-8-3-2: 2♥. Meldingen viser: Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer.",
+   "en": {
+    "why": "9 HCP and the shape 0-8-3-2: 2♥. The bid shows: Weak sign-off: five or more hearts. Not an invitation, and opener passes."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     9,
+     6,
+     2
+    ],
+    "H": [
+     13,
+     12,
+     9,
+     6
+    ],
+    "D": [],
+    "C": [
+     11,
+     10,
+     9,
+     8,
+     7,
+     6
+    ]
+   },
+   "hp": 6,
+   "sp": 11,
+   "correct": "Pas",
+   "why": "6 hp og fordelingen 3-4-0-6: Pas. Meldingen viser: Svag hånd med 3 spar: 1♠ er en fin kontrakt.",
+   "en": {
+    "why": "6 HCP and the shape 3-4-0-6: Pas. The bid shows: Weak hand with three spades: 1♠ is a fine contract."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     11,
+     7,
+     4
+    ],
+    "H": [
+     13,
+     12,
+     10,
+     5
+    ],
+    "D": [
+     12,
+     9
+    ],
+    "C": [
+     11,
+     9,
+     7,
+     5
+    ]
+   },
+   "hp": 9,
+   "sp": 10,
+   "correct": "Pas",
+   "why": "9 hp og fordelingen 3-4-2-4: Pas. Meldingen viser: Svag hånd med 3 spar: 1♠ er en fin kontrakt.",
+   "en": {
+    "why": "9 HCP and the shape 3-4-2-4: Pas. The bid shows: Weak hand with three spades: 1♠ is a fine contract."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     4,
+     3,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     7,
+     3
+    ],
+    "D": [
+     6,
+     4
+    ],
+    "C": [
+     12,
+     5,
+     4,
+     3
+    ]
+   },
+   "hp": 9,
+   "sp": 10,
+   "correct": "Pas",
+   "why": "9 hp og fordelingen 3-4-2-4: Pas. Meldingen viser: Svag hånd med 3 spar: 1♠ er en fin kontrakt.",
+   "en": {
+    "why": "9 HCP and the shape 3-4-2-4: Pas. The bid shows: Weak hand with three spades: 1♠ is a fine contract."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     9,
+     8,
+     3
+    ],
+    "H": [
+     12,
+     11,
+     6,
+     5
+    ],
+    "D": [
+     9
+    ],
+    "C": [
+     13,
+     12,
+     5,
+     4,
+     2
+    ]
+   },
+   "hp": 8,
+   "sp": 11,
+   "correct": "Pas",
+   "why": "8 hp og fordelingen 3-4-1-5: Pas. Meldingen viser: Svag hånd med 3 spar: 1♠ er en fin kontrakt.",
+   "en": {
+    "why": "8 HCP and the shape 3-4-1-5: Pas. The bid shows: Weak hand with three spades: 1♠ is a fine contract."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     14,
+     13,
+     6
+    ],
+    "H": [
+     9,
+     7,
+     4,
+     2
+    ],
+    "D": [
+     8
+    ],
+    "C": [
+     12,
+     7,
+     5,
+     4,
+     2
+    ]
+   },
+   "hp": 9,
+   "sp": 12,
+   "correct": "Pas",
+   "why": "9 hp og fordelingen 3-4-1-5: Pas. Meldingen viser: Svag hånd med 3 spar: 1♠ er en fin kontrakt.",
+   "en": {
+    "why": "9 HCP and the shape 3-4-1-5: Pas. The bid shows: Weak hand with three spades: 1♠ is a fine contract."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     12,
+     10,
+     9
+    ],
+    "H": [
+     14,
+     8,
+     5,
+     3
+    ],
+    "D": [],
+    "C": [
+     9,
+     6,
+     5,
+     4,
+     3,
+     2
+    ]
+   },
+   "hp": 6,
+   "sp": 11,
+   "correct": "Pas",
+   "why": "6 hp og fordelingen 3-4-0-6: Pas. Meldingen viser: Svag hånd med 3 spar: 1♠ er en fin kontrakt.",
+   "en": {
+    "why": "6 HCP and the shape 3-4-0-6: Pas. The bid shows: Weak hand with three spades: 1♠ is a fine contract."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     8,
+     6,
+     3
+    ],
+    "H": [
+     8,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     14,
+     11
+    ],
+    "C": [
+     12,
+     9,
+     4,
+     3
+    ]
+   },
+   "hp": 7,
+   "sp": 8,
+   "correct": "Pas",
+   "why": "7 hp og fordelingen 3-4-2-4: Pas. Meldingen viser: Svag hånd med 3 spar: 1♠ er en fin kontrakt.",
+   "en": {
+    "why": "7 HCP and the shape 3-4-2-4: Pas. The bid shows: Weak hand with three spades: 1♠ is a fine contract."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     13,
+     8,
+     3
+    ],
+    "H": [
+     8,
+     7,
+     6,
+     4
+    ],
+    "D": [
+     11,
+     7
+    ],
+    "C": [
+     13,
+     11,
+     3,
+     2
+    ]
+   },
+   "hp": 8,
+   "sp": 9,
+   "correct": "Pas",
+   "why": "8 hp og fordelingen 3-4-2-4: Pas. Meldingen viser: Svag hånd med 3 spar: 1♠ er en fin kontrakt.",
+   "en": {
+    "why": "8 HCP and the shape 3-4-2-4: Pas. The bid shows: Weak hand with three spades: 1♠ is a fine contract."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     10,
+     8,
+     3
+    ],
+    "H": [
+     8,
+     7,
+     6,
+     4
+    ],
+    "D": [
+     11,
+     9
+    ],
+    "C": [
+     14,
+     11,
+     8,
+     4
+    ]
+   },
+   "hp": 6,
+   "sp": 7,
+   "correct": "Pas",
+   "why": "6 hp og fordelingen 3-4-2-4: Pas. Meldingen viser: Svag hånd med 3 spar: 1♠ er en fin kontrakt.",
+   "en": {
+    "why": "6 HCP and the shape 3-4-2-4: Pas. The bid shows: Weak hand with three spades: 1♠ is a fine contract."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     10,
+     9,
+     4
+    ],
+    "H": [
+     13,
+     11,
+     9,
+     6
+    ],
+    "D": [
+     6
+    ],
+    "C": [
+     12,
+     11,
+     8,
+     6,
+     2
+    ]
+   },
+   "hp": 7,
+   "sp": 10,
+   "correct": "Pas",
+   "why": "7 hp og fordelingen 3-4-1-5: Pas. Meldingen viser: Svag hånd med 3 spar: 1♠ er en fin kontrakt.",
+   "en": {
+    "why": "7 HCP and the shape 3-4-1-5: Pas. The bid shows: Weak hand with three spades: 1♠ is a fine contract."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     11,
+     5,
+     2
+    ],
+    "H": [
+     12,
+     9,
+     5,
+     2
+    ],
+    "D": [],
+    "C": [
+     12,
+     11,
+     10,
+     7,
+     5,
+     3
+    ]
+   },
+   "hp": 6,
+   "sp": 11,
+   "correct": "Pas",
+   "why": "6 hp og fordelingen 3-4-0-6: Pas. Meldingen viser: Svag hånd med 3 spar: 1♠ er en fin kontrakt.",
+   "en": {
+    "why": "6 HCP and the shape 3-4-0-6: Pas. The bid shows: Weak hand with three spades: 1♠ is a fine contract."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     10
+    ],
+    "H": [
+     8,
+     6,
+     4,
+     2
+    ],
+    "D": [],
+    "C": [
+     13,
+     12,
+     11,
+     10,
+     7,
+     5,
+     3,
+     2
+    ]
+   },
+   "hp": 6,
+   "sp": 14,
+   "correct": "3♣",
+   "why": "6 hp og fordelingen 1-4-0-8: 3♣. Meldingen viser: Svagt afslag med lang kløver (altid til spil).",
+   "en": {
+    "why": "6 HCP and the shape 1-4-0-8: 3♣. The bid shows: Weak sign-off with a long club suit (always to play)."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     12
+    ],
+    "H": [
+     12,
+     10,
+     9,
+     5
+    ],
+    "D": [],
+    "C": [
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     5,
+     3
+    ]
+   },
+   "hp": 7,
+   "sp": 15,
+   "correct": "3♣",
+   "why": "7 hp og fordelingen 1-4-0-8: 3♣. Meldingen viser: Svagt afslag med lang kløver (altid til spil).",
+   "en": {
+    "why": "7 HCP and the shape 1-4-0-8: 3♣. The bid shows: Weak sign-off with a long club suit (always to play)."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     4
+    ],
+    "H": [
+     11,
+     9,
+     6,
+     4
+    ],
+    "D": [
+     12,
+     9
+    ],
+    "C": [
+     13,
+     11,
+     10,
+     9,
+     3,
+     2
+    ]
+   },
+   "hp": 7,
+   "sp": 11,
+   "correct": "3♣",
+   "why": "7 hp og fordelingen 1-4-2-6: 3♣. Meldingen viser: Svagt afslag med lang kløver (altid til spil).",
+   "en": {
+    "why": "7 HCP and the shape 1-4-2-6: 3♣. The bid shows: Weak sign-off with a long club suit (always to play)."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     7,
+     6,
+     2
+    ],
+    "D": [
+     13,
+     11,
+     3
+    ],
+    "C": [
+     11,
+     10,
+     8,
+     6,
+     5,
+     2
+    ]
+   },
+   "hp": 9,
+   "sp": 14,
+   "correct": "3♣",
+   "why": "9 hp og fordelingen 0-4-3-6: 3♣. Meldingen viser: Svagt afslag med lang kløver (altid til spil).",
+   "en": {
+    "why": "9 HCP and the shape 0-4-3-6: 3♣. The bid shows: Weak sign-off with a long club suit (always to play)."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [],
+    "H": [
+     10,
+     9,
+     7,
+     4
+    ],
+    "D": [
+     13,
+     12,
+     2
+    ],
+    "C": [
+     14,
+     10,
+     9,
+     7,
+     6,
+     2
+    ]
+   },
+   "hp": 9,
+   "sp": 14,
+   "correct": "3♣",
+   "why": "9 hp og fordelingen 0-4-3-6: 3♣. Meldingen viser: Svagt afslag med lang kløver (altid til spil).",
+   "en": {
+    "why": "9 HCP and the shape 0-4-3-6: 3♣. The bid shows: Weak sign-off with a long club suit (always to play)."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [],
+    "H": [
+     11,
+     9,
+     8,
+     7
+    ],
+    "D": [
+     12,
+     3
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     10,
+     7,
+     4,
+     3
+    ]
+   },
+   "hp": 9,
+   "sp": 15,
+   "correct": "3♣",
+   "why": "9 hp og fordelingen 0-4-2-7: 3♣. Meldingen viser: Svagt afslag med lang kløver (altid til spil).",
+   "en": {
+    "why": "9 HCP and the shape 0-4-2-7: 3♣. The bid shows: Weak sign-off with a long club suit (always to play)."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [],
+    "H": [
+     9,
+     5,
+     4,
+     2
+    ],
+    "D": [
+     14,
+     13,
+     11
+    ],
+    "C": [
+     11,
+     9,
+     7,
+     6,
+     5,
+     3
+    ]
+   },
+   "hp": 9,
+   "sp": 14,
+   "correct": "3♣",
+   "why": "9 hp og fordelingen 0-4-3-6: 3♣. Meldingen viser: Svagt afslag med lang kløver (altid til spil).",
+   "en": {
+    "why": "9 HCP and the shape 0-4-3-6: 3♣. The bid shows: Weak sign-off with a long club suit (always to play)."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     11,
+     8,
+     6
+    ],
+    "D": [
+     2
+    ],
+    "C": [
+     14,
+     10,
+     9,
+     8,
+     7,
+     6,
+     4,
+     3
+    ]
+   },
+   "hp": 9,
+   "sp": 17,
+   "correct": "3♣",
+   "why": "9 hp og fordelingen 0-4-1-8: 3♣. Meldingen viser: Svagt afslag med lang kløver (altid til spil).",
+   "en": {
+    "why": "9 HCP and the shape 0-4-1-8: 3♣. The bid shows: Weak sign-off with a long club suit (always to play)."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     9
+    ],
+    "H": [
+     13,
+     8,
+     5,
+     3
+    ],
+    "D": [
+     14,
+     10
+    ],
+    "C": [
+     11,
+     10,
+     8,
+     7,
+     3,
+     2
+    ]
+   },
+   "hp": 8,
+   "sp": 12,
+   "correct": "3♣",
+   "why": "8 hp og fordelingen 1-4-2-6: 3♣. Meldingen viser: Svagt afslag med lang kløver (altid til spil).",
+   "en": {
+    "why": "8 HCP and the shape 1-4-2-6: 3♣. The bid shows: Weak sign-off with a long club suit (always to play)."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [
+     11,
+     2
+    ],
+    "H": [
+     12,
+     9,
+     6,
+     4
+    ],
+    "D": [
+     13
+    ],
+    "C": [
+     12,
+     10,
+     7,
+     6,
+     4,
+     3
+    ]
+   },
+   "hp": 8,
+   "sp": 12,
+   "correct": "3♣",
+   "why": "8 hp og fordelingen 2-4-1-6: 3♣. Meldingen viser: Svagt afslag med lang kløver (altid til spil).",
+   "en": {
+    "why": "8 HCP and the shape 2-4-1-6: 3♣. The bid shows: Weak sign-off with a long club suit (always to play)."
+   }
+  },
+  {
+   "situation": "svarer_kl",
+   "hand": {
+    "S": [],
+    "H": [
+     11,
+     7,
+     4,
+     2
+    ],
+    "D": [
+     6
+    ],
+    "C": [
+     14,
+     12,
+     11,
+     10,
+     7,
+     6,
+     4,
+     3
+    ]
+   },
+   "hp": 8,
+   "sp": 16,
+   "correct": "3♣",
+   "why": "8 hp og fordelingen 0-4-1-8: 3♣. Meldingen viser: Svagt afslag med lang kløver (altid til spil).",
+   "en": {
+    "why": "8 HCP and the shape 0-4-1-8: 3♣. The bid shows: Weak sign-off with a long club suit (always to play)."
+   }
+  },
+  {
+   "situation": "aabner_relae_kl",
+   "hand": {
+    "S": [
+     14,
+     13,
+     8,
+     2
+    ],
+    "H": [
+     11,
+     5
+    ],
+    "D": [
+     11,
+     5
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     8,
+     2
+    ]
+   },
+   "hp": 15,
+   "sp": 17,
+   "correct": "2♦",
+   "why": "15 hp og fordelingen 4-2-2-5: 2♦. Meldingen viser: Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd.",
+   "en": {
+    "why": "15 HCP and the shape 4-2-2-5: 2♦. The bid shows: Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand."
+   }
+  },
+  {
+   "situation": "aabner_relae_kl",
+   "hand": {
+    "S": [
+     12,
+     6,
+     5,
+     4
+    ],
+    "H": [
+     14,
+     4
+    ],
+    "D": [
+     7,
+     2
+    ],
+    "C": [
+     14,
+     12,
+     11,
+     6,
+     3
+    ]
+   },
+   "hp": 13,
+   "sp": 15,
+   "correct": "2♦",
+   "why": "13 hp og fordelingen 4-2-2-5: 2♦. Meldingen viser: Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd.",
+   "en": {
+    "why": "13 HCP and the shape 4-2-2-5: 2♦. The bid shows: Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand."
+   }
+  },
+  {
+   "situation": "aabner_relae_kl",
+   "hand": {
+    "S": [
+     12,
+     7,
+     6,
+     4
+    ],
+    "H": [],
+    "D": [
+     14,
+     13,
+     11,
+     10
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     7,
+     5
+    ]
+   },
+   "hp": 16,
+   "sp": 21,
+   "correct": "2♦",
+   "why": "16 hp og fordelingen 4-0-4-5: 2♦. Meldingen viser: Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd.",
+   "en": {
+    "why": "16 HCP and the shape 4-0-4-5: 2♦. The bid shows: Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand."
+   }
+  },
+  {
+   "situation": "aabner_relae_kl",
+   "hand": {
+    "S": [
+     14,
+     11,
+     9,
+     5
+    ],
+    "H": [
+     10,
+     8,
+     6
+    ],
+    "D": [
+     14
+    ],
+    "C": [
+     14,
+     13,
+     10,
+     8,
+     2
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "2♦",
+   "why": "16 hp og fordelingen 4-3-1-5: 2♦. Meldingen viser: Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd.",
+   "en": {
+    "why": "16 HCP and the shape 4-3-1-5: 2♦. The bid shows: Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand."
+   }
+  },
+  {
+   "situation": "aabner_relae_kl",
+   "hand": {
+    "S": [
+     14,
+     9,
+     4,
+     3
+    ],
+    "H": [],
+    "D": [
+     14,
+     7,
+     6,
+     4
+    ],
+    "C": [
+     14,
+     10,
+     9,
+     6,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 17,
+   "correct": "2♦",
+   "why": "12 hp og fordelingen 4-0-4-5: 2♦. Meldingen viser: Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd.",
+   "en": {
+    "why": "12 HCP and the shape 4-0-4-5: 2♦. The bid shows: Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand."
+   }
+  },
+  {
+   "situation": "aabner_relae_kl",
+   "hand": {
+    "S": [
+     12,
+     11,
+     7,
+     6
+    ],
+    "H": [
+     12,
+     11
+    ],
+    "D": [
+     11,
+     4
+    ],
+    "C": [
+     14,
+     11,
+     9,
+     5,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 14,
+   "correct": "2♦",
+   "why": "12 hp og fordelingen 4-2-2-5: 2♦. Meldingen viser: Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd.",
+   "en": {
+    "why": "12 HCP and the shape 4-2-2-5: 2♦. The bid shows: Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand."
+   }
+  },
+  {
+   "situation": "aabner_relae_kl",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     10
+    ],
+    "H": [
+     13,
+     8,
+     3
+    ],
+    "D": [
+     11,
+     7,
+     2
+    ],
+    "C": [
+     10,
+     8,
+     5
+    ]
+   },
+   "hp": 12,
+   "sp": 12,
+   "correct": "2♦",
+   "why": "12 hp og fordelingen 4-3-3-3: 2♦. Meldingen viser: Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd.",
+   "en": {
+    "why": "12 HCP and the shape 4-3-3-3: 2♦. The bid shows: Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand."
+   }
+  },
+  {
+   "situation": "aabner_relae_kl",
+   "hand": {
+    "S": [
+     9,
+     5,
+     4,
+     3
+    ],
+    "H": [
+     12
+    ],
+    "D": [
+     11,
+     9
+    ],
+    "C": [
+     14,
+     13,
+     12,
+     8,
+     7,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 16,
+   "correct": "2♦",
+   "why": "12 hp og fordelingen 4-1-2-6: 2♦. Meldingen viser: Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd.",
+   "en": {
+    "why": "12 HCP and the shape 4-1-2-6: 2♦. The bid shows: Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand."
+   }
+  },
+  {
+   "situation": "aabner_relae_kl",
+   "hand": {
+    "S": [
+     14,
+     13,
+     10,
+     4
+    ],
+    "H": [
+     13,
+     7
+    ],
+    "D": [
+     13,
+     6
+    ],
+    "C": [
+     9,
+     8,
+     6,
+     5,
+     4
+    ]
+   },
+   "hp": 13,
+   "sp": 15,
+   "correct": "2♦",
+   "why": "13 hp og fordelingen 4-2-2-5: 2♦. Meldingen viser: Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd.",
+   "en": {
+    "why": "13 HCP and the shape 4-2-2-5: 2♦. The bid shows: Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand."
+   }
+  },
+  {
+   "situation": "aabner_relae_kl",
+   "hand": {
+    "S": [
+     14,
+     11,
+     7,
+     2
+    ],
+    "H": [],
+    "D": [
+     14,
+     13,
+     10,
+     2
+    ],
+    "C": [
+     14,
+     8,
+     5,
+     4,
+     3
+    ]
+   },
+   "hp": 16,
+   "sp": 21,
+   "correct": "2♦",
+   "why": "16 hp og fordelingen 4-0-4-5: 2♦. Meldingen viser: Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd.",
+   "en": {
+    "why": "16 HCP and the shape 4-0-4-5: 2♦. The bid shows: Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand."
+   }
+  },
+  {
+   "situation": "aabner_relae_kl",
+   "hand": {
+    "S": [
+     14,
+     11,
+     10,
+     6
+    ],
+    "H": [
+     4
+    ],
+    "D": [
+     10,
+     3
+    ],
+    "C": [
+     14,
+     13,
+     12,
+     11,
+     5,
+     4
+    ]
+   },
+   "hp": 15,
+   "sp": 19,
+   "correct": "2♦",
+   "why": "15 hp og fordelingen 4-1-2-6: 2♦. Meldingen viser: Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd.",
+   "en": {
+    "why": "15 HCP and the shape 4-1-2-6: 2♦. The bid shows: Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     6,
+     4
+    ],
+    "H": [
+     13,
+     12,
+     11,
+     8,
+     7,
+     5,
+     4
+    ],
+    "D": [
+     4
+    ],
+    "C": [
+     14,
+     3,
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 14,
+   "correct": "2♥",
+   "why": "10 hp og fordelingen 2-7-1-3: 2♥. Meldingen viser: Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum.",
+   "en": {
+    "why": "10 HCP and the shape 2-7-1-3: 2♥. The bid shows: Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     4
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     6,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     10,
+     2
+    ],
+    "C": [
+     12,
+     9,
+     2
+    ]
+   },
+   "hp": 11,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "11 hp og fordelingen 1-7-2-3: 2♥. Meldingen viser: Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum.",
+   "en": {
+    "why": "11 HCP and the shape 1-7-2-3: 2♥. The bid shows: Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     12
+    ],
+    "H": [
+     14,
+     13,
+     10,
+     8,
+     6,
+     4,
+     3
+    ],
+    "D": [
+     10
+    ],
+    "C": [
+     12,
+     9,
+     8,
+     5
+    ]
+   },
+   "hp": 11,
+   "sp": 17,
+   "correct": "2♥",
+   "why": "11 hp og fordelingen 1-7-1-4: 2♥. Meldingen viser: Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum.",
+   "en": {
+    "why": "11 HCP and the shape 1-7-1-4: 2♥. The bid shows: Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     12,
+     10
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     10,
+     8,
+     6,
+     2
+    ],
+    "D": [
+     11,
+     5,
+     4
+    ],
+    "C": [
+     6
+    ]
+   },
+   "hp": 11,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "11 hp og fordelingen 2-7-3-1: 2♥. Meldingen viser: Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum.",
+   "en": {
+    "why": "11 HCP and the shape 2-7-3-1: 2♥. The bid shows: Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     11,
+     5
+    ],
+    "H": [
+     13,
+     9,
+     6,
+     4,
+     3
+    ],
+    "D": [
+     14,
+     12,
+     9,
+     4,
+     2
+    ],
+    "C": [
+     3
+    ]
+   },
+   "hp": 10,
+   "sp": 14,
+   "correct": "2♥",
+   "why": "10 hp og fordelingen 2-5-5-1: 2♥. Meldingen viser: Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum.",
+   "en": {
+    "why": "10 HCP and the shape 2-5-5-1: 2♥. The bid shows: Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     7
+    ],
+    "H": [
+     14,
+     12,
+     11,
+     8,
+     7,
+     3,
+     2
+    ],
+    "D": [],
+    "C": [
+     14,
+     10,
+     7,
+     3,
+     2
+    ]
+   },
+   "hp": 11,
+   "sp": 19,
+   "correct": "2♥",
+   "why": "11 hp og fordelingen 1-7-0-5: 2♥. Meldingen viser: Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum.",
+   "en": {
+    "why": "11 HCP and the shape 1-7-0-5: 2♥. The bid shows: Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     11,
+     10
+    ],
+    "H": [
+     11,
+     6,
+     5,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     12
+    ],
+    "C": [
+     14,
+     12,
+     9,
+     3
+    ]
+   },
+   "hp": 10,
+   "sp": 14,
+   "correct": "2♥",
+   "why": "10 hp og fordelingen 2-6-1-4: 2♥. Meldingen viser: Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum.",
+   "en": {
+    "why": "10 HCP and the shape 2-6-1-4: 2♥. The bid shows: Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     8
+    ],
+    "H": [
+     14,
+     12,
+     11,
+     9,
+     5,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     13,
+     11,
+     10,
+     6
+    ],
+    "C": []
+   },
+   "hp": 11,
+   "sp": 19,
+   "correct": "2♥",
+   "why": "11 hp og fordelingen 1-8-4-0: 2♥. Meldingen viser: Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum.",
+   "en": {
+    "why": "11 HCP and the shape 1-8-4-0: 2♥. The bid shows: Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [],
+    "H": [
+     14,
+     12,
+     10,
+     8,
+     6,
+     5,
+     3,
+     2
+    ],
+    "D": [
+     13,
+     10,
+     6,
+     4
+    ],
+    "C": [
+     11
+    ]
+   },
+   "hp": 10,
+   "sp": 18,
+   "correct": "2♥",
+   "why": "10 hp og fordelingen 0-8-4-1: 2♥. Meldingen viser: Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum.",
+   "en": {
+    "why": "10 HCP and the shape 0-8-4-1: 2♥. The bid shows: Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [],
+    "H": [
+     13,
+     11,
+     10,
+     8,
+     7,
+     3
+    ],
+    "D": [
+     9
+    ],
+    "C": [
+     14,
+     13,
+     10,
+     8,
+     7,
+     6
+    ]
+   },
+   "hp": 11,
+   "sp": 19,
+   "correct": "2♥",
+   "why": "11 hp og fordelingen 0-6-1-6: 2♥. Meldingen viser: Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum.",
+   "en": {
+    "why": "11 HCP and the shape 0-6-1-6: 2♥. The bid shows: Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     11,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     8,
+     7,
+     5,
+     2
+    ],
+    "D": [
+     11,
+     3
+    ],
+    "C": [
+     4,
+     3
+    ]
+   },
+   "hp": 10,
+   "sp": 13,
+   "correct": "2♥",
+   "why": "10 hp og fordelingen 2-7-2-2: 2♥. Meldingen viser: Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum.",
+   "en": {
+    "why": "10 HCP and the shape 2-7-2-2: 2♥. The bid shows: Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [],
+    "H": [
+     13,
+     11,
+     9,
+     2
+    ],
+    "D": [
+     5
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     8,
+     6,
+     4,
+     3,
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 18,
+   "correct": "3♣",
+   "why": "10 hp og fordelingen 0-4-1-8: 3♣. Meldingen viser: Invitation med 6+ klør (spring).",
+   "en": {
+    "why": "10 HCP and the shape 0-4-1-8: 3♣. The bid shows: Invitation with six or more clubs (a jump)."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     11
+    ],
+    "H": [
+     14,
+     11,
+     4,
+     2
+    ],
+    "D": [],
+    "C": [
+     13,
+     12,
+     10,
+     9,
+     8,
+     7,
+     5,
+     2
+    ]
+   },
+   "hp": 11,
+   "sp": 19,
+   "correct": "3♣",
+   "why": "11 hp og fordelingen 1-4-0-8: 3♣. Meldingen viser: Invitation med 6+ klør (spring).",
+   "en": {
+    "why": "11 HCP and the shape 1-4-0-8: 3♣. The bid shows: Invitation with six or more clubs (a jump)."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     13,
+     10,
+     3
+    ],
+    "H": [
+     14,
+     13,
+     5,
+     2
+    ],
+    "D": [],
+    "C": [
+     11,
+     7,
+     5,
+     4,
+     3,
+     2
+    ]
+   },
+   "hp": 11,
+   "sp": 16,
+   "correct": "3♣",
+   "why": "11 hp og fordelingen 3-4-0-6: 3♣. Meldingen viser: Invitation med 6+ klør (spring).",
+   "en": {
+    "why": "11 HCP and the shape 3-4-0-6: 3♣. The bid shows: Invitation with six or more clubs (a jump)."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [],
+    "H": [
+     13,
+     11,
+     7,
+     6
+    ],
+    "D": [
+     10,
+     4
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     7,
+     6,
+     4,
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 16,
+   "correct": "3♣",
+   "why": "10 hp og fordelingen 0-4-2-7: 3♣. Meldingen viser: Invitation med 6+ klør (spring).",
+   "en": {
+    "why": "10 HCP and the shape 0-4-2-7: 3♣. The bid shows: Invitation with six or more clubs (a jump)."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     12,
+     9,
+     2
+    ],
+    "H": [
+     14,
+     10,
+     5,
+     3
+    ],
+    "D": [],
+    "C": [
+     13,
+     12,
+     10,
+     9,
+     8,
+     7
+    ]
+   },
+   "hp": 11,
+   "sp": 16,
+   "correct": "3♣",
+   "why": "11 hp og fordelingen 3-4-0-6: 3♣. Meldingen viser: Invitation med 6+ klør (spring).",
+   "en": {
+    "why": "11 HCP and the shape 3-4-0-6: 3♣. The bid shows: Invitation with six or more clubs (a jump)."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     13,
+     8
+    ],
+    "H": [
+     14,
+     10,
+     7,
+     4
+    ],
+    "D": [
+     10
+    ],
+    "C": [
+     13,
+     11,
+     9,
+     8,
+     6,
+     4
+    ]
+   },
+   "hp": 11,
+   "sp": 15,
+   "correct": "3♣",
+   "why": "11 hp og fordelingen 2-4-1-6: 3♣. Meldingen viser: Invitation med 6+ klør (spring).",
+   "en": {
+    "why": "11 HCP and the shape 2-4-1-6: 3♣. The bid shows: Invitation with six or more clubs (a jump)."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [],
+    "H": [
+     11,
+     9,
+     4,
+     2
+    ],
+    "D": [
+     8,
+     6,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     9
+    ]
+   },
+   "hp": 11,
+   "sp": 16,
+   "correct": "3♣",
+   "why": "11 hp og fordelingen 0-4-3-6: 3♣. Meldingen viser: Invitation med 6+ klør (spring).",
+   "en": {
+    "why": "11 HCP and the shape 0-4-3-6: 3♣. The bid shows: Invitation with six or more clubs (a jump)."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     6
+    ],
+    "H": [
+     12,
+     11,
+     8,
+     7
+    ],
+    "D": [
+     14,
+     8
+    ],
+    "C": [
+     13,
+     11,
+     10,
+     9,
+     6,
+     2
+    ]
+   },
+   "hp": 11,
+   "sp": 15,
+   "correct": "3♣",
+   "why": "11 hp og fordelingen 1-4-2-6: 3♣. Meldingen viser: Invitation med 6+ klør (spring).",
+   "en": {
+    "why": "11 HCP and the shape 1-4-2-6: 3♣. The bid shows: Invitation with six or more clubs (a jump)."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     2
+    ],
+    "H": [
+     10,
+     6,
+     3,
+     2
+    ],
+    "D": [],
+    "C": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     7,
+     5,
+     4
+    ]
+   },
+   "hp": 10,
+   "sp": 18,
+   "correct": "3♣",
+   "why": "10 hp og fordelingen 1-4-0-8: 3♣. Meldingen viser: Invitation med 6+ klør (spring).",
+   "en": {
+    "why": "10 HCP and the shape 1-4-0-8: 3♣. The bid shows: Invitation with six or more clubs (a jump)."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     5
+    ],
+    "H": [
+     14,
+     10,
+     9,
+     8
+    ],
+    "D": [
+     12,
+     4
+    ],
+    "C": [
+     14,
+     11,
+     10,
+     9,
+     7,
+     3
+    ]
+   },
+   "hp": 11,
+   "sp": 15,
+   "correct": "3♣",
+   "why": "11 hp og fordelingen 1-4-2-6: 3♣. Meldingen viser: Invitation med 6+ klør (spring).",
+   "en": {
+    "why": "11 HCP and the shape 1-4-2-6: 3♣. The bid shows: Invitation with six or more clubs (a jump)."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [],
+    "H": [
+     13,
+     12,
+     9,
+     8
+    ],
+    "D": [
+     9,
+     5
+    ],
+    "C": [
+     13,
+     12,
+     10,
+     9,
+     8,
+     5,
+     3
+    ]
+   },
+   "hp": 10,
+   "sp": 16,
+   "correct": "3♣",
+   "why": "10 hp og fordelingen 0-4-2-7: 3♣. Meldingen viser: Invitation med 6+ klør (spring).",
+   "en": {
+    "why": "10 HCP and the shape 0-4-2-7: 3♣. The bid shows: Invitation with six or more clubs (a jump)."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     6,
+     2
+    ],
+    "H": [
+     14,
+     8,
+     7,
+     4
+    ],
+    "D": [
+     13,
+     4
+    ],
+    "C": [
+     14,
+     10,
+     8,
+     7,
+     4
+    ]
+   },
+   "hp": 11,
+   "sp": 13,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-4-2-5: 2NT. Meldingen viser: Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve.",
+   "en": {
+    "why": "11 HCP and the shape 2-4-2-5: 2NT. The bid shows: Natural invitation (to 3NT) without a five-card suit: four hearts and no other long suit."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     13,
+     9,
+     3
+    ],
+    "H": [
+     9,
+     8,
+     5,
+     4
+    ],
+    "D": [
+     7
+    ],
+    "C": [
+     14,
+     12,
+     11,
+     4,
+     3
+    ]
+   },
+   "hp": 10,
+   "sp": 13,
+   "correct": "2NT",
+   "why": "10 hp og fordelingen 3-4-1-5: 2NT. Meldingen viser: Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve.",
+   "en": {
+    "why": "10 HCP and the shape 3-4-1-5: 2NT. The bid shows: Natural invitation (to 3NT) without a five-card suit: four hearts and no other long suit."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     7,
+     5
+    ],
+    "H": [
+     12,
+     7,
+     3,
+     2
+    ],
+    "D": [
+     12,
+     11
+    ],
+    "C": [
+     14,
+     11,
+     10,
+     5,
+     4
+    ]
+   },
+   "hp": 10,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "10 hp og fordelingen 2-4-2-5: 2NT. Meldingen viser: Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve.",
+   "en": {
+    "why": "10 HCP and the shape 2-4-2-5: 2NT. The bid shows: Natural invitation (to 3NT) without a five-card suit: four hearts and no other long suit."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     7,
+     2
+    ],
+    "H": [
+     12,
+     10,
+     9,
+     6
+    ],
+    "D": [
+     13,
+     10
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     6,
+     4
+    ]
+   },
+   "hp": 11,
+   "sp": 13,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-4-2-5: 2NT. Meldingen viser: Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve.",
+   "en": {
+    "why": "11 HCP and the shape 2-4-2-5: 2NT. The bid shows: Natural invitation (to 3NT) without a five-card suit: four hearts and no other long suit."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     14,
+     13,
+     8
+    ],
+    "H": [
+     9,
+     7,
+     5,
+     3
+    ],
+    "D": [
+     12,
+     7
+    ],
+    "C": [
+     11,
+     8,
+     4,
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "2NT",
+   "why": "10 hp og fordelingen 3-4-2-4: 2NT. Meldingen viser: Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve.",
+   "en": {
+    "why": "10 HCP and the shape 3-4-2-4: 2NT. The bid shows: Natural invitation (to 3NT) without a five-card suit: four hearts and no other long suit."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     6,
+     5,
+     2
+    ],
+    "H": [
+     14,
+     11,
+     10,
+     8
+    ],
+    "D": [
+     11,
+     3,
+     2
+    ],
+    "C": [
+     14,
+     6,
+     5
+    ]
+   },
+   "hp": 10,
+   "sp": 10,
+   "correct": "2NT",
+   "why": "10 hp og fordelingen 3-4-3-3: 2NT. Meldingen viser: Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve.",
+   "en": {
+    "why": "10 HCP and the shape 3-4-3-3: 2NT. The bid shows: Natural invitation (to 3NT) without a five-card suit: four hearts and no other long suit."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     11,
+     9
+    ],
+    "H": [
+     13,
+     12,
+     7,
+     3
+    ],
+    "D": [
+     10,
+     8
+    ],
+    "C": [
+     14,
+     10,
+     9,
+     6,
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "10 hp og fordelingen 2-4-2-5: 2NT. Meldingen viser: Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve.",
+   "en": {
+    "why": "10 HCP and the shape 2-4-2-5: 2NT. The bid shows: Natural invitation (to 3NT) without a five-card suit: four hearts and no other long suit."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     7,
+     4,
+     2
+    ],
+    "H": [
+     14,
+     10,
+     9,
+     3
+    ],
+    "D": [
+     12,
+     9
+    ],
+    "C": [
+     14,
+     11,
+     9,
+     7
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 3-4-2-4: 2NT. Meldingen viser: Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve.",
+   "en": {
+    "why": "11 HCP and the shape 3-4-2-4: 2NT. The bid shows: Natural invitation (to 3NT) without a five-card suit: four hearts and no other long suit."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     12,
+     11
+    ],
+    "H": [
+     13,
+     9,
+     8,
+     2
+    ],
+    "D": [
+     13,
+     11,
+     5
+    ],
+    "C": [
+     10,
+     9,
+     6,
+     5
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "2NT",
+   "why": "10 hp og fordelingen 2-4-3-4: 2NT. Meldingen viser: Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve.",
+   "en": {
+    "why": "10 HCP and the shape 2-4-3-4: 2NT. The bid shows: Natural invitation (to 3NT) without a five-card suit: four hearts and no other long suit."
+   }
+  },
+  {
+   "situation": "svarer_invit_kl",
+   "hand": {
+    "S": [
+     13,
+     12,
+     4
+    ],
+    "H": [
+     11,
+     8,
+     7,
+     4
+    ],
+    "D": [
+     10,
+     9
+    ],
+    "C": [
+     14,
+     9,
+     8,
+     7
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "2NT",
+   "why": "10 hp og fordelingen 3-4-2-4: 2NT. Meldingen viser: Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve.",
+   "en": {
+    "why": "10 HCP and the shape 3-4-2-4: 2NT. The bid shows: Natural invitation (to 3NT) without a five-card suit: four hearts and no other long suit."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     4
+    ],
+    "H": [
+     7,
+     5,
+     4
+    ],
+    "D": [
+     8
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     10,
+     9
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 4-3-1-5: 2♥. Meldingen viser: Tre hjerter: støtte til svarers farve kommer først.",
+   "en": {
+    "why": "14 HCP and the shape 4-3-1-5: 2♥. The bid shows: Three hearts: support for responder's suit comes first."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     9
+    ],
+    "H": [
+     14,
+     12,
+     7
+    ],
+    "D": [],
+    "C": [
+     11,
+     8,
+     7,
+     6,
+     3,
+     2
+    ]
+   },
+   "hp": 16,
+   "sp": 21,
+   "correct": "2♥",
+   "why": "16 hp og fordelingen 4-3-0-6: 2♥. Meldingen viser: Tre hjerter: støtte til svarers farve kommer først.",
+   "en": {
+    "why": "16 HCP and the shape 4-3-0-6: 2♥. The bid shows: Three hearts: support for responder's suit comes first."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     12,
+     7,
+     6,
+     3
+    ],
+    "H": [
+     14,
+     13,
+     11
+    ],
+    "D": [
+     13,
+     6,
+     2
+    ],
+    "C": [
+     9,
+     8,
+     3
+    ]
+   },
+   "hp": 13,
+   "sp": 13,
+   "correct": "2♥",
+   "why": "13 hp og fordelingen 4-3-3-3: 2♥. Meldingen viser: Tre hjerter: støtte til svarers farve kommer først.",
+   "en": {
+    "why": "13 HCP and the shape 4-3-3-3: 2♥. The bid shows: Three hearts: support for responder's suit comes first."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     14,
+     13,
+     8,
+     4
+    ],
+    "H": [
+     10,
+     8,
+     5
+    ],
+    "D": [],
+    "C": [
+     14,
+     12,
+     10,
+     8,
+     4,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 18,
+   "correct": "2♥",
+   "why": "13 hp og fordelingen 4-3-0-6: 2♥. Meldingen viser: Tre hjerter: støtte til svarers farve kommer først.",
+   "en": {
+    "why": "13 HCP and the shape 4-3-0-6: 2♥. The bid shows: Three hearts: support for responder's suit comes first."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     13,
+     12,
+     4,
+     2
+    ],
+    "H": [
+     12,
+     6,
+     3
+    ],
+    "D": [
+     11,
+     9
+    ],
+    "C": [
+     14,
+     11,
+     4,
+     3
+    ]
+   },
+   "hp": 13,
+   "sp": 14,
+   "correct": "2♥",
+   "why": "13 hp og fordelingen 4-3-2-4: 2♥. Meldingen viser: Tre hjerter: støtte til svarers farve kommer først.",
+   "en": {
+    "why": "13 HCP and the shape 4-3-2-4: 2♥. The bid shows: Three hearts: support for responder's suit comes first."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     14,
+     7,
+     4,
+     2
+    ],
+    "H": [
+     14,
+     11,
+     6
+    ],
+    "D": [],
+    "C": [
+     14,
+     13,
+     10,
+     9,
+     8,
+     4
+    ]
+   },
+   "hp": 16,
+   "sp": 21,
+   "correct": "2♥",
+   "why": "16 hp og fordelingen 4-3-0-6: 2♥. Meldingen viser: Tre hjerter: støtte til svarers farve kommer først.",
+   "en": {
+    "why": "16 HCP and the shape 4-3-0-6: 2♥. The bid shows: Three hearts: support for responder's suit comes first."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     14,
+     9,
+     7,
+     5
+    ],
+    "H": [
+     12,
+     11,
+     6
+    ],
+    "D": [
+     13,
+     7
+    ],
+    "C": [
+     13,
+     11,
+     5,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 4-3-2-4: 2♥. Meldingen viser: Tre hjerter: støtte til svarers farve kommer først.",
+   "en": {
+    "why": "14 HCP and the shape 4-3-2-4: 2♥. The bid shows: Three hearts: support for responder's suit comes first."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     11,
+     10,
+     9,
+     4
+    ],
+    "H": [
+     13,
+     12,
+     11
+    ],
+    "D": [
+     13,
+     11
+    ],
+    "C": [
+     12,
+     9,
+     5,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 14,
+   "correct": "2♥",
+   "why": "13 hp og fordelingen 4-3-2-4: 2♥. Meldingen viser: Tre hjerter: støtte til svarers farve kommer først.",
+   "en": {
+    "why": "13 HCP and the shape 4-3-2-4: 2♥. The bid shows: Three hearts: support for responder's suit comes first."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     11,
+     9,
+     8,
+     5
+    ],
+    "H": [
+     12,
+     11,
+     2
+    ],
+    "D": [],
+    "C": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     8
+    ]
+   },
+   "hp": 14,
+   "sp": 19,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 4-3-0-6: 2♥. Meldingen viser: Tre hjerter: støtte til svarers farve kommer først.",
+   "en": {
+    "why": "14 HCP and the shape 4-3-0-6: 2♥. The bid shows: Three hearts: support for responder's suit comes first."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     14,
+     11,
+     7,
+     4
+    ],
+    "H": [
+     11,
+     8,
+     3
+    ],
+    "D": [
+     12,
+     5,
+     3
+    ],
+    "C": [
+     13,
+     12,
+     6
+    ]
+   },
+   "hp": 13,
+   "sp": 13,
+   "correct": "2♥",
+   "why": "13 hp og fordelingen 4-3-3-3: 2♥. Meldingen viser: Tre hjerter: støtte til svarers farve kommer først.",
+   "en": {
+    "why": "13 HCP and the shape 4-3-3-3: 2♥. The bid shows: Three hearts: support for responder's suit comes first."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     12,
+     8,
+     7,
+     2
+    ],
+    "H": [
+     14,
+     4
+    ],
+    "D": [
+     14,
+     4,
+     3
+    ],
+    "C": [
+     12,
+     7,
+     6,
+     5
+    ]
+   },
+   "hp": 12,
+   "sp": 13,
+   "correct": "2NT",
+   "why": "12 hp og fordelingen 4-2-3-4: 2NT. Meldingen viser: Jævn hånd uden støtte til hjerter.",
+   "en": {
+    "why": "12 HCP and the shape 4-2-3-4: 2NT. The bid shows: Balanced hand without heart support."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     13,
+     9,
+     6,
+     2
+    ],
+    "H": [
+     11,
+     6
+    ],
+    "D": [
+     14,
+     10,
+     5
+    ],
+    "C": [
+     13,
+     12,
+     7,
+     5
+    ]
+   },
+   "hp": 13,
+   "sp": 14,
+   "correct": "2NT",
+   "why": "13 hp og fordelingen 4-2-3-4: 2NT. Meldingen viser: Jævn hånd uden støtte til hjerter.",
+   "en": {
+    "why": "13 HCP and the shape 4-2-3-4: 2NT. The bid shows: Balanced hand without heart support."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     14,
+     6,
+     5,
+     2
+    ],
+    "H": [
+     13,
+     10
+    ],
+    "D": [
+     13,
+     3,
+     2
+    ],
+    "C": [
+     13,
+     11,
+     7,
+     6
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2NT",
+   "why": "14 hp og fordelingen 4-2-3-4: 2NT. Meldingen viser: Jævn hånd uden støtte til hjerter.",
+   "en": {
+    "why": "14 HCP and the shape 4-2-3-4: 2NT. The bid shows: Balanced hand without heart support."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     11,
+     10,
+     4,
+     2
+    ],
+    "H": [
+     11,
+     6
+    ],
+    "D": [
+     12,
+     11,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     12,
+     3
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2NT",
+   "why": "14 hp og fordelingen 4-2-3-4: 2NT. Meldingen viser: Jævn hånd uden støtte til hjerter.",
+   "en": {
+    "why": "14 HCP and the shape 4-2-3-4: 2NT. The bid shows: Balanced hand without heart support."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     13,
+     12,
+     6,
+     5
+    ],
+    "H": [
+     12,
+     8
+    ],
+    "D": [
+     11,
+     10,
+     4
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2NT",
+   "why": "14 hp og fordelingen 4-2-3-4: 2NT. Meldingen viser: Jævn hånd uden støtte til hjerter.",
+   "en": {
+    "why": "14 HCP and the shape 4-2-3-4: 2NT. The bid shows: Balanced hand without heart support."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     11,
+     9,
+     3,
+     2
+    ],
+    "H": [
+     9,
+     4
+    ],
+    "D": [
+     13,
+     11,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     9,
+     7
+    ]
+   },
+   "hp": 12,
+   "sp": 13,
+   "correct": "2NT",
+   "why": "12 hp og fordelingen 4-2-3-4: 2NT. Meldingen viser: Jævn hånd uden støtte til hjerter.",
+   "en": {
+    "why": "12 HCP and the shape 4-2-3-4: 2NT. The bid shows: Balanced hand without heart support."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     13,
+     9,
+     7,
+     5
+    ],
+    "H": [
+     13,
+     5
+    ],
+    "D": [
+     14,
+     12,
+     10
+    ],
+    "C": [
+     11,
+     9,
+     8,
+     5
+    ]
+   },
+   "hp": 13,
+   "sp": 14,
+   "correct": "2NT",
+   "why": "13 hp og fordelingen 4-2-3-4: 2NT. Meldingen viser: Jævn hånd uden støtte til hjerter.",
+   "en": {
+    "why": "13 HCP and the shape 4-2-3-4: 2NT. The bid shows: Balanced hand without heart support."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     13,
+     12,
+     9,
+     7
+    ],
+    "H": [
+     9,
+     5
+    ],
+    "D": [
+     13,
+     9,
+     8
+    ],
+    "C": [
+     14,
+     12,
+     8,
+     5
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2NT",
+   "why": "14 hp og fordelingen 4-2-3-4: 2NT. Meldingen viser: Jævn hånd uden støtte til hjerter.",
+   "en": {
+    "why": "14 HCP and the shape 4-2-3-4: 2NT. The bid shows: Balanced hand without heart support."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     4
+    ],
+    "H": [
+     9,
+     4
+    ],
+    "D": [
+     12,
+     9,
+     4
+    ],
+    "C": [
+     12,
+     4,
+     3,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 14,
+   "correct": "2NT",
+   "why": "13 hp og fordelingen 4-2-3-4: 2NT. Meldingen viser: Jævn hånd uden støtte til hjerter.",
+   "en": {
+    "why": "13 HCP and the shape 4-2-3-4: 2NT. The bid shows: Balanced hand without heart support."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     13,
+     10,
+     7,
+     5
+    ],
+    "H": [
+     13,
+     10
+    ],
+    "D": [
+     13,
+     9,
+     7
+    ],
+    "C": [
+     12,
+     11,
+     6,
+     5
+    ]
+   },
+   "hp": 12,
+   "sp": 13,
+   "correct": "2NT",
+   "why": "12 hp og fordelingen 4-2-3-4: 2NT. Meldingen viser: Jævn hånd uden støtte til hjerter.",
+   "en": {
+    "why": "12 HCP and the shape 4-2-3-4: 2NT. The bid shows: Balanced hand without heart support."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     14,
+     12,
+     3,
+     2
+    ],
+    "H": [],
+    "D": [
+     14,
+     10
+    ],
+    "C": [
+     14,
+     11,
+     8,
+     7,
+     6,
+     3,
+     2
+    ]
+   },
+   "hp": 15,
+   "sp": 21,
+   "correct": "3♣",
+   "why": "15 hp og fordelingen 4-0-2-7: 3♣. Meldingen viser: Ujævn hånd uden støtte til hjerter: 4+ klør (den lange sidefarve).",
+   "en": {
+    "why": "15 HCP and the shape 4-0-2-7: 3♣. The bid shows: Unbalanced hand without heart support: four or more clubs (the long side suit)."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     14,
+     12,
+     8,
+     3
+    ],
+    "H": [],
+    "D": [
+     7,
+     6,
+     5,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     11,
+     8,
+     6
+    ]
+   },
+   "hp": 14,
+   "sp": 19,
+   "correct": "3♣",
+   "why": "14 hp og fordelingen 4-0-4-5: 3♣. Meldingen viser: Ujævn hånd uden støtte til hjerter: 4+ klør (den lange sidefarve).",
+   "en": {
+    "why": "14 HCP and the shape 4-0-4-5: 3♣. The bid shows: Unbalanced hand without heart support: four or more clubs (the long side suit)."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     14,
+     8,
+     7,
+     6
+    ],
+    "H": [],
+    "D": [
+     14,
+     12,
+     10,
+     5
+    ],
+    "C": [
+     14,
+     11,
+     7,
+     6,
+     2
+    ]
+   },
+   "hp": 15,
+   "sp": 20,
+   "correct": "3♣",
+   "why": "15 hp og fordelingen 4-0-4-5: 3♣. Meldingen viser: Ujævn hånd uden støtte til hjerter: 4+ klør (den lange sidefarve).",
+   "en": {
+    "why": "15 HCP and the shape 4-0-4-5: 3♣. The bid shows: Unbalanced hand without heart support: four or more clubs (the long side suit)."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     14,
+     11,
+     9,
+     4
+    ],
+    "H": [],
+    "D": [
+     12,
+     11,
+     8,
+     2
+    ],
+    "C": [
+     14,
+     10,
+     9,
+     3,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 17,
+   "correct": "3♣",
+   "why": "12 hp og fordelingen 4-0-4-5: 3♣. Meldingen viser: Ujævn hånd uden støtte til hjerter: 4+ klør (den lange sidefarve).",
+   "en": {
+    "why": "12 HCP and the shape 4-0-4-5: 3♣. The bid shows: Unbalanced hand without heart support: four or more clubs (the long side suit)."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10,
+     4
+    ],
+    "H": [
+     5
+    ],
+    "D": [
+     14,
+     3
+    ],
+    "C": [
+     12,
+     10,
+     8,
+     6,
+     4,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 16,
+   "correct": "3♣",
+   "why": "12 hp og fordelingen 4-1-2-6: 3♣. Meldingen viser: Ujævn hånd uden støtte til hjerter: 4+ klør (den lange sidefarve).",
+   "en": {
+    "why": "12 HCP and the shape 4-1-2-6: 3♣. The bid shows: Unbalanced hand without heart support: four or more clubs (the long side suit)."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     14,
+     11,
+     10,
+     9
+    ],
+    "H": [
+     12,
+     2
+    ],
+    "D": [],
+    "C": [
+     14,
+     13,
+     11,
+     9,
+     8,
+     7,
+     5
+    ]
+   },
+   "hp": 15,
+   "sp": 21,
+   "correct": "3♣",
+   "why": "15 hp og fordelingen 4-2-0-7: 3♣. Meldingen viser: Ujævn hånd uden støtte til hjerter: 4+ klør (den lange sidefarve).",
+   "en": {
+    "why": "15 HCP and the shape 4-2-0-7: 3♣. The bid shows: Unbalanced hand without heart support: four or more clubs (the long side suit)."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     14,
+     12,
+     8,
+     6
+    ],
+    "H": [
+     7,
+     5
+    ],
+    "D": [],
+    "C": [
+     14,
+     13,
+     12,
+     11,
+     8,
+     6,
+     5
+    ]
+   },
+   "hp": 16,
+   "sp": 22,
+   "correct": "3♣",
+   "why": "16 hp og fordelingen 4-2-0-7: 3♣. Meldingen viser: Ujævn hånd uden støtte til hjerter: 4+ klør (den lange sidefarve).",
+   "en": {
+    "why": "16 HCP and the shape 4-2-0-7: 3♣. The bid shows: Unbalanced hand without heart support: four or more clubs (the long side suit)."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     14,
+     13,
+     5,
+     3
+    ],
+    "H": [],
+    "D": [
+     2
+    ],
+    "C": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     8,
+     5,
+     3
+    ]
+   },
+   "hp": 17,
+   "sp": 25,
+   "correct": "3♣",
+   "why": "17 hp og fordelingen 4-0-1-8: 3♣. Meldingen viser: Ujævn hånd uden støtte til hjerter: 4+ klør (den lange sidefarve).",
+   "en": {
+    "why": "17 HCP and the shape 4-0-1-8: 3♣. The bid shows: Unbalanced hand without heart support: four or more clubs (the long side suit)."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     13,
+     8,
+     6,
+     2
+    ],
+    "H": [],
+    "D": [
+     13
+    ],
+    "C": [
+     14,
+     12,
+     10,
+     7,
+     6,
+     4,
+     3,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 20,
+   "correct": "3♣",
+   "why": "12 hp og fordelingen 4-0-1-8: 3♣. Meldingen viser: Ujævn hånd uden støtte til hjerter: 4+ klør (den lange sidefarve).",
+   "en": {
+    "why": "12 HCP and the shape 4-0-1-8: 3♣. The bid shows: Unbalanced hand without heart support: four or more clubs (the long side suit)."
+   }
+  },
+  {
+   "situation": "aabner_gf_kl",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     7
+    ],
+    "H": [],
+    "D": [
+     14,
+     10,
+     7,
+     4
+    ],
+    "C": [
+     13,
+     9,
+     7,
+     4,
+     3
+    ]
+   },
+   "hp": 15,
+   "sp": 20,
+   "correct": "3♣",
+   "why": "15 hp og fordelingen 4-0-4-5: 3♣. Meldingen viser: Ujævn hånd uden støtte til hjerter: 4+ klør (den lange sidefarve).",
+   "en": {
+    "why": "15 HCP and the shape 4-0-4-5: 3♣. The bid shows: Unbalanced hand without heart support: four or more clubs (the long side suit)."
+   }
+  }
+ ]
+}
