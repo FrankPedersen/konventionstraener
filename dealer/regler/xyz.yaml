@@ -1,0 +1,199 @@
+XYZ (2♣ relæ og 2♦ udgangskrav efter tre ettrins-meldinger)
+beskrivelse: Efter åbners ettrins-farve, svarers ettrins-farve og åbners ettrins-genmelding i en farve (1♦ – 1♥ – 1♠ og 1♣ – 1♥ – 1♠) er svarers 2♣ et relæ til 2♦ (svag hånd med ruder, ellers en invitationshånd, der beskrives bagefter), og 2♦ er kunstigt udgangskrav. Åbner melder altid 2♦ på 2♣-relæet, og beskriver sin hånd i trin på 2♦. XYZ er en selvstændig konvention; efter åbners 1NT-genmelding bruges XY-sans.
+
+# Regelfilen er bygget efter kritisk gennemgang og kildetjek (se docs/specs/SPEC-xyz-traener.md):
+#  - XYZ gælder efter tre ettrins-meldinger i træk uden indblanding (Wikipedia, Cuebids, BBO-forum, Larry Cohen). Træneren dækker 1♦ – 1♥ – 1♠ og 1♣ – 1♥ – 1♠, hvor alle kilder er enige. 1♣ – 1♦ – 1♥/1♠ (kilderne er uenige), 1NT-genmeldingerne (XY-sans) og 1♣ – 1♦ – 1♥ – 1♠ (fjerde melding af svarer er ikke XYZ) er uden for.
+#  - 2♣ er et kunstigt relæ: åbner melder 2♦, og svarer passer med svag hånd med ruder eller viser en invitationshånd. 2♦ er kunstigt udgangskrav (Wikipedia, Cuebids, BBO, bridgetricks). 2♣ viser alle invitationshænder (Ocala, Cuebids).
+#  - Styrkegrænserne findes ikke i kilderne (kun eksemplerne 7 og 11 hp hos bridgetricks); træneren bruger svag 6–9, invitation 10–11 og udgangskrav 12–17 hp. Det er mit skøn, og det står ikke på kortet.
+#  - Åbner har 12–17 hp, præcis 4 spar og højst 3 hjerter. Jævn åbner med 15–17 hp ville have åbnet 1NT og er uden for.
+#  - Svarer har 4+ hjerter, højst 3 spar (med 4 spar støtter svarer spar; det er et andet emne), hjerter mindst lige så lange som ruder.
+#  - Åbners svar på 2♦ følger kilderne: 3 hjerter først (2♥), ellers 2NT med jævn hånd, ellers hånden i trin (3♦ med 5+ ruder, 3♣ med klør). Kilderne giver ikke flere detaljer.
+#  - Meldeforløbet er uforstyrret (modstanderne passer). `rolle` følger hånden: Svarer/Åbner.
+
+situationer:
+
+  # ---------------- 1♦ – 1♥ – 1♠: svarers melding ----------------
+  - id: svarer_ru
+    forloeb: "1♦ - Pas - 1♥ - Pas - 1♠ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 6 og hp <= 17 og hjerter >= 4 og spar <= 3 og ikke (ruder længere end hjerter)"
+    uden_for:
+      - "hp >= 18"
+      - "hp <= 9 og hjerter == 5 og spar == 3"
+      - "hp <= 9 og hjerter == 4 og spar <= 2 og ruder <= 3 og kloer <= 5"
+    regler:
+      - melding: "2♦"
+        betingelse: "hp >= 12"
+        viser: "Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin"
+        viser_en: "Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps"
+      - melding: "2♣"
+        betingelse: "hp >= 10 og hp <= 11"
+        viser: "Relæ til 2♦ (alerteres): invitationshånd. Åbner melder 2♦, og svarer beskriver bagefter hånden. Alle invitationshænder går gennem 2♣"
+        viser_en: "Relay to 2♦ (alerted): an invitational hand. Opener bids 2♦, and responder then describes the hand. All invitational hands go through 2♣"
+      - melding: "2♣"
+        betingelse: "hp <= 9 og hjerter == 4 og ruder >= 4"
+        viser: "Relæ til 2♦ (alerteres): svag hånd med ruder. Åbner melder 2♦, og svarer passer"
+        viser_en: "Relay to 2♦ (alerted): a weak hand with diamonds. Opener bids 2♦, and responder passes"
+      - melding: "2♥"
+        betingelse: "hp <= 9 og (hjerter >= 6 eller (hjerter == 5 og spar <= 2))"
+        viser: "Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer"
+        viser_en: "Weak sign-off: five or more hearts. Not an invitation, and opener passes"
+      - melding: "Pas"
+        betingelse: "hp <= 9 og hjerter == 4 og spar == 3 og ruder <= 3"
+        viser: "Svag hånd med 3 spar: 1♠ er en fin kontrakt"
+        viser_en: "Weak hand with three spades: 1♠ is a fine contract"
+      - melding: "3♣"
+        betingelse: "hp <= 9 og hjerter == 4 og spar <= 2 og ruder <= 3 og kloer >= 6"
+        viser: "Svagt afslag med lang kløver (altid til spil)"
+        viser_en: "Weak sign-off with a long club suit (always to play)"
+
+  # 1♦ – 1♥ – 1♠: åbners svar på 2♣
+  - id: aabner_relae_ru
+    forloeb: "1♦ - Pas - 1♥ - Pas - 1♠ - Pas - 2♣ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 12 og hp <= 17 og spar == 4 og hjerter <= 3 og ruder >= 4 og ikke (kloer længere end ruder)"
+    uden_for:
+      - "hp >= 18"
+      - "jævn og hp >= 15"
+    regler:
+      - melding: "2♦"
+        betingelse: "hp >= 0"
+        viser: "Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd"
+        viser_en: "Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand"
+
+  # 1♦ – 1♥ – 1♠ – 2♣ – 2♦: svarers beskrivelse af invitationshånden
+  - id: svarer_invit_ru
+    forloeb: "1♦ - Pas - 1♥ - Pas - 1♠ - Pas - 2♣ - Pas - 2♦ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 10 og hp <= 11 og hjerter >= 4 og spar <= 3 og ikke (ruder længere end hjerter)"
+    regler:
+      - melding: "2♥"
+        betingelse: "hjerter >= 5"
+        viser: "Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum"
+        viser_en: "Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum"
+      - melding: "3♣"
+        betingelse: "hjerter == 4 og kloer >= 6"
+        viser: "Invitation med 6+ klør (spring)"
+        viser_en: "Invitation with six or more clubs (a jump)"
+      - melding: "3♦"
+        betingelse: "hjerter == 4 og kloer <= 5 og ruder >= 4"
+        viser: "Invitation med 4+ ruder (støtte til åbners farve)"
+        viser_en: "Invitation with four or more diamonds (support for opener's suit)"
+      - melding: "2NT"
+        betingelse: "hjerter == 4 og kloer <= 5 og ruder <= 3"
+        viser: "Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve"
+        viser_en: "Natural invitation (to 3NT) without a five-card suit: four hearts and no other long suit"
+
+  # 1♦ – 1♥ – 1♠ – 2♦: åbners beskrivelse
+  - id: aabner_gf_ru
+    forloeb: "1♦ - Pas - 1♥ - Pas - 1♠ - Pas - 2♦ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 12 og hp <= 17 og spar == 4 og hjerter <= 3 og ruder >= 4 og ikke (kloer længere end ruder)"
+    uden_for:
+      - "hp >= 18"
+      - "jævn og hp >= 15"
+    regler:
+      - melding: "2♥"
+        betingelse: "hjerter == 3"
+        viser: "Tre hjerter: støtte til svarers farve kommer først"
+        viser_en: "Three hearts: support for responder's suit comes first"
+      - melding: "2NT"
+        betingelse: "hjerter <= 2 og jævn"
+        viser: "Jævn hånd uden støtte til hjerter"
+        viser_en: "Balanced hand without heart support"
+      - melding: "3♦"
+        betingelse: "hjerter <= 2 og ikke jævn og ruder >= 5"
+        viser: "Ujævn hånd uden støtte til hjerter: 5+ ruder"
+        viser_en: "Unbalanced hand without heart support: five or more diamonds"
+      - melding: "3♣"
+        betingelse: "hjerter <= 2 og ikke jævn og ruder == 4 og kloer >= 4"
+        viser: "Ujævn hånd uden støtte til hjerter: 4+ klør (den lange sidefarve)"
+        viser_en: "Unbalanced hand without heart support: four or more clubs (the long side suit)"
+
+  # ---------------- 1♣ – 1♥ – 1♠: svarers melding ----------------
+  - id: svarer_kl
+    forloeb: "1♣ - Pas - 1♥ - Pas - 1♠ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 6 og hp <= 17 og hjerter >= 4 og spar <= 3 og ((hjerter == 4 og ruder <= 3) eller (hjerter >= 5 og ikke (ruder længere end hjerter)))"
+    uden_for:
+      - "hp >= 18"
+      - "hp <= 9 og hjerter == 5 og spar == 3"
+      - "hp <= 9 og hjerter == 4 og spar <= 2 og kloer <= 5"
+      - "hp <= 9 og ruder >= 5"
+    regler:
+      - melding: "2♦"
+        betingelse: "hp >= 12"
+        viser: "Kunstigt udgangskrav (alerteres): svarer vil have åbners beskrivelse, før kontrakten vælges. Åbner viser sin hånd i trin"
+        viser_en: "Artificial game force (alerted): responder wants opener's description before choosing the contract. Opener shows the hand in steps"
+      - melding: "2♣"
+        betingelse: "hp >= 10 og hp <= 11"
+        viser: "Relæ til 2♦ (alerteres): invitationshånd. Åbner melder 2♦, og svarer beskriver bagefter hånden. Alle invitationshænder går gennem 2♣"
+        viser_en: "Relay to 2♦ (alerted): an invitational hand. Opener bids 2♦, and responder then describes the hand. All invitational hands go through 2♣"
+      - melding: "2♥"
+        betingelse: "hp <= 9 og (hjerter >= 6 eller (hjerter == 5 og spar <= 2))"
+        viser: "Svagt afslag: 5–6+ hjerter. Ikke en invitation, og åbner passer"
+        viser_en: "Weak sign-off: five or more hearts. Not an invitation, and opener passes"
+      - melding: "Pas"
+        betingelse: "hp <= 9 og hjerter == 4 og spar == 3"
+        viser: "Svag hånd med 3 spar: 1♠ er en fin kontrakt"
+        viser_en: "Weak hand with three spades: 1♠ is a fine contract"
+      - melding: "3♣"
+        betingelse: "hp <= 9 og hjerter == 4 og spar <= 2 og kloer >= 6"
+        viser: "Svagt afslag med lang kløver (altid til spil)"
+        viser_en: "Weak sign-off with a long club suit (always to play)"
+
+  # 1♣ – 1♥ – 1♠: åbners svar på 2♣
+  - id: aabner_relae_kl
+    forloeb: "1♣ - Pas - 1♥ - Pas - 1♠ - Pas - 2♣ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 12 og hp <= 17 og spar == 4 og hjerter <= 3 og kloer >= 3 og (kloer længere end ruder eller (kloer == 3 og ruder == 3))"
+    uden_for:
+      - "hp >= 18"
+      - "jævn og hp >= 15"
+    regler:
+      - melding: "2♦"
+        betingelse: "hp >= 0"
+        viser: "Tvunget svar på relæet (alerteres): åbner melder altid 2♦ og siger intet om ruder. Svarer passer med en svag hånd med ruder, ellers beskriver han sin invitationshånd"
+        viser_en: "Forced reply to the relay (alerted): opener always bids 2♦ and says nothing about diamonds. Responder passes with a weak hand with diamonds, otherwise describes the invitational hand"
+
+  # 1♣ – 1♥ – 1♠ – 2♣ – 2♦: svarers beskrivelse af invitationshånden
+  - id: svarer_invit_kl
+    forloeb: "1♣ - Pas - 1♥ - Pas - 1♠ - Pas - 2♣ - Pas - 2♦ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 10 og hp <= 11 og hjerter >= 4 og spar <= 3 og ((hjerter == 4 og ruder <= 3) eller (hjerter >= 5 og ikke (ruder længere end hjerter)))"
+    regler:
+      - melding: "2♥"
+        betingelse: "hjerter >= 5"
+        viser: "Invitation med 5+ hjerter. Åbner passer med minimum og melder udgang med maksimum"
+        viser_en: "Invitation with five or more hearts. Opener passes with a minimum and bids game with a maximum"
+      - melding: "3♣"
+        betingelse: "hjerter == 4 og kloer >= 6"
+        viser: "Invitation med 6+ klør (spring)"
+        viser_en: "Invitation with six or more clubs (a jump)"
+      - melding: "2NT"
+        betingelse: "hjerter == 4 og kloer <= 5"
+        viser: "Naturlig invitation (til 3NT) uden 5-farve: 4 hjerter og ingen anden lang farve"
+        viser_en: "Natural invitation (to 3NT) without a five-card suit: four hearts and no other long suit"
+
+  # 1♣ – 1♥ – 1♠ – 2♦: åbners beskrivelse
+  - id: aabner_gf_kl
+    forloeb: "1♣ - Pas - 1♥ - Pas - 1♠ - Pas - 2♦ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 12 og hp <= 17 og spar == 4 og hjerter <= 3 og kloer >= 3 og (kloer længere end ruder eller (kloer == 3 og ruder == 3))"
+    uden_for:
+      - "hp >= 18"
+      - "jævn og hp >= 15"
+    regler:
+      - melding: "2♥"
+        betingelse: "hjerter == 3"
+        viser: "Tre hjerter: støtte til svarers farve kommer først"
+        viser_en: "Three hearts: support for responder's suit comes first"
+      - melding: "2NT"
+        betingelse: "hjerter <= 2 og jævn"
+        viser: "Jævn hånd uden støtte til hjerter"
+        viser_en: "Balanced hand without heart support"
+      - melding: "3♣"
+        betingelse: "hjerter <= 2 og ikke jævn og kloer >= 4"
+        viser: "Ujævn hånd uden støtte til hjerter: 4+ klør (den lange sidefarve)"
+        viser_en: "Unbalanced hand without heart support: four or more clubs (the long side suit)"
+
