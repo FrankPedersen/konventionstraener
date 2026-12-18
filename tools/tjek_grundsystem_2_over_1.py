@@ -145,7 +145,7 @@ for sid in K.raekkefoelge:
             elif melding == '2' + sym:
                 skal(6 <= hp <= 9 and n >= 3, f'{sid}: {melding} med {hp} hp og {n} trumf')
             elif melding == '3' + sym:
-                skal(10 <= hp <= 12 and n >= 4, f'{sid}: {melding} med {hp} hp og {n} trumf')
+                skal(10 <= hp <= 12 and n >= 4 and n <= 5 and all(1 <= len(v) <= 4 for s, v in hand.items() if s != trumf), f'{sid}: {melding} med {hp} hp og {n} trumf (en ren invit har 4–5 trumf, ingen renonce og ingen 5-farve ved siden af)')
             elif melding == '1NT':
                 skal(6 <= hp <= 12 and n <= 3, f'{sid}: 1NT med {hp} hp og {n} trumf')
             elif melding == '1♠':
@@ -159,6 +159,8 @@ for sid in K.raekkefoelge:
                 skal(15 < hp <= 17 and n >= 6, f'{sid}: {melding} med {hp} hp og {n} trumf')
             elif melding == '2' + sym:
                 skal(hp <= 14 and n >= 6, f'{sid}: {melding} med {hp} hp og {n} trumf')
+            elif melding in ('2♠', '2♥') and n >= 5 and len(hand['S' if sym == '♥' else 'H']) >= 4 and hp >= 17:
+                skal(len(hand['S']) == 4 if sym == '♥' else len(hand['H']) >= 4, f'{sid}: reverse med forkert længde')
             else:
                 skal(n == 5 and not (h.jaevn and hp >= 15), f'{sid}: {melding} med {hp} hp og {n} trumf')
 

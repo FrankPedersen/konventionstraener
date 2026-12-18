@@ -3,6 +3,7 @@ beskrivelse: Dansk Bridge Standard (DBS): svarers melding over makkers 1♥ elle
 
 # Regelfilen er bygget efter kritisk gennemgang og kildetjek (se docs/specs/SPEC-grundsystem-dansk-bridge-standard.md).
 # Kilden er ét dokument, og det har uenige grænser, så grænserne 10–12 og 12+ overlapper ved 12 hp; 12 hp med 4+ trumf er hævning med spring, 12 hp med en 5-farve ellers ny farve.
+# Rettelser 18. december 2026 (Frank): ny farve på 2-trinnet kræver højst 2 trumf (aldrig støtte); over 1♠ melder 5+ hjerter altid 2♥, så 2♣/2♦ har højst 4 hjerter; 3M er uden for med renonce, og 10–11 hp med 4+ trumf er uden for.
 # Uden for er hænder, som kilden ikke beskriver: 13+ hp uden 4+ trumf, 10+ hp med præcis 3 trumf, 10–11 hp med 4 trumf og uden 5-farve, 16+ hp.
 
 situationer:
@@ -16,7 +17,8 @@ situationer:
       - "hp >= 10 og trumf == 3"
       - "hp <= 9 og trumf >= 5"
       - "hp >= 13 og trumf <= 3"
-      - "hp >= 10 og hp <= 11 og trumf >= 4 og ruder <= 4 og kloer <= 4"
+      - "hp >= 10 og hp <= 11 og trumf >= 4"
+      - "hp >= 12 og trumf >= 4 og (spar == 0 eller ruder == 0 eller kloer == 0)"
       - "hp <= 9 og trumf == 3 og spar >= 4"
       - "hp >= 10 og ruder >= 5 og kloer >= 5 og ikke (ruder længere end kloer) og ikke (kloer længere end ruder)"
     regler:
@@ -37,11 +39,11 @@ situationer:
         viser: "Ny farve på 1-trinnet: 4+ spar og 6+ hp"
         viser_en: "New suit at the one level: 4+ spades and 6+ HCP"
       - melding: "2♦"
-        betingelse: "hp >= 10 og hp <= 12 og ikke (hp == 12 og trumf >= 4) og ruder >= 5 og ruder længere end kloer og spar <= 3"
+        betingelse: "hp >= 10 og hp <= 12 og trumf <= 2 og ruder >= 5 og ruder længere end kloer og spar <= 3"
         viser: "Ny farve på 2-trinnet: 10+ hp og 5+ ruder"
         viser_en: "New suit at the two level: 10+ HCP and 5+ diamonds"
       - melding: "2♣"
-        betingelse: "hp >= 10 og hp <= 12 og ikke (hp == 12 og trumf >= 4) og kloer >= 5 og kloer længere end ruder og spar <= 3"
+        betingelse: "hp >= 10 og hp <= 12 og trumf <= 2 og kloer >= 5 og kloer længere end ruder og spar <= 3"
         viser: "Ny farve på 2-trinnet: 10+ hp og 5+ klør"
         viser_en: "New suit at the two level: 10+ HCP and 5+ clubs"
       - melding: "1NT"
@@ -62,9 +64,8 @@ situationer:
       - "hp >= 10 og trumf == 3"
       - "hp <= 9 og trumf >= 5"
       - "hp >= 13 og trumf <= 3"
-      - "hp >= 10 og hp <= 11 og trumf >= 4 og hjerter <= 4 og ruder <= 4 og kloer <= 4"
-      - "hp >= 10 og hjerter >= 5 og ruder >= 5 og ikke (hjerter længere end ruder) og ikke (ruder længere end hjerter)"
-      - "hp >= 10 og hjerter >= 5 og kloer >= 5 og ikke (hjerter længere end kloer) og ikke (kloer længere end hjerter)"
+      - "hp >= 10 og hp <= 11 og trumf >= 4"
+      - "hp >= 12 og trumf >= 4 og (hjerter == 0 eller ruder == 0 eller kloer == 0)"
       - "hp >= 10 og ruder >= 5 og kloer >= 5 og ikke (ruder længere end kloer) og ikke (kloer længere end ruder)"
     regler:
       - melding: "Pas"
@@ -80,15 +81,15 @@ situationer:
         viser: "Hævning med spring: 12+ hp og 4+ spar"
         viser_en: "Jump raise: 12+ HCP and 4+ spades"
       - melding: "2♥"
-        betingelse: "hp >= 10 og hp <= 12 og ikke (hp == 12 og trumf >= 4) og hjerter >= 5 og hjerter længere end ruder og hjerter længere end kloer"
+        betingelse: "hp >= 10 og hp <= 12 og trumf <= 2 og hjerter >= 5"
         viser: "Ny farve på 2-trinnet: 10+ hp og 5+ hjerter"
         viser_en: "New suit at the two level: 10+ HCP and 5+ hearts"
       - melding: "2♦"
-        betingelse: "hp >= 10 og hp <= 12 og ikke (hp == 12 og trumf >= 4) og ruder >= 5 og ruder længere end hjerter og ruder længere end kloer"
+        betingelse: "hp >= 10 og hp <= 12 og trumf <= 2 og ruder >= 5 og hjerter <= 4 og ruder længere end kloer"
         viser: "Ny farve på 2-trinnet: 10+ hp og 5+ ruder"
         viser_en: "New suit at the two level: 10+ HCP and 5+ diamonds"
       - melding: "2♣"
-        betingelse: "hp >= 10 og hp <= 12 og ikke (hp == 12 og trumf >= 4) og kloer >= 5 og kloer længere end hjerter og kloer længere end ruder"
+        betingelse: "hp >= 10 og hp <= 12 og trumf <= 2 og kloer >= 5 og hjerter <= 4 og kloer længere end ruder"
         viser: "Ny farve på 2-trinnet: 10+ hp og 5+ klør"
         viser_en: "New suit at the two level: 10+ HCP and 5+ clubs"
       - melding: "1NT"

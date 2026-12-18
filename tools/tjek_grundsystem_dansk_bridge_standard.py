@@ -78,7 +78,7 @@ for sid, h, forventet in EKS:
 # Uden for afgrænsningen: 13+ hp uden 4 trumf, 10+ hp med 3 trumf, 10–11 hp med 4 trumf og uden 5-farve, 16+ hp, 5-5
 UDEN = [('svarer_1hj', H('A84', 'KJ2', 'QJ3', 'KJ64')), ('svarer_1hj', H('A84', 'KJ2', 'AQ3', 'J964')),
         ('svarer_1hj', H('A84', 'KJ52', 'Q93', 'J96')), ('svarer_1hj', H('AK4', 'KJ2', 'AQ3', 'AQ64')),
-        ('svarer_1sp', H('K4', 'AQJ52', 'AQJ53', '3')), ('svarer_1sp', H('KJ4', 'KQ2', 'Q53', 'J964'))]
+        ('svarer_1sp', H('KJ4', 'KQ2', 'Q53', 'J964'))]
 for sid, h in UDEN:
     mål = R.Haand(h)
     skal(sum(len(v) for v in h.values()) == 13, f'Uden-hånden i {sid} har ikke 13 kort')
@@ -135,7 +135,7 @@ for sid in K.raekkefoelge:
         elif melding == '2' + sym:
             skal(6 <= hp <= 9 and n >= 3, f'{sid}: {melding} med {hp} hp og {n} trumf')
         elif melding == '3' + sym:
-            skal(12 <= hp <= 15 and n >= 4, f'{sid}: {melding} med {hp} hp og {n} trumf')
+            skal(12 <= hp <= 15 and n >= 4 and all(len(v) >= 1 for k, v in hand.items() if k != trumf), f'{sid}: {melding} med {hp} hp og {n} trumf (3M uden renonce)')
         elif melding == '1NT':
             skal(6 <= hp <= 9 and n <= 2, f'{sid}: 1NT med {hp} hp og {n} trumf')
         elif melding == '2NT':
@@ -143,7 +143,9 @@ for sid in K.raekkefoelge:
         elif melding == '1♠':
             skal(hp >= 6 and len(hand['S']) >= 4, f'{sid}: 1♠ med {hp} hp')
         else:
-            skal(10 <= hp <= 12 and len(hand[{'2♣': 'C', '2♦': 'D', '2♥': 'H'}[melding]]) >= 5, f'{sid}: {melding} med {hp} hp')
+            skal(10 <= hp <= 12 and len(hand[{'2♣': 'C', '2♦': 'D', '2♥': 'H'}[melding]]) >= 5 and n <= 2, f'{sid}: {melding} med {hp} hp og {n} trumf (aldrig støtte)')
+            if m == '1sp' and melding in ('2♣', '2♦'):
+                skal(len(hand['H']) <= 4, f'{sid}: {melding} med {len(hand["H"])} hjerter (5+ hjerter melder 2♥)')
 
 # --- Puljen -------------------------------------------------------------------------------------------------------
 sti = os.path.join(ROD, 'pools', 'grundsystem-dansk-bridge-standard.json')
