@@ -1,0 +1,123 @@
+Responsiv dobling (oplysning efter makkers indmelding eller dobling og modpartens støtte)
+beskrivelse: Når modparten åbner, makker melder ind eller dobler, og modparten støtter åbners farve på 2- eller 3-trinnet, er din dobling responsiv: den er oplysning og viser de to farver, som hverken modparten eller makker har meldt. Efter en indmelding er det de to umeldte farver; efter makkers oplysningsdobling er det de to farver, modparten ikke har meldt (begge majorer over minorstøtte, begge minorer over majorstøtte). Du har 6+ hp, når makker kan vælge på 2-trinnet, og 8+ hp, når makker skal op på 3-trinnet.
+
+# Regelfilen er bygget efter Franks spec (docs/specs/SPEC-responsiv-lightner.md, 18. dec 2026) og kildetjek mod kwbridge.com (Responsive Doubles), ACBL (Suppose you hold this hand) og Makker 2-dokumentet:
+#  - Sekvens: modparten åbner, makker melder ind (farve eller oplysningsdobling), modparten støtter åbners farve, og du dobler. Doblingen viser de to farver, ingen af parterne har meldt, helst 4-4 eller længere (kwbridge, ACBL).
+#  - Efter en oplysningsdobling: modparten støtter en minor, så viser doblingen begge majorer; støtter modparten en major, viser den begge minorer, og den umeldte major meldes naturligt (kwbridge).
+#  - Styrke (Franks valg 18. dec 2026, i tråd med Makker 2 og kwbridge): 6+ hp, når makker kan vælge en af farverne på 2-trinnet, og 8+ hp, når makker skal op på 3-trinnet. ACBL nævner 9+ hp på 3-trinnet; kwbridge "a good 8 points or more".
+#  - Doblingen er responsiv, når modparten har støttet åbners farve. Efter spærmelding, konventionel indmelding (Michaels osv.) og stærk 1NT-indmelding er den straf (kwbridge); disse forløb er ikke med.
+#  - Til og med 3♠ (Franks valg): 4♦ som øvre grænse nævnes under åbne spørgsmål på kortet.
+#  - Uden for: "eller en farve, svarer ikke kan melde" (Makker 2) er fjernet; kortet følger kilderne.
+#  - Doblingen viser 4–5 kort i hver af de to farver; med 6+ i en af dem melder svarer farven naturligt (træningsskøn: kilderne siger "4-4 eller længere").
+#  - Svarer uden støtte til makkers indmeldte farve (højst to kort), og modparten har støttet med højst tre kort i farven hos dig; hænder med 5+ kort i en umeldt farve melder farven naturligt på 2-trinnet; på 3-trinnet er naturlige meldinger uden for træneren.
+#  - Hænder med 11+ hp og uden en responsiv dobling (de ville melde cuebid eller 2NT/3NT) er uden for.
+# Den første regel, der passer, gælder. Modstanderne åbner og støtter, makker melder ind eller dobler. Hp-grænserne og længderne ud over kilderne er træningsskøn.
+
+situationer:
+
+  # Efter 1♣ – 1♠ – 2♣: de to umeldte farver er ruder og hjerter, begge på 2-trinnet
+  - id: r_1kl_1sp_2kl
+    forloeb: "1♣ - 1♠ - 2♣ - ?"
+    forudsaetning: "hp <= 16 og spar <= 2 og kloer <= 3"
+    uden_for:
+      - "hp >= 11 og ruder <= 4 og hjerter <= 4 og ikke (ruder >= 4 og hjerter >= 4)"
+    regler:
+      - melding: "Dobl"
+        betingelse: "hp >= 6 og ruder >= 4 og ruder <= 5 og hjerter >= 4 og hjerter <= 5"
+        viser: "Responsiv dobling: 6+ hp og de to umeldte farver, ruder og hjerter, helst 4-4 eller længere; makker vælger"
+        viser_en: "Responsive double: 6+ HCP and the two unbid suits, diamonds and hearts, preferably 4-4 or longer; partner chooses"
+      - melding: "2♦"
+        betingelse: "hp >= 6 og ((ruder >= 6 og ikke (hjerter længere end ruder)) eller (ruder >= 5 og hjerter <= 3))"
+        viser: "Naturlig: 6+ hp og mindst fem ruder uden fire hjerter"
+        viser_en: "Natural: 6+ HCP and at least five diamonds without four hearts"
+      - melding: "2♥"
+        betingelse: "hp >= 6 og ((hjerter >= 6 og hjerter længere end ruder) eller (hjerter >= 5 og ruder <= 3))"
+        viser: "Naturlig: 6+ hp og mindst fem hjerter uden fire ruder"
+        viser_en: "Natural: 6+ HCP and at least five hearts without four diamonds"
+      - melding: "Pas"
+        betingelse: "hp <= 5 eller (ruder <= 4 og hjerter <= 4 og ikke (ruder >= 4 og hjerter >= 4))"
+        viser: "Pas: under 6 hp, eller ingen responsiv dobling og ingen femkortsfarve at melde"
+        viser_en: "Pass: under 6 HCP, or no responsive double and no five-card suit to bid"
+
+  # Efter 1♦ – dobling – 2♦: de to majorer, begge på 2-trinnet
+  - id: r_1ru_x_2ru
+    forloeb: "1♦ - Dobl - 2♦ - ?"
+    forudsaetning: "hp <= 16 og ruder <= 3"
+    uden_for:
+      - "hp >= 8 og kloer >= 5 og spar <= 4 og hjerter <= 4"
+      - "hp >= 11 og spar <= 4 og hjerter <= 4 og ikke (spar >= 4 og hjerter >= 4)"
+    regler:
+      - melding: "Dobl"
+        betingelse: "hp >= 6 og spar >= 4 og spar <= 5 og hjerter >= 4 og hjerter <= 5"
+        viser: "Responsiv dobling: 6+ hp og begge majorer, helst 4-4 eller længere; makker vælger"
+        viser_en: "Responsive double: 6+ HCP and both majors, preferably 4-4 or longer; partner chooses"
+      - melding: "2♥"
+        betingelse: "hp >= 6 og ((hjerter >= 6 og ikke (spar længere end hjerter)) eller (hjerter >= 5 og spar <= 3))"
+        viser: "Naturlig: 6+ hp og mindst fem hjerter uden fire spar"
+        viser_en: "Natural: 6+ HCP and at least five hearts without four spades"
+      - melding: "2♠"
+        betingelse: "hp >= 6 og ((spar >= 6 og spar længere end hjerter) eller (spar >= 5 og hjerter <= 3))"
+        viser: "Naturlig: 6+ hp og mindst fem spar uden fire hjerter"
+        viser_en: "Natural: 6+ HCP and at least five spades without four hearts"
+      - melding: "Pas"
+        betingelse: "hp <= 5 eller (spar <= 4 og hjerter <= 4 og ikke (spar >= 4 og hjerter >= 4))"
+        viser: "Pas: under 6 hp, eller ingen responsiv dobling og ingen femkortsmajor at melde"
+        viser_en: "Pass: under 6 HCP, or no responsive double and no five-card major to bid"
+
+  # Efter 1♥ – dobling – 2♥: de to minorer, begge på 3-trinnet; 2♠ er naturligt
+  - id: r_1hj_x_2hj
+    forloeb: "1♥ - Dobl - 2♥ - ?"
+    forudsaetning: "hp <= 16 og hjerter <= 3"
+    uden_for:
+      - "hp >= 8 og spar <= 4 og (kloer >= 6 eller ruder >= 6)"
+      - "hp >= 8 og (kloer >= 5 eller ruder >= 5) og spar <= 4 og ikke (kloer >= 4 og ruder >= 4)"
+      - "hp >= 11 og spar <= 4 og ikke (kloer >= 4 og ruder >= 4)"
+    regler:
+      - melding: "Dobl"
+        betingelse: "hp >= 8 og kloer >= 4 og kloer <= 5 og ruder >= 4 og ruder <= 5 og spar <= 4"
+        viser: "Responsiv dobling: 8+ hp og begge minorer, helst 4-4 eller længere; makker skal op på 3-trinnet. Majoren spar meldes naturligt"
+        viser_en: "Responsive double: 8+ HCP and both minors, preferably 4-4 or longer; partner must go to the three level. The unbid major, spades, is bid naturally"
+      - melding: "2♠"
+        betingelse: "hp >= 6 og spar >= 5"
+        viser: "Naturlig: 6+ hp og mindst fem spar"
+        viser_en: "Natural: 6+ HCP and at least five spades"
+      - melding: "Pas"
+        betingelse: "(spar <= 4 og (hp <= 7 eller ikke (kloer >= 4 og ruder >= 4))) eller (hp <= 5 og spar >= 5)"
+        viser: "Pas: for svag til at melde på 3-trinnet (under 8 hp), eller ingen responsiv dobling"
+        viser_en: "Pass: too weak to compete at the three level (under 8 HCP), or no responsive double"
+
+  # Efter 1♦ – dobling – 3♦: de to majorer, begge på 3-trinnet
+  - id: r_1ru_x_3ru
+    forloeb: "1♦ - Dobl - 3♦ - ?"
+    forudsaetning: "hp <= 16 og ruder <= 3"
+    uden_for:
+      - "hp >= 8 og (spar >= 6 eller hjerter >= 6)"
+      - "hp >= 8 og (spar >= 5 eller hjerter >= 5 eller kloer >= 5) og ikke (spar >= 4 og hjerter >= 4)"
+      - "hp >= 11 og ikke (spar >= 4 og hjerter >= 4)"
+    regler:
+      - melding: "Dobl"
+        betingelse: "hp >= 8 og spar >= 4 og spar <= 5 og hjerter >= 4 og hjerter <= 5"
+        viser: "Responsiv dobling: 8+ hp og begge majorer, helst 4-4 eller længere; makker skal op på 3-trinnet"
+        viser_en: "Responsive double: 8+ HCP and both majors, preferably 4-4 or longer; partner must go to the three level"
+      - melding: "Pas"
+        betingelse: "hp <= 7 eller ikke (spar >= 4 og hjerter >= 4)"
+        viser: "Pas: for svag til at melde på 3-trinnet (under 8 hp), eller ingen responsiv dobling"
+        viser_en: "Pass: too weak to compete at the three level (under 8 HCP), or no responsive double"
+
+  # Efter 1♥ – 1♠ – 2♥: de to umeldte farver er klør og ruder, begge på 3-trinnet
+  - id: r_1hj_1sp_2hj
+    forloeb: "1♥ - 1♠ - 2♥ - ?"
+    forudsaetning: "hp <= 16 og spar <= 2 og hjerter <= 3"
+    uden_for:
+      - "hp >= 8 og (kloer >= 6 eller ruder >= 6)"
+      - "hp >= 8 og (kloer >= 5 eller ruder >= 5) og ikke (kloer >= 4 og ruder >= 4)"
+      - "hp >= 11 og ikke (kloer >= 4 og ruder >= 4)"
+    regler:
+      - melding: "Dobl"
+        betingelse: "hp >= 8 og kloer >= 4 og kloer <= 5 og ruder >= 4 og ruder <= 5"
+        viser: "Responsiv dobling: 8+ hp og de to umeldte farver, klør og ruder, helst 4-4 eller længere; makker skal op på 3-trinnet"
+        viser_en: "Responsive double: 8+ HCP and the two unbid suits, clubs and diamonds, preferably 4-4 or longer; partner must go to the three level"
+      - melding: "Pas"
+        betingelse: "hp <= 7 eller ikke (kloer >= 4 og ruder >= 4)"
+        viser: "Pas: for svag til at melde på 3-trinnet (under 8 hp), eller ingen responsiv dobling"
+        viser_en: "Pass: too weak to compete at the three level (under 8 HCP), or no responsive double"

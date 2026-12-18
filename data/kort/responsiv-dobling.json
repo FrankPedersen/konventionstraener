@@ -1,0 +1,565 @@
+{
+ "skabelon": "konvention/2",
+ "type": "melding",
+ "id": "responsiv-dobling",
+ "navn": "Responsiv dobling",
+ "undertitel": "Efter makkers indmelding eller dobling og modpartens støtte er din dobling oplysning om de to farver, ingen har meldt",
+ "kilde": "kwbridge.com (Responsive Doubles), ACBL (Suppose you hold this hand?) og International standard, jf. Makker 2-aftalen; kildetjek 18. december 2026 · træneren pools/responsiv-dobling.json",
+ "kategori": "konkurrence",
+ "noegle": "bla",
+ "formaal": "At vise de to ubudte farver med én melding, så makker kan vælge sin bedste, efter at modparten har støttet åbners farve.",
+ "forveksles": [
+  "Negativ dobling (efter din egen åbning, ikke efter makkers indmelding)",
+  "Støttedobling",
+  "Oplysningsdobling (makkers dobling af modpartens åbning)",
+  "Strafdobling af modpartens kontrakt"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Modstander",
+    "1♣"
+   ],
+   [
+    "Makker",
+    "1♠"
+   ],
+   [
+    "Modstander",
+    "2♣"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Modparten har åbnet, din makker har meldt ind eller doblet, og modparten har støttet åbners farve. Din dobling er oplysning, ikke straf.",
+  "gaelderFor": "Modpartens åbning og støtte i samme farve på 2- eller 3-trinnet efter makkers indmelding eller oplysningsdobling; til og med 3♠"
+ },
+ "kortfortalt": "Efter åbning, makkers indmelding eller dobling og modpartens støtte i åbners farve viser din dobling de to farver, ingen af parterne har meldt. Makker vælger den bedste af dem.",
+ "meldinger": [
+  {
+   "gruppe": "Efter makkers indmelding i farve"
+  },
+  {
+   "bud": "Dobl",
+   "noegle": "bla",
+   "styrke": "6+ hp, når begge farver kan meldes på 2-trinnet; 8+ hp på 3-trinnet",
+   "viser": "De to umeldte farver, helst 4-4 eller længere; ingen støtte til makkers farve (træneren: højst to kort)"
+  },
+  {
+   "bud": "Farve",
+   "noegle": "gron",
+   "viser": "Naturlig: en lang farve (træneren: fem kort uden fire i den anden umeldte farve, eller seks og flere)"
+  },
+  {
+   "bud": "Pas",
+   "noegle": "gra",
+   "viser": "Under minimumsstyrken, eller ingen responsiv dobling og ingen farve at melde"
+  },
+  {
+   "gruppe": "Efter makkers oplysningsdobling"
+  },
+  {
+   "bud": "Dobl",
+   "noegle": "bla",
+   "styrke": "6+ hp på 2-trinnet, 8+ hp på 3-trinnet",
+   "viser": "Modparten støtter en minor: begge majorer. Modparten støtter en major: begge minorer, og den umeldte major meldes naturligt"
+  },
+  {
+   "bud": "Farve",
+   "noegle": "gron",
+   "viser": "Naturlig: femkorts umeldt major på 2-trinnet (træneren: efter 1♥ – dobling – 2♥ er 2♠ naturligt)"
+  },
+  {
+   "bud": "Pas",
+   "noegle": "gra",
+   "viser": "For svag til at melde på 3-trinnet, eller ingen responsiv dobling"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Makkers valg efter din responsive dobling",
+   "auction": [
+    [
+     "Modstander",
+     "1♣"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "2♣"
+    ],
+    [
+     "Makker",
+     "Dobl"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Den bedste af de to farver",
+     "noegle": "gron",
+     "viser": "Du vælger efter længde og støtte; doblingen lover mindst fire kort i begge"
+    }
+   ],
+   "note": "Kilderne beskriver kun, at makker vælger; træneren træner ikke dette svar."
+  }
+ ],
+ "indmelding": [
+  {
+   "situation": "Modparten melder en anden farve end åbners (1♣ – dobling – 1♠)",
+   "noegle": "gra",
+   "regel": "Doblingen er ikke responsiv og lover spar (ACBL)."
+  },
+  {
+   "situation": "Spærmelding, konventionel indmelding (Michaels osv.) eller stærk 1NT-indmelding",
+   "noegle": "gra",
+   "regel": "Doblingen er ikke responsiv men straf (kwbridge)."
+  },
+  {
+   "situation": "Modparten har ikke støttet åbners farve",
+   "noegle": "gra",
+   "regel": "Doblingen er ikke responsiv; den er straf eller negativ efter aftale (kwbridge)."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1♣"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "2♣"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     7,
+     3
+    ],
+    "H": [
+     12,
+     11,
+     7,
+     6,
+     3
+    ],
+    "D": [
+     14,
+     10,
+     5,
+     3,
+     2
+    ],
+    "C": [
+     7
+    ]
+   },
+   "svar": "Dobl",
+   "forklaring": "7 hp og fordelingen 2-5-5-1: X. Meldingen viser: Responsiv dobling: 6+ hp og de to umeldte farver, ruder og hjerter, helst 4-4 eller længere; makker vælger."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1♣"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "2♣"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     9
+    ],
+    "H": [
+     14,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     14,
+     13,
+     11,
+     9,
+     6,
+     2
+    ],
+    "C": [
+     4,
+     3
+    ]
+   },
+   "svar": "2♦",
+   "forklaring": "12 hp og fordelingen 1-4-6-2: 2♦. Meldingen viser: Naturlig: 6+ hp og mindst fem ruder uden fire hjerter."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1♣"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "2♣"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12,
+     8
+    ],
+    "H": [
+     12,
+     11,
+     8,
+     2
+    ],
+    "D": [
+     9,
+     7,
+     5,
+     4,
+     3
+    ],
+    "C": [
+     9,
+     6
+    ]
+   },
+   "svar": "Pas",
+   "forklaring": "5 hp og fordelingen 2-4-5-2: Pas. Meldingen viser: Pas: under 6 hp, eller ingen responsiv dobling og ingen femkortsfarve at melde."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1♦"
+    ],
+    [
+     "Makker",
+     "X"
+    ],
+    [
+     "Modstander",
+     "2♦"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11,
+     10,
+     6,
+     5
+    ],
+    "H": [
+     14,
+     8,
+     5,
+     3
+    ],
+    "D": [
+     11,
+     4
+    ],
+    "C": [
+     14,
+     7,
+     3
+    ]
+   },
+   "svar": "Dobl",
+   "forklaring": "10 hp og fordelingen 4-4-2-3: X. Meldingen viser: Responsiv dobling: 6+ hp og begge majorer, helst 4-4 eller længere; makker vælger."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1♦"
+    ],
+    [
+     "Makker",
+     "X"
+    ],
+    [
+     "Modstander",
+     "2♦"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11,
+     10,
+     7,
+     6,
+     4,
+     2
+    ],
+    "H": [
+     3
+    ],
+    "D": [
+     13,
+     3,
+     2
+    ],
+    "C": [
+     13,
+     7,
+     2
+    ]
+   },
+   "svar": "2♠",
+   "forklaring": "7 hp og fordelingen 6-1-3-3: 2♠. Meldingen viser: Naturlig: 6+ hp og mindst fem spar uden fire hjerter."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1♥"
+    ],
+    [
+     "Makker",
+     "X"
+    ],
+    [
+     "Modstander",
+     "2♥"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     3
+    ],
+    "H": [
+     10,
+     2
+    ],
+    "D": [
+     13,
+     12,
+     7,
+     4,
+     2
+    ],
+    "C": [
+     13,
+     9,
+     6,
+     5,
+     2
+    ]
+   },
+   "svar": "Dobl",
+   "forklaring": "8 hp og fordelingen 1-2-5-5: X. Meldingen viser: Responsiv dobling: 8+ hp og begge minorer, helst 4-4 eller længere; makker skal op på 3-trinnet. Majoren spar meldes naturligt."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1♥"
+    ],
+    [
+     "Makker",
+     "X"
+    ],
+    [
+     "Modstander",
+     "2♥"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12,
+     11,
+     10,
+     6
+    ],
+    "H": [
+     13,
+     3,
+     2
+    ],
+    "D": [
+     9,
+     8,
+     6,
+     5,
+     4
+    ],
+    "C": [
+     6
+    ]
+   },
+   "svar": "Pas",
+   "forklaring": "6 hp og fordelingen 4-3-5-1: Pas. Meldingen viser: Pas: for svag til at melde på 3-trinnet (under 8 hp), eller ingen responsiv dobling."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1♦"
+    ],
+    [
+     "Makker",
+     "X"
+    ],
+    [
+     "Modstander",
+     "3♦"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     8,
+     6,
+     5,
+     4
+    ],
+    "H": [
+     7,
+     6,
+     4,
+     3
+    ],
+    "D": [
+     14
+    ],
+    "C": [
+     13,
+     11,
+     8,
+     3
+    ]
+   },
+   "svar": "Dobl",
+   "forklaring": "8 hp og fordelingen 4-4-1-4: X. Meldingen viser: Responsiv dobling: 8+ hp og begge majorer, helst 4-4 eller længere; makker skal op på 3-trinnet."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1♥"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "2♥"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     7
+    ],
+    "H": [
+     5
+    ],
+    "D": [
+     14,
+     12,
+     9,
+     8,
+     3
+    ],
+    "C": [
+     11,
+     9,
+     7,
+     5,
+     3
+    ]
+   },
+   "svar": "Dobl",
+   "forklaring": "11 hp og fordelingen 2-1-5-5: X. Meldingen viser: Responsiv dobling: 8+ hp og de to umeldte farver, klør og ruder, helst 4-4 eller længere; makker skal op på 3-trinnet."
+  }
+ ],
+ "faldgruber": [
+  "Doblingen er kun responsiv, når modparten har støttet åbners farve. Melder modparten en anden farve, er doblingen ikke responsiv (ACBL).",
+  "En ægte strafdobling af modpartens kontrakt kan ikke gives direkte: pas og håb, at makker genåbner (kwbridge).",
+  "Doblingen lover to farver, ikke tre; efter makkers oplysningsdobling viser den begge majorer over minorstøtte og begge minorer over majorstøtte (kwbridge).",
+  "Med kun en svag farve i en af de to (fx et tokort) skal du melde den anden farve i stedet for at doble, så makker ikke vildledes om støtten (ACBL)."
+ ],
+ "aabne": [
+  "Grænsen til og med 3♠ er kilderne enige om; nogle spiller doblingen til og med 4♦ (kwbridge), og på 4-trinnet virker den mere som straf.",
+  "Styrken: kwbridge siger 6–7 hp, når makker kan vælge på 2-trinnet, og \"godt 8\" på 3-trinnet; ACBL siger 6–8 og 9+. Træneren bruger 6+ hp på 2-trinnet og 8+ hp på 3-trinnet (Franks valg 18. december 2026).",
+  "Træneren dækker fem forløb: 1♣ – 1♠ – 2♣, 1♦ – X – 2♦, 1♥ – X – 2♥, 1♦ – X – 3♦ og 1♥ – 1♠ – 2♥. Naturlige meldinger på 3-trinnet, makkers valg og de andre forløb er ikke med.",
+  "Kilderne siger \"4-4 eller længere\"; træneren bruger 4–5 kort i hver farve til doblingen og melder en farve naturligt med seks eller flere (træningsskøn)."
+ ],
+ "relaterede": [
+  "Oplysningsdobling",
+  "Negativ dobling",
+  "Støttedobling",
+  "Michaels cuebid"
+ ],
+ "traener": {
+  "url": "traener.html?k=responsiv-dobling",
+  "pool": "pools/responsiv-dobling.json"
+ }
+}
