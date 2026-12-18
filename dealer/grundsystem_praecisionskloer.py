@@ -1,5 +1,5 @@
 """
-Grundsystem Præcisionsklør: åbningsvalget som 1. hånd – træner bygget af regelfilen dealer/regler/grundsystem-praecisionskloer.yaml på samme måde som
+Grundsystem Præcisionsklør: åbningsvalget som 1. hånd og svarers melding på 1♣ – træner bygget af regelfilen dealer/regler/grundsystem-praecisionskloer.yaml på samme måde som
 Benjamin og Grundsystem 2 over 1. Ret reglerne i regelfilen og kør `python3 build_pools.py grundsystem-praecisionskloer`.
 
 Meldeforløbet er uforstyrret. Rollen er hånden: Åbner. Én situation. Hænder uden en passende regel (huller) kommer ikke i puljen.
@@ -16,7 +16,7 @@ PER_CALL = 7
 
 K = R.laes(REGELFIL, roller={}, ejer_kaede=True)
 for _sid in K.raekkefoelge:
-    K.roller[_sid] = 'Åbner'
+    K.roller[_sid] = 'Åbner' if _sid == 'aabning' else 'Svarer'
 
 
 def _draw(form, hoej):
@@ -121,8 +121,12 @@ def auction(sid):
 
 
 def calls(sid):
-    """Meldeknapperne: Pas, alle åbningerne fra 1♣ til 2NT."""
-    return sorted({'Pas', '1♣', '1♦', '1♥', '1♠', '1NT', '2♣', '2♦', '2♥', '2♠', '2NT'}, key=lambda x: (0, 0) if x == 'Pas' else (1, rang(x)))
+    """Meldeknapperne: reglernes meldinger, Pas og nærliggende bud (svar kun over 1♣)."""
+    if sid == 'aabning':
+        c = {'Pas', '1♣', '1♦', '1♥', '1♠', '1NT', '2♣', '2♦', '2♥', '2♠', '2NT'}
+    else:
+        c = {'Pas', '1♦', '1♥', '1♠', '1NT', '2♣', '2♦', '2♥', '2♠', '2NT', '3NT'}
+    return sorted(c, key=lambda x: (0, 0) if x == 'Pas' else (1, rang(x)))
 
 
 def _spoergsmaal(q, rigtig, forkerte, hvorfor):
@@ -131,7 +135,13 @@ def _spoergsmaal(q, rigtig, forkerte, hvorfor):
 
 
 def bonus(sid):
-    """Hvad viser 2♦ i Præcisionsklør?"""
+    """Åbning: hvad viser 2♦? Svar: hvad viser 1♦ over 1♣?"""
+    if sid != 'aabning':
+        return _spoergsmaal(
+            ("Hvad viser 1♦ som svar på Præcisionsklørs 1♣?", "What does 1♦ show in response to the Precision 1♣?"),
+            ("0–7 hp og ingen bestemt ruderfarve (negativt svar)", "0–7 HCP and no particular diamond holding (negative response)"),
+            [("8+ hp og 5+ ruder", "8+ HCP and 5+ diamonds"), ("Jævn hånd med 8–10 hp", "Balanced hand with 8–10 HCP")],
+            ("1♦ er det negative svar: det viser kun få point, så alle svar med 8+ hp er positive og krav.", "1♦ is the negative response: it shows only few points, so every response with 8+ HCP is positive and forcing."))
     return _spoergsmaal(
         ("Hvad viser 2♦ i Præcisionsklør?", "What does 2♦ show in Precision Club?"),
         ("11–15 hp med 0–1 ruder i en af fordelingerne 4-4-1-4, 4-4-0-5, 4-3-1-5 og 3-4-1-5", "11–15 HCP with 0–1 diamonds in one of the shapes 4-4-1-4, 4-4-0-5, 4-3-1-5 and 3-4-1-5"),

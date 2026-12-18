@@ -50,3 +50,6 @@ Svar på 1♣ og åbners genmeldinger (kræver kilde: Wei eller BridgeHands, åb
 4. Kun Wikipedia (Precision Club) er læst og står i kildefeltet; Wei, Truscott/Garozzo og BridgeHands er ikke kilde endnu (BridgeHands må åbnes som forberedelse til version 2, svar på 1♣).
 Rettelse til afsnit 4: en 6-korts major med 11–15 hp åbner 1M ("5+ kort"); den er ikke uden for. Uden for er 5-5 i majorerne, 5-korts major med 6+ klør, 6-korts major under 6 hp, 6–10 hp med 6-korts major og en anden 5+ farve, og 7+ farve under 11 hp.
 Bygget: `dealer/regler/grundsystem-praecisionskloer.yaml`, 11 meldinger i én situation, `tools/tjek_grundsystem_praecisionskloer.py`.
+
+## 8. Version 2: svar på 1♣ (bygget 19. december 2026)
+Frank valgte kernen hvor Wikipedia og Hildebrand (bygget på Wei) er enige (se `/mnt/project-files/grundsystemer/KILDER-praecisionskloer-v2.md`): situationen `svar_1kl` ("1♣ - Pas - ?"): 1♦ 0–7 hp (ikke 4–7 hp med 6-korts major), 2♥/2♠ 4–7 hp med 6+, 1NT 8–10, 2NT 11–13 eller 16+, 3NT 14–15 (jævn uden 5-farve), 1♥/1♠ 8+ hp med 5+ (længste major), 2♣/2♦ 8+ hp med 5+ i den længste minor uden 5-korts major. Uden for: 8+ hp med 4-4-4-1, 4–7 hp med 7+ farve eller 6-6 i majorerne, 5-5 i majorerne og 5-5 i minorerne (8+ hp). Overførselssvar (Zaremba, Lambie-Hanson) og åbners genmeldinger efter 1♣–1♦ er ikke med.
