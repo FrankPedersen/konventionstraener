@@ -1,0 +1,5472 @@
+{
+ "situations": {
+  "aabner_efter_3sp": {
+   "rolle": "Åbner",
+   "auction": [
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ]
+   ],
+   "calls": [
+    "Pas",
+    "3NT",
+    "4♣",
+    "4♦",
+    "4♥",
+    "4♠",
+    "4NT",
+    "5♣"
+   ],
+   "bonus": {
+    "q": "Hvad viser åbners 3NT efter 1♠ – 2♣ – 2♠ – 3♠?",
+    "correct": "Serious 3NT (alerteres): ekstra styrke og seriøs sleminteresse; makker skal melde sin billigste kontrol",
+    "options": [
+     "Serious 3NT (alerteres): ekstra styrke og seriøs sleminteresse; makker skal melde sin billigste kontrol",
+     "Et naturligt forslag til 3NT som kontrakt",
+     "Et minimum med en jævn fordeling, der beder makker slå af"
+    ],
+    "why": "Trumf er aftalt i et udgangskrav, så 3NT er ikke et spilforslag. 4-trins cuebids viser i stedet et minimum med en kontrol, og 4♠ er et rent minimum."
+   },
+   "en": {
+    "bonus": {
+     "q": "What does opener's 3NT show after 1♠ – 2♣ – 2♠ – 3♠?",
+     "correct": "Serious 3NT (alerted): extra strength and serious slam interest; partner must show his cheapest control",
+     "options": [
+      "Serious 3NT (alerted): extra strength and serious slam interest; partner must show his cheapest control",
+      "A natural suggestion to play 3NT",
+      "A minimum with a balanced shape asking partner to sign off"
+     ],
+     "why": "Trumps are agreed in a game force, so 3NT is not a contract. A cue bid at the four level instead shows a minimum with a control, and 4♠ is a pure minimum."
+    }
+   }
+  },
+  "svarer_efter_3nt": {
+   "rolle": "Svarer",
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ]
+   ],
+   "calls": [
+    "Pas",
+    "4♣",
+    "4♦",
+    "4♥",
+    "4♠",
+    "4NT",
+    "5♣",
+    "5♦"
+   ],
+   "bonus": {
+    "q": "Åbner har meldt Serious 3NT efter 1♠ – 2♣ – 2♠ – 3♠. Hvad gør svarer?",
+    "correct": "Melder sin billigste kontrol (4♣, 4♦ eller 4♥) eller 4♠ uden kontrol; Pas er ikke en mulighed",
+    "options": [
+     "Melder sin billigste kontrol (4♣, 4♦ eller 4♥) eller 4♠ uden kontrol; Pas er ikke en mulighed",
+     "Passer 3NT, fordi spar er aftalt og 3NT er et spilforslag",
+     "Melder 4NT (RKCB) med en maksimumhånd"
+    ],
+    "why": "Spar er aftalt i et udgangskrav, så 3NT er et cuebid og ikke et spilforslag. Svarer melder billigste kontrol, også med et minimum, og 4♠ viser et rent minimum."
+   },
+   "en": {
+    "bonus": {
+     "q": "Opener has bid Serious 3NT after 1♠ – 2♣ – 2♠ – 3♠. What does responder do?",
+     "correct": "Shows his cheapest control (4♣, 4♦ or 4♥), or bids 4♠ with no control; Pass is not an option",
+     "options": [
+      "Shows his cheapest control (4♣, 4♦ or 4♥), or bids 4♠ with no control; Pass is not an option",
+      "Passes 3NT as a contract",
+      "Bids 4NT (RKCB) with a maximum"
+     ],
+     "why": "Spades are agreed in a game force, so 3NT is a cue bid and not a contract. Responder shows his cheapest control, even with a minimum, and 4♠ shows a pure minimum."
+    }
+   }
+  }
+ },
+ "hands": [
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     8,
+     7,
+     4,
+     2
+    ],
+    "H": [],
+    "D": [
+     11
+    ],
+    "C": [
+     14,
+     13,
+     11,
+     5,
+     3
+    ]
+   },
+   "hp": 17,
+   "sp": 25,
+   "correct": "3NT",
+   "why": "17 hp og fordelingen 7-0-1-5: 3NT. Meldingen viser: Serious 3NT (alerteres): 15+ hp og seriøs sleminteresse. Svarer melder sin billigste kontrol, også med et minimum.",
+   "en": {
+    "why": "17 HCP and the shape 7-0-1-5: 3NT. The bid shows: Serious 3NT (alerted): 15+ HCP and serious slam interest. Responder shows his cheapest control, even with a minimum."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     8,
+     5,
+     4
+    ],
+    "H": [
+     12
+    ],
+    "D": [
+     13,
+     11,
+     9,
+     5
+    ],
+    "C": [
+     13,
+     8
+    ]
+   },
+   "hp": 18,
+   "sp": 22,
+   "correct": "3NT",
+   "why": "18 hp og fordelingen 6-1-4-2: 3NT. Meldingen viser: Serious 3NT (alerteres): 15+ hp og seriøs sleminteresse. Svarer melder sin billigste kontrol, også med et minimum.",
+   "en": {
+    "why": "18 HCP and the shape 6-1-4-2: 3NT. The bid shows: Serious 3NT (alerted): 15+ HCP and serious slam interest. Responder shows his cheapest control, even with a minimum."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     7,
+     3
+    ],
+    "H": [
+     11,
+     7,
+     2
+    ],
+    "D": [],
+    "C": [
+     14,
+     13,
+     6,
+     5,
+     3
+    ]
+   },
+   "hp": 16,
+   "sp": 21,
+   "correct": "3NT",
+   "why": "16 hp og fordelingen 5-3-0-5: 3NT. Meldingen viser: Serious 3NT (alerteres): 15+ hp og seriøs sleminteresse. Svarer melder sin billigste kontrol, også med et minimum.",
+   "en": {
+    "why": "16 HCP and the shape 5-3-0-5: 3NT. The bid shows: Serious 3NT (alerted): 15+ HCP and serious slam interest. Responder shows his cheapest control, even with a minimum."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     7,
+     5
+    ],
+    "H": [
+     2
+    ],
+    "D": [],
+    "C": [
+     13,
+     12,
+     10,
+     8,
+     6,
+     3
+    ]
+   },
+   "hp": 15,
+   "sp": 23,
+   "correct": "3NT",
+   "why": "15 hp og fordelingen 6-1-0-6: 3NT. Meldingen viser: Serious 3NT (alerteres): 15+ hp og seriøs sleminteresse. Svarer melder sin billigste kontrol, også med et minimum.",
+   "en": {
+    "why": "15 HCP and the shape 6-1-0-6: 3NT. The bid shows: Serious 3NT (alerted): 15+ HCP and serious slam interest. Responder shows his cheapest control, even with a minimum."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     5,
+     3,
+     2
+    ],
+    "H": [
+     13
+    ],
+    "D": [
+     12,
+     4
+    ],
+    "C": [
+     14,
+     13,
+     7,
+     4
+    ]
+   },
+   "hp": 18,
+   "sp": 22,
+   "correct": "3NT",
+   "why": "18 hp og fordelingen 6-1-2-4: 3NT. Meldingen viser: Serious 3NT (alerteres): 15+ hp og seriøs sleminteresse. Svarer melder sin billigste kontrol, også med et minimum.",
+   "en": {
+    "why": "18 HCP and the shape 6-1-2-4: 3NT. The bid shows: Serious 3NT (alerted): 15+ HCP and serious slam interest. Responder shows his cheapest control, even with a minimum."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     5,
+     3
+    ],
+    "H": [
+     13
+    ],
+    "D": [],
+    "C": [
+     13,
+     12,
+     11,
+     10,
+     9,
+     7,
+     2
+    ]
+   },
+   "hp": 16,
+   "sp": 24,
+   "correct": "3NT",
+   "why": "16 hp og fordelingen 5-1-0-7: 3NT. Meldingen viser: Serious 3NT (alerteres): 15+ hp og seriøs sleminteresse. Svarer melder sin billigste kontrol, også med et minimum.",
+   "en": {
+    "why": "16 HCP and the shape 5-1-0-7: 3NT. The bid shows: Serious 3NT (alerted): 15+ HCP and serious slam interest. Responder shows his cheapest control, even with a minimum."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     4,
+     3
+    ],
+    "H": [
+     13,
+     9,
+     8,
+     6,
+     4
+    ],
+    "D": [],
+    "C": [
+     14
+    ]
+   },
+   "hp": 17,
+   "sp": 25,
+   "correct": "3NT",
+   "why": "17 hp og fordelingen 7-5-0-1: 3NT. Meldingen viser: Serious 3NT (alerteres): 15+ hp og seriøs sleminteresse. Svarer melder sin billigste kontrol, også med et minimum.",
+   "en": {
+    "why": "17 HCP and the shape 7-5-0-1: 3NT. The bid shows: Serious 3NT (alerted): 15+ HCP and serious slam interest. Responder shows his cheapest control, even with a minimum."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     10,
+     7,
+     5,
+     4
+    ],
+    "H": [
+     13,
+     3
+    ],
+    "D": [],
+    "C": [
+     13,
+     8,
+     6,
+     3
+    ]
+   },
+   "hp": 15,
+   "sp": 21,
+   "correct": "3NT",
+   "why": "15 hp og fordelingen 7-2-0-4: 3NT. Meldingen viser: Serious 3NT (alerteres): 15+ hp og seriøs sleminteresse. Svarer melder sin billigste kontrol, også med et minimum.",
+   "en": {
+    "why": "15 HCP and the shape 7-2-0-4: 3NT. The bid shows: Serious 3NT (alerted): 15+ HCP and serious slam interest. Responder shows his cheapest control, even with a minimum."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     7,
+     6,
+     2
+    ],
+    "H": [],
+    "D": [
+     14,
+     7,
+     6,
+     5
+    ],
+    "C": [
+     12
+    ]
+   },
+   "hp": 16,
+   "sp": 24,
+   "correct": "3NT",
+   "why": "16 hp og fordelingen 8-0-4-1: 3NT. Meldingen viser: Serious 3NT (alerteres): 15+ hp og seriøs sleminteresse. Svarer melder sin billigste kontrol, også med et minimum.",
+   "en": {
+    "why": "16 HCP and the shape 8-0-4-1: 3NT. The bid shows: Serious 3NT (alerted): 15+ HCP and serious slam interest. Responder shows his cheapest control, even with a minimum."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     10,
+     6,
+     5,
+     2
+    ],
+    "H": [
+     13,
+     2
+    ],
+    "D": [
+     14,
+     12,
+     10,
+     9,
+     8
+    ],
+    "C": []
+   },
+   "hp": 16,
+   "sp": 22,
+   "correct": "3NT",
+   "why": "16 hp og fordelingen 6-2-5-0: 3NT. Meldingen viser: Serious 3NT (alerteres): 15+ hp og seriøs sleminteresse. Svarer melder sin billigste kontrol, også med et minimum.",
+   "en": {
+    "why": "16 HCP and the shape 6-2-5-0: 3NT. The bid shows: Serious 3NT (alerted): 15+ HCP and serious slam interest. Responder shows his cheapest control, even with a minimum."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     9,
+     8,
+     6,
+     2
+    ],
+    "H": [],
+    "D": [
+     14,
+     11,
+     10
+    ],
+    "C": [
+     14,
+     4,
+     3
+    ]
+   },
+   "hp": 15,
+   "sp": 20,
+   "correct": "3NT",
+   "why": "15 hp og fordelingen 7-0-3-3: 3NT. Meldingen viser: Serious 3NT (alerteres): 15+ hp og seriøs sleminteresse. Svarer melder sin billigste kontrol, også med et minimum.",
+   "en": {
+    "why": "15 HCP and the shape 7-0-3-3: 3NT. The bid shows: Serious 3NT (alerted): 15+ HCP and serious slam interest. Responder shows his cheapest control, even with a minimum."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     6,
+     3
+    ],
+    "H": [
+     14,
+     13,
+     10,
+     8,
+     4,
+     3
+    ],
+    "D": [],
+    "C": [
+     3
+    ]
+   },
+   "hp": 17,
+   "sp": 25,
+   "correct": "3NT",
+   "why": "17 hp og fordelingen 6-6-0-1: 3NT. Meldingen viser: Serious 3NT (alerteres): 15+ hp og seriøs sleminteresse. Svarer melder sin billigste kontrol, også med et minimum.",
+   "en": {
+    "why": "17 HCP and the shape 6-6-0-1: 3NT. The bid shows: Serious 3NT (alerted): 15+ HCP and serious slam interest. Responder shows his cheapest control, even with a minimum."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     7,
+     6,
+     5
+    ],
+    "H": [
+     11
+    ],
+    "D": [
+     13,
+     11,
+     4
+    ],
+    "C": [
+     7
+    ]
+   },
+   "hp": 15,
+   "sp": 21,
+   "correct": "3NT",
+   "why": "15 hp og fordelingen 8-1-3-1: 3NT. Meldingen viser: Serious 3NT (alerteres): 15+ hp og seriøs sleminteresse. Svarer melder sin billigste kontrol, også med et minimum.",
+   "en": {
+    "why": "15 HCP and the shape 8-1-3-1: 3NT. The bid shows: Serious 3NT (alerted): 15+ HCP and serious slam interest. Responder shows his cheapest control, even with a minimum."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     3,
+     2
+    ],
+    "H": [
+     12
+    ],
+    "D": [
+     12,
+     11,
+     10,
+     2
+    ],
+    "C": [
+     13,
+     9
+    ]
+   },
+   "hp": 18,
+   "sp": 22,
+   "correct": "3NT",
+   "why": "18 hp og fordelingen 6-1-4-2: 3NT. Meldingen viser: Serious 3NT (alerteres): 15+ hp og seriøs sleminteresse. Svarer melder sin billigste kontrol, også med et minimum.",
+   "en": {
+    "why": "18 HCP and the shape 6-1-4-2: 3NT. The bid shows: Serious 3NT (alerted): 15+ HCP and serious slam interest. Responder shows his cheapest control, even with a minimum."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     9,
+     8,
+     7
+    ],
+    "H": [
+     8
+    ],
+    "D": [
+     12,
+     10
+    ],
+    "C": [
+     14,
+     11,
+     6,
+     4
+    ]
+   },
+   "hp": 16,
+   "sp": 20,
+   "correct": "3NT",
+   "why": "16 hp og fordelingen 6-1-2-4: 3NT. Meldingen viser: Serious 3NT (alerteres): 15+ hp og seriøs sleminteresse. Svarer melder sin billigste kontrol, også med et minimum.",
+   "en": {
+    "why": "16 HCP and the shape 6-1-2-4: 3NT. The bid shows: Serious 3NT (alerted): 15+ HCP and serious slam interest. Responder shows his cheapest control, even with a minimum."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     8,
+     4
+    ],
+    "H": [
+     13,
+     11,
+     7,
+     5
+    ],
+    "D": [
+     13,
+     11,
+     2
+    ],
+    "C": []
+   },
+   "hp": 18,
+   "sp": 23,
+   "correct": "3NT",
+   "why": "18 hp og fordelingen 6-4-3-0: 3NT. Meldingen viser: Serious 3NT (alerteres): 15+ hp og seriøs sleminteresse. Svarer melder sin billigste kontrol, også med et minimum.",
+   "en": {
+    "why": "18 HCP and the shape 6-4-3-0: 3NT. The bid shows: Serious 3NT (alerted): 15+ HCP and serious slam interest. Responder shows his cheapest control, even with a minimum."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     10,
+     5,
+     4
+    ],
+    "H": [
+     12,
+     4
+    ],
+    "D": [
+     5
+    ],
+    "C": [
+     14,
+     11,
+     8,
+     7
+    ]
+   },
+   "hp": 15,
+   "sp": 19,
+   "correct": "3NT",
+   "why": "15 hp og fordelingen 6-2-1-4: 3NT. Meldingen viser: Serious 3NT (alerteres): 15+ hp og seriøs sleminteresse. Svarer melder sin billigste kontrol, også med et minimum.",
+   "en": {
+    "why": "15 HCP and the shape 6-2-1-4: 3NT. The bid shows: Serious 3NT (alerted): 15+ HCP and serious slam interest. Responder shows his cheapest control, even with a minimum."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     7,
+     4
+    ],
+    "H": [
+     13,
+     11,
+     5
+    ],
+    "D": [],
+    "C": [
+     12,
+     11,
+     5
+    ]
+   },
+   "hp": 17,
+   "sp": 22,
+   "correct": "3NT",
+   "why": "17 hp og fordelingen 7-3-0-3: 3NT. Meldingen viser: Serious 3NT (alerteres): 15+ hp og seriøs sleminteresse. Svarer melder sin billigste kontrol, også med et minimum.",
+   "en": {
+    "why": "17 HCP and the shape 7-3-0-3: 3NT. The bid shows: Serious 3NT (alerted): 15+ HCP and serious slam interest. Responder shows his cheapest control, even with a minimum."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     10,
+     5
+    ],
+    "H": [
+     11,
+     3
+    ],
+    "D": [
+     13,
+     7,
+     6
+    ],
+    "C": [
+     14,
+     13,
+     11
+    ]
+   },
+   "hp": 18,
+   "sp": 19,
+   "correct": "3NT",
+   "why": "18 hp og fordelingen 5-2-3-3: 3NT. Meldingen viser: Serious 3NT (alerteres): 15+ hp og seriøs sleminteresse. Svarer melder sin billigste kontrol, også med et minimum.",
+   "en": {
+    "why": "18 HCP and the shape 5-2-3-3: 3NT. The bid shows: Serious 3NT (alerted): 15+ HCP and serious slam interest. Responder shows his cheapest control, even with a minimum."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     7,
+     5,
+     2
+    ],
+    "H": [
+     11
+    ],
+    "D": [
+     11
+    ],
+    "C": [
+     14,
+     11,
+     9,
+     8,
+     6,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "4♣",
+   "why": "14 hp og fordelingen 5-1-1-6: 4♣. Meldingen viser: Cuebid i klør (alerteres): minimum (12–14 hp) med en kontrol i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "14 HCP and the shape 5-1-1-6: 4♣. The bid shows: Cue bid in clubs (alerted): a minimum (12–14 HCP) with a club control and no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     12,
+     11,
+     9,
+     7,
+     4
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     14,
+     13,
+     10,
+     9,
+     6,
+     3
+    ],
+    "C": [
+     10
+    ]
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "4♣",
+   "why": "14 hp og fordelingen 5-1-6-1: 4♣. Meldingen viser: Cuebid i klør (alerteres): minimum (12–14 hp) med en kontrol i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "14 HCP and the shape 5-1-6-1: 4♣. The bid shows: Cue bid in clubs (alerted): a minimum (12–14 HCP) with a club control and no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     8,
+     7,
+     4,
+     3
+    ],
+    "H": [
+     11,
+     8,
+     3
+    ],
+    "D": [
+     14,
+     10
+    ],
+    "C": [
+     13,
+     3,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 13,
+   "correct": "4♣",
+   "why": "12 hp og fordelingen 5-3-2-3: 4♣. Meldingen viser: Cuebid i klør (alerteres): minimum (12–14 hp) med en kontrol i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 5-3-2-3: 4♣. The bid shows: Cue bid in clubs (alerted): a minimum (12–14 HCP) with a club control and no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     13,
+     10,
+     9
+    ],
+    "D": [
+     7
+    ],
+    "C": [
+     10
+    ]
+   },
+   "hp": 13,
+   "sp": 19,
+   "correct": "4♣",
+   "why": "13 hp og fordelingen 8-3-1-1: 4♣. Meldingen viser: Cuebid i klør (alerteres): minimum (12–14 hp) med en kontrol i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "13 HCP and the shape 8-3-1-1: 4♣. The bid shows: Cue bid in clubs (alerted): a minimum (12–14 HCP) with a club control and no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     8,
+     7,
+     4
+    ],
+    "H": [
+     12,
+     10,
+     4,
+     2
+    ],
+    "D": [],
+    "C": [
+     12
+    ]
+   },
+   "hp": 14,
+   "sp": 22,
+   "correct": "4♣",
+   "why": "14 hp og fordelingen 8-4-0-1: 4♣. Meldingen viser: Cuebid i klør (alerteres): minimum (12–14 hp) med en kontrol i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "14 HCP and the shape 8-4-0-1: 4♣. The bid shows: Cue bid in clubs (alerted): a minimum (12–14 HCP) with a club control and no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     10,
+     6,
+     5,
+     4,
+     2
+    ],
+    "H": [
+     11
+    ],
+    "D": [
+     14,
+     11,
+     7,
+     2
+    ],
+    "C": []
+   },
+   "hp": 13,
+   "sp": 21,
+   "correct": "4♣",
+   "why": "13 hp og fordelingen 8-1-4-0: 4♣. Meldingen viser: Cuebid i klør (alerteres): minimum (12–14 hp) med en kontrol i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "13 HCP and the shape 8-1-4-0: 4♣. The bid shows: Cue bid in clubs (alerted): a minimum (12–14 HCP) with a club control and no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     11,
+     10,
+     9,
+     4,
+     3,
+     2
+    ],
+    "H": [],
+    "D": [
+     14,
+     10,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     10,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 17,
+   "correct": "4♣",
+   "why": "12 hp og fordelingen 6-0-3-4: 4♣. Meldingen viser: Cuebid i klør (alerteres): minimum (12–14 hp) med en kontrol i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 6-0-3-4: 4♣. The bid shows: Cue bid in clubs (alerted): a minimum (12–14 HCP) with a club control and no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     9,
+     7,
+     4,
+     2
+    ],
+    "H": [
+     11
+    ],
+    "D": [
+     6
+    ],
+    "C": [
+     14,
+     8,
+     7,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "4♣",
+   "why": "14 hp og fordelingen 7-1-1-4: 4♣. Meldingen viser: Cuebid i klør (alerteres): minimum (12–14 hp) med en kontrol i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "14 HCP and the shape 7-1-1-4: 4♣. The bid shows: Cue bid in clubs (alerted): a minimum (12–14 HCP) with a club control and no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     10,
+     7,
+     6,
+     4
+    ],
+    "H": [],
+    "D": [],
+    "C": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     8,
+     7,
+     6
+    ]
+   },
+   "hp": 14,
+   "sp": 24,
+   "correct": "4♣",
+   "why": "14 hp og fordelingen 5-0-0-8: 4♣. Meldingen viser: Cuebid i klør (alerteres): minimum (12–14 hp) med en kontrol i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "14 HCP and the shape 5-0-0-8: 4♣. The bid shows: Cue bid in clubs (alerted): a minimum (12–14 HCP) with a club control and no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     10,
+     8,
+     7,
+     6,
+     3
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     13,
+     11,
+     9,
+     7,
+     6
+    ],
+    "C": [
+     14,
+     11
+    ]
+   },
+   "hp": 13,
+   "sp": 17,
+   "correct": "4♣",
+   "why": "13 hp og fordelingen 5-1-5-2: 4♣. Meldingen viser: Cuebid i klør (alerteres): minimum (12–14 hp) med en kontrol i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "13 HCP and the shape 5-1-5-2: 4♣. The bid shows: Cue bid in clubs (alerted): a minimum (12–14 HCP) with a club control and no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     6,
+     4
+    ],
+    "H": [
+     8
+    ],
+    "D": [
+     12,
+     10,
+     6,
+     3
+    ],
+    "C": [
+     4
+    ]
+   },
+   "hp": 12,
+   "sp": 18,
+   "correct": "4♣",
+   "why": "12 hp og fordelingen 7-1-4-1: 4♣. Meldingen viser: Cuebid i klør (alerteres): minimum (12–14 hp) med en kontrol i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 7-1-4-1: 4♣. The bid shows: Cue bid in clubs (alerted): a minimum (12–14 HCP) with a club control and no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     13,
+     10,
+     9,
+     8,
+     4,
+     2
+    ],
+    "H": [
+     13,
+     12,
+     11,
+     3
+    ],
+    "D": [
+     14,
+     5
+    ],
+    "C": [
+     11
+    ]
+   },
+   "hp": 14,
+   "sp": 18,
+   "correct": "4♣",
+   "why": "14 hp og fordelingen 6-4-2-1: 4♣. Meldingen viser: Cuebid i klør (alerteres): minimum (12–14 hp) med en kontrol i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "14 HCP and the shape 6-4-2-1: 4♣. The bid shows: Cue bid in clubs (alerted): a minimum (12–14 HCP) with a club control and no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     9,
+     8,
+     7,
+     5,
+     3
+    ],
+    "H": [
+     8
+    ],
+    "D": [
+     12,
+     11,
+     8,
+     2
+    ],
+    "C": [
+     12
+    ]
+   },
+   "hp": 12,
+   "sp": 18,
+   "correct": "4♣",
+   "why": "12 hp og fordelingen 7-1-4-1: 4♣. Meldingen viser: Cuebid i klør (alerteres): minimum (12–14 hp) med en kontrol i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 7-1-4-1: 4♣. The bid shows: Cue bid in clubs (alerted): a minimum (12–14 HCP) with a club control and no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     10,
+     8,
+     6,
+     4
+    ],
+    "H": [
+     13,
+     12,
+     4
+    ],
+    "D": [
+     10,
+     8
+    ],
+    "C": [
+     4
+    ]
+   },
+   "hp": 13,
+   "sp": 17,
+   "correct": "4♣",
+   "why": "13 hp og fordelingen 7-3-2-1: 4♣. Meldingen viser: Cuebid i klør (alerteres): minimum (12–14 hp) med en kontrol i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "13 HCP and the shape 7-3-2-1: 4♣. The bid shows: Cue bid in clubs (alerted): a minimum (12–14 HCP) with a club control and no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     13,
+     12,
+     10,
+     9,
+     8,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     3
+    ],
+    "D": [
+     14
+    ],
+    "C": [
+     13,
+     6,
+     5
+    ]
+   },
+   "hp": 12,
+   "sp": 18,
+   "correct": "4♣",
+   "why": "12 hp og fordelingen 8-1-1-3: 4♣. Meldingen viser: Cuebid i klør (alerteres): minimum (12–14 hp) med en kontrol i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 8-1-1-3: 4♣. The bid shows: Cue bid in clubs (alerted): a minimum (12–14 HCP) with a club control and no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     8,
+     7,
+     2
+    ],
+    "H": [
+     13,
+     11,
+     9,
+     8
+    ],
+    "D": [
+     6,
+     4
+    ],
+    "C": []
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "4♣",
+   "why": "14 hp og fordelingen 7-4-2-0: 4♣. Meldingen viser: Cuebid i klør (alerteres): minimum (12–14 hp) med en kontrol i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "14 HCP and the shape 7-4-2-0: 4♣. The bid shows: Cue bid in clubs (alerted): a minimum (12–14 HCP) with a club control and no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     9,
+     8,
+     5,
+     4,
+     2
+    ],
+    "H": [
+     12,
+     11,
+     2
+    ],
+    "D": [
+     12
+    ],
+    "C": [
+     6
+    ]
+   },
+   "hp": 12,
+   "sp": 18,
+   "correct": "4♣",
+   "why": "12 hp og fordelingen 8-3-1-1: 4♣. Meldingen viser: Cuebid i klør (alerteres): minimum (12–14 hp) med en kontrol i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 8-3-1-1: 4♣. The bid shows: Cue bid in clubs (alerted): a minimum (12–14 HCP) with a club control and no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     7
+    ],
+    "H": [
+     4
+    ],
+    "D": [
+     13,
+     5,
+     4,
+     3
+    ],
+    "C": [
+     9
+    ]
+   },
+   "hp": 13,
+   "sp": 19,
+   "correct": "4♣",
+   "why": "13 hp og fordelingen 7-1-4-1: 4♣. Meldingen viser: Cuebid i klør (alerteres): minimum (12–14 hp) med en kontrol i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "13 HCP and the shape 7-1-4-1: 4♣. The bid shows: Cue bid in clubs (alerted): a minimum (12–14 HCP) with a club control and no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     13,
+     10,
+     7,
+     4,
+     2
+    ],
+    "H": [],
+    "D": [
+     14,
+     13,
+     12,
+     11,
+     7,
+     3
+    ],
+    "C": [
+     6,
+     5
+    ]
+   },
+   "hp": 13,
+   "sp": 19,
+   "correct": "4♦",
+   "why": "13 hp og fordelingen 5-0-6-2: 4♦. Meldingen viser: Cuebid i ruder (alerteres): minimum (12–14 hp) med en kontrol i ruder og ingen i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "13 HCP and the shape 5-0-6-2: 4♦. The bid shows: Cue bid in diamonds (alerted): a minimum (12–14 HCP) with a diamond control and none in clubs, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     10,
+     9,
+     4
+    ],
+    "H": [
+     5
+    ],
+    "D": [
+     14,
+     6
+    ],
+    "C": [
+     11,
+     7,
+     5,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 18,
+   "correct": "4♦",
+   "why": "14 hp og fordelingen 6-1-2-4: 4♦. Meldingen viser: Cuebid i ruder (alerteres): minimum (12–14 hp) med en kontrol i ruder og ingen i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "14 HCP and the shape 6-1-2-4: 4♦. The bid shows: Cue bid in diamonds (alerted): a minimum (12–14 HCP) with a diamond control and none in clubs, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     10,
+     5,
+     3,
+     2
+    ],
+    "H": [],
+    "D": [
+     13,
+     11,
+     6,
+     3
+    ],
+    "C": [
+     7,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 19,
+   "correct": "4♦",
+   "why": "13 hp og fordelingen 7-0-4-2: 4♦. Meldingen viser: Cuebid i ruder (alerteres): minimum (12–14 hp) med en kontrol i ruder og ingen i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "13 HCP and the shape 7-0-4-2: 4♦. The bid shows: Cue bid in diamonds (alerted): a minimum (12–14 HCP) with a diamond control and none in clubs, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     5,
+     4,
+     2
+    ],
+    "H": [
+     13,
+     12,
+     5,
+     4
+    ],
+    "D": [],
+    "C": [
+     11,
+     9,
+     7
+    ]
+   },
+   "hp": 13,
+   "sp": 18,
+   "correct": "4♦",
+   "why": "13 hp og fordelingen 6-4-0-3: 4♦. Meldingen viser: Cuebid i ruder (alerteres): minimum (12–14 hp) med en kontrol i ruder og ingen i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "13 HCP and the shape 6-4-0-3: 4♦. The bid shows: Cue bid in diamonds (alerted): a minimum (12–14 HCP) with a diamond control and none in clubs, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     8,
+     6,
+     5,
+     4,
+     3
+    ],
+    "H": [],
+    "D": [
+     14,
+     13,
+     12,
+     11,
+     8
+    ],
+    "C": [
+     10,
+     5
+    ]
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "4♦",
+   "why": "14 hp og fordelingen 6-0-5-2: 4♦. Meldingen viser: Cuebid i ruder (alerteres): minimum (12–14 hp) med en kontrol i ruder og ingen i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "14 HCP and the shape 6-0-5-2: 4♦. The bid shows: Cue bid in diamonds (alerted): a minimum (12–14 HCP) with a diamond control and none in clubs, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     7,
+     4
+    ],
+    "H": [
+     2
+    ],
+    "D": [],
+    "C": [
+     12,
+     7,
+     6,
+     5,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 20,
+   "correct": "4♦",
+   "why": "12 hp og fordelingen 7-1-0-5: 4♦. Meldingen viser: Cuebid i ruder (alerteres): minimum (12–14 hp) med en kontrol i ruder og ingen i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 7-1-0-5: 4♦. The bid shows: Cue bid in diamonds (alerted): a minimum (12–14 HCP) with a diamond control and none in clubs, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     7,
+     5,
+     4,
+     3
+    ],
+    "H": [
+     14,
+     12,
+     10
+    ],
+    "D": [
+     11
+    ],
+    "C": [
+     10,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 18,
+   "correct": "4♦",
+   "why": "14 hp og fordelingen 7-3-1-2: 4♦. Meldingen viser: Cuebid i ruder (alerteres): minimum (12–14 hp) med en kontrol i ruder og ingen i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "14 HCP and the shape 7-3-1-2: 4♦. The bid shows: Cue bid in diamonds (alerted): a minimum (12–14 HCP) with a diamond control and none in clubs, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     13,
+     12,
+     7,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     13,
+     12,
+     10,
+     7,
+     5
+    ],
+    "D": [],
+    "C": [
+     12,
+     7
+    ]
+   },
+   "hp": 12,
+   "sp": 18,
+   "correct": "4♦",
+   "why": "12 hp og fordelingen 6-5-0-2: 4♦. Meldingen viser: Cuebid i ruder (alerteres): minimum (12–14 hp) med en kontrol i ruder og ingen i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 6-5-0-2: 4♦. The bid shows: Cue bid in diamonds (alerted): a minimum (12–14 HCP) with a diamond control and none in clubs, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     13,
+     12,
+     10,
+     7,
+     2
+    ],
+    "H": [],
+    "D": [
+     14,
+     11,
+     10,
+     5,
+     4
+    ],
+    "C": [
+     12,
+     11,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 18,
+   "correct": "4♦",
+   "why": "13 hp og fordelingen 5-0-5-3: 4♦. Meldingen viser: Cuebid i ruder (alerteres): minimum (12–14 hp) med en kontrol i ruder og ingen i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "13 HCP and the shape 5-0-5-3: 4♦. The bid shows: Cue bid in diamonds (alerted): a minimum (12–14 HCP) with a diamond control and none in clubs, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     13,
+     11,
+     10,
+     4,
+     2
+    ],
+    "H": [],
+    "D": [
+     14,
+     11
+    ],
+    "C": [
+     12,
+     11,
+     6,
+     5,
+     3,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 18,
+   "correct": "4♦",
+   "why": "12 hp og fordelingen 5-0-2-6: 4♦. Meldingen viser: Cuebid i ruder (alerteres): minimum (12–14 hp) med en kontrol i ruder og ingen i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 5-0-2-6: 4♦. The bid shows: Cue bid in diamonds (alerted): a minimum (12–14 HCP) with a diamond control and none in clubs, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     6,
+     5,
+     4,
+     3
+    ],
+    "H": [],
+    "D": [
+     13,
+     11,
+     10,
+     8
+    ],
+    "C": [
+     4,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 19,
+   "correct": "4♦",
+   "why": "13 hp og fordelingen 7-0-4-2: 4♦. Meldingen viser: Cuebid i ruder (alerteres): minimum (12–14 hp) med en kontrol i ruder og ingen i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "13 HCP and the shape 7-0-4-2: 4♦. The bid shows: Cue bid in diamonds (alerted): a minimum (12–14 HCP) with a diamond control and none in clubs, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10,
+     8,
+     5,
+     2
+    ],
+    "H": [
+     11
+    ],
+    "D": [
+     12
+    ],
+    "C": [
+     12,
+     11,
+     9,
+     6,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 18,
+   "correct": "4♦",
+   "why": "12 hp og fordelingen 6-1-1-5: 4♦. Meldingen viser: Cuebid i ruder (alerteres): minimum (12–14 hp) med en kontrol i ruder og ingen i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 6-1-1-5: 4♦. The bid shows: Cue bid in diamonds (alerted): a minimum (12–14 HCP) with a diamond control and none in clubs, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     13,
+     12,
+     10,
+     9,
+     8,
+     4,
+     3
+    ],
+    "H": [],
+    "D": [
+     14,
+     11
+    ],
+    "C": [
+     12,
+     4,
+     3,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 18,
+   "correct": "4♦",
+   "why": "12 hp og fordelingen 7-0-2-4: 4♦. Meldingen viser: Cuebid i ruder (alerteres): minimum (12–14 hp) med en kontrol i ruder og ingen i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 7-0-2-4: 4♦. The bid shows: Cue bid in diamonds (alerted): a minimum (12–14 HCP) with a diamond control and none in clubs, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     10,
+     5,
+     3,
+     2
+    ],
+    "H": [
+     13,
+     11,
+     7,
+     2
+    ],
+    "D": [],
+    "C": [
+     5,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 18,
+   "correct": "4♦",
+   "why": "12 hp og fordelingen 7-4-0-2: 4♦. Meldingen viser: Cuebid i ruder (alerteres): minimum (12–14 hp) med en kontrol i ruder og ingen i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 7-4-0-2: 4♦. The bid shows: Cue bid in diamonds (alerted): a minimum (12–14 HCP) with a diamond control and none in clubs, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     10,
+     7,
+     6,
+     4,
+     3
+    ],
+    "H": [
+     13,
+     11
+    ],
+    "D": [],
+    "C": [
+     8,
+     7,
+     3
+    ]
+   },
+   "hp": 13,
+   "sp": 19,
+   "correct": "4♦",
+   "why": "13 hp og fordelingen 8-2-0-3: 4♦. Meldingen viser: Cuebid i ruder (alerteres): minimum (12–14 hp) med en kontrol i ruder og ingen i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "13 HCP and the shape 8-2-0-3: 4♦. The bid shows: Cue bid in diamonds (alerted): a minimum (12–14 HCP) with a diamond control and none in clubs, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10,
+     8,
+     6,
+     4
+    ],
+    "H": [
+     13,
+     12,
+     6,
+     5
+    ],
+    "D": [
+     12
+    ],
+    "C": [
+     7,
+     5
+    ]
+   },
+   "hp": 13,
+   "sp": 17,
+   "correct": "4♦",
+   "why": "13 hp og fordelingen 6-4-1-2: 4♦. Meldingen viser: Cuebid i ruder (alerteres): minimum (12–14 hp) med en kontrol i ruder og ingen i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "13 HCP and the shape 6-4-1-2: 4♦. The bid shows: Cue bid in diamonds (alerted): a minimum (12–14 HCP) with a diamond control and none in clubs, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     8,
+     7,
+     3
+    ],
+    "H": [],
+    "D": [
+     13,
+     7,
+     3
+    ],
+    "C": [
+     11,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "4♦",
+   "why": "14 hp og fordelingen 8-0-3-2: 4♦. Meldingen viser: Cuebid i ruder (alerteres): minimum (12–14 hp) med en kontrol i ruder og ingen i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "14 HCP and the shape 8-0-3-2: 4♦. The bid shows: Cue bid in diamonds (alerted): a minimum (12–14 HCP) with a diamond control and none in clubs, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     12,
+     10,
+     9,
+     5,
+     4
+    ],
+    "H": [
+     14,
+     3
+    ],
+    "D": [
+     14,
+     9
+    ],
+    "C": [
+     12,
+     7,
+     6,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 14,
+   "correct": "4♦",
+   "why": "12 hp og fordelingen 5-2-2-4: 4♦. Meldingen viser: Cuebid i ruder (alerteres): minimum (12–14 hp) med en kontrol i ruder og ingen i klør, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 5-2-2-4: 4♦. The bid shows: Cue bid in diamonds (alerted): a minimum (12–14 HCP) with a diamond control and none in clubs, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     5,
+     3
+    ],
+    "H": [],
+    "D": [
+     12,
+     11,
+     9,
+     7,
+     5
+    ],
+    "C": [
+     11,
+     10,
+     6
+    ]
+   },
+   "hp": 12,
+   "sp": 17,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 5-0-5-3: 4♥. Meldingen viser: Cuebid i hjerter (alerteres): minimum (12–14 hp) med en kontrol i hjerter og ingen i klør og ruder, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 5-0-5-3: 4♥. The bid shows: Cue bid in hearts (alerted): a minimum (12–14 HCP) with a heart control and none in clubs and diamonds, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     7,
+     6,
+     4,
+     3
+    ],
+    "H": [
+     11
+    ],
+    "D": [
+     9,
+     6,
+     5
+    ],
+    "C": [
+     12,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 16,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 7-1-3-2: 4♥. Meldingen viser: Cuebid i hjerter (alerteres): minimum (12–14 hp) med en kontrol i hjerter og ingen i klør og ruder, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 7-1-3-2: 4♥. The bid shows: Cue bid in hearts (alerted): a minimum (12–14 HCP) with a heart control and none in clubs and diamonds, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     9,
+     7,
+     3,
+     2
+    ],
+    "H": [],
+    "D": [
+     12,
+     11,
+     10,
+     7
+    ],
+    "C": [
+     12,
+     8
+    ]
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "4♥",
+   "why": "14 hp og fordelingen 7-0-4-2: 4♥. Meldingen viser: Cuebid i hjerter (alerteres): minimum (12–14 hp) med en kontrol i hjerter og ingen i klør og ruder, uden seriøs sleminteresse.",
+   "en": {
+    "why": "14 HCP and the shape 7-0-4-2: 4♥. The bid shows: Cue bid in hearts (alerted): a minimum (12–14 HCP) with a heart control and none in clubs and diamonds, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     8,
+     7,
+     5,
+     2
+    ],
+    "H": [
+     13,
+     5
+    ],
+    "D": [
+     12,
+     4
+    ],
+    "C": [
+     12,
+     9
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "4♥",
+   "why": "14 hp og fordelingen 7-2-2-2: 4♥. Meldingen viser: Cuebid i hjerter (alerteres): minimum (12–14 hp) med en kontrol i hjerter og ingen i klør og ruder, uden seriøs sleminteresse.",
+   "en": {
+    "why": "14 HCP and the shape 7-2-2-2: 4♥. The bid shows: Cue bid in hearts (alerted): a minimum (12–14 HCP) with a heart control and none in clubs and diamonds, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     5
+    ],
+    "H": [
+     6
+    ],
+    "D": [
+     12,
+     10,
+     9,
+     2
+    ],
+    "C": [
+     7,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 16,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 6-1-4-2: 4♥. Meldingen viser: Cuebid i hjerter (alerteres): minimum (12–14 hp) med en kontrol i hjerter og ingen i klør og ruder, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 6-1-4-2: 4♥. The bid shows: Cue bid in hearts (alerted): a minimum (12–14 HCP) with a heart control and none in clubs and diamonds, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     8,
+     5,
+     4
+    ],
+    "H": [
+     13,
+     11
+    ],
+    "D": [
+     11,
+     10
+    ],
+    "C": [
+     11,
+     7,
+     6
+    ]
+   },
+   "hp": 12,
+   "sp": 14,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 6-2-2-3: 4♥. Meldingen viser: Cuebid i hjerter (alerteres): minimum (12–14 hp) med en kontrol i hjerter og ingen i klør og ruder, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 6-2-2-3: 4♥. The bid shows: Cue bid in hearts (alerted): a minimum (12–14 HCP) with a heart control and none in clubs and diamonds, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     10,
+     9,
+     7,
+     6,
+     4
+    ],
+    "H": [],
+    "D": [
+     6,
+     4
+    ],
+    "C": [
+     12,
+     11,
+     4
+    ]
+   },
+   "hp": 12,
+   "sp": 18,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 8-0-2-3: 4♥. Meldingen viser: Cuebid i hjerter (alerteres): minimum (12–14 hp) med en kontrol i hjerter og ingen i klør og ruder, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 8-0-2-3: 4♥. The bid shows: Cue bid in hearts (alerted): a minimum (12–14 HCP) with a heart control and none in clubs and diamonds, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     7,
+     6,
+     5
+    ],
+    "H": [
+     14,
+     3
+    ],
+    "D": [
+     9,
+     8
+    ],
+    "C": [
+     12,
+     10,
+     8
+    ]
+   },
+   "hp": 14,
+   "sp": 16,
+   "correct": "4♥",
+   "why": "14 hp og fordelingen 6-2-2-3: 4♥. Meldingen viser: Cuebid i hjerter (alerteres): minimum (12–14 hp) med en kontrol i hjerter og ingen i klør og ruder, uden seriøs sleminteresse.",
+   "en": {
+    "why": "14 HCP and the shape 6-2-2-3: 4♥. The bid shows: Cue bid in hearts (alerted): a minimum (12–14 HCP) with a heart control and none in clubs and diamonds, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     7,
+     6,
+     4,
+     3
+    ],
+    "H": [
+     11
+    ],
+    "D": [
+     12,
+     8
+    ],
+    "C": [
+     12,
+     11,
+     9
+    ]
+   },
+   "hp": 12,
+   "sp": 16,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 7-1-2-3: 4♥. Meldingen viser: Cuebid i hjerter (alerteres): minimum (12–14 hp) med en kontrol i hjerter og ingen i klør og ruder, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 7-1-2-3: 4♥. The bid shows: Cue bid in hearts (alerted): a minimum (12–14 HCP) with a heart control and none in clubs and diamonds, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     6,
+     4,
+     3
+    ],
+    "H": [
+     12
+    ],
+    "D": [
+     8,
+     5
+    ],
+    "C": [
+     8,
+     5
+    ]
+   },
+   "hp": 12,
+   "sp": 17,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 8-1-2-2: 4♥. Meldingen viser: Cuebid i hjerter (alerteres): minimum (12–14 hp) med en kontrol i hjerter og ingen i klør og ruder, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 8-1-2-2: 4♥. The bid shows: Cue bid in hearts (alerted): a minimum (12–14 HCP) with a heart control and none in clubs and diamonds, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     10,
+     8,
+     7,
+     6,
+     2
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     10,
+     8
+    ],
+    "C": [
+     11,
+     10,
+     6
+    ]
+   },
+   "hp": 12,
+   "sp": 16,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 7-1-2-3: 4♥. Meldingen viser: Cuebid i hjerter (alerteres): minimum (12–14 hp) med en kontrol i hjerter og ingen i klør og ruder, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 7-1-2-3: 4♥. The bid shows: Cue bid in hearts (alerted): a minimum (12–14 HCP) with a heart control and none in clubs and diamonds, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10,
+     8,
+     6
+    ],
+    "H": [],
+    "D": [
+     12,
+     11,
+     9,
+     7,
+     2
+    ],
+    "C": [
+     12,
+     11,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 17,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 5-0-5-3: 4♥. Meldingen viser: Cuebid i hjerter (alerteres): minimum (12–14 hp) med en kontrol i hjerter og ingen i klør og ruder, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 5-0-5-3: 4♥. The bid shows: Cue bid in hearts (alerted): a minimum (12–14 HCP) with a heart control and none in clubs and diamonds, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     7,
+     5
+    ],
+    "H": [
+     13,
+     3
+    ],
+    "D": [
+     7,
+     5,
+     4,
+     3
+    ],
+    "C": [
+     9,
+     7
+    ]
+   },
+   "hp": 12,
+   "sp": 14,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 5-2-4-2: 4♥. Meldingen viser: Cuebid i hjerter (alerteres): minimum (12–14 hp) med en kontrol i hjerter og ingen i klør og ruder, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 5-2-4-2: 4♥. The bid shows: Cue bid in hearts (alerted): a minimum (12–14 HCP) with a heart control and none in clubs and diamonds, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     3
+    ],
+    "H": [],
+    "D": [
+     12,
+     11,
+     10,
+     6,
+     5,
+     2
+    ],
+    "C": [
+     11,
+     8
+    ]
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "4♥",
+   "why": "14 hp og fordelingen 5-0-6-2: 4♥. Meldingen viser: Cuebid i hjerter (alerteres): minimum (12–14 hp) med en kontrol i hjerter og ingen i klør og ruder, uden seriøs sleminteresse.",
+   "en": {
+    "why": "14 HCP and the shape 5-0-6-2: 4♥. The bid shows: Cue bid in hearts (alerted): a minimum (12–14 HCP) with a heart control and none in clubs and diamonds, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     11,
+     10,
+     5,
+     2
+    ],
+    "H": [
+     13
+    ],
+    "D": [
+     12,
+     11,
+     10,
+     6
+    ],
+    "C": [
+     11,
+     10,
+     9
+    ]
+   },
+   "hp": 12,
+   "sp": 15,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 5-1-4-3: 4♥. Meldingen viser: Cuebid i hjerter (alerteres): minimum (12–14 hp) med en kontrol i hjerter og ingen i klør og ruder, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 5-1-4-3: 4♥. The bid shows: Cue bid in hearts (alerted): a minimum (12–14 HCP) with a heart control and none in clubs and diamonds, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     8,
+     4
+    ],
+    "H": [
+     9
+    ],
+    "D": [
+     11,
+     3
+    ],
+    "C": [
+     11,
+     7,
+     4
+    ]
+   },
+   "hp": 12,
+   "sp": 16,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 7-1-2-3: 4♥. Meldingen viser: Cuebid i hjerter (alerteres): minimum (12–14 hp) med en kontrol i hjerter og ingen i klør og ruder, uden seriøs sleminteresse.",
+   "en": {
+    "why": "12 HCP and the shape 7-1-2-3: 4♥. The bid shows: Cue bid in hearts (alerted): a minimum (12–14 HCP) with a heart control and none in clubs and diamonds, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     4,
+     3,
+     2
+    ],
+    "H": [],
+    "D": [
+     12,
+     11
+    ],
+    "C": [
+     11,
+     8,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "4♥",
+   "why": "14 hp og fordelingen 8-0-2-3: 4♥. Meldingen viser: Cuebid i hjerter (alerteres): minimum (12–14 hp) med en kontrol i hjerter og ingen i klør og ruder, uden seriøs sleminteresse.",
+   "en": {
+    "why": "14 HCP and the shape 8-0-2-3: 4♥. The bid shows: Cue bid in hearts (alerted): a minimum (12–14 HCP) with a heart control and none in clubs and diamonds, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     10,
+     8
+    ],
+    "H": [
+     13,
+     6,
+     4
+    ],
+    "D": [
+     10,
+     9,
+     2
+    ],
+    "C": [
+     12,
+     8
+    ]
+   },
+   "hp": 13,
+   "sp": 14,
+   "correct": "4♥",
+   "why": "13 hp og fordelingen 5-3-3-2: 4♥. Meldingen viser: Cuebid i hjerter (alerteres): minimum (12–14 hp) med en kontrol i hjerter og ingen i klør og ruder, uden seriøs sleminteresse.",
+   "en": {
+    "why": "13 HCP and the shape 5-3-3-2: 4♥. The bid shows: Cue bid in hearts (alerted): a minimum (12–14 HCP) with a heart control and none in clubs and diamonds, no serious slam interest."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     13,
+     12,
+     9,
+     7,
+     5
+    ],
+    "H": [
+     12,
+     11
+    ],
+    "D": [
+     12,
+     10,
+     9
+    ],
+    "C": [
+     12,
+     11,
+     8
+    ]
+   },
+   "hp": 13,
+   "sp": 14,
+   "correct": "4♠",
+   "why": "13 hp og fordelingen 5-2-3-3: 4♠. Meldingen viser: Rent minimum (12–14 hp) uden kontrol i klør, ruder og hjerter: ingen sleminteresse, spil udgang.",
+   "en": {
+    "why": "13 HCP and the shape 5-2-3-3: 4♠. The bid shows: A pure minimum (12–14 HCP) with no control in clubs, diamonds or hearts: no slam interest, play game."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     5,
+     2
+    ],
+    "H": [
+     10,
+     8
+    ],
+    "D": [
+     12,
+     3
+    ],
+    "C": [
+     12,
+     5
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "4♠",
+   "why": "14 hp og fordelingen 7-2-2-2: 4♠. Meldingen viser: Rent minimum (12–14 hp) uden kontrol i klør, ruder og hjerter: ingen sleminteresse, spil udgang.",
+   "en": {
+    "why": "14 HCP and the shape 7-2-2-2: 4♠. The bid shows: A pure minimum (12–14 HCP) with no control in clubs, diamonds or hearts: no slam interest, play game."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     8,
+     7,
+     6,
+     5,
+     3
+    ],
+    "H": [
+     11,
+     10
+    ],
+    "D": [
+     11,
+     5
+    ],
+    "C": [
+     12,
+     11
+    ]
+   },
+   "hp": 12,
+   "sp": 15,
+   "correct": "4♠",
+   "why": "12 hp og fordelingen 7-2-2-2: 4♠. Meldingen viser: Rent minimum (12–14 hp) uden kontrol i klør, ruder og hjerter: ingen sleminteresse, spil udgang.",
+   "en": {
+    "why": "12 HCP and the shape 7-2-2-2: 4♠. The bid shows: A pure minimum (12–14 HCP) with no control in clubs, diamonds or hearts: no slam interest, play game."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     13,
+     12,
+     10,
+     3,
+     2
+    ],
+    "H": [
+     12,
+     11,
+     10
+    ],
+    "D": [
+     11,
+     3
+    ],
+    "C": [
+     12,
+     11,
+     10
+    ]
+   },
+   "hp": 12,
+   "sp": 13,
+   "correct": "4♠",
+   "why": "12 hp og fordelingen 5-3-2-3: 4♠. Meldingen viser: Rent minimum (12–14 hp) uden kontrol i klør, ruder og hjerter: ingen sleminteresse, spil udgang.",
+   "en": {
+    "why": "12 HCP and the shape 5-3-2-3: 4♠. The bid shows: A pure minimum (12–14 HCP) with no control in clubs, diamonds or hearts: no slam interest, play game."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     10,
+     9,
+     3
+    ],
+    "H": [
+     12,
+     11,
+     5
+    ],
+    "D": [
+     11,
+     2
+    ],
+    "C": [
+     12,
+     4
+    ]
+   },
+   "hp": 13,
+   "sp": 15,
+   "correct": "4♠",
+   "why": "13 hp og fordelingen 6-3-2-2: 4♠. Meldingen viser: Rent minimum (12–14 hp) uden kontrol i klør, ruder og hjerter: ingen sleminteresse, spil udgang.",
+   "en": {
+    "why": "13 HCP and the shape 6-3-2-2: 4♠. The bid shows: A pure minimum (12–14 HCP) with no control in clubs, diamonds or hearts: no slam interest, play game."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     2
+    ],
+    "H": [
+     12,
+     8
+    ],
+    "D": [
+     11,
+     8
+    ],
+    "C": [
+     10,
+     7,
+     5
+    ]
+   },
+   "hp": 13,
+   "sp": 15,
+   "correct": "4♠",
+   "why": "13 hp og fordelingen 6-2-2-3: 4♠. Meldingen viser: Rent minimum (12–14 hp) uden kontrol i klør, ruder og hjerter: ingen sleminteresse, spil udgang.",
+   "en": {
+    "why": "13 HCP and the shape 6-2-2-3: 4♠. The bid shows: A pure minimum (12–14 HCP) with no control in clubs, diamonds or hearts: no slam interest, play game."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     9,
+     2
+    ],
+    "H": [
+     12,
+     6
+    ],
+    "D": [
+     12,
+     8,
+     7
+    ],
+    "C": [
+     10,
+     8,
+     6
+    ]
+   },
+   "hp": 13,
+   "sp": 14,
+   "correct": "4♠",
+   "why": "13 hp og fordelingen 5-2-3-3: 4♠. Meldingen viser: Rent minimum (12–14 hp) uden kontrol i klør, ruder og hjerter: ingen sleminteresse, spil udgang.",
+   "en": {
+    "why": "13 HCP and the shape 5-2-3-3: 4♠. The bid shows: A pure minimum (12–14 HCP) with no control in clubs, diamonds or hearts: no slam interest, play game."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     9,
+     8,
+     3,
+     2
+    ],
+    "H": [
+     12,
+     11
+    ],
+    "D": [
+     11,
+     10
+    ],
+    "C": [
+     12,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "4♠",
+   "why": "14 hp og fordelingen 7-2-2-2: 4♠. Meldingen viser: Rent minimum (12–14 hp) uden kontrol i klør, ruder og hjerter: ingen sleminteresse, spil udgang.",
+   "en": {
+    "why": "14 HCP and the shape 7-2-2-2: 4♠. The bid shows: A pure minimum (12–14 HCP) with no control in clubs, diamonds or hearts: no slam interest, play game."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     7,
+     6,
+     3
+    ],
+    "H": [
+     9,
+     4
+    ],
+    "D": [
+     11,
+     5
+    ],
+    "C": [
+     12,
+     11
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "4♠",
+   "why": "14 hp og fordelingen 7-2-2-2: 4♠. Meldingen viser: Rent minimum (12–14 hp) uden kontrol i klør, ruder og hjerter: ingen sleminteresse, spil udgang.",
+   "en": {
+    "why": "14 HCP and the shape 7-2-2-2: 4♠. The bid shows: A pure minimum (12–14 HCP) with no control in clubs, diamonds or hearts: no slam interest, play game."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     10,
+     4,
+     2
+    ],
+    "H": [
+     12,
+     11,
+     5
+    ],
+    "D": [
+     6,
+     5
+    ],
+    "C": [
+     12,
+     9
+    ]
+   },
+   "hp": 13,
+   "sp": 15,
+   "correct": "4♠",
+   "why": "13 hp og fordelingen 6-3-2-2: 4♠. Meldingen viser: Rent minimum (12–14 hp) uden kontrol i klør, ruder og hjerter: ingen sleminteresse, spil udgang.",
+   "en": {
+    "why": "13 HCP and the shape 6-3-2-2: 4♠. The bid shows: A pure minimum (12–14 HCP) with no control in clubs, diamonds or hearts: no slam interest, play game."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     11,
+     10,
+     6,
+     4
+    ],
+    "H": [
+     12,
+     4
+    ],
+    "D": [
+     12,
+     11,
+     4
+    ],
+    "C": [
+     12,
+     10,
+     7
+    ]
+   },
+   "hp": 12,
+   "sp": 13,
+   "correct": "4♠",
+   "why": "12 hp og fordelingen 5-2-3-3: 4♠. Meldingen viser: Rent minimum (12–14 hp) uden kontrol i klør, ruder og hjerter: ingen sleminteresse, spil udgang.",
+   "en": {
+    "why": "12 HCP and the shape 5-2-3-3: 4♠. The bid shows: A pure minimum (12–14 HCP) with no control in clubs, diamonds or hearts: no slam interest, play game."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     12,
+     11,
+     5
+    ],
+    "D": [
+     8,
+     5
+    ],
+    "C": [
+     12,
+     3
+    ]
+   },
+   "hp": 14,
+   "sp": 16,
+   "correct": "4♠",
+   "why": "14 hp og fordelingen 6-3-2-2: 4♠. Meldingen viser: Rent minimum (12–14 hp) uden kontrol i klør, ruder og hjerter: ingen sleminteresse, spil udgang.",
+   "en": {
+    "why": "14 HCP and the shape 6-3-2-2: 4♠. The bid shows: A pure minimum (12–14 HCP) with no control in clubs, diamonds or hearts: no slam interest, play game."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     4,
+     2
+    ],
+    "H": [
+     11,
+     9
+    ],
+    "D": [
+     11,
+     10
+    ],
+    "C": [
+     12,
+     8,
+     7,
+     5
+    ]
+   },
+   "hp": 13,
+   "sp": 15,
+   "correct": "4♠",
+   "why": "13 hp og fordelingen 5-2-2-4: 4♠. Meldingen viser: Rent minimum (12–14 hp) uden kontrol i klør, ruder og hjerter: ingen sleminteresse, spil udgang.",
+   "en": {
+    "why": "13 HCP and the shape 5-2-2-4: 4♠. The bid shows: A pure minimum (12–14 HCP) with no control in clubs, diamonds or hearts: no slam interest, play game."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     6,
+     5
+    ],
+    "H": [
+     5,
+     3
+    ],
+    "D": [
+     12,
+     11,
+     5
+    ],
+    "C": [
+     12,
+     8,
+     4
+    ]
+   },
+   "hp": 13,
+   "sp": 14,
+   "correct": "4♠",
+   "why": "13 hp og fordelingen 5-2-3-3: 4♠. Meldingen viser: Rent minimum (12–14 hp) uden kontrol i klør, ruder og hjerter: ingen sleminteresse, spil udgang.",
+   "en": {
+    "why": "13 HCP and the shape 5-2-3-3: 4♠. The bid shows: A pure minimum (12–14 HCP) with no control in clubs, diamonds or hearts: no slam interest, play game."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     8,
+     3
+    ],
+    "H": [
+     11,
+     6
+    ],
+    "D": [
+     12,
+     7,
+     5,
+     3
+    ],
+    "C": [
+     10,
+     5
+    ]
+   },
+   "hp": 12,
+   "sp": 14,
+   "correct": "4♠",
+   "why": "12 hp og fordelingen 5-2-4-2: 4♠. Meldingen viser: Rent minimum (12–14 hp) uden kontrol i klør, ruder og hjerter: ingen sleminteresse, spil udgang.",
+   "en": {
+    "why": "12 HCP and the shape 5-2-4-2: 4♠. The bid shows: A pure minimum (12–14 HCP) with no control in clubs, diamonds or hearts: no slam interest, play game."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     8
+    ],
+    "H": [
+     11,
+     6
+    ],
+    "D": [
+     12,
+     5
+    ],
+    "C": [
+     10,
+     7
+    ]
+   },
+   "hp": 13,
+   "sp": 16,
+   "correct": "4♠",
+   "why": "13 hp og fordelingen 7-2-2-2: 4♠. Meldingen viser: Rent minimum (12–14 hp) uden kontrol i klør, ruder og hjerter: ingen sleminteresse, spil udgang.",
+   "en": {
+    "why": "13 HCP and the shape 7-2-2-2: 4♠. The bid shows: A pure minimum (12–14 HCP) with no control in clubs, diamonds or hearts: no slam interest, play game."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     7,
+     6,
+     5,
+     2
+    ],
+    "H": [
+     12,
+     2
+    ],
+    "D": [
+     12,
+     11
+    ],
+    "C": [
+     10,
+     9
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "4♠",
+   "why": "14 hp og fordelingen 7-2-2-2: 4♠. Meldingen viser: Rent minimum (12–14 hp) uden kontrol i klør, ruder og hjerter: ingen sleminteresse, spil udgang.",
+   "en": {
+    "why": "14 HCP and the shape 7-2-2-2: 4♠. The bid shows: A pure minimum (12–14 HCP) with no control in clubs, diamonds or hearts: no slam interest, play game."
+   }
+  },
+  {
+   "situation": "aabner_efter_3sp",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     10,
+     8,
+     7
+    ],
+    "H": [
+     12,
+     7
+    ],
+    "D": [
+     11,
+     4
+    ],
+    "C": [
+     12,
+     5,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 16,
+   "correct": "4♠",
+   "why": "14 hp og fordelingen 6-2-2-3: 4♠. Meldingen viser: Rent minimum (12–14 hp) uden kontrol i klør, ruder og hjerter: ingen sleminteresse, spil udgang.",
+   "en": {
+    "why": "14 HCP and the shape 6-2-2-3: 4♠. The bid shows: A pure minimum (12–14 HCP) with no control in clubs, diamonds or hearts: no slam interest, play game."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     9,
+     6,
+     3,
+     2
+    ],
+    "H": [],
+    "D": [],
+    "C": [
+     14,
+     13,
+     12,
+     7,
+     6,
+     5
+    ]
+   },
+   "hp": 16,
+   "sp": 26,
+   "correct": "4♣",
+   "why": "16 hp og fordelingen 7-0-0-6: 4♣. Meldingen viser: Cuebid i klør: en kontrol i klør (es, konge, singleton eller renonce). Også med et minimum, fordi åbners 3NT er seriøs.",
+   "en": {
+    "why": "16 HCP and the shape 7-0-0-6: 4♣. The bid shows: Cue bid in clubs: a club control (ace, king, singleton or void). Even with a minimum, because opener's 3NT is serious."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     12,
+     9,
+     7,
+     4
+    ],
+    "H": [
+     12
+    ],
+    "D": [
+     8
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     9,
+     3,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "4♣",
+   "why": "14 hp og fordelingen 5-1-1-6: 4♣. Meldingen viser: Cuebid i klør: en kontrol i klør (es, konge, singleton eller renonce). Også med et minimum, fordi åbners 3NT er seriøs.",
+   "en": {
+    "why": "14 HCP and the shape 5-1-1-6: 4♣. The bid shows: Cue bid in clubs: a club control (ace, king, singleton or void). Even with a minimum, because opener's 3NT is serious."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     9,
+     7,
+     4
+    ],
+    "H": [],
+    "D": [],
+    "C": [
+     14,
+     11,
+     9,
+     6,
+     5
+    ]
+   },
+   "hp": 15,
+   "sp": 25,
+   "correct": "4♣",
+   "why": "15 hp og fordelingen 8-0-0-5: 4♣. Meldingen viser: Cuebid i klør: en kontrol i klør (es, konge, singleton eller renonce). Også med et minimum, fordi åbners 3NT er seriøs.",
+   "en": {
+    "why": "15 HCP and the shape 8-0-0-5: 4♣. The bid shows: Cue bid in clubs: a club control (ace, king, singleton or void). Even with a minimum, because opener's 3NT is serious."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     5
+    ],
+    "H": [
+     9,
+     6,
+     3,
+     2
+    ],
+    "D": [
+     9,
+     3
+    ],
+    "C": [
+     14,
+     12,
+     10,
+     9
+    ]
+   },
+   "hp": 13,
+   "sp": 14,
+   "correct": "4♣",
+   "why": "13 hp og fordelingen 3-4-2-4: 4♣. Meldingen viser: Cuebid i klør: en kontrol i klør (es, konge, singleton eller renonce). Også med et minimum, fordi åbners 3NT er seriøs.",
+   "en": {
+    "why": "13 HCP and the shape 3-4-2-4: 4♣. The bid shows: Cue bid in clubs: a club control (ace, king, singleton or void). Even with a minimum, because opener's 3NT is serious."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     13,
+     9,
+     8,
+     7,
+     6,
+     3,
+     2
+    ],
+    "H": [],
+    "D": [
+     13,
+     5
+    ],
+    "C": [
+     14,
+     13,
+     8,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 19,
+   "correct": "4♣",
+   "why": "13 hp og fordelingen 7-0-2-4: 4♣. Meldingen viser: Cuebid i klør: en kontrol i klør (es, konge, singleton eller renonce). Også med et minimum, fordi åbners 3NT er seriøs.",
+   "en": {
+    "why": "13 HCP and the shape 7-0-2-4: 4♣. The bid shows: Cue bid in clubs: a club control (ace, king, singleton or void). Even with a minimum, because opener's 3NT is serious."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     10,
+     2
+    ],
+    "H": [
+     14,
+     12,
+     8,
+     7,
+     4
+    ],
+    "D": [
+     2
+    ],
+    "C": [
+     13,
+     11,
+     8,
+     3
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "4♣",
+   "why": "14 hp og fordelingen 3-5-1-4: 4♣. Meldingen viser: Cuebid i klør: en kontrol i klør (es, konge, singleton eller renonce). Også med et minimum, fordi åbners 3NT er seriøs.",
+   "en": {
+    "why": "14 HCP and the shape 3-5-1-4: 4♣. The bid shows: Cue bid in clubs: a club control (ace, king, singleton or void). Even with a minimum, because opener's 3NT is serious."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     12,
+     7,
+     4
+    ],
+    "H": [
+     13,
+     12,
+     6
+    ],
+    "D": [
+     10
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     4,
+     3,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 16,
+   "correct": "4♣",
+   "why": "13 hp og fordelingen 3-3-1-6: 4♣. Meldingen viser: Cuebid i klør: en kontrol i klør (es, konge, singleton eller renonce). Også med et minimum, fordi åbners 3NT er seriøs.",
+   "en": {
+    "why": "13 HCP and the shape 3-3-1-6: 4♣. The bid shows: Cue bid in clubs: a club control (ace, king, singleton or void). Even with a minimum, because opener's 3NT is serious."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     12,
+     11,
+     3
+    ],
+    "H": [
+     12,
+     11,
+     9,
+     5,
+     3
+    ],
+    "D": [
+     4
+    ],
+    "C": [
+     14,
+     13,
+     12,
+     3
+    ]
+   },
+   "hp": 15,
+   "sp": 18,
+   "correct": "4♣",
+   "why": "15 hp og fordelingen 3-5-1-4: 4♣. Meldingen viser: Cuebid i klør: en kontrol i klør (es, konge, singleton eller renonce). Også med et minimum, fordi åbners 3NT er seriøs.",
+   "en": {
+    "why": "15 HCP and the shape 3-5-1-4: 4♣. The bid shows: Cue bid in clubs: a club control (ace, king, singleton or void). Even with a minimum, because opener's 3NT is serious."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     13,
+     12,
+     10,
+     9,
+     7,
+     6,
+     5,
+     4
+    ],
+    "H": [],
+    "D": [],
+    "C": [
+     14,
+     13,
+     9,
+     7,
+     6
+    ]
+   },
+   "hp": 12,
+   "sp": 22,
+   "correct": "4♣",
+   "why": "12 hp og fordelingen 8-0-0-5: 4♣. Meldingen viser: Cuebid i klør: en kontrol i klør (es, konge, singleton eller renonce). Også med et minimum, fordi åbners 3NT er seriøs.",
+   "en": {
+    "why": "12 HCP and the shape 8-0-0-5: 4♣. The bid shows: Cue bid in clubs: a club control (ace, king, singleton or void). Even with a minimum, because opener's 3NT is serious."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     4
+    ],
+    "H": [
+     11,
+     10
+    ],
+    "D": [
+     7
+    ],
+    "C": [
+     14,
+     13,
+     12,
+     6,
+     4,
+     3
+    ]
+   },
+   "hp": 16,
+   "sp": 20,
+   "correct": "4♣",
+   "why": "16 hp og fordelingen 4-2-1-6: 4♣. Meldingen viser: Cuebid i klør: en kontrol i klør (es, konge, singleton eller renonce). Også med et minimum, fordi åbners 3NT er seriøs.",
+   "en": {
+    "why": "16 HCP and the shape 4-2-1-6: 4♣. The bid shows: Cue bid in clubs: a club control (ace, king, singleton or void). Even with a minimum, because opener's 3NT is serious."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     12,
+     8,
+     4
+    ],
+    "H": [
+     13,
+     11,
+     7
+    ],
+    "D": [
+     9
+    ],
+    "C": [
+     14,
+     12,
+     8,
+     7,
+     5,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 15,
+   "correct": "4♣",
+   "why": "12 hp og fordelingen 3-3-1-6: 4♣. Meldingen viser: Cuebid i klør: en kontrol i klør (es, konge, singleton eller renonce). Også med et minimum, fordi åbners 3NT er seriøs.",
+   "en": {
+    "why": "12 HCP and the shape 3-3-1-6: 4♣. The bid shows: Cue bid in clubs: a club control (ace, king, singleton or void). Even with a minimum, because opener's 3NT is serious."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     13,
+     11,
+     7,
+     4,
+     3
+    ],
+    "H": [
+     12,
+     2
+    ],
+    "D": [
+     2
+    ],
+    "C": [
+     14,
+     13,
+     12,
+     4,
+     3
+    ]
+   },
+   "hp": 15,
+   "sp": 19,
+   "correct": "4♣",
+   "why": "15 hp og fordelingen 5-2-1-5: 4♣. Meldingen viser: Cuebid i klør: en kontrol i klør (es, konge, singleton eller renonce). Også med et minimum, fordi åbners 3NT er seriøs.",
+   "en": {
+    "why": "15 HCP and the shape 5-2-1-5: 4♣. The bid shows: Cue bid in clubs: a club control (ace, king, singleton or void). Even with a minimum, because opener's 3NT is serious."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     13,
+     12,
+     6,
+     3,
+     2
+    ],
+    "H": [
+     11,
+     5
+    ],
+    "D": [
+     10
+    ],
+    "C": [
+     14,
+     13,
+     11,
+     9,
+     5
+    ]
+   },
+   "hp": 14,
+   "sp": 18,
+   "correct": "4♣",
+   "why": "14 hp og fordelingen 5-2-1-5: 4♣. Meldingen viser: Cuebid i klør: en kontrol i klør (es, konge, singleton eller renonce). Også med et minimum, fordi åbners 3NT er seriøs.",
+   "en": {
+    "why": "14 HCP and the shape 5-2-1-5: 4♣. The bid shows: Cue bid in clubs: a club control (ace, king, singleton or void). Even with a minimum, because opener's 3NT is serious."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     12,
+     6,
+     2
+    ],
+    "H": [
+     13,
+     12,
+     11,
+     7,
+     5
+    ],
+    "D": [
+     14
+    ],
+    "C": [
+     13,
+     10,
+     8,
+     5
+    ]
+   },
+   "hp": 15,
+   "sp": 18,
+   "correct": "4♣",
+   "why": "15 hp og fordelingen 3-5-1-4: 4♣. Meldingen viser: Cuebid i klør: en kontrol i klør (es, konge, singleton eller renonce). Også med et minimum, fordi åbners 3NT er seriøs.",
+   "en": {
+    "why": "15 HCP and the shape 3-5-1-4: 4♣. The bid shows: Cue bid in clubs: a club control (ace, king, singleton or void). Even with a minimum, because opener's 3NT is serious."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     10,
+     5
+    ],
+    "H": [
+     12,
+     9,
+     7,
+     3
+    ],
+    "D": [],
+    "C": [
+     14,
+     13,
+     11,
+     8
+    ]
+   },
+   "hp": 17,
+   "sp": 22,
+   "correct": "4♣",
+   "why": "17 hp og fordelingen 5-4-0-4: 4♣. Meldingen viser: Cuebid i klør: en kontrol i klør (es, konge, singleton eller renonce). Også med et minimum, fordi åbners 3NT er seriøs.",
+   "en": {
+    "why": "17 HCP and the shape 5-4-0-4: 4♣. The bid shows: Cue bid in clubs: a club control (ace, king, singleton or void). Even with a minimum, because opener's 3NT is serious."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     12,
+     11,
+     10,
+     6,
+     4,
+     3
+    ],
+    "H": [
+     14,
+     13
+    ],
+    "D": [],
+    "C": [
+     13,
+     12,
+     11,
+     10,
+     3
+    ]
+   },
+   "hp": 16,
+   "sp": 22,
+   "correct": "4♣",
+   "why": "16 hp og fordelingen 6-2-0-5: 4♣. Meldingen viser: Cuebid i klør: en kontrol i klør (es, konge, singleton eller renonce). Også med et minimum, fordi åbners 3NT er seriøs.",
+   "en": {
+    "why": "16 HCP and the shape 6-2-0-5: 4♣. The bid shows: Cue bid in clubs: a club control (ace, king, singleton or void). Even with a minimum, because opener's 3NT is serious."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     10,
+     7,
+     3,
+     2
+    ],
+    "H": [
+     12
+    ],
+    "D": [
+     11
+    ],
+    "C": [
+     13,
+     12,
+     9,
+     8
+    ]
+   },
+   "hp": 17,
+   "sp": 23,
+   "correct": "4♣",
+   "why": "17 hp og fordelingen 7-1-1-4: 4♣. Meldingen viser: Cuebid i klør: en kontrol i klør (es, konge, singleton eller renonce). Også med et minimum, fordi åbners 3NT er seriøs.",
+   "en": {
+    "why": "17 HCP and the shape 7-1-1-4: 4♣. The bid shows: Cue bid in clubs: a club control (ace, king, singleton or void). Even with a minimum, because opener's 3NT is serious."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     13,
+     11,
+     5
+    ],
+    "H": [
+     8,
+     2
+    ],
+    "D": [],
+    "C": [
+     14,
+     13,
+     12,
+     11,
+     10,
+     4,
+     3,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "4♣",
+   "why": "14 hp og fordelingen 3-2-0-8: 4♣. Meldingen viser: Cuebid i klør: en kontrol i klør (es, konge, singleton eller renonce). Også med et minimum, fordi åbners 3NT er seriøs.",
+   "en": {
+    "why": "14 HCP and the shape 3-2-0-8: 4♣. The bid shows: Cue bid in clubs: a club control (ace, king, singleton or void). Even with a minimum, because opener's 3NT is serious."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     12,
+     7
+    ],
+    "H": [
+     11
+    ],
+    "D": [
+     13,
+     2
+    ],
+    "C": [
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     3
+    ]
+   },
+   "hp": 13,
+   "sp": 17,
+   "correct": "4♦",
+   "why": "13 hp og fordelingen 3-1-2-7: 4♦. Meldingen viser: Cuebid i ruder: en kontrol i ruder og ingen i klør.",
+   "en": {
+    "why": "13 HCP and the shape 3-1-2-7: 4♦. The bid shows: Cue bid in diamonds: a diamond control and none in clubs."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11
+    ],
+    "H": [],
+    "D": [
+     13,
+     12,
+     11,
+     10,
+     6,
+     4
+    ],
+    "C": [
+     11,
+     9,
+     4,
+     3
+    ]
+   },
+   "hp": 13,
+   "sp": 18,
+   "correct": "4♦",
+   "why": "13 hp og fordelingen 3-0-6-4: 4♦. Meldingen viser: Cuebid i ruder: en kontrol i ruder og ingen i klør.",
+   "en": {
+    "why": "13 HCP and the shape 3-0-6-4: 4♦. The bid shows: Cue bid in diamonds: a diamond control and none in clubs."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     13,
+     11,
+     6
+    ],
+    "H": [
+     13,
+     12,
+     7,
+     6,
+     3
+    ],
+    "D": [
+     7
+    ],
+    "C": [
+     12,
+     11,
+     8,
+     7
+    ]
+   },
+   "hp": 12,
+   "sp": 15,
+   "correct": "4♦",
+   "why": "12 hp og fordelingen 3-5-1-4: 4♦. Meldingen viser: Cuebid i ruder: en kontrol i ruder og ingen i klør.",
+   "en": {
+    "why": "12 HCP and the shape 3-5-1-4: 4♦. The bid shows: Cue bid in diamonds: a diamond control and none in clubs."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     6,
+     5,
+     4
+    ],
+    "H": [],
+    "D": [
+     14
+    ],
+    "C": [
+     11,
+     6,
+     5,
+     3
+    ]
+   },
+   "hp": 15,
+   "sp": 23,
+   "correct": "4♦",
+   "why": "15 hp og fordelingen 8-0-1-4: 4♦. Meldingen viser: Cuebid i ruder: en kontrol i ruder og ingen i klør.",
+   "en": {
+    "why": "15 HCP and the shape 8-0-1-4: 4♦. The bid shows: Cue bid in diamonds: a diamond control and none in clubs."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     6
+    ],
+    "H": [
+     6
+    ],
+    "D": [
+     14,
+     10,
+     9,
+     7
+    ],
+    "C": [
+     12,
+     11,
+     8,
+     2
+    ]
+   },
+   "hp": 15,
+   "sp": 18,
+   "correct": "4♦",
+   "why": "15 hp og fordelingen 4-1-4-4: 4♦. Meldingen viser: Cuebid i ruder: en kontrol i ruder og ingen i klør.",
+   "en": {
+    "why": "15 HCP and the shape 4-1-4-4: 4♦. The bid shows: Cue bid in diamonds: a diamond control and none in clubs."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     10
+    ],
+    "H": [],
+    "D": [
+     14,
+     12,
+     9,
+     8,
+     7,
+     3
+    ],
+    "C": [
+     12,
+     6,
+     5,
+     4
+    ]
+   },
+   "hp": 15,
+   "sp": 20,
+   "correct": "4♦",
+   "why": "15 hp og fordelingen 3-0-6-4: 4♦. Meldingen viser: Cuebid i ruder: en kontrol i ruder og ingen i klør.",
+   "en": {
+    "why": "15 HCP and the shape 3-0-6-4: 4♦. The bid shows: Cue bid in diamonds: a diamond control and none in clubs."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     7,
+     4,
+     3
+    ],
+    "H": [
+     11,
+     4
+    ],
+    "D": [],
+    "C": [
+     12,
+     11,
+     8,
+     3
+    ]
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "4♦",
+   "why": "14 hp og fordelingen 7-2-0-4: 4♦. Meldingen viser: Cuebid i ruder: en kontrol i ruder og ingen i klør.",
+   "en": {
+    "why": "14 HCP and the shape 7-2-0-4: 4♦. The bid shows: Cue bid in diamonds: a diamond control and none in clubs."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     10,
+     4
+    ],
+    "H": [
+     14,
+     12,
+     11,
+     8
+    ],
+    "D": [],
+    "C": [
+     7,
+     6,
+     4,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 18,
+   "correct": "4♦",
+   "why": "13 hp og fordelingen 5-4-0-4: 4♦. Meldingen viser: Cuebid i ruder: en kontrol i ruder og ingen i klør.",
+   "en": {
+    "why": "13 HCP and the shape 5-4-0-4: 4♦. The bid shows: Cue bid in diamonds: a diamond control and none in clubs."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     12,
+     6,
+     5
+    ],
+    "H": [
+     11,
+     6
+    ],
+    "D": [
+     14,
+     12,
+     11,
+     6
+    ],
+    "C": [
+     12,
+     10,
+     9,
+     8
+    ]
+   },
+   "hp": 12,
+   "sp": 13,
+   "correct": "4♦",
+   "why": "12 hp og fordelingen 3-2-4-4: 4♦. Meldingen viser: Cuebid i ruder: en kontrol i ruder og ingen i klør.",
+   "en": {
+    "why": "12 HCP and the shape 3-2-4-4: 4♦. The bid shows: Cue bid in diamonds: a diamond control and none in clubs."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     12,
+     9,
+     8,
+     6
+    ],
+    "H": [
+     12
+    ],
+    "D": [
+     14,
+     12,
+     11
+    ],
+    "C": [
+     11,
+     5,
+     4,
+     2
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "4♦",
+   "why": "16 hp og fordelingen 5-1-3-4: 4♦. Meldingen viser: Cuebid i ruder: en kontrol i ruder og ingen i klør.",
+   "en": {
+    "why": "16 HCP and the shape 5-1-3-4: 4♦. The bid shows: Cue bid in diamonds: a diamond control and none in clubs."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     7,
+     6,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     10,
+     5
+    ],
+    "D": [],
+    "C": [
+     12,
+     11,
+     10,
+     8,
+     6
+    ]
+   },
+   "hp": 14,
+   "sp": 19,
+   "correct": "4♦",
+   "why": "14 hp og fordelingen 4-4-0-5: 4♦. Meldingen viser: Cuebid i ruder: en kontrol i ruder og ingen i klør.",
+   "en": {
+    "why": "14 HCP and the shape 4-4-0-5: 4♦. The bid shows: Cue bid in diamonds: a diamond control and none in clubs."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     8,
+     6,
+     5,
+     2
+    ],
+    "H": [
+     13,
+     12
+    ],
+    "D": [],
+    "C": [
+     10,
+     9,
+     5,
+     4
+    ]
+   },
+   "hp": 13,
+   "sp": 19,
+   "correct": "4♦",
+   "why": "13 hp og fordelingen 7-2-0-4: 4♦. Meldingen viser: Cuebid i ruder: en kontrol i ruder og ingen i klør.",
+   "en": {
+    "why": "13 HCP and the shape 7-2-0-4: 4♦. The bid shows: Cue bid in diamonds: a diamond control and none in clubs."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     13,
+     12,
+     10
+    ],
+    "H": [
+     14,
+     11,
+     6,
+     5
+    ],
+    "D": [
+     13
+    ],
+    "C": [
+     12,
+     11,
+     7,
+     4,
+     2
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "4♦",
+   "why": "16 hp og fordelingen 3-4-1-5: 4♦. Meldingen viser: Cuebid i ruder: en kontrol i ruder og ingen i klør.",
+   "en": {
+    "why": "16 HCP and the shape 3-4-1-5: 4♦. The bid shows: Cue bid in diamonds: a diamond control and none in clubs."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     8,
+     6,
+     5,
+     2
+    ],
+    "H": [
+     11
+    ],
+    "D": [
+     14
+    ],
+    "C": [
+     12,
+     11,
+     4,
+     3
+    ]
+   },
+   "hp": 14,
+   "sp": 20,
+   "correct": "4♦",
+   "why": "14 hp og fordelingen 7-1-1-4: 4♦. Meldingen viser: Cuebid i ruder: en kontrol i ruder og ingen i klør.",
+   "en": {
+    "why": "14 HCP and the shape 7-1-1-4: 4♦. The bid shows: Cue bid in diamonds: a diamond control and none in clubs."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     13,
+     11,
+     5,
+     3
+    ],
+    "H": [
+     13,
+     11,
+     7
+    ],
+    "D": [
+     11
+    ],
+    "C": [
+     12,
+     11,
+     9,
+     7,
+     4
+    ]
+   },
+   "hp": 12,
+   "sp": 15,
+   "correct": "4♦",
+   "why": "12 hp og fordelingen 4-3-1-5: 4♦. Meldingen viser: Cuebid i ruder: en kontrol i ruder og ingen i klør.",
+   "en": {
+    "why": "12 HCP and the shape 4-3-1-5: 4♦. The bid shows: Cue bid in diamonds: a diamond control and none in clubs."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     13,
+     12,
+     7,
+     3
+    ],
+    "H": [
+     10,
+     3
+    ],
+    "D": [
+     14,
+     12,
+     9
+    ],
+    "C": [
+     11,
+     10,
+     5,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 13,
+   "correct": "4♦",
+   "why": "12 hp og fordelingen 4-2-3-4: 4♦. Meldingen viser: Cuebid i ruder: en kontrol i ruder og ingen i klør.",
+   "en": {
+    "why": "12 HCP and the shape 4-2-3-4: 4♦. The bid shows: Cue bid in diamonds: a diamond control and none in clubs."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     10,
+     9,
+     7
+    ],
+    "H": [
+     12,
+     8,
+     4
+    ],
+    "D": [],
+    "C": [
+     12,
+     11,
+     6,
+     3
+    ]
+   },
+   "hp": 13,
+   "sp": 18,
+   "correct": "4♦",
+   "why": "13 hp og fordelingen 6-3-0-4: 4♦. Meldingen viser: Cuebid i ruder: en kontrol i ruder og ingen i klør.",
+   "en": {
+    "why": "13 HCP and the shape 6-3-0-4: 4♦. The bid shows: Cue bid in diamonds: a diamond control and none in clubs."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     12,
+     9,
+     5
+    ],
+    "H": [
+     14,
+     10,
+     4,
+     3
+    ],
+    "D": [],
+    "C": [
+     12,
+     10,
+     6,
+     5,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 17,
+   "correct": "4♦",
+   "why": "12 hp og fordelingen 4-4-0-5: 4♦. Meldingen viser: Cuebid i ruder: en kontrol i ruder og ingen i klør.",
+   "en": {
+    "why": "12 HCP and the shape 4-4-0-5: 4♦. The bid shows: Cue bid in diamonds: a diamond control and none in clubs."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     2
+    ],
+    "H": [
+     13,
+     11,
+     5,
+     2
+    ],
+    "D": [
+     11,
+     2
+    ],
+    "C": [
+     12,
+     9,
+     3,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "4♥",
+   "why": "14 hp og fordelingen 3-4-2-4: 4♥. Meldingen viser: Cuebid i hjerter: en kontrol i hjerter og ingen i klør og ruder.",
+   "en": {
+    "why": "14 HCP and the shape 3-4-2-4: 4♥. The bid shows: Cue bid in hearts: a heart control and none in clubs and diamonds."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     10,
+     7,
+     6,
+     3
+    ],
+    "H": [],
+    "D": [
+     12,
+     10
+    ],
+    "C": [
+     11,
+     10,
+     6,
+     4
+    ]
+   },
+   "hp": 12,
+   "sp": 18,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 7-0-2-4: 4♥. Meldingen viser: Cuebid i hjerter: en kontrol i hjerter og ingen i klør og ruder.",
+   "en": {
+    "why": "12 HCP and the shape 7-0-2-4: 4♥. The bid shows: Cue bid in hearts: a heart control and none in clubs and diamonds."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     13,
+     6,
+     4
+    ],
+    "H": [
+     14,
+     3,
+     2
+    ],
+    "D": [
+     12,
+     9
+    ],
+    "C": [
+     12,
+     11,
+     7,
+     4,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 13,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 3-3-2-5: 4♥. Meldingen viser: Cuebid i hjerter: en kontrol i hjerter og ingen i klør og ruder.",
+   "en": {
+    "why": "12 HCP and the shape 3-3-2-5: 4♥. The bid shows: Cue bid in hearts: a heart control and none in clubs and diamonds."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     12,
+     7,
+     6,
+     3,
+     2
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     11,
+     2
+    ],
+    "C": [
+     12,
+     8,
+     6,
+     5
+    ]
+   },
+   "hp": 13,
+   "sp": 17,
+   "correct": "4♥",
+   "why": "13 hp og fordelingen 6-1-2-4: 4♥. Meldingen viser: Cuebid i hjerter: en kontrol i hjerter og ingen i klør og ruder.",
+   "en": {
+    "why": "13 HCP and the shape 6-1-2-4: 4♥. The bid shows: Cue bid in hearts: a heart control and none in clubs and diamonds."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10,
+     6
+    ],
+    "H": [
+     13,
+     11,
+     6
+    ],
+    "D": [
+     12,
+     3
+    ],
+    "C": [
+     12,
+     9,
+     6,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "4♥",
+   "why": "14 hp og fordelingen 4-3-2-4: 4♥. Meldingen viser: Cuebid i hjerter: en kontrol i hjerter og ingen i klør og ruder.",
+   "en": {
+    "why": "14 HCP and the shape 4-3-2-4: 4♥. The bid shows: Cue bid in hearts: a heart control and none in clubs and diamonds."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     6,
+     5
+    ],
+    "H": [
+     13
+    ],
+    "D": [
+     12,
+     9,
+     2
+    ],
+    "C": [
+     11,
+     10,
+     8,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "4♥",
+   "why": "14 hp og fordelingen 5-1-3-4: 4♥. Meldingen viser: Cuebid i hjerter: en kontrol i hjerter og ingen i klør og ruder.",
+   "en": {
+    "why": "14 HCP and the shape 5-1-3-4: 4♥. The bid shows: Cue bid in hearts: a heart control and none in clubs and diamonds."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     12,
+     8,
+     3,
+     2
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     10,
+     8,
+     6
+    ],
+    "C": [
+     12,
+     9,
+     6,
+     5
+    ]
+   },
+   "hp": 12,
+   "sp": 15,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 5-1-3-4: 4♥. Meldingen viser: Cuebid i hjerter: en kontrol i hjerter og ingen i klør og ruder.",
+   "en": {
+    "why": "12 HCP and the shape 5-1-3-4: 4♥. The bid shows: Cue bid in hearts: a heart control and none in clubs and diamonds."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     13,
+     12,
+     8,
+     5,
+     3
+    ],
+    "H": [
+     13,
+     9
+    ],
+    "D": [
+     12,
+     2
+    ],
+    "C": [
+     12,
+     7,
+     4,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 14,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 5-2-2-4: 4♥. Meldingen viser: Cuebid i hjerter: en kontrol i hjerter og ingen i klør og ruder.",
+   "en": {
+    "why": "12 HCP and the shape 5-2-2-4: 4♥. The bid shows: Cue bid in hearts: a heart control and none in clubs and diamonds."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     8,
+     5,
+     3
+    ],
+    "H": [
+     12
+    ],
+    "D": [
+     11,
+     7
+    ],
+    "C": [
+     11,
+     7,
+     5,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 17,
+   "correct": "4♥",
+   "why": "13 hp og fordelingen 6-1-2-4: 4♥. Meldingen viser: Cuebid i hjerter: en kontrol i hjerter og ingen i klør og ruder.",
+   "en": {
+    "why": "13 HCP and the shape 6-1-2-4: 4♥. The bid shows: Cue bid in hearts: a heart control and none in clubs and diamonds."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     11,
+     8,
+     6,
+     5
+    ],
+    "H": [
+     13,
+     4
+    ],
+    "D": [
+     12,
+     4
+    ],
+    "C": [
+     12,
+     11,
+     9,
+     7
+    ]
+   },
+   "hp": 13,
+   "sp": 15,
+   "correct": "4♥",
+   "why": "13 hp og fordelingen 5-2-2-4: 4♥. Meldingen viser: Cuebid i hjerter: en kontrol i hjerter og ingen i klør og ruder.",
+   "en": {
+    "why": "13 HCP and the shape 5-2-2-4: 4♥. The bid shows: Cue bid in hearts: a heart control and none in clubs and diamonds."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     8,
+     7,
+     4,
+     2
+    ],
+    "H": [],
+    "D": [
+     11,
+     5
+    ],
+    "C": [
+     12,
+     10,
+     4,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 18,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 7-0-2-4: 4♥. Meldingen viser: Cuebid i hjerter: en kontrol i hjerter og ingen i klør og ruder.",
+   "en": {
+    "why": "12 HCP and the shape 7-0-2-4: 4♥. The bid shows: Cue bid in hearts: a heart control and none in clubs and diamonds."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     8,
+     4
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     10,
+     7,
+     4
+    ],
+    "C": [
+     11,
+     10,
+     9,
+     5
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "4♥",
+   "why": "14 hp og fordelingen 5-1-3-4: 4♥. Meldingen viser: Cuebid i hjerter: en kontrol i hjerter og ingen i klør og ruder.",
+   "en": {
+    "why": "14 HCP and the shape 5-1-3-4: 4♥. The bid shows: Cue bid in hearts: a heart control and none in clubs and diamonds."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     10
+    ],
+    "H": [
+     7
+    ],
+    "D": [
+     12,
+     11,
+     10,
+     9
+    ],
+    "C": [
+     12,
+     6,
+     5,
+     4,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 15,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 3-1-4-5: 4♥. Meldingen viser: Cuebid i hjerter: en kontrol i hjerter og ingen i klør og ruder.",
+   "en": {
+    "why": "12 HCP and the shape 3-1-4-5: 4♥. The bid shows: Cue bid in hearts: a heart control and none in clubs and diamonds."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     10,
+     5
+    ],
+    "H": [
+     11
+    ],
+    "D": [
+     11,
+     7,
+     5
+    ],
+    "C": [
+     12,
+     8,
+     4,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 15,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 5-1-3-4: 4♥. Meldingen viser: Cuebid i hjerter: en kontrol i hjerter og ingen i klør og ruder.",
+   "en": {
+    "why": "12 HCP and the shape 5-1-3-4: 4♥. The bid shows: Cue bid in hearts: a heart control and none in clubs and diamonds."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     9,
+     2
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     12,
+     3
+    ],
+    "C": [
+     12,
+     10,
+     5,
+     3,
+     2
+    ]
+   },
+   "hp": 16,
+   "sp": 20,
+   "correct": "4♥",
+   "why": "16 hp og fordelingen 5-1-2-5: 4♥. Meldingen viser: Cuebid i hjerter: en kontrol i hjerter og ingen i klør og ruder.",
+   "en": {
+    "why": "16 HCP and the shape 5-1-2-5: 4♥. The bid shows: Cue bid in hearts: a heart control and none in clubs and diamonds."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     11,
+     3,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     8
+    ],
+    "D": [
+     11,
+     8
+    ],
+    "C": [
+     12,
+     11,
+     7,
+     2
+    ]
+   },
+   "hp": 16,
+   "sp": 17,
+   "correct": "4♥",
+   "why": "16 hp og fordelingen 4-3-2-4: 4♥. Meldingen viser: Cuebid i hjerter: en kontrol i hjerter og ingen i klør og ruder.",
+   "en": {
+    "why": "16 HCP and the shape 4-3-2-4: 4♥. The bid shows: Cue bid in hearts: a heart control and none in clubs and diamonds."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     2
+    ],
+    "H": [],
+    "D": [
+     11,
+     8,
+     7,
+     6
+    ],
+    "C": [
+     12,
+     11,
+     8,
+     7,
+     4
+    ]
+   },
+   "hp": 12,
+   "sp": 17,
+   "correct": "4♥",
+   "why": "12 hp og fordelingen 4-0-4-5: 4♥. Meldingen viser: Cuebid i hjerter: en kontrol i hjerter og ingen i klør og ruder.",
+   "en": {
+    "why": "12 HCP and the shape 4-0-4-5: 4♥. The bid shows: Cue bid in hearts: a heart control and none in clubs and diamonds."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     3
+    ],
+    "H": [
+     12
+    ],
+    "D": [
+     12,
+     8,
+     7,
+     6
+    ],
+    "C": [
+     12,
+     11,
+     9,
+     7
+    ]
+   },
+   "hp": 13,
+   "sp": 16,
+   "correct": "4♥",
+   "why": "13 hp og fordelingen 4-1-4-4: 4♥. Meldingen viser: Cuebid i hjerter: en kontrol i hjerter og ingen i klør og ruder.",
+   "en": {
+    "why": "13 HCP and the shape 4-1-4-4: 4♥. The bid shows: Cue bid in hearts: a heart control and none in clubs and diamonds."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     7,
+     4
+    ],
+    "H": [
+     11,
+     10
+    ],
+    "D": [
+     12,
+     3
+    ],
+    "C": [
+     12,
+     11,
+     9,
+     7,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 15,
+   "correct": "4♠",
+   "why": "13 hp og fordelingen 4-2-2-5: 4♠. Meldingen viser: Rent minimum uden kontrol i klør, ruder og hjerter: slå af i udgang.",
+   "en": {
+    "why": "13 HCP and the shape 4-2-2-5: 4♠. The bid shows: A pure minimum with no control in clubs, diamonds or hearts: sign off in game."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     5
+    ],
+    "H": [
+     10,
+     5,
+     2
+    ],
+    "D": [
+     12,
+     11
+    ],
+    "C": [
+     12,
+     7,
+     5,
+     4
+    ]
+   },
+   "hp": 13,
+   "sp": 14,
+   "correct": "4♠",
+   "why": "13 hp og fordelingen 4-3-2-4: 4♠. Meldingen viser: Rent minimum uden kontrol i klør, ruder og hjerter: slå af i udgang.",
+   "en": {
+    "why": "13 HCP and the shape 4-3-2-4: 4♠. The bid shows: A pure minimum with no control in clubs, diamonds or hearts: sign off in game."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     3
+    ],
+    "H": [
+     9,
+     2
+    ],
+    "D": [
+     12,
+     11
+    ],
+    "C": [
+     12,
+     10,
+     9,
+     6,
+     5,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 14,
+   "correct": "4♠",
+   "why": "12 hp og fordelingen 3-2-2-6: 4♠. Meldingen viser: Rent minimum uden kontrol i klør, ruder og hjerter: slå af i udgang.",
+   "en": {
+    "why": "12 HCP and the shape 3-2-2-6: 4♠. The bid shows: A pure minimum with no control in clubs, diamonds or hearts: sign off in game."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     5
+    ],
+    "H": [
+     7,
+     5
+    ],
+    "D": [
+     12,
+     11,
+     3
+    ],
+    "C": [
+     12,
+     11,
+     6,
+     5
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "4♠",
+   "why": "14 hp og fordelingen 4-2-3-4: 4♠. Meldingen viser: Rent minimum uden kontrol i klør, ruder og hjerter: slå af i udgang.",
+   "en": {
+    "why": "14 HCP and the shape 4-2-3-4: 4♠. The bid shows: A pure minimum with no control in clubs, diamonds or hearts: sign off in game."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     5,
+     2
+    ],
+    "H": [
+     12,
+     11
+    ],
+    "D": [
+     12,
+     8
+    ],
+    "C": [
+     12,
+     11,
+     8,
+     4
+    ]
+   },
+   "hp": 15,
+   "sp": 17,
+   "correct": "4♠",
+   "why": "15 hp og fordelingen 5-2-2-4: 4♠. Meldingen viser: Rent minimum uden kontrol i klør, ruder og hjerter: slå af i udgang.",
+   "en": {
+    "why": "15 HCP and the shape 5-2-2-4: 4♠. The bid shows: A pure minimum with no control in clubs, diamonds or hearts: sign off in game."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     8,
+     4
+    ],
+    "H": [
+     12,
+     5
+    ],
+    "D": [
+     12,
+     11
+    ],
+    "C": [
+     11,
+     10,
+     6,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 16,
+   "correct": "4♠",
+   "why": "14 hp og fordelingen 5-2-2-4: 4♠. Meldingen viser: Rent minimum uden kontrol i klør, ruder og hjerter: slå af i udgang.",
+   "en": {
+    "why": "14 HCP and the shape 5-2-2-4: 4♠. The bid shows: A pure minimum with no control in clubs, diamonds or hearts: sign off in game."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     8
+    ],
+    "H": [
+     10,
+     8,
+     5
+    ],
+    "D": [
+     12,
+     8
+    ],
+    "C": [
+     12,
+     11,
+     8,
+     6,
+     5
+    ]
+   },
+   "hp": 12,
+   "sp": 13,
+   "correct": "4♠",
+   "why": "12 hp og fordelingen 3-3-2-5: 4♠. Meldingen viser: Rent minimum uden kontrol i klør, ruder og hjerter: slå af i udgang.",
+   "en": {
+    "why": "12 HCP and the shape 3-3-2-5: 4♠. The bid shows: A pure minimum with no control in clubs, diamonds or hearts: sign off in game."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     12,
+     4
+    ],
+    "H": [
+     12,
+     6
+    ],
+    "D": [
+     11,
+     5
+    ],
+    "C": [
+     12,
+     11,
+     9,
+     4,
+     3,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 14,
+   "correct": "4♠",
+   "why": "12 hp og fordelingen 3-2-2-6: 4♠. Meldingen viser: Rent minimum uden kontrol i klør, ruder og hjerter: slå af i udgang.",
+   "en": {
+    "why": "12 HCP and the shape 3-2-2-6: 4♠. The bid shows: A pure minimum with no control in clubs, diamonds or hearts: sign off in game."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     3
+    ],
+    "H": [
+     12,
+     7
+    ],
+    "D": [
+     9,
+     7,
+     5
+    ],
+    "C": [
+     11,
+     9,
+     4,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 13,
+   "correct": "4♠",
+   "why": "12 hp og fordelingen 4-2-3-4: 4♠. Meldingen viser: Rent minimum uden kontrol i klør, ruder og hjerter: slå af i udgang.",
+   "en": {
+    "why": "12 HCP and the shape 4-2-3-4: 4♠. The bid shows: A pure minimum with no control in clubs, diamonds or hearts: sign off in game."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     10,
+     4
+    ],
+    "H": [
+     8,
+     7
+    ],
+    "D": [
+     11,
+     5
+    ],
+    "C": [
+     12,
+     10,
+     5,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 14,
+   "correct": "4♠",
+   "why": "12 hp og fordelingen 5-2-2-4: 4♠. Meldingen viser: Rent minimum uden kontrol i klør, ruder og hjerter: slå af i udgang.",
+   "en": {
+    "why": "12 HCP and the shape 5-2-2-4: 4♠. The bid shows: A pure minimum with no control in clubs, diamonds or hearts: sign off in game."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     9,
+     5
+    ],
+    "H": [
+     10,
+     6
+    ],
+    "D": [
+     12,
+     11
+    ],
+    "C": [
+     12,
+     11,
+     4,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 14,
+   "correct": "4♠",
+   "why": "12 hp og fordelingen 5-2-2-4: 4♠. Meldingen viser: Rent minimum uden kontrol i klør, ruder og hjerter: slå af i udgang.",
+   "en": {
+    "why": "12 HCP and the shape 5-2-2-4: 4♠. The bid shows: A pure minimum with no control in clubs, diamonds or hearts: sign off in game."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     10,
+     4
+    ],
+    "H": [
+     12,
+     5
+    ],
+    "D": [
+     12,
+     11
+    ],
+    "C": [
+     12,
+     11,
+     10,
+     5
+    ]
+   },
+   "hp": 17,
+   "sp": 19,
+   "correct": "4♠",
+   "why": "17 hp og fordelingen 5-2-2-4: 4♠. Meldingen viser: Rent minimum uden kontrol i klør, ruder og hjerter: slå af i udgang.",
+   "en": {
+    "why": "17 HCP and the shape 5-2-2-4: 4♠. The bid shows: A pure minimum with no control in clubs, diamonds or hearts: sign off in game."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11
+    ],
+    "H": [
+     12,
+     2
+    ],
+    "D": [
+     12,
+     11,
+     7,
+     3
+    ],
+    "C": [
+     12,
+     8,
+     7,
+     3
+    ]
+   },
+   "hp": 15,
+   "sp": 16,
+   "correct": "4♠",
+   "why": "15 hp og fordelingen 3-2-4-4: 4♠. Meldingen viser: Rent minimum uden kontrol i klør, ruder og hjerter: slå af i udgang.",
+   "en": {
+    "why": "15 HCP and the shape 3-2-4-4: 4♠. The bid shows: A pure minimum with no control in clubs, diamonds or hearts: sign off in game."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     4
+    ],
+    "H": [
+     10,
+     2
+    ],
+    "D": [
+     12,
+     4,
+     2
+    ],
+    "C": [
+     12,
+     11,
+     8,
+     7,
+     5
+    ]
+   },
+   "hp": 12,
+   "sp": 13,
+   "correct": "4♠",
+   "why": "12 hp og fordelingen 3-2-3-5: 4♠. Meldingen viser: Rent minimum uden kontrol i klør, ruder og hjerter: slå af i udgang.",
+   "en": {
+    "why": "12 HCP and the shape 3-2-3-5: 4♠. The bid shows: A pure minimum with no control in clubs, diamonds or hearts: sign off in game."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     5
+    ],
+    "H": [
+     10,
+     2
+    ],
+    "D": [
+     12,
+     11
+    ],
+    "C": [
+     11,
+     8,
+     7,
+     5
+    ]
+   },
+   "hp": 14,
+   "sp": 16,
+   "correct": "4♠",
+   "why": "14 hp og fordelingen 5-2-2-4: 4♠. Meldingen viser: Rent minimum uden kontrol i klør, ruder og hjerter: slå af i udgang.",
+   "en": {
+    "why": "14 HCP and the shape 5-2-2-4: 4♠. The bid shows: A pure minimum with no control in clubs, diamonds or hearts: sign off in game."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10,
+     8
+    ],
+    "H": [
+     12,
+     8
+    ],
+    "D": [
+     12,
+     9
+    ],
+    "C": [
+     12,
+     11,
+     8,
+     6,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 15,
+   "correct": "4♠",
+   "why": "13 hp og fordelingen 4-2-2-5: 4♠. Meldingen viser: Rent minimum uden kontrol i klør, ruder og hjerter: slå af i udgang.",
+   "en": {
+    "why": "13 HCP and the shape 4-2-2-5: 4♠. The bid shows: A pure minimum with no control in clubs, diamonds or hearts: sign off in game."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11
+    ],
+    "H": [
+     8,
+     4
+    ],
+    "D": [
+     12,
+     8
+    ],
+    "C": [
+     12,
+     11,
+     8,
+     5,
+     2
+    ]
+   },
+   "hp": 15,
+   "sp": 17,
+   "correct": "4♠",
+   "why": "15 hp og fordelingen 4-2-2-5: 4♠. Meldingen viser: Rent minimum uden kontrol i klør, ruder og hjerter: slå af i udgang.",
+   "en": {
+    "why": "15 HCP and the shape 4-2-2-5: 4♠. The bid shows: A pure minimum with no control in clubs, diamonds or hearts: sign off in game."
+   }
+  },
+  {
+   "situation": "svarer_efter_3nt",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     6,
+     2
+    ],
+    "H": [
+     12,
+     2
+    ],
+    "D": [
+     4,
+     2
+    ],
+    "C": [
+     12,
+     11,
+     5,
+     4
+    ]
+   },
+   "hp": 12,
+   "sp": 14,
+   "correct": "4♠",
+   "why": "12 hp og fordelingen 5-2-2-4: 4♠. Meldingen viser: Rent minimum uden kontrol i klør, ruder og hjerter: slå af i udgang.",
+   "en": {
+    "why": "12 HCP and the shape 5-2-2-4: 4♠. The bid shows: A pure minimum with no control in clubs, diamonds or hearts: sign off in game."
+   }
+  }
+ ]
+}

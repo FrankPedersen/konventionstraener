@@ -1,0 +1,813 @@
+{
+ "skabelon": "konvention/2",
+ "type": "melding",
+ "id": "serious-3nt",
+ "navn": "Serious 3NT",
+ "undertitel": "Efter 1♠ – 2♣ – 2♠ – 3♠ er 3NT et slemforsøg, ikke et spilforslag: åbner har ekstra og vil høre om makkers kontrol",
+ "kilde": "Wikipedia (Serious 3NT, Eric Rodwell), bridgebum.com (Serious 3NT) og Unit 390 (Serious 3NT); kildetjek 18. december 2026",
+ "kategori": "svar",
+ "noegle": "gul",
+ "alert": "3NT og cuebids på 4-trinnet alerteres",
+ "formaal": "At lade åbner skelne mellem et minimum, et minimum med en kontrol og en hånd med ekstra styrke, uden at gå over udgang, når spar er aftalt i et udgangskrav.",
+ "forveksles": [
+  "Naturlig 3NT som slutkontrakt (gælder, når trumf ikke er aftalt)",
+  "Non-serious 3NT (omvendt betydning)",
+  "Last Train",
+  "4-trins cuebids uden 3NT (kontrolmeldinger efter slemforsøg)"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Dig",
+    "1♠"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Makker",
+    "2♣"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "2♠"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Makker",
+    "3♠"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Du har åbnet 1♠, makker har svaret 2♣ (udgangskrav), og du har rebudt 2♠. Makker har rejst til 3♠, så spar er aftalt som trumf, og I er i udgangskrav. Modparten passer.",
+  "gaelderFor": "Åbners valg efter 1♠ – 2♣ – 2♠ – 3♠ og svarers svar på 3NT; kun spar som trumf, uforstyrret meldeforløb"
+ },
+ "kortfortalt": "Når spar er aftalt i et udgangskrav, er 3NT (alerteres) et slemforsøg: åbner har ekstra styrke, og makker melder sin billigste kontrol, også med et minimum. Åbner melder i stedet et cuebid på 4-trinnet med et minimum og en kontrol, og 4♠ med et rent minimum.",
+ "meldinger": [
+  {
+   "gruppe": "Åbners valg efter 1♠ – 2♣ – 2♠ – 3♠"
+  },
+  {
+   "bud": "3NT",
+   "noegle": "gul",
+   "styrke": "15+ hp",
+   "viser": "Serious 3NT (alerteres): ekstra styrke og seriøs sleminteresse. Makker må ikke passe"
+  },
+  {
+   "bud": "4♣",
+   "noegle": "gul",
+   "styrke": "12–14 hp",
+   "viser": "Cuebid i klør: minimum med en kontrol i klør (es, konge, singleton eller renonce); ingen seriøs sleminteresse"
+  },
+  {
+   "bud": "4♦",
+   "noegle": "gul",
+   "styrke": "12–14 hp",
+   "viser": "Cuebid i ruder: minimum med en kontrol i ruder og ingen i klør"
+  },
+  {
+   "bud": "4♥",
+   "noegle": "gul",
+   "styrke": "12–14 hp",
+   "viser": "Cuebid i hjerter: minimum med en kontrol i hjerter og ingen i klør og ruder"
+  },
+  {
+   "bud": "4♠",
+   "noegle": "gra",
+   "styrke": "12–14 hp",
+   "viser": "Rent minimum uden kontrol i klør, ruder og hjerter; spil udgang"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Svarer efter Serious 3NT",
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "4♣",
+     "noegle": "gul",
+     "viser": "Kontrol i klør (es, konge, singleton eller renonce), også med et minimum"
+    },
+    {
+     "bud": "4♦",
+     "noegle": "gul",
+     "viser": "Kontrol i ruder og ingen i klør"
+    },
+    {
+     "bud": "4♥",
+     "noegle": "gul",
+     "viser": "Kontrol i hjerter og ingen i klør og ruder"
+    },
+    {
+     "bud": "4♠",
+     "noegle": "gra",
+     "viser": "Rent minimum uden kontrol i klør, ruder og hjerter; slå af i udgang"
+    }
+   ],
+   "note": "Pas er ikke en mulighed: 3NT er et cuebid, og trumf er aftalt. Svarer melder billigste kontrol, også med et minimum, fordi åbner har vist ekstra. Åbner fortsætter derefter med nøglekortspørgsmål (RKCB) eller flere cuebids; det er ikke med i træneren."
+  }
+ ],
+ "indmelding": [
+  {
+   "situation": "Modparten melder ind eller dobler i forløbet",
+   "noegle": "gra",
+   "regel": "Træneren dækker kun uforstyrret meldeforløb; kilderne beskriver ikke Serious 3NT i konkurrence."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     11,
+     8,
+     7,
+     4,
+     2
+    ],
+    "H": [],
+    "D": [
+     11
+    ],
+    "C": [
+     14,
+     13,
+     11,
+     5,
+     3
+    ]
+   },
+   "svar": "3NT",
+   "forklaring": "17 hp og fordelingen 7-0-1-5: 3NT. Meldingen viser: Serious 3NT (alerteres): 15+ hp og seriøs sleminteresse. Svarer melder sin billigste kontrol, også med et minimum."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     7,
+     5,
+     2
+    ],
+    "H": [
+     11
+    ],
+    "D": [
+     11
+    ],
+    "C": [
+     14,
+     11,
+     9,
+     8,
+     6,
+     2
+    ]
+   },
+   "svar": "4♣",
+   "forklaring": "14 hp og fordelingen 5-1-1-6: 4♣. Meldingen viser: Cuebid i klør (alerteres): minimum (12–14 hp) med en kontrol i klør, uden seriøs sleminteresse."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     10,
+     7,
+     4,
+     2
+    ],
+    "H": [],
+    "D": [
+     14,
+     13,
+     12,
+     11,
+     7,
+     3
+    ],
+    "C": [
+     6,
+     5
+    ]
+   },
+   "svar": "4♦",
+   "forklaring": "13 hp og fordelingen 5-0-6-2: 4♦. Meldingen viser: Cuebid i ruder (alerteres): minimum (12–14 hp) med en kontrol i ruder og ingen i klør, uden seriøs sleminteresse."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     11,
+     5,
+     3
+    ],
+    "H": [],
+    "D": [
+     12,
+     11,
+     9,
+     7,
+     5
+    ],
+    "C": [
+     11,
+     10,
+     6
+    ]
+   },
+   "svar": "4♥",
+   "forklaring": "12 hp og fordelingen 5-0-5-3: 4♥. Meldingen viser: Cuebid i hjerter (alerteres): minimum (12–14 hp) med en kontrol i hjerter og ingen i klør og ruder, uden seriøs sleminteresse."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     12,
+     9,
+     7,
+     5
+    ],
+    "H": [
+     12,
+     11
+    ],
+    "D": [
+     12,
+     10,
+     9
+    ],
+    "C": [
+     12,
+     11,
+     8
+    ]
+   },
+   "svar": "4♠",
+   "forklaring": "13 hp og fordelingen 5-2-3-3: 4♠. Meldingen viser: Rent minimum (12–14 hp) uden kontrol i klør, ruder og hjerter: ingen sleminteresse, spil udgang."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     12,
+     11,
+     9,
+     6,
+     3,
+     2
+    ],
+    "H": [],
+    "D": [],
+    "C": [
+     14,
+     13,
+     12,
+     7,
+     6,
+     5
+    ]
+   },
+   "svar": "4♣",
+   "forklaring": "16 hp og fordelingen 7-0-0-6: 4♣. Meldingen viser: Cuebid i klør: en kontrol i klør (es, konge, singleton eller renonce). Også med et minimum, fordi åbners 3NT er seriøs."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     12,
+     7
+    ],
+    "H": [
+     11
+    ],
+    "D": [
+     13,
+     2
+    ],
+    "C": [
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     3
+    ]
+   },
+   "svar": "4♦",
+   "forklaring": "13 hp og fordelingen 3-1-2-7: 4♦. Meldingen viser: Cuebid i ruder: en kontrol i ruder og ingen i klør."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     2
+    ],
+    "H": [
+     13,
+     11,
+     5,
+     2
+    ],
+    "D": [
+     11,
+     2
+    ],
+    "C": [
+     12,
+     9,
+     3,
+     2
+    ]
+   },
+   "svar": "4♥",
+   "forklaring": "14 hp og fordelingen 3-4-2-4: 4♥. Meldingen viser: Cuebid i hjerter: en kontrol i hjerter og ingen i klør og ruder."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     7,
+     4
+    ],
+    "H": [
+     11,
+     10
+    ],
+    "D": [
+     12,
+     3
+    ],
+    "C": [
+     12,
+     11,
+     9,
+     7,
+     2
+    ]
+   },
+   "svar": "4♠",
+   "forklaring": "13 hp og fordelingen 4-2-2-5: 4♠. Meldingen viser: Rent minimum uden kontrol i klør, ruder og hjerter: slå af i udgang."
+  }
+ ],
+ "faldgruber": [
+  "3NT er kun Serious 3NT, når en major er aftalt som trumf i et udgangskrav. Med en minor som trumf eller uden aftalt trumf (fx 1♠ – 2♠ eller 1♠ – 3♠ som invitation) er 3NT et naturligt spilforslag.",
+  "Pas efter Serious 3NT er aldrig en mulighed: spar er aftalt, og 3NT er et cuebid. Svarer melder billigste kontrol eller 4♠.",
+  "Svarer cuebidder også med et minimum, fordi åbner har vist ekstra. Et cuebid fra åbner i stedet for 3NT viser derimod et minimum og ikke seriøs sleminteresse.",
+  "4♠ viser et rent minimum uden kontrol i klør, ruder og hjerter. Har åbner en kontrol i klør, melder han 4♣ (billigste cuebid), ikke 4♠.",
+  "Mange spiller reglen omvendt (Non-serious 3NT: 3NT viser et minimum, og cuebids er de seriøse). Aftal og alerter, hvilken version I spiller."
+ ],
+ "aabne": [
+  "Kilderne giver ingen hp-grænser. Træneren bruger 15+ hp til 3NT og 12–14 hp til cuebids og 4♠, efter Marlowes tredeling af åbner (12–14, 15–17, 18+) på BBO. Unit 390 skriver, at 3NT ikke viser et bestemt antal point.",
+  "Kontrol er her første og anden omgangs kontrol (es, konge, singleton, renonce). Kilderne nævner også Italian-style cuebids; andre bruger kun esser og konger.",
+  "Hjerter som trumf er ikke med: bridgebum bruger 3♠ som seriøst bud, mens Unit 390 lader 3NT benægte kontrol i spar. Jacoby 2NT (1♠ – 2NT – 3♠) er heller ikke med, fordi kilderne ikke gennemgår forløbet.",
+  "Svarers 4NT (RKCB) direkte efter 3NT og fortsættelsen efter cuebids er ikke med i træneren."
+ ],
+ "relaterede": [
+  "Cuebids og RKC 1430",
+  "Jacoby 2NT",
+  "Splinter"
+ ],
+ "traener": {
+  "url": "traener.html?k=serious-3nt",
+  "pool": "pools/serious-3nt.json"
+ }
+}

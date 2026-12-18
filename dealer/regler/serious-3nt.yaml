@@ -1,0 +1,65 @@
+Serious 3NT (slemforsøg efter major-fit i udgangskrav)
+beskrivelse: Når en major er aftalt som trumf på 3-trinnet i et udgangskrav (1♠ – 2♣ – 2♠ – 3♠), er 3NT ikke et spilforslag men Serious 3NT (alerteres): åbner har ekstra styrke og seriøs sleminteresse, og makker skal melde sin billigste kontrol, også med et minimum. Et cuebid på 4-trinnet i stedet for 3NT viser et minimum med en kontrol (ingen seriøs sleminteresse), og 4♠ er et rent minimum.
+
+# Regelfilen er bygget efter kritisk gennemgang og kildetjek (se docs/specs/SPEC-serious-3nt-traener.md):
+#  - Serious 3NT (Eric Rodwell): efter 1♠ – 2♣ – 2♠ – 3♠ er 3NT stærk og seriøs om slem, 4♣/4♦/4♥ er cuebids uden ekstra styrke, og 4♠ er et rent minimum (Wikipedia, bridgebum.com). Flere spiller det omvendt (Non-serious 3NT); træneren bruger den oprindelige.
+#  - Kilderne angiver ingen hp-grænse ("det er nonsens at sige, at Serious 3NT viser 18 hp", Unit 390). Træneren bruger Marlowes tredeling af åbner (12–14 / 15–17 / 18+) og tager 15+ hp til 3NT og 12–14 hp til cuebids og 4♠. Det er mit skøn, ikke kildernes tal.
+#  - Kontrol = es, konge, singleton eller renonce i farven (første og anden omgangs kontrol, Italian-style; Unit 390). Cuebuddet er den billigste farve, hvor hånden har en kontrol.
+#  - 4♠ efter 3NT og som åbners afslag = ingen kontrol i klør, ruder eller hjerter (rent minimum, Wikipedia). Franks udkast lod også en kontrol i klør give 4♠; det er rettet: en kontrol i klør giver 4♣ (billigste cuebid).
+#  - Efter 3NT passer man ikke: 3NT er et cuebid, ikke et spilforslag, og trumffarven er aftalt. Pas er derfor ikke en rigtig melding i nogen situation.
+#  - Svarer efter 3NT melder billigste kontrol (4♣, 4♦, 4♥) eller 4♠ uden kontrol (bridgebum). 4NT (RKCB) direkte er ikke belagt som svar og er uden for.
+#  - Kun spar som trumf. Hjerter er uden for (kilderne er uenige om, hvilket bud der er seriøst), og med en minor som trumf er 3NT et naturligt spilforslag.
+#  - Meldeforløbet er uforstyrret (modstanderne passer). `rolle` følger hånden: Åbner/Svarer.
+
+situationer:
+
+  # Åbners valg efter 1♠ – 2♣ – 2♠ – 3♠
+  - id: aabner_efter_3sp
+    forloeb: "1♠ - Pas - 2♣ - Pas - 2♠ - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 12 og hp <= 18 og spar >= 5 og (spar >= 6 eller hjerter <= 3)"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 15"
+        naeste: "svarer_efter_3nt"
+        viser: "Serious 3NT (alerteres): 15+ hp og seriøs sleminteresse. Svarer melder sin billigste kontrol, også med et minimum"
+        viser_en: "Serious 3NT (alerted): 15+ HCP and serious slam interest. Responder shows his cheapest control, even with a minimum"
+      - melding: "4♣"
+        betingelse: "hp <= 14 og kontrol(kloer) > 0"
+        viser: "Cuebid i klør (alerteres): minimum (12–14 hp) med en kontrol i klør, uden seriøs sleminteresse"
+        viser_en: "Cue bid in clubs (alerted): a minimum (12–14 HCP) with a club control and no serious slam interest"
+      - melding: "4♦"
+        betingelse: "hp <= 14 og kontrol(kloer) == 0 og kontrol(ruder) > 0"
+        viser: "Cuebid i ruder (alerteres): minimum (12–14 hp) med en kontrol i ruder og ingen i klør, uden seriøs sleminteresse"
+        viser_en: "Cue bid in diamonds (alerted): a minimum (12–14 HCP) with a diamond control and none in clubs, no serious slam interest"
+      - melding: "4♥"
+        betingelse: "hp <= 14 og kontrol(kloer) == 0 og kontrol(ruder) == 0 og kontrol(hjerter) > 0"
+        viser: "Cuebid i hjerter (alerteres): minimum (12–14 hp) med en kontrol i hjerter og ingen i klør og ruder, uden seriøs sleminteresse"
+        viser_en: "Cue bid in hearts (alerted): a minimum (12–14 HCP) with a heart control and none in clubs and diamonds, no serious slam interest"
+      - melding: "4♠"
+        betingelse: "hp <= 14 og kontrol(kloer) == 0 og kontrol(ruder) == 0 og kontrol(hjerter) == 0"
+        viser: "Rent minimum (12–14 hp) uden kontrol i klør, ruder og hjerter: ingen sleminteresse, spil udgang"
+        viser_en: "A pure minimum (12–14 HCP) with no control in clubs, diamonds or hearts: no slam interest, play game"
+
+  # Svarers valg efter Serious 3NT
+  - id: svarer_efter_3nt
+    forloeb: "1♠ - Pas - 2♣ - Pas - 2♠ - Pas - 3♠ - Pas - 3NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 12 og hp <= 17 og spar >= 3 og kloer >= 4"
+    regler:
+      - melding: "4♣"
+        betingelse: "kontrol(kloer) > 0"
+        viser: "Cuebid i klør: en kontrol i klør (es, konge, singleton eller renonce). Også med et minimum, fordi åbners 3NT er seriøs"
+        viser_en: "Cue bid in clubs: a club control (ace, king, singleton or void). Even with a minimum, because opener's 3NT is serious"
+      - melding: "4♦"
+        betingelse: "kontrol(kloer) == 0 og kontrol(ruder) > 0"
+        viser: "Cuebid i ruder: en kontrol i ruder og ingen i klør"
+        viser_en: "Cue bid in diamonds: a diamond control and none in clubs"
+      - melding: "4♥"
+        betingelse: "kontrol(kloer) == 0 og kontrol(ruder) == 0 og kontrol(hjerter) > 0"
+        viser: "Cuebid i hjerter: en kontrol i hjerter og ingen i klør og ruder"
+        viser_en: "Cue bid in hearts: a heart control and none in clubs and diamonds"
+      - melding: "4♠"
+        betingelse: "kontrol(kloer) == 0 og kontrol(ruder) == 0 og kontrol(hjerter) == 0"
+        viser: "Rent minimum uden kontrol i klør, ruder og hjerter: slå af i udgang"
+        viser_en: "A pure minimum with no control in clubs, diamonds or hearts: sign off in game"
