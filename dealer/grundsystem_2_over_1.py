@@ -4,7 +4,8 @@ dealer/regler/grundsystem-2-over-1.yaml på samme måde som Feature Ask, Kokish 
 filen og finder de rigtige svar. Ret reglerne i regelfilen og kør `python3 build_pools.py grundsystem-2-over-1`.
 
 Meldeforløbet er uforstyrret (modstanderne passer). Rollen er hånden: Svarer (over 1♥/1♠) eller Åbner (efter 1NT).
-Fire situationer. Hænder uden en passende regel (huller) kommer ikke i puljen.
+Syv situationer: svarer over 1♥ og 1♠, åbner efter 1NT, åbner efter 1♥-1♠ og åbner efter enkelt hævning (1♥-2♥, 1♠-2♠).
+Hænder uden en passende regel (huller) kommer ikke i puljen.
 """
 import os
 import random
@@ -145,7 +146,7 @@ def _spoergsmaal(q, rigtig, forkerte, hvorfor):
 
 
 def bonus(sid):
-    """Svarer: hvad viser 1NT, og hvad lover en to over en? Åbner: hvad viser 2NT og en reverse?"""
+    """Svarer: hvad viser 1NT, og hvad lover en to over en? Åbner: spørgsmål efter meldeforløbet."""
     if sid.startswith('svarer'):
         return _spoergsmaal(
             ("Hvad viser svarers 1NT over makkers 1♥ eller 1♠ i to over en?", "What does responder's 1NT over partner's 1♥ or 1♠ show in two over one?"),
@@ -153,6 +154,20 @@ def bonus(sid):
             [("6–9 hp og ikke krav (som i Standard American)", "6–9 HCP and not forcing (as in Standard American)"), ("13+ hp og udgangskrav", "13+ HCP and game forcing")],
             ("1NT er forcerende og rummer alt fra 6 til 12 hp, også hænder med 3 trumf og 10–12 hp (kilderne er uenige om dem). En ny farve på 2-trinnet viser 13+ hp og er udgangskrav.",
              "1NT is forcing and holds anything from 6 to 12 HCP, also hands with three trumps and 10–12 HCP (the sources disagree). A new suit at the two level shows 13+ HCP and is game forcing."))
+    if sid in ('aabner_1hj_2hj', 'aabner_1sp_2sp'):
+        return _spoergsmaal(
+            ("Hvornår passer åbner efter makkers enkelte hævning (2M), og hvornår inviterer han?", "When does opener pass after partner's single raise (2M), and when does he invite?"),
+            ("Pas med højst 15 hp, 3M med 16–18 hp (invit) og 4M med 19+ hp", "Pass with at most 15 HCP, 3M with 16–18 HCP (invite) and 4M with 19+ HCP"),
+            [("Pas med højst 12 hp, 3M med 13–15 hp og 4M med 16+ hp", "Pass with at most 12 HCP, 3M with 13–15 HCP and 4M with 16+ HCP"), ("Altid pas, fordi hævningen er svag", "Always pass, because the raise is weak")],
+            ("Svarer har 6–9 hp, så 15 + 9 giver højst 24 hp (ingen udgang). Fra 16 hp er udgang mulig, og med 19+ hp er den der selv med 6 hp (grænserne er regnet, kun 3M 16–18 er fra en kilde).",
+             "Responder has 6–9 HCP, so 15 + 9 gives at most 24 HCP (no game). From 16 HCP game is possible, and with 19+ HCP it is there even opposite 6 HCP (the limits are calculated, only 3M 16–18 is from a source)."))
+    if sid == 'aabner_1hj_1sp':
+        return _spoergsmaal(
+            ("Hvad melder åbner med 4+ spar efter 1♥ – 1♠?", "What does opener bid with 4+ spades after 1♥ – 1♠?"),
+            ("Hæver spar: 2♠ med højst 15 hp, 3♠ med 16–18 hp og 4♠ med 19+ hp", "Raises spades: 2♠ with at most 15 HCP, 3♠ with 16–18 HCP and 4♠ with 19+ HCP"),
+            [("Melder 1NT med enhver minimumshånd", "Bids 1NT with any minimum hand"), ("Rebyder hjerter, fordi 1♠ kan være en 4-farve", "Rebids hearts, because 1♠ can be a four-card suit")],
+            ("1♠ er ikke begrænset, så åbner må melde igen. Med 4+ spar er der et fit på 8 kort, og hævningen følger de fælles grænser 12–15, 16–18 og 19+.",
+             "1♠ is unlimited, so opener must bid again. With 4+ spades there is an eight-card fit, and the raise follows the common limits 12–15, 16–18 and 19+."))
     return _spoergsmaal(
         ("Hvad viser åbners 2NT efter 1NT-svaret?", "What does opener's 2NT show after the 1NT response?"),
         ("Jævn 18–19 hp: mere end en 1NT-åbning, inviterer til udgang", "Balanced 18–19 HCP: more than a 1NT opening, invites game"),
