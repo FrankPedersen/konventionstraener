@@ -480,7 +480,7 @@ def traek_rigtig_haand():
 
 def huljaeger(k, sid, antal=200000, seed=1):
     """Tæller huller, overlap og døde regler over ægte tilfældige hænder (kun hænder, der kan stå i situationen).
-    Giver { 'n', 'uden_for', 'huller': {fordeling: antal}, 'hul_i_alt', 'overlap', 'dækning': {regelnr: antal} }."""
+    Giver { 'n', 'uden_for', 'andel_uden_for', 'huller': {fordeling: antal}, 'hul_i_alt', 'overlap', 'dækning': {regelnr: antal} }."""
     random.seed(seed)
     huller, overlap, daek, uf, n, hul_n = {}, 0, {}, 0, 0, 0
     s = k.situationer[sid]
@@ -503,4 +503,51 @@ def huljaeger(k, sid, antal=200000, seed=1):
             overlap += 1
         i = s['regler'].index(pas[0])
         daek[i] = daek.get(i, 0) + 1
-    return {'n': n, 'uden_for': uf, 'huller': huller, 'hul_i_alt': hul_n, 'overlap': overlap, 'dækning': daek}
+    return {'n': n, 'uden_for': uf, 'andel_uden_for': (uf / n if n else 0.0), 'huller': huller, 'hul_i_alt': hul_n, 'overlap': overlap, 'dækning': daek}
+
+
+def _traek_form(form, hoej):
+    """Kort i en given fordeling; med hoej trækkes høje kort tre gange så ofte (så også 17+ hp bliver almindeligt)."""
+    hand = {}
+    for s_, n_ in zip(SUITS, form):
+        ranks = list(range(2, 15))
+        v = [3 if r >= 11 else 1 for r in ranks] if hoej else [1] * 13
+        valgt = []
+        for _ in range(n_):
+            i = random.choices(range(len(ranks)), weights=v)[0]
+            valgt.append(ranks.pop(i))
+            v.pop(i)
+        hand[s_] = sorted(valgt, reverse=True)
+    return hand
+
+
+def huljaeger_fuld(k, sid, forsoeg=300, seed=1):
+    """Huljæger over alle 560 fordelinger og alle pointtal, de kan få (én hånd pr. par, trukket med højst `forsoeg` forsøg pr. fordeling,
+    halvdelen med flest høje kort). Fanger huller i sjældne fordelinger, som 200.000 tilfældige spil kan overse.
+    Gælder regler, der kun afhænger af fordeling og hp; en regel med toppe() eller stop() prøves kun på de hænder, der er trukket.
+    Giver { 'par', 'uden_for', 'huller': [(fordeling, hp)], 'overlap': [(fordeling, hp)] }."""
+    tilstand = random.getstate()
+    random.seed(seed)
+    par, uf, huller, overlap = 0, 0, [], []
+    set_ = set()
+    for form in FORMER:
+        for i in range(forsoeg):
+            hand = _traek_form(form, i % 2 == 0)
+            h = Haand(hand)
+            nogle = (form, h.hp)
+            if nogle in set_:
+                continue
+            set_.add(nogle)
+            if not k.naar_frem(sid, h):
+                continue
+            par += 1
+            if k.uden_for(sid, h):
+                uf += 1
+                continue
+            pas = k.passer(sid, h)
+            if not pas:
+                huller.append(nogle)
+            elif len(pas) > 1:
+                overlap.append(nogle)
+    random.setstate(tilstand)
+    return {'par': par, 'uden_for': uf, 'huller': huller, 'overlap': overlap}
