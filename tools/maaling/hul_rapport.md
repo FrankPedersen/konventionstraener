@@ -8,6 +8,7 @@ Giv: 8000, seed 20261218, kontrolsum b3f4d7045d3e6f8a
 | Dansk Bridge Standard | 1726 | 316 (18.3 %) | 899 (52.1 %) | 0 | 511 (29.6 %) | 6274 |
 | Nordisk Standard | 1726 | 316 (18.3 %) | 866 (50.2 %) | 0 | 544 (31.5 %) | 6274 |
 | Center-system | 1963 | 342 (17.4 %) | 1148 (58.5 %) | 0 | 473 (24.1 %) | 6037 |
+| Præcisionsklør | 1561 | 465 (29.8 %) | 875 (56.1 %) | 0 | 221 (14.2 %) | 6439 |
 
 ## Nøgletal på fuldførte forløb (eget udsnit)
 
@@ -17,6 +18,7 @@ Giv: 8000, seed 20261218, kontrolsum b3f4d7045d3e6f8a
 | Dansk Bridge Standard | 316 | 82.9 % | 49.4 % | 66.5 % | 2.18 ± 0.33 |
 | Nordisk Standard | 316 | 82.9 % | 49.4 % | 66.5 % | 2.18 ± 0.33 |
 | Center-system | 342 | 81.9 % | 50.6 % | 65.5 % | 2.65 ± 0.38 |
+| Præcisionsklør | 465 | 89.0 % | 54.0 % | 66.5 % | 1.56 ± 0.23 |
 
 ## Fælles fuldført snitflade (243 giv)
 
@@ -26,6 +28,8 @@ Giv: 8000, seed 20261218, kontrolsum b3f4d7045d3e6f8a
 | Dansk Bridge Standard | 243 | 84.4 % | 44.0 % | 64.2 % | 2.33 ± 0.38 |
 | Nordisk Standard | 243 | 84.4 % | 44.0 % | 64.2 % | 2.33 ± 0.38 |
 | Center-system | 243 | 84.4 % | 44.0 % | 64.2 % | 2.33 ± 0.38 |
+
+Præcisionsklør er **ikke** med i den fælles snitflade (åbner har 11–15 hp mod 12+ hos de andre, og forløbene stopper ved åbners genmelding); dens tal ovenfor er derfor ikke sammenlignelige med de andres.
 
 Snitfladen er et skævt udsnit: systemerne fuldfører i forskellige hænder (se profilen af de forløb, der ikke fuldføres, i hulrapporten).
 
@@ -125,3 +129,30 @@ Hver række er en sekvens, hvor motoren stoppede. **UFULDSTÆNDIG** = ingen situ
 | 12 | UFULDSTÆNDIG | `1♠ - Pas - 2♥ - Pas - ?` | 64 | 3.3 % | 12–19, 14 | 5-2-3-3 (5), 6-1-3-3 (4), 4-3-3-3 (4) | 4–7 |
 | 13 | UFULDSTÆNDIG | `1♥ - Pas - 3♥ - Pas - ?` | 37 | 1.9 % | 12–18, 14 | 3-4-3-3 (8), 2-5-4-2 (4), 4-4-3-2 (4) | 4–6 |
 | 14 | UFULDSTÆNDIG | `1♠ - Pas - 3♠ - Pas - ?` | 29 | 1.5 % | 12–17, 14 | 4-3-3-3 (8), 5-3-4-1 (2), 5-3-3-2 (2) | 4–7 |
+
+## Præcisionsklør
+
+1096 af 1561 forløb i omfang stoppede.
+
+| # | Status | Sekvens | Antal | % af i omfang | hp (min–maks, median) | Hyppigste fordelinger | Trumf i åbners farve (min–maks) |
+|---|---|---|---|---|---|---|---|
+| 1 | UFULDSTÆNDIG | `1♥ - Pas - 1♠ - Pas - ?` | 169 | 10.8 % | 11–15, 12 | 2-5-3-3 (9), 2-5-4-2 (8), 4-5-2-2 (8) | 5–8 |
+| 2 | UFULDSTÆNDIG | `1♠ - Pas - 1NT - Pas - ?` | 166 | 10.6 % | 11–15, 12 | 5-3-2-3 (11), 5-3-3-2 (11), 5-4-3-1 (10) | 5–8 |
+| 3 | UDEN FOR | `1♥ - Pas - ?` | 131 | 8.4 % | 2–17, 11 | 4-3-2-4 (11), 4-3-3-3 (10), 4-4-3-2 (10) | 0–6 |
+| 4 | UFULDSTÆNDIG | `1♠ - Pas - 2♠ - Pas - ?` | 125 | 8.0 % | 11–15, 12 | 5-2-4-2 (9), 5-4-2-2 (9), 6-2-3-2 (7) | 5–8 |
+| 5 | UDEN FOR | `1♠ - Pas - ?` | 90 | 5.8 % | 3–19, 12 | 3-4-4-2 (9), 2-4-3-4 (8), 2-4-4-3 (6) | 1–5 |
+| 6 | UFULDSTÆNDIG | `1♥ - Pas - 2♥ - Pas - ?` | 69 | 4.4 % | 11–15, 12 | 3-6-2-2 (5), 2-5-3-3 (5), 2-5-4-2 (4) | 5–7 |
+| 7 | UFULDSTÆNDIG | `1♥ - Pas - 1NT - Pas - ?` | 66 | 4.2 % | 11–15, 12 | 4-6-2-1 (5), 2-5-4-2 (5), 2-5-2-4 (4) | 5–8 |
+| 8 | UFULDSTÆNDIG | `1♠ - Pas - 2♦ - Pas - ?` | 50 | 3.2 % | 11–15, 12 | 5-2-2-4 (5), 5-4-1-3 (5), 6-3-1-3 (4) | 5–7 |
+| 9 | UFULDSTÆNDIG | `1♠ - Pas - 3♠ - Pas - ?` | 43 | 2.8 % | 11–15, 12 | 5-4-2-2 (6), 5-2-3-3 (4), 5-3-2-3 (3) | 5–7 |
+| 10 | UFULDSTÆNDIG | `1♠ - Pas - 2♣ - Pas - ?` | 37 | 2.4 % | 11–15, 12 | 5-4-2-2 (6), 5-2-4-2 (4), 6-3-2-2 (3) | 5–8 |
+| 11 | UFULDSTÆNDIG | `1♠ - Pas - 2NT - Pas - ?` | 24 | 1.5 % | 11–15, 12 | 5-4-1-3 (3), 5-4-3-1 (3), 5-4-2-2 (2) | 5–7 |
+| 12 | UFULDSTÆNDIG | `1♥ - Pas - 2♠ - Pas - ?` | 20 | 1.3 % | 11–14, 12 | 1-5-5-2 (2), 4-6-1-2 (2), 1-5-3-4 (2) | 5–8 |
+| 13 | UFULDSTÆNDIG | `1♥ - Pas - 2NT - Pas - ?` | 18 | 1.2 % | 11–14, 12 | 2-5-4-2 (4), 1-5-4-3 (2), 2-5-2-4 (2) | 5–6 |
+| 14 | UFULDSTÆNDIG | `1♥ - Pas - 3♥ - Pas - ?` | 18 | 1.2 % | 11–15, 13 | 2-5-4-2 (4), 1-5-4-3 (3), 4-5-1-3 (2) | 5–6 |
+| 15 | UFULDSTÆNDIG | `1♥ - Pas - 2♣ - Pas - ?` | 18 | 1.2 % | 11–15, 11 | 2-5-4-2 (3), 4-5-3-1 (2), 2-6-4-1 (2) | 5–7 |
+| 16 | UFULDSTÆNDIG | `1♥ - Pas - 2♦ - Pas - ?` | 16 | 1.0 % | 11–15, 13 | 2-6-2-3 (2), 4-5-2-2 (2), 2-7-0-4 (1) | 5–8 |
+| 17 | UFULDSTÆNDIG | `1♠ - Pas - 2♥ - Pas - ?` | 12 | 0.8 % | 11–14, 12 | 5-2-5-1 (1), 6-2-4-1 (1), 5-1-3-4 (1) | 5–7 |
+| 18 | UFULDSTÆNDIG | `1♠ - Pas - 4♣ - Pas - ?` | 9 | 0.6 % | 11–15, 12 | 5-2-2-4 (2), 5-2-5-1 (2), 5-2-3-3 (1) | 5–5 |
+| 19 | UFULDSTÆNDIG | `1♥ - Pas - 4♣ - Pas - ?` | 4 | 0.3 % | 11–13, 13 | 3-6-1-3 (1), 3-5-4-1 (1), 2-5-1-5 (1) | 5–6 |
+| 20 | UFULDSTÆNDIG | `1♥ - Pas - 4♦ - Pas - ?` | 3 | 0.2 % | 11–14, 11 | 3-5-4-1 (1), 2-5-4-2 (1), 3-5-3-2 (1) | 5–5 |
