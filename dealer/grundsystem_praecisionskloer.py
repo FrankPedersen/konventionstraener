@@ -1,8 +1,8 @@
 """
-Grundsystem Præcisionsklør: åbningsvalget som 1. hånd og svarers melding på 1♣ – træner bygget af regelfilen dealer/regler/grundsystem-praecisionskloer.yaml på samme måde som
+Grundsystem Præcisionsklør: åbningsvalget som 1. hånd, svarers melding på 1♣ og svarers melding på 1♥ og 1♠ – træner bygget af regelfilen dealer/regler/grundsystem-praecisionskloer.yaml på samme måde som
 Benjamin og Grundsystem 2 over 1. Ret reglerne i regelfilen og kør `python3 build_pools.py grundsystem-praecisionskloer`.
 
-Meldeforløbet er uforstyrret. Rollen er hånden: Åbner. Én situation. Hænder uden en passende regel (huller) kommer ikke i puljen.
+Meldeforløbet er uforstyrret. Rollen er hånden: Åbner i åbningsvalget, ellers Svarer. Hænder uden en passende regel (huller) kommer ikke i puljen.
 """
 import os
 import random
@@ -124,6 +124,10 @@ def calls(sid):
     """Meldeknapperne: reglernes meldinger, Pas og nærliggende bud (svar kun over 1♣)."""
     if sid == 'aabning':
         c = {'Pas', '1♣', '1♦', '1♥', '1♠', '1NT', '2♣', '2♦', '2♥', '2♠', '2NT'}
+    elif sid == 'svar_1hj':
+        c = {'Pas', '1♠', '1NT', '2♣', '2♦', '2♥', '2♠', '2NT', '3♠', '3♥', '3NT', '4♣', '4♦'}
+    elif sid == 'svar_1sp':
+        c = {'Pas', '1NT', '2♣', '2♦', '2♥', '2♠', '2NT', '3♠', '3NT', '4♣', '4♦', '4♥'}
     else:
         c = {'Pas', '1♦', '1♥', '1♠', '1NT', '2♣', '2♦', '2♥', '2♠', '2NT', '3NT'}
     return sorted(c, key=lambda x: (0, 0) if x == 'Pas' else (1, rang(x)))
@@ -136,6 +140,15 @@ def _spoergsmaal(q, rigtig, forkerte, hvorfor):
 
 def bonus(sid):
     """Åbning: hvad viser 2♦? Svar: hvad viser 1♦ over 1♣?"""
+    if sid in ('svar_1hj', 'svar_1sp'):
+        m, v = ('♥', 'hjerter') if sid == 'svar_1hj' else ('♠', 'spar')
+        me, ve = ('♥', 'hearts') if sid == 'svar_1hj' else ('♠', 'spades')
+        return _spoergsmaal(
+            (f"Hvad viser 2NT som svar på 1{m} i Præcisionsklør?", f"What does 2NT show in response to 1{me} in Precision Club?"),
+            (f"Jacoby 2NT: 13+ hp, 4+ {v} og ingen singleton eller renonce; udgangskrav", f"Jacoby 2NT: 13+ HCP, 4+ {ve} and no singleton or void; game forcing"),
+            [("En naturlig jævn hånd med 11–12 hp", "A natural balanced hand with 11–12 HCP"), (f"En jævn hånd med 13–15 hp og 3 {v}", f"A balanced hand with 13–15 HCP and 3 {ve}")],
+            ("Ingen af de læste kilder har en naturlig 2NT; en jævn hånd med 11–12 hp uden støtte melder 1NT (8–12 hp), og 2NT er Jacoby med udgangskrav.",
+             "None of the sources read has a natural 2NT; a balanced hand with 11–12 HCP and no support bids 1NT (8–12 HCP), and 2NT is Jacoby, game forcing."))
     if sid != 'aabning':
         return _spoergsmaal(
             ("Hvad viser 1♦ som svar på Præcisionsklørs 1♣?", "What does 1♦ show in response to the Precision 1♣?"),

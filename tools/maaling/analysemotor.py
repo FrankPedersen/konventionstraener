@@ -14,7 +14,10 @@ Afgrænsning (Franks svar 19. dec 2026):
    5-korts major-regel fra maal2.std_opening (erklæret antagelse, ingen af dem har en åbningsregelfil).
  - Streng tilstand: der gættes aldrig på Pas. Et forløb er fuldført, når en regel melder Pas efter makkers bud, eller når
    sidste bud er et udgangs- eller slembud uden en situation efter sig (3NT, 4♥, 4♠, 5♣, 5♦, 6- og 7-bud).
- - Polsk klør og Præcisionsklør er ikke med (de har ikke svar på 1♣).
+ - Præcisionsklør er med (svar på 1♥/1♠, SPEC-praecision-svar-1m.md) med sin egen åbningsregel (aabning-situationen): kun giv, hvor åbner åbner 1♥/1♠
+   (11–15 hp; jævn 13–15 åbner 1NT), er i omfang. Systemet står i alle tabeller, men IKKE i den fælles snitflade, fordi dets åbner har 11–15 hp mod 12+ hos
+   de andre (andre åbningshænder) og kun få forløb fuldføres, før åbners genmelding er skrevet. Splinteren 4♥ efter 1♠ er ikke et udgangsbud her.
+ - Polsk klør er ikke med (den har ikke svar på 1♥/1♠).
 """
 import collections
 import hashlib
@@ -29,7 +32,10 @@ sys.path.insert(0, HER)
 import maal2 as M  # noqa: E402  (giv, DDS-opslag, score, IMP-tabel og regelfilerne som i den tidligere måling)
 from maal2 import R, SUITS, Deal, Denom, Player, calc_all_tables  # noqa: E402
 
-SYSTEMER = ['2/1', 'Dansk Bridge Standard', 'Nordisk Standard', 'Center-system']
+SYSTEMER = ['2/1', 'Dansk Bridge Standard', 'Nordisk Standard', 'Center-system']   # den fælles snitflade
+PRAECISION = 'Præcisionsklør'
+ALLE = SYSTEMER + [PRAECISION]   # alle tabeller undtagen snitfladen
+M.K[PRAECISION] = R.laes(os.path.join(M.ROD, 'dealer', 'regler', 'grundsystem-praecisionskloer.yaml'), roller={}, ejer_kaede=True)
 SEED = 20261218
 STRAINS = {'♣': 'C', '♦': 'D', '♥': 'H', '♠': 'S', 'NT': 'N'}
 DENOM = {'C': Denom.clubs, 'D': Denom.diamonds, 'H': Denom.hearts, 'S': Denom.spades, 'N': Denom.nt}
@@ -54,6 +60,9 @@ def er_udgang_eller_slem(bud):
 
 def aabning(navn, hand):
     """Åbningsmelding ('1♥'/'1♠'), eller None, hvis hånden ikke åbner 1♥/1♠ efter systemets regler."""
+    if navn == PRAECISION:
+        m, _ = M.K[PRAECISION].svar('aabning', R.Haand(hand))
+        return m if m in ('1♥', '1♠') else None
     return M.center_opening(hand) if navn == 'Center-system' else M.std_opening(hand)
 
 
@@ -72,7 +81,8 @@ def meld(navn, hands, opener_i, op):
         sid = FORLOEB[navn].get(nøgle)
         sidste = bud_af[-1][0]
         if sid is None:
-            if er_udgang_eller_slem(sidste):
+            splinter = navn == PRAECISION and len(bud_af) == 2 and bud_af[0][0] == '1♠' and sidste == '4♥'   # 4♥ efter 1♠ er splinter, ikke udgang
+            if er_udgang_eller_slem(sidste) and not splinter:
                 return dict(status=FULDFOERT, seq=seq, bud_af=bud_af, slut='terminal')
             return dict(status=UFULDSTAENDIG, seq=nøgle, hvem=nu, haand=haand[nu])
         m, regel = K.svar(sid, haand[nu])
@@ -172,9 +182,9 @@ def profil(h):
 def kør(n=8000, seed=SEED, ud=HER):
     deals = giv(n, seed)
     tabeller = dds_alle(deals, os.path.join('/tmp', f'dds_cache_{n}_{seed}.json'))
-    res = {s: [] for s in SYSTEMER}
+    res = {s: [] for s in ALLE}
     for di, (hs, t) in enumerate(zip(deals, tabeller)):
-        for navn in SYSTEMER:
+        for navn in ALLE:
             op = None
             for oi in (0, 2):
                 op = aabning(navn, hs[oi])
@@ -212,7 +222,7 @@ def tabeller(res):
     ud.append('## Fuldførelse pr. system\n')
     ud.append('| System | Giv i omfang (åbner 1♥/1♠) | Fuldført | UFULDSTÆNDIG | HUL | UDEN FOR | Uden for omfang |')
     ud.append('|---|---|---|---|---|---|---|')
-    for s in SYSTEMER:
+    for s in ALLE:
         c = collections.Counter(r['status'] for r in res[s])
         i_omf = sum(v for k, v in c.items() if k != OMFANG)
         ud.append(f'| {s} | {i_omf} | {c[FULDFOERT]} ({andel(c[FULDFOERT], i_omf)}) | {c[UFULDSTAENDIG]} ({andel(c[UFULDSTAENDIG], i_omf)}) | '
@@ -230,7 +240,7 @@ def tabeller(res):
     ud.append('## Nøgletal på fuldførte forløb (eget udsnit)\n')
     ud.append('| System | Fuldførte | Ramt niveau | Strain-træf | Kontrakt går hjem | IMP-tab pr. giv (95 % CI) |')
     ud.append('|---|---|---|---|---|---|')
-    for s in SYSTEMER:
+    for s in ALLE:
         ud.append(f'| {s} ' + nøgletal([r for r in res[s] if r['status'] == FULDFOERT]))
     ud.append('')
     # fælles snitflade: samme giv, åbner og åbning, og alle fuldfører
@@ -246,6 +256,7 @@ def tabeller(res):
     for s in SYSTEMER:
         ud.append(f'| {s} ' + nøgletal([by[d][s] for d in fælles]))
     ud.append('')
+    ud.append(f'Præcisionsklør er **ikke** med i den fælles snitflade (åbner har 11–15 hp mod 12+ hos de andre, og forløbene stopper ved åbners genmelding); dens tal ovenfor er derfor ikke sammenlignelige med de andres.\n')
     ud.append('Snitfladen er et skævt udsnit: systemerne fuldfører i forskellige hænder (se profilen af de forløb, der ikke fuldføres, i hulrapporten).\n')
     return '\n'.join(ud), fælles
 
@@ -255,7 +266,7 @@ def hul_rapport(res, topn=20):
           'Hver række er en sekvens, hvor motoren stoppede. **UFULDSTÆNDIG** = ingen situation i regelfilen for sekvensen; '
           '**HUL** = situationen findes, men ingen regel passer hånden; **UDEN FOR** = reglen siger bevidst, at hånden ikke er med. '
           'Profil = hp-spænd (minimum–maksimum, median) og de tre hyppigste fordelinger (spar-hjerter-ruder-klør) for den, der manglede en regel.\n']
-    for s in SYSTEMER:
+    for s in ALLE:
         stop = [r for r in res[s] if r['status'] in (UFULDSTAENDIG, HUL, UDEN_FOR)]
         ud.append(f'## {s}\n')
         i_omf = sum(r['status'] != OMFANG for r in res[s])
@@ -281,7 +292,7 @@ def regressionstest(res, deals, n_tjek=300):
     regnes 1M-kontraktens IMP-tab om direkte af endplays tabel med maal2's egne funktioner (M.tricks, M.best_score, M.score, M.imp)
     og sammenlignes med motorens tal. Returnerer (antal tjekket, liste af afvigelser)."""
     fejl, tjekket = [], 0
-    for s in SYSTEMER:
+    for s in ALLE:
         for r in res[s]:
             if r['deal'] >= n_tjek or r['status'] != FULDFOERT or r['seq'].count(' - ') != 2:
                 continue
