@@ -44,8 +44,12 @@ def parse(bud):
 
 
 def er_udgang_eller_slem(bud):
+    """Afsluttende bud (Franks regel 19. dec): 3NT, 4♥, 4♠, 5♣, 5♦ samt 5♥/5♠ og alle slembud (6- og 7-bud).
+    4NT og 5NT regnes ikke som afsluttende (kan være Blackwood eller mængdemelding), og 4♣/4♦ er ikke udgang."""
     lvl, st = parse(bud)
-    return lvl >= {'N': 3, 'H': 4, 'S': 4, 'C': 5, 'D': 5}[st]
+    if lvl >= 6:
+        return True
+    return (st == 'N' and lvl == 3) or (st in 'HS' and lvl in (4, 5)) or (st in 'CD' and lvl == 5)
 
 
 def aabning(navn, hand):
@@ -115,8 +119,7 @@ def dds_alle(deals, cache):
     if cache and os.path.exists(cache):
         data = json.load(open(cache))
         if data['sum'] == kontrolsum(deals) and len(data['tabeller']) == len(deals):
-            return [{(k[0], int(k[1])): v for k, v in (kk.split(',') and [((kk.split(',')[0], kk.split(',')[1]), v) for kk, v in t.items()]) } for t in data['tabeller']] if False else [
-                {(k.split(',')[0], int(k.split(',')[1])): v for k, v in t.items()} for t in data['tabeller']]
+            return [{(k.split(',')[0], int(k.split(',')[1])): v for k, v in t.items()} for t in data['tabeller']]
     ds = [Deal('N:' + ' '.join(M.pbn(x) for x in h)) for h in deals]
     tabs = []
     for i in range(0, len(ds), 10):
@@ -273,15 +276,25 @@ def hul_rapport(res, topn=20):
     return '\n'.join(ud)
 
 
-def regressionstest(res, deals):
-    """Giv, hvor svarer passer (0–5 hp): slutkontrakten skal være 1M med åbner som spiller; antallet skal være lig antallet i maal2-resultatet."""
-    fejl = []
+def regressionstest(res, deals, n_tjek=300):
+    """Uafhængig kontrol af DDS-opslag, spiller og IMP: for de første n_tjek giv, hvor svarer passer (forløb '1M - Pas - Pas'),
+    regnes 1M-kontraktens IMP-tab om direkte af endplays tabel med maal2's egne funktioner (M.tricks, M.best_score, M.score, M.imp)
+    og sammenlignes med motorens tal. Returnerer (antal tjekket, liste af afvigelser)."""
+    fejl, tjekket = [], 0
     for s in SYSTEMER:
         for r in res[s]:
-            if r['status'] == FULDFOERT and r['seq'].endswith('Pas - Pas') and len(r['seq'].split(' - ')) == 3 + 0 and r['seq'].startswith(r['op']):
-                if r['kontrakt'] != r['op'] or r['spiller'] != r['opener']:
-                    fejl.append((s, r['deal'], r['kontrakt']))
-    return fejl
+            if r['deal'] >= n_tjek or r['status'] != FULDFOERT or r['seq'].count(' - ') != 2:
+                continue
+            hs = deals[r['deal']]
+            tb = calc_all_tables([Deal('N:' + ' '.join(M.pbn(x) for x in hs))])[0]
+            st = 'H' if r['op'] == '1♥' else 'S'
+            d = DENOM[st]
+            stik = int(tb[d, Player.north if r['opener'] == 0 else Player.south])
+            ref = M.imp(M.best_score(tb) - M.score(1, st, stik))
+            tjekket += 1
+            if r['kontrakt'] != '1' + st or r['spiller'] != r['opener'] or r['imp'] != ref:
+                fejl.append((s, r['deal'], r['kontrakt'], r['imp'], ref))
+    return tjekket, fejl
 
 
 if __name__ == '__main__':
@@ -295,5 +308,5 @@ if __name__ == '__main__':
     open(os.path.join(ud, 'hul_rapport.md'), 'w').write(f'{kontrol}\n\n{tek}\n\n{hul}')
     json.dump(res, open(os.path.join('/tmp', 'analysemotor_res.json'), 'w'), ensure_ascii=False)
     print(kontrol); print(tek)
-    f = regressionstest(res, deals)
-    print('Regressionstest (Pas fra svarer giver 1M med åbner som spiller):', 'i orden' if not f else f[:5])
+    k, f = regressionstest(res, deals)
+    print(f'Regressionstest ({k} forløb 1M - Pas - Pas, IMP og spiller mod endplay og maal2): ' + ('i orden' if not f else f'{len(f)} afvigelser {f[:5]}'))
