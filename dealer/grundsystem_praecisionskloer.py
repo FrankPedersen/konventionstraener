@@ -1,9 +1,11 @@
 """
-Grundsystem Præcisionsklør: åbningsvalget som 1. hånd, svarers melding på 1♣ og svarers melding på 1♥ og 1♠ – træner bygget af regelfilen dealer/regler/grundsystem-praecisionskloer.yaml på samme måde som
+Grundsystem Præcisionsklør: åbningsvalget som 1. hånd, svarers melding på 1♣, 1♥ og 1♠ og fortsættelserne efter 1♣–1♦ – træner bygget af regelfilen dealer/regler/grundsystem-praecisionskloer.yaml på samme måde som
 Benjamin og Grundsystem 2 over 1. Ret reglerne i regelfilen og kør `python3 build_pools.py grundsystem-praecisionskloer`.
 
-Meldeforløbet er uforstyrret. Rollen er hånden: Åbner i åbningsvalget, ellers Svarer. Hænder uden en passende regel (huller) kommer ikke i puljen.
+Meldeforløbet er uforstyrret. Rollen er hånden: Åbner (åbningsvalget og aa…) eller Svarer.
+De almindelige situationer får flere hænder i puljen end de sjældne fortsættelser (se per_call). Hænder uden en passende regel (huller) kommer ikke i puljen.
 """
+import math
 import os
 import random
 
@@ -12,11 +14,19 @@ from . import regelmotor as R
 from .brozel import rang, haand_streng
 
 REGELFIL = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'regler', 'grundsystem-praecisionskloer.yaml')
-PER_CALL = 7
+PER_CALL = 7        # åbningen, svarene på 1-åbningen og åbners 2. melding
+PER_ANDEN = 4       # svarers 2. melding
+PER_SJAELDEN = 2    # de senere meldinger
 
 K = R.laes(REGELFIL, roller={}, ejer_kaede=True)
 for _sid in K.raekkefoelge:
-    K.roller[_sid] = 'Åbner' if _sid == 'aabning' else 'Svarer'
+    K.roller[_sid] = 'Åbner' if _sid == 'aabning' or _sid.startswith('aa') else 'Svarer'
+
+
+def per_call(sid):
+    if sid.startswith('sv2'):
+        return PER_ANDEN
+    return PER_SJAELDEN if sid.startswith(('aa3', 'aa4', 'sv3')) else PER_CALL
 
 
 def _draw(form, hoej):
@@ -65,9 +75,11 @@ def sampler_for(sid):
     """Hænder i en fordeling, der passer til situationen. Højst 40 forsøg pr. fordeling."""
     former = former_for(sid)
 
+    vaegte = [math.prod(math.comb(13, n) for n in form) for form in former]
+
     def sampler():
         while True:
-            form = random.choice(former)
+            form = random.choices(former, weights=vaegte)[0]
             for i in range(40):
                 hand = _draw(form, random.random() < 0.5)
                 if _gyldig(sid, hand):
@@ -120,9 +132,21 @@ def auction(sid):
     return [['Modstander' if (n - 1 - i) % 2 == 0 else ('Dig' if (n - i) % 4 == 0 else 'Makker'), t] for i, t in enumerate(toks)]
 
 
+KANDIDATER = ['1♠', '1NT', '2♣', '2♦', '2♥', '2♠', '2NT', '3♣', '3♦', '3♥', '3♠', '3NT', '4♣', '4♦', '4♥', '4♠', '4NT']
+
+
 def calls(sid):
-    """Meldeknapperne: reglernes meldinger, Pas og nærliggende bud (svar kun over 1♣)."""
-    if sid == 'aabning':
+    """Meldeknapperne: reglernes meldinger, Pas og nærliggende bud."""
+    if sid.startswith(('aa', 'sv2', 'sv3')) and sid != 'aabning':
+        c = {r['melding'] for r in K.situationer[sid]['regler']} | {'Pas'}
+        laveste = max(rang(c2) for _, c2 in auction(sid)) + 1
+        for b in KANDIDATER:
+            if len(c) >= 8:
+                break
+            if rang(b) >= laveste:
+                c.add(b)
+        c = {b for b in c if b == 'Pas' or rang(b) >= laveste}
+    elif sid == 'aabning':
         c = {'Pas', '1♣', '1♦', '1♥', '1♠', '1NT', '2♣', '2♦', '2♥', '2♠', '2NT'}
     elif sid == 'svar_1hj':
         c = {'Pas', '1♠', '1NT', '2♣', '2♦', '2♥', '2♠', '2NT', '3♠', '3♥', '3NT', '4♣', '4♦'}
@@ -138,8 +162,57 @@ def _spoergsmaal(q, rigtig, forkerte, hvorfor):
     return {"q": tx(*q), "correct": r, "options": [r] + [tx(*f) for f in forkerte], "why": tx(*hvorfor)}
 
 
+def bonus_fortsaettelse(sid):
+    """Spørgsmål til meldingerne efter 1♣–1♦."""
+    if sid == 'aa_1kl_1ru':
+        return _spoergsmaal(
+            ("Hvad viser 1♥ eller 1♠ som åbners 2. melding efter 1♣–1♦?", "What does 1♥ or 1♠ as opener's rebid after 1♣–1♦ show?"),
+            ("16–21 hp og 5+ kort, også med 5-3-3-2; ikke krav", "16–21 HCP and 5+ cards, also with 5-3-3-2; not forcing"),
+            [("22+ hp og udgangskrav", "22+ HCP, game forcing"), ("Præcis 4 kort og 16+ hp", "Exactly four cards and 16+ HCP")],
+            ("Med 22+ hp springer åbner i farven. Uden spring er hånden 16–21 hp, og svarer må passe.",
+             "With 22+ HCP opener jumps in the suit. Without a jump the hand is 16–21 HCP, and responder may pass."))
+    if sid in ('sv2_1kl_1ru_1hj', 'sv2_1kl_1ru_1sp'):
+        return _spoergsmaal(
+            ("Hvornår melder svarer udgang efter åbners 1♥ eller 1♠?", "When does responder bid game after opener's 1♥ or 1♠?"),
+            ("Med 3+ trumf og 10+ point (hp plus kortfarvepoint)", "With 3+ trumps and 10+ points (HCP plus shortness points)"),
+            [("Altid med 5+ hp", "Always with 5+ HCP"), ("Aldrig, fordi 1♦ har nægtet udgang", "Never, because 1♦ denied game")],
+            ("Åbner kan have kun 16 hp, så der skal 10 point hos svarer: 10 + 16 = 26 (regnet).",
+             "Opener may hold only 16 HCP, so responder needs 10 points: 10 + 16 = 26 (calculated)."))
+    if sid in ('sv2_1kl_1ru_1nt', 'sv2_1kl_1ru_2nt', 'sv2_1kl_1ru_3nt'):
+        return _spoergsmaal(
+            ("Hvordan viser svarer en 5-korts major efter åbners sans?", "How does responder show a five-card major after opener's notrump?"),
+            ("Med en overføring: ruder viser hjerter, og hjerter viser spar", "With a transfer: diamonds show hearts and hearts show spades"),
+            [("Ved at melde farven direkte", "By bidding the suit directly"), ("Ved at melde klør først", "By bidding clubs first")],
+            ("Overføringen lader den stærke hånd blive spilfører.", "The transfer lets the strong hand become declarer."))
+    if sid in ('sv2_1kl_1ru_2kl', 'sv2_1kl_1ru_2ru'):
+        return _spoergsmaal(
+            ("Hvad gør svarer med 0–4 hp efter åbners 2♣ eller 2♦?", "What does responder do with 0–4 HCP after opener's 2♣ or 2♦?"),
+            ("Passer, fordi åbners melding ikke er krav", "Passes, because opener's bid is not forcing"),
+            [("Melder 2NT", "Bids 2NT"), ("Giver altid præference", "Always gives preference")],
+            ("2♣ og 2♦ viser 16–21 hp og er ikke krav.", "2♣ and 2♦ show 16–21 HCP and are not forcing."))
+    if sid.startswith('sv2'):
+        return _spoergsmaal(
+            ("Må svarer passe efter åbners spring?", "May responder pass after opener's jump?"),
+            ("Nej, springet viser 22+ hp og er udgangskrav", "No, the jump shows 22+ HCP and is game forcing"),
+            [("Ja, med 0–4 hp", "Yes, with 0–4 HCP"), ("Ja, hvis der ikke er støtte", "Yes, without support")],
+            ("Åbners spring kræver, at makkerparret når udgang, også når svarer intet har.", "Opener's jump requires the partnership to reach game even when responder has nothing."))
+    if sid.startswith('sv3'):
+        return _spoergsmaal(
+            ("Hvad ved svarer om åbners styrke i dette meldeforløb?", "What does responder know about opener's strength in this auction?"),
+            ("Åbner har mindst 16 hp, fordi 1♣ er den stærke åbning", "Opener has at least 16 HCP, because 1♣ is the strong opening"),
+            [("Åbner har 11–15 hp", "Opener has 11–15 HCP"), ("Intet, fordi 1♣ kan være svag", "Nothing, because 1♣ may be weak")],
+            ("1♣ viser 16+ hp, og de senere meldinger afgrænser styrken yderligere.", "1♣ shows 16+ HCP, and the later bids narrow the strength further."))
+    return _spoergsmaal(
+        ("Hvad ved åbner om svarers styrke i dette meldeforløb?", "What does opener know about responder's strength in this auction?"),
+        ("Svarer har højst 7 hp, fordi 1♦ var det negative svar", "Responder has at most 7 HCP, because 1♦ was the negative response"),
+        [("Svarer har 8+ hp", "Responder has 8+ HCP"), ("Intet, fordi 1♦ kan være stærk", "Nothing, because 1♦ may be strong")],
+        ("Efter 1♦ har svarer 0–7 hp, så åbner afgør ud fra sin egen styrke, hvor højt der meldes.", "After 1♦ responder has 0–7 HCP, so opener judges from their own strength how high to bid."))
+
+
 def bonus(sid):
-    """Åbning: hvad viser 2♦? Svar: hvad viser 1♦ over 1♣?"""
+    """Åbning: hvad viser 2♦? Svar: hvad viser 1♦ over 1♣? Senere meldinger: spørgsmål efter meldeforløbet."""
+    if sid.startswith(('aa', 'sv2', 'sv3')) and sid != 'aabning':
+        return bonus_fortsaettelse(sid)
     if sid in ('svar_1hj', 'svar_1sp'):
         m, v = ('♥', 'hjerter') if sid == 'svar_1hj' else ('♠', 'spar')
         me, ve = ('♥', 'hearts') if sid == 'svar_1hj' else ('♠', 'spades')
@@ -172,7 +245,7 @@ for sid in K.raekkefoelge:
     CLASSIFIERS[sid] = classify_for(sid)
     SAMPLERS[sid] = {m: regel_sampler(sid, m) for m in dict.fromkeys(r['melding'] for r in K.situationer[sid]['regler'])
                      if (sid, m) not in DOEDE}
-    PER[sid] = PER_CALL
+    PER[sid] = per_call(sid)
 
 
 def export_pool(path):
