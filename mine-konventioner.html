@@ -124,7 +124,7 @@
   .sit-top{ display:flex; flex-wrap:wrap; gap:var(--sg-space-lg) var(--sg-space-2xl); align-items:flex-start; justify-content:space-between; }
   .sit-titel{ display:flex; flex-direction:column; gap:var(--sg-space-sm); min-width:0; }
   .sit-titel h2{ overflow-wrap:anywhere; }
-  .auction{ display:flex; flex-wrap:wrap; gap:var(--sg-space-sm) var(--sg-space-md); align-items:flex-end; }
+  .auction{ display:grid; grid-template-columns:repeat(4,max-content); gap:var(--sg-space-sm) clamp(var(--sg-space-xs), 2vw, var(--sg-space-md)); align-items:end; }
   .auction .slot{ display:flex; flex-direction:column; align-items:center; gap:var(--sg-space-xs); }
   .auction .who{ font-size:.75rem; line-height:1rem; color:var(--sg-body); }
   .auction .bc{ font-size:1rem; min-width:2.6em; padding:.35em .4em; }

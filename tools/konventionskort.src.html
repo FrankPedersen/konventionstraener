@@ -69,7 +69,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;color:var(--ink)}
 .chip.alert{background:var(--k-gul);border-color:transparent;color:var(--ink)}
 
 /* meldeforløb */
-.seq{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
+.seq{display:grid;grid-template-columns:repeat(4,max-content);gap:6px;align-items:start}
 .call{display:grid;justify-items:center;gap:2px;min-width:3.2rem}
 .call b{font:700 1rem var(--sans);padding:5px 10px;border-radius:var(--r-sm);border:1px solid var(--line);min-width:3.2rem;text-align:center;font-variant-numeric:tabular-nums}
 .call.os b{background:var(--canvas);border-color:transparent}

@@ -46,7 +46,7 @@
   .rolechip{ display:inline-block; font-size:.875rem; line-height:1.25rem; font-weight:600; color:var(--sg-ink); background:var(--sg-canvas-soft);
              padding:var(--sg-space-xs) var(--sg-space-md); border-radius:var(--sg-radius-pill); margin-bottom:var(--sg-space-lg); }
 
-  .auction{ display:flex; flex-wrap:wrap; gap:var(--sg-space-sm) var(--sg-space-md); align-items:flex-end; margin-bottom:var(--sg-space-lg); }
+  .auction{ display:grid; grid-template-columns:repeat(4,max-content); gap:var(--sg-space-sm) clamp(var(--sg-space-xs), 2vw, var(--sg-space-md)); align-items:end; margin-bottom:var(--sg-space-lg); }
   .auction .slot{ display:flex; flex-direction:column; align-items:center; gap:var(--sg-space-xs); }
   .auction .who{ font-size:.75rem; line-height:1rem; color:var(--sg-body); }
   .auction .bc{ font-size:1rem; min-width:2.6em; padding:.35em .4em; }
