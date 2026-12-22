@@ -97,6 +97,8 @@ def med_csp(html_tekst, sti):
 
 def main():
     tjek = '--tjek' in sys.argv
+    if tjek:  # viden/konventionskort.html, som kortsiderne bygges af, skal selv svare til kilden
+        subprocess.run([sys.executable, str(ROD / 'tools' / 'build_konventionskort.py'), '--tjek'], check=True)
     data = laes_kort()
     kort, alle = data['kort'], data['alle']
     skabelon = (ROD / 'viden' / 'konventionskort.html').read_text(encoding='utf-8')

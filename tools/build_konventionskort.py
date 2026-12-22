@@ -4,10 +4,23 @@ tools/konventionskort-shell.html og tools/konventionskort-hint-shell.js.
 Kør fra repoets rod:  python3 tools/build_konventionskort.py
 Ret aldrig i viden/konventionskort.html eller assets/konventionskort-hint.js direkte. Kortenes indhold ligger i data/kort/ og læses af siden, når den åbnes.
 """
-import re, pathlib, json, subprocess
+import re, pathlib, json, subprocess, sys
 
 HER = pathlib.Path(__file__).resolve().parent
 ROD = HER.parent
+TJEK = '--tjek' in sys.argv  # skriver intet, men fejler, hvis de byggede filer ikke svarer til kilderne
+foraeldet = []
+
+
+def gem(fil, tekst):
+    if TJEK:
+        if not fil.exists() or fil.read_text(encoding='utf-8') != tekst:
+            foraeldet.append(str(fil.relative_to(ROD)))
+    else:
+        fil.write_text(tekst, encoding='utf-8', newline='\n')
+        print('Bygget', fil.relative_to(ROD))
+
+
 src = (HER / 'konventionskort.src.html').read_text(encoding='utf-8')
 
 # Siden lægges i shadow DOM, så site.css og kortets klasser ikke støder sammen
@@ -39,12 +52,12 @@ side = side.replace('<!--SEO-->\n', '').replace('<!--OVERSIGT-->', html['oversig
 side = subprocess.run(['node', str(HER / 'csp.mjs'), '--stdin', 'viden/konventionskort.html'], input=side, check=True, capture_output=True, text=True, encoding='utf-8').stdout
 out = ROD / 'viden' / 'konventionskort.html'
 out.parent.mkdir(parents=True, exist_ok=True)
-out.write_text(side, encoding='utf-8', newline='\n')
-print('Bygget', out.relative_to(ROD))
+gem(out, side)
 
 hint_shell = (HER / 'konventionskort-hint-shell.js').read_text(encoding='utf-8')
 hint = (hint_shell.replace('/*CSS*/', css.replace('\\', '\\\\').replace('`', '\\`').replace('${', '\\${'))
                   .replace('/*SCRIPT*/', visning))
 out = ROD / 'assets' / 'konventionskort-hint.js'
-out.write_text(hint, encoding='utf-8', newline='\n')
-print('Bygget', out.relative_to(ROD))
+gem(out, hint)
+if foraeldet:
+    sys.exit('Ikke bygget fra kilden: ' + ', '.join(foraeldet) + ' – kør python3 tools/build_konventionskort.py')

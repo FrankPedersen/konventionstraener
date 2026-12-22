@@ -287,7 +287,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;color:var(--ink)}
 
 /* top bar */
 .top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
-.top h1,.top .h1{font-size:clamp(1.4rem,3.5vw,1.8rem);font-weight:800;letter-spacing:-.02em}
+.top h1,.top .h1{font-size:var(--sg-h1-size);line-height:var(--sg-h1-line);font-weight:800;letter-spacing:-.02em}
 .top p{margin:2px 0 0;color:var(--body);font-size:.92rem}
 .bar{display:flex;gap:10px}
 .bar input,.bar select{font:500 .95rem var(--sans);height:44px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:0 16px;min-width:0}
