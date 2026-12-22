@@ -57,7 +57,7 @@ class Sidefoden(unittest.TestCase):
         self.assertIn("link('/ordbog/', 'Bridgeordbog', 'Bridge dictionary')", js)
         # Post Mortem og Analyse først under Analyse og opslag (SPEC-menu-efter-emne.md)
         self.assertRegex(js, r"kolonne\('opslag', 'Analyse og opslag', 'Analysis and reference',\s*link\('/postmortem/', 'Post Mortem', 'Post Mortem'\)\s*"
-                             r"\+ link\('/fordelingstraeneren/#analyse', 'Kombinationsanalyse', 'Suit analysis'\)")
+                             r"\+ link\('/fordelingstraeneren/#analyse', 'Farvebehandling – Analyse', 'Suit analysis'\)")
         # Scoring i bridge efter Bridgeordbog (SPEC-scoring.md, leverancetrin 4)
         self.assertRegex(js, r"link\('/ordbog/', 'Bridgeordbog', 'Bridge dictionary'\)\s*"
                              r"\+ link\('/scoring/', 'Scoring i bridge', 'Scoring in bridge'\)\)")
