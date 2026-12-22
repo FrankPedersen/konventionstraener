@@ -1,354 +1,4263 @@
 {
- "skabelon": "konvention/2",
- "type": "melding",
- "id": "grundsystem-polsk-klor",
- "navn": "Grundsystem: Polsk klør (åbningsvalg)",
- "undertitel": "1♣ er flertydig: svag jævn 12–14, naturlig klør 16–17 eller enhver hånd med 18+ hp; 1♦/1♥/1♠ er naturlige med 12–17 hp og 1NT er jævn 15–17",
- "kilde": "Krzysztof Jassem (Polish Club for Encyclopedia), Wikipedia (Polish Club), WJ-beskrivelsen fra Bridge Bot Analyzer og jdh8 (Strawberry Polish Club); kildetjek 18. december 2026",
- "kategori": "aabning",
- "noegle": "bla",
- "alert": "1♣ alerteres (flertydig); 1♦ alerteres ikke og viser 5+ ruder",
- "formaal": "At vælge åbningsmelding i Polsk klør: den kunstige 1♣ samler de svage jævne og alle stærke hænder, så de øvrige 1-åbninger er begrænset til 17 hp.",
- "forveksles": [
-  "Præcisionsklør (1♣ viser kun 16+ hp, og 1NT er 13–15)",
-  "Standard 5-korts major (1♣ viser naturlig klør, og 1NT er 15–17 uden alert af 1♣)",
-  "Hos Makker 1 og Makker 2 er åbningerne en anden aftale"
- ],
- "kortfortalt": "Med 18+ hp åbner man 1♣ uanset fordeling. Jævn 15–17 hp er 1NT, og jævn 12–14 hp uden 5-korts major er også 1♣ (svag, alerteres). Med 16–17 hp, 5+ klør og ubalanceret fordeling åbner man 1♣. Med 12–17 hp åbner man den længste 5-farve (1♠, 1♥ eller 1♦), og 4-4-4-1 med klør som singleton er 1♦. Under 11 hp og uden 5-farve er der ingen åbning.",
- "situation": {
-  "auction": [
-   [
-    "Dig",
-    "?"
-   ]
+  "skabelon": "konvention/2",
+  "type": "melding",
+  "id": "grundsystem-polsk-klor",
+  "navn": "Grundsystem: Polsk klør (åbning og 1♣)",
+  "undertitel": "1♣ er flertydig: svag jævn 12–14, naturlig klør 15–17 eller enhver hånd med 18+ hp; efter 1♣ følger svaret, åbners 2. melding og svarers 2. melding",
+  "kilde": "Krzysztof Jassem (Polish Club for Encyclopedia), Wikipedia (Polish Club), WJ-beskrivelsen fra Bridge Bot Analyzer og jdh8 (Strawberry Polish Club); kildetjek 18. december 2026. Fortsættelserne efter 1♣ (kildetjek 22. december 2026): Jassem, Polish Club International 2010 og uddraget af Polish Club 2020; det, de ikke dækker, er regnet eller tolket",
+  "kategori": "aabning",
+  "noegle": "bla",
+  "alert": "1♣ alerteres (flertydig); 1♦ alerteres ikke og viser 5+ ruder",
+  "formaal": "At vælge åbningsmelding i Polsk klør: den kunstige 1♣ samler de svage jævne og alle stærke hænder, så de øvrige 1-åbninger er begrænset til 17 hp.",
+  "forveksles": [
+    "Præcisionsklør (1♣ viser kun 16+ hp, og 1NT er 13–15)",
+    "Standard 5-korts major (1♣ viser naturlig klør, og 1NT er 15–17 uden alert af 1♣)",
+    "Hos Makker 1 og Makker 2 er åbningerne en anden aftale"
   ],
-  "tekst": "Du er første hånd. Du åbner meldingerne.",
-  "gaelderFor": "Åbningsvalget som 1. hånd i uforstyrret meldeforløb"
- },
- "meldinger": [
-  {
-   "gruppe": "Åbningsvalg"
+  "kortfortalt": "Med 18+ hp åbner man 1♣ uanset fordeling. Jævn 15–17 hp er 1NT, og jævn 12–14 hp uden 5-korts major er også 1♣ (svag, alerteres). Med 15–17 hp, 5+ klør og ubalanceret fordeling åbner man 1♣. Med 12–17 hp åbner man den længste 5-farve (1♠, 1♥ eller 1♦), og 4-4-4-1 med klør som singleton er 1♦. Under 11 hp og uden 5-farve er der ingen åbning. Svarer på 1♣ melder 1♦ med 0–6 hp, 7 hp uden major eller 8–11 hp med en minor og en skæv hånd, 1♥ eller 1♠ med 7+ hp og 4+ kort, 1NT med 8–10 hp og 2♣ eller 2♦ med 12+ hp (udgangskrav). Efter 1♦ kan åbners 1♥ eller 1♠ være en jævn 12–14 med kun 3 kort. Svarers 2. melding følger tre trin: melde af, invitere og melde udgang.",
+  "situation": {
+    "auction": [
+      [
+        "Dig",
+        "?"
+      ]
+    ],
+    "tekst": "Du er første hånd og åbner, eller makker åbner 1♣ og modparten passer.",
+    "gaelderFor": "Åbningsvalget som 1. hånd og fortsættelserne efter 1♣ i uforstyrret meldeforløb"
   },
-  {
-   "bud": "1♣",
-   "noegle": "bla",
-   "styrke": "12–14 / 16–17 / 18+ hp",
-   "viser": "Svag jævn 12–14 hp uden 5-korts major, naturlig klør med 16–17 hp, eller enhver hånd med 18+ hp"
-  },
-  {
-   "bud": "1♦",
-   "noegle": "gron",
-   "styrke": "12–17 hp",
-   "viser": "5+ ruder (ikke jævn), eller 4-4-4-1 med klør som singleton"
-  },
-  {
-   "bud": "1♥ / 1♠",
-   "noegle": "gron",
-   "styrke": "12–17 hp",
-   "viser": "5+ hjerter eller 5+ spar"
-  },
-  {
-   "bud": "1NT",
-   "noegle": "brun",
-   "styrke": "15–17 hp",
-   "viser": "Jævn hånd uden 5-farve"
-  },
-  {
-   "bud": "Pas",
-   "noegle": "gra",
-   "styrke": "0–10 hp",
-   "viser": "Ingen åbning: uden en 5-farve"
+  "meldinger": [
+    {
+      "gruppe": "Åbningsvalg"
+    },
+    {
+      "bud": "1♣",
+      "noegle": "bla",
+      "styrke": "12–14 / 15–17 / 18+ hp",
+      "viser": "Svag jævn 12–14 hp uden 5-korts major, naturlig klør med 15–17 hp, eller enhver hånd med 18+ hp"
+    },
+    {
+      "bud": "1♦",
+      "noegle": "gron",
+      "styrke": "12–17 hp",
+      "viser": "5+ ruder (ikke jævn), eller 4-4-4-1 med klør som singleton"
+    },
+    {
+      "bud": "1♥ / 1♠",
+      "noegle": "gron",
+      "styrke": "12–17 hp",
+      "viser": "5+ hjerter eller 5+ spar"
+    },
+    {
+      "bud": "1NT",
+      "noegle": "brun",
+      "styrke": "15–17 hp",
+      "viser": "Jævn hånd uden 5-farve"
+    },
+    {
+      "bud": "Pas",
+      "noegle": "gra",
+      "styrke": "0–10 hp",
+      "viser": "Ingen åbning: uden en 5-farve"
+    },
+    {
+      "gruppe": "Svar på 1♣"
+    },
+    {
+      "bud": "1♦",
+      "noegle": "gron",
+      "styrke": "0–11 hp",
+      "viser": "Afventende: 0–6 hp, 7 hp uden major, eller 8–11 hp med en minor og en skæv hånd (alerteres)"
+    },
+    {
+      "bud": "1♥ / 1♠",
+      "noegle": "bla",
+      "styrke": "7+ hp",
+      "viser": "4+ kort; rundekrav"
+    },
+    {
+      "bud": "1NT",
+      "noegle": "brun",
+      "styrke": "8–10 hp",
+      "viser": "Jævn hånd uden 4-korts major"
+    },
+    {
+      "bud": "2♣ / 2♦",
+      "noegle": "bla",
+      "styrke": "12+ hp",
+      "viser": "5+ kort: udgangskrav"
+    },
+    {
+      "bud": "2♠",
+      "noegle": "bla",
+      "styrke": "13+ hp",
+      "viser": "Uden 4-korts major og uden 5-korts minor: udgangskrav (alerteres)"
+    },
+    {
+      "bud": "2NT",
+      "noegle": "brun",
+      "styrke": "11–12 hp",
+      "viser": "Jævn hånd uden 4-korts major: inviterer til udgang"
+    },
+    {
+      "bud": "3♣ / 3♦",
+      "noegle": "gron",
+      "styrke": "9–11 hp",
+      "viser": "God 6-farve; ikke krav"
+    },
+    {
+      "bud": "3♥ / 3♠",
+      "noegle": "rosa",
+      "styrke": "0–6 hp",
+      "viser": "7+ kort: spærremelding"
+    }
+  ],
+  "fortsaettelser": [
+    {
+      "titel": "Svarer efter 1♣",
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "3♠",
+          "noegle": "rosa",
+          "viser": "7+ spar: spærremelding",
+          "styrke": "0–6 hp"
+        },
+        {
+          "bud": "3♥",
+          "noegle": "rosa",
+          "viser": "7+ hjerter: spærremelding",
+          "styrke": "0–6 hp"
+        },
+        {
+          "bud": "1♠",
+          "noegle": "bla",
+          "viser": "4+ spar; rundekrav",
+          "styrke": "7+ hp"
+        },
+        {
+          "bud": "1♥",
+          "noegle": "bla",
+          "viser": "4+ hjerter; rundekrav",
+          "styrke": "7+ hp"
+        },
+        {
+          "bud": "2♦",
+          "noegle": "bla",
+          "viser": "5+ ruder: udgangskrav",
+          "styrke": "12+ hp"
+        },
+        {
+          "bud": "2♣",
+          "noegle": "bla",
+          "viser": "5+ klør: udgangskrav",
+          "styrke": "12+ hp"
+        },
+        {
+          "bud": "2♠",
+          "noegle": "bla",
+          "viser": "Uden 4-korts major og uden 5-korts minor: udgangskrav (alerteres)",
+          "styrke": "13+ hp"
+        },
+        {
+          "bud": "2NT",
+          "noegle": "brun",
+          "viser": "Jævn uden 4-korts major: inviterer til udgang",
+          "styrke": "11–12 hp"
+        },
+        {
+          "bud": "1NT",
+          "noegle": "brun",
+          "viser": "Jævn uden 4-korts major",
+          "styrke": "8–10 hp"
+        },
+        {
+          "bud": "3♦",
+          "noegle": "gron",
+          "viser": "En god 6-farve i ruder; ikke krav",
+          "styrke": "9–11 hp"
+        },
+        {
+          "bud": "3♣",
+          "noegle": "gron",
+          "viser": "En god 6-farve i klør; ikke krav",
+          "styrke": "9–11 hp"
+        },
+        {
+          "bud": "1♦",
+          "noegle": "gron",
+          "viser": "7 hp uden 4-korts major, eller 8–11 hp med en minor og en skæv hånd (alerteres)",
+          "styrke": "0–6 hp"
+        }
+      ]
+    },
+    {
+      "titel": "Åbner efter 1♣ – 1♦",
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "1NT",
+          "noegle": "brun",
+          "viser": "Jævn hånd med 18–20 hp",
+          "styrke": "18–20 hp"
+        },
+        {
+          "bud": "2NT",
+          "noegle": "brun",
+          "viser": "Jævn hånd med 21–23 hp",
+          "styrke": "21–23 hp"
+        },
+        {
+          "bud": "2♠",
+          "noegle": "bla",
+          "viser": "5+ spar; rundekrav (krav er tolket) (grænsen tolket)",
+          "styrke": "20+ hp"
+        },
+        {
+          "bud": "2♥",
+          "noegle": "bla",
+          "viser": "5+ hjerter; rundekrav (krav er tolket) (grænsen tolket)",
+          "styrke": "20+ hp"
+        },
+        {
+          "bud": "1♠",
+          "noegle": "gron",
+          "viser": "Jævn med spar som længste major (evt. kun 3 kort), 15–19 hp med 4 spar og 5+ klør, eller 18–19 hp med 5+ spar; ikke krav",
+          "styrke": "12–14 hp"
+        },
+        {
+          "bud": "1♥",
+          "noegle": "gron",
+          "viser": "Jævn med hjerter som længste major (evt. kun 3 kort), 15–19 hp med 4 hjerter og 5+ klør, eller 18–19 hp med 5+ hjerter; ikke krav",
+          "styrke": "12–14 hp"
+        },
+        {
+          "bud": "3♣",
+          "noegle": "gron",
+          "viser": "6+ klør uden 4-korts major",
+          "styrke": "18+ hp"
+        },
+        {
+          "bud": "3♦",
+          "noegle": "gron",
+          "viser": "6+ ruder",
+          "styrke": "18+ hp"
+        },
+        {
+          "bud": "2♣",
+          "noegle": "gron",
+          "viser": "5+ klør uden 4-korts major (med 4-korts major kun ved 20+ hp)",
+          "styrke": "15+ hp"
+        }
+      ],
+      "note": "Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Åbner efter 1♣ – 1♥",
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "2♥",
+          "noegle": "gron",
+          "viser": "4 hjerter; ikke krav",
+          "styrke": "12–14 hp"
+        },
+        {
+          "bud": "1NT",
+          "noegle": "brun",
+          "viser": "Jævn 12–14 hp uden 4 spar",
+          "styrke": "12–14 hp"
+        },
+        {
+          "bud": "3♥",
+          "noegle": "rosa",
+          "viser": "5+ klør og 4 hjerter: inviterer til udgang; ikke krav",
+          "styrke": "15–17 hp"
+        },
+        {
+          "bud": "2♦",
+          "noegle": "bla",
+          "viser": "3+ hjerter: udgangskrav (kunstigt, alerteres)",
+          "styrke": "18+ hp"
+        },
+        {
+          "bud": "2NT",
+          "noegle": "brun",
+          "viser": "Jævn 18+ hp uden 3 hjerter: udgangskrav",
+          "styrke": "18+ hp"
+        },
+        {
+          "bud": "1♠",
+          "noegle": "bla",
+          "viser": "Jævn med 4 spar, eller 15–17 hp med 4 spar og 5+ klør; rundekrav",
+          "styrke": "12–14 hp"
+        },
+        {
+          "bud": "2♠",
+          "noegle": "bla",
+          "viser": "5+ spar: udgangskrav (tolket)",
+          "styrke": "18+ hp"
+        },
+        {
+          "bud": "2♣",
+          "noegle": "bla",
+          "viser": "5+ klør; rundekrav",
+          "styrke": "15+ hp"
+        },
+        {
+          "bud": "3♦",
+          "noegle": "bla",
+          "viser": "6+ ruder: udgangskrav (tolket)",
+          "styrke": "18+ hp"
+        }
+      ],
+      "note": "Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Åbner efter 1♣ – 1♠",
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "2♠",
+          "noegle": "gron",
+          "viser": "4 spar; ikke krav",
+          "styrke": "12–14 hp"
+        },
+        {
+          "bud": "1NT",
+          "noegle": "brun",
+          "viser": "Jævn 12–14 hp",
+          "styrke": "12–14 hp"
+        },
+        {
+          "bud": "3♠",
+          "noegle": "rosa",
+          "viser": "5+ klør og 4 spar: inviterer til udgang; ikke krav",
+          "styrke": "15–17 hp"
+        },
+        {
+          "bud": "2♦",
+          "noegle": "bla",
+          "viser": "3+ spar: udgangskrav (kunstigt, alerteres)",
+          "styrke": "18+ hp"
+        },
+        {
+          "bud": "2NT",
+          "noegle": "brun",
+          "viser": "Jævn 18+ hp uden 3 spar: udgangskrav",
+          "styrke": "18+ hp"
+        },
+        {
+          "bud": "2♥",
+          "noegle": "bla",
+          "viser": "5+ hjerter: udgangskrav (tolket)",
+          "styrke": "18+ hp"
+        },
+        {
+          "bud": "2♣",
+          "noegle": "bla",
+          "viser": "5+ klør; rundekrav",
+          "styrke": "15+ hp"
+        },
+        {
+          "bud": "3♦",
+          "noegle": "bla",
+          "viser": "6+ ruder: udgangskrav (tolket)",
+          "styrke": "18+ hp"
+        }
+      ],
+      "note": "Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Åbner efter 1♣ – 1NT",
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "3NT",
+          "noegle": "brun",
+          "viser": "Jævn 18+ hp: udgang (18 + 8 = 26) (tolket)",
+          "styrke": "18+ hp"
+        },
+        {
+          "bud": "2♣",
+          "noegle": "gron",
+          "viser": "5+ klør; ikke krav (tolket)",
+          "styrke": "15–17 hp"
+        },
+        {
+          "bud": "2♦",
+          "noegle": "bla",
+          "viser": "En skæv hånd: udgangskrav (kunstigt, alerteres) (tolket)",
+          "styrke": "18+ hp"
+        },
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Jævn 12–14 hp: passer (14 + 10 = 24)",
+          "styrke": "12–14 hp"
+        }
+      ],
+      "note": "Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Svarer efter 1♣ – 1♦ – 1♠",
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "2♠",
+          "noegle": "gron",
+          "viser": "4+ spar",
+          "styrke": "4–6 hp"
+        },
+        {
+          "bud": "3♦",
+          "noegle": "gron",
+          "viser": "6+ ruder: inviterer til udgang",
+          "styrke": "8–11 hp"
+        },
+        {
+          "bud": "3♣",
+          "noegle": "gron",
+          "viser": "6+ klør: inviterer til udgang",
+          "styrke": "8–11 hp"
+        },
+        {
+          "bud": "2♥",
+          "noegle": "gron",
+          "viser": "5+ hjerter; ikke krav (tolket)",
+          "styrke": "5–6 hp"
+        },
+        {
+          "bud": "2♦",
+          "noegle": "gron",
+          "viser": "5+ ruder; ikke krav",
+          "styrke": "5–11 hp"
+        },
+        {
+          "bud": "2♣",
+          "noegle": "gron",
+          "viser": "5+ klør; ikke krav",
+          "styrke": "5–11 hp"
+        },
+        {
+          "bud": "1NT",
+          "noegle": "brun",
+          "viser": "Uden fire spar og uden 5-farve; ikke krav",
+          "styrke": "5–7 hp"
+        },
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Passer",
+          "styrke": "0–4 hp"
+        }
+      ],
+      "note": "Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Svarer efter 1♣ – 1♦ – 1♥",
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "2♥",
+          "noegle": "gron",
+          "viser": "4+ hjerter",
+          "styrke": "4–6 hp"
+        },
+        {
+          "bud": "1♠",
+          "noegle": "gron",
+          "viser": "4+ spar; ikke krav (tolket)",
+          "styrke": "5–6 hp"
+        },
+        {
+          "bud": "3♦",
+          "noegle": "gron",
+          "viser": "6+ ruder: inviterer til udgang",
+          "styrke": "8–11 hp"
+        },
+        {
+          "bud": "3♣",
+          "noegle": "gron",
+          "viser": "6+ klør: inviterer til udgang",
+          "styrke": "8–11 hp"
+        },
+        {
+          "bud": "2♦",
+          "noegle": "gron",
+          "viser": "5+ ruder; ikke krav",
+          "styrke": "5–11 hp"
+        },
+        {
+          "bud": "2♣",
+          "noegle": "gron",
+          "viser": "5+ klør; ikke krav",
+          "styrke": "5–11 hp"
+        },
+        {
+          "bud": "1NT",
+          "noegle": "brun",
+          "viser": "Uden 4-korts major og uden 5-farve; ikke krav",
+          "styrke": "5–7 hp"
+        },
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Passer",
+          "styrke": "0–4 hp"
+        }
+      ],
+      "note": "Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Svarer efter 1♣ – 1♦ – 1NT",
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "2♥",
+          "noegle": "gron",
+          "viser": "Overføring: 5+ spar"
+        },
+        {
+          "bud": "2♦",
+          "noegle": "gron",
+          "viser": "Overføring: 5+ hjerter"
+        },
+        {
+          "bud": "2♣",
+          "noegle": "gron",
+          "viser": "Stayman: 5–6 hp og en 4-korts major",
+          "styrke": "5–6 hp"
+        },
+        {
+          "bud": "3NT",
+          "noegle": "brun",
+          "viser": "Uden 4-korts major: udgang (7 + 18 = 25) (regnet)",
+          "styrke": "7–11 hp"
+        },
+        {
+          "bud": "2NT",
+          "noegle": "brun",
+          "viser": "Uden 4-korts major: inviterer til udgang (regnet)",
+          "styrke": "5–6 hp"
+        },
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Uden 5-korts major: passer (regnet)",
+          "styrke": "0–4 hp"
+        }
+      ],
+      "note": "Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Svarer efter 1♣ – 1♦ – 2♣",
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "3NT",
+          "noegle": "brun",
+          "viser": "Uden 4-korts major: udgang (9 + 16 = 25) (tolket)",
+          "styrke": "9–11 hp"
+        },
+        {
+          "bud": "2♠",
+          "noegle": "gron",
+          "viser": "5+ spar; ikke krav (tolket)",
+          "styrke": "5–6 hp"
+        },
+        {
+          "bud": "2♥",
+          "noegle": "gron",
+          "viser": "5+ hjerter; ikke krav (tolket)",
+          "styrke": "5–6 hp"
+        },
+        {
+          "bud": "3♣",
+          "noegle": "gron",
+          "viser": "3+ klør: inviterer til udgang (tolket)",
+          "styrke": "5–8 hp"
+        },
+        {
+          "bud": "2NT",
+          "noegle": "brun",
+          "viser": "Højst 2 klør: inviterer til udgang (tolket)",
+          "styrke": "5–8 hp"
+        },
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Passer (tolket)",
+          "styrke": "0–4 hp"
+        }
+      ],
+      "note": "Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Svarer efter 1♣ – 1♥ – 1NT",
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "4♥",
+          "noegle": "rosa",
+          "viser": "6+ hjerter: udgang (regnet)",
+          "styrke": "13+ hp"
+        },
+        {
+          "bud": "3♥",
+          "noegle": "rosa",
+          "viser": "6+ hjerter: inviterer til udgang (regnet)",
+          "styrke": "11–12 hp"
+        },
+        {
+          "bud": "2♥",
+          "noegle": "gron",
+          "viser": "5+ hjerter; ikke krav",
+          "styrke": "7–10 hp"
+        },
+        {
+          "bud": "3NT",
+          "noegle": "brun",
+          "viser": "Udgang i sans",
+          "styrke": "13–18 hp"
+        },
+        {
+          "bud": "4NT",
+          "noegle": "gul",
+          "viser": "Undersøger slem (19 + 14 = 33) (tolket)",
+          "styrke": "19+ hp"
+        },
+        {
+          "bud": "2NT",
+          "noegle": "brun",
+          "viser": "Inviterer til udgang",
+          "styrke": "11–12 hp"
+        },
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Uden 5-farve: passer",
+          "styrke": "7–10 hp"
+        }
+      ],
+      "note": "Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Svarer efter 1♣ – 1♥ – 2♥",
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "4NT",
+          "noegle": "gul",
+          "viser": "Undersøger slem (19 + 14 = 33) (tolket)",
+          "styrke": "19+ sp"
+        },
+        {
+          "bud": "4♥",
+          "noegle": "rosa",
+          "viser": "Udgang (13 + 13 = 26) (regnet)",
+          "styrke": "13+ sp"
+        },
+        {
+          "bud": "3♥",
+          "noegle": "rosa",
+          "viser": "Inviterer til udgang (regnet)",
+          "styrke": "11–12 sp"
+        },
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Passer (regnet)",
+          "styrke": "7–10 sp"
+        }
+      ],
+      "note": "sp er hp plus kortfarvepoint: 5 for en renonce, 3 for en singleton og 1 for en doubleton. Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Svarer efter 1♣ – 1♥ – 3♥",
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "3♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "4NT",
+          "noegle": "gul",
+          "viser": "Undersøger slem (16 + 17 = 33) (tolket)",
+          "styrke": "16+ sp"
+        },
+        {
+          "bud": "4♥",
+          "noegle": "rosa",
+          "viser": "Udgang (regnet)",
+          "styrke": "8+ sp"
+        },
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Passer (regnet)",
+          "styrke": "7 sp"
+        }
+      ],
+      "note": "sp er hp plus kortfarvepoint: 5 for en renonce, 3 for en singleton og 1 for en doubleton. Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Svarer efter 1♣ – 1♠ – 1NT",
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "4♠",
+          "noegle": "rosa",
+          "viser": "6+ spar: udgang (regnet)",
+          "styrke": "13+ hp"
+        },
+        {
+          "bud": "3♠",
+          "noegle": "rosa",
+          "viser": "6+ spar: inviterer til udgang (regnet)",
+          "styrke": "11–12 hp"
+        },
+        {
+          "bud": "2♠",
+          "noegle": "gron",
+          "viser": "5+ spar; ikke krav",
+          "styrke": "7–10 hp"
+        },
+        {
+          "bud": "3NT",
+          "noegle": "brun",
+          "viser": "Udgang i sans",
+          "styrke": "13–18 hp"
+        },
+        {
+          "bud": "4NT",
+          "noegle": "gul",
+          "viser": "Undersøger slem (19 + 14 = 33) (tolket)",
+          "styrke": "19+ hp"
+        },
+        {
+          "bud": "2NT",
+          "noegle": "brun",
+          "viser": "Inviterer til udgang",
+          "styrke": "11–12 hp"
+        },
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Uden 5-farve: passer",
+          "styrke": "7–10 hp"
+        }
+      ],
+      "note": "Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Svarer efter 1♣ – 1♠ – 2♠",
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "4NT",
+          "noegle": "gul",
+          "viser": "Undersøger slem (19 + 14 = 33) (tolket)",
+          "styrke": "19+ sp"
+        },
+        {
+          "bud": "4♠",
+          "noegle": "rosa",
+          "viser": "Udgang (13 + 13 = 26) (regnet)",
+          "styrke": "13+ sp"
+        },
+        {
+          "bud": "3♠",
+          "noegle": "rosa",
+          "viser": "Inviterer til udgang (regnet)",
+          "styrke": "11–12 sp"
+        },
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Passer (regnet)",
+          "styrke": "7–10 sp"
+        }
+      ],
+      "note": "sp er hp plus kortfarvepoint: 5 for en renonce, 3 for en singleton og 1 for en doubleton. Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Svarer efter 1♣ – 1♠ – 3♠",
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "3♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "4NT",
+          "noegle": "gul",
+          "viser": "Undersøger slem (16 + 17 = 33) (tolket)",
+          "styrke": "16+ sp"
+        },
+        {
+          "bud": "4♠",
+          "noegle": "rosa",
+          "viser": "Udgang (regnet)",
+          "styrke": "8+ sp"
+        },
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Passer (regnet)",
+          "styrke": "7 sp"
+        }
+      ],
+      "note": "sp er hp plus kortfarvepoint: 5 for en renonce, 3 for en singleton og 1 for en doubleton. Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Svarer efter 1♣ – 1♥ – 1♠",
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "4♠",
+          "noegle": "rosa",
+          "viser": "4+ spar og 13+ point: udgang (13 + 13 = 26) (regnet)",
+          "styrke": "13+ sp"
+        },
+        {
+          "bud": "3♠",
+          "noegle": "rosa",
+          "viser": "4+ spar og 11–12 point: inviterer til udgang (regnet)",
+          "styrke": "11–12 sp"
+        },
+        {
+          "bud": "2♠",
+          "noegle": "gron",
+          "viser": "4+ spar og 7–10 point; ikke krav (regnet)",
+          "styrke": "7–10 sp"
+        },
+        {
+          "bud": "4♥",
+          "noegle": "rosa",
+          "viser": "6+ hjerter: udgang (regnet)",
+          "styrke": "13+ hp"
+        },
+        {
+          "bud": "3♥",
+          "noegle": "rosa",
+          "viser": "6+ hjerter: inviterer til udgang (regnet)",
+          "styrke": "11–12 hp"
+        },
+        {
+          "bud": "2♥",
+          "noegle": "gron",
+          "viser": "5+ hjerter; ikke krav",
+          "styrke": "7–10 hp"
+        },
+        {
+          "bud": "3NT",
+          "noegle": "brun",
+          "viser": "Udgang i sans (tolket)",
+          "styrke": "13+ hp"
+        },
+        {
+          "bud": "2NT",
+          "noegle": "brun",
+          "viser": "Inviterer til udgang (tolket)",
+          "styrke": "11–12 hp"
+        },
+        {
+          "bud": "1NT",
+          "noegle": "brun",
+          "viser": "Uden 5 hjerter og uden 4 spar; ikke krav (tolket)",
+          "styrke": "7–10 hp"
+        }
+      ],
+      "note": "sp er hp plus kortfarvepoint: 5 for en renonce, 3 for en singleton og 1 for en doubleton. Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Åbner efter 1♣ – 1♥ – 1NT – 2♥",
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Passer",
+          "styrke": "12–14 hp"
+        }
+      ]
+    },
+    {
+      "titel": "Åbner efter 1♣ – 1♥ – 1NT – 2NT",
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "3NT",
+          "noegle": "brun",
+          "viser": "Tager invitten (14 + 11 = 25) (regnet)",
+          "styrke": "14 hp"
+        },
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Passer (regnet)",
+          "styrke": "12–13 hp"
+        }
+      ],
+      "note": "Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Åbner efter 1♣ – 1♥ – 1NT – 3♥",
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "3♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "4♥",
+          "noegle": "rosa",
+          "viser": "2+ hjerter: udgang (regnet)",
+          "styrke": "13–14 hp"
+        },
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Passer (regnet)",
+          "styrke": "12 hp"
+        }
+      ],
+      "note": "Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Åbner efter 1♣ – 1♥ – 2♥ – 3♥",
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "2♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "3♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "4♥",
+          "noegle": "rosa",
+          "viser": "Tager invitten (14 + 12 = 26) (regnet)",
+          "styrke": "14–15 sp"
+        },
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Passer (regnet)",
+          "styrke": "højst 13 sp"
+        }
+      ],
+      "note": "sp er hp plus kortfarvepoint: 5 for en renonce, 3 for en singleton og 1 for en doubleton. Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Åbner efter 1♣ – 1♦ – 1♥ – 2♥",
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "4♥",
+          "noegle": "rosa",
+          "viser": "Udgang (21 + 5 = 26) (regnet)",
+          "styrke": "21+ sp"
+        },
+        {
+          "bud": "3♥",
+          "noegle": "rosa",
+          "viser": "Inviterer til udgang (20 + 6 = 26) (regnet)",
+          "styrke": "19–20 sp"
+        },
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Passer (regnet)",
+          "styrke": "højst 18 sp"
+        }
+      ],
+      "note": "sp er hp plus kortfarvepoint: 5 for en renonce, 3 for en singleton og 1 for en doubleton. Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Åbner efter 1♣ – 1♦ – 1♥ – 1NT",
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "3♥",
+          "noegle": "rosa",
+          "viser": "6+ hjerter: inviterer til udgang (tolket)",
+          "styrke": "18–19 hp"
+        },
+        {
+          "bud": "2NT",
+          "noegle": "brun",
+          "viser": "Inviterer til udgang (19 + 6 = 25) (tolket)",
+          "styrke": "18–19 hp"
+        },
+        {
+          "bud": "2♣",
+          "noegle": "gron",
+          "viser": "5+ klør; ikke krav (tolket)",
+          "styrke": "15–17 hp"
+        },
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Jævn 12–14 hp: passer",
+          "styrke": "12–14 hp"
+        }
+      ],
+      "note": "Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Åbner efter 1♣ – 1♠ – 1NT – 2♠",
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Passer",
+          "styrke": "12–14 hp"
+        }
+      ]
+    },
+    {
+      "titel": "Åbner efter 1♣ – 1♠ – 1NT – 2NT",
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "3NT",
+          "noegle": "brun",
+          "viser": "Tager invitten (14 + 11 = 25) (regnet)",
+          "styrke": "14 hp"
+        },
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Passer (regnet)",
+          "styrke": "12–13 hp"
+        }
+      ],
+      "note": "Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Åbner efter 1♣ – 1♠ – 1NT – 3♠",
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "3♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "4♠",
+          "noegle": "rosa",
+          "viser": "2+ spar: udgang (regnet)",
+          "styrke": "13–14 hp"
+        },
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Passer (regnet)",
+          "styrke": "12 hp"
+        }
+      ],
+      "note": "Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Åbner efter 1♣ – 1♠ – 2♠ – 3♠",
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "2♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "3♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "4♠",
+          "noegle": "rosa",
+          "viser": "Tager invitten (14 + 12 = 26) (regnet)",
+          "styrke": "14–15 sp"
+        },
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Passer (regnet)",
+          "styrke": "højst 13 sp"
+        }
+      ],
+      "note": "sp er hp plus kortfarvepoint: 5 for en renonce, 3 for en singleton og 1 for en doubleton. Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Åbner efter 1♣ – 1♦ – 1♠ – 2♠",
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "4♠",
+          "noegle": "rosa",
+          "viser": "Udgang (21 + 5 = 26) (regnet)",
+          "styrke": "21+ sp"
+        },
+        {
+          "bud": "3♠",
+          "noegle": "rosa",
+          "viser": "Inviterer til udgang (20 + 6 = 26) (regnet)",
+          "styrke": "19–20 sp"
+        },
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Passer (regnet)",
+          "styrke": "højst 18 sp"
+        }
+      ],
+      "note": "sp er hp plus kortfarvepoint: 5 for en renonce, 3 for en singleton og 1 for en doubleton. Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Åbner efter 1♣ – 1♦ – 1♠ – 1NT",
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "3♠",
+          "noegle": "rosa",
+          "viser": "6+ spar: inviterer til udgang (tolket)",
+          "styrke": "18–19 hp"
+        },
+        {
+          "bud": "2NT",
+          "noegle": "brun",
+          "viser": "Inviterer til udgang (19 + 6 = 25) (tolket)",
+          "styrke": "18–19 hp"
+        },
+        {
+          "bud": "2♣",
+          "noegle": "gron",
+          "viser": "5+ klør; ikke krav (tolket)",
+          "styrke": "15–17 hp"
+        },
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Jævn 12–14 hp: passer",
+          "styrke": "12–14 hp"
+        }
+      ],
+      "note": "Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    },
+    {
+      "titel": "Åbner efter 1♣ – 1♦ – 1NT – 2♥",
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "2♠",
+          "noegle": "gron",
+          "viser": "Tager overføringen"
+        }
+      ]
+    },
+    {
+      "titel": "Åbner efter 1♣ – 1♦ – 1NT – 2♦",
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "2♥",
+          "noegle": "gron",
+          "viser": "Tager overføringen"
+        }
+      ]
+    },
+    {
+      "titel": "Åbner efter 1♣ – 1♦ – 1NT – 2NT",
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "meldinger": [
+        {
+          "bud": "3NT",
+          "noegle": "brun",
+          "viser": "Tager invitten (19 + 6 = 25) (regnet)",
+          "styrke": "19–20 hp"
+        },
+        {
+          "bud": "Pas",
+          "noegle": "gra",
+          "viser": "Passer (regnet)",
+          "styrke": "18 hp"
+        }
+      ],
+      "note": "Mærker: en melding uden mærke står i en af de læste kilder; (regnet) er fundet med 26-pointsreglen; (tolket) er et valg, hvor kilderne tier eller er uenige; (grænsen tolket) betyder, at betydningen står i en kilde, men ikke den præcise grænse."
+    }
+  ],
+  "indmelding": [
+    {
+      "situation": "Modparten melder ind efter åbningen",
+      "noegle": "gra",
+      "regel": "Træneren dækker kun uforstyrret meldeforløb."
+    }
+  ],
+  "eksempler": [
+    {
+      "auction": [
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          13,
+          11
+        ],
+        "H": [
+          11,
+          8,
+          5
+        ],
+        "D": [
+          13,
+          7,
+          3
+        ],
+        "C": [
+          14,
+          13,
+          12,
+          11,
+          3
+        ]
+      },
+      "svar": "1♣",
+      "forklaring": "18 hp og fordelingen 2-3-3-5: 1♣. Meldingen viser: Enhver hånd med 18+ hp (stærk, kunstig og alerteres)."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          13,
+          12,
+          11,
+          5
+        ],
+        "H": [
+          13,
+          2
+        ],
+        "D": [
+          12,
+          11,
+          9,
+          5
+        ],
+        "C": [
+          14,
+          9,
+          7
+        ]
+      },
+      "svar": "1NT",
+      "forklaring": "16 hp og fordelingen 4-2-4-3: 1NT. Meldingen viser: Jævn hånd med 15–17 hp uden 5-farve."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          13,
+          11
+        ],
+        "H": [
+          11,
+          8,
+          5
+        ],
+        "D": [
+          13,
+          7,
+          3
+        ],
+        "C": [
+          14,
+          13,
+          12,
+          11,
+          3
+        ]
+      },
+      "svar": "1♣",
+      "forklaring": "18 hp og fordelingen 2-3-3-5: 1♣. Meldingen viser: Enhver hånd med 18+ hp (stærk, kunstig og alerteres)."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          13,
+          11
+        ],
+        "H": [
+          11,
+          8,
+          5
+        ],
+        "D": [
+          13,
+          7,
+          3
+        ],
+        "C": [
+          14,
+          13,
+          12,
+          11,
+          3
+        ]
+      },
+      "svar": "1♣",
+      "forklaring": "18 hp og fordelingen 2-3-3-5: 1♣. Meldingen viser: Enhver hånd med 18+ hp (stærk, kunstig og alerteres)."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          12,
+          11,
+          8,
+          6,
+          4
+        ],
+        "H": [],
+        "D": [
+          13,
+          12,
+          11,
+          5
+        ],
+        "C": [
+          14,
+          6,
+          5,
+          3
+        ]
+      },
+      "svar": "1♠",
+      "forklaring": "13 hp og fordelingen 5-0-4-4: 1♠. Meldingen viser: Naturlig spar: 5+ spar og 12–17 hp."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          10,
+          8,
+          7
+        ],
+        "H": [
+          12,
+          11,
+          8,
+          5,
+          2
+        ],
+        "D": [
+          12
+        ],
+        "C": [
+          13,
+          12,
+          8
+        ]
+      },
+      "svar": "1♥",
+      "forklaring": "14 hp og fordelingen 4-5-1-3: 1♥. Meldingen viser: Naturlig hjerter: 5+ hjerter og 12–17 hp."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          10,
+          3
+        ],
+        "H": [
+          14,
+          10,
+          8,
+          4
+        ],
+        "D": [
+          13,
+          12,
+          4,
+          3,
+          2
+        ],
+        "C": [
+          12
+        ]
+      },
+      "svar": "1♦",
+      "forklaring": "15 hp og fordelingen 3-4-5-1: 1♦. Meldingen viser: Naturlig ruder: 5+ ruder eller 4-4-4-1 med klør som singleton, 12–17 hp."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          13,
+          12,
+          5,
+          3
+        ],
+        "H": [
+          10,
+          5,
+          2
+        ],
+        "D": [
+          10,
+          4
+        ],
+        "C": [
+          11,
+          6,
+          3,
+          2
+        ]
+      },
+      "svar": "Pas",
+      "forklaring": "6 hp og fordelingen 4-3-2-4: Pas. Meldingen viser: Ingen åbning: højst 10 hp uden en 5-farve."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          11,
+          9,
+          8,
+          5,
+          4,
+          3,
+          2
+        ],
+        "H": [
+          4
+        ],
+        "D": [
+          8,
+          6
+        ],
+        "C": [
+          6,
+          5,
+          2
+        ]
+      },
+      "svar": "3♠",
+      "forklaring": "1 hp og fordelingen 7-1-2-3: 3♠. Meldingen viser: 0–6 hp og 7+ spar: spærremelding."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          12,
+          11,
+          6
+        ],
+        "H": [
+          14,
+          13,
+          12
+        ],
+        "D": [
+          12,
+          11,
+          6,
+          5
+        ],
+        "C": [
+          13,
+          5,
+          3
+        ]
+      },
+      "svar": "1NT",
+      "forklaring": "18 hp og fordelingen 3-3-4-3: 1NT. Meldingen viser: Jævn hånd med 18–20 hp."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          6,
+          5
+        ],
+        "H": [
+          13,
+          9,
+          6,
+          4
+        ],
+        "D": [
+          14,
+          11,
+          4
+        ],
+        "C": [
+          6,
+          4,
+          3
+        ]
+      },
+      "svar": "2♥",
+      "forklaring": "12 hp og fordelingen 3-4-3-3: 2♥. Meldingen viser: 12–14 hp og 4 hjerter; ikke krav."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          12,
+          11,
+          10,
+          2
+        ],
+        "H": [
+          11,
+          4
+        ],
+        "D": [
+          14,
+          10,
+          3
+        ],
+        "C": [
+          14,
+          10,
+          4,
+          2
+        ]
+      },
+      "svar": "2♠",
+      "forklaring": "12 hp og fordelingen 4-2-3-4: 2♠. Meldingen viser: 12–14 hp og 4 spar; ikke krav."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          13,
+          9,
+          4,
+          2
+        ],
+        "H": [
+          14,
+          12
+        ],
+        "D": [
+          13,
+          7,
+          4,
+          3
+        ],
+        "C": [
+          14,
+          12,
+          2
+        ]
+      },
+      "svar": "3NT",
+      "forklaring": "18 hp og fordelingen 4-2-4-3: 3NT. Meldingen viser: Jævn 18+ hp: udgang (18 + 8 = 26)."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          12,
+          9,
+          6,
+          4
+        ],
+        "H": [
+          12,
+          10
+        ],
+        "D": [
+          10,
+          4,
+          2
+        ],
+        "C": [
+          9,
+          6,
+          5,
+          2
+        ]
+      },
+      "svar": "2♠",
+      "forklaring": "4 hp og fordelingen 4-2-3-4: 2♠. Meldingen viser: 4–6 hp og 4+ spar."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          8,
+          2
+        ],
+        "H": [
+          10,
+          4,
+          3,
+          2
+        ],
+        "D": [
+          13,
+          12,
+          5
+        ],
+        "C": [
+          9,
+          6,
+          3,
+          2
+        ]
+      },
+      "svar": "2♥",
+      "forklaring": "5 hp og fordelingen 2-4-3-4: 2♥. Meldingen viser: 4–6 hp og 4+ hjerter."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          11,
+          10,
+          4,
+          3,
+          2
+        ],
+        "H": [
+          5,
+          4
+        ],
+        "D": [
+          9
+        ],
+        "C": [
+          13,
+          9,
+          6,
+          5,
+          4
+        ]
+      },
+      "svar": "2♥",
+      "forklaring": "4 hp og fordelingen 5-2-1-5: 2♥. Meldingen viser: Overføring: 5+ spar."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          12,
+          9
+        ],
+        "H": [
+          5,
+          3
+        ],
+        "D": [
+          13,
+          11,
+          9,
+          5,
+          3
+        ],
+        "C": [
+          12,
+          11,
+          9,
+          7
+        ]
+      },
+      "svar": "3NT",
+      "forklaring": "9 hp og fordelingen 2-2-5-4: 3NT. Meldingen viser: 9–11 hp uden 4-korts major: udgang (9 + 16 = 25)."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          11,
+          9
+        ],
+        "H": [
+          14,
+          13,
+          12,
+          6,
+          4,
+          3
+        ],
+        "D": [
+          11,
+          6
+        ],
+        "C": [
+          14,
+          12,
+          7
+        ]
+      },
+      "svar": "4♥",
+      "forklaring": "17 hp og fordelingen 2-6-2-3: 4♥. Meldingen viser: 13+ hp og 6+ hjerter: udgang."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          12,
+          11,
+          10
+        ],
+        "H": [
+          13,
+          12,
+          11,
+          2
+        ],
+        "D": [
+          11,
+          5
+        ],
+        "C": [
+          14,
+          11,
+          2
+        ]
+      },
+      "svar": "4NT",
+      "forklaring": "19 hp og fordelingen 4-4-2-3: 4NT. Meldingen viser: 19+ point: undersøger slem (19 + 14 = 33)."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "3♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          12,
+          10
+        ],
+        "H": [
+          14,
+          12,
+          11,
+          10
+        ],
+        "D": [
+          14,
+          13,
+          12
+        ],
+        "C": [
+          11,
+          5,
+          4
+        ]
+      },
+      "svar": "4NT",
+      "forklaring": "23 hp og fordelingen 3-4-3-3: 4NT. Meldingen viser: 16+ point: undersøger slem (16 + 17 = 33)."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          12,
+          11,
+          8,
+          7,
+          5
+        ],
+        "H": [
+          14,
+          13
+        ],
+        "D": [
+          12,
+          6,
+          5
+        ],
+        "C": [
+          12,
+          7
+        ]
+      },
+      "svar": "4♠",
+      "forklaring": "18 hp og fordelingen 6-2-3-2: 4♠. Meldingen viser: 13+ hp og 6+ spar: udgang."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          13,
+          11,
+          10,
+          7
+        ],
+        "H": [
+          13,
+          12
+        ],
+        "D": [
+          13,
+          12,
+          11
+        ],
+        "C": [
+          12,
+          11,
+          3,
+          2
+        ]
+      },
+      "svar": "4NT",
+      "forklaring": "18 hp og fordelingen 4-2-3-4: 4NT. Meldingen viser: 19+ point: undersøger slem (19 + 14 = 33)."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "3♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          11,
+          10,
+          6,
+          5
+        ],
+        "H": [
+          6
+        ],
+        "D": [
+          14,
+          13,
+          12,
+          9
+        ],
+        "C": [
+          14,
+          13,
+          11,
+          3
+        ]
+      },
+      "svar": "4NT",
+      "forklaring": "18 hp og fordelingen 4-1-4-4: 4NT. Meldingen viser: 16+ point: undersøger slem (16 + 17 = 33)."
+    },
+    {
+      "auction": [
+        [
+          "Makker",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          11,
+          8,
+          7
+        ],
+        "H": [
+          12,
+          10,
+          9,
+          4
+        ],
+        "D": [
+          2
+        ],
+        "C": [
+          14,
+          13,
+          5,
+          4
+        ]
+      },
+      "svar": "4♠",
+      "forklaring": "14 hp og fordelingen 4-4-1-4: 4♠. Meldingen viser: 4+ spar og 13+ point: udgang (13 + 13 = 26)."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          13,
+          11,
+          6
+        ],
+        "H": [
+          14,
+          10,
+          2
+        ],
+        "D": [
+          10,
+          7,
+          2
+        ],
+        "C": [
+          14,
+          7,
+          4,
+          3
+        ]
+      },
+      "svar": "Pas",
+      "forklaring": "12 hp og fordelingen 3-3-3-4: Pas. Meldingen viser: 12–14 hp: passer."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          11,
+          8,
+          2
+        ],
+        "H": [
+          14,
+          12,
+          10
+        ],
+        "D": [
+          13,
+          12,
+          7
+        ],
+        "C": [
+          12,
+          9,
+          8,
+          4
+        ]
+      },
+      "svar": "3NT",
+      "forklaring": "14 hp og fordelingen 3-3-3-4: 3NT. Meldingen viser: 14 hp: tager invitten (14 + 11 = 25)."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "3♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          11,
+          10,
+          5
+        ],
+        "H": [
+          13,
+          6,
+          2
+        ],
+        "D": [
+          13,
+          12,
+          6,
+          3
+        ],
+        "C": [
+          14,
+          10,
+          4
+        ]
+      },
+      "svar": "4♥",
+      "forklaring": "13 hp og fordelingen 3-3-4-3: 4♥. Meldingen viser: 13–14 hp og 2+ hjerter: udgang."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "2♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "3♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          13,
+          10,
+          8
+        ],
+        "H": [
+          14,
+          13,
+          9,
+          8
+        ],
+        "D": [
+          12,
+          11,
+          10,
+          6
+        ],
+        "C": [
+          9,
+          2
+        ]
+      },
+      "svar": "4♥",
+      "forklaring": "13 hp og fordelingen 3-4-4-2: 4♥. Meldingen viser: 14–15 point: tager invitten (14 + 12 = 26)."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          11,
+          2
+        ],
+        "H": [
+          14,
+          12,
+          9,
+          7,
+          5
+        ],
+        "D": [
+          2
+        ],
+        "C": [
+          14,
+          13,
+          8,
+          7
+        ]
+      },
+      "svar": "4♥",
+      "forklaring": "18 hp og fordelingen 3-5-1-4: 4♥. Meldingen viser: 21+ point: udgang (21 + 5 = 26)."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          13,
+          11,
+          6
+        ],
+        "H": [
+          14,
+          13,
+          10,
+          7,
+          5,
+          4
+        ],
+        "D": [
+          13,
+          11
+        ],
+        "C": [
+          13,
+          8
+        ]
+      },
+      "svar": "3♥",
+      "forklaring": "18 hp og fordelingen 3-6-2-2: 3♥. Meldingen viser: 18–19 hp og 6+ hjerter: inviterer til udgang."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          9,
+          4,
+          3
+        ],
+        "H": [
+          12,
+          8,
+          3
+        ],
+        "D": [
+          14,
+          13,
+          6
+        ],
+        "C": [
+          13,
+          10,
+          8,
+          2
+        ]
+      },
+      "svar": "Pas",
+      "forklaring": "12 hp og fordelingen 3-3-3-4: Pas. Meldingen viser: 12–14 hp: passer."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          13,
+          6
+        ],
+        "H": [
+          13,
+          8,
+          7,
+          6
+        ],
+        "D": [
+          11,
+          7
+        ],
+        "C": [
+          13,
+          9,
+          7,
+          6
+        ]
+      },
+      "svar": "3NT",
+      "forklaring": "14 hp og fordelingen 3-4-2-4: 3NT. Meldingen viser: 14 hp: tager invitten (14 + 11 = 25)."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "3♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          11,
+          3
+        ],
+        "H": [
+          13,
+          12,
+          8,
+          5
+        ],
+        "D": [
+          13,
+          10,
+          9,
+          7
+        ],
+        "C": [
+          14,
+          9,
+          6
+        ]
+      },
+      "svar": "4♠",
+      "forklaring": "13 hp og fordelingen 2-4-4-3: 4♠. Meldingen viser: 13–14 hp og 2+ spar: udgang."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "2♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "3♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          13,
+          12,
+          10,
+          3
+        ],
+        "H": [
+          13,
+          12,
+          9
+        ],
+        "D": [
+          13,
+          5,
+          3,
+          2
+        ],
+        "C": [
+          10,
+          7
+        ]
+      },
+      "svar": "4♠",
+      "forklaring": "13 hp og fordelingen 4-3-4-2: 4♠. Meldingen viser: 14–15 point: tager invitten (14 + 12 = 26)."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          12,
+          9,
+          4,
+          3
+        ],
+        "H": [
+          4
+        ],
+        "D": [
+          14,
+          12,
+          2
+        ],
+        "C": [
+          13,
+          12,
+          11,
+          5
+        ]
+      },
+      "svar": "4♠",
+      "forklaring": "18 hp og fordelingen 5-1-3-4: 4♠. Meldingen viser: 21+ point: udgang (21 + 5 = 26)."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1♠"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          13,
+          11,
+          10,
+          8,
+          4
+        ],
+        "H": [
+          14,
+          11,
+          5
+        ],
+        "D": [
+          10
+        ],
+        "C": [
+          14,
+          11,
+          7
+        ]
+      },
+      "svar": "3♠",
+      "forklaring": "18 hp og fordelingen 6-3-1-3: 3♠. Meldingen viser: 18–19 hp og 6+ spar: inviterer til udgang."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♥"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          14,
+          12
+        ],
+        "H": [
+          12,
+          11,
+          5,
+          4
+        ],
+        "D": [
+          13,
+          11,
+          2
+        ],
+        "C": [
+          13,
+          12,
+          7,
+          4
+        ]
+      },
+      "svar": "2♠",
+      "forklaring": "18 hp og fordelingen 2-4-3-4: 2♠. Meldingen viser: Tager overføringen."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          12,
+          11,
+          10,
+          7
+        ],
+        "H": [
+          14,
+          4
+        ],
+        "D": [
+          14,
+          13,
+          12,
+          9
+        ],
+        "C": [
+          13,
+          8,
+          6
+        ]
+      },
+      "svar": "2♥",
+      "forklaring": "19 hp og fordelingen 4-2-4-3: 2♥. Meldingen viser: Tager overføringen."
+    },
+    {
+      "auction": [
+        [
+          "Dig",
+          "1♣"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "1♦"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "1NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Makker",
+          "2NT"
+        ],
+        [
+          "Modstander",
+          "Pas"
+        ],
+        [
+          "Dig",
+          "?"
+        ]
+      ],
+      "haand": {
+        "S": [
+          8,
+          2
+        ],
+        "H": [
+          13,
+          12,
+          11
+        ],
+        "D": [
+          13,
+          11,
+          10
+        ],
+        "C": [
+          14,
+          13,
+          12,
+          8,
+          5
+        ]
+      },
+      "svar": "3NT",
+      "forklaring": "19 hp og fordelingen 2-3-3-5: 3NT. Meldingen viser: 19–20 hp: tager invitten (19 + 6 = 25)."
+    }
+  ],
+  "faldgruber": [
+    "1♣ er flertydig: åbner afslører først med sin genmelding, om hånden er svag jævn, naturlig klør eller stærk.",
+    "1♦ lover 5+ ruder: en jævn hånd med 5 ruder og 12–14 hp er ikke med (kilderne er uenige om, om den åbner 1♦ eller 1♣).",
+    "Efter 1♣ – 1♦ kan åbners 1♥ eller 1♠ være en jævn hånd med kun 3 kort i farven.",
+    "Med 18+ hp og støtte bruger åbner den kunstige 2♦ i stedet for at støtte direkte."
+  ],
+  "aabne": [
+    "Hænder med præcis 11 hp er ikke med: nogle kilder har 11 hp som nedre grænse, andre 12 hp.",
+    "Naturlig klør har 15+ hp hos Jassem og 16+ hos andre, og nogle tillader 12–14 hp: kun 15–17 hp er med.",
+    "Jævne hænder med 5-farve i 15–17 (1NT eller 1M) og jævne 12–14 med 5 ruder eller 5 klør er ikke med.",
+    "5-5 i to farver, 4-4-4-1 med anden singleton end klør, svage åbninger på 2-trinnet og 22+ hp er ikke med.",
+    "Svarene på odwrotka 2♦, åbners melding efter 1♣–2♣/2♦, svarene på åbners 2♣ og svar på 1♦, 1♥, 1♠ og 1NT som åbning er ikke med.",
+    "Svaret 2♥ (7–9 hp med både spar og hjerter) i 2020-udgaven er udeladt, fordi uddraget er delvist ulæseligt.",
+    "Fortsættelserne efter 1♣ er for en stor del regnet eller tolket og står mærket."
+  ],
+  "relaterede": [
+    "Dansk Bridge Standard (grundsystem)",
+    "Nordisk Standard (grundsystem)"
+  ],
+  "traener": {
+    "url": "traener.html?k=grundsystem-polsk-klor",
+    "pool": "pools/grundsystem-polsk-klor.json"
   }
- ],
- "fortsaettelser": [],
- "indmelding": [
-  {
-   "situation": "Modparten melder ind efter åbningen",
-   "noegle": "gra",
-   "regel": "Træneren dækker kun åbningsvalget; svarene på 1♣ er ikke med."
-  }
- ],
- "eksempler": [
-  {
-   "auction": [
-    [
-     "Dig",
-     "?"
-    ]
-   ],
-   "haand": {
-    "S": [
-     14,
-     13,
-     12,
-     11,
-     10,
-     8,
-     2
-    ],
-    "H": [
-     14,
-     12,
-     11,
-     6,
-     5
-    ],
-    "D": [
-     11
-    ],
-    "C": []
-   },
-   "svar": "1♣",
-   "forklaring": "18 hp og fordelingen 7-5-1-0: 1♣. Meldingen viser: Enhver hånd med 18+ hp (stærk, kunstig og alerteres)."
-  },
-  {
-   "auction": [
-    [
-     "Dig",
-     "?"
-    ]
-   ],
-   "haand": {
-    "S": [
-     14,
-     13,
-     6,
-     3
-    ],
-    "H": [
-     12,
-     7,
-     4,
-     3
-    ],
-    "D": [
-     13,
-     10,
-     7
-    ],
-    "C": [
-     11,
-     5
-    ]
-   },
-   "svar": "1♣",
-   "forklaring": "13 hp og fordelingen 4-4-3-2: 1♣. Meldingen viser: Svag jævn hånd med 12–14 hp uden 5-korts major (kunstig, alerteres)."
-  },
-  {
-   "auction": [
-    [
-     "Dig",
-     "?"
-    ]
-   ],
-   "haand": {
-    "S": [
-     12,
-     7
-    ],
-    "H": [
-     14
-    ],
-    "D": [
-     13,
-     12,
-     11,
-     10,
-     5,
-     4,
-     3,
-     2
-    ],
-    "C": [
-     14,
-     12
-    ]
-   },
-   "svar": "1♣",
-   "forklaring": "18 hp og fordelingen 2-1-8-2: 1♣. Meldingen viser: Enhver hånd med 18+ hp (stærk, kunstig og alerteres)."
-  },
-  {
-   "auction": [
-    [
-     "Dig",
-     "?"
-    ]
-   ],
-   "haand": {
-    "S": [
-     13,
-     12,
-     8,
-     5
-    ],
-    "H": [
-     11,
-     10,
-     9,
-     4
-    ],
-    "D": [
-     13,
-     3
-    ],
-    "C": [
-     14,
-     13,
-     8
-    ]
-   },
-   "svar": "1NT",
-   "forklaring": "16 hp og fordelingen 4-4-2-3: 1NT. Meldingen viser: Jævn hånd med 15–17 hp uden 5-farve."
-  },
-  {
-   "auction": [
-    [
-     "Dig",
-     "?"
-    ]
-   ],
-   "haand": {
-    "S": [
-     13,
-     12,
-     11,
-     9,
-     8,
-     5
-    ],
-    "H": [],
-    "D": [
-     14,
-     12,
-     11,
-     6
-    ],
-    "C": [
-     12,
-     7,
-     6
-    ]
-   },
-   "svar": "1♠",
-   "forklaring": "15 hp og fordelingen 6-0-4-3: 1♠. Meldingen viser: Naturlig spar: 5+ spar og 12–17 hp."
-  },
-  {
-   "auction": [
-    [
-     "Dig",
-     "?"
-    ]
-   ],
-   "haand": {
-    "S": [
-     14,
-     10,
-     2
-    ],
-    "H": [
-     12,
-     10,
-     6,
-     5,
-     4,
-     3
-    ],
-    "D": [
-     14,
-     7
-    ],
-    "C": [
-     13,
-     7
-    ]
-   },
-   "svar": "1♥",
-   "forklaring": "13 hp og fordelingen 3-6-2-2: 1♥. Meldingen viser: Naturlig hjerter: 5+ hjerter og 12–17 hp."
-  },
-  {
-   "auction": [
-    [
-     "Dig",
-     "?"
-    ]
-   ],
-   "haand": {
-    "S": [
-     13
-    ],
-    "H": [
-     12,
-     7,
-     6,
-     3
-    ],
-    "D": [
-     14,
-     13,
-     10,
-     6,
-     2
-    ],
-    "C": [
-     12,
-     4,
-     3
-    ]
-   },
-   "svar": "1♦",
-   "forklaring": "14 hp og fordelingen 1-4-5-3: 1♦. Meldingen viser: Naturlig ruder: 5+ ruder eller 4-4-4-1 med klør som singleton, 12–17 hp."
-  },
-  {
-   "auction": [
-    [
-     "Dig",
-     "?"
-    ]
-   ],
-   "haand": {
-    "S": [
-     13
-    ],
-    "H": [
-     10,
-     8,
-     7,
-     2
-    ],
-    "D": [
-     11,
-     6,
-     5,
-     4
-    ],
-    "C": [
-     11,
-     9,
-     4,
-     2
-    ]
-   },
-   "svar": "Pas",
-   "forklaring": "5 hp og fordelingen 1-4-4-4: Pas. Meldingen viser: Ingen åbning: højst 10 hp uden en 5-farve."
-  }
- ],
- "faldgruber": [
-  "1♣ er flertydig: åbner afslører først med sin genmelding, om hånden er svag jævn, naturlig klør eller stærk.",
-  "Svar på 1♣ (1♦ negativt/afventende, Odwrotka m.m.) er ikke med; kilderne giver forskellige hp-grænser.",
-  "1♦ lover 5+ ruder: en jævn hånd med 5 ruder og 12–14 hp er ikke med (kilderne er uenige om, om den åbner 1♦ eller 1♣)."
- ],
- "aabne": [
-  "Hænder med præcis 11 hp er ikke med: nogle kilder har 11 hp som nedre grænse, andre 12 hp.",
-  "Naturlig klør har 15+ hp hos nogle kilder og 16+ hos andre, og nogle tillader 12–14 hp: kun 16–17 hp er med.",
-  "Jævne hænder med 5-farve i 15–17 (1NT eller 1M) og jævne 12–14 med 5 ruder eller 5 klør er ikke med.",
-  "5-5 i to farver, 4-4-4-1 med anden singleton end klør, svage åbninger på 2-trinnet og 22+ hp er ikke med."
- ],
- "relaterede": [
-  "Dansk Bridge Standard (grundsystem)",
-  "Nordisk Standard (grundsystem)"
- ],
- "traener": {
-  "url": "traener.html?k=grundsystem-polsk-klor",
-  "pool": "pools/grundsystem-polsk-klor.json"
- }
 }
