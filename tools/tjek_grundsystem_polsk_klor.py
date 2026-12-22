@@ -38,7 +38,7 @@ def H(s, h, d, c):
 # --- Regelfilen ---------------------------------------------------------------------------------------------------
 SIDS = ['aabning']
 skal(K.titel.startswith('Grundsystem'), f'Titlen blev {K.titel!r}')
-skal(set(K.raekkefoelge) == set(SIDS), f'Situationerne er {K.raekkefoelge}')
+skal(set(SIDS) <= set(K.raekkefoelge) and len(K.raekkefoelge) == 32, f'{len(K.raekkefoelge)} situationer (32 ventet)')
 skal(not K.manglende_mål(), f'Løse naeste-henvisninger: {K.manglende_mål()}')
 FORV = {'aabning': ['1♣', '1NT', '1♣', '1♣', '1♠', '1♥', '1♦', 'Pas']}
 for sid in SIDS:
@@ -47,6 +47,10 @@ for sid in SIDS:
     kald = [r['melding'] for r in K.situationer[sid]['regler']]
     skal(kald == FORV[sid], f'{sid}: meldingerne er {kald}, ikke {FORV[sid]}')
     skal(all(r.get('viser') and r.get('viser_en') for r in K.situationer[sid]['regler']), f'{sid}: viser/viser_en mangler')
+
+for sid in K.raekkefoelge:
+    skal(all(r.get('viser') and r.get('viser_en') for r in K.situationer[sid]['regler']), f'{sid}: viser/viser_en mangler')
+    skal(K.rolle(sid) == ('Åbner' if sid == 'aabning' or sid.startswith('aa') else 'Svarer'), f'{sid}: forkert rolle')
 
 # --- Klassiske eksempler ------------------------------------------------------------------------------------------
 EKS = [
@@ -80,14 +84,15 @@ for sid, h in UDEN:
     skal(sum(len(v) for v in h.values()) == 13, f'Uden-hånden i {sid} har ikke 13 kort')
     skal(not K.naar_frem(sid, mål) or K.uden_for(sid, mål), f'{sid}: hånden (hp {mål.hp}) skulle være uden for')
 
-# --- 10.000 genererede hænder pr. situation: 0 huller, 0 overlap, 0 døde regler; modstanderne passer -------------------
+# --- Genererede hænder pr. situation (10.000 i åbningen, svaret på 1♣ og åbners 2. melding, 500 i resten): 0 huller, 0 overlap, 0 døde regler; modstanderne passer -------------------
 random.seed(7)
 for sid in K.raekkefoelge:
     s = K.situationer[sid]
     base = M.sampler_for(sid)
     n = hul = overlap = 0
     daek = {}
-    while n < 10000:
+    mange = 10000 if sid in ('aabning', 'svar_1kl') or sid.startswith('aa_') else 500
+    while n < mange:
         hand, hp, _ = base()
         h = R.Haand(hand)
         skal(K.naar_frem(sid, h) and not K.uden_for(sid, h), f'{sid}: stikprøven gav en hånd uden for situationen')
@@ -102,16 +107,37 @@ for sid in K.raekkefoelge:
         daek[i] = daek.get(i, 0) + 1
     skal(hul == 0, f'{sid}: {hul} huller af {n} hænder')
     skal(overlap == 0, f'{sid}: {overlap} hænder passer til mere end én regel')
-    dod = [r['melding'] for i, r in enumerate(s['regler']) if i not in daek]
+    # sjældne meldinger kan mangle i de trukne hænder: så trækkes der målrettet efter reglen
+    dod = [r['melding'] for i, r in enumerate(s['regler']) if i not in daek and K.svar(sid, R.Haand(M.regel_sampler(sid, r['melding'])()[0]))[1] is not r]
     skal(not dod, f'{sid}: døde regler {dod}')
     auk = M.auction(sid)
     skal(all(b == 'Pas' for rl, b in auk if rl == 'Modstander'), f'{sid}: modstanderne skal altid passe')
     skal(all(rl in ('Modstander', 'Dig', 'Makker') for rl, _ in auk), f'{sid}: ukendt rolle i meldeforløbet')
-    skal(auk == [], f'{sid}: åbningen har intet meldeforløb før ?')
+    if sid == 'aabning':
+        skal(auk == [], f'{sid}: åbningen har intet meldeforløb før ?')
+    else:
+        skal(auk[-1][0] == 'Modstander', f'{sid}: sidste melding før ? er modstanderens')
+        aab_rl = [rl for rl, b in auk if b == '1♣'][0]
+        skal(aab_rl == ('Dig' if K.rolle(sid) == 'Åbner' else 'Makker'), f'{sid}: 1♣ står hos {aab_rl}')
     skal('Pas' in M.SITUATIONS[sid]['calls'], f'{sid}: Pas skal stå på meldeknapperne')
     skal(len(M.SITUATIONS[sid]['calls']) >= 4, f'{sid}: mindre end fire meldeknapper')
     dak = ', '.join(f"{s['regler'][i]['melding']} {c}" for i, c in sorted(daek.items()))
     print(f'  {sid}: {n} hænder, {hul} huller, {overlap} overlap ({dak})')
+
+EKS_FORT = [
+    ('svar_1kl', H('J84', 'T92', 'Q73', 'J962'), '1♦'),        # 4 hp
+    ('svar_1kl', H('KJ84', 'Q92', 'K73', '962'), '1♠'),        # 9 hp, 4 spar
+    ('svar_1kl', H('KJ8', 'Q92', 'K73', 'J962'), '1NT'),       # 10 hp uden 4-korts major
+    ('svar_1kl', H('AQ4', 'KJ2', 'K732', 'Q62'), '2♠'),        # 15 hp jævn uden 4-korts major
+    ('aa_1kl_1ru', H('AQ4', 'KJ2', 'KJ73', 'KQ6'), '1NT'),     # jævn 19 hp
+    ('aa_1kl_1ru', H('KJ4', 'Q9', 'KJ73', 'Q962'), '1♠'),      # jævn 12 hp, kun 3 spar
+]
+for sid, h, forventet in EKS_FORT:
+    mål = R.Haand(h)
+    skal(sum(len(v) for v in h.values()) == 13, f'Prøvehånden {forventet} i {sid} har ikke 13 kort')
+    skal(K.naar_frem(sid, mål) and not K.uden_for(sid, mål), f'Prøvehånden {forventet} i {sid} skal kunne stå i situationen (hp {mål.hp})')
+    if K.naar_frem(sid, mål) and not K.uden_for(sid, mål):
+        skal(K.svar(sid, mål)[0] == forventet, f'{sid}: forventede {forventet}, fik {K.svar(sid, mål)[0]} (hp {mål.hp})')
 
 # --- Styrkegrænserne: ingen hånd i stikprøven bryder dem -----------------------------------------------------------
 base = M.sampler_for('aabning')
@@ -125,7 +151,7 @@ for _ in range(5000):
     elif melding == '1NT':
         skal(15 <= hp <= 17 and h.jaevn and max(lens.values()) <= 4, f'1NT med {hp} hp')
     elif melding == '1♣':
-        skal(hp >= 18 or (h.jaevn and 12 <= hp <= 14) or (16 <= hp <= 17 and lens['C'] >= 5), f'1♣ med {hp} hp')
+        skal(hp >= 18 or (h.jaevn and 12 <= hp <= 14) or (15 <= hp <= 17 and lens['C'] >= 5), f'1♣ med {hp} hp')
     elif melding == '1♦':
         skal(12 <= hp <= 17 and (lens['D'] >= 5 or (lens['C'] == 1 and lens['S'] == lens['H'] == lens['D'] == 4)), f'1♦ med {hp} hp')
     else:
@@ -137,8 +163,8 @@ skal(os.path.exists(sti), 'pools/grundsystem-polsk-klor.json findes ikke – kø
 if os.path.exists(sti):
     pulje = json.load(open(sti, encoding='utf-8'))
     skal(set(pulje['situations']) == set(K.situationer), 'Puljens situationer er ikke regelfilens')
-    kald = sum(len({r['melding'] for r in s['regler']}) for s in K.situationer.values())
-    skal(len(pulje['hands']) == kald * 7 + 100, f'Puljen har {len(pulje["hands"])} hænder, ikke {kald * 7 + 100} (7 pr. melding og 100 ekstra)')
+    kald = sum(len({r['melding'] for r in s['regler']}) * M.per_call(sid) for sid, s in K.situationer.items())
+    skal(len(pulje['hands']) == kald + 100, f'Puljen har {len(pulje["hands"])} hænder, ikke {kald + 100} (7, 4 eller 2 pr. melding og 100 ekstra)')
     set_meld = {}
     for i, h in enumerate(pulje['hands']):
         sid = h['situation']
