@@ -90,6 +90,13 @@
     .bt-hand, .bt-seat.is-highlight .bt-hand{ font-size:15px; line-height:22px; }
     .bt-info, .bt-notes{ font-size:11px; }
   }
+  /* 320–359 px: en lang farve i din hånd (6 kort og derover) giver ellers vandret scroll. */
+  @media (max-width:359px){
+    .bt-grid{ column-gap:var(--sg-space-xs); }
+    .bt-seat{ padding-left:var(--sg-space-xs); padding-right:var(--sg-space-xs); }
+    .bt-line{ gap:var(--sg-space-xs); }
+    .bt-cards{ letter-spacing:0; }
+  }
 
   .qrow{ display:flex; align-items:center; justify-content:space-between; gap:var(--sg-space-md); margin:0 0 var(--sg-space-md); }
   .qtext{ font-weight:600; font-size:1.125rem; line-height:1.4; margin:0; }
