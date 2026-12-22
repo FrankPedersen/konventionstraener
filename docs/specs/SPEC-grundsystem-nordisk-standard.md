@@ -1,7 +1,7 @@
 # Spec: Grundsystem Nordisk Standard (svar på 1♥/1♠)
 
 ## Afgrænsning
-Træner i Trænere ▾ (Meldinger), emnet `grundsystemer`, regelfil `dealer/regler/grundsystem-nordisk-standard.yaml`, to situationer: svarers melding over 1♥ og over 1♠ (uforstyrret). Åbners genmeldinger, svar på 1NT og konkurrence er ikke med (version 1).
+Træner i Trænere ▾ (Meldinger), emnet `grundsystemer`, regelfil `dealer/regler/grundsystem-nordisk-standard.yaml`: svarers melding over 1♥ og over 1♠ (uforstyrret) og, fra 22. december 2026, fem situationer med åbners 2. melding (`SPEC-nordisk-aabners-genmelding.md`). Konkurrence er ikke med.
 
 ## Kilder og kritisk gennemgang (18. december 2026)
 1. Lathund Nordisk Standard (SPF Seniorerna, dateret 11. november 2019, svensk; farvesymboler mangler i teksten).

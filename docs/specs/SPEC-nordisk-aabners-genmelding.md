@@ -1,4 +1,4 @@
-# Spec: Nordisk Standard, fase 3–4 (åbners og svarers 2. melding) — udkast 19. dec 2026
+# Spec: Nordisk Standard, fase 3–4 (åbners og svarers 2. melding) — fase 3 bygget 22. dec 2026; fase 4 ikke bygget
 
 Kilde: DBf's "Systemoversigt Nordisk Standard" (folder, Franks to fotos). Intet er bygget. Regel: tal, som kilden ikke angiver, skrives ikke ind; regnede grænser markeres "regnet".
 Støttestyrke i oversigten er **htp** (hp + trumfpoint: 1 pr. doubleton, 2 pr. singleton, 3 pr. renonce, når I tilsammen har 8+ trumf). Regelmotoren har kun hp; se spørgsmål 1.
@@ -37,3 +37,9 @@ Støttestyrke i oversigten er **htp** (hp + trumfpoint: 1 pr. doubleton, 2 pr. s
 
 ## 4. Forslag til bygning (når du har svaret)
 Ny regelfil pr. situation som for 2/1: `aabner_1hj`, `aabner_1sp`, `aabner_1hj_1sp`, `aabner_1hj_2hj`, `aabner_1sp_2sp`, `aabner_1hj_1nt`, `aabner_1sp_1nt` med grænserne i punkt 1; svarers 2. melding som fase 4 bagefter. Verificering: huljæger 0 huller/0 overlap/0 døde regler, analysemotoren på de 8.000 giv (Nordisk er i dag 316 fuldførte).
+
+## 5. Afgjort og bygget 22. december 2026 (fase 3)
+Frank skrev "fortsæt", uden at svare på de syv punkter enkeltvis; koordinatoren valgte mine forslag i alle syv, og de er bygget (kan ændres, hvis Frank vil have det anderledes):
+1. hp i reglerne (htp nævnes på kortet). 2. 2NT/3NT uden 5-farve i en lavere farve (fase 2). 3. 1M–1NT er ikke krav: jævn 12–14 passer. 4. Spring i ny farve 19–21 (5-4). 5. 2♥ efter 1♠–1NT 12–18. 6. 2♠ efter 1♥–1♠ med 3 spar og præcis 5 hjerter, 3♠/4♠ med 4+ spar. 7. 1M–2M: Pas højst 15, 3M 16–18, 4M 19+ (regnet).
+Ud over specen valgt af mig (markeret tolket/regnet på kortet og i regelfilen): reverse 2♠ efter 1♥–1NT er 17–18, fordi springet tager 19–21 (oversigten har 17–21 og 19–21, som overlapper); ny farve under 2x gælder også 5-4-2-2 med en to-korts klør; 4-4 og 3-3 i minorerne melder klør.
+Regelfilen har fem åbner-situationer (`aabner_1hj`, `aabner_1sp`, `aabner_1hj_1sp`, `aabner_1hj_2hj`, `aabner_1sp_2sp`); pulje 520 hænder; huljæger 0 huller, 0 overlap, 0 døde regler. Ikke med: åbners melding efter to over en og 3M, svarers 2. melding (fase 4).
