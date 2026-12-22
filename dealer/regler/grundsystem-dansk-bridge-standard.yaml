@@ -1,72 +1,61 @@
-Grundsystem Dansk Bridge Standard (5-korts major)
-beskrivelse: Dansk Bridge Standard (DBS): svarers melding over makkers 1♥ eller 1♠. 6–9 hp: hævning til 2M, ny farve på 1-trinnet eller 1NT; 10–12 hp: ny farve på 2-trinnet eller 2NT; 12+ hp: hævning med spring. Torben Erlandsson, Dansk Bridge Standard (revideret 5. august 2009).
+Grundsystem Dansk Bridge Standard (1♥ 4+ kort, 1♠ 5+ kort)
+beskrivelse: Dansk Bridge Standard (DBS): svarers melding over makkers 1♥ (4+ kort) eller 1♠ (5+ kort), åbners 2. melding og svarers 2. melding. Torben Erlandsson, Dansk Bridge Standard (revideret 5. august 2009); det, kilden ikke dækker, er fælles kerne, tolket eller regnet.
 
-# Regelfilen er bygget efter kritisk gennemgang og kildetjek (se docs/specs/SPEC-grundsystem-dansk-bridge-standard.md).
-# Kilden er ét dokument, og det har uenige grænser, så grænserne 10–12 og 12+ overlapper ved 12 hp; 12 hp med 4+ trumf er hævning med spring, 12 hp med en 5-farve ellers ny farve.
-# Rettelser 18. december 2026 (Frank): ny farve på 2-trinnet kræver højst 2 trumf (aldrig støtte); over 1♠ melder 5+ hjerter altid 2♥, så 2♣/2♦ har højst 4 hjerter; 3M er uden for med renonce, og 10–11 hp med 4+ trumf er uden for.
-# Uden for er hænder, som kilden ikke beskriver: 13+ hp uden 4+ trumf, 10+ hp med præcis 3 trumf, 10–11 hp med 4 trumf og uden 5-farve, 16+ hp.
+# Regelfilen er bygget efter kritisk gennemgang og kildetjek (se docs/specs/SPEC-grundsystem-dansk-bridge-standard.md og docs/specs/SPEC-dbs-svarers-2-melding.md).
+# 1♥ lover efter kilden kun 4 kort. 2M kræver 4 trumf over 1♥ og 3 over 1♠; 3M er 12–15 hp og 4+ trumf uden renonce.
+# Støtte med 10–11 eller 16+ hp (over 1♠ også med 3 trumf og 10+ hp) vises med ny farve først og støtte næste gang (tolket).
+# Efter støtte tælles point (hp plus 5 for renonce, 3 for singleton og 1 for doubleton), og 4 i major kræver 26 point.
+# Uden for er: 16+ hp med 4+ trumf uden sidefarve, over 1♠ også 13+ hp med højst 3 trumf uden farve, og 3M-hænder med renonce.
 
 situationer:
 
-  # ---------------- 1♥: svarers melding ----------------
   - id: svarer_1hj
     forloeb: "1♥ - Pas - ?"
     trumf: hjerter
     uden_for:
-      - "hp >= 16"
-      - "hp >= 10 og trumf == 3"
-      - "hp <= 9 og trumf >= 5"
-      - "hp >= 13 og trumf <= 3"
-      - "hp >= 10 og hp <= 11 og trumf >= 4"
-      - "hp >= 12 og trumf >= 4 og (spar == 0 eller ruder == 0 eller kloer == 0)"
-      - "hp <= 9 og trumf == 3 og spar >= 4"
-      - "hp >= 10 og ruder >= 5 og kloer >= 5 og ikke (ruder længere end kloer) og ikke (kloer længere end ruder)"
+      - "hp >= 16 og trumf >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3"
+      - "hp >= 12 og hp <= 15 og trumf >= 4 og (spar == 0 eller ruder == 0 eller kloer == 0)"
     regler:
       - melding: "Pas"
         betingelse: "hp <= 5"
         viser: "For få point til at svare"
         viser_en: "Too few points to respond"
       - melding: "2♥"
-        betingelse: "hp >= 6 og hp <= 9 og trumf >= 3"
-        viser: "Simpel hævning: 6–9 hp og 3+ hjerter"
-        viser_en: "Simple raise: 6–9 HCP and 3+ hearts"
+        betingelse: "hp >= 6 og hp <= 9 og trumf >= 4"
+        viser: "Simpel støtte: 6–9 hp og 4+ hjerter (åbner kan have 4)"
+        viser_en: "Single raise: 6–9 HCP and 4+ hearts (opener may have 4)"
       - melding: "3♥"
         betingelse: "hp >= 12 og hp <= 15 og trumf >= 4"
-        viser: "Hævning med spring: 12+ hp og 4+ hjerter"
-        viser_en: "Jump raise: 12+ HCP and 4+ hearts"
+        viser: "Støtte med spring: 12–15 hp og 4+ hjerter"
+        viser_en: "Jump raise: 12–15 HCP and 4+ hearts"
       - melding: "1♠"
-        betingelse: "hp >= 6 og spar >= 4 og ikke (hp <= 9 og trumf >= 3) og ikke (hp >= 12 og trumf >= 4)"
-        viser: "Ny farve på 1-trinnet: 4+ spar og 6+ hp; rundekrav"
-        viser_en: "New suit at the one level: 4+ spades and 6+ HCP; forcing for one round"
+        betingelse: "spar >= 4 og ((hp >= 6 og trumf <= 3) eller (trumf >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)))"
+        viser: "6+ hp og 4+ spar; rundekrav. Med 4+ hjerter kun med 10–11 eller 16+ hp, og hjerterne støttes næste gang"
+        viser_en: "6+ HCP and 4+ spades; forcing for one round. With 4+ hearts only with 10–11 or 16+ HCP, and the hearts are supported next time"
       - melding: "2♦"
-        betingelse: "hp >= 10 og hp <= 12 og trumf <= 2 og ruder >= 5 og ruder længere end kloer og spar <= 3"
-        viser: "Ny farve på 2-trinnet: 10+ hp og 5+ ruder; rundekrav"
-        viser_en: "New suit at the two level: 10+ HCP and 5+ diamonds; forcing for one round"
+        betingelse: "spar <= 3 og (ruder >= 5 og ikke (kloer længere end ruder) eller (ruder == 4 og kloer <= 3)) og ((trumf <= 3 og (hp >= 13 eller (hp >= 10 og ruder >= 5))) eller (trumf >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)))"
+        viser: "10+ hp og 5+ ruder, eller 4 ruder med 13+ hp eller med hjerterstøtte, der vises næste gang; rundekrav"
+        viser_en: "10+ HCP and 5+ diamonds, or 4 diamonds with 13+ HCP or with heart support shown next time; forcing for one round"
       - melding: "2♣"
-        betingelse: "hp >= 10 og hp <= 12 og trumf <= 2 og kloer >= 5 og kloer længere end ruder og spar <= 3"
-        viser: "Ny farve på 2-trinnet: 10+ hp og 5+ klør; rundekrav"
-        viser_en: "New suit at the two level: 10+ HCP and 5+ clubs; forcing for one round"
+        betingelse: "spar <= 3 og (kloer >= 5 og kloer længere end ruder eller (kloer == 4 og ruder <= 4)) og ((trumf <= 3 og (hp >= 13 eller (hp >= 10 og kloer >= 5))) eller (trumf >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)))"
+        viser: "10+ hp og 5+ klør, eller 4 klør med 13+ hp eller med hjerterstøtte, der vises næste gang; rundekrav"
+        viser_en: "10+ HCP and 5+ clubs, or 4 clubs with 13+ HCP or with heart support shown next time; forcing for one round"
       - melding: "1NT"
-        betingelse: "hp >= 6 og hp <= 9 og trumf <= 2 og spar <= 3"
+        betingelse: "hp >= 6 og hp <= 9 og trumf <= 3 og spar <= 3"
         viser: "6–9 hp uden støtte og uden en farve på 1-trinnet; ikke krav"
         viser_en: "6–9 HCP without support and without a suit at the one level; not forcing"
       - melding: "2NT"
-        betingelse: "hp >= 10 og hp <= 12 og trumf <= 2 og spar <= 3 og ruder <= 4 og kloer <= 4"
-        viser: "10–12 hp uden støtte og uden en farve på 5 kort; inviterer til udgang"
-        viser_en: "10–12 HCP without support and no five-card suit; invites game"
+        betingelse: "spar <= 3 og ((hp >= 10 og hp <= 12 og trumf <= 3 og ruder <= 4 og kloer <= 4) eller (hp >= 10 og hp <= 11 og trumf >= 4 og ruder <= 3 og kloer <= 3))"
+        viser: "10–12 hp uden 5-farve; inviterer til udgang"
+        viser_en: "10–12 HCP without a 5-card suit; invites game"
 
-  # ---------------- 1♠: svarers melding ----------------
   - id: svarer_1sp
     forloeb: "1♠ - Pas - ?"
     trumf: spar
     uden_for:
-      - "hp >= 16"
-      - "hp >= 10 og trumf == 3"
-      - "hp <= 9 og trumf >= 5"
-      - "hp >= 13 og trumf <= 3"
-      - "hp >= 10 og hp <= 11 og trumf >= 4"
-      - "hp >= 12 og trumf >= 4 og (hjerter == 0 eller ruder == 0 eller kloer == 0)"
-      - "hp >= 10 og ruder >= 5 og kloer >= 5 og ikke (ruder længere end kloer) og ikke (kloer længere end ruder)"
+      - "hp >= 13 og trumf <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3"
+      - "hp >= 16 og trumf >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3"
+      - "hp >= 12 og hp <= 15 og trumf >= 4 og (hjerter == 0 eller ruder == 0 eller kloer == 0)"
     regler:
       - melding: "Pas"
         betingelse: "hp <= 5"
@@ -74,29 +63,2725 @@ situationer:
         viser_en: "Too few points to respond"
       - melding: "2♠"
         betingelse: "hp >= 6 og hp <= 9 og trumf >= 3"
-        viser: "Simpel hævning: 6–9 hp og 3+ spar"
-        viser_en: "Simple raise: 6–9 HCP and 3+ spades"
+        viser: "Simpel støtte: 6–9 hp og 3+ spar (åbner har 5)"
+        viser_en: "Single raise: 6–9 HCP and 3+ spades (opener has 5)"
       - melding: "3♠"
         betingelse: "hp >= 12 og hp <= 15 og trumf >= 4"
-        viser: "Hævning med spring: 12+ hp og 4+ spar"
-        viser_en: "Jump raise: 12+ HCP and 4+ spades"
+        viser: "Støtte med spring: 12–15 hp og 4+ spar"
+        viser_en: "Jump raise: 12–15 HCP and 4+ spades"
       - melding: "2♥"
-        betingelse: "hp >= 10 og hp <= 12 og trumf <= 2 og hjerter >= 5"
-        viser: "Ny farve på 2-trinnet: 10+ hp og 5+ hjerter; rundekrav"
-        viser_en: "New suit at the two level: 10+ HCP and 5+ hearts; forcing for one round"
+        betingelse: "(hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (((trumf >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (trumf == 3 og hp >= 10)) eller (trumf <= 2 og hp >= 10))"
+        viser: "10+ hp og 5+ hjerter; rundekrav"
+        viser_en: "10+ HCP and 5+ hearts; forcing for one round"
       - melding: "2♦"
-        betingelse: "hp >= 10 og hp <= 12 og trumf <= 2 og ruder >= 5 og hjerter <= 4 og ruder længere end kloer"
-        viser: "Ny farve på 2-trinnet: 10+ hp og 5+ ruder; rundekrav"
-        viser_en: "New suit at the two level: 10+ HCP and 5+ diamonds; forcing for one round"
+        betingelse: "(ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (ruder >= 5 og ikke (kloer længere end ruder) eller (ruder == 4 og kloer <= 3))) og (((trumf >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (trumf == 3 og hp >= 10)) eller (trumf <= 2 og (hp >= 13 eller (hp >= 10 og ruder >= 5))))"
+        viser: "10+ hp og 5+ ruder, eller 4 ruder med 13+ hp eller med sparstøtte, der vises næste gang; rundekrav"
+        viser_en: "10+ HCP and 5+ diamonds, or 4 diamonds with 13+ HCP or with spade support shown next time; forcing for one round"
       - melding: "2♣"
-        betingelse: "hp >= 10 og hp <= 12 og trumf <= 2 og kloer >= 5 og hjerter <= 4 og kloer længere end ruder"
-        viser: "Ny farve på 2-trinnet: 10+ hp og 5+ klør; rundekrav"
-        viser_en: "New suit at the two level: 10+ HCP and 5+ clubs; forcing for one round"
+        betingelse: "(ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (kloer >= 5 og kloer længere end ruder eller (kloer == 4 og ruder <= 4))) og (((trumf >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (trumf == 3 og hp >= 10)) eller (trumf <= 2 og (hp >= 13 eller (hp >= 10 og kloer >= 5))))"
+        viser: "10+ hp og 5+ klør, eller 4 klør med 13+ hp eller med sparstøtte, der vises næste gang; rundekrav"
+        viser_en: "10+ HCP and 5+ clubs, or 4 clubs with 13+ HCP or with spade support shown next time; forcing for one round"
       - melding: "1NT"
         betingelse: "hp >= 6 og hp <= 9 og trumf <= 2"
-        viser: "6–9 hp uden støtte og uden en farve på 1-trinnet; ikke krav"
-        viser_en: "6–9 HCP without support and without a suit at the one level; not forcing"
+        viser: "6–9 hp uden støtte; ikke krav"
+        viser_en: "6–9 HCP without support; not forcing"
       - melding: "2NT"
-        betingelse: "hp >= 10 og hp <= 12 og trumf <= 2 og hjerter <= 4 og ruder <= 4 og kloer <= 4"
-        viser: "10–12 hp uden støtte og uden en farve på 5 kort; inviterer til udgang"
-        viser_en: "10–12 HCP without support and no five-card suit; invites game"
+        betingelse: "ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ((hp >= 10 og hp <= 12 og trumf <= 2 og ruder <= 4 og kloer <= 4) eller (hp >= 10 og hp <= 11 og trumf >= 4 og ruder <= 3 og kloer <= 3) eller (hp >= 10 og hp <= 12 og trumf == 3 og ruder <= 3 og kloer <= 3))"
+        viser: "10–12 hp uden 5-farve; inviterer til udgang"
+        viser_en: "10–12 HCP without a 5-card suit; invites game"
+
+  - id: aa_1hj_2hj
+    forloeb: "1♥ - Pas - 2♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "(hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3))"
+    regler:
+      - melding: "4♥"
+        betingelse: "sp >= 20"
+        viser: "20+ point (hp plus kortfarvepoint): udgang (20 + 6 = 26)"
+        viser_en: "20+ points (HCP plus shortness points): game (20 + 6 = 26)"
+      - melding: "3♥"
+        betingelse: "sp >= 17 og sp <= 19"
+        viser: "17–19 point: inviterer til udgang"
+        viser_en: "17–19 points: invites game"
+      - melding: "Pas"
+        betingelse: "sp <= 16"
+        viser: "Højst 16 point: passer"
+        viser_en: "At most 16 points: passes"
+
+  - id: aa_1hj_3hj
+    forloeb: "1♥ - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "(hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3))"
+    regler:
+      - melding: "4NT"
+        betingelse: "sp >= 19"
+        viser: "19+ point: undersøger slem (19 + 14 = 33)"
+        viser_en: "19+ points: explores slam (19 + 14 = 33)"
+      - melding: "4♥"
+        betingelse: "sp <= 18"
+        viser: "Udgang (12 + 14 = 26)"
+        viser_en: "Game (12 + 14 = 26)"
+
+  - id: aa_1hj_2nt
+    forloeb: "1♥ - Pas - 2NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "(hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3))"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 21"
+        viser: "21 hp: undersøger slem (21 + 12 = 33)"
+        viser_en: "21 HCP: explores slam (21 + 12 = 33)"
+      - melding: "4♥"
+        betingelse: "hp >= 14 og hp <= 20 og trumf >= 6"
+        viser: "14+ hp og 6+ hjerter: udgang"
+        viser_en: "14+ HCP and 6+ hearts: game"
+      - melding: "3NT"
+        betingelse: "hp >= 14 og hp <= 20 og trumf <= 5"
+        viser: "14+ hp: udgang (14 + 11 = 25)"
+        viser_en: "14+ HCP: game (14 + 11 = 25)"
+      - melding: "3♥"
+        betingelse: "hp <= 13 og trumf >= 6"
+        viser: "12–13 hp og 6+ hjerter; ikke krav"
+        viser_en: "12–13 HCP and 6+ hearts; not forcing"
+      - melding: "Pas"
+        betingelse: "hp <= 13 og trumf <= 5"
+        viser: "12–13 hp: passer"
+        viser_en: "12–13 HCP: passes"
+
+  - id: aa_1sp_2sp
+    forloeb: "1♠ - Pas - 2♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar))"
+    regler:
+      - melding: "4♠"
+        betingelse: "sp >= 20"
+        viser: "20+ point (hp plus kortfarvepoint): udgang (20 + 6 = 26)"
+        viser_en: "20+ points (HCP plus shortness points): game (20 + 6 = 26)"
+      - melding: "3♠"
+        betingelse: "sp >= 17 og sp <= 19"
+        viser: "17–19 point: inviterer til udgang"
+        viser_en: "17–19 points: invites game"
+      - melding: "Pas"
+        betingelse: "sp <= 16"
+        viser: "Højst 16 point: passer"
+        viser_en: "At most 16 points: passes"
+
+  - id: aa_1sp_3sp
+    forloeb: "1♠ - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar))"
+    regler:
+      - melding: "4NT"
+        betingelse: "sp >= 19"
+        viser: "19+ point: undersøger slem (19 + 14 = 33)"
+        viser_en: "19+ points: explores slam (19 + 14 = 33)"
+      - melding: "4♠"
+        betingelse: "sp <= 18"
+        viser: "Udgang (12 + 14 = 26)"
+        viser_en: "Game (12 + 14 = 26)"
+
+  - id: aa_1sp_2nt
+    forloeb: "1♠ - Pas - 2NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "(hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar))"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 21"
+        viser: "21 hp: undersøger slem (21 + 12 = 33)"
+        viser_en: "21 HCP: explores slam (21 + 12 = 33)"
+      - melding: "4♠"
+        betingelse: "hp >= 14 og hp <= 20 og trumf >= 6"
+        viser: "14+ hp og 6+ spar: udgang"
+        viser_en: "14+ HCP and 6+ spades: game"
+      - melding: "3NT"
+        betingelse: "hp >= 14 og hp <= 20 og trumf <= 5"
+        viser: "14+ hp: udgang (14 + 11 = 25)"
+        viser_en: "14+ HCP: game (14 + 11 = 25)"
+      - melding: "3♠"
+        betingelse: "hp <= 13 og trumf >= 6"
+        viser: "12–13 hp og 6+ spar; ikke krav"
+        viser_en: "12–13 HCP and 6+ spades; not forcing"
+      - melding: "Pas"
+        betingelse: "hp <= 13 og trumf <= 5"
+        viser: "12–13 hp: passer"
+        viser_en: "12–13 HCP: passes"
+
+  - id: aa_1hj_1sp
+    forloeb: "1♥ - Pas - 1♠ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "(hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3))"
+    regler:
+      - melding: "4♠"
+        betingelse: "spar >= 4 og sp >= 19"
+        viser: "4+ spar og 19+ point: støtte til 4-trinnet"
+        viser_en: "4+ spades and 19+ points: raise to the 4-level"
+      - melding: "3♠"
+        betingelse: "spar >= 4 og sp >= 16 og sp <= 18"
+        viser: "4+ spar og 16–18 point: støtte med spring, inviterer til udgang"
+        viser_en: "4+ spades and 16–18 points: jump raise, invites game"
+      - melding: "2♠"
+        betingelse: "spar >= 4 og sp <= 15"
+        viser: "4+ spar og 12–15 point; ikke krav"
+        viser_en: "4+ spades and 12–15 points; not forcing"
+      - melding: "2NT"
+        betingelse: "spar <= 3 og jævn og hp >= 18"
+        viser: "Jævn 18–19 hp; krav"
+        viser_en: "Balanced 18–19 HCP; forcing"
+      - melding: "1NT"
+        betingelse: "spar <= 3 og jævn og hp <= 14"
+        viser: "Jævn 12–14 hp (kan have kun 4 hjerter)"
+        viser_en: "Balanced 12–14 HCP (may have only 4 hearts)"
+      - melding: "4♥"
+        betingelse: "spar <= 3 og trumf >= 6 og hp >= 18"
+        viser: "6+ hjerter og 18+ hp: udgang"
+        viser_en: "6+ hearts and 18+ HCP: game"
+      - melding: "3♥"
+        betingelse: "spar <= 3 og trumf >= 6 og hp >= 16 og hp <= 17"
+        viser: "6+ hjerter og 16–17 hp: inviterer til udgang"
+        viser_en: "6+ hearts and 16–17 HCP: invites game"
+      - melding: "2♥"
+        betingelse: "spar <= 3 og trumf >= 6 og hp <= 15"
+        viser: "6+ hjerter og 12–15 hp; ikke krav"
+        viser_en: "6+ hearts and 12–15 HCP; not forcing"
+      - melding: "3♦"
+        betingelse: "spar <= 3 og trumf == 5 og ikke jævn og ruder >= 4 og ruder længere end kloer og hp >= 18"
+        viser: "4+ ruder og 18+ hp: spring i ny farve, udgangskrav"
+        viser_en: "4+ diamonds and 18+ HCP: jump shift, game forcing"
+      - melding: "3♣"
+        betingelse: "spar <= 3 og trumf == 5 og ikke jævn og kloer >= 4 og ikke (ruder længere end kloer) og hp >= 18"
+        viser: "4+ klør og 18+ hp: spring i ny farve, udgangskrav"
+        viser_en: "4+ clubs and 18+ HCP: jump shift, game forcing"
+      - melding: "2♦"
+        betingelse: "spar <= 3 og trumf == 5 og ikke jævn og ruder >= 4 og ruder længere end kloer og hp <= 17"
+        viser: "4+ ruder og 12–17 hp; ikke krav"
+        viser_en: "4+ diamonds and 12–17 HCP; not forcing"
+      - melding: "2♣"
+        betingelse: "spar <= 3 og trumf == 5 og ikke jævn og kloer >= 4 og ikke (ruder længere end kloer) og hp <= 17"
+        viser: "4+ klør og 12–17 hp; ikke krav"
+        viser_en: "4+ clubs and 12–17 HCP; not forcing"
+
+  - id: aa_1hj_1nt
+    forloeb: "1♥ - Pas - 1NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "(hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3))"
+    regler:
+      - melding: "2NT"
+        betingelse: "jævn og hp >= 18"
+        viser: "Jævn 18–19 hp; inviterer til udgang"
+        viser_en: "Balanced 18–19 HCP; invites game"
+      - melding: "4♥"
+        betingelse: "trumf >= 6 og hp >= 18"
+        viser: "6+ hjerter og 18+ hp: udgang"
+        viser_en: "6+ hearts and 18+ HCP: game"
+      - melding: "3♥"
+        betingelse: "trumf >= 6 og hp >= 16 og hp <= 17"
+        viser: "6+ hjerter og 16–17 hp: inviterer til udgang"
+        viser_en: "6+ hearts and 16–17 HCP: invites game"
+      - melding: "2♥"
+        betingelse: "(trumf >= 6 og hp <= 15)"
+        viser: "6+ hjerter og 12–15 hp; ikke krav"
+        viser_en: "6+ hearts and 12–15 HCP; not forcing"
+      - melding: "Pas"
+        betingelse: "(jævn og hp <= 14) eller (trumf == 5 og ikke jævn og spar == 4 og ruder <= 3 og kloer <= 3 og hp <= 15)"
+        viser: "Jævn 12–14 hp, eller 12–15 hp med 5 hjerter og 4 spar: passer"
+        viser_en: "Balanced 12–14 HCP, or 12–15 HCP with 5 hearts and 4 spades: passes"
+      - melding: "2♠"
+        betingelse: "trumf == 5 og ikke jævn og spar == 4 og hp >= 16"
+        viser: "4 spar og 16+ hp: højere farve på 2-trinnet; rundekrav"
+        viser_en: "4 spades and 16+ HCP: higher suit at the 2-level; forcing for one round"
+      - melding: "3♦"
+        betingelse: "trumf == 5 og ikke jævn og (spar <= 3 eller hp <= 15) og ruder >= 4 og ruder længere end kloer og hp >= 18"
+        viser: "4+ ruder og 18+ hp: spring i ny farve, udgangskrav"
+        viser_en: "4+ diamonds and 18+ HCP: jump shift, game forcing"
+      - melding: "3♣"
+        betingelse: "trumf == 5 og ikke jævn og (spar <= 3 eller hp <= 15) og kloer >= 4 og ikke (ruder længere end kloer) og hp >= 18"
+        viser: "4+ klør og 18+ hp: spring i ny farve, udgangskrav"
+        viser_en: "4+ clubs and 18+ HCP: jump shift, game forcing"
+      - melding: "2♦"
+        betingelse: "trumf == 5 og ikke jævn og (spar <= 3 eller hp <= 15) og ruder >= 4 og ruder længere end kloer og hp <= 17"
+        viser: "4+ ruder og 12–17 hp; ikke krav"
+        viser_en: "4+ diamonds and 12–17 HCP; not forcing"
+      - melding: "2♣"
+        betingelse: "trumf == 5 og ikke jævn og (spar <= 3 eller hp <= 15) og kloer >= 4 og ikke (ruder længere end kloer) og hp <= 17"
+        viser: "4+ klør og 12–17 hp; ikke krav"
+        viser_en: "4+ clubs and 12–17 HCP; not forcing"
+
+  - id: aa_1sp_1nt
+    forloeb: "1♠ - Pas - 1NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "(hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar))"
+    regler:
+      - melding: "2NT"
+        betingelse: "jævn og hp >= 18"
+        viser: "Jævn 18–19 hp; inviterer til udgang"
+        viser_en: "Balanced 18–19 HCP; invites game"
+      - melding: "4♠"
+        betingelse: "trumf >= 6 og hp >= 18"
+        viser: "6+ spar og 18+ hp: udgang"
+        viser_en: "6+ spades and 18+ HCP: game"
+      - melding: "3♠"
+        betingelse: "trumf >= 6 og hp >= 16 og hp <= 17"
+        viser: "6+ spar og 16–17 hp: inviterer til udgang"
+        viser_en: "6+ spades and 16–17 HCP: invites game"
+      - melding: "2♠"
+        betingelse: "trumf >= 6 og hp <= 15"
+        viser: "6+ spar og 12–15 hp; ikke krav"
+        viser_en: "6+ cards and 12–15 HCP; not forcing"
+      - melding: "Pas"
+        betingelse: "jævn og hp <= 14"
+        viser: "Jævn 12–14 hp: passer"
+        viser_en: "Balanced 12–14 HCP: passes"
+      - melding: "3♥"
+        betingelse: "trumf == 5 og ikke jævn og hjerter >= 4 og hp >= 18"
+        viser: "4+ hjerter og 18+ hp: spring i ny farve, udgangskrav"
+        viser_en: "4+ hearts and 18+ HCP: jump shift, game forcing"
+      - melding: "2♥"
+        betingelse: "trumf == 5 og ikke jævn og hjerter >= 4 og hp <= 17"
+        viser: "4+ hjerter og 12–17 hp; ikke krav"
+        viser_en: "4+ hearts and 12–17 HCP; not forcing"
+      - melding: "3♦"
+        betingelse: "trumf == 5 og ikke jævn og hjerter <= 3 og ruder >= 4 og ruder længere end kloer og hp >= 18"
+        viser: "4+ ruder og 18+ hp: spring i ny farve, udgangskrav"
+        viser_en: "4+ diamonds and 18+ HCP: jump shift, game forcing"
+      - melding: "3♣"
+        betingelse: "trumf == 5 og ikke jævn og hjerter <= 3 og kloer >= 4 og ikke (ruder længere end kloer) og hp >= 18"
+        viser: "4+ klør og 18+ hp: spring i ny farve, udgangskrav"
+        viser_en: "4+ clubs and 18+ HCP: jump shift, game forcing"
+      - melding: "2♦"
+        betingelse: "trumf == 5 og ikke jævn og hjerter <= 3 og ruder >= 4 og ruder længere end kloer og hp <= 17"
+        viser: "4+ ruder og 12–17 hp; ikke krav"
+        viser_en: "4+ diamonds and 12–17 HCP; not forcing"
+      - melding: "2♣"
+        betingelse: "trumf == 5 og ikke jævn og hjerter <= 3 og kloer >= 4 og ikke (ruder længere end kloer) og hp <= 17"
+        viser: "4+ klør og 12–17 hp; ikke krav"
+        viser_en: "4+ clubs and 12–17 HCP; not forcing"
+
+  - id: aa_1hj_2kl
+    forloeb: "1♥ - Pas - 2♣ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "(hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3))"
+    regler:
+      - melding: "3NT"
+        betingelse: "jævn og hp >= 18"
+        viser: "Jævn 18–19 hp: sans med spring"
+        viser_en: "Balanced 18–19 HCP: jump in no-trump"
+      - melding: "2NT"
+        betingelse: "jævn og hp <= 14"
+        viser: "Jævn 12–14 hp; ikke krav"
+        viser_en: "Balanced 12–14 HCP; not forcing"
+      - melding: "4♥"
+        betingelse: "trumf >= 6 og hp >= 18"
+        viser: "6+ hjerter og 18+ hp: udgang"
+        viser_en: "6+ hearts and 18+ HCP: game"
+      - melding: "3♥"
+        betingelse: "trumf >= 6 og hp >= 16 og hp <= 17"
+        viser: "6+ hjerter og 16–17 hp: inviterer til udgang"
+        viser_en: "6+ hearts and 16–17 HCP: invites game"
+      - melding: "4♣"
+        betingelse: "trumf == 5 og ikke jævn og kloer >= 4 og hp >= 16"
+        viser: "4+ klør og 16+ hp: udgangskrav"
+        viser_en: "4+ clubs and 16+ HCP: game forcing"
+      - melding: "3♣"
+        betingelse: "trumf == 5 og ikke jævn og kloer >= 4 og hp <= 15"
+        viser: "4+ klør og 12–15 hp; ikke krav"
+        viser_en: "4+ clubs and 12–15 HCP; not forcing"
+      - melding: "2♠"
+        betingelse: "trumf == 5 og ikke jævn og kloer <= 3 og spar >= 4 og spar længere end ruder og hp >= 16"
+        viser: "4+ spar og 16+ hp: højere farve på 2-trinnet, udgangskrav (16 + 10 = 26)"
+        viser_en: "4+ spades and 16+ HCP: higher suit at the 2-level, game forcing (16 + 10 = 26)"
+      - melding: "2♦"
+        betingelse: "trumf == 5 og ikke jævn og kloer <= 3 og ruder >= 4 og ikke (spar længere end ruder) og hp <= 17"
+        viser: "4+ ruder og 12–17 hp: ny farve på 2-trinnet; rundekrav"
+        viser_en: "4+ diamonds and 12–17 HCP: new suit at the 2-level; forcing for one round"
+      - melding: "3♦"
+        betingelse: "trumf == 5 og ikke jævn og kloer <= 3 og ruder >= 4 og ikke (spar længere end ruder) og hp >= 18"
+        viser: "4+ ruder og 18+ hp: spring i ny farve, udgangskrav"
+        viser_en: "4+ diamonds and 18+ HCP: jump shift, game forcing"
+      - melding: "2♥"
+        betingelse: "(trumf >= 6 og hp <= 15) eller (trumf == 5 og ikke jævn og kloer <= 3 og spar >= 4 og spar længere end ruder og hp <= 15)"
+        viser: "12–15 hp og 6+ hjerter, eller 5 hjerter og en hånd, der er for svag til sin anden farve; ikke krav"
+        viser_en: "12–15 HCP and 6+ hearts, or 5 hearts and a hand too weak for its second suit; not forcing"
+
+  - id: aa_1hj_2ru
+    forloeb: "1♥ - Pas - 2♦ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "(hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3))"
+    regler:
+      - melding: "3NT"
+        betingelse: "jævn og hp >= 18"
+        viser: "Jævn 18–19 hp: sans med spring"
+        viser_en: "Balanced 18–19 HCP: jump in no-trump"
+      - melding: "2NT"
+        betingelse: "jævn og hp <= 14"
+        viser: "Jævn 12–14 hp; ikke krav"
+        viser_en: "Balanced 12–14 HCP; not forcing"
+      - melding: "4♥"
+        betingelse: "trumf >= 6 og hp >= 18"
+        viser: "6+ hjerter og 18+ hp: udgang"
+        viser_en: "6+ hearts and 18+ HCP: game"
+      - melding: "3♥"
+        betingelse: "trumf >= 6 og hp >= 16 og hp <= 17"
+        viser: "6+ hjerter og 16–17 hp: inviterer til udgang"
+        viser_en: "6+ hearts and 16–17 HCP: invites game"
+      - melding: "4♦"
+        betingelse: "trumf == 5 og ikke jævn og ruder >= 4 og hp >= 16"
+        viser: "4+ ruder og 16+ hp: udgangskrav"
+        viser_en: "4+ diamonds and 16+ HCP: game forcing"
+      - melding: "3♦"
+        betingelse: "trumf == 5 og ikke jævn og ruder >= 4 og hp <= 15"
+        viser: "4+ ruder og 12–15 hp; ikke krav"
+        viser_en: "4+ diamonds and 12–15 HCP; not forcing"
+      - melding: "2♠"
+        betingelse: "trumf == 5 og ikke jævn og ruder <= 3 og spar >= 4 og spar længere end kloer og hp >= 16"
+        viser: "4+ spar og 16+ hp: højere farve på 2-trinnet, udgangskrav (16 + 10 = 26)"
+        viser_en: "4+ spades and 16+ HCP: higher suit at the 2-level, game forcing (16 + 10 = 26)"
+      - melding: "3♣"
+        betingelse: "trumf == 5 og ikke jævn og ruder <= 3 og kloer >= 4 og ikke (spar længere end kloer) og hp >= 16"
+        viser: "4+ klør og 16+ hp: ny farve på 3-trinnet; udgangskrav (16 + 10 = 26)"
+        viser_en: "4+ clubs and 16+ HCP: new suit at the 3-level; game forcing (16 + 10 = 26)"
+      - melding: "2♥"
+        betingelse: "(trumf >= 6 og hp <= 15) eller (trumf == 5 og ikke jævn og ruder <= 3 og spar >= 4 og spar længere end kloer og hp <= 15) eller (trumf == 5 og ikke jævn og ruder <= 3 og kloer >= 4 og ikke (spar længere end kloer) og hp <= 15)"
+        viser: "12–15 hp og 6+ hjerter, eller 5 hjerter og en hånd, der er for svag til sin anden farve; ikke krav"
+        viser_en: "12–15 HCP and 6+ hearts, or 5 hearts and a hand too weak for its second suit; not forcing"
+
+  - id: aa_1sp_2kl
+    forloeb: "1♠ - Pas - 2♣ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar))"
+    regler:
+      - melding: "3NT"
+        betingelse: "jævn og hp >= 18"
+        viser: "Jævn 18–19 hp: sans med spring"
+        viser_en: "Balanced 18–19 HCP: jump in no-trump"
+      - melding: "2NT"
+        betingelse: "jævn og hp <= 14"
+        viser: "Jævn 12–14 hp; ikke krav"
+        viser_en: "Balanced 12–14 HCP; not forcing"
+      - melding: "4♠"
+        betingelse: "trumf >= 6 og hp >= 18"
+        viser: "6+ spar og 18+ hp: udgang"
+        viser_en: "6+ spades and 18+ HCP: game"
+      - melding: "3♠"
+        betingelse: "trumf >= 6 og hp >= 16 og hp <= 17"
+        viser: "6+ spar og 16–17 hp: inviterer til udgang"
+        viser_en: "6+ spades and 16–17 HCP: invites game"
+      - melding: "4♣"
+        betingelse: "trumf == 5 og ikke jævn og kloer >= 4 og hp >= 16"
+        viser: "4+ klør og 16+ hp: udgangskrav"
+        viser_en: "4+ clubs and 16+ HCP: game forcing"
+      - melding: "3♣"
+        betingelse: "trumf == 5 og ikke jævn og kloer >= 4 og hp <= 15"
+        viser: "4+ klør og 12–15 hp; ikke krav"
+        viser_en: "4+ clubs and 12–15 HCP; not forcing"
+      - melding: "2♥"
+        betingelse: "trumf == 5 og ikke jævn og kloer <= 3 og hjerter >= 4 og hjerter længere end ruder og hp <= 17"
+        viser: "4+ hjerter og 12–17 hp: ny farve på 2-trinnet; rundekrav"
+        viser_en: "4+ hearts and 12–17 HCP: new suit at the 2-level; forcing for one round"
+      - melding: "3♥"
+        betingelse: "trumf == 5 og ikke jævn og kloer <= 3 og hjerter >= 4 og hjerter længere end ruder og hp >= 18"
+        viser: "4+ hjerter og 18+ hp: spring i ny farve, udgangskrav"
+        viser_en: "4+ hearts and 18+ HCP: jump shift, game forcing"
+      - melding: "2♦"
+        betingelse: "trumf == 5 og ikke jævn og kloer <= 3 og ruder >= 4 og ikke (hjerter længere end ruder) og hp <= 17"
+        viser: "4+ ruder og 12–17 hp: ny farve på 2-trinnet; rundekrav"
+        viser_en: "4+ diamonds and 12–17 HCP: new suit at the 2-level; forcing for one round"
+      - melding: "3♦"
+        betingelse: "trumf == 5 og ikke jævn og kloer <= 3 og ruder >= 4 og ikke (hjerter længere end ruder) og hp >= 18"
+        viser: "4+ ruder og 18+ hp: spring i ny farve, udgangskrav"
+        viser_en: "4+ diamonds and 18+ HCP: jump shift, game forcing"
+      - melding: "2♠"
+        betingelse: "(trumf >= 6 og hp <= 15)"
+        viser: "12–15 hp og 6+ spar; ikke krav"
+        viser_en: "12–15 HCP and 6+ spades; not forcing"
+
+  - id: aa_1sp_2ru
+    forloeb: "1♠ - Pas - 2♦ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar))"
+    regler:
+      - melding: "3NT"
+        betingelse: "jævn og hp >= 18"
+        viser: "Jævn 18–19 hp: sans med spring"
+        viser_en: "Balanced 18–19 HCP: jump in no-trump"
+      - melding: "2NT"
+        betingelse: "jævn og hp <= 14"
+        viser: "Jævn 12–14 hp; ikke krav"
+        viser_en: "Balanced 12–14 HCP; not forcing"
+      - melding: "4♠"
+        betingelse: "trumf >= 6 og hp >= 18"
+        viser: "6+ spar og 18+ hp: udgang"
+        viser_en: "6+ spades and 18+ HCP: game"
+      - melding: "3♠"
+        betingelse: "trumf >= 6 og hp >= 16 og hp <= 17"
+        viser: "6+ spar og 16–17 hp: inviterer til udgang"
+        viser_en: "6+ spades and 16–17 HCP: invites game"
+      - melding: "4♦"
+        betingelse: "trumf == 5 og ikke jævn og ruder >= 4 og hp >= 16"
+        viser: "4+ ruder og 16+ hp: udgangskrav"
+        viser_en: "4+ diamonds and 16+ HCP: game forcing"
+      - melding: "3♦"
+        betingelse: "trumf == 5 og ikke jævn og ruder >= 4 og hp <= 15"
+        viser: "4+ ruder og 12–15 hp; ikke krav"
+        viser_en: "4+ diamonds and 12–15 HCP; not forcing"
+      - melding: "2♥"
+        betingelse: "trumf == 5 og ikke jævn og ruder <= 3 og hjerter >= 4 og hjerter længere end kloer og hp <= 17"
+        viser: "4+ hjerter og 12–17 hp: ny farve på 2-trinnet; rundekrav"
+        viser_en: "4+ hearts and 12–17 HCP: new suit at the 2-level; forcing for one round"
+      - melding: "3♥"
+        betingelse: "trumf == 5 og ikke jævn og ruder <= 3 og hjerter >= 4 og hjerter længere end kloer og hp >= 18"
+        viser: "4+ hjerter og 18+ hp: spring i ny farve, udgangskrav"
+        viser_en: "4+ hearts and 18+ HCP: jump shift, game forcing"
+      - melding: "3♣"
+        betingelse: "trumf == 5 og ikke jævn og ruder <= 3 og kloer >= 4 og ikke (hjerter længere end kloer) og hp >= 16"
+        viser: "4+ klør og 16+ hp: ny farve på 3-trinnet; udgangskrav (16 + 10 = 26)"
+        viser_en: "4+ clubs and 16+ HCP: new suit at the 3-level; game forcing (16 + 10 = 26)"
+      - melding: "2♠"
+        betingelse: "(trumf >= 6 og hp <= 15) eller (trumf == 5 og ikke jævn og ruder <= 3 og kloer >= 4 og ikke (hjerter længere end kloer) og hp <= 15)"
+        viser: "12–15 hp og 6+ spar, eller 5 spar og en hånd, der er for svag til sin anden farve; ikke krav"
+        viser_en: "12–15 HCP and 6+ spades, or 5 spades and a hand too weak for its second suit; not forcing"
+
+  - id: aa_1sp_2hj
+    forloeb: "1♠ - Pas - 2♥ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar))"
+    regler:
+      - melding: "3NT"
+        betingelse: "jævn og hp >= 18 og hjerter <= 3"
+        viser: "Jævn 18–19 hp: sans med spring"
+        viser_en: "Balanced 18–19 HCP: jump in no-trump"
+      - melding: "2NT"
+        betingelse: "jævn og hp <= 14 og hjerter <= 3"
+        viser: "Jævn 12–14 hp; ikke krav"
+        viser_en: "Balanced 12–14 HCP; not forcing"
+      - melding: "4♠"
+        betingelse: "trumf >= 6 og hp >= 18"
+        viser: "6+ spar og 18+ hp: udgang"
+        viser_en: "6+ spades and 18+ HCP: game"
+      - melding: "3♠"
+        betingelse: "trumf >= 6 og hp >= 16 og hp <= 17"
+        viser: "6+ spar og 16–17 hp: inviterer til udgang"
+        viser_en: "6+ spades and 16–17 HCP: invites game"
+      - melding: "4♥"
+        betingelse: "trumf <= 5 og hjerter >= 4 og sp >= 16"
+        viser: "4+ hjerter og 16+ point: udgang"
+        viser_en: "4+ hearts and 16+ points: game"
+      - melding: "3♥"
+        betingelse: "trumf <= 5 og hjerter >= 4 og sp <= 15"
+        viser: "4+ hjerter og 12–15 point; ikke krav"
+        viser_en: "4+ hearts and 12–15 points; not forcing"
+      - melding: "3♦"
+        betingelse: "trumf == 5 og ikke jævn og hjerter <= 3 og ruder >= 4 og ruder længere end kloer og hp >= 16"
+        viser: "4+ ruder og 16+ hp: ny farve på 3-trinnet; udgangskrav (16 + 10 = 26)"
+        viser_en: "4+ diamonds and 16+ HCP: new suit at the 3-level; game forcing (16 + 10 = 26)"
+      - melding: "3♣"
+        betingelse: "trumf == 5 og ikke jævn og hjerter <= 3 og kloer >= 4 og ikke (ruder længere end kloer) og hp >= 16"
+        viser: "4+ klør og 16+ hp: ny farve på 3-trinnet; udgangskrav (16 + 10 = 26)"
+        viser_en: "4+ clubs and 16+ HCP: new suit at the 3-level; game forcing (16 + 10 = 26)"
+      - melding: "2♠"
+        betingelse: "(trumf >= 6 og hp <= 15) eller (trumf == 5 og ikke jævn og hjerter <= 3 og ruder >= 4 og ruder længere end kloer og hp <= 15) eller (trumf == 5 og ikke jævn og hjerter <= 3 og kloer >= 4 og ikke (ruder længere end kloer) og hp <= 15)"
+        viser: "12–15 hp og 6+ spar, eller 5 spar og en hånd, der er for svag til sin anden farve; ikke krav"
+        viser_en: "12–15 HCP and 6+ spades, or 5 spades and a hand too weak for its second suit; not forcing"
+
+  - id: sv2_1hj_1sp_1nt
+    forloeb: "1♥ - Pas - 1♠ - Pas - 1NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar >= 4 og ((hp >= 6 og hjerter <= 3) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 19"
+        viser: "19+ hp: undersøger slem (19 + 14 = 33)"
+        viser_en: "19+ HCP: explores slam (19 + 14 = 33)"
+      - melding: "4♥"
+        betingelse: "hp >= 16 og hp <= 18 og trumf >= 4"
+        viser: "16–18 hp og 4+ hjerter: udgang"
+        viser_en: "16–18 HCP and 4+ hearts: game"
+      - melding: "3♥"
+        betingelse: "hp <= 11 og trumf >= 4"
+        viser: "10–11 hp og 4+ hjerter: inviterer til udgang"
+        viser_en: "10–11 HCP and 4+ hearts: invites game"
+      - melding: "4♠"
+        betingelse: "trumf <= 3 og hp >= 13 og hp <= 18 og spar >= 6"
+        viser: "13–18 hp og 6+ spar: udgang"
+        viser_en: "13–18 HCP and 6+ spades: game"
+      - melding: "3NT"
+        betingelse: "trumf <= 3 og hp >= 13 og hp <= 18 og spar <= 5"
+        viser: "13–18 hp: udgang i sans"
+        viser_en: "13–18 HCP: game in no-trump"
+      - melding: "3♠"
+        betingelse: "trumf <= 3 og hp >= 10 og hp <= 12 og spar >= 6"
+        viser: "10–12 hp og 6+ spar: inviterer til udgang"
+        viser_en: "10–12 HCP and 6+ spades: invites game"
+      - melding: "2NT"
+        betingelse: "trumf <= 3 og hp >= 10 og hp <= 12 og spar <= 5"
+        viser: "10–12 hp: inviterer til udgang"
+        viser_en: "10–12 HCP: invites game"
+      - melding: "2♠"
+        betingelse: "hp <= 9 og spar >= 6"
+        viser: "6–9 hp og 6+ spar; ikke krav"
+        viser_en: "6–9 HCP and 6+ spades; not forcing"
+      - melding: "Pas"
+        betingelse: "hp <= 9 og spar <= 5"
+        viser: "6–9 hp: passer"
+        viser_en: "6–9 HCP: passes"
+
+  - id: sv2_1hj_1sp_2nt
+    forloeb: "1♥ - Pas - 1♠ - Pas - 2NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar >= 4 og ((hp >= 6 og hjerter <= 3) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 14"
+        viser: "14+ hp: undersøger slem (14 + 19 = 33)"
+        viser_en: "14+ HCP: explores slam (14 + 19 = 33)"
+      - melding: "4♥"
+        betingelse: "hp <= 13 og trumf >= 4"
+        viser: "4+ hjerter: udgang"
+        viser_en: "4+ hearts: game"
+      - melding: "4♠"
+        betingelse: "hp <= 13 og trumf <= 3 og spar >= 6"
+        viser: "6+ spar: udgang"
+        viser_en: "6+ spades: game"
+      - melding: "3NT"
+        betingelse: "hp <= 13 og trumf <= 3 og spar <= 5"
+        viser: "6–13 hp: udgang i sans (2NT er krav i kilden)"
+        viser_en: "6–13 HCP: game in no-trump (2NT is forcing in the source)"
+
+  - id: sv2_1hj_1sp_2sp
+    forloeb: "1♥ - Pas - 1♠ - Pas - 2♠ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar >= 4 og ((hp >= 6 og hjerter <= 3) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "sp >= 19"
+        viser: "19+ point: undersøger slem"
+        viser_en: "19+ points: explores slam"
+      - melding: "4♠"
+        betingelse: "sp >= 13 og sp <= 18"
+        viser: "13+ point (hp plus kortfarvepoint): udgang"
+        viser_en: "13+ points (HCP plus shortness points): game"
+      - melding: "3♠"
+        betingelse: "sp >= 10 og sp <= 12"
+        viser: "10–12 point: inviterer til udgang"
+        viser_en: "10–12 points: invites game"
+      - melding: "Pas"
+        betingelse: "sp <= 9"
+        viser: "6–9 point: passer"
+        viser_en: "6–9 points: passes"
+
+  - id: sv2_1hj_1sp_3sp
+    forloeb: "1♥ - Pas - 1♠ - Pas - 3♠ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar >= 4 og ((hp >= 6 og hjerter <= 3) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "sp >= 16"
+        viser: "16+ point: undersøger slem (16 + 17 = 33)"
+        viser_en: "16+ points: explores slam (16 + 17 = 33)"
+      - melding: "4♠"
+        betingelse: "sp >= 8 og sp <= 15"
+        viser: "8+ point: udgang"
+        viser_en: "8+ points: game"
+      - melding: "Pas"
+        betingelse: "sp <= 7"
+        viser: "6–7 point: passer"
+        viser_en: "6–7 points: passes"
+
+  - id: sv2_1hj_1sp_4sp
+    forloeb: "1♥ - Pas - 1♠ - Pas - 4♠ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar >= 4 og ((hp >= 6 og hjerter <= 3) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "sp >= 14"
+        viser: "14+ point: undersøger slem (14 + 19 = 33)"
+        viser_en: "14+ points: explores slam (14 + 19 = 33)"
+      - melding: "Pas"
+        betingelse: "sp <= 13"
+        viser: "Højst 13 point: udgangen er nok"
+        viser_en: "At most 13 points: game is enough"
+
+  - id: sv2_1hj_1sp_2hj
+    forloeb: "1♥ - Pas - 1♠ - Pas - 2♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar >= 4 og ((hp >= 6 og hjerter <= 3) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 19 og trumf >= 2"
+        viser: "19+ hp og 2+ hjerter: undersøger slem"
+        viser_en: "19+ HCP and 2+ hearts: explores slam"
+      - melding: "4♥"
+        betingelse: "(hp >= 13 og hp <= 18 og trumf >= 2) eller (hp >= 10 og hp <= 12 og trumf >= 3)"
+        viser: "13–18 hp og 2+ hjerter, eller 10–12 hp og 3+ hjerter: udgang"
+        viser_en: "13–18 HCP and 2+ hearts, or 10–12 HCP and 3+ hearts: game"
+      - melding: "4♠"
+        betingelse: "trumf <= 1 og hp >= 13 og spar >= 6"
+        viser: "13+ hp, 6+ spar og højst 1 hjerter: udgang"
+        viser_en: "13+ HCP, 6+ spades and at most 1 heart: game"
+      - melding: "3NT"
+        betingelse: "trumf <= 1 og hp >= 13 og spar <= 5"
+        viser: "13+ hp og højst 1 hjerter: udgang i sans"
+        viser_en: "13+ HCP and at most 1 heart: game in no-trump"
+      - melding: "3♥"
+        betingelse: "trumf == 2 og hp >= 10 og hp <= 12"
+        viser: "10–12 hp og 2 hjerter: inviterer til udgang"
+        viser_en: "10–12 HCP and 2 hearts: invites game"
+      - melding: "3♠"
+        betingelse: "trumf <= 1 og hp >= 10 og hp <= 12 og spar >= 6"
+        viser: "10–12 hp og 6+ spar: inviterer til udgang"
+        viser_en: "10–12 HCP and 6+ spades: invites game"
+      - melding: "2NT"
+        betingelse: "trumf <= 1 og hp >= 10 og hp <= 12 og spar <= 5"
+        viser: "10–12 hp og højst 1 hjerter: inviterer til udgang"
+        viser_en: "10–12 HCP and at most 1 heart: invites game"
+      - melding: "Pas"
+        betingelse: "hp <= 9"
+        viser: "6–9 hp: passer"
+        viser_en: "6–9 HCP: passes"
+
+  - id: sv2_1hj_1sp_3hj
+    forloeb: "1♥ - Pas - 1♠ - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar >= 4 og ((hp >= 6 og hjerter <= 3) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 16 og trumf >= 2"
+        viser: "16+ hp og 2+ hjerter: undersøger slem"
+        viser_en: "16+ HCP and 2+ hearts: explores slam"
+      - melding: "4♥"
+        betingelse: "hp >= 8 og hp <= 15 og trumf >= 2"
+        viser: "8+ hp og 2+ hjerter: udgang"
+        viser_en: "8+ HCP and 2+ hearts: game"
+      - melding: "3NT"
+        betingelse: "hp >= 8 og trumf <= 1"
+        viser: "8+ hp og højst 1 hjerter: udgang i sans"
+        viser_en: "8+ HCP and at most 1 heart: game in no-trump"
+      - melding: "Pas"
+        betingelse: "hp <= 7"
+        viser: "6–7 hp: passer"
+        viser_en: "6–7 HCP: passes"
+
+  - id: sv2_1hj_1sp_4hj
+    forloeb: "1♥ - Pas - 1♠ - Pas - 4♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar >= 4 og ((hp >= 6 og hjerter <= 3) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 15"
+        viser: "15+ hp: undersøger slem (15 + 18 = 33)"
+        viser_en: "15+ HCP: explores slam (15 + 18 = 33)"
+      - melding: "Pas"
+        betingelse: "hp <= 14"
+        viser: "Højst 14 hp: udgangen er nok"
+        viser_en: "At most 14 HCP: game is enough"
+
+  - id: sv2_1hj_1sp_2kl
+    forloeb: "1♥ - Pas - 1♠ - Pas - 2♣ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar >= 4 og ((hp >= 6 og hjerter <= 3) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4♥"
+        betingelse: "trumf >= 3 og ((hp >= 13 og hp <= 15) eller (hp <= 11 og hp >= 10 og trumf >= 4))"
+        viser: "13–15 hp og 3 hjerter, eller 10–11 hp og 4+ hjerter: udgang"
+        viser_en: "13–15 HCP and 3 hearts, or 10–11 HCP and 4+ hearts: game"
+      - melding: "4♠"
+        betingelse: "trumf <= 2 og hp >= 13 og hp <= 15 og spar >= 6"
+        viser: "13–15 hp og 6+ spar: udgang"
+        viser_en: "13–15 HCP and 6+ spades: game"
+      - melding: "2♦"
+        betingelse: "(hp >= 16) eller (hp >= 13 og trumf <= 2 og spar <= 5)"
+        viser: "16+ hp, eller 13–15 hp uden en klar udgang: fjerde farve, udgangskrav"
+        viser_en: "16+ HCP, or 13–15 HCP without a clear game: fourth suit, game forcing"
+      - melding: "3♥"
+        betingelse: "trumf == 3 og hp >= 10 og hp <= 12"
+        viser: "10–12 hp og 3 hjerter: inviterer til udgang"
+        viser_en: "10–12 HCP and 3 hearts: invites game"
+      - melding: "3♠"
+        betingelse: "trumf <= 2 og hp >= 10 og hp <= 12 og spar >= 6"
+        viser: "10–12 hp og 6+ spar: inviterer til udgang"
+        viser_en: "10–12 HCP and 6+ spades: invites game"
+      - melding: "3♣"
+        betingelse: "trumf <= 2 og hp >= 10 og hp <= 12 og spar <= 5 og kloer >= 4"
+        viser: "10–12 hp og 4+ klør: inviterer til udgang"
+        viser_en: "10–12 HCP and 4+ clubs: invites game"
+      - melding: "2NT"
+        betingelse: "trumf <= 2 og hp >= 10 og hp <= 12 og spar <= 5 og kloer <= 3"
+        viser: "10–12 hp uden støtte: inviterer til udgang"
+        viser_en: "10–12 HCP without support: invites game"
+      - melding: "2♠"
+        betingelse: "hp <= 9 og spar >= 6"
+        viser: "6–9 hp og 6+ spar; ikke krav"
+        viser_en: "6–9 HCP and 6+ spades; not forcing"
+      - melding: "2♥"
+        betingelse: "hp <= 9 og spar <= 5 og trumf >= 2"
+        viser: "6–9 hp og 2–3 hjerter: præference (åbner har 5); ikke krav"
+        viser_en: "6–9 HCP and 2–3 hearts: preference (opener has 5); not forcing"
+      - melding: "Pas"
+        betingelse: "hp <= 9 og spar <= 5 og trumf <= 1"
+        viser: "6–9 hp og højst 1 hjerter: passer"
+        viser_en: "6–9 HCP and at most 1 heart: passes"
+
+  - id: sv2_1hj_1sp_3kl
+    forloeb: "1♥ - Pas - 1♠ - Pas - 3♣ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar >= 4 og ((hp >= 6 og hjerter <= 3) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "3♥"
+        betingelse: "trumf >= 2"
+        viser: "2+ hjerter: støtte eller præference (udgangskravet gælder stadig)"
+        viser_en: "2+ hearts: support or preference (the game force still applies)"
+      - melding: "3♠"
+        betingelse: "trumf <= 1 og spar >= 5"
+        viser: "5+ spar (udgangskravet gælder stadig)"
+        viser_en: "5+ spades (the game force still applies)"
+      - melding: "4♣"
+        betingelse: "trumf <= 1 og spar == 4 og kloer >= 4"
+        viser: "4+ klør: støtte (udgangskravet gælder stadig)"
+        viser_en: "4+ clubs: support (the game force still applies)"
+      - melding: "3NT"
+        betingelse: "trumf <= 1 og spar == 4 og kloer <= 3"
+        viser: "Ingen støtte: udgang i sans"
+        viser_en: "No support: game in no-trump"
+
+  - id: sv2_1hj_1sp_2ru
+    forloeb: "1♥ - Pas - 1♠ - Pas - 2♦ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar >= 4 og ((hp >= 6 og hjerter <= 3) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4♥"
+        betingelse: "trumf >= 3 og ((hp >= 13 og hp <= 15) eller (hp <= 11 og hp >= 10 og trumf >= 4))"
+        viser: "13–15 hp og 3 hjerter, eller 10–11 hp og 4+ hjerter: udgang"
+        viser_en: "13–15 HCP and 3 hearts, or 10–11 HCP and 4+ hearts: game"
+      - melding: "4♠"
+        betingelse: "trumf <= 2 og hp >= 13 og hp <= 15 og spar >= 6"
+        viser: "13–15 hp og 6+ spar: udgang"
+        viser_en: "13–15 HCP and 6+ spades: game"
+      - melding: "3♣"
+        betingelse: "(hp >= 16) eller (hp >= 13 og trumf <= 2 og spar <= 5)"
+        viser: "16+ hp, eller 13–15 hp uden en klar udgang: fjerde farve, udgangskrav"
+        viser_en: "16+ HCP, or 13–15 HCP without a clear game: fourth suit, game forcing"
+      - melding: "3♥"
+        betingelse: "trumf == 3 og hp >= 10 og hp <= 12"
+        viser: "10–12 hp og 3 hjerter: inviterer til udgang"
+        viser_en: "10–12 HCP and 3 hearts: invites game"
+      - melding: "3♠"
+        betingelse: "trumf <= 2 og hp >= 10 og hp <= 12 og spar >= 6"
+        viser: "10–12 hp og 6+ spar: inviterer til udgang"
+        viser_en: "10–12 HCP and 6+ spades: invites game"
+      - melding: "3♦"
+        betingelse: "trumf <= 2 og hp >= 10 og hp <= 12 og spar <= 5 og ruder >= 4"
+        viser: "10–12 hp og 4+ ruder: inviterer til udgang"
+        viser_en: "10–12 HCP and 4+ diamonds: invites game"
+      - melding: "2NT"
+        betingelse: "trumf <= 2 og hp >= 10 og hp <= 12 og spar <= 5 og ruder <= 3"
+        viser: "10–12 hp uden støtte: inviterer til udgang"
+        viser_en: "10–12 HCP without support: invites game"
+      - melding: "2♠"
+        betingelse: "hp <= 9 og spar >= 6"
+        viser: "6–9 hp og 6+ spar; ikke krav"
+        viser_en: "6–9 HCP and 6+ spades; not forcing"
+      - melding: "2♥"
+        betingelse: "hp <= 9 og spar <= 5 og trumf >= 2"
+        viser: "6–9 hp og 2–3 hjerter: præference (åbner har 5); ikke krav"
+        viser_en: "6–9 HCP and 2–3 hearts: preference (opener has 5); not forcing"
+      - melding: "Pas"
+        betingelse: "hp <= 9 og spar <= 5 og trumf <= 1"
+        viser: "6–9 hp og højst 1 hjerter: passer"
+        viser_en: "6–9 HCP and at most 1 heart: passes"
+
+  - id: sv2_1hj_1sp_3ru
+    forloeb: "1♥ - Pas - 1♠ - Pas - 3♦ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar >= 4 og ((hp >= 6 og hjerter <= 3) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "3♥"
+        betingelse: "trumf >= 2"
+        viser: "2+ hjerter: støtte eller præference (udgangskravet gælder stadig)"
+        viser_en: "2+ hearts: support or preference (the game force still applies)"
+      - melding: "3♠"
+        betingelse: "trumf <= 1 og spar >= 5"
+        viser: "5+ spar (udgangskravet gælder stadig)"
+        viser_en: "5+ spades (the game force still applies)"
+      - melding: "4♦"
+        betingelse: "trumf <= 1 og spar == 4 og ruder >= 4"
+        viser: "4+ ruder: støtte (udgangskravet gælder stadig)"
+        viser_en: "4+ diamonds: support (the game force still applies)"
+      - melding: "3NT"
+        betingelse: "trumf <= 1 og spar == 4 og ruder <= 3"
+        viser: "Ingen støtte: udgang i sans"
+        viser_en: "No support: game in no-trump"
+
+  - id: sv2_1hj_1nt_2hj
+    forloeb: "1♥ - Pas - 1NT - Pas - 2♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((hp >= 6 og hp <= 9 og hjerter <= 3 og spar <= 3)) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "Pas"
+        betingelse: "hp >= 6"
+        viser: "6–9 hp: passer (15 + 9 = 24)"
+        viser_en: "6–9 HCP: passes (15 + 9 = 24)"
+
+  - id: sv2_1hj_1nt_3hj
+    forloeb: "1♥ - Pas - 1NT - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((hp >= 6 og hp <= 9 og hjerter <= 3 og spar <= 3)) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4♥"
+        betingelse: "hp >= 8 og trumf >= 2"
+        viser: "8–9 hp og 2+ hjerter: udgang"
+        viser_en: "8–9 HCP and 2+ hearts: game"
+      - melding: "3NT"
+        betingelse: "hp >= 8 og trumf <= 1"
+        viser: "8–9 hp og højst 1 hjerter: udgang i sans"
+        viser_en: "8–9 HCP and at most 1 heart: game in no-trump"
+      - melding: "Pas"
+        betingelse: "hp <= 7"
+        viser: "6–7 hp: passer"
+        viser_en: "6–7 HCP: passes"
+
+  - id: sv2_1hj_1nt_2nt
+    forloeb: "1♥ - Pas - 1NT - Pas - 2NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((hp >= 6 og hp <= 9 og hjerter <= 3 og spar <= 3)) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 7"
+        viser: "7–9 hp: udgang (7 + 18 = 25)"
+        viser_en: "7–9 HCP: game (7 + 18 = 25)"
+      - melding: "Pas"
+        betingelse: "hp == 6"
+        viser: "6 hp: passer"
+        viser_en: "6 HCP: passes"
+
+  - id: sv2_1hj_1nt_2kl
+    forloeb: "1♥ - Pas - 1NT - Pas - 2♣ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((hp >= 6 og hp <= 9 og hjerter <= 3 og spar <= 3)) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "2♥"
+        betingelse: "trumf >= 2"
+        viser: "2–3 hjerter: præference (åbner har 5); ikke krav"
+        viser_en: "2–3 hearts: preference (opener has 5); not forcing"
+      - melding: "Pas"
+        betingelse: "trumf <= 1"
+        viser: "Højst 1 hjerter: passer"
+        viser_en: "At most 1 heart: passes"
+
+  - id: sv2_1hj_1nt_3kl
+    forloeb: "1♥ - Pas - 1NT - Pas - 3♣ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((hp >= 6 og hp <= 9 og hjerter <= 3 og spar <= 3)) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "3♥"
+        betingelse: "trumf >= 2"
+        viser: "2+ hjerter: præference (udgangskravet gælder stadig)"
+        viser_en: "2+ hearts: preference (the game force still applies)"
+      - melding: "4♣"
+        betingelse: "trumf <= 1 og kloer >= 5"
+        viser: "5+ klør: støtte (udgangskravet gælder stadig)"
+        viser_en: "5+ clubs: support (the game force still applies)"
+      - melding: "3NT"
+        betingelse: "trumf <= 1 og kloer <= 4"
+        viser: "Ingen støtte: udgang i sans"
+        viser_en: "No support: game in no-trump"
+
+  - id: sv2_1hj_1nt_2ru
+    forloeb: "1♥ - Pas - 1NT - Pas - 2♦ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((hp >= 6 og hp <= 9 og hjerter <= 3 og spar <= 3)) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "2♥"
+        betingelse: "trumf >= 2"
+        viser: "2–3 hjerter: præference (åbner har 5); ikke krav"
+        viser_en: "2–3 hearts: preference (opener has 5); not forcing"
+      - melding: "Pas"
+        betingelse: "trumf <= 1"
+        viser: "Højst 1 hjerter: passer"
+        viser_en: "At most 1 heart: passes"
+
+  - id: sv2_1hj_1nt_3ru
+    forloeb: "1♥ - Pas - 1NT - Pas - 3♦ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((hp >= 6 og hp <= 9 og hjerter <= 3 og spar <= 3)) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "3♥"
+        betingelse: "trumf >= 2"
+        viser: "2+ hjerter: præference (udgangskravet gælder stadig)"
+        viser_en: "2+ hearts: preference (the game force still applies)"
+      - melding: "4♦"
+        betingelse: "trumf <= 1 og ruder >= 5"
+        viser: "5+ ruder: støtte (udgangskravet gælder stadig)"
+        viser_en: "5+ diamonds: support (the game force still applies)"
+      - melding: "3NT"
+        betingelse: "trumf <= 1 og ruder <= 4"
+        viser: "Ingen støtte: udgang i sans"
+        viser_en: "No support: game in no-trump"
+
+  - id: sv2_1sp_1nt_2sp
+    forloeb: "1♠ - Pas - 1NT - Pas - 2♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((hp >= 6 og hp <= 9 og spar <= 2)) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "Pas"
+        betingelse: "hp >= 6"
+        viser: "6–9 hp: passer (15 + 9 = 24)"
+        viser_en: "6–9 HCP: passes (15 + 9 = 24)"
+
+  - id: sv2_1sp_1nt_3sp
+    forloeb: "1♠ - Pas - 1NT - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((hp >= 6 og hp <= 9 og spar <= 2)) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4♠"
+        betingelse: "hp >= 8 og trumf >= 2"
+        viser: "8–9 hp og 2+ spar: udgang"
+        viser_en: "8–9 HCP and 2+ spades: game"
+      - melding: "3NT"
+        betingelse: "hp >= 8 og trumf <= 1"
+        viser: "8–9 hp og højst 1 spar: udgang i sans"
+        viser_en: "8–9 HCP and at most 1 spade: game in no-trump"
+      - melding: "Pas"
+        betingelse: "hp <= 7"
+        viser: "6–7 hp: passer"
+        viser_en: "6–7 HCP: passes"
+
+  - id: sv2_1sp_1nt_2nt
+    forloeb: "1♠ - Pas - 1NT - Pas - 2NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "((hp >= 6 og hp <= 9 og spar <= 2)) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 7"
+        viser: "7–9 hp: udgang (7 + 18 = 25)"
+        viser_en: "7–9 HCP: game (7 + 18 = 25)"
+      - melding: "Pas"
+        betingelse: "hp == 6"
+        viser: "6 hp: passer"
+        viser_en: "6 HCP: passes"
+
+  - id: sv2_1sp_1nt_2kl
+    forloeb: "1♠ - Pas - 1NT - Pas - 2♣ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((hp >= 6 og hp <= 9 og spar <= 2)) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "2♠"
+        betingelse: "trumf >= 2"
+        viser: "2 spar: præference (åbner har 5); ikke krav"
+        viser_en: "2 spades: preference (opener has 5); not forcing"
+      - melding: "Pas"
+        betingelse: "trumf <= 1"
+        viser: "Højst 1 spar: passer"
+        viser_en: "At most 1 spade: passes"
+
+  - id: sv2_1sp_1nt_3kl
+    forloeb: "1♠ - Pas - 1NT - Pas - 3♣ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((hp >= 6 og hp <= 9 og spar <= 2)) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "3♠"
+        betingelse: "trumf >= 2"
+        viser: "2+ spar: præference (udgangskravet gælder stadig)"
+        viser_en: "2+ spades: preference (the game force still applies)"
+      - melding: "4♣"
+        betingelse: "trumf <= 1 og kloer >= 5"
+        viser: "5+ klør: støtte (udgangskravet gælder stadig)"
+        viser_en: "5+ clubs: support (the game force still applies)"
+      - melding: "3NT"
+        betingelse: "trumf <= 1 og kloer <= 4"
+        viser: "Ingen støtte: udgang i sans"
+        viser_en: "No support: game in no-trump"
+
+  - id: sv2_1sp_1nt_2ru
+    forloeb: "1♠ - Pas - 1NT - Pas - 2♦ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((hp >= 6 og hp <= 9 og spar <= 2)) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "2♠"
+        betingelse: "trumf >= 2"
+        viser: "2 spar: præference (åbner har 5); ikke krav"
+        viser_en: "2 spades: preference (opener has 5); not forcing"
+      - melding: "Pas"
+        betingelse: "trumf <= 1"
+        viser: "Højst 1 spar: passer"
+        viser_en: "At most 1 spade: passes"
+
+  - id: sv2_1sp_1nt_3ru
+    forloeb: "1♠ - Pas - 1NT - Pas - 3♦ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((hp >= 6 og hp <= 9 og spar <= 2)) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "3♠"
+        betingelse: "trumf >= 2"
+        viser: "2+ spar: præference (udgangskravet gælder stadig)"
+        viser_en: "2+ spades: preference (the game force still applies)"
+      - melding: "4♦"
+        betingelse: "trumf <= 1 og ruder >= 5"
+        viser: "5+ ruder: støtte (udgangskravet gælder stadig)"
+        viser_en: "5+ diamonds: support (the game force still applies)"
+      - melding: "3NT"
+        betingelse: "trumf <= 1 og ruder <= 4"
+        viser: "Ingen støtte: udgang i sans"
+        viser_en: "No support: game in no-trump"
+
+  - id: sv2_1hj_1nt_2sp
+    forloeb: "1♥ - Pas - 1NT - Pas - 2♠ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((hp >= 6 og hp <= 9 og hjerter <= 3 og spar <= 3)) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4♥"
+        betingelse: "trumf == 3 og hp >= 8"
+        viser: "8–9 hp og 3 hjerter: udgang"
+        viser_en: "8–9 HCP and 3 hearts: game"
+      - melding: "3♥"
+        betingelse: "trumf >= 2 og hp <= 7"
+        viser: "6–7 hp og 2–3 hjerter: præference; ikke krav"
+        viser_en: "6–7 HCP and 2–3 hearts: preference; not forcing"
+      - melding: "3NT"
+        betingelse: "trumf <= 2 og hp >= 8"
+        viser: "8–9 hp: udgang i sans"
+        viser_en: "8–9 HCP: game in no-trump"
+      - melding: "2NT"
+        betingelse: "trumf <= 1 og hp <= 7"
+        viser: "6–7 hp uden hjerterstøtte; ikke krav"
+        viser_en: "6–7 HCP without heart support; not forcing"
+
+  - id: sv2_1sp_1nt_2hj
+    forloeb: "1♠ - Pas - 1NT - Pas - 2♥ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((hp >= 6 og hp <= 9 og spar <= 2)) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4♥"
+        betingelse: "hjerter >= 5 og hp >= 8"
+        viser: "8–9 hp og 5+ hjerter: udgang"
+        viser_en: "8–9 HCP and 5+ hearts: game"
+      - melding: "3♥"
+        betingelse: "hjerter == 4 og hp >= 8"
+        viser: "8–9 hp og 4 hjerter: inviterer til udgang (17 + 9 = 26)"
+        viser_en: "8–9 HCP and 4 hearts: invites game (17 + 9 = 26)"
+      - melding: "2♠"
+        betingelse: "trumf == 2 og hjerter <= 3"
+        viser: "2 spar og højst 3 hjerter: præference; ikke krav"
+        viser_en: "2 spades and at most 3 hearts: preference; not forcing"
+      - melding: "Pas"
+        betingelse: "(hjerter >= 4 og hp <= 7) eller (hjerter <= 3 og trumf <= 1)"
+        viser: "Flere hjerter end spar: passer"
+        viser_en: "More hearts than spades: passes"
+
+  - id: sv2_1sp_1nt_3hj
+    forloeb: "1♠ - Pas - 1NT - Pas - 3♥ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((hp >= 6 og hp <= 9 og spar <= 2)) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4♥"
+        betingelse: "hjerter >= 4"
+        viser: "4+ hjerter: udgang"
+        viser_en: "4+ hearts: game"
+      - melding: "3♠"
+        betingelse: "hjerter <= 3 og trumf == 2"
+        viser: "2 spar: præference (udgangskravet gælder stadig)"
+        viser_en: "2 spades: preference (the game force still applies)"
+      - melding: "3NT"
+        betingelse: "hjerter <= 3 og trumf <= 1"
+        viser: "Ingen støtte: udgang i sans"
+        viser_en: "No support: game in no-trump"
+
+  - id: sv2_1hj_2kl_2nt
+    forloeb: "1♥ - Pas - 2♣ - Pas - 2NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og (kloer >= 5 og kloer længere end ruder eller (kloer == 4 og ruder <= 4)) og ((hjerter <= 3 og (hp >= 13 eller (hp >= 10 og kloer >= 5))) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 19"
+        viser: "19+ hp: undersøger slem (19 + 14 = 33)"
+        viser_en: "19+ HCP: explores slam (19 + 14 = 33)"
+      - melding: "4♥"
+        betingelse: "trumf >= 4 og hp >= 13 og hp <= 18"
+        viser: "16–18 hp og 4+ hjerter: udgang (med 12–15 hp var støtten meldt straks)"
+        viser_en: "16–18 HCP and 4+ hearts: game (with 12–15 HCP the support would have been shown at once)"
+      - melding: "3♥"
+        betingelse: "trumf >= 4 og hp <= 12"
+        viser: "10–11 hp og 4+ hjerter: inviterer til udgang"
+        viser_en: "10–11 HCP and 4+ hearts: invites game"
+      - melding: "3NT"
+        betingelse: "trumf <= 3 og hp >= 12 og hp <= 18"
+        viser: "12–18 hp: udgang (12 + 13 = 25)"
+        viser_en: "12–18 HCP: game (12 + 13 = 25)"
+      - melding: "Pas"
+        betingelse: "trumf <= 3 og hp <= 11"
+        viser: "10–11 hp: passer"
+        viser_en: "10–11 HCP: passes"
+
+  - id: sv2_1hj_2kl_3nt
+    forloeb: "1♥ - Pas - 2♣ - Pas - 3NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og (kloer >= 5 og kloer længere end ruder eller (kloer == 4 og ruder <= 4)) og ((hjerter <= 3 og (hp >= 13 eller (hp >= 10 og kloer >= 5))) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 14"
+        viser: "14+ hp: undersøger slem (14 + 19 = 33)"
+        viser_en: "14+ HCP: explores slam (14 + 19 = 33)"
+      - melding: "4♥"
+        betingelse: "hp <= 13 og trumf >= 4"
+        viser: "4+ hjerter: udgang i hjerter"
+        viser_en: "4+ hearts: game in hearts"
+      - melding: "Pas"
+        betingelse: "hp <= 13 og trumf <= 3"
+        viser: "Højst 13 hp: passer"
+        viser_en: "At most 13 HCP: passes"
+
+  - id: sv2_1hj_2kl_2hj
+    forloeb: "1♥ - Pas - 2♣ - Pas - 2♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og (kloer >= 5 og kloer længere end ruder eller (kloer == 4 og ruder <= 4)) og ((hjerter <= 3 og (hp >= 13 eller (hp >= 10 og kloer >= 5))) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 19"
+        viser: "19+ hp: undersøger slem (19 + 14 = 33)"
+        viser_en: "19+ HCP: explores slam (19 + 14 = 33)"
+      - melding: "4♥"
+        betingelse: "hp >= 13 og hp <= 18 og trumf >= 3"
+        viser: "13–18 hp og 3+ hjerter: udgang"
+        viser_en: "13–18 HCP and 3+ hearts: game"
+      - melding: "3NT"
+        betingelse: "hp >= 13 og hp <= 18 og trumf <= 2"
+        viser: "13+ hp og færre end 3 hjerter: udgang i sans"
+        viser_en: "13+ HCP and fewer than 3 hearts: game in no-trump"
+      - melding: "3♥"
+        betingelse: "hp <= 12 og trumf >= 3"
+        viser: "10–12 hp og 3+ hjerter: inviterer til udgang"
+        viser_en: "10–12 HCP and 3+ hearts: invites game"
+      - melding: "2NT"
+        betingelse: "hp <= 12 og trumf <= 2"
+        viser: "10–12 hp og færre end 3 hjerter: inviterer til udgang"
+        viser_en: "10–12 HCP and fewer than 3 hearts: invites game"
+
+  - id: sv2_1hj_2kl_3hj
+    forloeb: "1♥ - Pas - 2♣ - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og (kloer >= 5 og kloer længere end ruder eller (kloer == 4 og ruder <= 4)) og ((hjerter <= 3 og (hp >= 13 eller (hp >= 10 og kloer >= 5))) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 16"
+        viser: "16+ hp: undersøger slem (16 + 17 = 33)"
+        viser_en: "16+ HCP: explores slam (16 + 17 = 33)"
+      - melding: "4♥"
+        betingelse: "hp <= 15 og trumf >= 2"
+        viser: "2+ hjerter: udgang"
+        viser_en: "2+ hearts: game"
+      - melding: "3NT"
+        betingelse: "hp <= 15 og trumf <= 1"
+        viser: "Højst 1 hjerter: udgang i sans"
+        viser_en: "At most 1 heart: game in no-trump"
+
+  - id: sv2_1hj_2kl_4hj
+    forloeb: "1♥ - Pas - 2♣ - Pas - 4♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og (kloer >= 5 og kloer længere end ruder eller (kloer == 4 og ruder <= 4)) og ((hjerter <= 3 og (hp >= 13 eller (hp >= 10 og kloer >= 5))) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 15"
+        viser: "15+ hp: undersøger slem (15 + 18 = 33)"
+        viser_en: "15+ HCP: explores slam (15 + 18 = 33)"
+      - melding: "Pas"
+        betingelse: "hp <= 14"
+        viser: "Højst 14 hp: udgangen er nok"
+        viser_en: "At most 14 HCP: game is enough"
+
+  - id: sv2_1hj_2kl_3kl
+    forloeb: "1♥ - Pas - 2♣ - Pas - 3♣ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og (kloer >= 5 og kloer længere end ruder eller (kloer == 4 og ruder <= 4)) og ((hjerter <= 3 og (hp >= 13 eller (hp >= 10 og kloer >= 5))) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 18"
+        viser: "18+ hp: undersøger slem (18 + 15 = 33)"
+        viser_en: "18+ HCP: explores slam (18 + 15 = 33)"
+      - melding: "4♥"
+        betingelse: "hp >= 13 og hp <= 17 og trumf >= 3"
+        viser: "13–17 hp og 3+ hjerter: udgang"
+        viser_en: "13–17 HCP and 3+ hearts: game"
+      - melding: "3NT"
+        betingelse: "hp >= 12 og hp <= 17 og trumf <= 2"
+        viser: "12–17 hp: udgang i sans (12 + 14 = 26)"
+        viser_en: "12–17 HCP: game in no-trump (12 + 14 = 26)"
+      - melding: "3♥"
+        betingelse: "hp <= 12 og trumf >= 3"
+        viser: "10–12 hp og 3+ hjerter: inviterer til udgang"
+        viser_en: "10–12 HCP and 3+ hearts: invites game"
+      - melding: "Pas"
+        betingelse: "hp <= 11 og trumf <= 2"
+        viser: "10–11 hp uden støtte: passer"
+        viser_en: "10–11 HCP without support: passes"
+
+  - id: sv2_1hj_2ru_2nt
+    forloeb: "1♥ - Pas - 2♦ - Pas - 2NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og (ruder >= 5 og ikke (kloer længere end ruder) eller (ruder == 4 og kloer <= 3)) og ((hjerter <= 3 og (hp >= 13 eller (hp >= 10 og ruder >= 5))) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 19"
+        viser: "19+ hp: undersøger slem (19 + 14 = 33)"
+        viser_en: "19+ HCP: explores slam (19 + 14 = 33)"
+      - melding: "4♥"
+        betingelse: "trumf >= 4 og hp >= 13 og hp <= 18"
+        viser: "16–18 hp og 4+ hjerter: udgang (med 12–15 hp var støtten meldt straks)"
+        viser_en: "16–18 HCP and 4+ hearts: game (with 12–15 HCP the support would have been shown at once)"
+      - melding: "3♥"
+        betingelse: "trumf >= 4 og hp <= 12"
+        viser: "10–11 hp og 4+ hjerter: inviterer til udgang"
+        viser_en: "10–11 HCP and 4+ hearts: invites game"
+      - melding: "3NT"
+        betingelse: "trumf <= 3 og hp >= 12 og hp <= 18"
+        viser: "12–18 hp: udgang (12 + 13 = 25)"
+        viser_en: "12–18 HCP: game (12 + 13 = 25)"
+      - melding: "Pas"
+        betingelse: "trumf <= 3 og hp <= 11"
+        viser: "10–11 hp: passer"
+        viser_en: "10–11 HCP: passes"
+
+  - id: sv2_1hj_2ru_3nt
+    forloeb: "1♥ - Pas - 2♦ - Pas - 3NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og (ruder >= 5 og ikke (kloer længere end ruder) eller (ruder == 4 og kloer <= 3)) og ((hjerter <= 3 og (hp >= 13 eller (hp >= 10 og ruder >= 5))) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 14"
+        viser: "14+ hp: undersøger slem (14 + 19 = 33)"
+        viser_en: "14+ HCP: explores slam (14 + 19 = 33)"
+      - melding: "4♥"
+        betingelse: "hp <= 13 og trumf >= 4"
+        viser: "4+ hjerter: udgang i hjerter"
+        viser_en: "4+ hearts: game in hearts"
+      - melding: "Pas"
+        betingelse: "hp <= 13 og trumf <= 3"
+        viser: "Højst 13 hp: passer"
+        viser_en: "At most 13 HCP: passes"
+
+  - id: sv2_1hj_2ru_2hj
+    forloeb: "1♥ - Pas - 2♦ - Pas - 2♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og (ruder >= 5 og ikke (kloer længere end ruder) eller (ruder == 4 og kloer <= 3)) og ((hjerter <= 3 og (hp >= 13 eller (hp >= 10 og ruder >= 5))) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 19"
+        viser: "19+ hp: undersøger slem (19 + 14 = 33)"
+        viser_en: "19+ HCP: explores slam (19 + 14 = 33)"
+      - melding: "4♥"
+        betingelse: "hp >= 13 og hp <= 18 og trumf >= 3"
+        viser: "13–18 hp og 3+ hjerter: udgang"
+        viser_en: "13–18 HCP and 3+ hearts: game"
+      - melding: "3NT"
+        betingelse: "hp >= 13 og hp <= 18 og trumf <= 2"
+        viser: "13+ hp og færre end 3 hjerter: udgang i sans"
+        viser_en: "13+ HCP and fewer than 3 hearts: game in no-trump"
+      - melding: "3♥"
+        betingelse: "hp <= 12 og trumf >= 3"
+        viser: "10–12 hp og 3+ hjerter: inviterer til udgang"
+        viser_en: "10–12 HCP and 3+ hearts: invites game"
+      - melding: "2NT"
+        betingelse: "hp <= 12 og trumf <= 2"
+        viser: "10–12 hp og færre end 3 hjerter: inviterer til udgang"
+        viser_en: "10–12 HCP and fewer than 3 hearts: invites game"
+
+  - id: sv2_1hj_2ru_3hj
+    forloeb: "1♥ - Pas - 2♦ - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og (ruder >= 5 og ikke (kloer længere end ruder) eller (ruder == 4 og kloer <= 3)) og ((hjerter <= 3 og (hp >= 13 eller (hp >= 10 og ruder >= 5))) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 16"
+        viser: "16+ hp: undersøger slem (16 + 17 = 33)"
+        viser_en: "16+ HCP: explores slam (16 + 17 = 33)"
+      - melding: "4♥"
+        betingelse: "hp <= 15 og trumf >= 2"
+        viser: "2+ hjerter: udgang"
+        viser_en: "2+ hearts: game"
+      - melding: "3NT"
+        betingelse: "hp <= 15 og trumf <= 1"
+        viser: "Højst 1 hjerter: udgang i sans"
+        viser_en: "At most 1 heart: game in no-trump"
+
+  - id: sv2_1hj_2ru_4hj
+    forloeb: "1♥ - Pas - 2♦ - Pas - 4♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og (ruder >= 5 og ikke (kloer længere end ruder) eller (ruder == 4 og kloer <= 3)) og ((hjerter <= 3 og (hp >= 13 eller (hp >= 10 og ruder >= 5))) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 15"
+        viser: "15+ hp: undersøger slem (15 + 18 = 33)"
+        viser_en: "15+ HCP: explores slam (15 + 18 = 33)"
+      - melding: "Pas"
+        betingelse: "hp <= 14"
+        viser: "Højst 14 hp: udgangen er nok"
+        viser_en: "At most 14 HCP: game is enough"
+
+  - id: sv2_1hj_2ru_3ru
+    forloeb: "1♥ - Pas - 2♦ - Pas - 3♦ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og (ruder >= 5 og ikke (kloer længere end ruder) eller (ruder == 4 og kloer <= 3)) og ((hjerter <= 3 og (hp >= 13 eller (hp >= 10 og ruder >= 5))) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 18"
+        viser: "18+ hp: undersøger slem (18 + 15 = 33)"
+        viser_en: "18+ HCP: explores slam (18 + 15 = 33)"
+      - melding: "4♥"
+        betingelse: "hp >= 13 og hp <= 17 og trumf >= 3"
+        viser: "13–17 hp og 3+ hjerter: udgang"
+        viser_en: "13–17 HCP and 3+ hearts: game"
+      - melding: "3NT"
+        betingelse: "hp >= 12 og hp <= 17 og trumf <= 2"
+        viser: "12–17 hp: udgang i sans (12 + 14 = 26)"
+        viser_en: "12–17 HCP: game in no-trump (12 + 14 = 26)"
+      - melding: "3♥"
+        betingelse: "hp <= 12 og trumf >= 3"
+        viser: "10–12 hp og 3+ hjerter: inviterer til udgang"
+        viser_en: "10–12 HCP and 3+ hearts: invites game"
+      - melding: "Pas"
+        betingelse: "hp <= 11 og trumf <= 2"
+        viser: "10–11 hp uden støtte: passer"
+        viser_en: "10–11 HCP without support: passes"
+
+  - id: sv2_1sp_2kl_2nt
+    forloeb: "1♠ - Pas - 2♣ - Pas - 2NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (kloer >= 5 og kloer længere end ruder eller (kloer == 4 og ruder <= 4))) og (((spar >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (spar == 3 og hp >= 10)) eller (spar <= 2 og (hp >= 13 eller (hp >= 10 og kloer >= 5)))))) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 19"
+        viser: "19+ hp: undersøger slem (19 + 14 = 33)"
+        viser_en: "19+ HCP: explores slam (19 + 14 = 33)"
+      - melding: "4♠"
+        betingelse: "trumf >= 3 og hp >= 13 og hp <= 18"
+        viser: "13–18 hp og 3+ spar: udgang"
+        viser_en: "13–18 HCP and 3+ spades: game"
+      - melding: "3♠"
+        betingelse: "trumf >= 3 og hp <= 12"
+        viser: "10–12 hp og 3+ spar: inviterer til udgang"
+        viser_en: "10–12 HCP and 3+ spades: invites game"
+      - melding: "3NT"
+        betingelse: "trumf <= 2 og hp >= 12 og hp <= 18"
+        viser: "12–18 hp: udgang (12 + 13 = 25)"
+        viser_en: "12–18 HCP: game (12 + 13 = 25)"
+      - melding: "Pas"
+        betingelse: "trumf <= 2 og hp <= 11"
+        viser: "10–11 hp: passer"
+        viser_en: "10–11 HCP: passes"
+
+  - id: sv2_1sp_2kl_3nt
+    forloeb: "1♠ - Pas - 2♣ - Pas - 3NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (kloer >= 5 og kloer længere end ruder eller (kloer == 4 og ruder <= 4))) og (((spar >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (spar == 3 og hp >= 10)) eller (spar <= 2 og (hp >= 13 eller (hp >= 10 og kloer >= 5)))))) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 14"
+        viser: "14+ hp: undersøger slem (14 + 19 = 33)"
+        viser_en: "14+ HCP: explores slam (14 + 19 = 33)"
+      - melding: "4♠"
+        betingelse: "hp <= 13 og trumf >= 3"
+        viser: "3+ spar: udgang i spar"
+        viser_en: "3+ spades: game in spades"
+      - melding: "Pas"
+        betingelse: "hp <= 13 og trumf <= 2"
+        viser: "Højst 13 hp: passer"
+        viser_en: "At most 13 HCP: passes"
+
+  - id: sv2_1sp_2kl_2sp
+    forloeb: "1♠ - Pas - 2♣ - Pas - 2♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (kloer >= 5 og kloer længere end ruder eller (kloer == 4 og ruder <= 4))) og (((spar >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (spar == 3 og hp >= 10)) eller (spar <= 2 og (hp >= 13 eller (hp >= 10 og kloer >= 5)))))) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 19"
+        viser: "19+ hp: undersøger slem (19 + 14 = 33)"
+        viser_en: "19+ HCP: explores slam (19 + 14 = 33)"
+      - melding: "4♠"
+        betingelse: "hp >= 13 og hp <= 18 og trumf >= 2"
+        viser: "13–18 hp og 2+ spar: udgang"
+        viser_en: "13–18 HCP and 2+ spades: game"
+      - melding: "3NT"
+        betingelse: "hp >= 13 og hp <= 18 og trumf <= 1"
+        viser: "13+ hp og færre end 2 spar: udgang i sans"
+        viser_en: "13+ HCP and fewer than 2 spades: game in no-trump"
+      - melding: "3♠"
+        betingelse: "hp <= 12 og trumf >= 2"
+        viser: "10–12 hp og 2+ spar: inviterer til udgang"
+        viser_en: "10–12 HCP and 2+ spades: invites game"
+      - melding: "2NT"
+        betingelse: "hp <= 12 og trumf <= 1"
+        viser: "10–12 hp og færre end 2 spar: inviterer til udgang"
+        viser_en: "10–12 HCP and fewer than 2 spades: invites game"
+
+  - id: sv2_1sp_2kl_3sp
+    forloeb: "1♠ - Pas - 2♣ - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (kloer >= 5 og kloer længere end ruder eller (kloer == 4 og ruder <= 4))) og (((spar >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (spar == 3 og hp >= 10)) eller (spar <= 2 og (hp >= 13 eller (hp >= 10 og kloer >= 5)))))) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 16"
+        viser: "16+ hp: undersøger slem (16 + 17 = 33)"
+        viser_en: "16+ HCP: explores slam (16 + 17 = 33)"
+      - melding: "4♠"
+        betingelse: "hp <= 15 og trumf >= 2"
+        viser: "2+ spar: udgang"
+        viser_en: "2+ spades: game"
+      - melding: "3NT"
+        betingelse: "hp <= 15 og trumf <= 1"
+        viser: "Højst 1 spar: udgang i sans"
+        viser_en: "At most 1 spade: game in no-trump"
+
+  - id: sv2_1sp_2kl_4sp
+    forloeb: "1♠ - Pas - 2♣ - Pas - 4♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (kloer >= 5 og kloer længere end ruder eller (kloer == 4 og ruder <= 4))) og (((spar >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (spar == 3 og hp >= 10)) eller (spar <= 2 og (hp >= 13 eller (hp >= 10 og kloer >= 5)))))) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 15"
+        viser: "15+ hp: undersøger slem (15 + 18 = 33)"
+        viser_en: "15+ HCP: explores slam (15 + 18 = 33)"
+      - melding: "Pas"
+        betingelse: "hp <= 14"
+        viser: "Højst 14 hp: udgangen er nok"
+        viser_en: "At most 14 HCP: game is enough"
+
+  - id: sv2_1sp_2kl_3kl
+    forloeb: "1♠ - Pas - 2♣ - Pas - 3♣ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (kloer >= 5 og kloer længere end ruder eller (kloer == 4 og ruder <= 4))) og (((spar >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (spar == 3 og hp >= 10)) eller (spar <= 2 og (hp >= 13 eller (hp >= 10 og kloer >= 5)))))) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 18"
+        viser: "18+ hp: undersøger slem (18 + 15 = 33)"
+        viser_en: "18+ HCP: explores slam (18 + 15 = 33)"
+      - melding: "4♠"
+        betingelse: "hp >= 13 og hp <= 17 og trumf >= 3"
+        viser: "13–17 hp og 3+ spar: udgang"
+        viser_en: "13–17 HCP and 3+ spades: game"
+      - melding: "3NT"
+        betingelse: "hp >= 12 og hp <= 17 og trumf <= 2"
+        viser: "12–17 hp: udgang i sans (12 + 14 = 26)"
+        viser_en: "12–17 HCP: game in no-trump (12 + 14 = 26)"
+      - melding: "3♠"
+        betingelse: "hp <= 12 og trumf >= 3"
+        viser: "10–12 hp og 3+ spar: inviterer til udgang"
+        viser_en: "10–12 HCP and 3+ spades: invites game"
+      - melding: "Pas"
+        betingelse: "hp <= 11 og trumf <= 2"
+        viser: "10–11 hp uden støtte: passer"
+        viser_en: "10–11 HCP without support: passes"
+
+  - id: sv2_1sp_2ru_2nt
+    forloeb: "1♠ - Pas - 2♦ - Pas - 2NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (ruder >= 5 og ikke (kloer længere end ruder) eller (ruder == 4 og kloer <= 3))) og (((spar >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (spar == 3 og hp >= 10)) eller (spar <= 2 og (hp >= 13 eller (hp >= 10 og ruder >= 5)))))) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 19"
+        viser: "19+ hp: undersøger slem (19 + 14 = 33)"
+        viser_en: "19+ HCP: explores slam (19 + 14 = 33)"
+      - melding: "4♠"
+        betingelse: "trumf >= 3 og hp >= 13 og hp <= 18"
+        viser: "13–18 hp og 3+ spar: udgang"
+        viser_en: "13–18 HCP and 3+ spades: game"
+      - melding: "3♠"
+        betingelse: "trumf >= 3 og hp <= 12"
+        viser: "10–12 hp og 3+ spar: inviterer til udgang"
+        viser_en: "10–12 HCP and 3+ spades: invites game"
+      - melding: "3NT"
+        betingelse: "trumf <= 2 og hp >= 12 og hp <= 18"
+        viser: "12–18 hp: udgang (12 + 13 = 25)"
+        viser_en: "12–18 HCP: game (12 + 13 = 25)"
+      - melding: "Pas"
+        betingelse: "trumf <= 2 og hp <= 11"
+        viser: "10–11 hp: passer"
+        viser_en: "10–11 HCP: passes"
+
+  - id: sv2_1sp_2ru_3nt
+    forloeb: "1♠ - Pas - 2♦ - Pas - 3NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (ruder >= 5 og ikke (kloer længere end ruder) eller (ruder == 4 og kloer <= 3))) og (((spar >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (spar == 3 og hp >= 10)) eller (spar <= 2 og (hp >= 13 eller (hp >= 10 og ruder >= 5)))))) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 14"
+        viser: "14+ hp: undersøger slem (14 + 19 = 33)"
+        viser_en: "14+ HCP: explores slam (14 + 19 = 33)"
+      - melding: "4♠"
+        betingelse: "hp <= 13 og trumf >= 3"
+        viser: "3+ spar: udgang i spar"
+        viser_en: "3+ spades: game in spades"
+      - melding: "Pas"
+        betingelse: "hp <= 13 og trumf <= 2"
+        viser: "Højst 13 hp: passer"
+        viser_en: "At most 13 HCP: passes"
+
+  - id: sv2_1sp_2ru_2sp
+    forloeb: "1♠ - Pas - 2♦ - Pas - 2♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (ruder >= 5 og ikke (kloer længere end ruder) eller (ruder == 4 og kloer <= 3))) og (((spar >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (spar == 3 og hp >= 10)) eller (spar <= 2 og (hp >= 13 eller (hp >= 10 og ruder >= 5)))))) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 19"
+        viser: "19+ hp: undersøger slem (19 + 14 = 33)"
+        viser_en: "19+ HCP: explores slam (19 + 14 = 33)"
+      - melding: "4♠"
+        betingelse: "hp >= 13 og hp <= 18 og trumf >= 3"
+        viser: "13–18 hp og 3+ spar: udgang"
+        viser_en: "13–18 HCP and 3+ spades: game"
+      - melding: "3NT"
+        betingelse: "hp >= 13 og hp <= 18 og trumf <= 2"
+        viser: "13+ hp og færre end 3 spar: udgang i sans"
+        viser_en: "13+ HCP and fewer than 3 spades: game in no-trump"
+      - melding: "3♠"
+        betingelse: "hp <= 12 og trumf >= 3"
+        viser: "10–12 hp og 3+ spar: inviterer til udgang"
+        viser_en: "10–12 HCP and 3+ spades: invites game"
+      - melding: "2NT"
+        betingelse: "hp <= 12 og trumf <= 2"
+        viser: "10–12 hp og færre end 3 spar: inviterer til udgang"
+        viser_en: "10–12 HCP and fewer than 3 spades: invites game"
+
+  - id: sv2_1sp_2ru_3sp
+    forloeb: "1♠ - Pas - 2♦ - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (ruder >= 5 og ikke (kloer længere end ruder) eller (ruder == 4 og kloer <= 3))) og (((spar >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (spar == 3 og hp >= 10)) eller (spar <= 2 og (hp >= 13 eller (hp >= 10 og ruder >= 5)))))) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 16"
+        viser: "16+ hp: undersøger slem (16 + 17 = 33)"
+        viser_en: "16+ HCP: explores slam (16 + 17 = 33)"
+      - melding: "4♠"
+        betingelse: "hp <= 15 og trumf >= 2"
+        viser: "2+ spar: udgang"
+        viser_en: "2+ spades: game"
+      - melding: "3NT"
+        betingelse: "hp <= 15 og trumf <= 1"
+        viser: "Højst 1 spar: udgang i sans"
+        viser_en: "At most 1 spade: game in no-trump"
+
+  - id: sv2_1sp_2ru_4sp
+    forloeb: "1♠ - Pas - 2♦ - Pas - 4♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (ruder >= 5 og ikke (kloer længere end ruder) eller (ruder == 4 og kloer <= 3))) og (((spar >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (spar == 3 og hp >= 10)) eller (spar <= 2 og (hp >= 13 eller (hp >= 10 og ruder >= 5)))))) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 15"
+        viser: "15+ hp: undersøger slem (15 + 18 = 33)"
+        viser_en: "15+ HCP: explores slam (15 + 18 = 33)"
+      - melding: "Pas"
+        betingelse: "hp <= 14"
+        viser: "Højst 14 hp: udgangen er nok"
+        viser_en: "At most 14 HCP: game is enough"
+
+  - id: sv2_1sp_2ru_3ru
+    forloeb: "1♠ - Pas - 2♦ - Pas - 3♦ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (ruder >= 5 og ikke (kloer længere end ruder) eller (ruder == 4 og kloer <= 3))) og (((spar >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (spar == 3 og hp >= 10)) eller (spar <= 2 og (hp >= 13 eller (hp >= 10 og ruder >= 5)))))) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 18"
+        viser: "18+ hp: undersøger slem (18 + 15 = 33)"
+        viser_en: "18+ HCP: explores slam (18 + 15 = 33)"
+      - melding: "4♠"
+        betingelse: "hp >= 13 og hp <= 17 og trumf >= 3"
+        viser: "13–17 hp og 3+ spar: udgang"
+        viser_en: "13–17 HCP and 3+ spades: game"
+      - melding: "3NT"
+        betingelse: "hp >= 12 og hp <= 17 og trumf <= 2"
+        viser: "12–17 hp: udgang i sans (12 + 14 = 26)"
+        viser_en: "12–17 HCP: game in no-trump (12 + 14 = 26)"
+      - melding: "3♠"
+        betingelse: "hp <= 12 og trumf >= 3"
+        viser: "10–12 hp og 3+ spar: inviterer til udgang"
+        viser_en: "10–12 HCP and 3+ spades: invites game"
+      - melding: "Pas"
+        betingelse: "hp <= 11 og trumf <= 2"
+        viser: "10–11 hp uden støtte: passer"
+        viser_en: "10–11 HCP without support: passes"
+
+  - id: sv2_1sp_2hj_2nt
+    forloeb: "1♠ - Pas - 2♥ - Pas - 2NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (((spar >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (spar == 3 og hp >= 10)) eller (spar <= 2 og hp >= 10)))) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 19"
+        viser: "19+ hp: undersøger slem (19 + 14 = 33)"
+        viser_en: "19+ HCP: explores slam (19 + 14 = 33)"
+      - melding: "4♠"
+        betingelse: "trumf >= 3 og hp >= 13 og hp <= 18"
+        viser: "13–18 hp og 3+ spar: udgang"
+        viser_en: "13–18 HCP and 3+ spades: game"
+      - melding: "3♠"
+        betingelse: "trumf >= 3 og hp <= 12"
+        viser: "10–12 hp og 3+ spar: inviterer til udgang"
+        viser_en: "10–12 HCP and 3+ spades: invites game"
+      - melding: "3NT"
+        betingelse: "trumf <= 2 og hp >= 12 og hp <= 18"
+        viser: "12–18 hp: udgang (12 + 13 = 25)"
+        viser_en: "12–18 HCP: game (12 + 13 = 25)"
+      - melding: "Pas"
+        betingelse: "trumf <= 2 og hp <= 11"
+        viser: "10–11 hp: passer"
+        viser_en: "10–11 HCP: passes"
+
+  - id: sv2_1sp_2hj_3nt
+    forloeb: "1♠ - Pas - 2♥ - Pas - 3NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (((spar >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (spar == 3 og hp >= 10)) eller (spar <= 2 og hp >= 10)))) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 14"
+        viser: "14+ hp: undersøger slem (14 + 19 = 33)"
+        viser_en: "14+ HCP: explores slam (14 + 19 = 33)"
+      - melding: "4♠"
+        betingelse: "hp <= 13 og trumf >= 3"
+        viser: "3+ spar: udgang i spar"
+        viser_en: "3+ spades: game in spades"
+      - melding: "Pas"
+        betingelse: "hp <= 13 og trumf <= 2"
+        viser: "Højst 13 hp: passer"
+        viser_en: "At most 13 HCP: passes"
+
+  - id: sv2_1sp_2hj_2sp
+    forloeb: "1♠ - Pas - 2♥ - Pas - 2♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (((spar >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (spar == 3 og hp >= 10)) eller (spar <= 2 og hp >= 10)))) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 19"
+        viser: "19+ hp: undersøger slem (19 + 14 = 33)"
+        viser_en: "19+ HCP: explores slam (19 + 14 = 33)"
+      - melding: "4♠"
+        betingelse: "hp >= 13 og hp <= 18 og trumf >= 3"
+        viser: "13–18 hp og 3+ spar: udgang"
+        viser_en: "13–18 HCP and 3+ spades: game"
+      - melding: "3NT"
+        betingelse: "hp >= 13 og hp <= 18 og trumf <= 2"
+        viser: "13+ hp og færre end 3 spar: udgang i sans"
+        viser_en: "13+ HCP and fewer than 3 spades: game in no-trump"
+      - melding: "3♠"
+        betingelse: "hp <= 12 og trumf >= 3"
+        viser: "10–12 hp og 3+ spar: inviterer til udgang"
+        viser_en: "10–12 HCP and 3+ spades: invites game"
+      - melding: "2NT"
+        betingelse: "hp <= 12 og trumf <= 2"
+        viser: "10–12 hp og færre end 3 spar: inviterer til udgang"
+        viser_en: "10–12 HCP and fewer than 3 spades: invites game"
+
+  - id: sv2_1sp_2hj_3sp
+    forloeb: "1♠ - Pas - 2♥ - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (((spar >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (spar == 3 og hp >= 10)) eller (spar <= 2 og hp >= 10)))) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 16"
+        viser: "16+ hp: undersøger slem (16 + 17 = 33)"
+        viser_en: "16+ HCP: explores slam (16 + 17 = 33)"
+      - melding: "4♠"
+        betingelse: "hp <= 15 og trumf >= 2"
+        viser: "2+ spar: udgang"
+        viser_en: "2+ spades: game"
+      - melding: "3NT"
+        betingelse: "hp <= 15 og trumf <= 1"
+        viser: "Højst 1 spar: udgang i sans"
+        viser_en: "At most 1 spade: game in no-trump"
+
+  - id: sv2_1sp_2hj_4sp
+    forloeb: "1♠ - Pas - 2♥ - Pas - 4♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (((spar >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (spar == 3 og hp >= 10)) eller (spar <= 2 og hp >= 10)))) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "hp >= 15"
+        viser: "15+ hp: undersøger slem (15 + 18 = 33)"
+        viser_en: "15+ HCP: explores slam (15 + 18 = 33)"
+      - melding: "Pas"
+        betingelse: "hp <= 14"
+        viser: "Højst 14 hp: udgangen er nok"
+        viser_en: "At most 14 HCP: game is enough"
+
+  - id: sv2_1sp_2hj_3hj
+    forloeb: "1♠ - Pas - 2♥ - Pas - 3♥ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (((spar >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (spar == 3 og hp >= 10)) eller (spar <= 2 og hp >= 10)))) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "sp >= 18"
+        viser: "18+ point: undersøger slem (18 + 15 = 33)"
+        viser_en: "18+ points: explores slam (18 + 15 = 33)"
+      - melding: "4♥"
+        betingelse: "sp >= 12 og sp <= 17"
+        viser: "12+ point: udgang (12 + 14 = 26)"
+        viser_en: "12+ points: game (12 + 14 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 11"
+        viser: "10–11 point: passer"
+        viser_en: "10–11 points: passes"
+
+  - id: sv2_1sp_2hj_4hj
+    forloeb: "1♠ - Pas - 2♥ - Pas - 4♥ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (((spar >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (spar == 3 og hp >= 10)) eller (spar <= 2 og hp >= 10)))) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4NT"
+        betingelse: "sp >= 17"
+        viser: "17+ point: undersøger slem (17 + 16 = 33)"
+        viser_en: "17+ points: explores slam (17 + 16 = 33)"
+      - melding: "Pas"
+        betingelse: "sp <= 16"
+        viser: "Udgangen er nok"
+        viser_en: "Game is enough"
+
+  - id: sv2_1sp_2kl_2hj
+    forloeb: "1♠ - Pas - 2♣ - Pas - 2♥ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (kloer >= 5 og kloer længere end ruder eller (kloer == 4 og ruder <= 4))) og (((spar >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (spar == 3 og hp >= 10)) eller (spar <= 2 og (hp >= 13 eller (hp >= 10 og kloer >= 5)))))) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4♥"
+        betingelse: "hp >= 13 og hp <= 15 og hjerter >= 4"
+        viser: "13–15 hp og 4+ hjerter: udgang"
+        viser_en: "13–15 HCP and 4+ hearts: game"
+      - melding: "3♥"
+        betingelse: "hp <= 12 og hjerter >= 4"
+        viser: "10–12 hp og 4+ hjerter: inviterer til udgang"
+        viser_en: "10–12 HCP and 4+ hearts: invites game"
+      - melding: "4♠"
+        betingelse: "hjerter <= 3 og hp >= 13 og hp <= 15 og trumf >= 3"
+        viser: "13–15 hp og 3+ spar: udgang"
+        viser_en: "13–15 HCP and 3+ spades: game"
+      - melding: "3♠"
+        betingelse: "hjerter <= 3 og hp <= 12 og trumf >= 3"
+        viser: "10–12 hp og 3+ spar: inviterer til udgang"
+        viser_en: "10–12 HCP and 3+ spades: invites game"
+      - melding: "3NT"
+        betingelse: "hjerter <= 3 og hp >= 13 og hp <= 15 og trumf <= 2 og stop(ruder)"
+        viser: "13–15 hp og hold i ruder: udgang i sans"
+        viser_en: "13–15 HCP and a diamond stopper: game in no-trump"
+      - melding: "3♦"
+        betingelse: "hp >= 16 eller (hjerter <= 3 og hp >= 13 og trumf <= 2 og ikke stop(ruder))"
+        viser: "16+ hp, eller 13–15 hp uden støtte og uden hold i ruder: fjerde farve, udgangskrav"
+        viser_en: "16+ HCP, or 13–15 HCP without support and without a diamond stopper: fourth suit, game forcing"
+      - melding: "3♣"
+        betingelse: "hjerter <= 3 og hp <= 12 og trumf <= 2 og kloer >= 6"
+        viser: "10–12 hp og 6+ klør: inviterer til udgang"
+        viser_en: "10–12 HCP and 6+ clubs: invites game"
+      - melding: "2NT"
+        betingelse: "hjerter <= 3 og hp <= 12 og trumf <= 2 og kloer <= 5"
+        viser: "10–12 hp uden støtte: inviterer til udgang"
+        viser_en: "10–12 HCP without support: invites game"
+
+  - id: sv2_1sp_2kl_2ru
+    forloeb: "1♠ - Pas - 2♣ - Pas - 2♦ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (kloer >= 5 og kloer længere end ruder eller (kloer == 4 og ruder <= 4))) og (((spar >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (spar == 3 og hp >= 10)) eller (spar <= 2 og (hp >= 13 eller (hp >= 10 og kloer >= 5)))))) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4♠"
+        betingelse: "hp >= 13 og hp <= 15 og trumf >= 3"
+        viser: "13–15 hp og 3+ spar: udgang"
+        viser_en: "13–15 HCP and 3+ spades: game"
+      - melding: "3♠"
+        betingelse: "hp <= 12 og trumf >= 3"
+        viser: "10–12 hp og 3+ spar: inviterer til udgang"
+        viser_en: "10–12 HCP and 3+ spades: invites game"
+      - melding: "3NT"
+        betingelse: "hp >= 13 og hp <= 15 og trumf <= 2 og stop(hjerter)"
+        viser: "13–15 hp og hold i hjerter: udgang i sans"
+        viser_en: "13–15 HCP and a heart stopper: game in no-trump"
+      - melding: "2♥"
+        betingelse: "hp >= 16 eller (hp >= 13 og trumf <= 2 og ikke stop(hjerter))"
+        viser: "16+ hp, eller 13–15 hp uden støtte og uden hold i hjerter: fjerde farve, udgangskrav"
+        viser_en: "16+ HCP, or 13–15 HCP without support and without a heart stopper: fourth suit, game forcing"
+      - melding: "3♦"
+        betingelse: "hp <= 12 og trumf <= 2 og ruder >= 4"
+        viser: "10–12 hp og 4+ ruder: inviterer til udgang"
+        viser_en: "10–12 HCP and 4+ diamonds: invites game"
+      - melding: "3♣"
+        betingelse: "hp <= 12 og trumf <= 2 og ruder <= 3 og kloer >= 6"
+        viser: "10–12 hp og 6+ klør: inviterer til udgang"
+        viser_en: "10–12 HCP and 6+ clubs: invites game"
+      - melding: "2NT"
+        betingelse: "hp <= 12 og trumf <= 2 og ruder <= 3 og kloer <= 5"
+        viser: "10–12 hp uden støtte: inviterer til udgang"
+        viser_en: "10–12 HCP without support: invites game"
+
+  - id: sv2_1sp_2ru_2hj
+    forloeb: "1♠ - Pas - 2♦ - Pas - 2♥ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og (ruder >= 5 og ikke (kloer længere end ruder) eller (ruder == 4 og kloer <= 3))) og (((spar >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16)) eller (spar == 3 og hp >= 10)) eller (spar <= 2 og (hp >= 13 eller (hp >= 10 og ruder >= 5)))))) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4♥"
+        betingelse: "hp >= 13 og hp <= 15 og hjerter >= 4"
+        viser: "13–15 hp og 4+ hjerter: udgang"
+        viser_en: "13–15 HCP and 4+ hearts: game"
+      - melding: "3♥"
+        betingelse: "hp <= 12 og hjerter >= 4"
+        viser: "10–12 hp og 4+ hjerter: inviterer til udgang"
+        viser_en: "10–12 HCP and 4+ hearts: invites game"
+      - melding: "4♠"
+        betingelse: "hjerter <= 3 og hp >= 13 og hp <= 15 og trumf >= 3"
+        viser: "13–15 hp og 3+ spar: udgang"
+        viser_en: "13–15 HCP and 3+ spades: game"
+      - melding: "3♠"
+        betingelse: "hjerter <= 3 og hp <= 12 og trumf >= 3"
+        viser: "10–12 hp og 3+ spar: inviterer til udgang"
+        viser_en: "10–12 HCP and 3+ spades: invites game"
+      - melding: "3NT"
+        betingelse: "hjerter <= 3 og hp >= 13 og hp <= 15 og trumf <= 2 og stop(kloer)"
+        viser: "13–15 hp og hold i klør: udgang i sans"
+        viser_en: "13–15 HCP and a club stopper: game in no-trump"
+      - melding: "3♣"
+        betingelse: "hp >= 16 eller (hjerter <= 3 og hp >= 13 og trumf <= 2 og ikke stop(kloer))"
+        viser: "16+ hp, eller 13–15 hp uden støtte og uden hold i klør: fjerde farve, udgangskrav"
+        viser_en: "16+ HCP, or 13–15 HCP without support and without a club stopper: fourth suit, game forcing"
+      - melding: "3♦"
+        betingelse: "hjerter <= 3 og hp <= 12 og trumf <= 2 og ruder >= 6"
+        viser: "10–12 hp og 6+ ruder: inviterer til udgang"
+        viser_en: "10–12 HCP and 6+ diamonds: invites game"
+      - melding: "2NT"
+        betingelse: "hjerter <= 3 og hp <= 12 og trumf <= 2 og ruder <= 5"
+        viser: "10–12 hp uden støtte: inviterer til udgang"
+        viser_en: "10–12 HCP without support: invites game"
+
+  - id: sv2_1hj_2kl_2ru
+    forloeb: "1♥ - Pas - 2♣ - Pas - 2♦ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og (kloer >= 5 og kloer længere end ruder eller (kloer == 4 og ruder <= 4)) og ((hjerter <= 3 og (hp >= 13 eller (hp >= 10 og kloer >= 5))) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4♥"
+        betingelse: "hp >= 13 og hp <= 15 og trumf >= 3"
+        viser: "13–15 hp og 3+ hjerter: udgang"
+        viser_en: "13–15 HCP and 3+ hearts: game"
+      - melding: "3♥"
+        betingelse: "hp <= 12 og trumf >= 3"
+        viser: "10–12 hp og 3+ hjerter: inviterer til udgang"
+        viser_en: "10–12 HCP and 3+ hearts: invites game"
+      - melding: "3NT"
+        betingelse: "hp >= 13 og hp <= 15 og trumf <= 2 og stop(spar)"
+        viser: "13–15 hp og hold i spar: udgang i sans"
+        viser_en: "13–15 HCP and a spade stopper: game in no-trump"
+      - melding: "2♠"
+        betingelse: "hp >= 16 eller (hp >= 13 og trumf <= 2 og ikke stop(spar))"
+        viser: "16+ hp, eller 13–15 hp uden støtte og uden hold i spar: fjerde farve, udgangskrav"
+        viser_en: "16+ HCP, or 13–15 HCP without support and without a spade stopper: fourth suit, game forcing"
+      - melding: "3♦"
+        betingelse: "hp <= 12 og trumf <= 2 og ruder >= 4"
+        viser: "10–12 hp og 4+ ruder: inviterer til udgang"
+        viser_en: "10–12 HCP and 4+ diamonds: invites game"
+      - melding: "3♣"
+        betingelse: "hp <= 12 og trumf <= 2 og ruder <= 3 og kloer >= 6"
+        viser: "10–12 hp og 6+ klør: inviterer til udgang"
+        viser_en: "10–12 HCP and 6+ clubs: invites game"
+      - melding: "2NT"
+        betingelse: "hp <= 12 og trumf <= 2 og ruder <= 3 og kloer <= 5"
+        viser: "10–12 hp uden støtte: inviterer til udgang"
+        viser_en: "10–12 HCP without support: invites game"
+
+  - id: sv2_1hj_2hj_3hj
+    forloeb: "1♥ - Pas - 2♥ - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((hp >= 6 og hp <= 9 og hjerter >= 4)) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4♥"
+        betingelse: "sp >= 8"
+        viser: "8+ point: tager invitten (8 + 18 = 26)"
+        viser_en: "8+ points: accepts the invitation (8 + 18 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 7"
+        viser: "6–7 point: passer"
+        viser_en: "6–7 points: passes"
+
+  - id: sv2_1hj_2nt_3hj
+    forloeb: "1♥ - Pas - 2NT - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og ((hp >= 10 og hp <= 12 og hjerter <= 3 og ruder <= 4 og kloer <= 4) eller (hp >= 10 og hp <= 11 og hjerter >= 4 og ruder <= 3 og kloer <= 3)))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4♥"
+        betingelse: "hp == 12 og trumf >= 2"
+        viser: "12 hp og 2+ hjerter: udgang"
+        viser_en: "12 HCP and 2+ hearts: game"
+      - melding: "Pas"
+        betingelse: "hp <= 11 eller trumf <= 1"
+        viser: "10–11 hp, eller højst 1 trumf: passer"
+        viser_en: "10–11 HCP, or at most 1 trump: passes"
+
+  - id: sv2_1sp_2sp_3sp
+    forloeb: "1♠ - Pas - 2♠ - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((hp >= 6 og hp <= 9 og spar >= 3)) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4♠"
+        betingelse: "sp >= 8"
+        viser: "8+ point: tager invitten (8 + 18 = 26)"
+        viser_en: "8+ points: accepts the invitation (8 + 18 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 7"
+        viser: "6–7 point: passer"
+        viser_en: "6–7 points: passes"
+
+  - id: sv2_1sp_2nt_3sp
+    forloeb: "1♠ - Pas - 2NT - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ((hp >= 10 og hp <= 12 og spar <= 2 og ruder <= 4 og kloer <= 4) eller (hp >= 10 og hp <= 11 og spar >= 4 og ruder <= 3 og kloer <= 3) eller (hp >= 10 og hp <= 12 og spar == 3 og ruder <= 3 og kloer <= 3)))) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3)"
+    regler:
+      - melding: "4♠"
+        betingelse: "hp == 12 og trumf >= 2"
+        viser: "12 hp og 2+ spar: udgang"
+        viser_en: "12 HCP and 2+ spades: game"
+      - melding: "Pas"
+        betingelse: "hp <= 11 eller trumf <= 1"
+        viser: "10–11 hp, eller højst 1 trumf: passer"
+        viser_en: "10–11 HCP, or at most 1 trump: passes"
+
+  - id: aa3_1hj_1sp_1nt_2nt
+    forloeb: "1♥ - Pas - 1♠ - Pas - 1NT - Pas - 2NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og jævn og hp <= 14)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 14"
+        viser: "14+ hp: tager invitten"
+        viser_en: "14+ HCP: accepts the invitation"
+      - melding: "Pas"
+        betingelse: "hp <= 13"
+        viser: "Passer invitten"
+        viser_en: "Passes the invitation"
+
+  - id: aa3_1hj_1sp_1nt_3sp
+    forloeb: "1♥ - Pas - 1♠ - Pas - 1NT - Pas - 3♠ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og jævn og hp <= 14)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "4♠"
+        betingelse: "sp >= 14"
+        viser: "14+ point: tager invitten (14 + 12 = 26)"
+        viser_en: "14+ points: accepts the invitation (14 + 12 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 13"
+        viser: "Højst 13 point: passer"
+        viser_en: "At most 13 points: passes"
+
+  - id: aa3_1hj_1sp_1nt_3hj
+    forloeb: "1♥ - Pas - 1♠ - Pas - 1NT - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og jævn og hp <= 14)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "4♥"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1hj_1sp_2sp_3sp
+    forloeb: "1♥ - Pas - 1♠ - Pas - 2♠ - Pas - 3♠ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar >= 4 og sp <= 15)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "4♠"
+        betingelse: "sp >= 14"
+        viser: "14–15 point: tager invitten"
+        viser_en: "14–15 points: accepts the invitation"
+      - melding: "Pas"
+        betingelse: "sp <= 13"
+        viser: "Højst 13 point: passer"
+        viser_en: "At most 13 points: passes"
+
+  - id: aa3_1hj_1sp_2hj_3hj
+    forloeb: "1♥ - Pas - 1♠ - Pas - 2♥ - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og hjerter >= 6 og hp <= 15)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "4♥"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1hj_1sp_2hj_2nt
+    forloeb: "1♥ - Pas - 1♠ - Pas - 2♥ - Pas - 2NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og hjerter >= 6 og hp <= 15)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 14"
+        viser: "14+ hp: tager invitten"
+        viser_en: "14+ HCP: accepts the invitation"
+      - melding: "Pas"
+        betingelse: "hp <= 13"
+        viser: "Passer invitten"
+        viser_en: "Passes the invitation"
+
+  - id: aa3_1hj_1sp_2kl_3hj
+    forloeb: "1♥ - Pas - 1♠ - Pas - 2♣ - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og hjerter == 5 og ikke jævn og kloer >= 4 og ikke (ruder længere end kloer) og hp <= 17)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "4♥"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1hj_1sp_2kl_2nt
+    forloeb: "1♥ - Pas - 1♠ - Pas - 2♣ - Pas - 2NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og hjerter == 5 og ikke jævn og kloer >= 4 og ikke (ruder længere end kloer) og hp <= 17)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 14"
+        viser: "14+ hp: tager invitten"
+        viser_en: "14+ HCP: accepts the invitation"
+      - melding: "Pas"
+        betingelse: "hp <= 13"
+        viser: "Passer invitten"
+        viser_en: "Passes the invitation"
+
+  - id: aa3_1hj_1sp_2kl_2hj
+    forloeb: "1♥ - Pas - 1♠ - Pas - 2♣ - Pas - 2♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og hjerter == 5 og ikke jævn og kloer >= 4 og ikke (ruder længere end kloer) og hp <= 17)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "2NT"
+        betingelse: "hp >= 17"
+        viser: "17 hp: inviterer til udgang (17 + 9 = 26)"
+        viser_en: "17 HCP: invites game (17 + 9 = 26)"
+      - melding: "Pas"
+        betingelse: "hp <= 16"
+        viser: "12–16 hp: passer præferencen"
+        viser_en: "12–16 HCP: passes the preference"
+
+  - id: aa3_1hj_1nt_2kl_2hj
+    forloeb: "1♥ - Pas - 1NT - Pas - 2♣ - Pas - 2♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((hjerter == 5 og ikke jævn og (spar <= 3 eller hp <= 15) og kloer >= 4 og ikke (ruder længere end kloer) og hp <= 17)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "2NT"
+        betingelse: "hp >= 17"
+        viser: "17 hp: inviterer til udgang (17 + 9 = 26)"
+        viser_en: "17 HCP: invites game (17 + 9 = 26)"
+      - melding: "Pas"
+        betingelse: "hp <= 16"
+        viser: "12–16 hp: passer præferencen"
+        viser_en: "12–16 HCP: passes the preference"
+
+  - id: aa3_1sp_1nt_2kl_2sp
+    forloeb: "1♠ - Pas - 1NT - Pas - 2♣ - Pas - 2♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((spar == 5 og ikke jævn og hjerter <= 3 og kloer >= 4 og ikke (ruder længere end kloer) og hp <= 17)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)))"
+    regler:
+      - melding: "2NT"
+        betingelse: "hp >= 17"
+        viser: "17 hp: inviterer til udgang (17 + 9 = 26)"
+        viser_en: "17 HCP: invites game (17 + 9 = 26)"
+      - melding: "Pas"
+        betingelse: "hp <= 16"
+        viser: "12–16 hp: passer præferencen"
+        viser_en: "12–16 HCP: passes the preference"
+
+  - id: aa3_1hj_1sp_2ru_3hj
+    forloeb: "1♥ - Pas - 1♠ - Pas - 2♦ - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og hjerter == 5 og ikke jævn og ruder >= 4 og ruder længere end kloer og hp <= 17)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "4♥"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1hj_1sp_2ru_2nt
+    forloeb: "1♥ - Pas - 1♠ - Pas - 2♦ - Pas - 2NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og hjerter == 5 og ikke jævn og ruder >= 4 og ruder længere end kloer og hp <= 17)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 14"
+        viser: "14+ hp: tager invitten"
+        viser_en: "14+ HCP: accepts the invitation"
+      - melding: "Pas"
+        betingelse: "hp <= 13"
+        viser: "Passer invitten"
+        viser_en: "Passes the invitation"
+
+  - id: aa3_1hj_1sp_2ru_2hj
+    forloeb: "1♥ - Pas - 1♠ - Pas - 2♦ - Pas - 2♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((spar <= 3 og hjerter == 5 og ikke jævn og ruder >= 4 og ruder længere end kloer og hp <= 17)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "2NT"
+        betingelse: "hp >= 17"
+        viser: "17 hp: inviterer til udgang (17 + 9 = 26)"
+        viser_en: "17 HCP: invites game (17 + 9 = 26)"
+      - melding: "Pas"
+        betingelse: "hp <= 16"
+        viser: "12–16 hp: passer præferencen"
+        viser_en: "12–16 HCP: passes the preference"
+
+  - id: aa3_1hj_1nt_2ru_2hj
+    forloeb: "1♥ - Pas - 1NT - Pas - 2♦ - Pas - 2♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((hjerter == 5 og ikke jævn og (spar <= 3 eller hp <= 15) og ruder >= 4 og ruder længere end kloer og hp <= 17)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "2NT"
+        betingelse: "hp >= 17"
+        viser: "17 hp: inviterer til udgang (17 + 9 = 26)"
+        viser_en: "17 HCP: invites game (17 + 9 = 26)"
+      - melding: "Pas"
+        betingelse: "hp <= 16"
+        viser: "12–16 hp: passer præferencen"
+        viser_en: "12–16 HCP: passes the preference"
+
+  - id: aa3_1sp_1nt_2ru_2sp
+    forloeb: "1♠ - Pas - 1NT - Pas - 2♦ - Pas - 2♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((spar == 5 og ikke jævn og hjerter <= 3 og ruder >= 4 og ruder længere end kloer og hp <= 17)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)))"
+    regler:
+      - melding: "2NT"
+        betingelse: "hp >= 17"
+        viser: "17 hp: inviterer til udgang (17 + 9 = 26)"
+        viser_en: "17 HCP: invites game (17 + 9 = 26)"
+      - melding: "Pas"
+        betingelse: "hp <= 16"
+        viser: "12–16 hp: passer præferencen"
+        viser_en: "12–16 HCP: passes the preference"
+
+  - id: aa3_1sp_1nt_2hj_2sp
+    forloeb: "1♠ - Pas - 1NT - Pas - 2♥ - Pas - 2♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((spar == 5 og ikke jævn og hjerter >= 4 og hp <= 17)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)))"
+    regler:
+      - melding: "2NT"
+        betingelse: "hp >= 17"
+        viser: "17 hp: inviterer til udgang (17 + 9 = 26)"
+        viser_en: "17 HCP: invites game (17 + 9 = 26)"
+      - melding: "Pas"
+        betingelse: "hp <= 16"
+        viser: "12–16 hp: passer præferencen"
+        viser_en: "12–16 HCP: passes the preference"
+
+  - id: aa3_1sp_1nt_2hj_3hj
+    forloeb: "1♠ - Pas - 1NT - Pas - 2♥ - Pas - 3♥ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((spar == 5 og ikke jævn og hjerter >= 4 og hp <= 17)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)))"
+    regler:
+      - melding: "4♥"
+        betingelse: "sp >= 17"
+        viser: "17+ point: tager invitten (17 + 11 = 28)"
+        viser_en: "17+ points: accepts the invitation (17 + 11 = 28)"
+      - melding: "Pas"
+        betingelse: "sp <= 16"
+        viser: "Højst 16 point: passer"
+        viser_en: "At most 16 points: passes"
+
+  - id: aa3_1hj_2kl_2hj_3hj
+    forloeb: "1♥ - Pas - 2♣ - Pas - 2♥ - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "(((hjerter >= 6 og hp <= 15) eller (hjerter == 5 og ikke jævn og kloer <= 3 og spar >= 4 og spar længere end ruder og hp <= 15))) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "4♥"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1hj_2kl_2hj_2nt
+    forloeb: "1♥ - Pas - 2♣ - Pas - 2♥ - Pas - 2NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "(((hjerter >= 6 og hp <= 15) eller (hjerter == 5 og ikke jævn og kloer <= 3 og spar >= 4 og spar længere end ruder og hp <= 15))) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 14"
+        viser: "14+ hp: tager invitten"
+        viser_en: "14+ HCP: accepts the invitation"
+      - melding: "Pas"
+        betingelse: "hp <= 13"
+        viser: "Passer invitten"
+        viser_en: "Passes the invitation"
+
+  - id: aa3_1hj_2kl_2nt_3hj
+    forloeb: "1♥ - Pas - 2♣ - Pas - 2NT - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((jævn og hp <= 14)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "4♥"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1hj_2kl_3kl_3hj
+    forloeb: "1♥ - Pas - 2♣ - Pas - 3♣ - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((hjerter == 5 og ikke jævn og kloer >= 4 og hp <= 15)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "4♥"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1hj_2ru_2hj_3hj
+    forloeb: "1♥ - Pas - 2♦ - Pas - 2♥ - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "(((hjerter >= 6 og hp <= 15) eller (hjerter == 5 og ikke jævn og ruder <= 3 og spar >= 4 og spar længere end kloer og hp <= 15) eller (hjerter == 5 og ikke jævn og ruder <= 3 og kloer >= 4 og ikke (spar længere end kloer) og hp <= 15))) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "4♥"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1hj_2ru_2hj_2nt
+    forloeb: "1♥ - Pas - 2♦ - Pas - 2♥ - Pas - 2NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "(((hjerter >= 6 og hp <= 15) eller (hjerter == 5 og ikke jævn og ruder <= 3 og spar >= 4 og spar længere end kloer og hp <= 15) eller (hjerter == 5 og ikke jævn og ruder <= 3 og kloer >= 4 og ikke (spar længere end kloer) og hp <= 15))) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 14"
+        viser: "14+ hp: tager invitten"
+        viser_en: "14+ HCP: accepts the invitation"
+      - melding: "Pas"
+        betingelse: "hp <= 13"
+        viser: "Passer invitten"
+        viser_en: "Passes the invitation"
+
+  - id: aa3_1hj_2ru_2nt_3hj
+    forloeb: "1♥ - Pas - 2♦ - Pas - 2NT - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((jævn og hp <= 14)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "4♥"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1hj_2ru_3ru_3hj
+    forloeb: "1♥ - Pas - 2♦ - Pas - 3♦ - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((hjerter == 5 og ikke jævn og ruder >= 4 og hp <= 15)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "4♥"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1sp_2kl_2sp_3sp
+    forloeb: "1♠ - Pas - 2♣ - Pas - 2♠ - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((spar >= 6 og hp <= 15))) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)))"
+    regler:
+      - melding: "4♠"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1sp_2kl_2sp_2nt
+    forloeb: "1♠ - Pas - 2♣ - Pas - 2♠ - Pas - 2NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((spar >= 6 og hp <= 15))) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)))"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 14"
+        viser: "14+ hp: tager invitten"
+        viser_en: "14+ HCP: accepts the invitation"
+      - melding: "Pas"
+        betingelse: "hp <= 13"
+        viser: "Passer invitten"
+        viser_en: "Passes the invitation"
+
+  - id: aa3_1sp_2kl_2nt_3sp
+    forloeb: "1♠ - Pas - 2♣ - Pas - 2NT - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((jævn og hp <= 14)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)))"
+    regler:
+      - melding: "4♠"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1sp_2kl_3kl_3sp
+    forloeb: "1♠ - Pas - 2♣ - Pas - 3♣ - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((spar == 5 og ikke jævn og kloer >= 4 og hp <= 15)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)))"
+    regler:
+      - melding: "4♠"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1sp_2ru_2sp_3sp
+    forloeb: "1♠ - Pas - 2♦ - Pas - 2♠ - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((spar >= 6 og hp <= 15) eller (spar == 5 og ikke jævn og ruder <= 3 og kloer >= 4 og ikke (hjerter længere end kloer) og hp <= 15))) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)))"
+    regler:
+      - melding: "4♠"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1sp_2ru_2sp_2nt
+    forloeb: "1♠ - Pas - 2♦ - Pas - 2♠ - Pas - 2NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((spar >= 6 og hp <= 15) eller (spar == 5 og ikke jævn og ruder <= 3 og kloer >= 4 og ikke (hjerter længere end kloer) og hp <= 15))) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)))"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 14"
+        viser: "14+ hp: tager invitten"
+        viser_en: "14+ HCP: accepts the invitation"
+      - melding: "Pas"
+        betingelse: "hp <= 13"
+        viser: "Passer invitten"
+        viser_en: "Passes the invitation"
+
+  - id: aa3_1sp_2ru_2nt_3sp
+    forloeb: "1♠ - Pas - 2♦ - Pas - 2NT - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((jævn og hp <= 14)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)))"
+    regler:
+      - melding: "4♠"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1sp_2ru_3ru_3sp
+    forloeb: "1♠ - Pas - 2♦ - Pas - 3♦ - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((spar == 5 og ikke jævn og ruder >= 4 og hp <= 15)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)))"
+    regler:
+      - melding: "4♠"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1sp_2hj_2sp_3sp
+    forloeb: "1♠ - Pas - 2♥ - Pas - 2♠ - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((spar >= 6 og hp <= 15) eller (spar == 5 og ikke jævn og hjerter <= 3 og ruder >= 4 og ruder længere end kloer og hp <= 15) eller (spar == 5 og ikke jævn og hjerter <= 3 og kloer >= 4 og ikke (ruder længere end kloer) og hp <= 15))) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)))"
+    regler:
+      - melding: "4♠"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1sp_2hj_2sp_2nt
+    forloeb: "1♠ - Pas - 2♥ - Pas - 2♠ - Pas - 2NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "(((spar >= 6 og hp <= 15) eller (spar == 5 og ikke jævn og hjerter <= 3 og ruder >= 4 og ruder længere end kloer og hp <= 15) eller (spar == 5 og ikke jævn og hjerter <= 3 og kloer >= 4 og ikke (ruder længere end kloer) og hp <= 15))) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)))"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 14"
+        viser: "14+ hp: tager invitten"
+        viser_en: "14+ HCP: accepts the invitation"
+      - melding: "Pas"
+        betingelse: "hp <= 13"
+        viser: "Passer invitten"
+        viser_en: "Passes the invitation"
+
+  - id: aa3_1sp_2hj_2nt_3sp
+    forloeb: "1♠ - Pas - 2♥ - Pas - 2NT - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((jævn og hp <= 14 og hjerter <= 3)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)))"
+    regler:
+      - melding: "4♠"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1sp_2kl_2hj_3sp
+    forloeb: "1♠ - Pas - 2♣ - Pas - 2♥ - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((spar == 5 og ikke jævn og kloer <= 3 og hjerter >= 4 og hjerter længere end ruder og hp <= 17)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)))"
+    regler:
+      - melding: "4♠"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1sp_2kl_2hj_2nt
+    forloeb: "1♠ - Pas - 2♣ - Pas - 2♥ - Pas - 2NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "((spar == 5 og ikke jævn og kloer <= 3 og hjerter >= 4 og hjerter længere end ruder og hp <= 17)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)))"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 14"
+        viser: "14+ hp: tager invitten"
+        viser_en: "14+ HCP: accepts the invitation"
+      - melding: "Pas"
+        betingelse: "hp <= 13"
+        viser: "Passer invitten"
+        viser_en: "Passes the invitation"
+
+  - id: aa3_1sp_2kl_2hj_3hj
+    forloeb: "1♠ - Pas - 2♣ - Pas - 2♥ - Pas - 3♥ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((spar == 5 og ikke jævn og kloer <= 3 og hjerter >= 4 og hjerter længere end ruder og hp <= 17)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)))"
+    regler:
+      - melding: "4♥"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1sp_2kl_2ru_3sp
+    forloeb: "1♠ - Pas - 2♣ - Pas - 2♦ - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((spar == 5 og ikke jævn og kloer <= 3 og ruder >= 4 og ikke (hjerter længere end ruder) og hp <= 17)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)))"
+    regler:
+      - melding: "4♠"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1sp_2kl_2ru_2nt
+    forloeb: "1♠ - Pas - 2♣ - Pas - 2♦ - Pas - 2NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "((spar == 5 og ikke jævn og kloer <= 3 og ruder >= 4 og ikke (hjerter længere end ruder) og hp <= 17)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)))"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 14"
+        viser: "14+ hp: tager invitten"
+        viser_en: "14+ HCP: accepts the invitation"
+      - melding: "Pas"
+        betingelse: "hp <= 13"
+        viser: "Passer invitten"
+        viser_en: "Passes the invitation"
+
+  - id: aa3_1sp_2ru_2hj_3sp
+    forloeb: "1♠ - Pas - 2♦ - Pas - 2♥ - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((spar == 5 og ikke jævn og ruder <= 3 og hjerter >= 4 og hjerter længere end kloer og hp <= 17)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)))"
+    regler:
+      - melding: "4♠"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1sp_2ru_2hj_2nt
+    forloeb: "1♠ - Pas - 2♦ - Pas - 2♥ - Pas - 2NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "((spar == 5 og ikke jævn og ruder <= 3 og hjerter >= 4 og hjerter længere end kloer og hp <= 17)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)))"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 14"
+        viser: "14+ hp: tager invitten"
+        viser_en: "14+ HCP: accepts the invitation"
+      - melding: "Pas"
+        betingelse: "hp <= 13"
+        viser: "Passer invitten"
+        viser_en: "Passes the invitation"
+
+  - id: aa3_1sp_2ru_2hj_3hj
+    forloeb: "1♠ - Pas - 2♦ - Pas - 2♥ - Pas - 3♥ - Pas - ?"
+    trumf: spar
+    forudsaetning: "((spar == 5 og ikke jævn og ruder <= 3 og hjerter >= 4 og hjerter længere end kloer og hp <= 17)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)))"
+    regler:
+      - melding: "4♥"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1hj_2kl_2ru_3hj
+    forloeb: "1♥ - Pas - 2♣ - Pas - 2♦ - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((hjerter == 5 og ikke jævn og kloer <= 3 og ruder >= 4 og ikke (spar længere end ruder) og hp <= 17)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "4♥"
+        betingelse: "sp >= 15"
+        viser: "15+ point: tager invitten (15 + 11 = 26)"
+        viser_en: "15+ points: accepts the invitation (15 + 11 = 26)"
+      - melding: "Pas"
+        betingelse: "sp <= 14"
+        viser: "Højst 14 point: passer"
+        viser_en: "At most 14 points: passes"
+
+  - id: aa3_1hj_2kl_2ru_2nt
+    forloeb: "1♥ - Pas - 2♣ - Pas - 2♦ - Pas - 2NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((hjerter == 5 og ikke jævn og kloer <= 3 og ruder >= 4 og ikke (spar længere end ruder) og hp <= 17)) og ((hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter >= 4 og hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) eller (hjerter == 4 og ruder <= 3 og kloer <= 3)) eller (hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3)))"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 14"
+        viser: "14+ hp: tager invitten"
+        viser_en: "14+ HCP: accepts the invitation"
+      - melding: "Pas"
+        betingelse: "hp <= 13"
+        viser: "Passer invitten"
+        viser_en: "Passes the invitation"
+
+  - id: sv3_1hj_1sp_2kl_2hj_2nt
+    forloeb: "1♥ - Pas - 1♠ - Pas - 2♣ - Pas - 2♥ - Pas - 2NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((hp <= 9 og spar <= 5 og hjerter >= 2)) og (((spar >= 4 og ((hp >= 6 og hjerter <= 3) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3))"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 8"
+        viser: "8–9 hp: tager invitten (8 + 17 = 25)"
+        viser_en: "8–9 HCP: accepts the invitation (8 + 17 = 25)"
+      - melding: "Pas"
+        betingelse: "hp <= 7"
+        viser: "6–7 hp: passer"
+        viser_en: "6–7 HCP: passes"
+
+  - id: sv3_1hj_1nt_2kl_2hj_2nt
+    forloeb: "1♥ - Pas - 1NT - Pas - 2♣ - Pas - 2♥ - Pas - 2NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((hjerter >= 2)) og (((hp >= 6 og hp <= 9 og hjerter <= 3 og spar <= 3)) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3))"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 8"
+        viser: "8–9 hp: tager invitten (8 + 17 = 25)"
+        viser_en: "8–9 HCP: accepts the invitation (8 + 17 = 25)"
+      - melding: "Pas"
+        betingelse: "hp <= 7"
+        viser: "6–7 hp: passer"
+        viser_en: "6–7 HCP: passes"
+
+  - id: sv3_1sp_1nt_2kl_2sp_2nt
+    forloeb: "1♠ - Pas - 1NT - Pas - 2♣ - Pas - 2♠ - Pas - 2NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "((spar >= 2)) og (((hp >= 6 og hp <= 9 og spar <= 2)) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3))"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 8"
+        viser: "8–9 hp: tager invitten (8 + 17 = 25)"
+        viser_en: "8–9 HCP: accepts the invitation (8 + 17 = 25)"
+      - melding: "Pas"
+        betingelse: "hp <= 7"
+        viser: "6–7 hp: passer"
+        viser_en: "6–7 HCP: passes"
+
+  - id: sv3_1hj_1sp_2ru_2hj_2nt
+    forloeb: "1♥ - Pas - 1♠ - Pas - 2♦ - Pas - 2♥ - Pas - 2NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((hp <= 9 og spar <= 5 og hjerter >= 2)) og (((spar >= 4 og ((hp >= 6 og hjerter <= 3) eller (hjerter >= 4 og ((hp >= 10 og hp <= 11) eller hp >= 16))))) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3))"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 8"
+        viser: "8–9 hp: tager invitten (8 + 17 = 25)"
+        viser_en: "8–9 HCP: accepts the invitation (8 + 17 = 25)"
+      - melding: "Pas"
+        betingelse: "hp <= 7"
+        viser: "6–7 hp: passer"
+        viser_en: "6–7 HCP: passes"
+
+  - id: sv3_1hj_1nt_2ru_2hj_2nt
+    forloeb: "1♥ - Pas - 1NT - Pas - 2♦ - Pas - 2♥ - Pas - 2NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "((hjerter >= 2)) og (((hp >= 6 og hp <= 9 og hjerter <= 3 og spar <= 3)) og ikke (hp >= 16 og hjerter >= 4 og spar <= 3 og ruder <= 3 og kloer <= 3))"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 8"
+        viser: "8–9 hp: tager invitten (8 + 17 = 25)"
+        viser_en: "8–9 HCP: accepts the invitation (8 + 17 = 25)"
+      - melding: "Pas"
+        betingelse: "hp <= 7"
+        viser: "6–7 hp: passer"
+        viser_en: "6–7 HCP: passes"
+
+  - id: sv3_1sp_1nt_2ru_2sp_2nt
+    forloeb: "1♠ - Pas - 1NT - Pas - 2♦ - Pas - 2♠ - Pas - 2NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "((spar >= 2)) og (((hp >= 6 og hp <= 9 og spar <= 2)) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3))"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 8"
+        viser: "8–9 hp: tager invitten (8 + 17 = 25)"
+        viser_en: "8–9 HCP: accepts the invitation (8 + 17 = 25)"
+      - melding: "Pas"
+        betingelse: "hp <= 7"
+        viser: "6–7 hp: passer"
+        viser_en: "6–7 HCP: passes"
+
+  - id: sv3_1sp_1nt_2hj_2sp_2nt
+    forloeb: "1♠ - Pas - 1NT - Pas - 2♥ - Pas - 2♠ - Pas - 2NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "((spar == 2 og hjerter <= 3)) og (((hp >= 6 og hp <= 9 og spar <= 2)) og ikke (hp >= 13 og spar <= 3 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3) og ikke (hp >= 16 og spar >= 4 og ikke (hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) og ruder <= 3 og kloer <= 3))"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 8"
+        viser: "8–9 hp: tager invitten (8 + 17 = 25)"
+        viser_en: "8–9 HCP: accepts the invitation (8 + 17 = 25)"
+      - melding: "Pas"
+        betingelse: "hp <= 7"
+        viser: "6–7 hp: passer"
+        viser_en: "6–7 HCP: passes"

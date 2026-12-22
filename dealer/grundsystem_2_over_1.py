@@ -7,6 +7,7 @@ Meldeforløbet er uforstyrret (modstanderne passer). Rollen er hånden: Svarer (
 De almindelige situationer (1. melding og åbners 2. melding) får flere hænder i puljen end de sjældne fortsættelser (se PER_CALL).
 Hænder uden en passende regel (huller) kommer ikke i puljen.
 """
+import math
 import os
 import random
 
@@ -73,12 +74,13 @@ def former_for(sid):
 
 
 def sampler_for(sid):
-    """Åbner: 12–21 hp i en fordeling, der passer til situationen. Svarer: 5–15 hp. Højst 40 forsøg pr. fordeling."""
+    """En hånd, der kan stå i situationen. Fordelingerne trækkes med deres naturlige hyppighed, så renoncer og lange farver ikke bliver for almindelige."""
     former = former_for(sid)
+    vaegte = [math.prod(math.comb(13, n) for n in form) for form in former]
 
     def sampler():
         while True:
-            form = random.choice(former)
+            form = random.choices(former, weights=vaegte)[0]
             for i in range(40):
                 hand = _draw(form, random.random() < 0.5)
                 if _gyldig(sid, hand):

@@ -10,8 +10,8 @@ Motoren bruger dealer/regelmotor.py uændret: situationen findes ved at slå mel
 
 Afgrænsning (Franks svar 19. dec 2026):
  - Kun forløb, der begynder med 1♥ eller 1♠ (alt andet tælles som UDEN FOR OMFANG). Øst/Vest passer altid.
- - Åbningen: Center-system bruger sin egen regelfil; 2/1, Dansk Bridge Standard og Nordisk Standard bruger den fælles
-   5-korts major-regel fra maal2.std_opening (erklæret antagelse, ingen af dem har en åbningsregelfil).
+ - Åbningen: Center-system bruger sin egen regelfil; 2/1 og Nordisk Standard bruger den fælles 5-korts major-regel fra maal2.std_opening
+   (erklæret antagelse, ingen af dem har en åbningsregelfil). Dansk Bridge Standard åbner 1♥ på 4+ kort og 1♠ på 5+ (DBS_AABNING).
  - Streng tilstand: der gættes aldrig på Pas. Et forløb er fuldført, når en regel melder Pas efter makkers bud, eller når
    sidste bud er et udgangs- eller slembud uden en situation efter sig (3NT, 4♥, 4♠, 5♣, 5♦, 6- og 7-bud).
  - Præcisionsklør er med (svar på 1♥/1♠, SPEC-praecision-svar-1m.md) med sin egen åbningsregel (aabning-situationen): kun giv, hvor åbner åbner 1♥/1♠
@@ -58,11 +58,21 @@ def er_udgang_eller_slem(bud):
     return (st == 'N' and lvl == 3) or (st in 'HS' and lvl in (4, 5)) or (st in 'CD' and lvl == 5)
 
 
+# DBS: 1♥ lover kun 4 kort (Erlandsson); 1♠ lover 5. Jævne 15–17 og 20+ hp åbner i sans.
+_DBS_OM = "hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20)"
+DBS_AABNING = {'♥': R.betingelse(f"{_DBS_OM} og hjerter >= 4 og ((hjerter længere end spar og ((hjerter >= 5 og ikke (ruder længere end hjerter) og ikke (kloer længere end hjerter)) "
+                                 f"eller (hjerter == 4 og ruder <= 3 og kloer <= 3))) eller (hjerter == 4 og spar == 4 og ruder <= 3 og kloer <= 3))"),
+               '♠': R.betingelse(f"{_DBS_OM} og spar >= 5 og ikke (hjerter længere end spar) og ikke (ruder længere end spar) og ikke (kloer længere end spar)")}
+
+
 def aabning(navn, hand):
     """Åbningsmelding ('1♥'/'1♠'), eller None, hvis hånden ikke åbner 1♥/1♠ efter systemets regler."""
     if navn == PRAECISION:
         m, _ = M.K[PRAECISION].svar('aabning', R.Haand(hand))
         return m if m in ('1♥', '1♠') else None
+    if navn == 'Dansk Bridge Standard':
+        h = R.Haand(hand)
+        return '1♠' if DBS_AABNING['♠'](h) else '1♥' if DBS_AABNING['♥'](h) else None
     return M.center_opening(hand) if navn == 'Center-system' else M.std_opening(hand)
 
 

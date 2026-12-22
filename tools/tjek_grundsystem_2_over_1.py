@@ -157,7 +157,8 @@ for sid in K.raekkefoelge:
         daek[i] = daek.get(i, 0) + 1
     skal(hul == 0, f'{sid}: {hul} huller af {n} hænder')
     skal(overlap == 0, f'{sid}: {overlap} hænder passer til mere end én regel')
-    dod = [r['melding'] for i, r in enumerate(s['regler']) if i not in daek]
+    # sjældne meldinger (fx Pas efter et spring) kan mangle i 500 trukne hænder: så trækkes der målrettet efter reglen
+    dod = [r['melding'] for i, r in enumerate(s['regler']) if i not in daek and K.svar(sid, R.Haand(M.regel_sampler(sid, r['melding'])()[0]))[1] is not r]
     skal(not dod, f'{sid}: døde regler {dod}')
     auk = M.auction(sid)
     skal(all(b == 'Pas' for rl, b in auk if rl == 'Modstander'), f'{sid}: modstanderne skal altid passe')
