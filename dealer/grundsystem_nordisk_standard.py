@@ -7,6 +7,7 @@ Meldeforløbet er uforstyrret (modstanderne passer). Rollen er hånden: Svarer (
 Treogtredive situationer (fase 4: svarers 2. melding efter 1♥ – 1♠; åbners 2. melding efter to over en og 3M). Hænder uden en passende regel (huller) kommer ikke i puljen.
 """
 import os
+import math
 import random
 import re
 
@@ -64,13 +65,19 @@ def former_for(sid):
     return _FORMER[sid]
 
 
+def vaegt(form):
+    """Fordelingens hyppighed ved bordet: antallet af hænder med netop de længder (uden den trækker alle fordelinger lige tit)."""
+    return math.prod(math.comb(13, n) for n in form)
+
+
 def sampler_for(sid):
     """Åbner: 12–21 hp i en fordeling, der passer til situationen. Svarer: alle styrker, reglerne kan bruge. Højst 40 forsøg pr. fordeling."""
     former = former_for(sid)
+    vaegte = [vaegt(f) for f in former]
 
     def sampler():
         while True:
-            form = random.choice(former)
+            form = random.choices(former, weights=vaegte)[0]
             for i in range(40):
                 hand = _draw(form, random.random() < 0.5)
                 if _gyldig(sid, hand):
@@ -97,7 +104,7 @@ def regel_sampler(sid, melding):
             random.setstate(state)
         former = muligt[id(r)]
         for _ in range(200 if former else 0):
-            hand = _draw(random.choice(former), random.random() < 0.5)
+            hand = _draw(random.choices(former, weights=[vaegt(f) for f in former])[0], random.random() < 0.5)
             if passer(r, hand):
                 hp = R.Haand(hand).hp
                 return hand, hp, R.sp_of(R.lengths_of(hand), hp)
@@ -156,6 +163,14 @@ def _spoergsmaal(q, rigtig, forkerte, hvorfor):
 
 def bonus(sid):
     """Hvad viser 1NT i Nordisk Standard?"""
+    if sid.startswith('aabner3'):
+        return _spoergsmaal(
+            ("Må åbner passe, når svarer melder fjerde farve i Nordisk Standard?", "May opener pass when responder bids the fourth suit in Nordic Standard?"),
+            ("Nej: fjerde farve er udgangskrav, og åbner støtter med 3 kort, genmelder en længere farve eller melder sans med hold",
+             "No: fourth suit is game forcing; opener supports with three cards, rebids a longer suit or bids notrump with a stopper"),
+            [("Ja, med en minimumshånd", "Yes, with a minimum hand"), ("Ja, med under 14 hp", "Yes, with fewer than 14 HCP")],
+            ("DBf-oversigten: melding fra svarer efter fjerde farve er udgangskrav. En invit kan derimod afslås med højst 13 hp eller htp (regnet).",
+             "DBf overview: bidding after fourth suit is game forcing. An invitation can be declined with at most 13 points (calculated)."))
     if re.match(r'svarer2_1.._2(kl|ru|hj)_', sid):
         return _spoergsmaal(
             ("Hvornår melder svarer udgang efter to over en i Nordisk Standard?", "When does responder bid game after a two over one in Nordic Standard?"),

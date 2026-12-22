@@ -284,6 +284,8 @@ class _Parser:
             return lambda h: h.jaevn
         if tok in ('hp', 'sp', 'esser', 'kontroller'):
             return self.sammenlign(lambda h, a=tok: getattr(h, a))
+        if tok in ('htpspar', 'htphjerter'):   # støtten gælder en anden farve end situationens trumf
+            return self.sammenlign(lambda h, t={'htpspar': 'S', 'htphjerter': 'H'}[tok]: h.htp(t))
         if tok == 'htp':
             if 'trumf' not in self.bind:
                 self.fejl('htp kræver, at situationen har en trumf')
