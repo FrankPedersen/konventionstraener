@@ -36,9 +36,10 @@ def H(s, h, d, c):
 
 
 # --- Regelfilen ---------------------------------------------------------------------------------------------------
-SIDS = ['svarer_1hj', 'svarer_1sp', 'aabner_1hj', 'aabner_1sp', 'aabner_1hj_1sp', 'aabner_1hj_2hj', 'aabner_1sp_2sp', 'svarer2_1hj_1sp_1nt', 'svarer2_1hj_1sp_2hj', 'svarer2_1hj_1sp_2sp', 'svarer2_1hj_1sp_2kl']
+SIDS = ['svarer_1hj', 'svarer_1sp', 'aabner_1hj', 'aabner_1sp', 'aabner_1hj_1sp', 'aabner_1hj_2hj', 'aabner_1sp_2sp', 'svarer2_1hj_1sp_1nt', 'svarer2_1hj_1sp_2hj', 'svarer2_1hj_1sp_2sp', 'svarer2_1hj_1sp_2kl',
+        'aabner_1hj_21kl', 'aabner_1hj_21ru', 'aabner_1sp_21kl', 'aabner_1sp_21ru', 'aabner_1sp_21hj', 'aabner_1hj_3hj', 'aabner_1sp_3sp']
 skal(K.titel.startswith('Grundsystem'), f'Titlen blev {K.titel!r}')
-skal(set(K.raekkefoelge) == set(SIDS) and len(K.raekkefoelge) == 11, f'Situationerne er {K.raekkefoelge}')
+skal(set(K.raekkefoelge) == set(SIDS) and len(K.raekkefoelge) == 18, f'Situationerne er {K.raekkefoelge}')
 skal(not K.manglende_mål(), f'Løse naeste-henvisninger: {K.manglende_mål()}')
 FORV = {'svarer_1hj': ['Pas', '2♥', '3♥', '4♥', '1♠', '2♦', '2♣', '1NT', '2NT', '3NT'],
         'svarer_1sp': ['Pas', '2♠', '3♠', '4♠', '2♥', '2♦', '2♣', '1NT', '2NT', '3NT'],
@@ -47,11 +48,16 @@ FORV = {'svarer_1hj': ['Pas', '2♥', '3♥', '4♥', '1♠', '2♦', '2♣', '1
         'aabner_1hj_1sp': ['4♠', '3♠', '2♠', '2NT', '4♥', '3♥', '2♥', '3♦', '3♣', '1NT', '2♦', '2♣'],
         'aabner_1hj_2hj': ['4♥', '3♥', 'Pas'], 'aabner_1sp_2sp': ['4♠', '3♠', 'Pas'],
         'svarer2_1hj_1sp_1nt': ['4♠', '3♠', '2♠', '3NT', '2NT', '2♥', 'Pas'], 'svarer2_1hj_1sp_2hj': ['4♠', '3♠', '2♠', '4♥', '3NT', '3♥', '2NT', 'Pas'],
-        'svarer2_1hj_1sp_2sp': ['4♠', '3♠', 'Pas'], 'svarer2_1hj_1sp_2kl': ['4♠', '3♠', '2♠', '3NT', '3♣', '2♦', '2♥', 'Pas']}
+        'svarer2_1hj_1sp_2sp': ['4♠', '3♠', 'Pas'], 'svarer2_1hj_1sp_2kl': ['4♠', '3♠', '2♠', '3NT', '3♣', '2♦', '2♥', 'Pas'],
+        'aabner_1hj_21kl': ['4♥', '3♥', '2♥', '2NT', '3NT', '3♣', '3♠', '2♠', '3♦', '2♦'], 'aabner_1hj_21ru': ['4♥', '3♥', '2♥', '2NT', '3NT', '3♦', '3♠', '2♠', '3♣'],
+        'aabner_1sp_21kl': ['4♠', '3♠', '2♠', '2NT', '3NT', '3♣', '3♥', '2♥', '3♦', '2♦'], 'aabner_1sp_21ru': ['4♠', '3♠', '2♠', '2NT', '3NT', '3♦', '3♥', '2♥', '3♣'],
+        'aabner_1sp_21hj': ['4♠', '3♠', '2♠', '4♥', '3♥', '2NT', '3NT', '3♦', '3♣'], 'aabner_1hj_3hj': ['4♥', 'Pas'], 'aabner_1sp_3sp': ['4♠', 'Pas']}
 FORLOEB = {'svarer_1hj': '1♥ - Pas - ?', 'svarer_1sp': '1♠ - Pas - ?', 'aabner_1hj': '1♥ - Pas - 1NT - Pas - ?', 'aabner_1sp': '1♠ - Pas - 1NT - Pas - ?',
            'aabner_1hj_1sp': '1♥ - Pas - 1♠ - Pas - ?', 'aabner_1hj_2hj': '1♥ - Pas - 2♥ - Pas - ?', 'aabner_1sp_2sp': '1♠ - Pas - 2♠ - Pas - ?',
            'svarer2_1hj_1sp_1nt': '1♥ - Pas - 1♠ - Pas - 1NT - Pas - ?', 'svarer2_1hj_1sp_2hj': '1♥ - Pas - 1♠ - Pas - 2♥ - Pas - ?',
-           'svarer2_1hj_1sp_2sp': '1♥ - Pas - 1♠ - Pas - 2♠ - Pas - ?', 'svarer2_1hj_1sp_2kl': '1♥ - Pas - 1♠ - Pas - 2♣ - Pas - ?'}
+           'svarer2_1hj_1sp_2sp': '1♥ - Pas - 1♠ - Pas - 2♠ - Pas - ?', 'svarer2_1hj_1sp_2kl': '1♥ - Pas - 1♠ - Pas - 2♣ - Pas - ?',
+           'aabner_1hj_21kl': '1♥ - Pas - 2♣ - Pas - ?', 'aabner_1hj_21ru': '1♥ - Pas - 2♦ - Pas - ?', 'aabner_1sp_21kl': '1♠ - Pas - 2♣ - Pas - ?',
+           'aabner_1sp_21ru': '1♠ - Pas - 2♦ - Pas - ?', 'aabner_1sp_21hj': '1♠ - Pas - 2♥ - Pas - ?', 'aabner_1hj_3hj': '1♥ - Pas - 3♥ - Pas - ?', 'aabner_1sp_3sp': '1♠ - Pas - 3♠ - Pas - ?'}
 for sid in SIDS:
     skal(K.situationer[sid]['forloeb'] == FORLOEB[sid], f'{sid}: meldeforløbet er {K.situationer[sid]["forloeb"]!r}')
     skal(K.rolle(sid) == ('Åbner' if sid.startswith('aabner') else 'Svarer'), f'{sid}: forkert rolle')
@@ -128,6 +134,20 @@ EKS = [
     ('svarer2_1hj_1sp_2kl', H('AQ842', '2', 'K73', 'KJ54'), '3NT'),
     ('svarer2_1hj_1sp_2kl', H('KJ84', '2', 'Q973', 'Q954'), 'Pas'),
     ('svarer2_1hj_1sp_2kl', H('KJ84', '92', 'Q73', 'Q954'), '2♥'),
+    ('aabner_1hj_21kl', H('K84', 'AJ953', 'Q3', 'K65'), '2NT'),       # jævn 13 hp
+    ('aabner_1hj_21kl', H('84', 'AKQJ53', 'A3', 'K65'), '3♥'),        # 6 hjerter, 17 hp
+    ('aabner_1hj_21kl', H('8', 'AJ953', 'K432', 'KQ5'), '3♣'),        # 12 hp, 3 klør: støtte
+    ('aabner_1hj_21kl', H('AK84', 'AJ953', 'Q3', 'K6'), '2♠'),        # reverse, 17 hp
+    ('aabner_1hj_21kl', H('84', 'AJ953', 'KJ72', 'K6'), '2♦'),        # 12 hp, 4 ruder
+    ('aabner_1hj_21ru', H('84', 'AJ953', 'KJ72', 'K6'), '3♦'),        # 12 hp, 4 ruder: støtte
+    ('aabner_1hj_21ru', H('84', 'AJ953', 'Q3', 'KQ72'), '3♣'),        # 12 hp, 4 klør
+    ('aabner_1sp_21kl', H('AKJ53', 'QJ84', 'Q3', 'K6'), '2♥'),        # 16 hp, 4 hjerter
+    ('aabner_1sp_21hj', H('AJ953', 'Q84', 'K3', 'KJ6'), '3♥'),        # 3 hjerter, 12 hp
+    ('aabner_1sp_21hj', H('AKJ53', 'QJ4', 'KQ32', '6'), '4♥'),        # 3 hjerter, 16 hp
+    ('aabner_1sp_21hj', H('AJ953', 'K4', 'K32', 'Q65'), '2NT'),       # jævn 12 hp, 2 hjerter
+    ('aabner_1hj_3hj', H('K4', 'AQJ53', 'Q3', 'K865'), '4♥'),         # 15 hp
+    ('aabner_1hj_3hj', H('K4', 'AJ953', 'Q3', 'K865'), 'Pas'),        # 12 hp
+    ('aabner_1sp_3sp', H('AQJ53', 'K4', 'Q3', 'K865'), '4♠'),         # 15 hp
 ]
 for sid, h, forventet in EKS:
     mål = R.Haand(h)
@@ -220,7 +240,10 @@ for sid in [x for x in K.raekkefoelge if x.startswith('aabner')]:
         h = R.Haand(hand)
         melding = K.svar(sid, h)[0]
         if melding == '2NT':
-            skal(h.jaevn and 18 <= hp <= 19, f'{sid}: 2NT med {hp} hp')
+            skal(h.jaevn and ((hp <= 14) if '_21' in sid else (18 <= hp <= 19)), f'{sid}: 2NT med {hp} hp')
+        if sid.endswith(('3hj', '3sp')):
+            skal((hp >= 15) == (melding[0] == '4'), f'{sid}: {melding} med {hp} hp')
+            continue
         if melding == 'Pas' and not sid.endswith(('2hj', '2sp')):
             skal(h.jaevn and hp <= 14, f'{sid}: Pas med {hp} hp efter 1NT')
         if sid.endswith(('2hj', '2sp')):

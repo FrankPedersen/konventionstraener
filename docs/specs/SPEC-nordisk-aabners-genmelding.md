@@ -1,4 +1,4 @@
-# Spec: Nordisk Standard, fase 3–4 (åbners og svarers 2. melding) — fase 3 og 4 bygget 22. dec 2026 (fase 4 kun efter 1♥ – 1♠)
+# Spec: Nordisk Standard, fase 3–4 (åbners og svarers 2. melding) — fase 3 og 4 bygget 22. dec 2026 (fase 4 kun efter 1♥ – 1♠); åbner efter to over en og 3M bygget samme dag
 
 Kilde: DBf's "Systemoversigt Nordisk Standard" (folder, Franks to fotos). Intet er bygget. Regel: tal, som kilden ikke angiver, skrives ikke ind; regnede grænser markeres "regnet".
 Støttestyrke i oversigten er **htp** (hp + trumfpoint: 1 pr. doubleton, 2 pr. singleton, 3 pr. renonce, når I tilsammen har 8+ trumf). Regelmotoren har kun hp; se spørgsmål 1.
@@ -49,3 +49,9 @@ Koordinatoren bad om fase 4 efter Franks "fortsæt", med eget forslag, hvor over
 Fra oversigten: 6–9 / 10–12 / 13–15 hp for 1NT eller 2 / 2NT eller 3 / 3NT eller 4 i tidligere meldt farve; genmelding af egen farve lover 6-farve (2♠/3♠/4♠ med 6+ spar); fjerde farve (2♦ efter 2♣) fra 10 hp uden anden god naturlig melding og rundekrav.
 **Mit forslag, hvor oversigten er tavs (markeret tolket på kortet og i regelfilen):** (1) kun svarer med højst 2 hjerter; 3 hjerter og 16+ hp er ikke med. (2) Præference til hjerter (2♥ med 6–9, 3♥ med 10–12 efter åbners 2♥) kræver præcis 2 hjerter; 4♥ med 13–15 og 2 hjerter efter 2♥. (3) 6–9 hp passer 1NT og 2♥, og efter 2♣ passer svarer med højst 1 hjerte. (4) 3NT meldes uden hold-tjek. (5) 2♦ efter 2♣ er fjerde farve (10–12 hp, højst 2 klør) eller 5+ ruder; 10+ hp med 5+ klør er ikke med. (6) 10–12 hp med 5+ i en lavere farve efter 1NT og 2♥ er ikke med.
 Pulje: 702 hænder; huljæger 0 huller, 0 overlap, 0 døde regler på alle 11 situationer. Ikke med: svarers 2. melding efter 1♠-åbning, åbners 2♦ og spring, to over en (svarers) og 3M; åbners melding efter to over en og 3M.
+
+## 7. Åbner efter to over en og 3M, bygget 22. december 2026
+Frank skrev "tag dem med"; her er åbners side bygget, svarers 2. melding efter 1♠-åbning, åbners 2♦/spring og to over en (svarers) er ikke. Syv situationer: `aabner_1hj_21kl`, `_21ru`, `aabner_1sp_21kl`, `_21ru`, `_21hj` (1♥ – 2♣/2♦, 1♠ – 2♣/2♦/2♥) og `aabner_1hj_3hj`, `aabner_1sp_3sp`.
+Fra oversigten: 6-farve 12–15/16–18/19–21; jævn 12–14 (2NT) og 18–19 (3NT); støtte til 3 med 12–15 (htp); 4 i major med 16–18 (htp); ny farve under 2x 12–18; reverse 17–21; spring i ny farve 5-4 med 19–21.
+**Mit forslag, hvor oversigten er tavs (tolket):** hp i stedet for htp; støtte med 3+ kort; reverse 17–18 (springet tager 19–21); 5-4-2-2 melder den billigste nye farve; ny farve på 3-trinnet er rundekrav; efter 3M Pas højst 14 og 4M 15+ (regnet: 10 + 15 = 25). Uden for: 16+ hp med støtte i en minor og ingen anden melding, spring på 4-trinnet, 19+ hp med støtte i svarers major.
+Pulje: 1059 hænder (18 situationer); huljæger 0 huller, 0 overlap, 0 døde regler.
