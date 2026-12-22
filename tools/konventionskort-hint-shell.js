@@ -19,7 +19,7 @@
   style.textContent = '.kk-i{position:relative;display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;'
     + 'margin-left:.35em;padding:0;border:2px solid currentColor;border-radius:50%;background:transparent;color:var(--sg-body,#55554f);'
     + 'font:italic 700 1.05rem/1 Georgia,"Times New Roman",serif;vertical-align:middle;cursor:pointer}'
-    + '.kk-i::before{content:"";position:absolute;inset:-8px}'
+    + '.kk-i::before{content:"";position:absolute;inset:-10px}'
     + '.kk-i:hover{color:var(--sg-ink,#1c1c1b)}'
     + '.kk-i[aria-expanded="true"]{background:var(--sg-ink,#1c1c1b);border-color:var(--sg-ink,#1c1c1b);color:#fff}'
     + '.kk-i:focus-visible{outline:2px solid #ff9f4a;outline-offset:2px}'
