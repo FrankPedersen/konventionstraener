@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P0LifMYDHdNMkyVk4TRaavej3IjiJ+QoJrIidSFLkII=' 'sha256-EURBd0zK1RgJe28R3Ve0o+pol542qUT5HrKc+vSTEC8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P0LifMYDHdNMkyVk4TRaavej3IjiJ+QoJrIidSFLkII=' 'sha256-C1muQCE3Xi4Pp0Bt24gNlcczmhHKFxCQK8znQ4P36eQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Flannery – konventionskort | Kontraktbridge</title>
@@ -215,6 +215,9 @@ a.chip.lnk{font-family:var(--sans)}
 button.chip[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 button.chip[aria-pressed="true"] .rd,button.chip[aria-pressed="true"] .bk{color:inherit}
 button.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Trykflader mindst 44 px (husregel). */
+a.chip,button.chip,.traen,.kompakt .mere{display:inline-flex;align-items:center;min-height:44px}
+.tabs button{min-height:44px}
 .legend li{color:var(--ink);font-size:.82rem;padding:3px 10px;border-radius:var(--r-sm);border-left:4px solid}
 .prose{display:grid;gap:10px;max-width:64ch}
 .prose p{margin:0;color:var(--body)}
@@ -224,7 +227,7 @@ button.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
    (SPEC-crowhurst-390.md). En chip, der kan stå på én linje, er uændret. */
 @media (max-width:398px){ .chip{white-space:normal} }
 @media (max-width:389px){ .fod{overflow-wrap:anywhere} }
-@media (max-width:519px){ .bar{flex-direction:column} .tophoejre{left:14px;right:14px} .tabs{justify-content:space-between} .kort.med-tabs > .head{padding-top:44px} }
+@media (max-width:519px){ .bar input,.bar select{flex:none} .bar{flex-direction:column} .tophoejre{left:14px;right:14px} .tabs{justify-content:space-between} .kort.med-tabs > .head{padding-top:44px} }
 @media (max-width:359px){ .tabs button{padding:5px 6px;font-size:.72rem} .head h1,.head h2{font-size:1.4rem} }
 </style><div class="kk-body"><div class="wrap">
   <div class="top">
