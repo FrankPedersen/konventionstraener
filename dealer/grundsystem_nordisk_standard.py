@@ -8,6 +8,7 @@ Treogtredive situationer (fase 4: svarers 2. melding efter 1♥ – 1♠; åbner
 """
 import os
 import random
+import re
 
 from .core import SUITS, build_pool, tx
 from . import regelmotor as R
@@ -79,19 +80,28 @@ def sampler_for(sid):
 
 
 def regel_sampler(sid, melding):
-    """Trækker en hånd, hvor reglen for meldingen er den, der passer."""
+    """Trækker en hånd, hvor reglen for meldingen er den, der passer. Kun fordelinger, hvor reglen kan passe, bruges,
+    så sjældne regler ikke koster millioner af forsøg; giver None, hvis der alligevel ikke findes en hånd."""
     regler = [r for r in K.situationer[sid]['regler'] if r['melding'] == melding]
-    base = sampler_for(sid)
+    muligt = {}
+
+    def passer(r, hand):
+        return _gyldig(sid, hand) and K.svar(sid, R.Haand(hand))[1] is r
 
     def sampler():
         r = random.choice(regler)
-        sidst = None
-        for _ in range(4000):
-            sidst = base()
-            h = R.Haand(sidst[0])
-            if K.svar(sid, h)[1] is r:
-                return sidst
-        return sidst
+        if id(r) not in muligt:
+            state = random.getstate()
+            random.seed(13)
+            muligt[id(r)] = [f for f in former_for(sid) if any(passer(r, _draw(f, i % 2 == 0)) for i in range(60))]
+            random.setstate(state)
+        former = muligt[id(r)]
+        for _ in range(200 if former else 0):
+            hand = _draw(random.choice(former), random.random() < 0.5)
+            if passer(r, hand):
+                hp = R.Haand(hand).hp
+                return hand, hp, R.sp_of(R.lengths_of(hand), hp)
+        return None
     return sampler
 
 
@@ -146,6 +156,13 @@ def _spoergsmaal(q, rigtig, forkerte, hvorfor):
 
 def bonus(sid):
     """Hvad viser 1NT i Nordisk Standard?"""
+    if re.match(r'svarer2_1.._2(kl|ru|hj)_', sid):
+        return _spoergsmaal(
+            ("Hvornår melder svarer udgang efter to over en i Nordisk Standard?", "When does responder bid game after a two over one in Nordic Standard?"),
+            ("Med omkring 25 hp på de to hænder, typisk 13+ hp hos svarer overfor en minimumsåbner", "With about 25 HCP between the two hands, typically 13+ HCP opposite a minimum opener"),
+            [("Altid, fordi to over en er udgangskrav", "Always, because two over one is game forcing"), ("Kun med 16+ hp", "Only with 16+ HCP")],
+            ("To over en viser 11+ hp og er rundekrav, ikke udgangskrav. Grænserne er tolket og regnet; oversigten giver kun styrkebånd og fjerde farve.",
+             "A two over one shows 11+ HCP and is forcing for one round, not to game. The limits are interpreted; the overview only gives strength bands and fourth suit."))
     if sid.startswith('svarer2'):
         return _spoergsmaal(
             ("Hvad viser svarers 2NT eller 2 i en tidligere meldt farve efter 1♥ – 1♠ og åbners genmelding i Nordisk Standard?", "What do responder's 2NT or 2 in a previously bid suit show after 1♥ – 1♠ and opener's rebid in Nordic Standard?"),
