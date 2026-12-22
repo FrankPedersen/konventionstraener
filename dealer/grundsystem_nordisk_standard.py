@@ -4,7 +4,7 @@ dealer/regler/grundsystem-nordisk-standard.yaml på samme måde som Feature Ask,
 filen og finder de rigtige svar. Ret reglerne i regelfilen og kør `python3 build_pools.py grundsystem-nordisk-standard`.
 
 Meldeforløbet er uforstyrret (modstanderne passer). Rollen er hånden: Svarer (over 1♥/1♠) eller Åbner (anden melding).
-Elleve situationer (fase 4: svarers 2. melding efter 1♥ – 1♠). Hænder uden en passende regel (huller) kommer ikke i puljen.
+Atten situationer (fase 4: svarers 2. melding efter 1♥ – 1♠; åbners 2. melding efter to over en og 3M). Hænder uden en passende regel (huller) kommer ikke i puljen.
 """
 import os
 import random
@@ -160,6 +160,20 @@ def bonus(sid):
             [("6–12 hp og forcerende i en runde", "6–12 HCP and forcing for one round"), ("10–12 hp og inviterer til udgang", "10–12 HCP and invites game")],
             ("I Nordisk Standard er 1NT et afvisende svar med 6–10 hp (DBf's Systemoversigt). Svarer melder en ny farve på 2-trinnet med 11+ hp (rundekrav), og 10–12 hp med støtte dobbelthæver.",
              "In Nordic Standard 1NT is a discouraging response with 6–10 HCP (the DBf system overview). Responder bids a new suit at the two level with 11+ HCP (forcing for one round), and 10–12 HCP with support double raises."))
+    if sid in ('aabner_1hj_3hj', 'aabner_1sp_3sp'):
+        return _spoergsmaal(
+            ("Hvornår melder åbner udgang efter makkers 3M (dobbelthævning, 10–12 hp)?", "When does opener bid game after partner's 3M (double raise, 10–12 HCP)?"),
+            ("Med 15+ hp; med højst 14 hp passer åbner", "With 15+ HCP; with at most 14 HCP opener passes"),
+            [("Altid, fordi 3M er forcerende", "Always, because 3M is forcing"), ("Kun med 19+ hp", "Only with 19+ HCP")],
+            ("3M viser 10–12 hp og inviterer. 10 + 15 giver 25 hp, så åbner med 15+ hp melder udgang (grænsen er regnet; oversigten siger intet om åbners svar).",
+             "3M shows 10–12 HCP and invites. 10 + 15 gives 25 HCP, so opener with 15+ HCP bids game (the limit is calculated; the overview says nothing about opener's reply)."))
+    if '_21' in sid:
+        return _spoergsmaal(
+            ("Hvad viser åbners 2NT efter makkers to over en i Nordisk Standard?", "What does opener's 2NT show after partner's two over one in Nordic Standard?"),
+            ("Jævn 12–14 hp (sans billigst muligt); 3NT viser 18–19 hp", "Balanced 12–14 HCP (notrump as cheaply as possible); 3NT shows 18–19 HCP"),
+            [("Jævn 18–19 hp", "Balanced 18–19 HCP"), ("Jævn 15–17 hp", "Balanced 15–17 HCP")],
+            ("DBf-oversigten: jævn 12–14 melder sans billigst muligt og 18–19 sans med enkeltspring. En jævn åbner med 15–17 hp og en 5-farve i major åbner 1NT.",
+             "DBf overview: balanced 12–14 bids notrump as cheaply as possible and 18–19 notrump with a single jump. A balanced opener with 15–17 HCP and a five-card major opens 1NT."))
     if sid in ('aabner_1hj_2hj', 'aabner_1sp_2sp'):
         return _spoergsmaal(
             ("Hvornår passer åbner efter makkers enkelte hævning (2M) i Nordisk Standard?", "When does opener pass after partner's single raise (2M) in Nordic Standard?"),
