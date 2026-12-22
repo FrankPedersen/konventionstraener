@@ -76,3 +76,10 @@ Frank skrev "fortsæt"; koordinatoren læste det som ja. 28 forløb: efter 1♥ 
 **Uden for:** 16+ hp uden en ny farve at melde (bl.a. efter åbners 3M, hvor slem ikke er bygget); åbners spring i ny farve og reverse 2♠; 3NT og 4M fra åbner slutter forløbet. Ikke bygget: åbners svar på fjerde farve og ny farve.
 Pulje: 2494 hænder (61 situationer); huljæger 0 huller, 0 overlap, 0 døde regler.
 
+## 11. To rettelser i svarers 2. melding (22. december 2026)
+Holdt op mod DBf-oversigten:
+1. **Reverse efter 1♥ – 1NT – 2♠** (17–18 hp) passede svarer altid, selv om vores egen regel siger krav i en runde. Nu melder svarer 3♥/4♥ med 2 hjerter og ellers 2NT/3NT eller 3 i en 6-farve. Kravet og svarene er tolket (oversigten siger kun 17–21).
+2. **Præference på doubleton:** efter 1M – 1NT og åbners nye farve melder svarer 2M med præcis 2 i majoren og højst 3 i den anden farve. Oversigten tillader præference på doubleton; brugen efter 1NT er tolket.
+**Afvigelse:** træneren forudsætter 5+ kort i 1♥ og 1♠; oversigten tillader 4. Det står på kortet.
+Ikke afgjort: htp for begge hænder ved støtte, og åbners svar på invit og fjerde farve.
+

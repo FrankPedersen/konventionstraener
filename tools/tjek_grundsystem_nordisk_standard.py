@@ -59,6 +59,9 @@ for _sid in K.situationer:
     _m = _re.match(r'svarer2_1(hj|sp)_2(kl|ru|hj)_(\d)(kl|ru|hj|sp|nt)$', _sid)
     if _m:
         NYE[_sid] = (f"1{ZT[_m[1]]} - Pas - 2{ZT[_m[2]]} - Pas - {_m[3]}{ZT[_m[4]]} - Pas - ?", list(dict.fromkeys(r['melding'] for r in K.situationer[_sid]['regler'])))
+for _sid, _m in (('svarer2_1sp_1nt_2hj', '2♠'), ('svarer2_1sp_1nt_2ru', '2♠'), ('svarer2_1sp_1nt_2kl', '2♠'), ('svarer2_1hj_1nt_2ru', '2♥'), ('svarer2_1hj_1nt_2kl', '2♥')):
+    NYE[_sid] = (NYE[_sid][0], [_m, 'Pas'])
+NYE['svarer2_1hj_1nt_2sp'] = (NYE['svarer2_1hj_1nt_2sp'][0], ['4♥', '3♥', '3NT', '3♦', '3♣', '2NT'])
 SIDS += list(NYE)
 skal(set(K.raekkefoelge) == set(SIDS) and len(K.raekkefoelge) == len(SIDS), f'Situationerne er {K.raekkefoelge}')
 skal(not K.manglende_mål(), f'Løse naeste-henvisninger: {K.manglende_mål()}')
@@ -188,7 +191,10 @@ EKS = [
     ('aabner_1sp_21hj', H('AJ953', 'Q84', 'K3', 'KJ6'), '3♥'),        # 3 hjerter, 12 hp
     ('aabner_1sp_21hj', H('AKJ53', 'QJ4', 'KQ32', '6'), '4♥'),        # 3 hjerter, 16 hp
     ('aabner_1sp_21hj', H('AJ953', 'K4', 'K32', 'Q65'), '2NT'),       # jævn 12 hp, 2 hjerter
-    ('svarer2_1sp_1nt_2hj', H('K4', 'Q2', 'J973', 'Q9854'), 'Pas'),    # 1NT er afvisende
+    ('svarer2_1sp_1nt_2hj', H('K4', 'Q2', 'J973', 'Q9854'), '2♠'),     # præference på doubleton
+    ('svarer2_1sp_1nt_2hj', H('4', 'K82', 'J973', 'Q9854'), 'Pas'),    # 1 spar
+    ('svarer2_1hj_1nt_2sp', H('K84', 'Q2', 'J973', 'Q984'), '3♥'),     # 8 hp, reverse er krav
+    ('svarer2_1hj_1nt_2sp', H('K84', 'Q2', 'K973', 'Q984'), '4♥'),     # 10 hp
     ('svarer2_1sp_1nt_3sp', H('4', 'Q82', 'KJ73', 'QJ854'), '3NT'),    # 9 hp, 2 spar
     ('svarer2_1sp_1nt_3sp', H('K4', 'Q2', 'J973', 'Q9854'), 'Pas'),    # 6 hp
     ('svarer2_1sp_2sp_3sp', H('J84', 'K2', 'QJ73', 'Q985'), '4♠'),     # 9 hp, 3 spar
