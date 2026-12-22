@@ -83,3 +83,11 @@ Holdt op mod DBf-oversigten:
 **Afvigelse:** træneren forudsætter 5+ kort i 1♥ og 1♠; oversigten tillader 4. Det står på kortet.
 Ikke afgjort: htp for begge hænder ved støtte, og åbners svar på invit og fjerde farve.
 
+## 12. htp ved fit i major, åbners svar på invit og fjerde farve (22. december 2026)
+Frank sagde ja til begge dele.
+**htp:** ved fit i major tæller både åbner og svarer htp (som DBf-oversigten), og omkring 26 point giver udgang. Uden fit og i sans tælles hp. Grænserne: åbner efter 2M passer med højst 16 htp, inviterer med 17–19 og melder 4M med 20+; efter 3M 4M med 14+ htp; svarer efter 1M – 2M – 3M 4M med 8+ htp. Invit fra svarer tages med 15+ htp (14+ hp i sans). Regnet.
+**Gevinsten målt** (parret på spil, som begge regelsæt fører til ende, 8.000 giv): +0,85 ± 0,26 og +0,92 ± 0,25 IMP pr. spil med støtte (to seeds).
+**Åbners svar på invit og fjerde farve:** 24 forløb, valgt efter hvor analysemotoren stoppede. Fra oversigten: efter fjerde farve støtter åbner svarers farve med 3 trumf, melder egen farve med ekstra længde eller sans med hold i fjerde farve, ellers en beskrivende melding. Rækkefølgen, valget uden hold og alle svar på invit er **tolket eller regnet**.
+**Øvehænder:** fordelingen trækkes nu med den hyppighed, den har ved bordet (før trak alle fordelinger lige tit, så renoncer og lange farver var stærkt overrepræsenteret).
+**Ikke med:** åbners svar efter svarers præference, ny farve på 3-trinnet og spring i ny farve.
+Pulje: 3005 hænder (85 situationer); huljæger 0 huller, 0 overlap, 0 døde regler.

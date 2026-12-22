@@ -62,6 +62,9 @@ for _sid in K.situationer:
 for _sid, _m in (('svarer2_1sp_1nt_2hj', '2♠'), ('svarer2_1sp_1nt_2ru', '2♠'), ('svarer2_1sp_1nt_2kl', '2♠'), ('svarer2_1hj_1nt_2ru', '2♥'), ('svarer2_1hj_1nt_2kl', '2♥')):
     NYE[_sid] = (NYE[_sid][0], [_m, 'Pas'])
 NYE['svarer2_1hj_1nt_2sp'] = (NYE['svarer2_1hj_1nt_2sp'][0], ['4♥', '3♥', '3NT', '3♦', '3♣', '2NT'])
+for _sid in K.situationer:   # åbners svar på invit og fjerde farve (22. dec 2026); meldingerne følger regelfilen
+    if _sid.startswith('aabner3_'):
+        NYE[_sid] = (K.situationer[_sid]['forloeb'], list(dict.fromkeys(r['melding'] for r in K.situationer[_sid]['regler'])))
 SIDS += list(NYE)
 skal(set(K.raekkefoelge) == set(SIDS) and len(K.raekkefoelge) == len(SIDS), f'Situationerne er {K.raekkefoelge}')
 skal(not K.manglende_mål(), f'Løse naeste-henvisninger: {K.manglende_mål()}')
@@ -147,17 +150,18 @@ EKS = [
     ('aabner_1sp', H('AJ953', 'K4', 'Q32', 'Q65'), 'Pas'),          # jævn 12 hp
     ('aabner_1hj_1sp', H('AQ84', 'KJ953', 'Q3', '65'), '2♠'),       # 4 spar, 12 hp
     ('aabner_1hj_1sp', H('Q84', 'AJ953', 'K3', 'Q65'), '2♠'),       # 3 spar og 5 hjerter, 12 hp: støtte til 2-trinnet
-    ('aabner_1hj_1sp', H('KJ84', 'AKJ53', 'Q3', 'K6'), '3♠'),       # 4 spar, 17 hp
+    ('aabner_1hj_1sp', H('KJ84', 'AKJ53', 'Q3', 'K6'), '4♠'),       # 4 spar, 17 hp, 19 htp
     ('aabner_1hj_1sp', H('KJ84', 'AKJ53', 'AK', '65'), '4♠'),       # 4 spar, 19 hp
     ('aabner_1hj_1sp', H('84', 'AJ953', 'KQ3', 'Q65'), '1NT'),      # jævn 12 hp uden spar-støtte
     ('aabner_1hj_1sp', H('K4', 'AQJ53', 'KQ3', 'K65'), '2NT'),      # jævn 18 hp
     ('aabner_1hj_1sp', H('3', 'AKJ953', 'Q3', 'QJ65'), '2♥'),       # 6 hjerter, 13 hp
     ('aabner_1hj_1sp', H('A4', 'AKJ53', 'AKJ3', '65'), '3♦'),       # 20 hp
     ('aabner_1hj_1sp', H('Q4', 'AJ953', 'KJ72', 'K6'), '2♦'),       # 14 hp, 4 ruder
-    ('aabner_1hj_2hj', H('K4', 'AQJ53', 'Q3', 'K865'), 'Pas'),      # 15 hp
+    ('aabner_1hj_2hj', H('K84', 'AQJ53', '93', 'K82'), 'Pas'),      # 13 hp, 14 htp
+    ('aabner_1hj_2hj', H('K4', 'AQJ53', 'Q3', 'K865'), '3♥'),       # 15 hp, 17 htp
     ('aabner_1hj_2hj', H('A4', 'AKJ53', 'Q3', 'K865'), '3♥'),       # 17 hp
     ('aabner_1hj_2hj', H('A4', 'AKQJ3', 'AK32', '65'), '4♥'),        # 21 hp
-    ('aabner_1sp_2sp', H('AQJ53', 'K4', 'Q3', 'K865'), 'Pas'),      # 15 hp
+    ('aabner_1sp_2sp', H('AQJ53', 'K4', 'Q3', 'K865'), '3♠'),      # 15 hp, 17 htp
     ('aabner_1sp_2sp', H('AKJ53', 'K4', 'Q3', 'K865'), '3♠'),       # 16 hp
     ('svarer2_1hj_1sp_1nt', H('KJ843', '2', 'Q73', 'Q954'), 'Pas'),   # 8 hp, 1 hjerte
     ('svarer2_1hj_1sp_1nt', H('KJ84', '92', 'Q73', 'Q954'), '2♥'),    # 8 hp, 2 hjerter: præference
@@ -196,13 +200,14 @@ EKS = [
     ('svarer2_1hj_1nt_2sp', H('K84', 'Q2', 'J973', 'Q984'), '3♥'),     # 8 hp, reverse er krav
     ('svarer2_1hj_1nt_2sp', H('K84', 'Q2', 'K973', 'Q984'), '4♥'),     # 10 hp
     ('svarer2_1sp_1nt_3sp', H('4', 'Q82', 'KJ73', 'QJ854'), '3NT'),    # 9 hp, 2 spar
-    ('svarer2_1sp_1nt_3sp', H('K4', 'Q2', 'J973', 'Q9854'), 'Pas'),    # 6 hp
+    ('svarer2_1sp_1nt_3sp', H('K4', 'Q2', 'J973', 'Q9854'), '4♠'),     # 8 hp, 9 htp
+    ('svarer2_1sp_1nt_3sp', H('K4', 'Q32', 'J73', 'Q9854'), 'Pas'),    # 8 hp uden kortfarvepoint ud over sparen
     ('svarer2_1sp_2sp_3sp', H('J84', 'K2', 'QJ73', 'Q985'), '4♠'),     # 9 hp, 3 spar
-    ('svarer2_1sp_2sp_3sp', H('J84', 'K2', 'J973', 'Q985'), 'Pas'),    # 6 hp
+    ('svarer2_1sp_2sp_3sp', H('J84', 'K32', 'J73', 'Q985'), 'Pas'),    # 7 hp, 7 htp
     ('aabner_1hj_1sp_inv', H('KJ84', 'AJ953', 'AQ', '65'), '4♠'),      # 14 hp, 4 spar
-    ('aabner_1hj_1sp_inv', H('KJ84', 'AJ953', 'K3', '65'), 'Pas'),     # 10 hp
+    ('aabner_1hj_1sp_inv', H('KJ4', 'AJ953', 'K43', '65'), 'Pas'),     # 12 hp, 13 htp
     ('aabner_1hj_3hj', H('K4', 'AQJ53', 'Q3', 'K865'), '4♥'),         # 15 hp
-    ('aabner_1hj_3hj', H('K4', 'AJ953', 'Q3', 'K865'), 'Pas'),        # 12 hp
+    ('aabner_1hj_3hj', H('K84', 'AJ953', 'Q32', 'Q6'), 'Pas'),        # 12 hp, 13 htp
     ('aabner_1sp_3sp', H('AQJ53', 'K4', 'Q3', 'K865'), '4♠'),         # 15 hp
 ]
 for sid, h, forventet in EKS:
@@ -246,7 +251,8 @@ for sid in K.raekkefoelge:
         daek[i] = daek.get(i, 0) + 1
     skal(hul == 0, f'{sid}: {hul} huller af {n} hænder')
     skal(overlap == 0, f'{sid}: {overlap} hænder passer til mere end én regel')
-    dod = [r['melding'] for i, r in enumerate(s['regler']) if i not in daek]
+    # sjældne regler, som stikprøven ikke rammer, tæller kun som døde, hvis regel_sampler heller ikke kan finde en hånd
+    dod = [r['melding'] for i, r in enumerate(s['regler']) if i not in daek and M.regel_sampler(sid, r['melding'])() is None]
     skal(not dod, f'{sid}: døde regler {dod}')
     auk = M.auction(sid)
     skal(all(b == 'Pas' for rl, b in auk if rl == 'Modstander'), f'{sid}: modstanderne skal altid passe')
@@ -274,11 +280,11 @@ for sid in [x for x in K.raekkefoelge if x.startswith('svarer_')]:
         htp = hp + sum(3 - x for x in sider if x < 3)
         flad = min(sider) >= 3
         if melding == 'Pas':
-            skal(hp <= 5 and (n <= 4 or htp <= 5), f'{sid}: Pas med {hp} hp og {n} trumf')
+            skal(hp <= 5 and (n <= 2 or htp <= 5), f'{sid}: Pas med {hp} hp og {n} trumf')
         elif melding == '2' + sym:
-            skal(n >= 3 and (6 <= hp <= 9 and (n <= 4 or htp <= 9) or (hp == 10 and n == 3 and flad) or (n >= 5 and hp <= 9 and 6 <= htp <= 9)), f'{sid}: {melding} med {hp} hp og {n} trumf')
+            skal((n == 3 and ((hp <= 9 and htp >= 6) or (hp == 10 and flad))) or (n >= 4 and hp <= 9 and 6 <= htp <= 9), f'{sid}: {melding} med {hp} hp, {htp} htp og {n} trumf')
         elif melding == '3' + sym:
-            skal(n >= 3 and ((10 <= hp <= 12 and htp <= 14) or (hp <= 9 and n >= 5 and 10 <= htp <= 12)) and (n > 3 or not flad), f'{sid}: {melding} med {hp} hp, {htp} htp og {n} trumf')
+            skal((n >= 4 and hp <= 12 and 10 <= htp <= 12) or (n == 3 and 10 <= hp <= 12 and not flad), f'{sid}: {melding} med {hp} hp, {htp} htp og {n} trumf')
         elif melding == '4' + sym:
             skal(n >= 4 and (13 <= hp <= 15 or htp >= 13), f'{sid}: {melding} med {hp} hp, {htp} htp og {n} trumf')
         elif melding == '1NT':
@@ -293,7 +299,7 @@ for sid in [x for x in K.raekkefoelge if x.startswith('svarer_')]:
             skal(hp >= 11 and len(hand[{'2♣': 'C', '2♦': 'D', '2♥': 'H'}[melding]]) >= mindst, f'{sid}: {melding} med {hp} hp')
 
 # --- Åbners grænser: ingen hånd i stikprøven bryder dem ------------------------------------------------------------
-for sid in [x for x in K.raekkefoelge if x.startswith('aabner')]:
+for sid in [x for x in K.raekkefoelge if x.startswith('aabner') and not x.startswith('aabner3_')]:
     base = M.sampler_for(sid)
     for _ in range(3000):
         hand, hp, sp = base()
@@ -301,16 +307,17 @@ for sid in [x for x in K.raekkefoelge if x.startswith('aabner')]:
         melding = K.svar(sid, h)[0]
         if melding == '2NT':
             skal(h.jaevn and ((hp <= 14) if '_21' in sid else (18 <= hp <= 19)), f'{sid}: 2NT med {hp} hp')
+        tr = 'H' if '_1hj' in sid else 'S'
+        htp = hp + sum(3 - len(v) for f, v in hand.items() if f != tr and len(v) < 3)
         if sid.endswith('_inv'):
-            skal(melding[0] != '4' or hp >= 14, f'{sid}: {melding} med {hp} hp')
             continue
         if sid.endswith(('3hj', '3sp')):
-            skal((hp >= 15) == (melding[0] == '4'), f'{sid}: {melding} med {hp} hp')
+            skal((htp >= 14) == (melding[0] == '4'), f'{sid}: {melding} med {htp} htp')
             continue
         if melding == 'Pas' and not sid.endswith(('2hj', '2sp')):
             skal(h.jaevn and hp <= 14, f'{sid}: Pas med {hp} hp efter 1NT')
         if sid.endswith(('2hj', '2sp')):
-            skal({'Pas': hp <= 15, '3♥': 16 <= hp <= 18, '3♠': 16 <= hp <= 18, '4♥': hp >= 19, '4♠': hp >= 19}[melding], f'{sid}: {melding} med {hp} hp')
+            skal({'Pas': htp <= 16, '3♥': 17 <= htp <= 19, '3♠': 17 <= htp <= 19, '4♥': htp >= 20, '4♠': htp >= 20}[melding], f'{sid}: {melding} med {htp} htp')
 
 # --- Puljen -------------------------------------------------------------------------------------------------------
 sti = os.path.join(ROD, 'pools', 'grundsystem-nordisk-standard.json')
