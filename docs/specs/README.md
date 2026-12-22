@@ -71,3 +71,4 @@ Konventionstrænerens specer. De ligger på GitHub, men ikke på www.kontraktbri
 - [SPEC-praecision-efter-1kl-1ru.md](SPEC-praecision-efter-1kl-1ru.md) – Præcisionsklør: åbners og svarers meldinger efter 1♣–1♦ (32 nye situationer); Franks ja til forslaget 22. dec 2026; trin 4 af fem systemer.
 - [SPEC-polsk-efter-1kl.md](SPEC-polsk-efter-1kl.md) – Polsk klør: svar på 1♣, åbners og svarers 2. melding (31 nye situationer); Franks ja til forslaget 22. dec 2026; trin 5 af fem systemer.
 - [SPEC-systembygger-grundsystemer.md](SPEC-systembygger-grundsystemer.md) – Systembygger: de seks grundsystemer som skabeloner, røde ♥♦, Eget valg på egen linje og flere valg til 2NT på major; Frank 22. dec 2026.
+- [SPEC-systembygger-dbf-lille.md](SPEC-systembygger-dbf-lille.md) – Systembygger: det lille systemkort i rigtig størrelse, egen tegning, to kort pr. A4; Frank 22. dec 2026.
