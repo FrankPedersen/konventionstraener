@@ -74,11 +74,16 @@ FORLOEB = {'svarer_1hj': '1♥ - Pas - ?', 'svarer_1sp': '1♠ - Pas - ?', 'aabn
            'aabner_1sp_21ru': '1♠ - Pas - 2♦ - Pas - ?', 'aabner_1sp_21hj': '1♠ - Pas - 2♥ - Pas - ?', 'aabner_1hj_3hj': '1♥ - Pas - 3♥ - Pas - ?', 'aabner_1sp_3sp': '1♠ - Pas - 3♠ - Pas - ?'}
 FORLOEB.update({k: v[0] for k, v in NYE.items()})
 FORV.update({k: v[1] for k, v in NYE.items()})
+for sid in ('svarer2_1hj_1sp_1nt', 'svarer2_1hj_1sp_2hj', 'svarer2_1hj_1sp_2sp'):
+    FORV[sid] += ['3♦', '3♣']
+FORV['svarer2_1hj_1sp_1nt'] += ['3♥', '4♥']
+for sid in ('svarer2_1hj_1sp_2kl', 'svarer2_1hj_1sp_2ru'):
+    FORV[sid] += ['3♥', '4♥']
 for sid in SIDS:
     skal(K.situationer[sid]['forloeb'] == FORLOEB[sid], f'{sid}: meldeforløbet er {K.situationer[sid]["forloeb"]!r}')
     skal(K.rolle(sid) == ('Åbner' if sid.startswith('aabner') else 'Svarer'), f'{sid}: forkert rolle')
-    kald = [r['melding'] for r in K.situationer[sid]['regler']]
-    skal(kald == FORV[sid], f'{sid}: meldingerne er {kald}, ikke {FORV[sid]}')
+    kald = list(dict.fromkeys(r['melding'] for r in K.situationer[sid]['regler']))
+    skal(sorted(kald) == sorted(FORV[sid]), f'{sid}: meldingerne er {kald}, ikke {FORV[sid]}')
     skal(all(r.get('viser') and r.get('viser_en') for r in K.situationer[sid]['regler']), f'{sid}: viser/viser_en mangler')
 
 # --- Klassiske eksempler ------------------------------------------------------------------------------------------
@@ -101,6 +106,21 @@ EKS = [
     ('svarer_1hj', H('AQ4', 'KJ52', 'KQ3', 'T63'), '4♥'),           # 15 hp, 4 hjerter
     ('svarer_1sp', H('T4', 'KQ2', 'AQ53', 'J964'), '2NT'),          # 12 hp, 2 spar
     ('svarer_1sp', H('T4', 'KQ2', 'AQJ3', 'K964'), '3NT'),          # 15 hp
+    # svarers hænder, der før var uden for (22. dec 2026)
+    ('svarer_1hj', H('Q4', 'KJ2', 'K843', 'Q943'), '3♥'),            # 11 hp, 3 hjerter og doubleton
+    ('svarer_1hj', H('A84', 'KJ2', 'QJ3', 'J964'), '2NT'),          # 12 hp, 3 hjerter, 4-3-3-3
+    ('svarer_1hj', H('K84', 'KJ2', 'QT3', 'J964'), '2♥'),           # 10 hp, 3 hjerter, 4-3-3-3
+    ('svarer_1hj', H('QJ84', 'K52', 'Q53', 'T63'), '2♥'),           # 8 hp, 3 hjerter og 4 spar: støtte først
+    ('svarer_1hj', H('84', 'KJ972', 'A3', 'T643'), '3♥'),           # 8 hp, 5 hjerter, 10 htp
+    ('svarer_1hj', H('8', 'KJ9752', 'A63', 'T63'), '3♥'),           # 8 hp, 6 hjerter og singleton, 10 htp
+    ('svarer_1hj', H('AQ84', 'KJ52', 'AKJ', '63'), '1♠'),           # 18 hp: ny farve først
+    ('svarer_1hj', H('A4', 'K52', 'AKJ3', 'KJ63'), '2♣'),           # 19 hp: længste minor (4-4: klør)
+    ('svarer_1sp', H('K4', 'KQ52', 'QJ3', 'J964'), '2♥'),           # 12 hp, 4 hjerter
+    ('svarer_1sp', H('KQ4', 'A2', 'AKJ53', '963'), '2♦'),           # 17 hp, 5 ruder
+    ('svarer2_1hj_1sp_1nt', H('AJ843', 'Q73', 'K2', '954'), '3♥'),  # 10 hp, 3 hjerter, 5 spar
+    ('svarer2_1hj_1sp_1nt', H('AKQ84', '73', 'A2', 'KQ43'), '3♣'),  # 18 hp
+    ('svarer2_1hj_1sp_2sp', H('AKQ84', '73', 'A2', 'KQ43'), '3♣'),  # 18 hp efter støtte
+    ('svarer2_1hj_1sp_2kl', H('AKQ84', '73', 'AQ2', 'K43'), '2♦'),  # 18 hp: fjerde farve
     ('aabner_1hj', H('AQ4', 'AKJ53', 'KQ3', '65'), '2NT'),          # jævn 19 hp
     ('aabner_1hj', H('K84', 'AJ953', 'Q3', 'K65'), 'Pas'),          # jævn 13 hp: 1NT er afvisende, så åbner passer
     ('aabner_1hj', H('84', 'AKQJ53', 'A3', 'K65'), '3♥'),           # 17 hp, 6 hjerter
@@ -182,11 +202,10 @@ for sid, h, forventet in EKS:
         continue
     skal(K.svar(sid, mål)[0] == forventet, f'{sid}: forventede {forventet}, fik {K.svar(sid, mål)[0]} (hp {mål.hp})')
 # Uden for afgrænsningen: 10+ hp med 3 trumf, 16+ hp, 4 hjerter og 11+ hp uden 5-farve over 1♠, 5-5 i de lavere farver
-UDEN = [('svarer2_1hj_1sp_1nt', H('AJ84', '2', 'Q73', 'KJ954')), ('svarer2_1hj_1sp_1nt', H('AJ84', 'Q73', 'K2', '9543')),
+UDEN = [('svarer2_1hj_1sp_1nt', H('AJ84', '2', 'Q73', 'KJ954')),
         ('aabner_1hj', H('AQJ84', 'AKJ953', '3', 'K')), ('aabner_1hj', H('K84', 'AJ953', 'KQ3', 'Q6')), ('aabner_1sp', H('AK4', 'K3', 'KJ3', 'AJ965')), ('aabner_1hj_2hj', H('AK', 'AKJ53', 'Q32', 'K65')),
-        ('svarer_1hj', H('A84', 'KJ2', 'QJ3', 'J964')), ('svarer_1hj', H('AQ4', 'KJ52', 'AKJ', 'T63')),
-        ('svarer_1sp', H('K4', 'AQJ52', 'AQJ53', '3')), ('svarer_1sp', H('KJ4', 'KQ2', 'Q53', 'J964')),
-        ('svarer_1sp', H('K4', 'KQ52', 'QJ3', 'J964')), ('svarer_1hj', H('K4', '2', 'AQJ53', 'KJ963'))]
+        ('svarer_1hj', H('AKJ', 'KQJ432', 'A2', '32'))]
+# 16+ hp med 6 trumf og 3-2-2 i siderne har ingen farve at melde
 for sid, h in UDEN:
     mål = R.Haand(h)
     skal(sum(len(v) for v in h.values()) == 13, f'Uden-hånden i {sid} har ikke 13 kort')
@@ -238,22 +257,27 @@ for sid in [x for x in K.raekkefoelge if x.startswith('svarer_')]:
         h = R.Haand(hand)
         melding = K.svar(sid, h)[0]
         n = len(hand[trumf])
+        sider = [len(v) for f, v in hand.items() if f != trumf]
+        htp = hp + sum(3 - x for x in sider if x < 3)
+        flad = min(sider) >= 3
         if melding == 'Pas':
-            skal(hp <= 5, f'{sid}: Pas med {hp} hp')
+            skal(hp <= 5 and (n <= 4 or htp <= 5), f'{sid}: Pas med {hp} hp og {n} trumf')
         elif melding == '2' + sym:
-            skal(6 <= hp <= 9 and n >= 3, f'{sid}: {melding} med {hp} hp og {n} trumf')
+            skal(n >= 3 and (6 <= hp <= 9 and (n <= 4 or htp <= 9) or (hp == 10 and n == 3 and flad) or (n >= 5 and hp <= 9 and 6 <= htp <= 9)), f'{sid}: {melding} med {hp} hp og {n} trumf')
         elif melding == '3' + sym:
-            skal(10 <= hp <= 12 and n >= 4 and n <= 5 and all(1 <= len(v) <= 4 for s, v in hand.items() if s != trumf), f'{sid}: {melding} med {hp} hp og {n} trumf (en ren invit har 4–5 trumf, ingen renonce og ingen 5-farve ved siden af)')
+            skal(n >= 3 and ((10 <= hp <= 12 and htp <= 14) or (hp <= 9 and n >= 5 and 10 <= htp <= 12)) and (n > 3 or not flad), f'{sid}: {melding} med {hp} hp, {htp} htp og {n} trumf')
         elif melding == '4' + sym:
-            skal(13 <= hp <= 15 and n >= 4, f'{sid}: {melding} med {hp} hp og {n} trumf')
+            skal(n >= 4 and (13 <= hp <= 15 or htp >= 13), f'{sid}: {melding} med {hp} hp, {htp} htp og {n} trumf')
         elif melding == '1NT':
             skal(6 <= hp <= 10 and n <= 2, f'{sid}: 1NT med {hp} hp og {n} trumf')
         elif melding in ('2NT', '3NT'):
-            skal((11 <= hp <= 12 if melding == '2NT' else 13 <= hp <= 15) and n <= 2 and len(hand['S' if sym == '♥' else 'H']) <= 3 and len(hand['D']) <= 4 and len(hand['C']) <= 4, f'{sid}: {melding} med {hp} hp')
+            sans = len(hand['S' if sym == '♥' else 'H']) <= 3 and len(hand['D']) <= 4 and len(hand['C']) <= 4
+            skal((melding == '2NT' and 11 <= hp <= 12 and sans and (n <= 2 or (n == 3 and flad))) or (melding == '3NT' and 13 <= hp <= 15 and sans and n <= 2), f'{sid}: {melding} med {hp} hp og {n} trumf')
         elif melding == '1♠':
             skal(hp >= 6 and len(hand['S']) >= 4, f'{sid}: 1♠ med {hp} hp')
         else:
-            skal(hp >= 11 and len(hand[{'2♣': 'C', '2♦': 'D', '2♥': 'H'}[melding]]) >= 5, f'{sid}: {melding} med {hp} hp')
+            mindst = {'2♣': 3, '2♦': 3, '2♥': 4}[melding]
+            skal(hp >= 11 and len(hand[{'2♣': 'C', '2♦': 'D', '2♥': 'H'}[melding]]) >= mindst, f'{sid}: {melding} med {hp} hp')
 
 # --- Åbners grænser: ingen hånd i stikprøven bryder dem ------------------------------------------------------------
 for sid in [x for x in K.raekkefoelge if x.startswith('aabner')]:
