@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZG6VL3QcmVFUdVFrOrxnkJpMt8I4zo4Yz37IpJkIH0U=' 'sha256-OnnHBksnsJ44BryxsYyQGmo0dFuQ1Ct3XCjjklbC530='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZG6VL3QcmVFUdVFrOrxnkJpMt8I4zo4Yz37IpJkIH0U=' 'sha256-PuhXOfN7ZOM79bPYE+DjGdr0+kdvez5kNtdDhJZvxxI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Multiforsvar – konventionskort | Kontraktbridge</title>
@@ -117,7 +117,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;color:var(--ink)}
 .chip.alert{background:var(--k-gul);border-color:transparent;color:var(--ink)}
 
 /* meldeforløb */
-.seq{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
+.seq{display:grid;grid-template-columns:repeat(4,max-content);gap:6px;align-items:start}
 .call{display:grid;justify-items:center;gap:2px;min-width:3.2rem}
 .call b{font:700 1rem var(--sans);padding:5px 10px;border-radius:var(--r-sm);border:1px solid var(--line);min-width:3.2rem;text-align:center;font-variant-numeric:tabular-nums}
 .call.os b{background:var(--canvas);border-color:transparent}

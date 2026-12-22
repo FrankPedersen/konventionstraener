@@ -51,6 +51,10 @@ Ens på alle sider. Under 600 px viser brødkrummen kun sidens eget navn ved log
 - Kun ♥ og ♦ er røde.
 - Opgavetekster begynder med stort bogstav.
 
+## Meldeforløb
+
+- Højst fire meldinger pr. linje; den femte står under den første. Skemaer med verdenshjørner har kolonnerne V, N, Ø, S.
+
 ## Layout og tilgængelighed
 
 - Siderne måles ved 320, 390 og 1280 px uden vandret rulning.
