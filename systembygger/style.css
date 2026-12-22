@@ -77,6 +77,14 @@
 .sb-dok h2,.sb-ovs h2{ font-size:1.05rem; }
 .sb-dokafsnit{ padding:var(--sg-space-xs) var(--sg-space-sm); border-radius:var(--sg-radius-md); }
 
+/* Det lille systemkort: et A4-ark i punkt */
+.sb-ramme{ width:100%; overflow:hidden; margin:var(--sg-space-md) 0; }
+.sb-ark{ position:relative; width:595pt; height:842pt; overflow:hidden; background:#fff; color:#000; font-family:Arial,Helvetica,sans-serif; transform-origin:0 0; }
+.sb-ark-tegning{ display:block; width:595pt; height:842pt; font-size:8px; }
+.sb-ark-tegning .sb-rod{ fill:var(--suit-red,#c62828); }
+.sb-celle{ position:absolute; background:#fff; overflow:hidden; box-sizing:border-box; padding:0 .5pt; line-height:1.08; display:flex; align-items:center; overflow-wrap:anywhere; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.sb-maal{ position:absolute; left:-10000px; top:0; visibility:hidden; }
+
 /* Udskrift: kun det valgte ark */
 #sb-print{ display:none; }
 @media print{
@@ -92,4 +100,7 @@
   #sb-print .sb-chip{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   #sb-print .sb-dokafsnit{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   @page{ size:A4; margin:10mm; }
+  body[data-print=kort], body[data-print=kort] main{ margin:0; padding:0; max-width:none; min-height:0; background:#fff; }
+  body[data-print=kort] .sb-ark{ transform:none !important; break-inside:avoid; }
+  body[data-print=kort] .sb-ark .sb-rod{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 }

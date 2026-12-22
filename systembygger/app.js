@@ -1,5 +1,6 @@
 // Systembygger: siden (SPEC-systembygger.md). Al tekst sættes med textContent, aldrig som HTML.
 import { status, niveau, konflikter, validerSystem, tilMarkdown, tomtSystem, alerteringer, valgLinjer, effektiveSvar, valgStatus, oversigt } from './logik.js';
+import { ARK, KORT_AFSTAND, Y, UDSPIL, felter, kortTekster } from './dbf.js';
 
 const NOEGLE = 'systembygger:v1';
 const NIVEAUNAVN = { 1: 'Basis', 2: 'Let videregående', 3: 'Videregående', 4: 'Avanceret', 5: 'Ekspert' };
@@ -252,23 +253,114 @@ function tabel(medNoter) {
   return ud;
 }
 
-// ---------- Forhåndsvisning af DBf-kortets rubrikker ----------
-function kortFane() {
-  const eff = effektiveSvar(sys, valgData, rubrikker);
-  const over = valgLinjer(sys, valgData).filter((l) => l.overflow);
-  const ud = [el('h2', {}, 'DBf-kort: rubrikkerne'), el('p', {}, 'Her ses, hvad valgene giver i kortets rubrikker. Selve kortets tegnede form kommer senere.')];
-  if (over.length) ud.push(el('div', { class: 'sb-besked advar' }, 'Eget valg er længere end ' + KORTMAX + ' tegn og kan blive afkortet på kortet: ' + over.map((l) => 'felt ' + l.felt.nr).join(', ') + '.'));
-  let gruppe = null, tbody = null;
-  for (const r of rubrikker) {
-    if (!eff[r.id]) continue;
-    if (r.gruppe !== gruppe) {
-      gruppe = r.gruppe; tbody = el('tbody');
-      ud.push(el('h3', {}, gruppe), el('div', { class: 'sb-tw' }, el('table', { class: 'sb-kort' }, el('thead', {}, el('tr', {}, el('th', {}, 'Rubrik'), el('th', {}, 'På kortet'))), tbody)));
-    }
-    tbody.append(el('tr', {}, el('td', { 'data-l': 'Rubrik' }, r.dbf), el('td', { 'data-l': 'På kortet' }, eff[r.id].split('\n').flatMap((l, i) => (i ? [el('br'), l] : [l])))));
+// ---------- Det lille systemkort (dbf.js) ----------
+function svg(tag, a, tekst) {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(a || {})) e.setAttribute(k, v);
+  if (tekst != null) for (const d of roede(tekst)) {
+    if (d.nodeType === 3) e.append(d);
+    else e.append(svg('tspan', { class: 'sb-rod' }, null)), e.lastChild.textContent = d.textContent;
   }
-  if (!gruppe) ud.push(el('p', { class: 'sb-forklaring' }, 'Ingen rubrikker er udfyldt endnu.'));
-  return el('section', {}, ud);
+  return e;
+}
+
+/** Den fortrykte del: linjer, rubriknavne og klippemærker for begge kort. */
+function tegning() {
+  const { aabninger, nederst, hoejre, x } = felter();
+  const rod3 = svg('svg', { viewBox: `0 0 ${ARK.b} ${ARK.h}`, class: 'sb-ark-tegning', 'aria-hidden': 'true' });
+  for (const dy of [0, KORT_AFSTAND]) {
+    const g = svg('g', { transform: `translate(0 ${dy})` });
+    const linje = (x1, y1, x2, y2, a = {}) => g.append(svg('line', { x1, y1, x2, y2, stroke: '#000', 'stroke-width': 0.7, ...a }));
+    const t = (tx, ty, tekst, a = {}) => g.append(svg('text', { x: tx, y: ty, ...a }, tekst));
+    const bund = (r) => Y[r + 1] - 2.8;
+    const klip = { stroke: '#888', 'stroke-dasharray': '12 8' };
+    linje(87, 45, 512, 45, klip); linje(87, 390, 512, 390, klip); linje(87, 46, 87, 390, klip); linje(512, 52, 512, 390, klip);
+    // Venstre halvdel
+    for (const r of [0, 1, 2, 3, 4, 6, 8, 11, 13, 15, 16, 17, 18, 19, 20, 21, 23, 25, 27]) linje(x.V, Y[r], x.DELER, Y[r]);
+    for (const r of [5, 7, 9, 10, 12, 14]) linje(x.V, Y[r], x.DELER, Y[r]);
+    for (const r of [22, 24, 26]) linje(x.V, Y[r], x.DELER, Y[r]);
+    linje(x.MIDT, Y[3], x.MIDT, Y[21]);
+    linje(x.DELER, Y[0], x.DELER, Y[27]); linje(x.HV, Y[0], x.HV, Y[27]);
+    t(98, bund(0), 'a:'); t(197, bund(0), 'b:');
+    t(98, bund(1), 'Grundsystem:', { 'font-weight': 700 });
+    t(98, bund(2), 'Bluff:', { 'font-weight': 700 });
+    [[120, 'aldrig'], [141, 'a'], [157, 'b'], [172, '/  sjældent'], [210, 'a'], [226, 'b'], [241, '/  ofte'], [263, 'a'], [279, 'b']].forEach(([x0, ord]) => t(x0, bund(2), ord));
+    for (const x0 of [147, 163, 216, 232, 269, 285]) g.append(svg('rect', { x: x0, y: Y[2] + 2.5, width: 7, height: 7, fill: 'none', stroke: '#000', 'stroke-width': 0.6 }));
+    t((x.V + x.MIDT) / 2, bund(3), 'Åbningsmeldinger', { 'font-weight': 700, 'text-anchor': 'middle' });
+    t((x.MIDT + x.DELER) / 2, bund(3), 'Konventionelle svar', { 'font-weight': 700, 'text-anchor': 'middle' });
+    for (const [m, r] of [...aabninger, ...nederst]) t(98, bund(r), m);
+    // Højre halvdel
+    for (let r = 0; r <= 21; r++) linje(x.HV, Y[r], x.H, Y[r]);
+    linje(x.HV, Y[27], x.H, Y[27]);
+    t((x.HV + x.H) / 2, bund(0), 'Defensive meldinger og modspilskonventioner', { 'font-weight': 700, 'text-anchor': 'middle' });
+    for (const [m, r] of hoejre) t(302, bund(r), m);
+    t(430, bund(1), '4. hånd');
+    for (const [titel, x0] of [['Udspil mod farve:', 302], ['Udspil mod UT:', 402]]) {
+      t(x0, Y[21] + 9, titel, { 'font-weight': 700 });
+      UDSPIL.forEach((rk, i) => rk.forEach((k, j) => t(x0 + j * 31, Y[21] + 18.5 + i * 8, k, { 'font-size': 7.5 })));
+    }
+    rod3.append(g);
+  }
+  return rod3;
+}
+
+/** Hele A4-arket med to ens udfyldte kort. */
+function arket(tekster) {
+  const ark = el('div', { class: 'sb-ark' }, tegning());
+  for (const dy of [0, KORT_AFSTAND]) for (const c of tekster.celler) {
+    if (!c.tekst) continue;
+    ark.append(el('div', { class: 'sb-celle', 'data-navn': c.navn, style: `left:${c.x}pt;top:${c.y + dy}pt;width:${c.b}pt;height:${c.h}pt` }, el('span', {}, c.tekst)));
+  }
+  return ark;
+}
+
+/** Gør skriften mindre, til teksten er i sin celle. Giver navnene på de celler, hvor den ikke kan være. */
+function tilpas(ark) {
+  const forLange = new Set();
+  for (const c of ark.querySelectorAll('.sb-celle')) {
+    let s = 7.5;
+    const over = () => c.scrollHeight > c.clientHeight + 1 || c.scrollWidth > c.clientWidth + 1;
+    c.style.fontSize = s + 'pt';
+    while (over() && s > 4.5) c.style.fontSize = (s -= 0.25) + 'pt';
+    if (over()) forLange.add(c.dataset.navn);
+  }
+  return [...forLange];
+}
+
+/** Arket tegnet uden for skærmen og tilpasset, klar til visning eller udskrift. */
+async function lavArk() {
+  await document.fonts.ready;
+  const tekster = kortTekster(sys, valgData, rubrikker);
+  const ark = arket(tekster);
+  const skjult = el('div', { class: 'sb-maal' }, ark);
+  rod.append(skjult);
+  const forLange = tilpas(ark);
+  skjult.remove();
+  return { ark, forLange, udenPlads: tekster.udenPlads };
+}
+
+function kortFane() {
+  const boks = el('div', {});
+  const sec = el('section', {}, el('h2', {}, 'DBf-kort'),
+    el('p', {}, 'Det lille systemkort i rigtig størrelse med to ens kort på et A4-ark. Kortet er tegnet efter DBf’s lille systemkort med samme rubrikker, men det er ikke DBf’s egen blanket.'),
+    el('div', { class: 'sb-raekke' }, el('button', { type: 'button', class: 'sb-knap pri', onclick: () => udskriv('kort') }, 'Udskriv kortet')),
+    el('p', { class: 'sb-lille sb-forklaring' }, 'Udskrives i 100 % (faktisk størrelse) og klippes ved de stiplede linjer. Bluff krydses af i hånden.'),
+    boks);
+  lavArk().then(({ ark, forLange, udenPlads }) => {
+    if (forLange.length) boks.append(el('div', { class: 'sb-besked advar' }, 'Teksten er for lang til kortet i: ' + forLange.join(', ') + '.'));
+    if (udenPlads.length) boks.append(el('div', { class: 'sb-besked advar' }, 'Uden plads på det lille kort: ' + udenPlads.slice(0, 6).join('; ') + (udenPlads.length > 6 ? ' og ' + (udenPlads.length - 6) + ' flere.' : '.')));
+    const ramme = el('div', { class: 'sb-ramme' }, ark);
+    boks.append(ramme);
+    const skaler = () => {
+      if (!ramme.isConnected) return window.removeEventListener('resize', skaler);
+      const k = Math.min(1, ramme.clientWidth / ark.offsetWidth);
+      ark.style.transform = `scale(${k})`;
+      ramme.style.height = ark.offsetHeight * k + 'px';
+    };
+    window.addEventListener('resize', skaler);
+    skaler();
+  });
+  return sec;
 }
 
 function alerter() {
@@ -299,11 +391,15 @@ async function dokumentFil(type) {
 
 async function udskriv(hvad) {
   await indlaesKort();
+  const kortArk = hvad === 'kort' ? (await lavArk()).ark : null;
   let p = document.getElementById('sb-print');
   if (!p) { p = el('div', { id: 'sb-print' }); rod.append(p); }
-  p.replaceChildren(hvad === 'ovs' ? oversigtDOM(farver) : dokumentDOM(farver));
+  p.replaceChildren(kortArk || (hvad === 'ovs' ? oversigtDOM(farver) : dokumentDOM(farver)));
+  // Kortet skal stå i rigtig størrelse: ingen margin på papiret.
+  const side = kortArk ? el('style', {}, '@page{size:A4;margin:0}') : null;
+  if (side) document.head.append(side);
   document.body.dataset.print = hvad;
-  const ryd = () => { delete document.body.dataset.print; window.removeEventListener('afterprint', ryd); };
+  const ryd = () => { delete document.body.dataset.print; side?.remove(); window.removeEventListener('afterprint', ryd); };
   window.addEventListener('afterprint', ryd);
   window.print();
 }
@@ -325,6 +421,8 @@ function hentOgGem() {
     el('h2', {}, 'Hent og gem'),
     el('p', {}, 'Ændringerne gemmes automatisk i denne browser. En fil giver en kopi eller flytter systemet til en anden enhed.'),
     el('label', {}, el('input', { type: 'checkbox', checked: farver, onchange: (e) => { farver = e.target.checked; gem(); } }), ' Med beskrivende farver i oversigtsark og dokument'),
+    el('h3', {}, 'DBf’s lille systemkort'),
+    el('div', { class: 'sb-raekke' }, k('Udskriv kortet', () => udskriv('kort'), true)),
     el('h3', {}, 'Oversigtsark'),
     el('div', { class: 'sb-raekke' }, k('Udskriv oversigtsark', () => udskriv('ovs'), true)),
     el('h3', {}, 'Dokumentet med Bilag A'),

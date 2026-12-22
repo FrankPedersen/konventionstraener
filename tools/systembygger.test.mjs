@@ -200,3 +200,29 @@ test('Bilag A tager valgenes kort med', () => {
   assert.equal(rk.length, 1);
   assert.match(rk[0].alert, /2♦/);
 });
+
+// ---------- Det lille systemkort (SPEC-systembygger-dbf-lille.md) ----------
+import { felter, kortTekster, ARK } from '../systembygger/dbf.js';
+
+test('kortets celler peger på rubrikker, der findes, ligger på arket og overlapper ikke', () => {
+  const ids = new Set(rubrikker.map((r) => r.id));
+  const { celler } = felter();
+  for (const c of celler) {
+    for (const r of c.rubrikker) assert.ok(ids.has(r), `${c.navn}: ${r}`);
+    assert.ok(c.b > 20 && c.h >= 10 && c.x >= 0 && c.x + c.b <= ARK.b, c.navn);
+  }
+  for (const [i, a] of celler.entries()) for (const b of celler.slice(i + 1)) {
+    assert.ok(a.x + a.b <= b.x || b.x + b.b <= a.x || a.y + a.h <= b.y + 0.01 || b.y + b.h <= a.y + 0.01, `${a.navn} / ${b.navn}`);
+  }
+});
+
+test('hver skabelon udfylder kortet, gentager intet i en celle, og intet står uden plads', () => {
+  for (const n of ['2-over-1', 'center-system', 'dansk-bridge-standard', 'nordisk-standard', 'praecisionskloer', 'polsk-klor']) {
+    const { celler, udenPlads } = kortTekster(laes(`data/skabeloner/${n}.json`), valgData, rubrikker);
+    assert.ok(celler.find((c) => c.navn === 'Grundsystem').tekst, n);
+    assert.equal(celler.find((c) => c.navn === 'a').tekst, '', 'pladsholdernavne skrives ikke');
+    const h = celler.find((c) => c.navn === '1♥/♠ svar').tekst.split('; ');
+    assert.equal(new Set(h).size, h.length, n);
+    assert.deepEqual(udenPlads, [], n);
+  }
+});
