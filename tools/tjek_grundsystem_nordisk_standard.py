@@ -39,7 +39,21 @@ def H(s, h, d, c):
 SIDS = ['svarer_1hj', 'svarer_1sp', 'aabner_1hj', 'aabner_1sp', 'aabner_1hj_1sp', 'aabner_1hj_2hj', 'aabner_1sp_2sp', 'svarer2_1hj_1sp_1nt', 'svarer2_1hj_1sp_2hj', 'svarer2_1hj_1sp_2sp', 'svarer2_1hj_1sp_2kl',
         'aabner_1hj_21kl', 'aabner_1hj_21ru', 'aabner_1sp_21kl', 'aabner_1sp_21ru', 'aabner_1sp_21hj', 'aabner_1hj_3hj', 'aabner_1sp_3sp']
 skal(K.titel.startswith('Grundsystem'), f'Titlen blev {K.titel!r}')
-skal(set(K.raekkefoelge) == set(SIDS) and len(K.raekkefoelge) == 18, f'Situationerne er {K.raekkefoelge}')
+NYE = {}   # svarers 2. melding efter 1NT, 3M og åbners svar på invit (22. dec 2026)
+for o, t in (('1♠', 'sp'), ('1♥', 'hj')):
+    for r, nv in (('2♠', '2sp'), ('2♥', '2hj'), ('2♦', '2ru'), ('2♣', '2kl')):
+        sid = f'svarer2_1{t}_1nt_{nv}'
+        if sid in K.situationer:
+            NYE[sid] = (f'{o} - Pas - 1NT - Pas - {r} - Pas - ?', ['Pas'])
+NYE['svarer2_1sp_1nt_3sp'] = ('1♠ - Pas - 1NT - Pas - 3♠ - Pas - ?', ['3NT', '4♠', 'Pas'])
+NYE['svarer2_1hj_1nt_3hj'] = ('1♥ - Pas - 1NT - Pas - 3♥ - Pas - ?', ['3NT', '4♥', 'Pas'])
+NYE['svarer2_1sp_2sp_3sp'] = ('1♠ - Pas - 2♠ - Pas - 3♠ - Pas - ?', ['4♠', 'Pas'])
+NYE['svarer2_1hj_2hj_3hj'] = ('1♥ - Pas - 2♥ - Pas - 3♥ - Pas - ?', ['4♥', 'Pas'])
+NYE['aabner_1hj_1sp_inv'] = ('1♥ - Pas - 1♠ - Pas - 2♠ - Pas - 3♠ - Pas - ?', ['4♠', 'Pas'])
+NYE['aabner_1hj_1sp_2hj_inv'] = ('1♥ - Pas - 1♠ - Pas - 2♥ - Pas - 3♥ - Pas - ?', ['4♥', 'Pas'])
+NYE['svarer2_1hj_1sp_2ru'] = ('1♥ - Pas - 1♠ - Pas - 2♦ - Pas - ?', ['4♠', '3♠', '2♠', '3NT', '3♦', '3♣', '2♥', 'Pas'])
+SIDS += list(NYE)
+skal(set(K.raekkefoelge) == set(SIDS) and len(K.raekkefoelge) == len(SIDS), f'Situationerne er {K.raekkefoelge}')
 skal(not K.manglende_mål(), f'Løse naeste-henvisninger: {K.manglende_mål()}')
 FORV = {'svarer_1hj': ['Pas', '2♥', '3♥', '4♥', '1♠', '2♦', '2♣', '1NT', '2NT', '3NT'],
         'svarer_1sp': ['Pas', '2♠', '3♠', '4♠', '2♥', '2♦', '2♣', '1NT', '2NT', '3NT'],
@@ -58,6 +72,8 @@ FORLOEB = {'svarer_1hj': '1♥ - Pas - ?', 'svarer_1sp': '1♠ - Pas - ?', 'aabn
            'svarer2_1hj_1sp_2sp': '1♥ - Pas - 1♠ - Pas - 2♠ - Pas - ?', 'svarer2_1hj_1sp_2kl': '1♥ - Pas - 1♠ - Pas - 2♣ - Pas - ?',
            'aabner_1hj_21kl': '1♥ - Pas - 2♣ - Pas - ?', 'aabner_1hj_21ru': '1♥ - Pas - 2♦ - Pas - ?', 'aabner_1sp_21kl': '1♠ - Pas - 2♣ - Pas - ?',
            'aabner_1sp_21ru': '1♠ - Pas - 2♦ - Pas - ?', 'aabner_1sp_21hj': '1♠ - Pas - 2♥ - Pas - ?', 'aabner_1hj_3hj': '1♥ - Pas - 3♥ - Pas - ?', 'aabner_1sp_3sp': '1♠ - Pas - 3♠ - Pas - ?'}
+FORLOEB.update({k: v[0] for k, v in NYE.items()})
+FORV.update({k: v[1] for k, v in NYE.items()})
 for sid in SIDS:
     skal(K.situationer[sid]['forloeb'] == FORLOEB[sid], f'{sid}: meldeforløbet er {K.situationer[sid]["forloeb"]!r}')
     skal(K.rolle(sid) == ('Åbner' if sid.startswith('aabner') else 'Svarer'), f'{sid}: forkert rolle')
@@ -145,6 +161,13 @@ EKS = [
     ('aabner_1sp_21hj', H('AJ953', 'Q84', 'K3', 'KJ6'), '3♥'),        # 3 hjerter, 12 hp
     ('aabner_1sp_21hj', H('AKJ53', 'QJ4', 'KQ32', '6'), '4♥'),        # 3 hjerter, 16 hp
     ('aabner_1sp_21hj', H('AJ953', 'K4', 'K32', 'Q65'), '2NT'),       # jævn 12 hp, 2 hjerter
+    ('svarer2_1sp_1nt_2hj', H('K4', 'Q2', 'J973', 'Q9854'), 'Pas'),    # 1NT er afvisende
+    ('svarer2_1sp_1nt_3sp', H('4', 'Q82', 'KJ73', 'QJ854'), '3NT'),    # 9 hp, 2 spar
+    ('svarer2_1sp_1nt_3sp', H('K4', 'Q2', 'J973', 'Q9854'), 'Pas'),    # 6 hp
+    ('svarer2_1sp_2sp_3sp', H('J84', 'K2', 'QJ73', 'Q985'), '4♠'),     # 9 hp, 3 spar
+    ('svarer2_1sp_2sp_3sp', H('J84', 'K2', 'J973', 'Q985'), 'Pas'),    # 6 hp
+    ('aabner_1hj_1sp_inv', H('KJ84', 'AJ953', 'AQ', '65'), '4♠'),      # 14 hp, 4 spar
+    ('aabner_1hj_1sp_inv', H('KJ84', 'AJ953', 'K3', '65'), 'Pas'),     # 10 hp
     ('aabner_1hj_3hj', H('K4', 'AQJ53', 'Q3', 'K865'), '4♥'),         # 15 hp
     ('aabner_1hj_3hj', H('K4', 'AJ953', 'Q3', 'K865'), 'Pas'),        # 12 hp
     ('aabner_1sp_3sp', H('AQJ53', 'K4', 'Q3', 'K865'), '4♠'),         # 15 hp
@@ -241,6 +264,9 @@ for sid in [x for x in K.raekkefoelge if x.startswith('aabner')]:
         melding = K.svar(sid, h)[0]
         if melding == '2NT':
             skal(h.jaevn and ((hp <= 14) if '_21' in sid else (18 <= hp <= 19)), f'{sid}: 2NT med {hp} hp')
+        if sid.endswith('_inv'):
+            skal(melding[0] != '4' or hp >= 14, f'{sid}: {melding} med {hp} hp')
+            continue
         if sid.endswith(('3hj', '3sp')):
             skal((hp >= 15) == (melding[0] == '4'), f'{sid}: {melding} med {hp} hp')
             continue

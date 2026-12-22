@@ -4,7 +4,7 @@ dealer/regler/grundsystem-nordisk-standard.yaml på samme måde som Feature Ask,
 filen og finder de rigtige svar. Ret reglerne i regelfilen og kør `python3 build_pools.py grundsystem-nordisk-standard`.
 
 Meldeforløbet er uforstyrret (modstanderne passer). Rollen er hånden: Svarer (over 1♥/1♠) eller Åbner (anden melding).
-Atten situationer (fase 4: svarers 2. melding efter 1♥ – 1♠; åbners 2. melding efter to over en og 3M). Hænder uden en passende regel (huller) kommer ikke i puljen.
+Treogtredive situationer (fase 4: svarers 2. melding efter 1♥ – 1♠; åbners 2. melding efter to over en og 3M). Hænder uden en passende regel (huller) kommer ikke i puljen.
 """
 import os
 import random
@@ -167,6 +167,13 @@ def bonus(sid):
             [("Altid, fordi 3M er forcerende", "Always, because 3M is forcing"), ("Kun med 19+ hp", "Only with 19+ HCP")],
             ("3M viser 10–12 hp og inviterer. 10 + 15 giver 25 hp, så åbner med 15+ hp melder udgang (grænsen er regnet; oversigten siger intet om åbners svar).",
              "3M shows 10–12 HCP and invites. 10 + 15 gives 25 HCP, so opener with 15+ HCP bids game (the limit is calculated; the overview says nothing about opener's reply)."))
+    if sid.endswith('_inv'):
+        return _spoergsmaal(
+            ("Hvornår tager åbner imod svarers invit (3 i åbners farve) efter 1M – 1♠/2M?", "When does opener accept responder's invitation (3 in opener's suit) after 1M – 1♠/2M?"),
+            ("Med 14–15 hp (og 4+ i farven); med mindre passer åbner", "With 14–15 HCP (and 4+ in the suit); with less opener passes"),
+            [("Altid, fordi invitten er forcerende", "Always, because the invitation is forcing"), ("Kun med 12 hp", "Only with 12 HCP")],
+            ("Åbner har 12–15 hp og svarer 10–12. Med 14–15 hp er der omkring 25 hp, så åbner melder udgang (grænsen er regnet; oversigten siger intet om åbners svar).",
+             "Opener has 12–15 HCP and responder 10–12. With 14–15 HCP there are about 25 HCP, so opener bids game (the limit is calculated; the overview says nothing about opener's reply)."))
     if '_21' in sid:
         return _spoergsmaal(
             ("Hvad viser åbners 2NT efter makkers to over en i Nordisk Standard?", "What does opener's 2NT show after partner's two over one in Nordic Standard?"),
