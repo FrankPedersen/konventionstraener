@@ -715,3 +715,219 @@ situationer:
         betingelse: "hp <= 14"
         viser: "Passer invitten med en minimumshånd (regnet grænse: højst 14)"
         viser_en: "At most 14 HCP: declines the invitation (calculated)"
+
+  # ================= Svarers 2. melding efter 1NT og 3M-invit, åbners svar på svarers invit (22. dec 2026) =================
+  # Tolket (ikke i DBf-oversigten): 1NT er afvisende 6–10 hp, så svarer passer åbners nye farve og 2M uden præference; efter åbners 3M (16–18) melder svarer udgang med 9+ hp (regnet: 16 + 9 = 25); åbner accepterer svarers 3M med 14+ hp (regnet).
+
+  - id: svarer2_1sp_1nt_2sp
+    forloeb: "1♠ - Pas - 1NT - Pas - 2♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 6 og hp <= 10 og trumf <= 2"
+    regler:
+      - melding: "Pas"
+        betingelse: "hp >= 6"
+        viser: "Passer åbners 2♠ (6+ spar): 1NT er afvisende (6–10 hp), så svarer melder ikke videre (tolket)"
+        viser_en: "Passes åbners 2♠ (6+ spar): 1NT is discouraging (6–10 HCP), so responder does not bid on (interpreted)"
+
+  - id: svarer2_1sp_1nt_2hj
+    forloeb: "1♠ - Pas - 1NT - Pas - 2♥ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 6 og hp <= 10 og trumf <= 2"
+    regler:
+      - melding: "Pas"
+        betingelse: "hp >= 6"
+        viser: "Passer åbners 2♥: 1NT er afvisende (6–10 hp), så svarer melder ikke videre (tolket)"
+        viser_en: "Passes åbners 2♥: 1NT is discouraging (6–10 HCP), so responder does not bid on (interpreted)"
+
+  - id: svarer2_1sp_1nt_2ru
+    forloeb: "1♠ - Pas - 1NT - Pas - 2♦ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 6 og hp <= 10 og trumf <= 2"
+    regler:
+      - melding: "Pas"
+        betingelse: "hp >= 6"
+        viser: "Passer åbners 2♦: 1NT er afvisende (6–10 hp), så svarer melder ikke videre (tolket)"
+        viser_en: "Passes åbners 2♦: 1NT is discouraging (6–10 HCP), so responder does not bid on (interpreted)"
+
+  - id: svarer2_1sp_1nt_2kl
+    forloeb: "1♠ - Pas - 1NT - Pas - 2♣ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 6 og hp <= 10 og trumf <= 2"
+    regler:
+      - melding: "Pas"
+        betingelse: "hp >= 6"
+        viser: "Passer åbners 2♣: 1NT er afvisende (6–10 hp), så svarer melder ikke videre (tolket)"
+        viser_en: "Passes åbners 2♣: 1NT is discouraging (6–10 HCP), so responder does not bid on (interpreted)"
+
+  - id: svarer2_1hj_1nt_2hj
+    forloeb: "1♥ - Pas - 1NT - Pas - 2♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 6 og hp <= 10 og trumf <= 2 og spar <= 3"
+    regler:
+      - melding: "Pas"
+        betingelse: "hp >= 6"
+        viser: "Passer åbners 2♥ (6+ hjerter): 1NT er afvisende (6–10 hp), så svarer melder ikke videre (tolket)"
+        viser_en: "Passes åbners 2♥ (6+ hjerter): 1NT is discouraging (6–10 HCP), so responder does not bid on (interpreted)"
+
+  - id: svarer2_1hj_1nt_2ru
+    forloeb: "1♥ - Pas - 1NT - Pas - 2♦ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 6 og hp <= 10 og trumf <= 2 og spar <= 3"
+    regler:
+      - melding: "Pas"
+        betingelse: "hp >= 6"
+        viser: "Passer åbners 2♦: 1NT er afvisende (6–10 hp), så svarer melder ikke videre (tolket)"
+        viser_en: "Passes åbners 2♦: 1NT is discouraging (6–10 HCP), so responder does not bid on (interpreted)"
+
+  - id: svarer2_1hj_1nt_2kl
+    forloeb: "1♥ - Pas - 1NT - Pas - 2♣ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 6 og hp <= 10 og trumf <= 2 og spar <= 3"
+    regler:
+      - melding: "Pas"
+        betingelse: "hp >= 6"
+        viser: "Passer åbners 2♣: 1NT er afvisende (6–10 hp), så svarer melder ikke videre (tolket)"
+        viser_en: "Passes åbners 2♣: 1NT is discouraging (6–10 HCP), so responder does not bid on (interpreted)"
+
+  - id: svarer2_1hj_1nt_2sp
+    forloeb: "1♥ - Pas - 1NT - Pas - 2♠ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 6 og hp <= 10 og trumf <= 2 og spar <= 3"
+    regler:
+      - melding: "Pas"
+        betingelse: "hp >= 6"
+        viser: "Passer åbners reverse 2♠: 1NT er afvisende (6–10 hp), så svarer melder ikke videre (tolket)"
+        viser_en: "Passes åbners reverse 2♠: 1NT is discouraging (6–10 HCP), so responder does not bid on (interpreted)"
+
+  - id: svarer2_1sp_1nt_3sp
+    forloeb: "1♠ - Pas - 1NT - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 6 og hp <= 10 og trumf <= 2"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 9 og trumf <= 1"
+        viser: "9–10 hp og højst 1 trumf: udgang i sans (regnet: 16 + 9 = 25)"
+        viser_en: "9–10 HCP and at most one trump: game in notrump (calculated)"
+      - melding: "4♠"
+        betingelse: "hp >= 9 og trumf == 2"
+        viser: "9–10 hp og 2 trumf: udgang (8-kortsfit; regnet: 16 + 9 = 25)"
+        viser_en: "9–10 HCP and two trumps: game (eight-card fit; calculated)"
+      - melding: "Pas"
+        betingelse: "hp <= 8"
+        viser: "Højst 8 hp: passer åbners invit (regnet)"
+        viser_en: "At most 8 HCP: declines the invitation (calculated)"
+
+  - id: svarer2_1hj_1nt_3hj
+    forloeb: "1♥ - Pas - 1NT - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 6 og hp <= 10 og trumf <= 2 og spar <= 3"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 9 og trumf <= 1"
+        viser: "9–10 hp og højst 1 trumf: udgang i sans (regnet: 16 + 9 = 25)"
+        viser_en: "9–10 HCP and at most one trump: game in notrump (calculated)"
+      - melding: "4♥"
+        betingelse: "hp >= 9 og trumf == 2"
+        viser: "9–10 hp og 2 trumf: udgang (8-kortsfit; regnet: 16 + 9 = 25)"
+        viser_en: "9–10 HCP and two trumps: game (eight-card fit; calculated)"
+      - melding: "Pas"
+        betingelse: "hp <= 8"
+        viser: "Højst 8 hp: passer åbners invit (regnet)"
+        viser_en: "At most 8 HCP: declines the invitation (calculated)"
+
+  - id: svarer2_1sp_2sp_3sp
+    forloeb: "1♠ - Pas - 2♠ - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 6 og hp <= 9 og trumf >= 3"
+    regler:
+      - melding: "4♠"
+        betingelse: "hp >= 9"
+        viser: "9 hp: udgang (regnet: 16 + 9 = 25)"
+        viser_en: "9 HCP: game (calculated: 16 + 9 = 25)"
+      - melding: "Pas"
+        betingelse: "hp <= 8"
+        viser: "6–8 hp: passer åbners invit (regnet)"
+        viser_en: "6–8 HCP: declines the invitation (calculated)"
+
+  - id: svarer2_1hj_2hj_3hj
+    forloeb: "1♥ - Pas - 2♥ - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 6 og hp <= 9 og trumf >= 3"
+    regler:
+      - melding: "4♥"
+        betingelse: "hp >= 9"
+        viser: "9 hp: udgang (regnet: 16 + 9 = 25)"
+        viser_en: "9 HCP: game (calculated: 16 + 9 = 25)"
+      - melding: "Pas"
+        betingelse: "hp <= 8"
+        viser: "6–8 hp: passer åbners invit (regnet)"
+        viser_en: "6–8 HCP: declines the invitation (calculated)"
+
+  - id: aabner_1hj_1sp_inv
+    forloeb: "1♥ - Pas - 1♠ - Pas - 2♠ - Pas - 3♠ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "trumf >= 5 og hp >= 12 og hp <= 15 og (spar >= 4 eller (spar == 3 og trumf == 5))"
+    regler:
+      - melding: "4♠"
+        betingelse: "spar >= 4 og hp >= 14"
+        viser: "4+ spar og 14–15 hp: tager invitten, udgang (regnet)"
+        viser_en: "4+ spades and 14–15 HCP: accepts, game (calculated)"
+      - melding: "Pas"
+        betingelse: "ikke (spar >= 4 og hp >= 14)"
+        viser: "Afslår invitten (regnet: 4M kræver 14+ hp og 4+ spar)"
+        viser_en: "Declines the invitation (calculated)"
+
+  - id: aabner_1hj_1sp_2hj_inv
+    forloeb: "1♥ - Pas - 1♠ - Pas - 2♥ - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "trumf >= 6 og hp >= 12 og hp <= 15"
+    regler:
+      - melding: "4♥"
+        betingelse: "hp >= 14"
+        viser: "6+ hjerter og 14–15 hp: tager invitten, udgang (regnet)"
+        viser_en: "6+ hearts and 14–15 HCP: accepts, game (calculated)"
+      - melding: "Pas"
+        betingelse: "hp <= 13"
+        viser: "Afslår invitten (regnet)"
+        viser_en: "Declines the invitation (calculated)"
+
+  - id: svarer2_1hj_1sp_2ru
+    forloeb: "1♥ - Pas - 1♠ - Pas - 2♦ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 6 og hp <= 15 og spar >= 4 og trumf <= 2"
+    uden_for:
+      - "hp >= 10 og kloer >= 5 og spar <= 5 og ikke (hp >= 10 og kloer >= 5 og ruder >= 3)"
+      - "hp >= 13 og kloer >= 5 og spar <= 5 og ruder <= 2"
+    regler:
+      - melding: "4♠"
+        betingelse: "spar >= 6 og hp >= 13"
+        viser: "6+ spar og 13–15 hp; udgang"
+        viser_en: "6+ spades and 13–15 HCP; game"
+      - melding: "3♠"
+        betingelse: "spar >= 6 og hp >= 10 og hp <= 12"
+        viser: "6+ spar og 10–12 hp; inviterer til udgang"
+        viser_en: "6+ spades and 10–12 HCP; invites game"
+      - melding: "2♠"
+        betingelse: "spar >= 6 og hp <= 9"
+        viser: "6+ spar og 6–9 hp; ikke krav"
+        viser_en: "6+ spades and 6–9 HCP; not forcing"
+      - melding: "3NT"
+        betingelse: "spar <= 5 og hp >= 13 og kloer <= 4"
+        viser: "13–15 hp uden 6-farve og uden 5 klør; udgang (3NT)"
+        viser_en: "13–15 HCP without a six-card suit and without five clubs; game (3NT)"
+      - melding: "3♦"
+        betingelse: "spar <= 5 og hp >= 10 og hp <= 12 og ruder >= 3 og kloer <= 4"
+        viser: "10–12 hp og 3+ ruder: 3 i tidligere meldt farve; inviterer til udgang"
+        viser_en: "10–12 HCP and 3+ diamonds: 3 of a previously bid suit; invites game"
+      - melding: "3♣"
+        betingelse: "spar <= 5 og hp >= 10 og (kloer >= 5 eller (hp <= 12 og ruder <= 2))"
+        viser: "Ny farve på 3-trinnet, rundekrav: 5+ klør, eller fjerde farve med 10–12 hp uden anden god melding"
+        viser_en: "New suit at the three level, forcing: 5+ clubs, or fourth suit with 10–12 HCP and no other good bid"
+      - melding: "2♥"
+        betingelse: "spar <= 5 og hp <= 9 og trumf == 2"
+        viser: "6–9 hp: præference til hjerter med doubleton (tolket)"
+        viser_en: "6–9 HCP: preference to hearts with a doubleton (interpreted)"
+      - melding: "Pas"
+        betingelse: "spar <= 5 og hp <= 9 og trumf <= 1"
+        viser: "6–9 hp: passer åbners ruder"
+        viser_en: "6–9 HCP: passes opener's diamonds"
