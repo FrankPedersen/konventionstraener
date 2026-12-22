@@ -965,30 +965,42 @@ situationer:
     trumf: spar
     forudsaetning: "hp >= 6 og hp <= 10 og trumf <= 2"
     regler:
+      - melding: "2♠"
+        betingelse: "trumf == 2 og hjerter <= 3"
+        viser: "2 spar og højst 3 hjerter: præference på doubleton (oversigten; brugen efter 1NT er tolket)"
+        viser_en: "2 spades and at most 3 hearts: preference on a doubleton (interpreted after 1NT)"
       - melding: "Pas"
-        betingelse: "hp >= 6"
-        viser: "Passer åbners 2♥: 1NT er afvisende (6–10 hp), så svarer melder ikke videre (tolket)"
-        viser_en: "Passes åbners 2♥: 1NT is discouraging (6–10 HCP), so responder does not bid on (interpreted)"
+        betingelse: "trumf <= 1 eller hjerter >= 4"
+        viser: "Passer åbners nye farve: højst 1 spar eller 4+ hjerter (tolket)"
+        viser_en: "Passes opener's new suit: at most one spade or 4+ hearts (interpreted)"
 
   - id: svarer2_1sp_1nt_2ru
     forloeb: "1♠ - Pas - 1NT - Pas - 2♦ - Pas - ?"
     trumf: spar
     forudsaetning: "hp >= 6 og hp <= 10 og trumf <= 2"
     regler:
+      - melding: "2♠"
+        betingelse: "trumf == 2 og ruder <= 3"
+        viser: "2 spar og højst 3 ruder: præference på doubleton (oversigten; brugen efter 1NT er tolket)"
+        viser_en: "2 spades and at most 3 diamonds: preference on a doubleton (interpreted after 1NT)"
       - melding: "Pas"
-        betingelse: "hp >= 6"
-        viser: "Passer åbners 2♦: 1NT er afvisende (6–10 hp), så svarer melder ikke videre (tolket)"
-        viser_en: "Passes åbners 2♦: 1NT is discouraging (6–10 HCP), so responder does not bid on (interpreted)"
+        betingelse: "trumf <= 1 eller ruder >= 4"
+        viser: "Passer åbners nye farve: højst 1 spar eller 4+ ruder (tolket)"
+        viser_en: "Passes opener's new suit: at most one spade or 4+ diamonds (interpreted)"
 
   - id: svarer2_1sp_1nt_2kl
     forloeb: "1♠ - Pas - 1NT - Pas - 2♣ - Pas - ?"
     trumf: spar
     forudsaetning: "hp >= 6 og hp <= 10 og trumf <= 2"
     regler:
+      - melding: "2♠"
+        betingelse: "trumf == 2 og kloer <= 3"
+        viser: "2 spar og højst 3 klør: præference på doubleton (oversigten; brugen efter 1NT er tolket)"
+        viser_en: "2 spades and at most 3 clubs: preference on a doubleton (interpreted after 1NT)"
       - melding: "Pas"
-        betingelse: "hp >= 6"
-        viser: "Passer åbners 2♣: 1NT er afvisende (6–10 hp), så svarer melder ikke videre (tolket)"
-        viser_en: "Passes åbners 2♣: 1NT is discouraging (6–10 HCP), so responder does not bid on (interpreted)"
+        betingelse: "trumf <= 1 eller kloer >= 4"
+        viser: "Passer åbners nye farve: højst 1 spar eller 4+ klør (tolket)"
+        viser_en: "Passes opener's new suit: at most one spade or 4+ clubs (interpreted)"
 
   - id: svarer2_1hj_1nt_2hj
     forloeb: "1♥ - Pas - 1NT - Pas - 2♥ - Pas - ?"
@@ -1005,30 +1017,58 @@ situationer:
     trumf: hjerter
     forudsaetning: "hp >= 6 og hp <= 10 og trumf <= 2 og spar <= 3"
     regler:
+      - melding: "2♥"
+        betingelse: "trumf == 2 og ruder <= 3"
+        viser: "2 hjerter og højst 3 ruder: præference på doubleton (oversigten; brugen efter 1NT er tolket)"
+        viser_en: "2 hearts and at most 3 diamonds: preference on a doubleton (interpreted after 1NT)"
       - melding: "Pas"
-        betingelse: "hp >= 6"
-        viser: "Passer åbners 2♦: 1NT er afvisende (6–10 hp), så svarer melder ikke videre (tolket)"
-        viser_en: "Passes åbners 2♦: 1NT is discouraging (6–10 HCP), so responder does not bid on (interpreted)"
+        betingelse: "trumf <= 1 eller ruder >= 4"
+        viser: "Passer åbners nye farve: højst 1 hjerter eller 4+ ruder (tolket)"
+        viser_en: "Passes opener's new suit: at most one heart or 4+ diamonds (interpreted)"
 
   - id: svarer2_1hj_1nt_2kl
     forloeb: "1♥ - Pas - 1NT - Pas - 2♣ - Pas - ?"
     trumf: hjerter
     forudsaetning: "hp >= 6 og hp <= 10 og trumf <= 2 og spar <= 3"
     regler:
+      - melding: "2♥"
+        betingelse: "trumf == 2 og kloer <= 3"
+        viser: "2 hjerter og højst 3 klør: præference på doubleton (oversigten; brugen efter 1NT er tolket)"
+        viser_en: "2 hearts and at most 3 clubs: preference on a doubleton (interpreted after 1NT)"
       - melding: "Pas"
-        betingelse: "hp >= 6"
-        viser: "Passer åbners 2♣: 1NT er afvisende (6–10 hp), så svarer melder ikke videre (tolket)"
-        viser_en: "Passes åbners 2♣: 1NT is discouraging (6–10 HCP), so responder does not bid on (interpreted)"
+        betingelse: "trumf <= 1 eller kloer >= 4"
+        viser: "Passer åbners nye farve: højst 1 hjerter eller 4+ klør (tolket)"
+        viser_en: "Passes opener's new suit: at most one heart or 4+ clubs (interpreted)"
 
   - id: svarer2_1hj_1nt_2sp
     forloeb: "1♥ - Pas - 1NT - Pas - 2♠ - Pas - ?"
     trumf: hjerter
     forudsaetning: "hp >= 6 og hp <= 10 og trumf <= 2 og spar <= 3"
     regler:
-      - melding: "Pas"
-        betingelse: "hp >= 6"
-        viser: "Passer åbners reverse 2♠: 1NT er afvisende (6–10 hp), så svarer melder ikke videre (tolket)"
-        viser_en: "Passes åbners reverse 2♠: 1NT is discouraging (6–10 HCP), so responder does not bid on (interpreted)"
+      - melding: "4♥"
+        betingelse: "trumf == 2 og hp >= 9"
+        viser: "9–10 hp og 2 hjerter: udgang efter åbners reverse (tolket)"
+        viser_en: "9–10 HCP and 2 hearts: game after opener's reverse (interpreted)"
+      - melding: "3♥"
+        betingelse: "trumf == 2 og hp <= 8"
+        viser: "6–8 hp og 2 hjerter: præference; der kan ikke passes, for reverse er krav (tolket)"
+        viser_en: "6–8 HCP and 2 hearts: preference; no pass, the reverse is forcing (interpreted)"
+      - melding: "3NT"
+        betingelse: "trumf <= 1 og hp >= 9"
+        viser: "9–10 hp uden hjertestøtte: udgang i sans (tolket)"
+        viser_en: "9–10 HCP without heart support: game in notrump (interpreted)"
+      - melding: "3♦"
+        betingelse: "trumf <= 1 og hp <= 8 og ruder >= 6 og ikke (kloer længere end ruder)"
+        viser: "6–8 hp og 6+ ruder: egen farve (tolket)"
+        viser_en: "6–8 HCP and 6+ diamonds: own suit (interpreted)"
+      - melding: "3♣"
+        betingelse: "trumf <= 1 og hp <= 8 og kloer >= 6 og kloer længere end ruder"
+        viser: "6–8 hp og 6+ klør: egen farve (tolket)"
+        viser_en: "6–8 HCP and 6+ clubs: own suit (interpreted)"
+      - melding: "2NT"
+        betingelse: "trumf <= 1 og hp <= 8 og ruder <= 5 og kloer <= 5"
+        viser: "6–8 hp uden hjertestøtte og uden 6-farve: billigste melding, for reverse er krav (tolket)"
+        viser_en: "6–8 HCP without heart support or a six-card suit: cheapest bid, the reverse is forcing (interpreted)"
 
   - id: svarer2_1sp_1nt_3sp
     forloeb: "1♠ - Pas - 1NT - Pas - 3♠ - Pas - ?"
