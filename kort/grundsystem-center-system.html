@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-R5MLLLYoo3fFjICO3aPx/S45mvADv7eayCpox6F4mCc=' 'sha256-EURBd0zK1RgJe28R3Ve0o+pol542qUT5HrKc+vSTEC8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-R5MLLLYoo3fFjICO3aPx/S45mvADv7eayCpox6F4mCc=' 'sha256-m0eIG2icMb59i/F6YVxxh5snnmufTBnE2QZADwe43ic='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grundsystem: Center-system (åbning og svar på 1♥/1♠) – konventionskort | Kontraktbridge</title>
@@ -83,7 +83,7 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;color:var(--ink)}
 
 /* top bar */
 .top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
-.top h1,.top .h1{font-size:clamp(1.4rem,3.5vw,1.8rem);font-weight:800;letter-spacing:-.02em}
+.top h1,.top .h1{font-size:var(--sg-h1-size);line-height:var(--sg-h1-line);font-weight:800;letter-spacing:-.02em}
 .top p{margin:2px 0 0;color:var(--body);font-size:.92rem}
 .bar{display:flex;gap:10px}
 .bar input,.bar select{font:500 .95rem var(--sans);height:44px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:0 16px;min-width:0}
