@@ -29,7 +29,10 @@ import subprocess
 import sys
 
 ROD = pathlib.Path(__file__).resolve().parent.parent
-METODER = ROD.parent / 'Fordelingstræneren' / 'src' / 'modspil' / 'content' / 'metoder.json'
+# Mappen hedder Fordelingstræneren på Franks pc og fordelingstraeneren i et frisk klon fra GitHub.
+FT = next((p for p in [ROD.parent / 'Fordelingstræneren', ROD.parent / 'fordelingstraeneren'] if (p / 'src').is_dir()),
+          None)
+METODER = (FT or ROD.parent / 'fordelingstraeneren') / 'src' / 'modspil' / 'content' / 'metoder.json'
 KOPI = ROD / 'data' / 'modspilsaftaler.json'
 QUIZ = ROD / 'data' / 'modspilsaftaler-quiz.json'
 KORT = ROD / 'data' / 'kort'
@@ -246,6 +249,9 @@ def punkt9():
 
 
 def main():
+    if FT is None:
+        sys.exit('Fordelingstræneren skal ligge ved siden af dette repo (git clone fordelingstraeneren); '
+                 'punkt 1–5 sammenligner med den.')
     alle = 0
     for nr, f in [('1', punkt1), ('2', punkt2), ('3', punkt3), ('4', punkt4), ('5', punkt5), ('6–7', punkt6og7),
                   ('8', punkt8), ('9', punkt9)]:

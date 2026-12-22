@@ -25,9 +25,9 @@ Kør fra repoets rod:  python3 tools/tjek_mine_konventioner.py
    Skabelonen stayman.json med egen-transfer.json viser, at 5+ i major ikke længere er uden for.
 7. Hulklasserne og ydelsen: den største hulklasse i Stayman-svaret og dens andel er som i Python, og 50.000 hænder i
    Multi-svaret tager under 2 s i Node.
-9. Det eksisterende er uændret: tjek_konventionskort.py, tjek_fagord.py, tjek_bydeform.py, tjek_sprog.py og
-   tjek_sidefod.mjs (med mine-konventioner.html i SIDER) er grønne, og pools/, dealer/, data/kort/ og traener.html er
-   som i tagget v-foer-mine-konventioner.
+9. Det eksisterende virker: tjek_konventionskort.py, tjek_fagord.py, tjek_bydeform.py, tjek_sprog.py og
+   tjek_sidefod.mjs (med mine-konventioner.html i SIDER) er grønne. (Ved bygningen blev pools/, dealer/, data/kort/ og
+   traener.html også sammenlignet med tagget v-foer-mine-konventioner; det gjaldt kun den gren og er fjernet.)
 
 Punkt 1–3 tjekker også skabelonerne med testens egen læsning af regelsproget (Python), så en fejl i skabelonerne kan
 skelnes fra en fejl i JS. Punkt 4–7 regner uafhængigt i Python: punkt 4 og 7 ud fra klassifikatorernes grænser, punkt
@@ -81,9 +81,7 @@ from dealer import multi_2ru as d_multi  # noqa: E402
 from dealer import stayman as d_stayman  # noqa: E402
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from uden_bjaelke import uden_bjaelke  # noqa: E402
 
-TAG = 'v-foer-mine-konventioner'
 SKABELONER = ROD / 'data' / 'mine-skabeloner'
 FIXTURES = ROD / 'tools' / 'fixtures' / 'mine'
 MINE = ROD / 'assets' / 'mine'
@@ -98,7 +96,6 @@ KODER = ['skabelon', 'id', 'melding', 'ikke-hoejere', 'samme-melding', 'ukendt-l
 UGYLDIGE = [(f'ugyldig-{k}', k) for k in KODER] + [('ugyldig-naeste-forloeb', 'naeste')]
 MAKKERBYT = {'Dig': 'Makker', 'Makker': 'Dig'}
 SVAR_1NT = [['Makker', '1NT'], ['Modstander', 'Pas'], ['Dig', '?']]
-FREDET = ['pools', 'dealer', 'data/kort', 'traener.html']
 
 SUITS = ['S', 'H', 'D', 'C']
 SYM = {'S': '♠', 'H': '♥', 'D': '♦', 'C': '♣'}
@@ -855,18 +852,6 @@ def punkt9(fejl):
     r = subprocess.run(['node', 'tools/tjek_sidefod.mjs'], cwd=ROD, capture_output=True, text=True, encoding='utf-8')
     if r.returncode:
         fejl.append('tools/tjek_sidefod.mjs fejlede:\n' + (r.stdout + r.stderr).strip()[-800:])
-    r = subprocess.run(['git', 'diff', '--name-only', TAG, '--', *FREDET], cwd=ROD, capture_output=True, text=True)
-    u = subprocess.run(['git', 'ls-files', '--others', '--exclude-standard', '--', *FREDET], cwd=ROD, capture_output=True, text=True)
-    if r.returncode:
-        fejl.append(f'git diff mod {TAG} fejlede: {r.stderr.strip()}')
-    aendret = r.stdout.split() + u.stdout.split()
-    # traener.html har siden fået den fælles topbjælke og den lokale række; resten af siden er stadig fredet.
-    if 'traener.html' in aendret:
-        foer = subprocess.run(['git', 'show', f'{TAG}:traener.html'], cwd=ROD, capture_output=True, text=True, encoding='utf-8').stdout
-        if uden_bjaelke((ROD / 'traener.html').read_text(encoding='utf-8')) == uden_bjaelke(foer):
-            aendret.remove('traener.html')
-    if aendret:
-        fejl.append(f'ændret siden {TAG}: {", ".join(aendret)}')
     return fejl
 
 
@@ -878,7 +863,7 @@ PUNKTER = [
     (5, 'Overlap og døde regler', punkt5),
     (6, 'Systemet', punkt6),
     (7, 'Hulklasserne og ydelsen', punkt7),
-    (9, 'Det eksisterende er uændret', punkt9),
+    (9, 'Det eksisterende virker', punkt9),
 ]
 
 

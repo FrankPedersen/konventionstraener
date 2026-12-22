@@ -109,7 +109,13 @@ tjek(forventet.index(gammel_2s) < forventet.index('id="afsnit-b3"') < forventet.
      < forventet.rindex(gammel_2s), 'Multi-svaret 2♠ står i B2 og B4')
 forventet = forventet.replace(gammel_2s, 'Pas eller ret den anden vej, med hjertertolerance: pas med spar, ret til\n'
                               '3<span style="color:#c62828">♥</span> med hjerter.</td>')
-tjek(uden_bjaelke(DOK) == uden_bjaelke(forventet),'dokumentet er ændret ud over de aftalte rettelser')
+# Sidehovedets CSP, referrer og delingsmærker kom senere (SPEC-sikkerhed-csp.md og Open Graph) og er ikke dokumentet.
+def uden_hoved(s):
+    return re.sub(r'<meta (?:http-equiv="Content-Security-Policy"|name="referrer"|property="og:|name="twitter:)[^\n]*\n', '',
+                  uden_bjaelke(s))
+
+
+tjek(uden_hoved(DOK) == uden_hoved(forventet), 'dokumentet er ændret ud over de aftalte rettelser')
 tjek(afsnit(DOK, 'afsnit-20', 'bilag-a') == afsnit(FOER, 'afsnit-20', 'bilag-a'), 'Lavinthal (afsnit 20) er ændret')
 
 # 6. Mine makkeraftaler: rækken Markering
@@ -126,9 +132,10 @@ if række:
         tjek(celler[0][2] == 'Lavt kort = kald; antal efter konge-udspil og ved ny farve', f'Makker 1: {celler[0][2]}')
         tjek(celler[1][2] == 'Lavt kort = kald; antal, når attitude er kendt, eller spilfører angriber farven', f'Makker 2: {celler[1][2]}')
 uden_række = lambda s: re.sub(r'<tr><td data-en="Signals">Markering</td>.*?</tr>', '', s, flags=re.S)
-# Linket til Mine konventioner kom senere (SPEC-mine-konventioner.md, Franks valg 12) og tæller ikke som en ændring her.
-uden_mine = lambda s: re.sub(r'\s*<p class="small" id="mineLink"[^>]*>.*?</p>', '', s, flags=re.S)
-tjek(uden_række(uden_mine(uden_bjaelke(AFTALER))) == uden_række(uden_bjaelke(AFTALER_FOER)),'Mine makkeraftaler er ændret uden for rækken Markering')
+# Linkene til Mine konventioner og Systembygger og den nye titel ("— Om mig") kom senere og tæller ikke her.
+uden_senere = lambda s: re.sub(r'<title>[^<]*</title>|\s*<p class="small" id="(?:mineLink|systembygger)"[^>]*>.*?</p>', '',
+                               uden_hoved(s), flags=re.S)
+tjek(uden_række(uden_senere(AFTALER)) == uden_række(uden_senere(AFTALER_FOER)), 'Mine makkeraftaler er ændret uden for rækken Markering')
 
 if fejl:
     print(f'{len(fejl)} fejl:')
