@@ -193,7 +193,7 @@ post = [k for k in liste if k['id'] == 'grundsystem-polsk-klor']
 skal(len(post) == 1, 'data/konventioner.json skal have én post med id "grundsystem-polsk-klor"')
 if post:
     skal(post[0].get('status') == 'klar' and 'en' in post[0], 'Posten skal være klar og have et en-felt')
-    skal(post[0].get('roller') == ['Åbner'], 'Posten skal have rollen Åbner')
+    skal(post[0].get('roller') == ['Åbner', 'Svarer'], 'Posten skal have rollerne Åbner og Svarer')
     skal(post[0].get('system') == 'generel', 'Posten skal være generel')
 
 if '--hurtig' not in sys.argv:
