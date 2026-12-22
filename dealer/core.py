@@ -8,6 +8,8 @@ intervaller. sp bruger kortfarveskalaen 5/3/1 (renonce/singleton/dobbeltton).
 Hver konvention har sit eget modul (fx multiforsvar.py) med regler for facit,
 situationer og en export_pool(); build_pools.py kører dem alle.
 """
+import itertools
+import math
 import os
 import random
 
@@ -24,25 +26,15 @@ def sp_of(lengths, hp):
     return hp + short
 
 def deal_suit_lengths(fixed):
-    """fixed: dict suit -> (min,max). Returns a concrete length per suit
-    summing to 13, respecting each suit's bounds."""
-    remaining = 13
-    lengths = {}
-    suits = list(fixed.keys())
-    random.shuffle(suits)
-    for i, s in enumerate(suits):
-        lo, hi = fixed[s]
-        # leave enough room for the remaining suits' minimums
-        rest_min = sum(fixed[x][0] for x in suits[i+1:])
-        hi_eff = min(hi, remaining - rest_min)
-        lo_eff = max(lo, 0)
-        if lo_eff > hi_eff:
-            return None
-        lengths[s] = random.randint(lo_eff, hi_eff)
-        remaining -= lengths[s]
-    if remaining != 0:
+    """fixed: dict suit -> (min,max). Returns a concrete length per suit summing to 13, respecting each suit's
+    bounds, drawn with the frequency the shape has at the table (None if no shape fits)."""
+    suits = list(fixed)
+    ranges = [range(max(lo, 0), min(hi, 13) + 1) for lo, hi in (fixed[s] for s in suits)]
+    shapes = [f for f in itertools.product(*ranges) if sum(f) == 13]
+    if not shapes:
         return None
-    return lengths
+    weights = [math.prod(math.comb(13, n) for n in f) for f in shapes]
+    return dict(zip(suits, random.choices(shapes, weights=weights)[0]))
 
 def fill_hand(lengths, hp_range, sp_range, max_tries=400):
     """Given fixed suit lengths, deal random cards per suit until the

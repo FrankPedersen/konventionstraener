@@ -84,12 +84,12 @@ def _form_passer(sid, form):
 
 
 def sampler_for(sid):
-    """En fordeling, der kan stå i situationen (jævnt trukket, højst 7 i en farve), og kort i rollens hp-interval."""
+    """En fordeling, der kan stå i situationen (som ved bordet, højst 7 i en farve), og kort i rollens hp-interval."""
     hp_min, hp_max = (15, 17) if sid.startswith('aab') else (0, 15)
 
     def sampler():
         while True:
-            form = random.choice(R.FORMER)
+            form = R.traek_form()
             if _form_passer(sid, list(form)):
                 break
         for _ in range(12):

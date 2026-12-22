@@ -69,7 +69,7 @@ def sampler_for(sid):
 
     def sampler():
         while True:
-            form = random.choice(former)
+            form = R.traek_form(former)
             for i in range(40):
                 hand = _draw(form, random.random() < 0.5)
                 if _gyldig(sid, hand):

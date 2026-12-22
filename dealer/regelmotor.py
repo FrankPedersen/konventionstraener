@@ -25,6 +25,7 @@ Modulet har ingen eksterne afhængigheder (som resten af dealer/), så formatet 
 kun forstår den delmængde af YAML, filerne bruger.
 """
 import html
+import math
 import random
 import re
 
@@ -469,11 +470,20 @@ def _former():
     return ud
 
 
-FORMER = _former()  # alle 560 fordelinger; trækkes lige så ofte, så sjældne fordelinger også kommer med
+FORMER = _former()  # alle 560 fordelinger
+
+# Antallet af hænder med netop de længder: så ofte ses fordelingen ved bordet
+VAEGT = {f: math.prod(math.comb(13, n) for n in f) for f in FORMER}
+
+
+def traek_form(former=FORMER):
+    """En fordeling blandt `former`, trukket med dens hyppighed ved bordet. Puljerne bruger den, så renoncer og lange farver
+    ikke bliver for almindelige; det, konventionen kræver, ligger i `former` eller i kalderens filter."""
+    return random.choices(former, weights=[VAEGT[f] for f in former])[0]
 
 
 def traek_haand():
-    """(hand, hp, sp) med en jævnt trukket fordeling og tilfældige kort."""
+    """(hand, hp, sp) med en jævnt trukket fordeling og tilfældige kort. Med vilje jævnt: huljægeren skal også nå de sjældne fordelinger."""
     form = random.choice(FORMER)
     hand = {s: sorted(random.sample(range(2, 15), n), reverse=True) for s, n in zip(SUITS, form)}
     hp = hp_of([r for s in SUITS for r in hand[s]])

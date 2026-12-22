@@ -55,7 +55,7 @@ def sampler_for(sid):
 
     def sampler():
         while True:
-            form = random.choice(R.FORMER)
+            form = R.traek_form()
             if max(form) <= 7 and form[i] <= 5:
                 break
         for _ in range(60):

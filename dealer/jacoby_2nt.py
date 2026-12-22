@@ -53,7 +53,7 @@ def classify_for(sid):
 
 
 def sampler_for(sid):
-    """Svarer: 13–19 hp og 4+ i åbningsfarven (jævnt trukket fordeling, højst 8 i en farve).
+    """Svarer: 13–19 hp og 4+ i åbningsfarven (fordelinger som ved bordet, højst 8 i en farve).
     Åbner: 12–19 hp og 5+ i åbningsfarven."""
     major = BOGSTAV[DAFARVE[aabning(sid)]]
     svarer = K.rolle(sid) == 'Svarer'
@@ -62,7 +62,7 @@ def sampler_for(sid):
 
     def sampler():
         while True:
-            form = random.choice(R.FORMER)
+            form = R.traek_form()
             if max(form) > 8 or form[SUITS.index(major)] < kraev:
                 continue
             # Svarer: de fleste hænder uden kortfarve (kortfarve kræver 15+ hp), så 13–14 hp også kommer med
