@@ -35,9 +35,14 @@ test('alle moduler peger på kort og rubrikker, der findes', () => {
 test('skabelonerne er gyldige og uden rigtige navne', () => {
   const filer = readdirSync(new URL('../systembygger/data/skabeloner/', import.meta.url));
   assert.ok(filer.includes('makker2.json') && filer.includes('tomt.json'));
+  for (const n of ['2-over-1', 'center-system', 'dansk-bridge-standard', 'nordisk-standard', 'praecisionskloer', 'polsk-klor']) assert.ok(filer.includes(n + '.json'), n);
+  const valg = laes('data/valg.json');
   for (const f of filer) {
     const s = laes('data/skabeloner/' + f);
-    assert.deepEqual(validerSystem(s, rubrikker, moduler), []);
+    assert.deepEqual(validerSystem(s, rubrikker, moduler, valg), [], f);
+    for (const x of Object.values(s.valg || {})) assert.ok((x.eget || '').length <= 35, `${f}: ${x.eget}`);
+    const max = new Map(rubrikker.map((r) => [r.id, r.max]));
+    for (const [k, v] of Object.entries(s.svar)) assert.ok(v && v.length <= max.get(k), `${f}: ${k}`);
     assert.doesNotMatch(JSON.stringify(s), /Karina/);
   }
 });

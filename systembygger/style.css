@@ -1,6 +1,8 @@
 /* Systembygger (SPEC-systembygger.md). Farver og afstande fra sitets variabler (assets/site.css). */
 .sb{ padding-bottom:var(--sg-space-3xl); }
 .sb [hidden]{ display:none !important; }
+.sb-rod{ color:var(--suit-red,#c62828); }
+.sb-faner button[aria-selected=true] .sb-rod{ color:inherit; }
 .sb h1{ font-size:var(--sg-h1-size); line-height:var(--sg-h1-line); margin:var(--sg-space-2xl) 0 var(--sg-space-sm); }
 .sb h2{ font-size:1.25rem; line-height:1.4; margin:var(--sg-space-xl) 0 var(--sg-space-sm); }
 .sb h3{ font-size:1rem; line-height:1.5rem; margin:var(--sg-space-lg) 0 var(--sg-space-xs); }
@@ -59,11 +61,12 @@
 /* Valgfelter */
 .sb-felt{ border:0; background:var(--sg-canvas); border-radius:var(--sg-radius-md); padding:var(--sg-space-md) var(--sg-space-lg); margin:var(--sg-space-sm) 0; min-width:0; }
 .sb-felt legend{ font-weight:600; padding:0 var(--sg-space-xs); max-width:100%; }
-.sb-valg{ display:flex; gap:var(--sg-space-sm); align-items:flex-start; margin:var(--sg-space-xxs) 0; min-height:32px; }
-.sb-valg input{ margin-top:.3rem; width:1.1rem; height:1.1rem; flex:none; }
+.sb label.sb-valg{ display:flex; flex-wrap:nowrap; gap:var(--sg-space-sm); align-items:flex-start; min-height:44px; padding:var(--sg-space-xs) 0; box-sizing:border-box; }
+.sb-valg input{ margin:.2rem 0 0; width:1.1rem; height:1.1rem; flex:none; }
+.sb-valg > span{ min-width:0; overflow-wrap:anywhere; }
 .sb-valg small, .sb-felt small{ margin-left:.4rem; color:var(--sg-body); }
-.sb-eget{ display:flex; flex-wrap:wrap; gap:var(--sg-space-xs); margin-top:var(--sg-space-sm); }
-.sb-eget input{ flex:1 1 12rem; min-width:0; }
+.sb label.sb-eget{ display:flex; gap:var(--sg-space-xs) var(--sg-space-sm); margin:var(--sg-space-sm) 0; }
+.sb .sb-eget input{ flex:1 1 12rem; max-width:28rem; min-width:0; }
 .sb-advar{ color:#8a5a00; }
 .sb-intet{ color:var(--sg-body); }
 .sb-chip{ display:inline-block; padding:1px 8px; margin:1px 4px 1px 0; border-radius:var(--sg-radius-md); }
