@@ -53,11 +53,11 @@ process.stdout.write(JSON.stringify(ud));
 class Sidefoden(unittest.TestCase):
     def test_kolonnen_opslag_efter_traenere_i_footer_js(self):
         js = (ROD / 'assets/footer.js').read_text(encoding='utf-8')
-        self.assertIn("kolonne('opslag', 'Opslag og analyse', 'Reference and analysis',", js)
+        self.assertIn("kolonne('opslag', 'Analyse og opslag', 'Analysis and reference',", js)
         self.assertIn("link('/ordbog/', 'Bridgeordbog', 'Bridge dictionary')", js)
-        # Post Mortem og Analyse først under Opslag og analyse (SPEC-menu-efter-emne.md)
-        self.assertRegex(js, r"kolonne\('opslag', 'Opslag og analyse', 'Reference and analysis',\s*link\('/postmortem/', 'Post Mortem', 'Post Mortem'\)\s*"
-                             r"\+ link\('/fordelingstraeneren/#analyse', 'Analyse', 'Analysis'\)")
+        # Post Mortem og Analyse først under Analyse og opslag (SPEC-menu-efter-emne.md)
+        self.assertRegex(js, r"kolonne\('opslag', 'Analyse og opslag', 'Analysis and reference',\s*link\('/postmortem/', 'Post Mortem', 'Post Mortem'\)\s*"
+                             r"\+ link\('/fordelingstraeneren/#analyse', 'Kombinationsanalyse', 'Suit analysis'\)")
         # Scoring i bridge efter Bridgeordbog (SPEC-scoring.md, leverancetrin 4)
         self.assertRegex(js, r"link\('/ordbog/', 'Bridgeordbog', 'Bridge dictionary'\)\s*"
                              r"\+ link\('/scoring/', 'Scoring i bridge', 'Scoring in bridge'\)\)")
@@ -66,8 +66,8 @@ class Sidefoden(unittest.TestCase):
     def test_sidefoden_paa_dansk_og_engelsk(self):
         ud = json.loads(subprocess.run(['node', '-e', FODHARNESK], cwd=ROD, capture_output=True, check=True, text=True,
                                        encoding='utf-8').stdout)
-        for lang, titel, link, scoring in (('da', 'Opslag og analyse', 'Bridgeordbog', 'Scoring i bridge'),
-                                           ('en', 'Reference and analysis', 'Bridge dictionary', 'Scoring in bridge')):
+        for lang, titel, link, scoring in (('da', 'Analyse og opslag', 'Bridgeordbog', 'Scoring i bridge'),
+                                           ('en', 'Analysis and reference', 'Bridge dictionary', 'Scoring in bridge')):
             html = ud[lang]
             self.assertIn(f'id="sf-opslag">{titel}</h2>', html, lang)
             self.assertIn(f'<li><a href="/ordbog/">{link}</a></li><li><a href="/scoring/">{scoring}</a></li></ul>', html, lang)
