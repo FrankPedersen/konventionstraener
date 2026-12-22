@@ -100,6 +100,10 @@ F(2, '2-over-1', 'aab-1h-svar', 3, [
 F(2, '2NT som svar på 1♥/1♠', 'aab-1h-svar', 3, [
   ['Jacoby 2NT: udgangskrav, 4+ trumf', '2NT: Jacoby, 4+ trumf, krav', '2NT viser 4+ trumf og udgangskrav; åbner beskriver sin hånd med ét bud (Jacoby 2NT, se kortet).', { t: 's', k: 'jacoby-2nt' }],
   ['Naturlig invit: 11–12 hp, jævn', '2NT: naturlig invit, 11–12 hp', '2NT er naturligt og inviterende med 11–12 hp og jævn fordeling.', { t: 'u' }],
+  ['Naturlig invit: 10–12 hp uden 5-farve', '2NT: naturlig invit, 10–12 hp', '2NT er inviterende til udgang med 10–12 hp uden 5-farve (Dansk Bridge Standard).', { t: 'u' }],
+  ['Bekkasin 2NT: 13+ sp, 4+ trumf', '2NT: Bekkasin, 13+ sp, 4+ trumf', '2NT viser 13+ støttepoint og 4+ trumf; åbner viser minimum, tillæg og eventuel korthed, og svarer er kaptajn (Bekkasin, se kortet).', { t: 's', k: 'bekkasin' }],
+  ['Stenberg 2NT: udgangskrav, 4+ trumf', '2NT: Stenberg, 4+ trumf, krav', '2NT viser åbningsstyrke og 4+ trumf og er udgangskrav (Stenberg, den svenske variant af Jacoby 2NT).', { t: 's' }],
+  ['Invit eller bedre: 10+ hp, 4+ trumf', '2NT: invit+, 10+ hp, 4+ trumf', '2NT viser mindst 10 point og 4+ trumf, inviterende eller stærkere; meldingen er krav til 3 i majoren.', { t: 's' }],
 ]);
 F(2, 'Spring til 3♣/3♦ over 1♥/1♠', 'aab-1s-svar', 3, [
   ['Bergen: 3♣ konstruktiv, 3♦ invit', 'Bergen: 3♣ konstruktiv, 3♦ invit', 'Med 4+ trumf viser 3♣ en konstruktiv støtte og 3♦ en inviterende støtte (Bergen).', { t: 's' }],

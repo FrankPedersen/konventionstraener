@@ -3,6 +3,8 @@ import { status, niveau, konflikter, validerSystem, tilMarkdown, tomtSystem, ale
 
 const NOEGLE = 'systembygger:v1';
 const NIVEAUNAVN = { 1: 'Basis', 2: 'Let videregående', 3: 'Videregående', 4: 'Avanceret', 5: 'Ekspert' };
+// Skabelonerne på Start: fil i data/skabeloner/ og knappens navn.
+const SKABELONER = [['2-over-1', '2 over 1'], ['center-system', 'Center-system'], ['dansk-bridge-standard', 'Dansk Bridge Standard'], ['nordisk-standard', 'Nordisk Standard'], ['praecisionskloer', 'Præcisionsklør'], ['polsk-klor', 'Polsk klør'], ['makker2', 'Eksempel med mange konventioner'], ['tomt', 'Tomt system']];
 const hent = (s) => fetch(s).then((r) => { if (!r.ok) throw new Error(s); return r.json(); });
 const rod = document.getElementById('systembygger');
 
@@ -14,9 +16,18 @@ function el(tag, a = {}, ...b) {
     else if (v === true) e.setAttribute(k, '');
     else if (v !== false && v != null) e.setAttribute(k, v);
   }
-  for (const c of b.flat(Infinity)) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
+  for (const c of b.flat(Infinity)) if (c != null && c !== false) e.append(...(c.nodeType ? [c] : tag === 'option' || tag === 'textarea' ? [String(c)] : roede(c)));
   return e;
 }
+
+// ♥ og ♦ er altid røde (docs/DESIGN.md).
+const roede = (t) => String(t).split(/([♥♦]+)/).filter(Boolean).map((d) => {
+  if (!/^[♥♦]/.test(d)) return document.createTextNode(d);
+  const s = document.createElement('span');
+  s.className = 'sb-rod';
+  s.textContent = d;
+  return s;
+});
 
 let rubrikker, moduler, valgData, skabeloner, sys, fane = 'start', gIndex = 0, vis = 5, besked = null, farver = false;
 const kortCache = {};
@@ -45,7 +56,9 @@ function saetModul(id, til) {
 }
 
 function laesSkabelon(navn) {
+  const navne = sys.navne;
   sys = JSON.parse(JSON.stringify(skabeloner[navn]));
+  if (navn !== 'tomt' && navn !== 'makker2' && navne) sys.navne = navne;
   for (const id of sys.moduler) for (const [rid, t] of Object.entries(moduler.find((x) => x.id === id).tekst || {})) {
     const nu = (sys.svar[rid] || '').split('\n').filter(Boolean);
     if (!nu.includes(t)) sys.svar[rid] = [...nu, t].join('\n');
@@ -77,10 +90,12 @@ function start() {
     el('div', { class: 'sb-besked advar' }, 'Rigtige navne bør ikke stå her, hvis siden deles eller udskrives offentligt. Navnene nedenfor står kun i jeres egen fil.'),
     el('div', { class: 'sb-raekke' }, navnefelt('spiller1', 'Spiller 1 '), navnefelt('spiller2', 'Spiller 2 ')),
     el('h3', {}, 'Begynd med en skabelon'),
-    el('div', { class: 'sb-raekke' },
-      el('button', { type: 'button', class: 'sb-knap', onclick: () => { laesSkabelon('makker2'); besked = 'Eksemplet Two over One er indlæst.'; tegn(); } }, 'Eksempel: Two over One'),
-      el('button', { type: 'button', class: 'sb-knap', onclick: () => { if (Object.keys(sys.svar).length && !confirm('Alt, der er udfyldt nu, slettes.')) return; laesSkabelon('tomt'); besked = 'Tomt system.'; tegn(); } }, 'Tomt system')),
-    el('p', { class: 'sb-lille sb-forklaring' }, 'Skabelonen vælger modulerne; svarene i rubrikkerne udfylder I selv.'),
+    el('div', { class: 'sb-raekke' }, SKABELONER.map(([id, t]) => el('button', { type: 'button', class: 'sb-knap', onclick: () => {
+      const udfyldt = Object.keys(sys.svar).length || Object.keys(sys.valg || {}).length || sys.moduler.length;
+      if (udfyldt && !confirm('Alt, der er udfyldt nu, erstattes.')) return;
+      laesSkabelon(id); besked = id === 'tomt' ? 'Tomt system.' : `Skabelonen ${t} er indlæst.`; tegn();
+    } }, t))),
+    el('p', { class: 'sb-lille sb-forklaring' }, 'Et grundsystem udfylder valg og rubrikker efter sitets systemkort. Det, kortet ikke beskriver, står tomt. Alt kan rettes bagefter.'),
     el('h3', {}, 'Niveau'), el('div', { class: 'sb-raekke' }, visFilter()));
 }
 
@@ -271,7 +286,7 @@ function hentFil(navn, tekst, type) {
   const a = el('a', { href: URL.createObjectURL(new Blob([tekst], { type: type + ';charset=utf-8' })), download: navn });
   document.body.append(a); a.click(); a.remove();
 }
-const STIL = 'body{font-family:Arial,sans-serif;font-size:10pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:3px 5px;text-align:left;vertical-align:top}.sb-chip{display:inline-block;padding:1px 6px;margin:1px 4px 1px 0}.sb-chip small{display:block;font-size:7pt}.sb-dokafsnit{padding:3px 6px}';
+const STIL = 'body{font-family:Arial,sans-serif;font-size:10pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:3px 5px;text-align:left;vertical-align:top}.sb-chip{display:inline-block;padding:1px 6px;margin:1px 4px 1px 0}.sb-chip small{display:block;font-size:7pt}.sb-rod{color:#c62828}.sb-dokafsnit{padding:3px 6px}';
 const jsonSikker = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
 async function dokumentFil(type) {
@@ -340,7 +355,7 @@ function tegn() {
     side].filter(Boolean));
 }
 
-Promise.all([hent('data/rubrikker.json'), hent('data/moduler.json'), hent('data/valg.json'), hent('data/skabeloner/makker2.json'), hent('data/skabeloner/tomt.json')]).then(([r, m, v, a, t]) => {
-  rubrikker = r; moduler = m; valgData = v; skabeloner = { makker2: a, tomt: t };
+Promise.all([hent('data/rubrikker.json'), hent('data/moduler.json'), hent('data/valg.json'), ...SKABELONER.map(([id]) => hent(`data/skabeloner/${id}.json`))]).then(([r, m, v, ...sk]) => {
+  rubrikker = r; moduler = m; valgData = v; skabeloner = Object.fromEntries(SKABELONER.map(([id], i) => [id, sk[i]]));
   laes(); tegn();
 }).catch(() => { rod.replaceChildren(el('div', { class: 'sb-besked fejl' }, 'Siden kunne ikke hente sine data. Det kan prøves igen senere.')); });
