@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/fonts/tekst.css">
 <link rel="stylesheet" href="../assets/fonts/symboler.css">
-<link rel="stylesheet" href="../assets/subtle-gradient.css">
+<link rel="stylesheet" href="../assets/tokens.css">
 <style>
 /* Notat: 2<span class="k">♣</span> med kontrolsvar — farver følger Word-versionen */
 :root {
@@ -162,7 +162,7 @@ table.bid td { font-weight: 700; }
 
 </style>
 <style>
-/* Konventionstrænerens menu og Subtle Gradient-laget (assets/subtle-gradient.css).
+/* Konventionstrænerens menu og Subtle Gradient-laget (assets/tokens.css).
    Notatets farvenøgle (åbner, svarer, konkurrence, eksempler) bevares – den betyder noget i teksten. */
 :root{ --ink:var(--sg-ink); --muted:var(--sg-body); --paper:var(--sg-canvas); --rule:var(--sg-canvas-soft); --red:var(--suit-red);
        --title:var(--sg-ink); --kicker:var(--sg-hairline); --font:var(--sg-sans); }
@@ -185,7 +185,7 @@ main{ max-width:56rem; margin:var(--sg-space-lg) auto var(--sg-space-3xl); backg
 @media (max-width:600px){ main{ padding:var(--sg-space-2xl) var(--sg-space-lg); } }
 .title{ border-bottom:0; padding-bottom:var(--sg-space-lg); }
 .kicker{ color:var(--sg-body); letter-spacing:0; text-transform:none; font-size:.875rem; font-weight:600; }
-h1{ font-family:var(--sg-display); font-weight:800; font-size:clamp(2.2rem,5vw,3rem); line-height:1; letter-spacing:-.025em; }
+h1{ font-family:var(--sg-display); font-weight:800; font-size:var(--sg-h1-size); line-height:var(--sg-h1-line); letter-spacing:-.025em; }
 h2{ font-family:var(--sg-display); font-weight:800; font-size:1.6rem; line-height:1.05; letter-spacing:-.015em; }
 .sub, .note{ font-style:normal; }
 .tag{ letter-spacing:.08em; }
