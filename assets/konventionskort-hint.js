@@ -419,6 +419,9 @@ a.chip.lnk{font-family:var(--sans)}
 button.chip[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 button.chip[aria-pressed="true"] .rd,button.chip[aria-pressed="true"] .bk{color:inherit}
 button.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Trykflader mindst 44 px (husregel). */
+a.chip,button.chip,.traen,.kompakt .mere{display:inline-flex;align-items:center;min-height:44px}
+.tabs button{min-height:44px}
 .legend li{color:var(--ink);font-size:.82rem;padding:3px 10px;border-radius:var(--r-sm);border-left:4px solid}
 .prose{display:grid;gap:10px;max-width:64ch}
 .prose p{margin:0;color:var(--body)}
@@ -428,7 +431,7 @@ button.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
    (SPEC-crowhurst-390.md). En chip, der kan stå på én linje, er uændret. */
 @media (max-width:398px){ .chip{white-space:normal} }
 @media (max-width:389px){ .fod{overflow-wrap:anywhere} }
-@media (max-width:519px){ .bar{flex-direction:column} .tophoejre{left:14px;right:14px} .tabs{justify-content:space-between} .kort.med-tabs > .head{padding-top:44px} }
+@media (max-width:519px){ .bar input,.bar select{flex:none} .bar{flex-direction:column} .tophoejre{left:14px;right:14px} .tabs{justify-content:space-between} .kort.med-tabs > .head{padding-top:44px} }
 @media (max-width:359px){ .tabs button{padding:5px 6px;font-size:.72rem} .head h1,.head h2{font-size:1.4rem} }
 `;
   // Kortet står til venstre under titlen i stedet for centreret som på Viden, og uden noten under kortet
