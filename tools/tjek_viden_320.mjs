@@ -49,6 +49,7 @@ const NYERE = {
   'data/kort/ms-afkast.json': 'a1b7cb4c69affefdfb4080344c4de72ad1dd45de',
   'data/kort/ms-forsinket.json': 'a1b7cb4c69affefdfb4080344c4de72ad1dd45de',
 };
+const ANTAL_KORT = JSON.parse(readFileSync(join(ROD, 'data/kort/index.json'))).length;
 const INGEN_PIXEL = process.argv.includes('ingen');
 const LIVE = process.argv.includes('--live');
 const SITE = 'https://www.kontraktbridge.dk/konventionstraener/';
@@ -368,7 +369,7 @@ try {
       const s = await fane(bredde);
       await s.gå(`${nu.url}${KORT}?lang=${lang}`);
       const ider = await s.kortKlar();
-      tjek(ider.length === 69, `Konventionskortet ved ${bredde} px på ${lang}: alle kort er med`, String(ider.length));
+      tjek(ider.length === ANTAL_KORT, `Konventionskortet ved ${bredde} px på ${lang}: alle kort er med`, String(ider.length));
       for (const id of ider) {
         for (const visning of ['fuld', 'kompakt', 'skabelon']) {
           if (visning === 'skabelon' && id !== ider[0]) continue;
