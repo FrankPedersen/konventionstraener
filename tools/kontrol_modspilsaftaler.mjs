@@ -2,11 +2,17 @@
 // ../Fordelingstræneren/src/modspil/model (SPEC-modspilsaftaler.md, accepttest 5). Læser en JSON-liste på stdin:
 // [{kategori, metode, art: "sans"|"farve", holding: [valører]}] og skriver en liste med modellens kort (valør) eller
 // null ("table feeling", ikke entydigt). Fordelingstræneren læses kun.
+import { existsSync } from 'node:fs';
 import { register } from 'node:module';
 import { fileURLToPath } from 'node:url';
 register('./ts-hooks.mjs', import.meta.url);
 
-const MODEL = new URL('../../Fordelingstræneren/src/modspil/model/', import.meta.url);
+// Mappen hedder Fordelingstræneren på Franks pc og fordelingstraeneren i et frisk klon fra GitHub.
+const FT = ['Fordelingstræneren', 'fordelingstraeneren']
+  .map((n) => new URL(`../../${n}/`, import.meta.url))
+  .find((u) => existsSync(new URL('src/', u)));
+if (!FT) throw new Error('Fordelingstræneren skal ligge ved siden af dette repo (git clone fordelingstraeneren)');
+const MODEL = new URL('src/modspil/model/', FT);
 const u = await import(new URL('udspil.ts', MODEL).href);
 const m = await import(new URL('metoder.ts', MODEL).href);
 
