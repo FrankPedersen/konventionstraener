@@ -64,7 +64,7 @@ def former_for(sid):
 
 
 def sampler_for(sid):
-    """Åbner: 12–21 hp i en fordeling, der passer til situationen. Svarer: 5–15 hp. Højst 40 forsøg pr. fordeling."""
+    """Åbner: 12–21 hp i en fordeling, der passer til situationen. Svarer: alle styrker, reglerne kan bruge. Højst 40 forsøg pr. fordeling."""
     former = former_for(sid)
 
     def sampler():

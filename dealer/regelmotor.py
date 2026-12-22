@@ -141,6 +141,10 @@ class Haand:
         self.kontroller = sum((2 if r == 14 else 1) for s in SUITS for r in hand[s] if r >= 13)
         self.jaevn = sorted(self.L.values()) in BALANCED
 
+    def htp(self, trumf):
+        """hp plus trumfpoint: 1 pr. doubleton, 2 pr. singleton og 3 pr. renonce i de andre farver (Nordisk Standard tæller dem, når der er støtte)."""
+        return self.hp + sum(3 - n for f, n in self.L.items() if f != trumf and n < 3)
+
     def toppe(self, s, n=3):
         return sum(1 for r in self.hand[s] if r > 14 - n)
 
@@ -280,6 +284,10 @@ class _Parser:
             return lambda h: h.jaevn
         if tok in ('hp', 'sp', 'esser', 'kontroller'):
             return self.sammenlign(lambda h, a=tok: getattr(h, a))
+        if tok == 'htp':
+            if 'trumf' not in self.bind:
+                self.fejl('htp kræver, at situationen har en trumf')
+            return self.sammenlign(lambda h, t=self.bind['trumf']: h.htp(t))
         if tok in ('toppe', 'stop', 'spild'):
             self.tag('(')
             s = self.farve(self.tag())
