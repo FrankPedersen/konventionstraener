@@ -1,0 +1,39 @@
+# Spec: Nordisk Standard, fase 3–4 (åbners og svarers 2. melding) — udkast 19. dec 2026
+
+Kilde: DBf's "Systemoversigt Nordisk Standard" (folder, Franks to fotos). Intet er bygget. Regel: tal, som kilden ikke angiver, skrives ikke ind; regnede grænser markeres "regnet".
+Støttestyrke i oversigten er **htp** (hp + trumfpoint: 1 pr. doubleton, 2 pr. singleton, 3 pr. renonce, når I tilsammen har 8+ trumf). Regelmotoren har kun hp; se spørgsmål 1.
+
+## 1. Hvad oversigten siger
+**Åbners 2. melding efter `1x - 1y`**
+- 6-farve: genmeld 2/3/4 i egen farve med 12–15 / 16–18 / 19–21.
+- Jævn: 12–14 sans billigst muligt; 18–19 sans med enkeltspring.
+- To-farvet: ny farve under 2x (5-4) med 12–18; ny farve over 2x (reverse, 5-4) 17–21; spring i ny farve (5-4) 19–21.
+- Støtte til svarers farve: 2/3/4y med 12–15 / 16–18 / 19–21 (til 2-trinnet gerne med 3 kort).
+
+**Åbners 2. melding efter `1x - 2y` (to over en, rundekrav)**
+- Støtte til 3 med 12–15 htp; 4 i major med 16–18 htp; spring i ny farve (5-4) 19–21. Resten (ny farve, genmelding, sans) er ikke beskrevet ud over 6-farve- og jævn-reglerne ovenfor.
+
+**Svarers 2. melding efter `1x - 1y, 1/2z`**
+- 1NT eller 2 i tidligere meldt farve: 6–9. 2NT eller 3 i tidligere meldt farve: 10–12. 3NT eller 4 i tidligere meldt major: 13–15.
+- Genmelding af egen farve lover 6-farve; præference på 2-trinnet kan ske på doubleton.
+- Fjerde farve: 10+ hp uden anden god naturlig melding; krav til udgang. Åbners svar: støt svarers farve med 3, egen farve med ekstra længde, sans med hold i fjerde farve, ellers anden beskrivende melding.
+
+**Efter 1NT-åbning (15–17):** overførsel 2♦/2♥: Pas under 8 hp, ny farve naturlig udgangskrav, farven på 3-trinnet 6-farve invit, 2NT invit med jævn, åbner passer eller melder 4 i major. Hører til 1NT-træneren, ikke her.
+
+## 2. Hvad oversigten IKKE siger
+- Åbners genmelding efter `1M - 2M` (enkelt hævning). Intet om pas/forsøg.
+- Om `1M - 1NT` er forcerende. Oversigten kalder den afvisende og giver åbner "sans billigst muligt", så åbner kan synes at passe; 2/1-filen og BIN Standard (bin.no) har 2/1 som udgangskrav, SPF rundekrav.
+- Åbners grænse for ny farve efter `1x - 2y`, og åbners genmelding efter 3M.
+- 16+ hp hos svarer.
+
+## 3. Konflikter med det, vi allerede har valgt (spørgsmål til Frank)
+1. **htp mod hp.** Oversigten tæller støtte i htp, filen i hp. Vil du have htp i reglerne (kræver en ny betingelse i regelmotoren: trumfpoint), eller bliver hp med noten "regnet"?
+2. **2NT/3NT uden 5-farve.** Oversigten siger kun "uden major firfarve". Jeg har tilføjet "ikke 5-farve i en lavere farve" (ellers ville to over en melde dem). Det er min tolkning; ok?
+3. **1M–1NT forcerende?** 2/1-systemet siger ja, oversigten ser ud til nej. For Nordisk foreslår jeg: ikke krav, åbner passer med 12–14 jævn (oversigtens ordlyd).
+4. **Spring i ny farve:** 19–21 (5-4) i Nordisk mod 18+ i 2/1. Foreslår, at hvert system følger sin kilde.
+5. **2♥ efter `1♠ - 1NT`:** 12–18 i Nordisk (ny farve under 2x) mod 12–17 i 2/1 (17 var uafgjort). Foreslår 12–18 i Nordisk, da det er kilden.
+6. **Støtte efter `1♥ - 1♠`:** Nordisk tillader 2♠ med 3 kort; 2/1 kræver 4+. Foreslår 3+ i Nordisk.
+7. **1M–2M:** oversigten er tavs. Genbrug 2/1's regnede Pas ≤15, 3M 16–18, 4M 19+ (markeret regnet)?
+
+## 4. Forslag til bygning (når du har svaret)
+Ny regelfil pr. situation som for 2/1: `aabner_1hj`, `aabner_1sp`, `aabner_1hj_1sp`, `aabner_1hj_2hj`, `aabner_1sp_2sp`, `aabner_1hj_1nt`, `aabner_1sp_1nt` med grænserne i punkt 1; svarers 2. melding som fase 4 bagefter. Verificering: huljæger 0 huller/0 overlap/0 døde regler, analysemotoren på de 8.000 giv (Nordisk er i dag 316 fuldførte).

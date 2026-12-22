@@ -149,10 +149,10 @@ def bonus(sid):
     if sid.startswith('svarer'):
         return _spoergsmaal(
             ("Hvad viser svarers 1NT over makkers 1♥ eller 1♠ i Nordisk Standard?", "What does responder's 1NT over partner's 1♥ or 1♠ show in Nordic Standard?"),
-            ("6–9 hp uden støtte og uden en farve på 1-trinnet; afvisende", "6–9 HCP without support and without a suit at the one level; discouraging"),
+            ("6–10 hp uden støtte og uden en farve på 1-trinnet; afvisende", "6–10 HCP without support and without a suit at the one level; discouraging"),
             [("6–12 hp og forcerende i en runde", "6–12 HCP and forcing for one round"), ("10–12 hp og inviterer til udgang", "10–12 HCP and invites game")],
-            ("I Nordisk Standard er 1NT et afvisende svar med 6–9 hp. Svarer melder en ny farve på 2-trinnet med 11+ hp (rundekrav), og 10–12 hp med støtte dobbelthæver.",
-             "In Nordic Standard 1NT is a discouraging response with 6–9 HCP. Responder bids a new suit at the two level with 11+ HCP (forcing for one round), and 10–12 HCP with support double raises."))
+            ("I Nordisk Standard er 1NT et afvisende svar med 6–10 hp (DBf's Systemoversigt). Svarer melder en ny farve på 2-trinnet med 11+ hp (rundekrav), og 10–12 hp med støtte dobbelthæver.",
+             "In Nordic Standard 1NT is a discouraging response with 6–10 HCP (the DBf system overview). Responder bids a new suit at the two level with 11+ HCP (forcing for one round), and 10–12 HCP with support double raises."))
     return None
 
 

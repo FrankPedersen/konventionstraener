@@ -4,8 +4,8 @@ Accepttest for Grundsystem-træneren 2 over 1 (docs/specs/SPEC-grundsystem-nordi
     python3 tools/tjek_grundsystem_nordisk_standard.py            # regelfil, klassiske eksempler, puljen, 10.000 genererede hænder pr. situation og 200.000 tilfældige hænder pr. situation
     python3 tools/tjek_grundsystem_nordisk_standard.py --hurtig   # springer de 200.000 tilfældige hænder over
 
-Tjekker: regelfilens opbygning (2 situationer: svarer over 1♥ og 1♠), meldeforløbene, styrkegrænserne (2M 6–9, 1NT 6–9, ny farve på 2-trinnet 11+,
-3M 10–12 med 4+ trumf), klassiske eksempler, 10.000 genererede hænder pr. situation og 200.000 tilfældige hænder pr. situation (0 huller, 0 overlap, 0 døde regler),
+Tjekker: regelfilens opbygning (2 situationer: svarer over 1♥ og 1♠), meldeforløbene, styrkegrænserne (2M 6–9, 1NT 6–10, ny farve på 2-trinnet 11+,
+3M 10–12 med 4+ trumf, 4M 13–15, 2NT 11–12, 3NT 13–15), klassiske eksempler, 10.000 genererede hænder pr. situation og 200.000 tilfældige hænder pr. situation (0 huller, 0 overlap, 0 døde regler),
 at modstanderne altid passer, at puljen er bygget af regelfilen, og at konventionen står i data/konventioner.json og har et kort.
 """
 import json
@@ -40,8 +40,8 @@ SIDS = ['svarer_1hj', 'svarer_1sp']
 skal(K.titel.startswith('Grundsystem'), f'Titlen blev {K.titel!r}')
 skal(set(K.raekkefoelge) == set(SIDS) and len(K.raekkefoelge) == 2, f'Situationerne er {K.raekkefoelge}')
 skal(not K.manglende_mål(), f'Løse naeste-henvisninger: {K.manglende_mål()}')
-FORV = {'svarer_1hj': ['Pas', '2♥', '3♥', '1♠', '2♦', '2♣', '1NT'],
-        'svarer_1sp': ['Pas', '2♠', '3♠', '2♥', '2♦', '2♣', '1NT']}
+FORV = {'svarer_1hj': ['Pas', '2♥', '3♥', '4♥', '1♠', '2♦', '2♣', '1NT', '2NT', '3NT'],
+        'svarer_1sp': ['Pas', '2♠', '3♠', '4♠', '2♥', '2♦', '2♣', '1NT', '2NT', '3NT']}
 for sid in SIDS:
     sym = '♥' if sid.endswith('hj') else '♠'
     typ = sid.split('_')[0]
@@ -64,6 +64,13 @@ EKS = [
     ('svarer_1sp', H('K52', 'J2', 'QJ3', 'T9743'), '2♠'),           # 7 hp, 3 spar
     ('svarer_1sp', H('KJ52', 'J2', 'KQ3', 'T974'), '3♠'),           # 10 hp, 4 spar
     ('svarer_1sp', H('K4', 'A2', 'KJ3', 'T97432'), '2♣'),           # 11 hp, 6 klør
+    ('svarer_1hj', H('K4', 'T2', 'QJ53', 'Q9843'), '1NT'),          # 10 hp: 1NT er 6–10
+    ('svarer_1sp', H('Q4', 'A2', 'K753', 'J9843'), '1NT'),          # 10 hp
+    ('svarer_1hj', H('KJ4', 'T2', 'AQ53', 'J964'), '2NT'),          # 11–12 hp, 4-farver i minorerne, ingen major
+    ('svarer_1hj', H('AJ4', 'T2', 'AKQ3', 'J964'), '3NT'),          # 15 hp
+    ('svarer_1hj', H('AQ4', 'KJ52', 'KQ3', 'T63'), '4♥'),           # 15 hp, 4 hjerter
+    ('svarer_1sp', H('T4', 'KQ2', 'AQ53', 'J964'), '2NT'),          # 12 hp, 2 spar
+    ('svarer_1sp', H('T4', 'KQ2', 'AQJ3', 'K964'), '3NT'),          # 15 hp
 ]
 for sid, h, forventet in EKS:
     mål = R.Haand(h)
@@ -74,10 +81,10 @@ for sid, h, forventet in EKS:
         skal(False, f'Prøvehånden {forventet} i {sid} skal kunne stå i situationen (hp {mål.hp})')
         continue
     skal(K.svar(sid, mål)[0] == forventet, f'{sid}: forventede {forventet}, fik {K.svar(sid, mål)[0]} (hp {mål.hp})')
-# Uden for afgrænsningen: 13+ hp med 4 trumf, 10+ hp med 3 trumf, 10 hp uden støtte, 10+ hp uden støtte og uden 5-farve, 16+ hp
-UDEN = [('svarer_1hj', H('AQ4', 'KJ52', 'QJ3', 'T63')), ('svarer_1hj', H('A84', 'KJ2', 'QJ3', 'J964')),
-        ('svarer_1hj', H('KJ4', 'T2', 'AQ3', 'T9643')), ('svarer_1hj', H('A84', 'T2', 'AQ53', 'KJ96')),
-        ('svarer_1sp', H('K4', 'AQJ52', 'AQJ53', '3')), ('svarer_1sp', H('KJ4', 'KQ2', 'Q53', 'J964'))]
+# Uden for afgrænsningen: 10+ hp med 3 trumf, 16+ hp, 4 hjerter og 11+ hp uden 5-farve over 1♠, 5-5 i de lavere farver
+UDEN = [('svarer_1hj', H('A84', 'KJ2', 'QJ3', 'J964')), ('svarer_1hj', H('AQ4', 'KJ52', 'AKJ', 'T63')),
+        ('svarer_1sp', H('K4', 'AQJ52', 'AQJ53', '3')), ('svarer_1sp', H('KJ4', 'KQ2', 'Q53', 'J964')),
+        ('svarer_1sp', H('K4', 'KQ52', 'QJ3', 'J964')), ('svarer_1hj', H('K4', '2', 'AQJ53', 'KJ963'))]
 for sid, h in UDEN:
     mål = R.Haand(h)
     skal(sum(len(v) for v in h.values()) == 13, f'Uden-hånden i {sid} har ikke 13 kort')
@@ -135,8 +142,12 @@ for sid in K.raekkefoelge:
             skal(6 <= hp <= 9 and n >= 3, f'{sid}: {melding} med {hp} hp og {n} trumf')
         elif melding == '3' + sym:
             skal(10 <= hp <= 12 and n >= 4 and n <= 5 and all(1 <= len(v) <= 4 for s, v in hand.items() if s != trumf), f'{sid}: {melding} med {hp} hp og {n} trumf (en ren invit har 4–5 trumf, ingen renonce og ingen 5-farve ved siden af)')
+        elif melding == '4' + sym:
+            skal(13 <= hp <= 15 and n >= 4, f'{sid}: {melding} med {hp} hp og {n} trumf')
         elif melding == '1NT':
-            skal(6 <= hp <= 9 and n <= 2, f'{sid}: 1NT med {hp} hp og {n} trumf')
+            skal(6 <= hp <= 10 and n <= 2, f'{sid}: 1NT med {hp} hp og {n} trumf')
+        elif melding in ('2NT', '3NT'):
+            skal((11 <= hp <= 12 if melding == '2NT' else 13 <= hp <= 15) and n <= 2 and len(hand['S' if sym == '♥' else 'H']) <= 3 and len(hand['D']) <= 4 and len(hand['C']) <= 4, f'{sid}: {melding} med {hp} hp')
         elif melding == '1♠':
             skal(hp >= 6 and len(hand['S']) >= 4, f'{sid}: 1♠ med {hp} hp')
         else:
