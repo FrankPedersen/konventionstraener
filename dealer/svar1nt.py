@@ -65,12 +65,12 @@ def byg(regelfil, roller, bonus, ingen_major=()):
         return classify
 
     def sampler_for(sid):
-        """Åbner: jævn hånd på 15–17 hp (1NT-åbneren). Svarer: en tredjedel ægte tilfældige hænder, resten med jævnt trukket
-        fordeling (højst 8 i en farve), 0–20 hp."""
+        """Åbner: jævn hånd på 15–17 hp (1NT-åbneren). Svarer: en tredjedel ægte tilfældige hænder, resten med fordelinger
+        som ved bordet (højst 8 i en farve), 0–20 hp."""
         if K.rolle(sid) == 'Åbner':
             def sampler():
                 while True:
-                    form = random.choice(JAEVNE)
+                    form = R.traek_form(JAEVNE)
                     if sid not in ingen_major or (form[0] <= 3 and form[1] <= 3):
                         break
                 for _ in range(40):
@@ -85,7 +85,7 @@ def byg(regelfil, roller, bonus, ingen_major=()):
             if random.random() < 1 / 3:
                 return R.traek_rigtig_haand()
             while True:
-                form = random.choice(R.FORMER)
+                form = R.traek_form()
                 if max(form) <= 8:
                     break
             for _ in range(8):

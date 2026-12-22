@@ -78,13 +78,13 @@ def classify_for(sid):
 
 
 def sampler():
-    """En tredjedel ægte tilfældige hænder; resten med jævnt trukket fordeling (højst 7 i en farve, to gange ud af tre
-    uden renonce), og med flere hænder på 8–17 hp, så de sjældne fordelinger også kommer med."""
+    """En tredjedel ægte tilfældige hænder; resten med fordelinger som ved bordet (højst 7 i en farve, to gange ud af tre
+    uden renonce), og med flere hænder på 8–17 hp."""
     r = random.random()
     if r < 1 / 3:
         return R.traek_rigtig_haand()
     while True:
-        form = random.choice(R.FORMER)
+        form = R.traek_form()
         if max(form) <= 7 and (min(form) >= 1 or r > 2 / 3):
             break
     for _ in range(4):

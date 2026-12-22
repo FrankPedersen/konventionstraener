@@ -45,7 +45,7 @@ def classify_for(sid):
 
 
 def sampler_for(sid):
-    """Svarerens hånd: en tredjedel ægte tilfældige hænder, resten med jævnt trukket fordeling (højst 8 i en farve og mindst så
+    """Svarerens hånd: en tredjedel ægte tilfældige hænder, resten med fordelinger som ved bordet (højst 8 i en farve og mindst så
     mange i trumf, som forudsætningen kræver): 10–12 hp efter støtte (1♥ – 3♥, 1♠ – 3♠), 6–15 hp efter et spring (Franks svar)."""
     trumf = BOGSTAV[K.situationer[sid]['trumf']]
     kraev = 4
@@ -55,7 +55,7 @@ def sampler_for(sid):
         if random.random() < 1 / 3:
             return R.traek_rigtig_haand()
         while True:
-            form = random.choice(R.FORMER)
+            form = R.traek_form()
             if max(form) <= 8 and form[SUITS.index(trumf)] >= kraev:
                 break
         for _ in range(8):

@@ -59,7 +59,7 @@ def classify_for(sid):
 
 
 def sampler_for(sid):
-    """Åbner-hænder: en tredjedel ægte tilfældige hænder, resten med jævnt trukket fordeling (mindst 5 i åbningsfarven,
+    """Åbner-hænder: en tredjedel ægte tilfældige hænder, resten med fordelinger som ved bordet (mindst 5 i åbningsfarven,
     højst 8 i en farve) og 11–22 hp. Svarer-hænder: 6–11 hp."""
     hp_min, hp_max = (6, 11) if _rolle(sid) == 'Svarer' else (11, 22)
     major = 'H' if '_1hj_' in sid else 'S'
@@ -69,7 +69,7 @@ def sampler_for(sid):
         if random.random() < 1 / 3:
             return R.traek_rigtig_haand()
         while True:
-            form = random.choice(R.FORMER)
+            form = R.traek_form()
             if max(form) <= 8 and form[SUITS.index(major)] >= kraev:
                 break
         for _ in range(8):

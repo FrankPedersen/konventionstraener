@@ -56,7 +56,7 @@ for _sid in K.raekkefoelge:
 
 
 def sampler_for(sid):
-    """Indmelder: en fordeling med mindst 5-5 i den anden major og en minor; svarer: jævnt trukket (højst 7 i en farve, højst 4 i
+    """Indmelder: en fordeling med mindst 5-5 i den anden major og en minor; svarer: trukket som ved bordet (højst 7 i en farve, højst 4 i
     modstandernes farve). Kort i situationens hp-interval."""
     indm = K.rolle(sid) == 'Indmelder'
     hp_min, hp_max = HP_INDM if indm else HP_SVAR
@@ -64,7 +64,7 @@ def sampler_for(sid):
 
     def sampler():
         while True:
-            form = random.choice(FORMER_INDM[sid] if indm else R.FORMER)
+            form = R.traek_form(FORMER_INDM[sid] if indm else R.FORMER)
             if indm or (max(form) <= 7 and form[SUITS.index(aab)] <= 4):
                 break
         for _ in range(60):

@@ -53,7 +53,7 @@ def classify_for(sid):
 def traek(vindue):
     """En hånd i hp-vinduet: en tilfældig fordeling, derefter op til 300 trækninger."""
     hp_min, hp_max = vindue
-    form = random.choice(R.FORMER)
+    form = R.traek_form()
     for _ in range(300):
         hand = {s: sorted(random.sample(range(2, 15), n), reverse=True) for s, n in zip(SUITS, form)}
         hp = R.hp_of([x for s in SUITS for x in hand[s]])

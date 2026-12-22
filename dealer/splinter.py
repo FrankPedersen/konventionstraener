@@ -58,7 +58,7 @@ def classify_for(sid):
 
 
 def sampler_for(sid):
-    """Svarer: 11–14 hp, 4+ i åbningsfarven og højst 1 kort i en sidefarve (jævnt trukket fordeling, højst 8 i en farve).
+    """Svarer: 11–14 hp, 4+ i åbningsfarven og højst 1 kort i en sidefarve (fordelinger som ved bordet, højst 8 i en farve).
     Åbner: 11–19 hp og 5+ i åbningsfarven."""
     major = BOGSTAV[DAFARVE[aabning(sid)]]
     svarer = K.rolle(sid) == 'Svarer'
@@ -67,7 +67,7 @@ def sampler_for(sid):
 
     def sampler():
         while True:
-            form = random.choice(R.FORMER)
+            form = R.traek_form()
             if max(form) > 8 or form[SUITS.index(major)] < kraev:
                 continue
             if svarer and min(n for s, n in zip(SUITS, form) if s != major) > 1:

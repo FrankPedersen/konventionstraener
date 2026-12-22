@@ -71,7 +71,7 @@ def sampler_for(sid):
 
     def sampler():
         for _ in range(500):
-            form = random.choice(former)
+            form = R.traek_form(former)
             hand = {s: sorted(random.sample(range(2, 15), n), reverse=True) for s, n in zip(SUITS, form)}
             hp = R.hp_of([x for s in SUITS for x in hand[s]])
             if hp_min <= hp <= hp_max:

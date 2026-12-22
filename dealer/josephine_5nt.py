@@ -61,7 +61,7 @@ def sampler_for(sid):
 
     def sampler():
         while True:
-            form = random.choice(R.FORMER)
+            form = R.traek_form()
             if max(form) > 8 or form[SUITS.index(major)] < kraev:
                 continue
             esser = set(SUITS) if random.random() < 0.5 else set(random.sample(SUITS, 3))

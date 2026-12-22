@@ -57,18 +57,13 @@ FORM = {
 
 
 def sampler_for(sid):
-    """Halvdelen af fordelingerne som ved bordet, resten jævnt trukket uden renonce, så de skæve også kommer med (højst 7 i en
-    farve), og kort i situationens hp-interval."""
+    """Fordelinger som ved bordet (højst 7 i en farve), og kort i situationens hp-interval."""
     hp_min, hp_max = _hp(sid)
     passer = FORM.get(sid)
 
     def sampler():
         while True:
-            if random.random() < 0.5:
-                bord = R.traek_rigtig_haand()[0]
-                form = tuple(len(bord[s]) for s in SUITS)
-            else:
-                form = random.choice(R.FORMER)
+            form = R.traek_form()
             if max(form) <= 7 and (not passer or passer(*form)):
                 break
         for _ in range(12):
@@ -94,7 +89,7 @@ def regel_sampler(sid, melding):
             if i < 1000:
                 sidst = base()
             else:
-                form = random.choice(R.FORMER)
+                form = R.traek_form()
                 if max(form) > 7 or (passer and not passer(*form)):
                     continue
                 hand = {s: sorted(random.sample(range(2, 15), n), reverse=True) for s, n in zip(SUITS, form)}

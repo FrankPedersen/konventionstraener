@@ -61,7 +61,7 @@ def traek(sid):
     aabner = K.rolle(sid) == 'Åbner'
     hp_min, hp_max = VINDUE_AABNER if aabner else VINDUE_SVARER
     while True:
-        form = random.choice(R.FORMER)
+        form = R.traek_form()
         if (sorted(form) in R.BALANCED) if aabner else max(form) <= 8:
             break
     for _ in range(300):

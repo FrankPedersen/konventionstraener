@@ -69,7 +69,7 @@ def classify_for(sid):
 
 
 def sampler_for(sid):
-    """Åbner: jævn hånd med 20–21 hp (efter 3♦ med en 4-korts major); svarer: jævnt trukket fordeling med højst 5 i en major og 0–10 hp."""
+    """Åbner: jævn hånd med 20–21 hp (efter 3♦ med en 4-korts major); svarer: fordelinger som ved bordet med højst 5 i en major og 0–10 hp."""
     aabner = K.rolle(sid) == 'Åbner'
     en_nt = sid.endswith('_1nt')
     if en_nt:
@@ -80,7 +80,7 @@ def sampler_for(sid):
         former = (JAEVNE if sid == 'aabner_efter_3kl' else FIRE_MAJOR) if aabner else SVARER_FORMER
 
     def sampler():
-        form = random.choice(former)
+        form = R.traek_form(former)
         for _ in range(4000):
             hand = {s: sorted(random.sample(range(2, 15), n), reverse=True) for s, n in zip(SUITS, form)}
             hp = R.hp_of([x for s in SUITS for x in hand[s]])
