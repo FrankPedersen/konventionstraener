@@ -4,7 +4,7 @@ dealer/regler/grundsystem-nordisk-standard.yaml på samme måde som Feature Ask,
 filen og finder de rigtige svar. Ret reglerne i regelfilen og kør `python3 build_pools.py grundsystem-nordisk-standard`.
 
 Meldeforløbet er uforstyrret (modstanderne passer). Rollen er hånden: Svarer (over 1♥/1♠) eller Åbner (anden melding).
-Syv situationer. Hænder uden en passende regel (huller) kommer ikke i puljen.
+Elleve situationer (fase 4: svarers 2. melding efter 1♥ – 1♠). Hænder uden en passende regel (huller) kommer ikke i puljen.
 """
 import os
 import random
@@ -146,6 +146,13 @@ def _spoergsmaal(q, rigtig, forkerte, hvorfor):
 
 def bonus(sid):
     """Hvad viser 1NT i Nordisk Standard?"""
+    if sid.startswith('svarer2'):
+        return _spoergsmaal(
+            ("Hvad viser svarers 2NT eller 2 i en tidligere meldt farve efter 1♥ – 1♠ og åbners genmelding i Nordisk Standard?", "What do responder's 2NT or 2 in a previously bid suit show after 1♥ – 1♠ and opener's rebid in Nordic Standard?"),
+            ("Henholdsvis 10–12 hp (2NT) og 6–9 hp (2 i tidligere meldt farve)", "10–12 HCP (2NT) and 6–9 HCP (2 in a previously bid suit) respectively"),
+            [("Begge 13–15 hp og udgangskrav", "Both 13–15 HCP and game forcing"), ("2NT 6–9 hp og 2 i tidligere meldt farve 10–12 hp", "2NT 6–9 HCP and 2 in a previously bid suit 10–12 HCP")],
+            ("DBf's oversigt: 1NT eller 2 i tidligere meldt farve viser 6–9, 2NT eller 3 i tidligere meldt farve 10–12, og 3NT eller 4 i tidligere meldt major 13–15. Genmelding af egen farve lover 6-farve.",
+             "DBf overview: 1NT or 2 in a previously bid suit shows 6–9, 2NT or 3 in a previously bid suit 10–12, and 3NT or 4 in a previously bid major 13–15. A rebid of one's own suit promises six cards."))
     if sid.startswith('svarer'):
         return _spoergsmaal(
             ("Hvad viser svarers 1NT over makkers 1♥ eller 1♠ i Nordisk Standard?", "What does responder's 1NT over partner's 1♥ or 1♠ show in Nordic Standard?"),
