@@ -36,17 +36,21 @@ def H(s, h, d, c):
 
 
 # --- Regelfilen ---------------------------------------------------------------------------------------------------
-SIDS = ['svarer_1hj', 'svarer_1sp']
+SIDS = ['svarer_1hj', 'svarer_1sp', 'aabner_1hj', 'aabner_1sp', 'aabner_1hj_1sp', 'aabner_1hj_2hj', 'aabner_1sp_2sp']
 skal(K.titel.startswith('Grundsystem'), f'Titlen blev {K.titel!r}')
-skal(set(K.raekkefoelge) == set(SIDS) and len(K.raekkefoelge) == 2, f'Situationerne er {K.raekkefoelge}')
+skal(set(K.raekkefoelge) == set(SIDS) and len(K.raekkefoelge) == 7, f'Situationerne er {K.raekkefoelge}')
 skal(not K.manglende_mål(), f'Løse naeste-henvisninger: {K.manglende_mål()}')
 FORV = {'svarer_1hj': ['Pas', '2♥', '3♥', '4♥', '1♠', '2♦', '2♣', '1NT', '2NT', '3NT'],
-        'svarer_1sp': ['Pas', '2♠', '3♠', '4♠', '2♥', '2♦', '2♣', '1NT', '2NT', '3NT']}
+        'svarer_1sp': ['Pas', '2♠', '3♠', '4♠', '2♥', '2♦', '2♣', '1NT', '2NT', '3NT'],
+        'aabner_1hj': ['2NT', '4♥', '3♥', '2♥', '3♠', '2♠', '3♦', '3♣', 'Pas', '2♦', '2♣'],
+        'aabner_1sp': ['2NT', '4♠', '3♠', '2♠', '3♥', '2♥', '3♦', '3♣', 'Pas', '2♦', '2♣'],
+        'aabner_1hj_1sp': ['4♠', '3♠', '2♠', '2NT', '4♥', '3♥', '2♥', '3♦', '3♣', '1NT', '2♦', '2♣'],
+        'aabner_1hj_2hj': ['4♥', '3♥', 'Pas'], 'aabner_1sp_2sp': ['4♠', '3♠', 'Pas']}
+FORLOEB = {'svarer_1hj': '1♥ - Pas - ?', 'svarer_1sp': '1♠ - Pas - ?', 'aabner_1hj': '1♥ - Pas - 1NT - Pas - ?', 'aabner_1sp': '1♠ - Pas - 1NT - Pas - ?',
+           'aabner_1hj_1sp': '1♥ - Pas - 1♠ - Pas - ?', 'aabner_1hj_2hj': '1♥ - Pas - 2♥ - Pas - ?', 'aabner_1sp_2sp': '1♠ - Pas - 2♠ - Pas - ?'}
 for sid in SIDS:
-    sym = '♥' if sid.endswith('hj') else '♠'
-    typ = sid.split('_')[0]
-    skal(K.situationer[sid]['forloeb'] == f'1{sym} - Pas - ?', f'{sid}: meldeforløbet er {K.situationer[sid]["forloeb"]!r}')
-    skal(K.rolle(sid) == 'Svarer', f'{sid}: forkert rolle')
+    skal(K.situationer[sid]['forloeb'] == FORLOEB[sid], f'{sid}: meldeforløbet er {K.situationer[sid]["forloeb"]!r}')
+    skal(K.rolle(sid) == ('Åbner' if sid.startswith('aabner') else 'Svarer'), f'{sid}: forkert rolle')
     kald = [r['melding'] for r in K.situationer[sid]['regler']]
     skal(kald == FORV[sid], f'{sid}: meldingerne er {kald}, ikke {FORV[sid]}')
     skal(all(r.get('viser') and r.get('viser_en') for r in K.situationer[sid]['regler']), f'{sid}: viser/viser_en mangler')
@@ -71,6 +75,34 @@ EKS = [
     ('svarer_1hj', H('AQ4', 'KJ52', 'KQ3', 'T63'), '4♥'),           # 15 hp, 4 hjerter
     ('svarer_1sp', H('T4', 'KQ2', 'AQ53', 'J964'), '2NT'),          # 12 hp, 2 spar
     ('svarer_1sp', H('T4', 'KQ2', 'AQJ3', 'K964'), '3NT'),          # 15 hp
+    ('aabner_1hj', H('AQ4', 'AKJ53', 'KQ3', '65'), '2NT'),          # jævn 19 hp
+    ('aabner_1hj', H('K84', 'AJ953', 'Q3', 'K65'), 'Pas'),          # jævn 13 hp: 1NT er afvisende, så åbner passer
+    ('aabner_1hj', H('84', 'AKQJ53', 'A3', 'K65'), '3♥'),           # 17 hp, 6 hjerter
+    ('aabner_1hj', H('AK84', 'AJ953', 'Q3', 'K6'), '2♠'),           # reverse, 17 hp
+    ('aabner_1hj', H('AKJ4', 'AKJ53', '3', 'K65'), '3♠'),           # 19 hp, 5-4: spring i ny farve
+    ('aabner_1hj', H('84', 'AJ953', 'KJ72', 'K6'), '2♦'),           # 12 hp, 4 ruder
+    ('aabner_1hj', H('KJ84', 'AJ953', 'Q3', 'K6'), '2♣'),           # 5-4-2-2, 14 hp: en to-korts klør
+    ('aabner_1hj', H('A4', 'AKJ53', 'AKJ3', '65'), '3♦'),           # 20 hp, 5-4
+    ('aabner_1sp', H('AKJ53', 'QJ84', 'Q3', 'K6'), '2♥'),           # 5-4-2-2, 16 hp
+    ('aabner_1sp', H('AKJ53', 'AQ84', 'K3', 'K6'), '3♥'),           # 20 hp, 5-4
+    ('aabner_1sp', H('AKJ53', '3', 'KQ84', 'K64'), '2♦'),           # 16 hp, 4 ruder
+    ('aabner_1sp', H('AQJ532', 'K4', 'K63', '65'), '2♠'),           # 13 hp, 6-2
+    ('aabner_1sp', H('AKQJ53', '4', 'K63', 'K65'), '3♠'),           # 16 hp, 6 spar
+    ('aabner_1sp', H('AJ953', 'K4', 'Q32', 'Q65'), 'Pas'),          # jævn 12 hp
+    ('aabner_1hj_1sp', H('AQ84', 'KJ953', 'Q3', '65'), '2♠'),       # 4 spar, 12 hp
+    ('aabner_1hj_1sp', H('Q84', 'AJ953', 'K3', 'Q65'), '2♠'),       # 3 spar og 5 hjerter, 12 hp: støtte til 2-trinnet
+    ('aabner_1hj_1sp', H('KJ84', 'AKJ53', 'Q3', 'K6'), '3♠'),       # 4 spar, 17 hp
+    ('aabner_1hj_1sp', H('KJ84', 'AKJ53', 'AK', '65'), '4♠'),       # 4 spar, 19 hp
+    ('aabner_1hj_1sp', H('84', 'AJ953', 'KQ3', 'Q65'), '1NT'),      # jævn 12 hp uden spar-støtte
+    ('aabner_1hj_1sp', H('K4', 'AQJ53', 'KQ3', 'K65'), '2NT'),      # jævn 18 hp
+    ('aabner_1hj_1sp', H('3', 'AKJ953', 'Q3', 'QJ65'), '2♥'),       # 6 hjerter, 13 hp
+    ('aabner_1hj_1sp', H('A4', 'AKJ53', 'AKJ3', '65'), '3♦'),       # 20 hp
+    ('aabner_1hj_1sp', H('Q4', 'AJ953', 'KJ72', 'K6'), '2♦'),       # 14 hp, 4 ruder
+    ('aabner_1hj_2hj', H('K4', 'AQJ53', 'Q3', 'K865'), 'Pas'),      # 15 hp
+    ('aabner_1hj_2hj', H('A4', 'AKJ53', 'Q3', 'K865'), '3♥'),       # 17 hp
+    ('aabner_1hj_2hj', H('A4', 'AKQJ3', 'AK32', '65'), '4♥'),        # 21 hp
+    ('aabner_1sp_2sp', H('AQJ53', 'K4', 'Q3', 'K865'), 'Pas'),      # 15 hp
+    ('aabner_1sp_2sp', H('AKJ53', 'K4', 'Q3', 'K865'), '3♠'),       # 16 hp
 ]
 for sid, h, forventet in EKS:
     mål = R.Haand(h)
@@ -82,7 +114,8 @@ for sid, h, forventet in EKS:
         continue
     skal(K.svar(sid, mål)[0] == forventet, f'{sid}: forventede {forventet}, fik {K.svar(sid, mål)[0]} (hp {mål.hp})')
 # Uden for afgrænsningen: 10+ hp med 3 trumf, 16+ hp, 4 hjerter og 11+ hp uden 5-farve over 1♠, 5-5 i de lavere farver
-UDEN = [('svarer_1hj', H('A84', 'KJ2', 'QJ3', 'J964')), ('svarer_1hj', H('AQ4', 'KJ52', 'AKJ', 'T63')),
+UDEN = [('aabner_1hj', H('AQJ84', 'AKJ953', '3', 'K')), ('aabner_1hj', H('K84', 'AJ953', 'KQ3', 'Q6')), ('aabner_1sp', H('AK4', 'K3', 'KJ3', 'AJ965')), ('aabner_1hj_2hj', H('AK', 'AKJ53', 'Q32', 'K65')),
+        ('svarer_1hj', H('A84', 'KJ2', 'QJ3', 'J964')), ('svarer_1hj', H('AQ4', 'KJ52', 'AKJ', 'T63')),
         ('svarer_1sp', H('K4', 'AQJ52', 'AQJ53', '3')), ('svarer_1sp', H('KJ4', 'KQ2', 'Q53', 'J964')),
         ('svarer_1sp', H('K4', 'KQ52', 'QJ3', 'J964')), ('svarer_1hj', H('K4', '2', 'AQJ53', 'KJ963'))]
 for sid, h in UDEN:
@@ -119,14 +152,14 @@ for sid in K.raekkefoelge:
     skal(all(rl in ('Modstander', 'Dig', 'Makker') for rl, _ in auk), f'{sid}: ukendt rolle i meldeforløbet')
     skal(auk[-1][0] == 'Modstander', f'{sid}: sidste melding før ? er modstanderens')
     aab_rl = [rl for rl, b in auk if b in ('1♠', '1♥')][0]
-    skal(aab_rl == 'Makker', f'{sid}: 1-åbningen står hos {aab_rl}')
+    skal(aab_rl == ('Dig' if sid.startswith('aabner') else 'Makker'), f'{sid}: 1-åbningen står hos {aab_rl}')
     skal('Pas' in M.SITUATIONS[sid]['calls'], f'{sid}: Pas skal stå på meldeknapperne')
     skal(len(M.SITUATIONS[sid]['calls']) >= 4, f'{sid}: mindre end fire meldeknapper')
     dak = ', '.join(f"{s['regler'][i]['melding']} {c}" for i, c in sorted(daek.items()))
     print(f'  {sid}: {n} hænder, {hul} huller, {overlap} overlap ({dak})')
 
 # --- Styrkegrænserne: ingen hånd i stikprøven bryder dem -----------------------------------------------------------
-for sid in K.raekkefoelge:
+for sid in [x for x in K.raekkefoelge if x.startswith('svarer')]:
     m = sid.split('_')[1]
     sym = '♥' if m == '1hj' else '♠'
     trumf = 'H' if m == '1hj' else 'S'
@@ -152,6 +185,20 @@ for sid in K.raekkefoelge:
             skal(hp >= 6 and len(hand['S']) >= 4, f'{sid}: 1♠ med {hp} hp')
         else:
             skal(hp >= 11 and len(hand[{'2♣': 'C', '2♦': 'D', '2♥': 'H'}[melding]]) >= 5, f'{sid}: {melding} med {hp} hp')
+
+# --- Åbners grænser: ingen hånd i stikprøven bryder dem ------------------------------------------------------------
+for sid in [x for x in K.raekkefoelge if x.startswith('aabner')]:
+    base = M.sampler_for(sid)
+    for _ in range(3000):
+        hand, hp, sp = base()
+        h = R.Haand(hand)
+        melding = K.svar(sid, h)[0]
+        if melding == '2NT':
+            skal(h.jaevn and 18 <= hp <= 19, f'{sid}: 2NT med {hp} hp')
+        if melding == 'Pas' and not sid.endswith(('2hj', '2sp')):
+            skal(h.jaevn and hp <= 14, f'{sid}: Pas med {hp} hp efter 1NT')
+        if sid.endswith(('2hj', '2sp')):
+            skal({'Pas': hp <= 15, '3♥': 16 <= hp <= 18, '3♠': 16 <= hp <= 18, '4♥': hp >= 19, '4♠': hp >= 19}[melding], f'{sid}: {melding} med {hp} hp')
 
 # --- Puljen -------------------------------------------------------------------------------------------------------
 sti = os.path.join(ROD, 'pools', 'grundsystem-nordisk-standard.json')
@@ -189,7 +236,7 @@ post = [k for k in liste if k['id'] == 'grundsystem-nordisk-standard']
 skal(len(post) == 1, 'data/konventioner.json skal have én post med id "grundsystem-nordisk-standard"')
 if post:
     skal(post[0].get('status') == 'klar' and 'en' in post[0], 'Posten skal være klar og have et en-felt')
-    skal(post[0].get('roller') == ['Svarer'], 'Posten skal have rollen Svarer')
+    skal(post[0].get('roller') == ['Åbner', 'Svarer'], 'Posten skal have rollerne Åbner og Svarer')
     skal(post[0].get('system') == 'generel', 'Posten skal være generel')
 
 if '--hurtig' not in sys.argv:

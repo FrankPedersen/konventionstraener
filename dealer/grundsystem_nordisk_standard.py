@@ -1,10 +1,10 @@
 """
-Grundsystem Nordisk Standard: svarers melding over 1♥ og 1♠ – træner bygget af regelfilen
+Grundsystem Nordisk Standard: svarers melding over 1♥ og 1♠ og åbners 2. melding (efter 1NT, 1♥-1♠ og enkelt hævning) – træner bygget af regelfilen
 dealer/regler/grundsystem-nordisk-standard.yaml på samme måde som Feature Ask, Kokish og Bergen: modulet har ingen regler selv, dealer/regelmotor.py læser
 filen og finder de rigtige svar. Ret reglerne i regelfilen og kør `python3 build_pools.py grundsystem-nordisk-standard`.
 
-Meldeforløbet er uforstyrret (modstanderne passer). Rollen er hånden: Svarer.
-To situationer. Hænder uden en passende regel (huller) kommer ikke i puljen.
+Meldeforløbet er uforstyrret (modstanderne passer). Rollen er hånden: Svarer (over 1♥/1♠) eller Åbner (anden melding).
+Syv situationer. Hænder uden en passende regel (huller) kommer ikke i puljen.
 """
 import os
 import random
@@ -18,7 +18,7 @@ PER_CALL = 7
 
 K = R.laes(REGELFIL, roller={}, ejer_kaede=True)
 for _sid in K.raekkefoelge:
-    K.roller[_sid] = 'Svarer'
+    K.roller[_sid] = 'Åbner' if _sid.startswith('aabner') else 'Svarer'
 
 
 def _draw(form, hoej):
@@ -153,7 +153,26 @@ def bonus(sid):
             [("6–12 hp og forcerende i en runde", "6–12 HCP and forcing for one round"), ("10–12 hp og inviterer til udgang", "10–12 HCP and invites game")],
             ("I Nordisk Standard er 1NT et afvisende svar med 6–10 hp (DBf's Systemoversigt). Svarer melder en ny farve på 2-trinnet med 11+ hp (rundekrav), og 10–12 hp med støtte dobbelthæver.",
              "In Nordic Standard 1NT is a discouraging response with 6–10 HCP (the DBf system overview). Responder bids a new suit at the two level with 11+ HCP (forcing for one round), and 10–12 HCP with support double raises."))
-    return None
+    if sid in ('aabner_1hj_2hj', 'aabner_1sp_2sp'):
+        return _spoergsmaal(
+            ("Hvornår passer åbner efter makkers enkelte hævning (2M) i Nordisk Standard?", "When does opener pass after partner's single raise (2M) in Nordic Standard?"),
+            ("Pas med højst 15 hp, 3M med 16–18 hp (invit) og 4M med 19+ hp", "Pass with at most 15 HCP, 3M with 16–18 HCP (invite) and 4M with 19+ HCP"),
+            [("Pas med højst 12 hp, 3M med 13–15 hp og 4M med 16+ hp", "Pass with at most 12 HCP, 3M with 13–15 HCP and 4M with 16+ HCP"), ("Altid pas, fordi hævningen er svag", "Always pass, because the raise is weak")],
+            ("DBf-oversigten siger intet om sekvensen; grænserne er regnet (6–9 + 15 giver højst 24 hp) og kun 3M 16–18 har en kilde (Georgia Tech).",
+             "The DBf overview says nothing about this sequence; the limits are calculated (6–9 + 15 gives at most 24 HCP) and only 3M 16–18 has a source (Georgia Tech)."))
+    if sid == 'aabner_1hj_1sp':
+        return _spoergsmaal(
+            ("Hvad melder åbner med præcis 3 spar og 5 hjerter, 12–15 hp, efter 1♥ – 1♠ i Nordisk Standard?", "What does opener bid with exactly 3 spades and 5 hearts, 12–15 HCP, after 1♥ – 1♠ in Nordic Standard?"),
+            ("2♠: støtte til 2-trinnet kan ske med 3 kort", "2♠: support at the two level can be given with 3 cards"),
+            [("1NT: der er ikke et fit på 8 kort", "1NT: there is no eight-card fit"), ("2♥: altid rebud af hjerterne", "2♥: always rebid the hearts")],
+            ("Oversigten tillader støtte til 2-trinnet med 3-farve (2/1 kræver 4 spar). 3♠ og 4♠ kræver 4+ spar (tolket).",
+             "The overview allows support at the two level with a three-card suit (2/1 requires 4 spades). 3♠ and 4♠ require 4+ spades (interpreted)."))
+    return _spoergsmaal(
+        ("Hvad gør åbner med en jævn hånd på 12–14 hp efter svarers 1NT i Nordisk Standard?", "What does opener do with a balanced 12–14 HCP after responder's 1NT in Nordic Standard?"),
+        ("Passer: 1NT er afvisende (6–10 hp), og åbner melder sans billigst muligt", "Passes: 1NT is discouraging (6–10 HCP), and opener bids notrump as cheaply as possible"),
+        [("Melder 2NT, fordi 1NT er forcerende", "Bids 2NT, because 1NT is forcing"), ("Melder 2♣ som kunstig forespørgsel", "Bids 2♣ as an artificial inquiry")],
+        ("DBf-oversigten: jævn 12–14 melder sans billigst muligt, 18–19 sans med enkeltspring (2NT). Er 1NT forcerende, er et pas ikke mulig; oversigten kalder den afvisende, så Pas er tolket (2/1 har 1NT forcerende).",
+         "DBf overview: balanced 12–14 bids notrump as cheaply as possible, 18–19 notrump with a single jump (2NT). If 1NT were forcing a pass would be impossible; the overview calls it discouraging, so Pass is interpreted (2/1 has 1NT forcing)."))
 
 
 # Ingen døde regler: tools/tjek_omvendt_drury.py --huller kontrollerer det.
