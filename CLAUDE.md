@@ -46,3 +46,10 @@ Et kort har samme `id` som konventionen i `data/konventioner.json`, når der fin
 - **Multi-svar-træneren** står fra 1000 px i to spalter med hånden til venstre (`docs/specs/SPEC-bred-layout.md`, bud A som i Fordelingstræneren; Franks valg 31. oktober 2026). Reglerne står i sidens egen `<style>` i én `@media (min-width: 1000px)`; under 1000 px er siden pixel for pixel som før. `node tools/tjek_bred_multi.mjs` er accepttesten (tagget `v-foer-bred-layout` vises med `git show`).
 
 - **CSP og referrer** (docs/specs/SPEC-sikkerhed-csp.md): hver side har en Content-Security-Policy som meta-tag med hash for inline scripts. Efter at siderne er bygget (kortsider, ordbog, Scoring), køres `node tools/csp.mjs --skriv`; CI fejler, hvis politikken mangler eller er forældet. Nye eksterne adresser (connect-src) lægges i `CONNECT` i scriptet.
+
+## Brug af skills
+
+* Følg altid kontraktbridge-husregler.
+* Foreslå en skill i én linje, når den passer til opgaven, og sig hvorfor. Det gælder også dem, jeg selv skal starte, fx /grill-me.
+* Foreslå højst én ad gangen, og ingen ved små rettelser.
+* Ved uenighed mellem en skill og husreglerne gælder husreglerne.
