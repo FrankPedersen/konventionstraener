@@ -81,7 +81,7 @@ def meld(navn, hands, opener_i, op):
         sid = FORLOEB[navn].get(nøgle)
         sidste = bud_af[-1][0]
         if sid is None:
-            splinter = navn == PRAECISION and len(bud_af) == 2 and bud_af[0][0] == '1♠' and sidste == '4♥'   # 4♥ efter 1♠ er splinter, ikke udgang
+            splinter = navn in (PRAECISION, '2/1') and len(bud_af) == 2 and bud_af[0][0] == '1♠' and sidste == '4♥'   # 4♥ efter 1♠ er splinter, ikke udgang
             if er_udgang_eller_slem(sidste) and not splinter:
                 return dict(status=FULDFOERT, seq=seq, bud_af=bud_af, slut='terminal')
             return dict(status=UFULDSTAENDIG, seq=nøgle, hvem=nu, haand=haand[nu])

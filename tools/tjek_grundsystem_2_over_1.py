@@ -4,8 +4,8 @@ Accepttest for Grundsystem-træneren 2 over 1 (docs/specs/SPEC-grundsystem-2-ove
     python3 tools/tjek_grundsystem_2_over_1.py            # regelfil, klassiske eksempler, puljen, 10.000 genererede hænder pr. situation og 200.000 tilfældige hænder pr. situation
     python3 tools/tjek_grundsystem_2_over_1.py --hurtig   # springer de 200.000 tilfældige hænder over
 
-Tjekker: regelfilens opbygning (7 situationer: svarer over 1♥ og 1♠, åbner efter 1NT, efter 1♥-1♠ og efter enkelt hævning), meldeforløbene, styrkegrænserne (2/1 13+ hp, 1NT 6–12 hp, 2M 6–9, 3M 10–12;
-åbner 12–15 / 16–18 / 19+, 2NT 18–19 jævn, spring i ny farve 18+), klassiske eksempler, 10.000 hænder pr. situation trukket af trænerens egen stikprøve og 200.000 helt tilfældige hænder
+Tjekker: regelfilens opbygning (117 situationer: 1. meldinger, åbners genmeldinger, svarers 2. melding og fortsættelserne), meldeforløbene, styrkegrænserne i de 7 første situationer (2/1 13+ hp,
+1NT 6–12 hp, 2M 6–9, 3M 10–12; åbner 12–15 / 16–18 / 19+, point efter støtte), klassiske eksempler, hænder trukket af trænerens egen stikprøve pr. situation og 200.000 helt tilfældige hænder
 pr. situation (0 huller, 0 overlap, 0 døde regler), at modstanderne altid passer og rollerne er rigtige, at puljen er bygget af regelfilen, og at konventionen står
 i data/konventioner.json og har et kort.
 """
@@ -39,10 +39,10 @@ def H(s, h, d, c):
 # --- Regelfilen ---------------------------------------------------------------------------------------------------
 SIDS = ['svarer_1hj', 'svarer_1sp', 'aabner_1hj', 'aabner_1sp', 'aabner_1hj_1sp', 'aabner_1hj_2hj', 'aabner_1sp_2sp']
 skal(K.titel.startswith('Grundsystem'), f'Titlen blev {K.titel!r}')
-skal(set(K.raekkefoelge) == set(SIDS) and len(K.raekkefoelge) == 7, f'Situationerne er {K.raekkefoelge}')
+skal(set(SIDS) <= set(K.raekkefoelge) and len(K.raekkefoelge) == 117, f'{len(K.raekkefoelge)} situationer (117 ventet): {sorted(set(SIDS) - set(K.raekkefoelge))} mangler')
 skal(not K.manglende_mål(), f'Løse naeste-henvisninger: {K.manglende_mål()}')
-FORV = {'svarer_1hj': ['Pas', '2♥', '3♥', '1♠', '2♦', '2♣', '1NT'],
-        'svarer_1sp': ['Pas', '2♠', '3♠', '2♥', '2♦', '2♣', '1NT'],
+FORV = {'svarer_1hj': ['Pas', '4♥', '2♥', '3♥', '2NT', '3♠', '4♣', '4♦', '1♠', '1NT', '2♦', '2♣'],
+        'svarer_1sp': ['Pas', '4♠', '2♠', '3♠', '2NT', '4♥', '4♣', '4♦', '1NT', '2♥', '2♦', '2♣'],
         'aabner_1hj': ['2NT', '4♥', '3♥', '2♥', '2♠', '3♦', '3♣', '2♦', '2♣'],
         'aabner_1sp': ['2NT', '4♠', '3♠', '2♠', '3♥', '2♥', '3♦', '3♣', '2♦', '2♣'],
         'aabner_1hj_1sp': ['4♠', '3♠', '2♠', '2NT', '4♥', '3♥', '2♥', '3♦', '3♣', '1NT', '2♦', '2♣'],
@@ -56,7 +56,10 @@ for sid in SIDS:
     skal(K.rolle(sid) == ('Svarer' if typ == 'svarer' else 'Åbner'), f'{sid}: forkert rolle')
     kald = [r['melding'] for r in K.situationer[sid]['regler']]
     skal(kald == FORV[sid], f'{sid}: meldingerne er {kald}, ikke {FORV[sid]}')
+
+for sid in K.raekkefoelge:
     skal(all(r.get('viser') and r.get('viser_en') for r in K.situationer[sid]['regler']), f'{sid}: viser/viser_en mangler')
+    skal(K.rolle(sid) == ('Åbner' if sid.startswith('aa') else 'Svarer'), f'{sid}: forkert rolle')
 
 # --- Klassiske eksempler ------------------------------------------------------------------------------------------
 EKS = [
@@ -82,18 +85,38 @@ EKS = [
     ('aabner_1sp', H('AQJ532', 'K4', 'K63', '65'), '2♠'),           # 6-2, 13 hp
     ('aabner_1sp', H('AKQJ53', '4', 'K63', 'K65'), '3♠'),           # 6 spar, 16 hp
     ('aabner_1hj_1sp', H('AQ84', 'KJ953', 'Q3', '65'), '2♠'),       # 4 spar, 12 hp
-    ('aabner_1hj_1sp', H('KJ84', 'AKJ53', 'Q3', 'K6'), '3♠'),       # 4 spar, 17 hp
+    ('aabner_1hj_1sp', H('KQ84', 'KQJ53', 'Q32', '6'), '3♠'),       # 4 spar, 13 hp + 3 = 16 point
+    ('aabner_1hj_1sp', H('KJ84', 'AKJ53', 'Q3', 'K6'), '4♠'),       # 4 spar, 17 hp + 2 = 19 point
     ('aabner_1hj_1sp', H('K4', 'AQJ53', 'KQ3', 'K65'), '2NT'),      # jævn 18 hp
     ('aabner_1hj_1sp', H('A4', 'AKJ53', 'AKJ3', '65'), '3♦'),       # 20 hp ubalanceret, 4 ruder
     ('aabner_1hj_1sp', H('Q4', 'AJ953', 'KJ72', 'K6'), '2♦'),       # 14 hp, 4 ruder
-    ('aabner_1hj_2hj', H('K4', 'AQJ53', 'Q3', 'K865'), 'Pas'),      # 15 hp
+    ('aabner_1hj_2hj', H('K43', 'AQJ53', 'Q32', '65'), 'Pas'),      # 13 point
+    ('aabner_1hj_2hj', H('K4', 'AQJ53', 'Q3', 'K865'), '3♥'),       # 15 hp + 2 = 17 point
     ('aabner_1hj_2hj', H('A4', 'AKJ53', 'Q3', 'K865'), '3♥'),       # 17 hp
-    ('aabner_1sp_2sp', H('AQJ53', 'K4', 'Q3', 'K865'), 'Pas'),      # 15 hp
+    ('aabner_1sp_2sp', H('AQJ53', 'K43', 'Q32', '65'), 'Pas'),      # 13 point
+    ('aabner_1sp_2sp', H('AQJ53', 'K4', 'Q3', 'K865'), '3♠'),       # 15 hp + 2 = 17 point
     ('aabner_1sp_2sp', H('AKJ53', 'K4', 'Q3', 'K865'), '3♠'),       # 16 hp
     ('aabner_1hj', H('3', 'AKJ953', 'Q3', 'QJ65'), '2♥'),           # 13 hp, 6 hjerter
     ('aabner_1hj', H('AK84', 'AJ953', 'Q3', 'K6'), '2♠'),           # reverse, 17 hp
     ('aabner_1hj', H('84', 'AJ953', 'KJ72', 'K6'), '2♦'),           # 4 ruder
     ('aabner_1hj', H('Q4', 'AJ953', 'Q72', 'K63'), '2♣'),           # 3-3 minor, 12 hp
+    # svarers 2. melding og de efterfølgende meldinger (forslaget, 22. december 2026)
+    ('svarer_1hj', H('A84', 'KJ2', 'QJ3', 'KJ64'), '2♣'),           # 15 hp uden 5-farve: 2 over 1 på 4 kort
+    ('svarer_1hj', H('A84', 'KJ52', 'AQ3', 'KJ6'), '2NT'),          # Jacoby 2NT
+    ('svarer_1hj', H('A84', 'KJ2', 'Q3', 'J9643'), '1NT'),          # 11 hp og 3 trumf: forcerende 1NT, støtten næste gang
+    ('svarer_1hj', H('84', 'KQ853', 'A6', 'QJ84'), '3♥'),           # 12 hp, 5 hjerter
+    ('svarer_1hj', H('4', 'KQ853', 'A8643', '84'), '4♥'),           # 9 hp, 5 hjerter og en singleton: til spil
+    ('svarer_1sp', H('KQ853', 'K4', 'A86', '854'), '3♠'),           # 12 hp, 5 spar
+    ('svarer_1sp', H('KQ85', '4', 'A8643', 'K54'), '4♥'),           # splinter, 12 hp
+    ('aa_1hj_2kl', H('A4', 'AKQ532', 'K53', '65'), '3♥'),           # solid 6-farve
+    ('aa_1sp_2hj', H('AQJ53', 'K4', 'A532', '65'), '2♠'),           # 5-korts spar, minimum
+    ('sv2_1hj_1sp_2kl', H('AQ84', 'K2', 'Q53', 'J854'), '3♣'),      # 12 hp, klør: invit
+    ('sv2_1sp_2sp_3sp', H('K84', 'Q32', 'K532', '854'), '4♠'),      # 8 hp + 0 = 8 point
+    ('sv2_1hj_2hj_3hj', H('854', 'K842', 'Q32', 'K54'), '4♥'),      # 8 point
+    ('aa2_1sp_3sp', H('AQJ53', '4', 'A532', 'K65'), '4♠'),          # 14 hp + 3 = 17 point
+    ('aa_1hj_4hj', H('AK4', 'AKQ953', 'A3', '65'), 'Pas'),          # 22 point: udgangen er nok
+    ('aa3_1sp_1nt_2sp_2nt', H('AKJ932', '4', 'KQ3', '854'), 'Pas'), # 13 hp: passer invitten
+    ('sv3_1hj_1nt_2kl_2hj_2nt', H('854', 'J4', 'KQ32', 'Q854'), '3NT'),  # 8 hp
 ]
 for sid, h, forventet in EKS:
     mål = R.Haand(h)
@@ -104,23 +127,22 @@ for sid, h, forventet in EKS:
         skal(False, f'Prøvehånden {forventet} i {sid} skal kunne stå i situationen (hp {mål.hp})')
         continue
     skal(K.svar(sid, mål)[0] == forventet, f'{sid}: forventede {forventet}, fik {K.svar(sid, mål)[0]} (hp {mål.hp})')
-# Uden for afgrænsningen: 13+ uden 5-farve, 4 spar og 5 ruder, Jacoby 2NT, 10–12 hp med 3 trumf, 5-5 i majorerne, jævn 20 hp
-UDEN = [('svarer_1hj', H('A84', 'KJ2', 'QJ3', 'KJ64')), ('svarer_1hj', H('AJ84', 'K2', 'AJ953', 'K4')),
-        ('svarer_1hj', H('A84', 'KJ52', 'AQ3', 'KJ6')), ('svarer_1hj', H('A84', 'KJ2', 'Q3', 'J9643')),
-        ('svarer_1sp', H('K4', 'AQJ52', 'AQJ53', '3')), ('aabner_1hj', H('AQJ84', 'AKJ953', '3', 'K')), ('aabner_1hj_2hj', H('AK', 'AKJ53', 'Q32', 'K65'))]
+# Uden for afgrænsningen: 5+ spar ved siden af hjerterne efter 1NT, jævn 20 hp, og en hånd, der ville have hævet i stedet for at melde 1NT
+UDEN = [('aabner_1hj', H('AQJ84', 'AKJ953', '3', 'K')), ('aabner_1hj_2hj', H('AK', 'AKJ53', 'Q32', 'K65')), ('sv2_1hj_1nt_2kl', H('A84', 'KJ2', 'J974', '643'))]
 for sid, h in UDEN:
     mål = R.Haand(h)
     skal(sum(len(v) for v in h.values()) == 13, f'Uden-hånden i {sid} har ikke 13 kort')
     skal(not K.naar_frem(sid, mål) or K.uden_for(sid, mål), f'{sid}: hånden (hp {mål.hp}) skulle være uden for')
 
-# --- 10.000 genererede hænder pr. situation: 0 huller, 0 overlap, 0 døde regler; modstanderne passer -------------------
+# --- Genererede hænder pr. situation (10.000 i de 7 første, 500 i resten): 0 huller, 0 overlap, 0 døde regler; modstanderne passer -------------------
 random.seed(7)
 for sid in K.raekkefoelge:
     s = K.situationer[sid]
     base = M.sampler_for(sid)
     n = hul = overlap = 0
     daek = {}
-    while n < 10000:
+    mange = 10000 if sid in SIDS else 500
+    while n < mange:
         hand, hp, _ = base()
         h = R.Haand(hand)
         skal(K.naar_frem(sid, h) and not K.uden_for(sid, h), f'{sid}: stikprøven gav en hånd uden for situationen')
@@ -148,49 +170,56 @@ for sid in K.raekkefoelge:
     dak = ', '.join(f"{s['regler'][i]['melding']} {c}" for i, c in sorted(daek.items()))
     print(f'  {sid}: {n} hænder, {hul} huller, {overlap} overlap ({dak})')
 
-# --- Styrkegrænserne: ingen hånd i stikprøven bryder dem -----------------------------------------------------------
-for sid in K.raekkefoelge:
+# --- Styrkegrænserne i de 7 første situationer: ingen hånd i stikprøven bryder dem -----------------------------------
+FARVE_AF = {'2♣': 'C', '2♦': 'D', '2♥': 'H'}
+for sid in SIDS:
     typ, m = sid.split('_')[0], sid.split('_')[1]
     sym = '♥' if m == '1hj' else '♠'
     trumf = 'H' if m == '1hj' else 'S'
+    M2 = sid.split('_')[2] if sid.count('_') == 2 else ''
     base = M.sampler_for(sid)
     for _ in range(3000):
         hand, hp, sp = base()
         h = R.Haand(hand)
         melding = K.svar(sid, h)[0]
         n = len(hand[trumf])
+        kort = min(len(v) for s, v in hand.items() if s != trumf)
         if typ == 'svarer':
             if melding == 'Pas':
                 skal(hp <= 5, f'{sid}: Pas med {hp} hp')
             elif melding == '2' + sym:
                 skal(6 <= hp <= 9 and n >= 3, f'{sid}: {melding} med {hp} hp og {n} trumf')
-            elif melding == '3' + sym:
-                skal(10 <= hp <= 12 and n >= 4 and n <= 5 and all(1 <= len(v) <= 4 for s, v in hand.items() if s != trumf), f'{sid}: {melding} med {hp} hp og {n} trumf (en ren invit har 4–5 trumf, ingen renonce og ingen 5-farve ved siden af)')
+            elif melding == '3' + sym and sid == 'svarer_1hj' or melding == '3♠' and sid == 'svarer_1sp':
+                skal(10 <= hp <= 12 and 4 <= n <= 5, f'{sid}: {melding} med {hp} hp og {n} trumf')
+            elif melding == '4' + sym:
+                skal((hp <= 9 and n >= 5) or (10 <= hp <= 12 and n >= 6), f'{sid}: {melding} med {hp} hp og {n} trumf')
+            elif melding == '2NT':
+                skal(n >= 4 and hp >= 13, f'{sid}: Jacoby 2NT med {hp} hp og {n} trumf')
+            elif melding in ('3♠', '4♣', '4♦', '4♥'):
+                skal(11 <= hp <= 14 and n >= 4 and kort <= 1, f'{sid}: splinter {melding} med {hp} hp, {n} trumf og korteste farve {kort}')
             elif melding == '1NT':
-                skal(6 <= hp <= 12 and n <= 3, f'{sid}: 1NT med {hp} hp og {n} trumf')
+                skal(6 <= hp <= 12 and n <= 3, f'{sid}: 1NT med {hp} hp')
             elif melding == '1♠':
-                skal(hp >= 6 and len(hand['S']) >= 4, f'{sid}: 1♠ med {hp} hp')
+                skal(hp >= 6 and len(hand['S']) >= 4 and n <= 3, f'{sid}: 1♠ med {hp} hp')
             else:
-                skal(hp >= 13 and len(hand[{'2♣': 'C', '2♦': 'D', '2♥': 'H'}[melding]]) >= 5, f'{sid}: {melding} med {hp} hp')
+                skal(hp >= 13 and len(hand[FARVE_AF[melding]]) >= (5 if melding == '2♥' else 3), f'{sid}: {melding} med {hp} hp')
         else:
-            M2 = sid.split('_')[2] if sid.count('_') == 2 else ''
-            ovr = {'1hj': 'S', '1sp': 'H'}.get(m) if M2 == '1sp' or sid in ('aabner_1hj', 'aabner_1sp') else None
-            if melding == 'Pas':
-                skal(hp <= 15 and M2 in ('2hj', '2sp'), f'{sid}: Pas med {hp} hp')
+            if sid in ('aabner_1hj_2hj', 'aabner_1sp_2sp'):
+                skal({'Pas': sp <= 16, '3' + sym: 17 <= sp <= 19, '4' + sym: sp >= 20}[melding], f'{sid}: {melding} med {sp} point')
+            elif melding in ('4♠', '3♠', '2♠') and M2 == '1sp':
+                skal(len(hand['S']) >= 4, f'{sid}: {melding} uden 4 spar')
+                skal({'2♠': sp <= 15, '3♠': 16 <= sp <= 18, '4♠': sp >= 19}[melding], f'{sid}: {melding} med {sp} point')
             elif melding == '2NT':
                 skal(18 <= hp <= 19 and h.jaevn, f'{sid}: 2NT med {hp} hp')
             elif melding == '4' + sym:
                 skal(hp >= 19, f'{sid}: {melding} med {hp} hp')
             elif melding == '3' + sym:
                 skal(16 <= hp <= 18, f'{sid}: {melding} med {hp} hp')
-            elif melding == '2' + sym and M2 != '2hj' and M2 != '2sp':
+            elif melding == '2' + sym:
                 skal(hp <= 15 and n >= 6, f'{sid}: {melding} med {hp} hp og {n} trumf')
             elif melding == '1NT':
                 skal(h.jaevn and hp <= 14 and len(hand['S']) <= 3, f'{sid}: 1NT med {hp} hp')
-            elif melding in ('4♠', '3♠', '2♠') and M2 == '1sp':
-                skal(len(hand['S']) >= 4, f'{sid}: {melding} uden 4 spar')
-                skal({'2♠': hp <= 15, '3♠': 16 <= hp <= 18, '4♠': hp >= 19}[melding], f'{sid}: {melding} med {hp} hp')
-            elif melding in ('3♣', '3♦', '3♥') and not (melding == '3' + sym):
+            elif melding in ('3♣', '3♦', '3♥'):
                 skal(hp >= 18 and not h.jaevn, f'{sid}: spring i ny farve {melding} med {hp} hp')
             elif melding == '2♠' and sym == '♥':
                 skal(len(hand['S']) == 4 and hp >= 17, f'{sid}: reverse med {hp} hp og {len(hand["S"])} spar')
@@ -205,8 +234,8 @@ skal(os.path.exists(sti), 'pools/grundsystem-2-over-1.json findes ikke – kør 
 if os.path.exists(sti):
     pulje = json.load(open(sti, encoding='utf-8'))
     skal(set(pulje['situations']) == set(K.situationer), 'Puljens situationer er ikke regelfilens')
-    kald = sum(len({r['melding'] for r in s['regler']}) for s in K.situationer.values())
-    skal(len(pulje['hands']) == kald * 7 + 100, f'Puljen har {len(pulje["hands"])} hænder, ikke {kald * 7 + 100} (7 pr. melding og 100 ekstra)')
+    kald = sum(len({r['melding'] for r in s['regler']}) * M.per_call(sid) for sid, s in K.situationer.items())
+    skal(len(pulje['hands']) == kald + 100, f'Puljen har {len(pulje["hands"])} hænder, ikke {kald + 100} (7, 4 eller 2 pr. melding og 100 ekstra)')
     set_meld = {}
     for i, h in enumerate(pulje['hands']):
         sid = h['situation']
