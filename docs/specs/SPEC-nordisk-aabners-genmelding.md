@@ -68,3 +68,11 @@ Frank sagde ja til forslaget (2A og punkt 5, ingen spring i ny farve nu, 16+ hp 
 **Springet i ny farve er udskudt**, til åbners genmeldinger på 3-trinnet er aftalt.
 **Uden for:** 16+ hp uden 3-farve i en lavere farve (fx 6+ trumf og 3-2-2). Ikke bygget: svarers 2. melding efter to over en (heller ikke 16+), åbners svar på ny farve på 3-trinnet og fjerde farve.
 Pulje: 1353 hænder (33 situationer); huljæger 0 huller, 0 overlap, 0 døde regler.
+
+## 10. Svarers 2. melding efter to over en, bygget 22. december 2026
+Frank skrev "fortsæt"; koordinatoren læste det som ja. 28 forløb: efter 1♥ – 2♣/2♦ og 1♠ – 2♣/2♦/2♥ og åbners 2M, 3M, 2NT, hævning af svarers farve og ny farve.
+**Kilder:** tynde. DBf-oversigten giver 6–9/10–12/13–15 og fjerde farve; Belk (Cornell, Fourth Suit Forcing) og Wikipedia (Acol) beskriver ikke svarers 2. melding efter to over en for Nordisk. **Alt er derfor tolket eller regnet.**
+**Valg:** 25 hp til udgang; 11–12 hp inviterer (3M, 3 i egen 6-farve, 2NT) eller passer med 11 hp; 13–15 hp udgang (4M med fit, ellers 3NT eller 4♥); præference 2M med doubleton; ny farve på 3-trinnet fra åbner er krav; 16+ hp melder ny farve eller fjerde farve, aldrig en afsluttende melding.
+**Uden for:** 16+ hp uden en ny farve at melde (bl.a. efter åbners 3M, hvor slem ikke er bygget); åbners spring i ny farve og reverse 2♠; 3NT og 4M fra åbner slutter forløbet. Ikke bygget: åbners svar på fjerde farve og ny farve.
+Pulje: 2494 hænder (61 situationer); huljæger 0 huller, 0 overlap, 0 døde regler.
+

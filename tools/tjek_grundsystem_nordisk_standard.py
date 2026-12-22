@@ -52,6 +52,13 @@ NYE['svarer2_1hj_2hj_3hj'] = ('1♥ - Pas - 2♥ - Pas - 3♥ - Pas - ?', ['4♥
 NYE['aabner_1hj_1sp_inv'] = ('1♥ - Pas - 1♠ - Pas - 2♠ - Pas - 3♠ - Pas - ?', ['4♠', 'Pas'])
 NYE['aabner_1hj_1sp_2hj_inv'] = ('1♥ - Pas - 1♠ - Pas - 2♥ - Pas - 3♥ - Pas - ?', ['4♥', 'Pas'])
 NYE['svarer2_1hj_1sp_2ru'] = ('1♥ - Pas - 1♠ - Pas - 2♦ - Pas - ?', ['4♠', '3♠', '2♠', '3NT', '3♦', '3♣', '2♥', 'Pas'])
+# svarers 2. melding efter to over en (22. dec 2026): 28 forløb; meldingerne følger regelfilen, og forløbet tjekkes mod id'et
+import re as _re
+ZT = {'kl': '♣', 'ru': '♦', 'hj': '♥', 'sp': '♠', 'nt': 'NT'}
+for _sid in K.situationer:
+    _m = _re.match(r'svarer2_1(hj|sp)_2(kl|ru|hj)_(\d)(kl|ru|hj|sp|nt)$', _sid)
+    if _m:
+        NYE[_sid] = (f"1{ZT[_m[1]]} - Pas - 2{ZT[_m[2]]} - Pas - {_m[3]}{ZT[_m[4]]} - Pas - ?", list(dict.fromkeys(r['melding'] for r in K.situationer[_sid]['regler'])))
 SIDS += list(NYE)
 skal(set(K.raekkefoelge) == set(SIDS) and len(K.raekkefoelge) == len(SIDS), f'Situationerne er {K.raekkefoelge}')
 skal(not K.manglende_mål(), f'Løse naeste-henvisninger: {K.manglende_mål()}')
