@@ -12,6 +12,10 @@ en 4-farve i major. Puljen dækker:
   svar_2nt   – efter 2NT (minimum): pas med invit · 3NT med udgangsstyrke
 Antagelser: åbners minimum er 15–16, maksimum 17; fit = 3+ kort i åbners 5-farve. Hænder med 5+ i major
 (overføring), 6+ i minor og 16+ hp (slem) er ikke med.
+
+Over 2NT (20–21) spilles ASS et trin højere (docs/specs/SPEC-ass-over-2nt.md): 3♣ spørger, 3♦ mindst én 4-farve,
+3♥/3♠ præcis 5-farve, 3NT ingen; efter 3♦ krydsvendt 3♥ = 4 spar og 3♠ = 4 hjerter. Svarer har 6–10 hp.
+4-4 i major efter 3♦ er ikke med (kilderne er uenige).
 """
 from .core import SUITS, SUIT_SYM, SUIT_NAME, SUIT_NAME_EN, lengths_of, tpl, either, build_pool, tx
 
@@ -103,6 +107,62 @@ def classify_after_2nt(hand, hp):
                          f"Opener has a minimum and no four-card major; with {hp} HCP there is neither a fit nor the strength for more: pass.")
     return "3NT", tx(f"{hp} hp er udgang, selv over et minimum: 3NT.", f"{hp} HCP is game, even opposite a minimum: 3NT.")
 
+STRONG = (20, 21)        # 2NT-åbningen
+RESP_2NT = (6, 10)       # svarer: udgang, ingen slem; 0–5 hp er ikke med (grænsetvivl)
+
+def responder_2nt_ok(L, hp):
+    return responder_ok(L, hp) and RESP_2NT[0] <= hp <= RESP_2NT[1]
+
+def classify_first_2nt(hand, hp):
+    L = lengths_of(hand)
+    if not responder_2nt_ok(L, hp):
+        return None
+    four = [s for s in ('H', 'S') if L[s] == 4]
+    if four:
+        names = " og ".join(f"4 {SUIT_NAME[s]}" for s in four)
+        names_en = " and ".join(f"4 {SUIT_NAME_EN[s]}" for s in four)
+        return "3♣", tx(f"{names} og {hp} hp: 3♣ (ASS et trin højere) undersøger åbners majorfordeling.",
+                        f"{names_en} and {hp} HCP: 3♣ (ASS one level higher) explores opener's major-suit holding.")
+    if max(L['H'], L['S']) > 2:
+        return None          # 3-farve uden 4-farve: 3♣ eller 3NT er en vurdering
+    return "3NT", tx(f"Højst 2 kort i hver major og {hp} hp: intet majorfit er muligt, så 3NT.",
+                     f"At most 2 cards in each major and {hp} HCP: no major fit is possible, so 3NT.")
+
+def classify_opener_2nt(hand, hp):
+    L = lengths_of(hand)
+    if not (STRONG[0] <= hp <= STRONG[1]) or not balanced(L):
+        return None
+    five = [s for s in ('H', 'S') if L[s] == 5]
+    four = [s for s in ('H', 'S') if L[s] == 4]
+    if five:
+        s = five[0]
+        return f"3{SUIT_SYM[s]}", tx(f"Præcis 5 {SUIT_NAME[s]}: 3{SUIT_SYM[s]}.", f"Exactly 5 {SUIT_NAME_EN[s]}: 3{SUIT_SYM[s]}.")
+    if four:
+        names = " og ".join(SUIT_NAME[s] for s in four)
+        names_en = " and ".join(SUIT_NAME_EN[s] for s in four)
+        return "3♦", tx(f"4-farve i {names}: 3♦ viser mindst én 4-farve i major.",
+                        f"Four cards in {names_en}: 3♦ shows at least one four-card major.")
+    return "3NT", tx("Ingen 4-farve eller 5-farve i major: 3NT.", "No four- or five-card major: 3NT.")
+
+def classify_after_3ru(hand, hp):
+    L = lengths_of(hand)
+    if not responder_2nt_ok(L, hp) or (L['S'] == 4) == (L['H'] == 4):
+        return None          # præcis én 4-farve i major
+    if L['S'] == 4:
+        return "3♥", tx("Krydsvendt: 3♥ viser 4 spar.", "Crosswise: 3♥ shows 4 spades.")
+    return "3♠", tx("Krydsvendt: 3♠ viser 4 hjerter.", "Crosswise: 3♠ shows 4 hearts.")
+
+def after_five_2nt(M):
+    sym, name, en = SUIT_SYM[M], SUIT_NAME[M], SUIT_NAME_EN[M]
+    def classify(hand, hp):
+        L = lengths_of(hand)
+        if not responder_2nt_ok(L, hp) or max(L['H'], L['S']) < 4:
+            return None
+        if L[M] >= 3:
+            return f"4{sym}", tx(f"{L[M]} {name} giver fit med åbners 5-farve: 4{sym}.", f"{L[M]} {en} give a fit with opener's five-card suit: 4{sym}.")
+        return "3NT", tx(f"Kun {L[M]} {name} – intet fit: 3NT.", f"Only {L[M]} {en} – no fit: 3NT.")
+    return classify
+
 C_NT = tx("15–17 hp jævn – kan rumme 5-farve i major", "15–17 HCP balanced – may contain a five-card major")
 NT_BONUS = {"q": tx("Hvad viser makkers 1NT-åbning?", "What does partner's 1NT opening show?"),
             "correct": C_NT,
@@ -137,6 +197,32 @@ BONUS = {
             "why": tx("2NT viser ingen 4-farve i major og minimum; 3NT viser det samme med maksimum.",
                       "2NT shows no four-card major and a minimum; 3NT shows the same with a maximum.")},
 }
+C_2NT_OPEN = tx("20–21 hp jævn", "20–21 HCP balanced")
+C_3KL = tx("En 4-farve i major eller interesse for en 5-farve hos åbner, og styrke til udgang",
+           "A four-card major or interest in opener's five-card major, with game values")
+C_3RU = tx("Mindst én 4-farve i major", "At least one four-card major")
+C_3M = tx("Præcis 5 kort i den viste major", "Exactly 5 cards in the major shown")
+BONUS.update({
+    "svar_ff2nt": {"q": tx("Hvad viser makkers 2NT-åbning?", "What does partner's 2NT opening show?"),
+                   "correct": C_2NT_OPEN,
+                   "options": [C_2NT_OPEN, tx("15–17 hp jævn", "15–17 HCP balanced"), tx("22–23 hp jævn", "22–23 HCP balanced")],
+                   "why": tx("2NT-åbningen er 20–21 hp jævn, og ASS spilles et trin højere: 3♣.",
+                             "The 2NT opening is 20–21 HCP balanced, and ASS is played one level higher: 3♣.")},
+    "aabner_ff2nt": {"q": tx("Hvad lover makkers 3♣?", "What does partner's 3♣ promise?"),
+                     "correct": C_3KL,
+                     "options": [C_3KL, tx("Lang klør, svag hånd", "Long clubs, a weak hand"), tx("Slemforsøg med klør", "A slam try in clubs")],
+                     "why": tx("3♣ er ASS et trin højere: svarer undersøger åbners majorer med styrke til udgang.",
+                               "3♣ is ASS one level higher: responder explores opener's majors with game values.")},
+    "3ru": {"q": tx("Hvad viste åbners 3♦?", "What did opener's 3♦ show?"),
+            "correct": C_3RU,
+            "options": [C_3RU, tx("Ingen 4-farve i major", "No four-card major"), tx("5 ruder", "5 diamonds")],
+            "why": tx("3♦ viser mindst én 4-farve i major. Svarer fortsætter krydsvendt: 3♥ = 4 spar, 3♠ = 4 hjerter.",
+                      "3♦ shows at least one four-card major. Responder continues crosswise: 3♥ = 4 spades, 3♠ = 4 hearts.")},
+    "3M": {"q": tx("Hvad viste åbners 3♥/3♠?", "What did opener's 3♥/3♠ show?"),
+           "correct": C_3M,
+           "options": [C_3M, tx("4 kort i den viste major", "4 cards in the major shown"), tx("Maksimum og 4 kort i major", "A maximum and four cards in the major")],
+           "why": tx("3♥/3♠ som svar på 3♣ viser præcis 5 kort i den viste major.", "3♥/3♠ in response to 3♣ shows exactly 5 cards in the major shown.")},
+})
 
 PAS = ["Modstander", "Pas"]
 OPEN = [["Makker", "1NT"], PAS]
@@ -153,8 +239,22 @@ SITUATIONS = {
     "svar_2nt": {"rolle": "Svarer", "auction": OPEN + [["Dig", "2♣"], PAS, ["Makker", "2NT"], PAS],
                  "calls": ["Pas", "3♥", "3♠", "3NT"], "bonus": BONUS["2nt"]},
 }
+OPEN_2NT = [["Makker", "2NT"], PAS]
+SITUATIONS.update({
+    "svar_ff2nt": {"rolle": "Svarer", "auction": OPEN_2NT, "calls": ["Pas", "3♣", "3♦", "3♥", "3NT"], "bonus": BONUS["svar_ff2nt"]},
+    "aabner_ff2nt": {"rolle": "Åbner", "auction": [["Dig", "2NT"], PAS, ["Makker", "3♣"], PAS],
+                     "calls": ["3♦", "3♥", "3♠", "3NT"], "bonus": BONUS["aabner_ff2nt"]},
+    "svar_3ru": {"rolle": "Svarer", "auction": OPEN_2NT + [["Dig", "3♣"], PAS, ["Makker", "3♦"], PAS],
+                 "calls": ["3♥", "3♠", "3NT", "4♥", "4♠"], "bonus": BONUS["3ru"]},
+    "svar_3hj": {"rolle": "Svarer", "auction": OPEN_2NT + [["Dig", "3♣"], PAS, ["Makker", "3♥"], PAS],
+                 "calls": ["3♠", "3NT", "4♥", "Pas"], "bonus": BONUS["3M"]},
+    "svar_3sp": {"rolle": "Svarer", "auction": OPEN_2NT + [["Dig", "3♣"], PAS, ["Makker", "3♠"], PAS],
+                 "calls": ["3NT", "4♥", "4♠", "Pas"], "bonus": BONUS["3M"]},
+})
 CLASSIFIERS = {"svar_1nt": classify_first, "aabner": classify_opener, "svar_2ru": classify_after_2ru,
-               "svar_2hj": after_five('H'), "svar_2sp": after_five('S'), "svar_2nt": classify_after_2nt}
+               "svar_2hj": after_five('H'), "svar_2sp": after_five('S'), "svar_2nt": classify_after_2nt,
+               "svar_ff2nt": classify_first_2nt, "aabner_ff2nt": classify_opener_2nt, "svar_3ru": classify_after_3ru,
+               "svar_3hj": after_five_2nt('H'), "svar_3sp": after_five_2nt('S')}
 
 def resp(hp, **b):
     return tpl(hp, **{'S': (1, 4), 'H': (1, 4), 'D': (1, 5), 'C': (1, 5), **b})
@@ -177,7 +277,19 @@ SAMPLERS = {
     "svar_2nt": {"Pas": either(resp(INVITE, S=(4, 4)), resp(INVITE, H=(4, 4))),
                  "3NT": either(resp(GAME, S=(4, 4)), resp(GAME, H=(4, 4)))},
 }
-PER_CALL = {"svar_1nt": 8, "aabner": 20, "svar_2ru": 10, "svar_2hj": 6, "svar_2sp": 6, "svar_2nt": 8}
+SAMPLERS.update({
+    "svar_ff2nt": {"3♣": either(resp(RESP_2NT, S=(4, 4)), resp(RESP_2NT, H=(4, 4))),
+                   "3NT": resp(RESP_2NT, S=(1, 2), H=(1, 2), D=(2, 5), C=(2, 5))},
+    "aabner_ff2nt": {"3♦": either(tpl(STRONG, S=(4, 4), H=(2, 4), D=(2, 4), C=(2, 4)), tpl(STRONG, H=(4, 4), S=(2, 3), D=(2, 4), C=(2, 4))),
+                     "3♥": tpl(STRONG, H=(5, 5), S=(2, 3), D=(2, 3), C=(2, 3)),
+                     "3♠": tpl(STRONG, S=(5, 5), H=(2, 3), D=(2, 3), C=(2, 3)),
+                     "3NT": tpl(STRONG, S=(2, 3), H=(2, 3), D=(2, 5), C=(2, 5))},
+    "svar_3ru": {"3♥": resp(RESP_2NT, S=(4, 4), H=(1, 3)), "3♠": resp(RESP_2NT, H=(4, 4), S=(1, 3))},
+    "svar_3hj": {"3NT": resp(RESP_2NT, S=(4, 4), H=(1, 2)), "4♥": resp(RESP_2NT, H=(3, 4))},
+    "svar_3sp": {"3NT": resp(RESP_2NT, H=(4, 4), S=(1, 2)), "4♠": resp(RESP_2NT, S=(3, 4))},
+})
+PER_CALL = {"svar_1nt": 8, "aabner": 20, "svar_2ru": 10, "svar_2hj": 6, "svar_2sp": 6, "svar_2nt": 8,
+            "svar_ff2nt": 10, "aabner_ff2nt": 10, "svar_3ru": 8, "svar_3hj": 6, "svar_3sp": 6}
 
 def export_pool(path):
     return build_pool(path, SITUATIONS, CLASSIFIERS, SAMPLERS, PER_CALL)
