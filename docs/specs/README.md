@@ -75,3 +75,4 @@ Konventionstrænerens specer. De ligger på GitHub, men ikke på www.kontraktbri
 - [SPEC-systembygger-dbf-stort.md](SPEC-systembygger-dbf-stort.md) – Systembygger: det store systemkort, egen tegning, to liggende A4-sider; Frank 23. dec 2026.
 - [SPEC-systembygger-forloeb.md](SPEC-systembygger-forloeb.md) – Systembygger: fanerne samlet i fire trin med niveauvalg; Frank 23. dec 2026.
 - [SPEC-vaelg-flere.md](SPEC-vaelg-flere.md) – Vælg flere: blandede doblinger (også Lightner) fra Træn; Franks valg 23. dec 2026.
+- [SPEC-gentag-fejl.md](SPEC-gentag-fejl.md) – Gentag dine fejl: forkerte opgavetyper kommer igen med nye hænder efter 1, 3 og 7 dage; Frank 23. dec 2026.
