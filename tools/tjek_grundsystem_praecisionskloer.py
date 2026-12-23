@@ -42,8 +42,8 @@ skal(set(SIDS) <= set(K.raekkefoelge) and len(K.raekkefoelge) == 36, f'{len(K.ra
 skal(not K.manglende_mål(), f'Løse naeste-henvisninger: {K.manglende_mål()}')
 FORV = {'aabning': ['1♣', '2NT', '1NT', '1♠', '1♥', '2♦', '2♣', '1♦', '2♠', '2♥', 'Pas'],
         'svar_1kl': ['1♦', '2♠', '2♥', '1NT', '2NT', '3NT', '1♠', '1♥', '2♦', '2♣'],
-        'svar_1hj': ['2♠', '2NT', '3♠', '4♣', '4♦', '3♥', '3NT', '1♠', '2♦', '2♣', '2♥', '1NT', 'Pas'],
-        'svar_1sp': ['2NT', '4♥', '4♣', '4♦', '3♠', '3NT', '2♥', '2♦', '2♣', '2♠', '1NT', 'Pas']}
+        'svar_1hj': ['2♠', '3♥', '3NT', '1♠', '2♦', '2♣', '2♥', '1NT', 'Pas'],
+        'svar_1sp': ['3♠', '3NT', '2♥', '2♦', '2♣', '2♠', '1NT', 'Pas']}
 for sid in SIDS:
     skal(K.situationer[sid]['forloeb'] == {'aabning': '?', 'svar_1kl': '1♣ - Pas - ?', 'svar_1hj': '1♥ - Pas - ?', 'svar_1sp': '1♠ - Pas - ?'}[sid], f'{sid}: meldeforløbet er {K.situationer[sid]["forloeb"]!r}')
     skal(K.rolle(sid) == ('Åbner' if sid == 'aabning' else 'Svarer'), f'{sid}: forkert rolle')
@@ -122,27 +122,28 @@ EKS += [
     ('svar_1hj', H('K84', 'Q92', 'KJ73', 'J62'), '2♥'),          # 10 hp, 3 hjerter
     ('svar_1hj', H('K84', 'QJ92', 'KJ7', 'T62'), '3♥'),          # 10 hp, 4 hjerter: 3♥ og ikke 2♥
     ('svar_1hj', H('K84', 'T9', 'KJ73', 'QJ62'), '1NT'),         # 10 hp, 2 hjerter
-    ('svar_1hj', H('KJ4', 'AQ92', 'KJ7', 'Q62'), '2NT'),         # 16 hp, 4 hjerter, ingen korthed: Jacoby
-    ('svar_1hj', H('4', 'AQ92', 'KJ75', 'QJ62'), '3♠'),          # splinter i spar
-    ('svar_1hj', H('A84', 'AQ92', '5', 'KJ762'), '4♦'),          # splinter i ruder
-    ('svar_1hj', H('A84', 'AQ92', 'KJ762', '5'), '4♣'),          # splinter i klør
     ('svar_1hj', H('A4', '92', 'KQ763', 'AKJ2'), '2♦'),          # 17 hp, 5 ruder
     ('svar_1hj', H('A4', '92', 'KJ73', 'AKJ62'), '2♣'),          # 5 klør, 14 hp
     ('svar_1hj', H('AQ84', 'T9', 'KJ73', 'QJ6'), '1♠'),          # 13 hp, 4 spar, 2 hjerter
     ('svar_1sp', H('9842', 'T92', 'J73', '962'), 'Pas'),
     ('svar_1sp', H('K84', 'Q92', 'KJ73', 'J62'), '2♠'),          # 3 spar, 10 hp
     ('svar_1sp', H('QJ84', 'K92', 'KJ7', 'T62'), '3♠'),          # 4 spar, 10 hp
-    ('svar_1sp', H('AQ84', 'KJ92', 'KJ7', '62'), '2NT'),         # 14 hp, 4 spar, ingen korthed
     ('svar_1sp', H('AJ4', 'KJ92', 'KJ7', 'Q62'), '3NT'),         # 3 spar, 4-3-3-3, 15 hp
     ('svar_1sp', H('A4', 'KJ762', 'Q73', 'KJ6'), '2♥'),          # 5 hjerter, 2 spar, 14 hp
-    ('svar_1sp', H('AQ84', 'KJ92', '5', 'KJ76'), '4♦'),          # splinter
-    ('svar_1sp', H('AQ84', '5', 'KJ92', 'KJ76'), '4♥'),          # splinter i hjerter
-    ('svar_1sp', H('AQ84', 'KJ76', 'KJ92', '5'), '4♣'),          # splinter i klør
     ('svar_1sp', H('K84', 'T9', 'KJ73', 'QJ62'), '2♠'),
     ('svar_1sp', H('K4', 'T9', 'KJ73', 'QJ962'), '1NT'),         # 2 spar, 10 hp
 ]
 # Uden for afgrænsningen: 5-5 i majorerne, 5 major med 6 klør, 6 spar med 5 hjerter (6–10 hp), 6 spar under 6 hp, 7 ruder under 11 hp
-UDEN = [('svar_1kl', H('KQ84', 'AJ72', 'K973', '6')), ('svar_1kl', H('KQ84', 'AJ72', '6', 'K973')), ('svar_1kl', H('K4', '82', 'QJ98532', '64')), ('svar_1kl', H('QJ8752', 'K98752', '2', '')),
+UDEN = [  # 4+ trumf og 13+ hp: Jacoby 2NT og splinter har egne trænere
+        ('svar_1hj', H('KJ4', 'AQ92', 'KJ7', 'Q62')),
+        ('svar_1hj', H('A84', 'AQ92', '5', 'KJ762')),
+        ('svar_1hj', H('A84', 'AQ92', 'KJ762', '5')),
+        ('svar_1sp', H('AQ84', 'KJ92', 'KJ7', '62')),
+        ('svar_1sp', H('AQ84', 'KJ92', '5', 'KJ76')),
+        ('svar_1sp', H('AQ84', '5', 'KJ92', 'KJ76')),
+        ('svar_1sp', H('AQ84', 'KJ76', 'KJ92', '5')),
+        ('svar_1hj', H('4', 'AQ92', 'KJ75', 'QJ62')),
+        ('svar_1kl', H('KQ84', 'AJ72', 'K973', '6')), ('svar_1kl', H('KQ84', 'AJ72', '6', 'K973')), ('svar_1kl', H('K4', '82', 'QJ98532', '64')), ('svar_1kl', H('QJ8752', 'K98752', '2', '')),
         ('svar_1kl', H('KQ872', 'AJ872', '6', 'K9')), ('svar_1kl', H('K4', '8', 'QJ853', 'AK642')), ('aabning', H('KQJ72', 'AQ872', 'K7', '6')), ('aabning', H('KQJ72', 'A', 'K', 'Q96432')),
         ('aabning', H('KQJ872', 'K8765', '23', '')), ('aabning', H('J98752', '82', 'K7', '643')),
         ('aabning', H('K4', '82', 'QJ98532', '64')),
@@ -265,8 +266,6 @@ for sid, M_, A_ in (('svar_1hj', 'H', 'S'), ('svar_1sp', 'S', 'H')):
             skal(10 <= hp <= 12 and t >= 4, f'{sid}: 3{trumf} med {hp} hp og {t} trumf')
         elif melding == '3NT':
             skal(13 <= hp <= 15 and t == 3 and h.jaevn and max(lens.values()) <= 4, f'{sid}: 3NT med {hp} hp')
-        elif melding == '2NT':
-            skal(hp >= 13 and t >= 4 and min(lens.values()) >= 2, f'{sid}: 2NT med {hp} hp')
         elif melding == '1NT':
             skal(8 <= hp <= 12 and t <= 2 and lens['S' if M_ == 'H' else 'H'] <= 3 or (sid == 'svar_1sp' and 8 <= hp <= 12 and t <= 2), f'{sid}: 1NT med {hp} hp')
         elif melding == '1♠':
@@ -275,8 +274,6 @@ for sid, M_, A_ in (('svar_1hj', 'H', 'S'), ('svar_1sp', 'S', 'H')):
             skal(hp >= 12 and t <= 3, f'{sid}: {melding} (to over en) med {hp} hp')
         elif melding == '2♠' and sid == 'svar_1hj':
             skal(hp <= 9 and lens['S'] >= 6 and t <= 2, f'{sid}: 2♠ med {hp} hp')
-        elif melding in ('3♠', '4♣', '4♦', '4♥'):
-            skal(hp >= 13 and t >= 4, f'{sid}: splinter {melding} med {hp} hp')
 
 # --- Puljen -------------------------------------------------------------------------------------------------------
 sti = os.path.join(ROD, 'pools', 'grundsystem-praecisionskloer.json')
