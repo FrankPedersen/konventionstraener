@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZcvXckQgIKMyk4+h04UmcIQUZJFlXw4hFVLt3xU5N5c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9daDbUjC/fw3V5+evYoJPbfkkpRjty34tJO2c3WF0Do='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Konventionstræner</title>
@@ -134,6 +134,15 @@ function card(k){
     : `<div class="kort kommer">${body}<span class="kort-cta">${T('Kommer', 'Coming')}</span></div>`;
 }
 
+// Grundsystemerne har én fælles indgang: ét kort med et link pr. system til Grundsystemer-siden.
+const SYSTEMORDEN = ['2-over-1', 'dansk-bridge-standard', 'nordisk-standard', 'polsk-klor', 'praecisionskloer', 'center-system'];
+function systemvalg(items){
+  const plads = k => SYSTEMORDEN.indexOf(k.id.replace('grundsystem-', ''));
+  const links = [...items].sort((a, b) => plads(a) - plads(b)).map(k => `<a class="pill" href="grundsystemer/#${esc(k.id.replace('grundsystem-', ''))}">${suits(k.titel.replace(/^[^:]+: /, ''))}</a>`).join('');
+  return `<div class="systemvalg"><h4>${T('Vælg grundsystem', 'Choose a basic system')}</h4>`
+    + `<p>${T('Træner og konventionskort for hvert system.', 'Trainer and convention card for each system.')}</p><div class="pills">${links}</div></div>`;
+}
+
 function renderRecent(){
   const ks = recent().map(id => SHOWN.find(k => k.id === id)).filter(k => k && k.status === 'klar').slice(0, 3);
   $('senest').hidden = !ks.length;
@@ -154,8 +163,8 @@ function renderTrainers(){
       <div class="del-head"><h2 id="del-${esc(p.id)}">${esc(p.navn)}</h2>${p.linje ? `<p>${esc(p.linje)}</p>` : ''}</div>
       ${p.emner.map(e => `
       <div class="emne" id="${esc(e.id)}">
-        <div class="emne-head"><h3>${esc(e.navn)}</h3><span>${count(e.items.length)}</span></div>
-        <div class="kortgrid">${e.items.map(card).join('')}</div>
+        <div class="emne-head"><h3>${esc(e.navn)}</h3><span>${e.id === 'grundsystemer' ? `${e.items.length} ${e.items.length === 1 ? 'system' : T('systemer', 'systems')}` : count(e.items.length)}</span></div>
+        ${e.id === 'grundsystemer' ? systemvalg(e.items) : `<div class="kortgrid">${e.items.map(card).join('')}</div>`}
       </div>`).join('')}
     </section>`).join('');
 }
