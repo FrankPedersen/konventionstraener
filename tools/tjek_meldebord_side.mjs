@@ -213,6 +213,11 @@ try {
   tjek((await kør(`document.querySelectorAll('.mb-filt .mb-plads').length`)) === 4 && !/▮/.test(await kør('document.querySelector(".mb-filt").textContent')), 'gennemgang: alle fire hænder er åbne');
   tjek(await findes('[data-h="pbn"]') && await findes('[data-h="kopierForloeb"]') && await findes('[data-h="naeste"]'), 'gennemgang: PBN, kopiér meldeforløb og næste spil');
 
+  // Dommen over kontrakten (SPEC-meldebord-dom.md)
+  const domFaerdig = `(() => { const t = document.querySelector('#mb-dom')?.textContent || ''; return (/(bedste|best)/.test(t) && !/(Regner|Prøver|Calculating|Trying|calculating)/.test(t)) ? t : ''; })()`;
+  const d1 = await venterPå(domFaerdig, 90000, 'dommen er regnet');
+  tjek(/Jeres kontrakt: 3NT/.test(d1) && /Det bedste/.test(d1) && /20 andre fordelinger/.test(d1) && /Dobbeltdummy/.test(d1), 'dommen: kontrakt, bedste, andre fordelinger og forbehold', d1);
+
   // 4. Ugyldige links
   for (const [h, tekstDel] of [['b=kort', /ikke læses som et bord/], ['b=' + 'A'.repeat(18) + '&g=N&n=1&z=None&d=S', /ikke læses|mangler/]]) {
     await kør(`history.replaceState(null, '', '#' + ${str(h)}); location.reload(); true`);
@@ -318,6 +323,8 @@ try {
         const p = await kør(`!!document.querySelector('[data-bud="Pas"]:not(:disabled)')`);
         if (p) await bud('Pas'); else await brugLink();
       }
+      await venterPå(domFaerdig, 90000, 'dommen er regnet');
+      if (process.env.BILLEDER) writeFileSync(join(process.env.BILLEDER, `dom-${lang}-${b}.png`), Buffer.from((await send('Page.captureScreenshot', { captureBeyondViewport: true })).result.data, 'base64'));
       ud = await udenScroll();
       tjek(ud <= 0, `gennemgangen ved ${b} px, ${lang}: ingen vandret scroll`, `${ud} px`);
     }
