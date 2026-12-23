@@ -41,8 +41,8 @@ SIDS = ['svarer_1hj', 'svarer_1sp', 'aabner_1hj', 'aabner_1sp', 'aabner_1hj_1sp'
 skal(K.titel.startswith('Grundsystem'), f'Titlen blev {K.titel!r}')
 skal(set(SIDS) <= set(K.raekkefoelge) and len(K.raekkefoelge) == 117, f'{len(K.raekkefoelge)} situationer (117 ventet): {sorted(set(SIDS) - set(K.raekkefoelge))} mangler')
 skal(not K.manglende_mål(), f'Løse naeste-henvisninger: {K.manglende_mål()}')
-FORV = {'svarer_1hj': ['Pas', '4♥', '2♥', '3♥', '2NT', '3♠', '4♣', '4♦', '1♠', '1NT', '2♦', '2♣'],
-        'svarer_1sp': ['Pas', '4♠', '2♠', '3♠', '2NT', '4♥', '4♣', '4♦', '1NT', '2♥', '2♦', '2♣'],
+FORV = {'svarer_1hj': ['Pas', '4♥', '2♥', '3♥', '1♠', '1NT', '2♦', '2♣'],
+        'svarer_1sp': ['Pas', '4♠', '2♠', '3♠', '1NT', '2♥', '2♦', '2♣'],
         'aabner_1hj': ['2NT', '4♥', '3♥', '2♥', '2♠', '3♦', '3♣', '2♦', '2♣'],
         'aabner_1sp': ['2NT', '4♠', '3♠', '2♠', '3♥', '2♥', '3♦', '3♣', '2♦', '2♣'],
         'aabner_1hj_1sp': ['4♠', '3♠', '2♠', '2NT', '4♥', '3♥', '2♥', '3♦', '3♣', '1NT', '2♦', '2♣'],
@@ -102,12 +102,10 @@ EKS = [
     ('aabner_1hj', H('Q4', 'AJ953', 'Q72', 'K63'), '2♣'),           # 3-3 minor, 12 hp
     # svarers 2. melding og de efterfølgende meldinger (forslaget, 22. december 2026)
     ('svarer_1hj', H('A84', 'KJ2', 'QJ3', 'KJ64'), '2♣'),           # 15 hp uden 5-farve: 2 over 1 på 4 kort
-    ('svarer_1hj', H('A84', 'KJ52', 'AQ3', 'KJ6'), '2NT'),          # Jacoby 2NT
     ('svarer_1hj', H('A84', 'KJ2', 'Q3', 'J9643'), '1NT'),          # 11 hp og 3 trumf: forcerende 1NT, støtten næste gang
     ('svarer_1hj', H('84', 'KQ853', 'A6', 'QJ84'), '3♥'),           # 12 hp, 5 hjerter
     ('svarer_1hj', H('4', 'KQ853', 'A8643', '84'), '4♥'),           # 9 hp, 5 hjerter og en singleton: til spil
     ('svarer_1sp', H('KQ853', 'K4', 'A86', '854'), '3♠'),           # 12 hp, 5 spar
-    ('svarer_1sp', H('KQ85', '4', 'A8643', 'K54'), '4♥'),           # splinter, 12 hp
     ('aa_1hj_2kl', H('A4', 'AKQ532', 'K53', '65'), '3♥'),           # solid 6-farve
     ('aa_1sp_2hj', H('AQJ53', 'K4', 'A532', '65'), '2♠'),           # 5-korts spar, minimum
     ('sv2_1hj_1sp_2kl', H('AQ84', 'K2', 'Q53', 'J854'), '3♣'),      # 12 hp, klør: invit
@@ -128,7 +126,7 @@ for sid, h, forventet in EKS:
         continue
     skal(K.svar(sid, mål)[0] == forventet, f'{sid}: forventede {forventet}, fik {K.svar(sid, mål)[0]} (hp {mål.hp})')
 # Uden for afgrænsningen: 5+ spar ved siden af hjerterne efter 1NT, jævn 20 hp, og en hånd, der ville have hævet i stedet for at melde 1NT
-UDEN = [('aabner_1hj', H('AQJ84', 'AKJ953', '3', 'K')), ('aabner_1hj_2hj', H('AK', 'AKJ53', 'Q32', 'K65')), ('sv2_1hj_1nt_2kl', H('A84', 'KJ2', 'J974', '643'))]
+UDEN = [('svarer_1hj', H('A84', 'KJ52', 'AQ3', 'KJ6')), ('svarer_1sp', H('KQ85', '4', 'A8643', 'K54')), ('aabner_1hj', H('AQJ84', 'AKJ953', '3', 'K')), ('aabner_1hj_2hj', H('AK', 'AKJ53', 'Q32', 'K65')), ('sv2_1hj_1nt_2kl', H('A84', 'KJ2', 'J974', '643'))]
 for sid, h in UDEN:
     mål = R.Haand(h)
     skal(sum(len(v) for v in h.values()) == 13, f'Uden-hånden i {sid} har ikke 13 kort')
@@ -194,10 +192,6 @@ for sid in SIDS:
                 skal(10 <= hp <= 12 and 4 <= n <= 5, f'{sid}: {melding} med {hp} hp og {n} trumf')
             elif melding == '4' + sym:
                 skal((hp <= 9 and n >= 5) or (10 <= hp <= 12 and n >= 6), f'{sid}: {melding} med {hp} hp og {n} trumf')
-            elif melding == '2NT':
-                skal(n >= 4 and hp >= 13, f'{sid}: Jacoby 2NT med {hp} hp og {n} trumf')
-            elif melding in ('3♠', '4♣', '4♦', '4♥'):
-                skal(11 <= hp <= 14 and n >= 4 and kort <= 1, f'{sid}: splinter {melding} med {hp} hp, {n} trumf og korteste farve {kort}')
             elif melding == '1NT':
                 skal(6 <= hp <= 12 and n <= 3, f'{sid}: 1NT med {hp} hp')
             elif melding == '1♠':
