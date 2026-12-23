@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-clp7Iksiwvq0u5q3ABq/rNOTWuK7UZPdIZVMA/rIEJQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UzYqtQOra0SSSCOoHuUfqZVwbAnkziQ1LWqPoOMK5UY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Træning — Konventionstræner</title>
@@ -269,19 +269,23 @@ function resolveForProfile(h, profile){
   if (profile === 'grund' && h.aftale) return null;
   return h;
 }
+// Nogle puljer skriver doblingen "Dobl"; knappen hedder "X". Uden oversættelsen kan svaret ikke vælges.
+const knap = call => call === 'Dobl' ? 'X' : call;
 function buildQuestion(h, sit){
-  const others = shuffle(sit.calls.filter(c => c !== h.correct)).slice(0, 3);
+  const calls = sit.calls.map(knap), correct = knap(h.correct);
+  const auction = sit.auction.map(([who, call]) => [who, knap(call)]);
+  const others = shuffle(calls.filter(c => c !== correct)).slice(0, 3);
   return {
     role: sit.rolle || '',
     note: sit.note || '',
-    auction: sit.auction,
-    lowest: Math.max(...sit.auction.map(([, call]) => callRank(call))) + 1,
-    allowX: !!sit.allowX,
+    auction,
+    lowest: Math.max(...auction.map(([, call]) => callRank(call))) + 1,
+    allowX: !!sit.allowX || calls.includes('X') || correct === 'X',
     allowXX: !!sit.allowXX,
     hand: POOL_SUITS.map(([k, sym]) => [sym, h.hand[k].map(r => RANK_NAMES[r] || r).join(' ') || '—']),
     hp: h.hp, sp: h.sp,
-    correct: h.correct,
-    hints: shuffle([h.correct, ...others]),
+    correct,
+    hints: shuffle([correct, ...others]),
     why: h.why, zone: h.zone, aftale: !!h.aftale,
     bonus: { ...sit.bonus, options: shuffle(sit.bonus.options) }
   };
