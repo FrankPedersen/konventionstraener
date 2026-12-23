@@ -1,6 +1,6 @@
 // Systembygger: siden (SPEC-systembygger.md). Al tekst sættes med textContent, aldrig som HTML.
 import { dbfNummer, status, niveau, konflikter, validerSystem, tilMarkdown, tomtSystem, alerteringer, valgLinjer, effektiveSvar, valgStatus, oversigt, kanVaereTom, tommeRubrikker, BLUFF, bluffTekst, erObligatorisk } from './logik.js';
-import { ARK, KORT_AFSTAND, Y, UDSPIL, felter, kortTekster, kortLinje } from './dbf.js';
+import { ARK, KORT_AFSTAND, R, Y, UDSPIL, felter, kortTekster, kortLinje } from './dbf.js';
 import { ARK as STORT, storeTekster } from './dbf-stort.js';
 
 const NOEGLE = 'systembygger:v1';
@@ -59,10 +59,11 @@ function saetModul(id, til) {
 }
 
 function laesSkabelon(navn) {
-  const { navne, bluff } = sys;
+  const { navne, bluff, udspil } = sys;
   sys = JSON.parse(JSON.stringify(skabeloner[navn]));
   if (navn !== 'tomt' && navne) sys.navne = navne;
   if (navn !== 'tomt' && bluff) sys.bluff = bluff;
+  if (navn !== 'tomt' && udspil) sys.udspil = udspil;
   for (const id of sys.moduler) for (const [rid, t] of Object.entries(moduler.find((x) => x.id === id).tekst || {})) {
     const nu = (sys.svar[rid] || '').split('\n').filter(Boolean);
     if (!nu.includes(t)) sys.svar[rid] = [...nu, t].join('\n');
@@ -70,7 +71,7 @@ function laesSkabelon(navn) {
   gem();
 }
 
-const erUdfyldt = () => Object.keys(sys.svar).length || Object.keys(sys.valg || {}).length || sys.moduler.length || sys.bluff;
+const erUdfyldt = () => Object.keys(sys.svar).length || Object.keys(sys.valg || {}).length || sys.moduler.length || sys.bluff || sys.udspil;
 
 // ?skabelon=<id> fra Grundsystemer-siden. Et tomt system får skabelonen med det samme; et udfyldt røres ikke uden et ja.
 let tilbudt = null;
@@ -105,11 +106,13 @@ function niveauValg() {
 
 function start() {
   const navnefelt = (k, t) => el('label', {}, t, el('input', { type: 'text', inputmode: 'numeric', maxlength: 12, value: dbfNr(k), oninput: (e) => { (sys.navne ||= {})[k] = e.target.value; gem(); } }));
+  const personfelt = (k, t) => el('label', {}, t, el('input', { type: 'text', maxlength: 40, autocomplete: 'off', value: (sys.navne || {})[k] || '', oninput: (e) => { (sys.navne ||= {})[k] = e.target.value; gem(); } }));
   return el('section', {},
     el('h2', {}, 'Start'),
     el('p', {}, 'Systembyggeren beskriver jeres system rubrik for rubrik. Rubrikkerne følger DBf’s store systemkort. Alt gemmes kun i denne browser; der er ingen login og ingen cookies.'),
-    el('p', { class: 'sb-forklaring' }, 'DBf-numrene kommer med på systemkortet. De gemmes kun i denne browser og i jeres egen fil.'),
+    el('p', { class: 'sb-forklaring' }, 'Navne og DBf-numre kommer med på systemkortet. De gemmes kun i denne browser og i jeres egen fil.'),
     niveauValg(),
+    el('div', { class: 'sb-raekke' }, personfelt('navn1', 'Navn a '), personfelt('navn2', 'Navn b ')),
     el('div', { class: 'sb-raekke' }, navnefelt('spiller1', 'DBf-nr. a '), navnefelt('spiller2', 'DBf-nr. b ')),
     tilbudt ? el('div', { class: 'sb-besked', role: 'status' }, `Der ligger allerede et udfyldt system her, så skabelonen ${tilbudt[1]} er ikke indlæst. `,
       el('button', { type: 'button', class: 'sb-knap', onclick: () => {
@@ -138,6 +141,23 @@ function bluffValg() {
     [['a', 'spiller1'], ['b', 'spiller2']].map(([n, k]) => el('div', { class: 'sb-raekke sb-bluff', role: 'group', 'aria-label': 'Bluff, spiller ' + n },
       el('span', {}, 'Spiller ' + n),
       BLUFF.map((v) => el('label', {}, el('input', { type: 'checkbox', 'data-bluff': `${k} ${v}`, checked: sys.bluff?.[k] === v, onchange: (e) => saet(k, e.target.checked ? v : '') }), v)))));
+}
+
+// Udspilstabellen nederst på det lille kort: i hver kombination markeres det kort, der spilles ud.
+function udspilFane() {
+  const vaelg = (hvor, n, i) => {
+    const alle = { ...sys.udspil }, o = { ...alle[hvor] };
+    if (o[n] === i) delete o[n]; else o[n] = i;
+    if (Object.keys(o).length) alle[hvor] = o; else delete alle[hvor];
+    if (Object.keys(alle).length) sys.udspil = alle; else delete sys.udspil;
+    gem(); tegn();
+    rod.querySelector(`[data-udspil="${hvor} ${n} ${i}"]`)?.focus();
+  };
+  return el('section', {}, el('h2', {}, 'Udspil'),
+    el('p', {}, 'I hver kombination markeres det kort, der spilles ud. Det understreges på det lille systemkort.'),
+    [['farve', 'Udspil mod farve'], ['sans', 'Udspil mod UT']].map(([hvor, titel]) => [el('h3', {}, titel),
+      el('div', { class: 'sb-udspil' }, UDSPIL.flatMap((rk, r) => rk.map((komb, k) => el('div', { class: 'sb-komb', role: 'group', 'aria-label': `${titel}: ${komb}` },
+        komb.split(' ').map((kort, i) => el('button', { type: 'button', 'data-udspil': `${hvor} ${r}-${k} ${i}`, 'aria-pressed': String(sys.udspil?.[hvor]?.[`${r}-${k}`] === i), onclick: () => vaelg(hvor, `${r}-${k}`, i) }, kort))))))]));
 }
 
 function modulerFane() {
@@ -333,7 +353,9 @@ function tegning() {
     for (const r of [22, 24, 26]) linje(x.V, Y[r], x.DELER, Y[r]);
     linje(x.MIDT, Y[3], x.MIDT, Y[21]);
     linje(x.DELER, Y[0], x.DELER, Y[27]); linje(x.HV, Y[0], x.HV, Y[27]);
-    t(98, bund(0), 'a:'); t(197, bund(0), 'b:');
+    linje(x.V, Y[0] + R, x.DELER, Y[0] + R);
+    t(98, Y[0] + R - 2.8, 'a:'); t(197, Y[0] + R - 2.8, 'b:');
+    t(98, bund(0), 'Medlemsnumre:', { 'font-weight': 700 });
     t(98, bund(1), 'Grundsystem:', { 'font-weight': 700 });
     t(98, bund(2), 'Bluff:', { 'font-weight': 700 });
     [[120, 'aldrig'], [141, 'a'], [157, 'b'], [172, '/  sjældent'], [210, 'a'], [226, 'b'], [241, '/  ofte'], [263, 'a'], [279, 'b']].forEach(([x0, ord]) => t(x0, bund(2), ord));
@@ -349,7 +371,15 @@ function tegning() {
     t(430, bund(1), '4. hånd');
     for (const [titel, x0] of [['Udspil mod farve:', 302], ['Udspil mod UT:', 402]]) {
       t(x0, Y[21] + 9, titel, { 'font-weight': 700 });
-      UDSPIL.forEach((rk, i) => rk.forEach((k, j) => t(x0 + j * 31, Y[21] + 18.5 + i * 8, k, { 'font-size': 7.5 })));
+      const hvor = x0 === 302 ? 'farve' : 'sans';
+      UDSPIL.forEach((rk, i) => rk.forEach((k, j) => {
+        const celle2 = svg('text', { x: x0 + j * 31, y: Y[21] + 18 + i * 7.6, 'font-size': 7.5 });
+        k.split(' ').forEach((kort, n) => {
+          if (n) celle2.append(' ');
+          celle2.append(svg('tspan', sys.udspil?.[hvor]?.[`${i}-${j}`] === n ? { 'text-decoration': 'underline', 'font-weight': 700 } : {}, kort));
+        });
+        g.append(celle2);
+      }));
     }
     // Krydser fra Start: aldrig, sjældent og ofte har hver en boks til a og en til b.
     [['spiller1', 0], ['spiller2', 16]].forEach(([k, forskudt]) => {
@@ -368,7 +398,16 @@ const celle = (c, dy = 0) => el('div', { class: 'sb-celle', 'data-navn': c.navn,
 /** Hele A4-arket med to ens udfyldte kort. */
 function arket(tekster) {
   const ark = el('div', { class: 'sb-ark' }, tegning());
-  for (const dy of [0, KORT_AFSTAND]) for (const c of tekster.celler) if (c.tekst) ark.append(celle(c, dy));
+  // En celle over flere linjer deles, så hver linje får sin egen tekst, og kortets streger bliver stående.
+  for (const dy of [0, KORT_AFSTAND]) for (const c of tekster.celler) {
+    if (!c.tekst) continue;
+    const n = c.raekker || 1;
+    for (let i = 0; i < n; i++) {
+      const e = celle({ ...c, y: c.y + (i * (c.h + 1.2)) / n, h: (c.h + 1.2) / n - 1.2, tekst: i ? '' : c.tekst }, dy);
+      if (n > 1) { e.dataset.gruppe = c.navn + dy; e.dele = c.dele; e.hel = c; }
+      ark.append(e);
+    }
+  }
   return ark;
 }
 
@@ -383,10 +422,40 @@ function storSide(side) {
   return ark;
 }
 
+/** Lægger en celles aftaler på dens linjer med én skriftstørrelse. Kan det ikke lade sig gøre, samles linjerne til ét felt. */
+function fordel(linjer) {
+  const dele = linjer[0].dele;
+  const bred = (c) => c.firstChild.getBoundingClientRect().width > c.clientWidth - 1;
+  for (const c of linjer) c.firstChild.style.whiteSpace = 'nowrap';
+  for (let s = 7.5; s >= 6; s -= 0.25) {
+    let i = 0;
+    for (const c of linjer) {
+      c.style.fontSize = s + 'pt';
+      let tekst = '';
+      while (i < dele.length) {
+        c.firstChild.textContent = tekst ? `${tekst}; ${dele[i]}` : dele[i];
+        if (bred(c)) break;
+        tekst = c.firstChild.textContent; i++;
+      }
+      c.firstChild.textContent = tekst;
+    }
+    if (i === dele.length) return;
+  }
+  const [foerste, ...resten] = linjer;
+  foerste.style.height = foerste.hel.h + 'pt';
+  foerste.firstChild.style.whiteSpace = 'normal';
+  foerste.firstChild.textContent = dele.join('; ');
+  delete foerste.dataset.gruppe;
+  for (const c of resten) c.remove();
+}
+
 /** Gør skriften mindre, til teksten er i sin celle. Giver navnene på de celler, hvor den ikke kan være. */
 function tilpas(ark) {
   const forLange = new Set();
-  for (const c of ark.querySelectorAll('.sb-celle')) {
+  const grupper = new Map();
+  for (const c of ark.querySelectorAll('.sb-celle[data-gruppe]')) grupper.set(c.dataset.gruppe, [...(grupper.get(c.dataset.gruppe) || []), c]);
+  for (const linjer of grupper.values()) fordel(linjer);
+  for (const c of ark.querySelectorAll('.sb-celle:not([data-gruppe])')) {
     let s = 7.5;
     const over = () => c.scrollHeight > c.clientHeight + 1 || c.scrollWidth > c.clientWidth + 1;
     c.style.fontSize = s + 'pt';
@@ -523,7 +592,7 @@ function hentOgGem() {
 // Forløbet i fire trin (SPEC-systembygger-forloeb.md). Hvert trin har en eller flere visninger.
 const TRIN = [
   ['Start', [['start', 'Start', start]]],
-  ['Udfyld', [['guide', 'Guide', guide], ['valg', 'Alle felter', valgFane], ['moduler', 'Moduler', modulerFane]]],
+  ['Udfyld', [['guide', 'Guide', guide], ['valg', 'Alle felter', valgFane], ['udspil', 'Udspil', udspilFane], ['moduler', 'Moduler', modulerFane]]],
   ['Tjek', [['aftalen', 'Dokument', aftalen], ['ovs', 'Oversigtsark', oversigtFane], ['kort', 'Systemkort', kortFane], ['alerter', 'Alerteringer', alerter]]],
   ['Gem og print', [['hent', 'Gem og print', hentOgGem]]]];
 const sidst = {};

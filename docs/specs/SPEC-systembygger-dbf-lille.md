@@ -17,3 +17,10 @@ Frank sendte et billede af DBf's lille systemkort (inderside, to kort pr. A4) og
 ## Accepttest
 
 `node --test tools/systembygger.test.mjs`; udskrift til PDF giver én A4-side; ingen vandret scroll ved 320, 390 og 1280 px.
+
+## Udfyldt som et håndskrevet DBf-kort (Franks eksempel 23. december 2026)
+
+- Parret skriver selv navne (a og b); de gemmes kun i browseren. Medlemsnumrene står på deres egen linje.
+- 1♥ og 1♠ har hver sin åbningslinje (to og én). Svarene på de to majorer deler tre linjer.
+- En celle over flere linjer får aftalerne fordelt linje for linje (6–7,5 pt). Er der for meget, samles linjerne til ét felt.
+- Udspil: i hver kombination markeres kortet under Udfyld → Udspil, og det understreges på kortet.

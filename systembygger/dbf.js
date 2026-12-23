@@ -4,12 +4,14 @@ import { effektiveSvar, dbfNummer, tilLilleKort } from './logik.js';
 
 export const ARK = { b: 595, h: 842 };
 export const KORT_AFSTAND = 400; // kort nr. 2 står så meget lavere
-// Vandrette linjer; række i går fra Y[i] til Y[i+1].
-export const Y = [52.7, 65, 77, 89, 101, 113.2, 125.2, 137.2, 149.2, 161.3, 173.5, 185.5, 197.5, 209.7, 221.7, 233.7, 245.7, 257.9, 269.9, 281.9, 293.9, 306.2, 318.2, 330.2, 342.2, 354.4, 366.4, 377.9];
+// Vandrette linjer; række i går fra Y[i] til Y[i+1]. Række 0 er delt i to linjer: navne og medlemsnumre.
+const TOP = 50;
+export const R = 11.7;
+export const Y = [TOP, ...Array.from({ length: 27 }, (_, i) => Math.round((TOP + (i + 2) * R) * 10) / 10)];
 const V = 95.6, MIDT = 195.9, DELER = 296.2, HV = 298.1, H = 499.3;
 
 // Åbningerne til venstre: [mærke, første række, antal rækker, tekststart, åbninger i cellen]
-const AABNINGER = [['1♣', 4, 2, 114, ['1c']], ['1♦', 6, 2, 114, ['1d']], ['1♥/♠', 8, 3, 122, ['1h', '1s']], ['1UT', 11, 2, 118, ['1nt']], ['2♣', 13, 2, 114, ['2c']],
+const AABNINGER = [['1♣', 4, 2, 114, ['1c']], ['1♦', 6, 2, 114, ['1d']], ['1♥', 8, 2, 114, ['1h']], ['1♠', 10, 1, 114, ['1s']], ['1UT', 11, 2, 118, ['1nt']], ['2♣', 13, 2, 114, ['2c']],
   ['2♦', 15, 1, 114, ['2d']], ['2♥', 16, 1, 114, ['2h']], ['2♠', 17, 1, 114, ['2s']], ['2UT', 18, 1, 118, ['2nt']], ['3/4 i farve', 19, 1, 136, ['3c', '3d', '3h', '3s', '4c', '4d', '4h', '4s']], ['3UT', 20, 1, 118, ['3nt']]];
 // Nederst til venstre: [mærke, første række, antal rækker, tekststart, rubrikker]
 const NEDERST = [['Spec. dobl.', 21, 2, 137, ['specielle-doblinger', 'oplysningsdobling']], ['Slemkonv.', 23, 2, 136, ['slemkonventioner']], ['Øvr. konv.', 25, 2, 134, ['vigtige-oplysninger', 'kravsituationer', 'aabent-forsvar']]];
@@ -27,15 +29,19 @@ const boks = (x0, x1, række, antal) => ({ x: x0, y: Y[række], b: x1 - x0, h: Y
 export function felter() {
   const celler = [];
   for (const [m, r, n, x, åbn] of AABNINGER) {
-    celler.push({ navn: m + ' åbning', ...boks(x, MIDT - 1, r, n), rubrikker: åbn.map((a) => `aab-${a}-besk`) });
-    celler.push({ navn: m + ' svar', ...boks(MIDT + 1.5, DELER - 1, r, n), rubrikker: åbn.flatMap((a) => [`aab-${a}-svar`, `aab-${a}-videre`, `aab-${a}-forhaand`]) });
+    celler.push({ navn: m + ' åbning', ...boks(x, MIDT - 1, r, n), raekker: n, rubrikker: åbn.map((a) => `aab-${a}-besk`) });
+    // Svarene på de to majorer deler tre linjer, så intet svar tvinges ned på 1♠'s ene linje.
+    if (m === '1♠') continue;
+    const [navn, antal, koder] = m === '1♥' ? ['1♥/♠', 3, ['1h', '1s']] : [m, n, åbn];
+    celler.push({ navn: navn + ' svar', ...boks(MIDT + 1.5, DELER - 1, r, antal), raekker: antal, rubrikker: koder.flatMap((a) => [`aab-${a}-svar`, `aab-${a}-videre`, `aab-${a}-forhaand`]) });
   }
-  for (const [m, r, n, x, rubrikker] of NEDERST) celler.push({ navn: m, ...boks(x, DELER - 1, r, n), rubrikker });
-  for (const [m, r, n, x, rubrikker] of HOEJRE) if (rubrikker.length) celler.push({ navn: m, ...boks(x, m === '1UT' ? 428 : H - 1, r, n), rubrikker });
+  for (const [m, r, n, x, rubrikker] of NEDERST) celler.push({ navn: m, ...boks(x, DELER - 1, r, n), raekker: n, rubrikker });
+  for (const [m, r, n, x, rubrikker] of HOEJRE) if (rubrikker.length) celler.push({ navn: m, ...boks(x, m === '1UT' ? 428 : H - 1, r, n), raekker: n, rubrikker });
   celler.push({ navn: '4. hånd', ...boks(459, H - 1, 1, 1), rubrikker: ['indmelding-4haand'] });
   celler.push({ navn: 'Grundsystem', ...boks(161, DELER - 1, 1, 1), rubrikker: ['grundsystem'] });
-  celler.push({ navn: 'a', ...boks(107, MIDT - 1, 0, 1), rubrikker: [], person: 'spiller1' });
-  celler.push({ navn: 'b', ...boks(206, DELER - 1, 0, 1), rubrikker: [], person: 'spiller2' });
+  celler.push({ navn: 'a', ...boks(107, MIDT - 1, 0, 1), h: R, rubrikker: [], person: 'navn1' });
+  celler.push({ navn: 'b', ...boks(206, DELER - 1, 0, 1), h: R, rubrikker: [], person: 'navn2' });
+  celler.push({ navn: 'Medlemsnumre', ...boks(172, DELER - 1, 0, 1), y: TOP + R, h: R, rubrikker: [], person: 'numre' });
   for (const c of celler) Object.assign(c, { x: c.x + 0.2, y: c.y + 0.6, b: c.b - 0.4, h: c.h - 1.2 });
   return { celler, aabninger: AABNINGER, nederst: NEDERST, hoejre: HOEJRE, x: { V, MIDT, DELER, HV, H } };
 }
@@ -55,12 +61,12 @@ export function kortTekster(system, valgData, rubrikker) {
   if (!String(system.svar?.['bluff-hyppighed'] || '').trim()) brugt.add('bluff-hyppighed');
   const celler = felter().celler.map((c) => {
     for (const r of c.rubrikker) brugt.add(r);
-    if (c.person) {
-      const nr = dbfNummer(system, c.person);
-      return { ...c, tekst: nr && `DBf-nr. ${nr}` };
-    }
-    const dele = c.rubrikker.flatMap((r) => (svar[r] || '').split(/\n|; /)).map((t) => t.trim()).filter(Boolean);
-    return { ...c, tekst: [...new Set(dele)].join('; ') };
+    if (c.person === 'numre') return { ...c, tekst: ['spiller1', 'spiller2'].map((k) => dbfNummer(system, k)).filter(Boolean).join(' / ') };
+    if (c.person) return { ...c, tekst: String((system.navne || {})[c.person] || '').trim() };
+    // Linjens eget navn gentages ikke: "1NT: 15–17 hp" bliver til "15–17 hp" på 1UT-linjen.
+    const eget = c.navn.match(/^(1UT|2UT|2♣)/)?.[1].replace('UT', 'NT');
+    const dele = c.rubrikker.flatMap((r) => (svar[r] || '').split(/\n|; /)).map((t) => t.trim()).map((t) => (eget && t.startsWith(eget + ': ') ? t.slice(eget.length + 2) : t)).filter(Boolean);
+    return { ...c, dele: [...new Set(dele)], tekst: [...new Set(dele)].join('; ') };
   });
   // Længde, kunstig og negativ dobling er det store korts kolonner; på det lille kort står de i beskrivelsen.
   const udenPlads = rubrikker.filter((r) => svar[r.id] && !brugt.has(r.id) && !/-(min|kunstig|negdbl)$/.test(r.id)).map((r) => r.dbf);

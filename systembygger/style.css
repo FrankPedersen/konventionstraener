@@ -109,6 +109,10 @@
 .sb-oblig{ font-weight:600; color:var(--sg-eyebrow, #8f4c0a); }
 .sb-nivkort{ font-size:.875rem; color:var(--sg-body); }
 .sb-link{ font:inherit; background:none; border:0; padding:0; min-width:44px; min-height:44px; text-decoration:underline; color:var(--sg-ink); cursor:pointer; }
+.sb-udspil{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr)); gap:var(--sg-space-xs); }
+.sb-komb{ display:flex; gap:4px; background:var(--sg-canvas); border-radius:var(--sg-radius-md); padding:var(--sg-space-xxs); }
+.sb-komb button{ font:inherit; width:44px; height:44px; flex:none; border:1px solid var(--sg-hairline); border-radius:var(--sg-radius-md); background:#fff; color:var(--sg-ink); cursor:pointer; }
+.sb-komb button[aria-pressed=true]{ background:var(--sg-ink); color:#fff; font-weight:700; text-decoration:underline; }
 .sb-egenraekke{ display:flex; flex-wrap:wrap; align-items:center; column-gap:var(--sg-space-lg); }
 .sb-egenraekke .sb-eget{ flex:1 1 16rem; max-width:34rem; }
 .sb label.sb-tom, .sb label.sb-lillekort{ min-height:44px; gap:var(--sg-space-xs); }
