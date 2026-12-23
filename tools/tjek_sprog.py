@@ -95,18 +95,18 @@ class Fagord(unittest.TestCase):
         for f, tekst in fagord.dansk_tekst():
             self.assertEqual(fagord.fund(tekst), [], f)
 
-    def test_fejler_hvis_man_skriver_knibning(self):
-        self.assertEqual(fagord.fund('Spil en knibning mod damen.'), [('knibning', 'kipning')])
-        self.assertTrue(fagord.fund(fagord.dansk_side("T('Tag en knibning', 'Take a finesse')")))
+    def test_fejler_hvis_man_skriver_kipning(self):
+        self.assertEqual(fagord.fund('Spil en kipning mod damen.'), [('kipning', 'knibning')])
+        self.assertTrue(fagord.fund(fagord.dansk_side("T('Tag en klørkipning', 'Take a finesse')")))
         self.assertEqual(fagord.fund('I snit giver det 9 stik.'), [])
 
-    def test_kipning_som_navneord_og_toppe(self):
+    def test_knibning_som_navneord_og_toppe(self):
         # Franks valg 31. oktober 2026 (SPEC-sprog-kipning-toppe.md)
-        for ord_ in ('kip', 'kippe', 'kipper', 'kippes', 'kippet', 'Kip'):
-            self.assertEqual(fagord.fund(f'Man skal {ord_} mod damen.'), [(ord_, 'kipning (som navneord)')], ord_)
-        for tekst in ('Fald eller kipning', 'Med 9 kort spil på fald.', 'fald = 53,1 %'):
+        for ord_ in ('kip', 'kippe', 'kippet', 'Kip', 'knibe', 'kniber', 'knibes'):
+            self.assertEqual(fagord.fund(f'Man skal {ord_} mod damen.'), [(ord_, 'knibning (som navneord)')], ord_)
+        for tekst in ('Fald eller knibning', 'Med 9 kort spil på fald.', 'fald = 53,1 %'):
             self.assertEqual([h for _, h in fagord.fund(tekst)], ['toppe farven'], tekst)
-        self.assertEqual(fagord.fund('Kipning, kipningen og kipninger; toppe og toppes; damen falder; i givet fald.'), [])
+        self.assertEqual(fagord.fund('Knibning, knibningen og knibninger; toppe og toppes; damen falder; i givet fald.'), [])
 
     def test_frafald_kun_om_hold_up(self):
         # "frafald" og "falde fra" bruges kun om hold-up (Franks valg 31. oktober 2026)
@@ -134,7 +134,7 @@ class Ordlisten(unittest.TestCase):
     def test_ordlisten_har_bridgeordene(self):
         linjer = (ROD / 'tools/ordliste.txt').read_text(encoding='utf-8').splitlines()
         ord_ = {l.strip().lower() for l in linjer if l.strip() and not l.startswith('#')}
-        for w in ('cuebid', 'sleminvit', 'Stayman', 'kipning'):
+        for w in ('cuebid', 'sleminvit', 'Stayman', 'knibning'):
             self.assertIn(w.lower(), ord_)
 
 

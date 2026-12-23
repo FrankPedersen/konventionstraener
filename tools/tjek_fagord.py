@@ -6,7 +6,7 @@ Læser siderne (*.html uden _design/ og tools/), assets/*.js, data/**.json, pulj
 danske argument til tx) og docs/kampen-om-kontrakten.md (kilden til Viden-siden). Engelsk springes over:
 data-en-attributter, det engelske argument til T(…), og "en"-felterne i JSON.
 Fejler, hvis et af husets "Ikke"-ord står i dansk tekst. "i snit" (gennemsnit) er tilladt.
-Husets ord: bordet, kipning, forbindelser og slutspil; og efter Franks svar på T1–T3: hp (ikke HCP), doubleton
+Husets ord: bordet, knibning, forbindelser og slutspil; og efter Franks svar på T1–T3: hp (ikke HCP), doubleton
 (ikke dobbeltton) og fittet (ikke fitten) i dansk tekst, og derfor et fit (ikke en fit).
 """
 import ast
@@ -19,12 +19,13 @@ import sys
 ROD = pathlib.Path(__file__).resolve().parent.parent
 
 IKKE_ORD = [
-    (re.compile(r'\bdobbeltknib\w*', re.I), 'dobbelt kipning'),
-    (re.compile(r'\bknib\w*', re.I), 'kipning'),
-    # Kipning altid som navneord, og toppe farven i stedet for fald (Franks valg 31. oktober 2026)
-    (re.compile(r'\bkip(?:pe|per|pes|pet)?\b', re.I), 'kipning (som navneord)'),
+    (re.compile(r'\bdobbelt(?:knib|kipn)\w*', re.I), 'dobbelt knibning'),
+    # Knibning, ikke kipning (Franks valg 23. december 2026); #kipning er ordbogens gamle anker
+    (re.compile(r'(?<![#\w])(?!dobbeltk)\w*kipning\w*', re.I), 'knibning'),
+    # Knibning altid som navneord, og toppe farven i stedet for fald (Franks valg 31. oktober 2026)
+    (re.compile(r'\b(?:kip(?:pe|per|pes|pet)?|knib(?:e|er|es)?)\b', re.I), 'knibning (som navneord)'),
     (re.compile(r'\bfald\s+eller\b|\bpå\s+fald\b|\bfald\s*=', re.I), 'toppe farven'),
-    (re.compile(r'\bsnit(?:tet|ter|tene)?\b', re.I), 'kipning'),
+    (re.compile(r'\bsnit(?:tet|ter|tene)?\b', re.I), 'knibning'),
     (re.compile(r'\bblindemand\w*', re.I), 'bordet'),
     (re.compile(r'\bden blinde\b', re.I), 'bordet'),
     (re.compile(r'\bbroer(?:ne)?\b', re.I), 'forbindelser, indgang'),
