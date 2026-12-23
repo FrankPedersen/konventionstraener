@@ -30,7 +30,24 @@
 /* Faner */
 .sb-faner{ display:flex; flex-wrap:wrap; gap:var(--sg-space-xs); margin:var(--sg-space-md) 0; }
 .sb-faner button{ font:inherit; min-height:44px; padding:0 var(--sg-space-lg); border-radius:var(--sg-radius-pill); border:0; background:var(--sg-canvas); color:var(--sg-ink); cursor:pointer; }
-.sb-faner button[aria-selected=true]{ background:var(--sg-ink); color:#fff; font-weight:600; }
+.sb-faner button[aria-selected=true], .sb-faner button[aria-pressed=true]{ background:var(--sg-ink); color:#fff; font-weight:600; }
+
+/* De fire trin */
+.sb-trin{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; margin:var(--sg-space-lg) 0 var(--sg-space-sm); padding:0; scroll-margin-top:var(--sg-space-md); }
+.sb-trin li{ position:relative; text-align:center; }
+.sb-trin li+li::before{ content:""; position:absolute; top:21px; right:calc(50% + 26px); left:calc(-50% + 26px); height:3px; background:var(--sg-hairline); }
+.sb-trin li.gjort+li::before{ background:var(--sg-ink); }
+.sb-trin button{ font:inherit; display:flex; flex-direction:column; align-items:center; gap:6px; width:100%; min-height:72px; padding:0; border:0; border-radius:var(--sg-radius-md); background:none; color:var(--sg-ink); cursor:pointer; }
+.sb-nr{ width:44px; height:44px; box-sizing:border-box; border-radius:50%; display:grid; place-items:center; background:#fff; border:2px solid var(--sg-hairline); font-weight:700; }
+.sb-trin .gjort .sb-nr{ background:var(--sg-ink); border-color:var(--sg-ink); color:#fff; }
+.sb-trin .nu .sb-nr{ background:var(--sg-primary); border-color:var(--sg-primary); color:var(--sg-on-primary); }
+.sb-navn{ font-size:.875rem; line-height:1.3; }
+.sb-trin .nu .sb-navn{ font-weight:700; }
+.sb-niveau{ margin:var(--sg-space-md) 0; }
+.sb-niveau-titel{ font-weight:600; margin:0; }
+.sb-niveau .sb-faner{ margin:var(--sg-space-xs) 0; }
+.sb-videre{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--sg-space-sm); margin-top:var(--sg-space-xl); }
+.sb-videre .pri{ margin-left:auto; }
 
 /* Moduler */
 .sb-mod{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr)); gap:var(--sg-space-sm); margin:var(--sg-space-sm) 0; padding:0; list-style:none; }
