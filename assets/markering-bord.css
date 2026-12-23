@@ -1,0 +1,62 @@
+/* Bridgebordet og svarknapperne til udspil og markering; bruges af markering.html og den blandede runde i traener.html. */
+/* Bridgebordet – BridgeTable fra designsystemet: Nord øverst, Syd nederst, Vest til venstre, Øst til højre,
+   kompasset med N, Ø, S, V i midten. Ved hver plads står kortet, pladsen har spillet i stikket (med rækkefølgen). */
+.bt{ margin:0 0 var(--sg-space-sm); }
+.bt-grid{ display:grid; grid-template-columns:minmax(112px,auto) 112px minmax(112px,auto); grid-template-rows:auto minmax(112px,auto) auto;
+          gap:var(--sg-space-lg); align-items:center; justify-items:center; justify-content:center; }
+.bt-info, .bt-notes{ align-self:start; justify-self:start; font-size:12px; line-height:16px; color:var(--sg-body); white-space:pre-line; }
+.bt-notes{ align-self:end; }
+.bt-seat{ display:flex; flex-direction:column; gap:var(--sg-space-xs); min-width:96px; padding:var(--sg-space-sm); border-radius:var(--sg-radius-md); }
+.bt-seat-N, .bt-seat-S{ justify-self:center; } .bt-seat-W{ justify-self:end; } .bt-seat-E{ justify-self:start; }
+.bt-seat.is-highlight{ background:var(--sg-primary-pale); }
+.bt-name{ font-size:12px; font-weight:600; line-height:16px; color:var(--sg-body); }
+.bt-compass{ position:relative; width:112px; height:112px; border-radius:var(--sg-radius-md); background:var(--sg-table); color:var(--sg-table-text); }
+.bt-letter{ position:absolute; display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:24px;
+            border-radius:var(--sg-radius-sm); font-size:14px; font-weight:600; line-height:20px; }
+.bt-letter-N{ top:4px; left:50%; transform:translateX(-50%); } .bt-letter-S{ bottom:4px; left:50%; transform:translateX(-50%); }
+.bt-letter-W{ left:4px; top:50%; transform:translateY(-50%); } .bt-letter-E{ right:4px; top:50%; transform:translateY(-50%); }
+.bt-hand{ display:flex; flex-direction:column; gap:2px; font-size:16px; line-height:24px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.bt-seat.is-highlight .bt-hand{ font-size:18px; line-height:26px; }
+.bt-line{ display:flex; align-items:baseline; gap:var(--sg-space-sm); }
+.bt-line .su{ width:1em; text-align:center; }
+.bt-cards{ font-weight:600; letter-spacing:.02em; } .bt-cards.is-void{ font-weight:400; color:var(--sg-body); }
+.bt-cards .c.played{ color:var(--sg-mute); font-weight:400; text-decoration:line-through; text-decoration-thickness:1px; }
+
+/* tidligere stik */
+.bordhist .lbl{ font-size:.75rem; line-height:1rem; font-weight:600; color:var(--sg-body); margin:0 0 var(--sg-space-xs); }
+ol.hist{ list-style:none; margin:0 0 var(--sg-space-lg); padding:0; display:flex; flex-direction:column; gap:var(--sg-space-xs); }
+ol.hist li{ display:flex; flex-wrap:wrap; align-items:baseline; gap:var(--sg-space-xs) var(--sg-space-md); font-size:.875rem; line-height:1.4;
+            background:var(--sg-canvas-soft); border-radius:var(--sg-radius-md); padding:var(--sg-space-sm) var(--sg-space-md); }
+ol.hist .n{ font-weight:600; }
+ol.hist .hc{ white-space:nowrap; font-weight:600; } ol.hist .hp{ font-weight:400; color:var(--sg-body); }
+ol.hist .win{ color:var(--sg-body); }
+.bt-play{ display:inline-flex; align-items:center; gap:var(--sg-space-xs); }
+.bt-play .ord{ font-size:12px; line-height:16px; font-weight:600; color:var(--sg-body); }
+.bt-play .bc{ font-size:1rem; min-width:2.6em; padding:.3em .4em; }
+.bt-play .bc.ask{ background:var(--sg-canvas-soft); border-color:transparent; color:var(--sg-body); }
+.bt-play .bc.part{ box-shadow:inset 0 0 0 2px var(--sg-ink); border-color:transparent; }
+@media (max-width:520px){
+  .bt-grid{ grid-template-columns:minmax(0,auto) 72px minmax(0,auto); grid-template-rows:auto minmax(72px,auto) auto; gap:var(--sg-space-sm); }
+  .bt-compass{ width:72px; height:72px; }
+  .bt-seat{ min-width:0; padding:var(--sg-space-xs) var(--sg-space-sm); }
+  .bt-hand, .bt-seat.is-highlight .bt-hand{ font-size:15px; line-height:22px; }
+  .bt-info, .bt-notes{ font-size:11px; }
+}
+/* 320–359 px: en lang farve i din hånd (6 kort og derover) giver ellers vandret scroll. */
+@media (max-width:359px){
+  .bt-grid{ column-gap:var(--sg-space-xs); }
+  .bt-seat{ padding-left:var(--sg-space-xs); padding-right:var(--sg-space-xs); }
+  .bt-line{ gap:var(--sg-space-xs); }
+  .bt-cards{ letter-spacing:0; }
+}
+
+.cardrow{ display:flex; flex-wrap:wrap; gap:var(--sg-space-sm); margin-bottom:var(--sg-space-sm); }
+.card{ font:600 1.15rem/1 var(--sg-sans); min-width:3.2rem; padding:.7rem .6rem; background:var(--sg-canvas-soft); color:var(--sg-ink);
+       border:0; border-radius:var(--sg-radius-md); cursor:pointer; }
+.card .su{ font-size:1.15em; margin-right:.08em; }
+.opt{ display:block; width:100%; font:400 1rem/1.4 var(--sg-sans); text-align:left; background:var(--sg-canvas-soft); color:var(--sg-ink); border:0;
+      border-radius:var(--sg-radius-md); padding:var(--sg-space-md) var(--sg-space-lg); margin-bottom:var(--sg-space-sm); cursor:pointer; }
+.card:hover:not(:disabled), .opt:hover:not(:disabled){ box-shadow:inset 0 0 0 1px var(--sg-ink); }
+.card:disabled, .opt:disabled{ cursor:default; opacity:.45; }
+.card.correct, .opt.correct{ opacity:1; background:var(--sg-primary-pale); color:var(--sg-positive-deep); box-shadow:inset 0 0 0 2px var(--sg-positive-deep); }
+.card.incorrect, .opt.incorrect{ opacity:1; background:var(--sg-canvas); color:var(--sg-negative-deep); box-shadow:inset 0 0 0 2px var(--sg-negative-deep); }
