@@ -149,9 +149,9 @@ def calls(sid):
     elif sid == 'aabning':
         c = {'Pas', '1♣', '1♦', '1♥', '1♠', '1NT', '2♣', '2♦', '2♥', '2♠', '2NT'}
     elif sid == 'svar_1hj':
-        c = {'Pas', '1♠', '1NT', '2♣', '2♦', '2♥', '2♠', '2NT', '3♠', '3♥', '3NT', '4♣', '4♦'}
+        c = {'Pas', '1♠', '1NT', '2♣', '2♦', '2♥', '2♠', '3♥', '3NT'}
     elif sid == 'svar_1sp':
-        c = {'Pas', '1NT', '2♣', '2♦', '2♥', '2♠', '2NT', '3♠', '3NT', '4♣', '4♦', '4♥'}
+        c = {'Pas', '1NT', '2♣', '2♦', '2♥', '2♠', '3♠', '3NT'}
     else:
         c = {'Pas', '1♦', '1♥', '1♠', '1NT', '2♣', '2♦', '2♥', '2♠', '2NT', '3NT'}
     return sorted(c, key=lambda x: (0, 0) if x == 'Pas' else (1, rang(x)))
@@ -214,14 +214,13 @@ def bonus(sid):
     if sid.startswith(('aa', 'sv2', 'sv3')) and sid != 'aabning':
         return bonus_fortsaettelse(sid)
     if sid in ('svar_1hj', 'svar_1sp'):
-        m, v = ('♥', 'hjerter') if sid == 'svar_1hj' else ('♠', 'spar')
-        me, ve = ('♥', 'hearts') if sid == 'svar_1hj' else ('♠', 'spades')
+        m = '♥' if sid == 'svar_1hj' else '♠'
         return _spoergsmaal(
-            (f"Hvad viser 2NT som svar på 1{m} i Præcisionsklør?", f"What does 2NT show in response to 1{me} in Precision Club?"),
-            (f"Jacoby 2NT: 13+ hp, 4+ {v} og ingen singleton eller renonce; udgangskrav", f"Jacoby 2NT: 13+ HCP, 4+ {ve} and no singleton or void; game forcing"),
-            [("En naturlig jævn hånd med 11–12 hp", "A natural balanced hand with 11–12 HCP"), (f"En jævn hånd med 13–15 hp og 3 {v}", f"A balanced hand with 13–15 HCP and 3 {ve}")],
-            ("Ingen af de læste kilder har en naturlig 2NT; en jævn hånd med 11–12 hp uden støtte melder 1NT (8–12 hp), og 2NT er Jacoby med udgangskrav.",
-             "None of the sources read has a natural 2NT; a balanced hand with 11–12 HCP and no support bids 1NT (8–12 HCP), and 2NT is Jacoby, game forcing."))
+            (f"Hvad viser 1NT som svar på 1{m} i Præcisionsklør?", f"What does 1NT show in response to 1{m} in Precision Club?"),
+            ("8–12 hp uden bedre bud; semi-krav", "8–12 HCP with no better bid; semi-forcing"),
+            [("6–10 hp og ikke krav", "6–10 HCP and not forcing"), ("13+ hp og udgangskrav", "13+ HCP and game forcing")],
+            ("Med højst 7 hp passer svarer, og åbner passer kun 1NT med en jævn hånd med 11–12 hp.",
+             "With at most 7 HCP responder passes, and opener passes 1NT only with a balanced 11–12 HCP."))
     if sid != 'aabning':
         return _spoergsmaal(
             ("Hvad viser 1♦ som svar på Præcisionsklørs 1♣?", "What does 1♦ show in response to the Precision 1♣?"),
