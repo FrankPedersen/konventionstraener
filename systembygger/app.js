@@ -67,6 +67,20 @@ function laesSkabelon(navn) {
   gem();
 }
 
+const erUdfyldt = () => Object.keys(sys.svar).length || Object.keys(sys.valg || {}).length || sys.moduler.length;
+
+// ?skabelon=<id> fra Grundsystemer-siden. Et tomt system får skabelonen med det samme; et udfyldt røres ikke uden et ja.
+let tilbudt = null;
+function skabelonFraAdressen() {
+  const u = new URL(location.href);
+  const fundet = SKABELONER.find(([id]) => id === u.searchParams.get('skabelon'));
+  if (!fundet) return;
+  if (erUdfyldt()) tilbudt = fundet;
+  else { laesSkabelon(fundet[0]); besked = `Skabelonen ${fundet[1]} er indlæst.`; }
+  u.searchParams.delete('skabelon');
+  history.replaceState(null, '', u);
+}
+
 function statuslinje() {
   const s = status({ svar: effektiveSvar(sys, valgData, rubrikker) }, synlige());
   const n = niveau(sys.moduler, moduler);
@@ -90,10 +104,14 @@ function start() {
     el('p', {}, 'Systembyggeren beskriver jeres system rubrik for rubrik. Rubrikkerne følger DBf’s store systemkort. Alt gemmes kun i denne browser; der er ingen login og ingen cookies.'),
     el('div', { class: 'sb-besked advar' }, 'Rigtige navne bør ikke stå her, hvis siden deles eller udskrives offentligt. Navnene nedenfor står kun i jeres egen fil.'),
     el('div', { class: 'sb-raekke' }, navnefelt('spiller1', 'Spiller 1 '), navnefelt('spiller2', 'Spiller 2 ')),
+    tilbudt ? el('div', { class: 'sb-besked', role: 'status' }, `Der ligger allerede et udfyldt system her, så skabelonen ${tilbudt[1]} er ikke indlæst. `,
+      el('button', { type: 'button', class: 'sb-knap', onclick: () => {
+        if (!confirm('Alt, der er udfyldt nu, erstattes.')) return;
+        laesSkabelon(tilbudt[0]); besked = `Skabelonen ${tilbudt[1]} er indlæst.`; tilbudt = null; tegn();
+      } }, `Indlæs ${tilbudt[1]}`)) : null,
     el('h3', {}, 'Begynd med en skabelon'),
     el('div', { class: 'sb-raekke' }, SKABELONER.map(([id, t]) => el('button', { type: 'button', class: 'sb-knap', onclick: () => {
-      const udfyldt = Object.keys(sys.svar).length || Object.keys(sys.valg || {}).length || sys.moduler.length;
-      if (udfyldt && !confirm('Alt, der er udfyldt nu, erstattes.')) return;
+      if (erUdfyldt() && !confirm('Alt, der er udfyldt nu, erstattes.')) return;
       laesSkabelon(id); besked = id === 'tomt' ? 'Tomt system.' : `Skabelonen ${t} er indlæst.`; tegn();
     } }, t))),
     el('p', { class: 'sb-lille sb-forklaring' }, 'Et grundsystem udfylder valg og rubrikker efter sitets systemkort. Det, kortet ikke beskriver, står tomt. Alt kan rettes bagefter.'),
@@ -455,5 +473,5 @@ function tegn() {
 
 Promise.all([hent('data/rubrikker.json'), hent('data/moduler.json'), hent('data/valg.json'), ...SKABELONER.map(([id]) => hent(`data/skabeloner/${id}.json`))]).then(([r, m, v, ...sk]) => {
   rubrikker = r; moduler = m; valgData = v; skabeloner = Object.fromEntries(SKABELONER.map(([id], i) => [id, sk[i]]));
-  laes(); tegn();
+  laes(); skabelonFraAdressen(); tegn();
 }).catch(() => { rod.replaceChildren(el('div', { class: 'sb-besked fejl' }, 'Siden kunne ikke hente sine data. Det kan prøves igen senere.')); });

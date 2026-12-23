@@ -7,12 +7,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grundsystemer — Konventionstræner</title>
 <link rel="canonical" href="https://www.kontraktbridge.dk/konventionstraener/grundsystemer/">
-<meta name="description" content="Træner til hele grundsystemer i bridge: åbninger, svar og genmeldinger. Begynder med 2 over 1 (2/1 game force).">
+<meta name="description" content="Træner og konventionskort til seks meldesystemer i bridge: 2 over 1, Dansk Bridge Standard, Nordisk Standard, Polsk klør, Præcisionsklør og Center-system.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="da_DK">
 <meta property="og:site_name" content="Kontraktbridge">
 <meta property="og:title" content="Grundsystemer — Konventionstræner">
-<meta property="og:description" content="Træner til hele grundsystemer i bridge: åbninger, svar og genmeldinger. Begynder med 2 over 1 (2/1 game force).">
+<meta property="og:description" content="Træner og konventionskort til seks meldesystemer i bridge: 2 over 1, Dansk Bridge Standard, Nordisk Standard, Polsk klør, Præcisionsklør og Center-system.">
 <meta property="og:url" content="https://www.kontraktbridge.dk/konventionstraener/grundsystemer/">
 <meta property="og:image" content="https://www.kontraktbridge.dk/assets/og-kontraktbridge.png">
 <meta property="og:image:width" content="1200">
@@ -25,8 +25,27 @@
 <script src="../assets/lang.js"></script>
 <link rel="stylesheet" href="../assets/topbjaelke.css">
 <style>
-  /* Trykflader mindst 44 px (husregel). */
-  .meta a{ display:inline-flex; align-items:center; min-height:44px; }
+  .hero{ padding-bottom:var(--sg-space-lg); margin-bottom:0; }
+  .valgtekst{ font-weight:600; font-size:.875rem; margin:0 0 var(--sg-space-sm); }
+  .valg{ display:flex; flex-wrap:wrap; gap:var(--sg-space-sm); margin-bottom:var(--sg-space-lg); }
+  .valg[hidden]{ display:none; }
+  .valg button{ font:600 .9375rem/1.2 var(--sg-sans); min-height:44px; padding:8px 16px; border:0; border-radius:var(--sg-radius-pill);
+    background:var(--sg-canvas); color:var(--sg-ink); box-shadow:inset 0 0 0 1px var(--sg-hairline); cursor:pointer; }
+  .valg button[aria-pressed="true"]{ background:var(--sg-ink); color:var(--sg-canvas); box-shadow:none; }
+  .valg button:focus-visible{ outline:2px solid var(--sg-ink); outline-offset:3px; }
+  .panel{ background:var(--sg-canvas); border-radius:var(--sg-radius-xl); padding:var(--sg-space-xl); margin-bottom:var(--sg-space-lg); scroll-margin-top:var(--sg-space-xl); }
+  .panel[hidden]{ display:none; }
+  .panel h2{ font-size:1.5rem; margin:0 0 var(--sg-space-sm); }
+  .panel p{ max-width:42rem; line-height:1.6; margin:0; }
+  .handl{ display:flex; flex-wrap:wrap; gap:var(--sg-space-md); margin-top:var(--sg-space-lg); }
+  .handl a{ display:inline-flex; align-items:center; justify-content:center; text-align:center; min-height:44px; padding:0 20px; border-radius:var(--sg-radius-pill); font-weight:600; text-decoration:none; color:var(--sg-ink); }
+  .handl .pri{ background:var(--sg-primary); color:var(--sg-on-primary); }
+  .handl .sek{ box-shadow:inset 0 0 0 1px var(--sg-ink); }
+  @media (max-width:599px){
+    .valg{ display:grid; grid-template-columns:1fr 1fr; }
+    .valg button{ padding:8px; }
+    .handl{ flex-direction:column; }
+  }
 </style>
 </head>
 <body>
@@ -36,91 +55,77 @@
   <section class="hero">
     <p class="eyebrow" data-en="Bidding">Meldinger</p>
     <h1 data-en="Basic systems">Grundsystemer</h1>
-    <p class="deck" data-en="Train a whole bidding system: openings, responses and rebids. Each system gets its own trainer and convention card.">Et helt meldesystem trænes: åbninger, svar og genmeldinger. Hvert system får sin egen træner og sit eget konventionskort.</p>
+    <p class="deck" data-en="One place for the six bidding systems: trainer and convention card.">Ét sted til de seks meldesystemer: træner og konventionskort.</p>
   </section>
 
-  <h2 id="klar" data-en="Ready to train">Klar til træning</h2>
-  <div class="tiles">
-    <div class="tile">
-      <div class="grp" data-en="Basic system · ready">Grundsystem · klar</div>
-      <h3 data-en="2 over 1 (2/1 game force)">2 over 1 (2/1 game force)</h3>
-      <p data-en="Responses to 1♥ and 1♠ (raises, 1♠, forcing 1NT with 6–12 HCP, two over one with 13+ HCP), opener's rebid and responder's second bid.">Svarers melding over 1♥ og 1♠ (hævning, 1♠, forcerende 1NT med 6–12 hp, to over en med 13+ hp), åbners genmelding og svarers 2. melding.</p>
-      <p class="meta"><a href="../traener.html?k=grundsystem-2-over-1" data-en="Start the trainer →">Åbn træneren →</a> · <a href="../kort/grundsystem-2-over-1.html" data-en="Convention card">Konventionskort</a></p>
-    </div>
-    <div class="tile">
-      <div class="grp" data-en="Basic system · ready">Grundsystem · klar</div>
-      <h3 data-en="Danish Bridge Standard (responses)">Dansk Bridge Standard (svar)</h3>
-      <p data-en="Responses to 1♥ and 1♠ (raises, 1♠, 1NT with 6–9 HCP, a new suit at the two level with 10+ HCP and 2NT), opener's rebid and responder's second bid.">Svarers melding over 1♥ og 1♠ (hævning, 1♠, 1NT med 6–9 hp, ny farve på 2-trinnet med 10+ hp og 2NT), åbners 2. melding og svarers 2. melding.</p>
-      <p class="meta"><a href="../traener.html?k=grundsystem-dansk-bridge-standard" data-en="Start the trainer →">Åbn træneren →</a> · <a href="../kort/grundsystem-dansk-bridge-standard.html" data-en="Convention card">Konventionskort</a></p>
-    </div>
-    <div class="tile">
-      <div class="grp" data-en="Basic system · ready">Grundsystem · klar</div>
-      <h3 data-en="Nordic Standard (responses)">Nordisk Standard (svar)</h3>
-      <p data-en="Responses to 1♥ and 1♠: single and double raise, own suit at the one level, two over one with 11+ HCP and a discouraging 1NT.">Svarers melding over 1♥ og 1♠: enkelt og dobbelt hævning, egen farve på 1-trinnet, to over en med 11+ hp og afvisende 1NT.</p>
-      <p class="meta"><a href="../traener.html?k=grundsystem-nordisk-standard" data-en="Start the trainer →">Åbn træneren →</a> · <a href="../kort/grundsystem-nordisk-standard.html" data-en="Convention card">Konventionskort</a></p>
-    </div>
-    <div class="tile">
-      <div class="grp" data-en="Basic system · ready">Grundsystem · klar</div>
-      <h3 data-en="Polish Club (opening and 1♣)">Polsk klør (åbning og 1♣)</h3>
-      <p data-en="The opening choice as first hand, responses to the multi-meaning 1♣, opener's rebid and responder's second bid.">Åbningsvalget som 1. hånd, svar på den flertydige 1♣, åbners 2. melding og svarers 2. melding.</p>
-      <p class="meta"><a href="../traener.html?k=grundsystem-polsk-klor" data-en="Start the trainer →">Åbn træneren →</a> · <a href="../kort/grundsystem-polsk-klor.html" data-en="Convention card">Konventionskort</a></p>
-    </div>
-    <div class="tile">
-      <div class="grp" data-en="Basic system · ready">Grundsystem · klar</div>
-      <h3 data-en="Precision Club (opening, responses and 1♣–1♦)">Præcisionsklør (åbning, svar og 1♣–1♦)</h3>
-      <p data-en="The opening choice as first hand (the artificial strong 1♣, 16+ HCP, and the limited openings), responder's bid over 1♣, 1♥ and 1♠, and the continuations after 1♣–1♦.">Åbningsvalget som 1. hånd (den kunstige, stærke 1♣ med 16+ hp og de begrænsede åbninger), svarers melding på 1♣, 1♥ og 1♠ og fortsættelserne efter 1♣–1♦.</p>
-      <p class="meta"><a href="../traener.html?k=grundsystem-praecisionskloer" data-en="Start the trainer →">Åbn træneren →</a> · <a href="../kort/grundsystem-praecisionskloer.html" data-en="Convention card">Konventionskort</a></p>
-    </div>
-    <div class="tile">
-      <div class="grp" data-en="Basic system · ready">Grundsystem · klar</div>
-      <h3 data-en="Center system (opening and responses)">Center-system (åbning og svar)</h3>
-      <p data-en="The opening choice as first hand, responder's bid over 1♥ and 1♠ (support, new suit, jump shift and emergency notrump), opener's rebid and responder's second bid.">Åbningsvalget som 1. hånd, svarers melding over 1♥ og 1♠ (støtte, ny farve, spring og nødsans), åbners 2. melding og svarers 2. melding.</p>
-      <p class="meta"><a href="../traener.html?k=grundsystem-center-system" data-en="Start the trainer →">Åbn træneren →</a> · <a href="../kort/grundsystem-center-system.html" data-en="Convention card">Konventionskort</a></p>
-    </div>
+  <p class="valgtekst" id="valgtekst" data-en="Choose a system" hidden>Vælg system</p>
+  <div class="valg" role="group" aria-labelledby="valgtekst" hidden>
+    <button type="button" aria-pressed="false" data-system="2-over-1" data-en="2 over 1">2 over 1</button>
+    <button type="button" aria-pressed="false" data-system="dansk-bridge-standard" data-en="Danish Bridge Standard">Dansk Bridge Standard</button>
+    <button type="button" aria-pressed="false" data-system="nordisk-standard" data-en="Nordic Standard">Nordisk Standard</button>
+    <button type="button" aria-pressed="false" data-system="polsk-klor" data-en="Polish Club">Polsk klør</button>
+    <button type="button" aria-pressed="false" data-system="praecisionskloer" data-en="Precision Club">Præcisionsklør</button>
+    <button type="button" aria-pressed="false" data-system="center-system" data-en="Center system">Center-system</button>
   </div>
 
-  <h2 id="konventioner" data-en="Conventions by system">Konventioner pr. system</h2>
-  <p class="deck" data-en="Which conventions each system's own source mentions, with a link to the convention card. The source does not rank them: &quot;common option&quot; is common practice, not part of the source. Only 2/1 has such a list.">Hvilke konventioner hvert systems egen kilde nævner, med link til konventionskortet. Kilden rangerer dem ikke. "Almindeligt tilvalg" er almindelig praksis og står ikke i kilden; kun 2/1 har en sådan liste.</p>
-  <div class="tiles">
-    <div class="tile">
-      <div class="grp" data-en="Conventions">Konventioner</div>
-      <h3 data-en="2 over 1">2 over 1</h3>
-      <p><strong data-en="Mentioned in the source:">Nævnt i kilden:</strong> <a href="../kort/jacoby-2nt.html">Jacoby 2NT</a> · <a href="../kort/splinter.html">Splinter</a> · <a href="../kort/bergen.html" data-en="Bergen raises">Bergen-hævninger</a> · <a href="../kort/ff-omvendt-minor.html" data-en="Inverted minors">Omvendt minor</a> · <a href="../kort/fjerde-farve.html" data-en="Fourth suit forcing">Fjerde farve krav</a></p>
-      <p style="margin-top:.5rem"><strong data-en="Common option (not in the source):">Almindeligt tilvalg (ikke i kilden):</strong> <a href="../kort/serious-3nt.html">Serious 3NT</a> · <a href="../kort/xyz.html">XYZ</a> · <a href="../kort/gazzilli.html">Gazzilli</a> · <a href="../kort/kokish.html">Kokish</a> · <a href="../kort/smolen.html">Smolen</a></p>
-      <p class="meta" data-en="Source: Wikipedia, 2/1 game forcing">Kilde: Wikipedia, 2/1 game forcing</p>
+  <section class="panel" id="system-2-over-1" aria-labelledby="navn-2-over-1">
+    <h2 id="navn-2-over-1" data-en="2 over 1">2 over 1</h2>
+    <p data-en="Responses to 1<span class='su su-h'>♥</span> and 1<span class='su su-s'>♠</span> (raises, 1<span class='su su-s'>♠</span>, forcing 1NT with 6–12 HCP, two over one with 13+ HCP), opener's rebid and responder's second bid.">Svarers melding over 1<span class="su su-h">♥</span> og 1<span class="su su-s">♠</span> (hævning, 1<span class="su su-s">♠</span>, forcerende 1NT med 6–12 hp, to over en med 13+ hp), åbners genmelding og svarers 2. melding.</p>
+    <div class="handl">
+      <a class="pri" href="../traener.html?k=grundsystem-2-over-1" data-en="Open the trainer →">Åbn træneren →</a>
+      <a class="sek" href="../kort/grundsystem-2-over-1.html" data-en="Convention card">Konventionskort</a>
+      <a class="sek" href="../systembygger/?skabelon=2-over-1" data-en="Build an agreement with this system">Byg aftale med systemet</a>
     </div>
-    <div class="tile">
-      <div class="grp" data-en="Conventions">Konventioner</div>
-      <h3 data-en="Danish Bridge Standard">Dansk Bridge Standard</h3>
-      <p><strong data-en="Mentioned in the source:">Nævnt i kilden:</strong> <a href="../kort/stayman.html">Stayman</a> · <span data-en="Blackwood Morrow (no card yet)">Blackwood Morrow (intet kort endnu)</span> · <a href="../kort/ff-gerber.html">Gerber</a> · <a href="../kort/fjerde-farve.html" data-en="Fourth suit forcing">Fjerde farve krav</a> · <span data-en="Two-Way or Marionet Stayman as an option">Two-Way eller Marionet Stayman som valgfri</span>: <a href="../kort/marionet-stayman-dk.html" data-en="Puppet Stayman">Marionet Stayman</a></p>
-      <p style="margin-top:.5rem"><strong data-en="Common option (not in the source):">Almindeligt tilvalg (ikke i kilden):</strong> <span data-en="not stated">ikke angivet</span></p>
-      <p class="meta" data-en="Source: Erlandsson, Dansk Bridge Standard (rev. 2009)">Kilde: Erlandsson, Dansk Bridge Standard (rev. 2009)</p>
+  </section>
+  <section class="panel" id="system-dansk-bridge-standard" aria-labelledby="navn-dansk-bridge-standard">
+    <h2 id="navn-dansk-bridge-standard" data-en="Danish Bridge Standard">Dansk Bridge Standard</h2>
+    <p data-en="Responses to 1<span class='su su-h'>♥</span> and 1<span class='su su-s'>♠</span> (raises, 1<span class='su su-s'>♠</span>, 1NT with 6–9 HCP, a new suit at the two level with 10+ HCP and 2NT), opener's rebid and responder's second bid.">Svarers melding over 1<span class="su su-h">♥</span> og 1<span class="su su-s">♠</span> (hævning, 1<span class="su su-s">♠</span>, 1NT med 6–9 hp, ny farve på 2-trinnet med 10+ hp og 2NT), åbners 2. melding og svarers 2. melding.</p>
+    <div class="handl">
+      <a class="pri" href="../traener.html?k=grundsystem-dansk-bridge-standard" data-en="Open the trainer →">Åbn træneren →</a>
+      <a class="sek" href="../kort/grundsystem-dansk-bridge-standard.html" data-en="Convention card">Konventionskort</a>
+      <a class="sek" href="../systembygger/?skabelon=dansk-bridge-standard" data-en="Build an agreement with this system">Byg aftale med systemet</a>
     </div>
-    <div class="tile">
-      <div class="grp" data-en="Conventions">Konventioner</div>
-      <h3 data-en="Nordic Standard">Nordisk Standard</h3>
-      <p><strong data-en="Mentioned in the source:">Nævnt i kilden:</strong> <a href="../kort/stayman.html">Stayman</a> · <a href="../kort/transfer.html" data-en="Transfers">Overføringer</a> · <span data-en="Blackwood (no card yet)">Blackwood (intet kort endnu)</span> · <a href="../kort/ff-2kl.html" data-en="Strong 2♣">Stærk 2♣</a> · <a href="../kort/ff-doblinger.html" data-en="Takeout double">Oplysningsdobling</a> · <a href="../kort/markeringer.html" data-en="Signals">Markeringer</a></p>
-      <p style="margin-top:.5rem"><strong data-en="Common option (not in the source):">Almindeligt tilvalg (ikke i kilden):</strong> <span data-en="not stated">ikke angivet</span></p>
-      <p class="meta" data-en="Source: bridge.no, Systemoversikt NBU (2016)">Kilde: bridge.no, Systemoversikt NBU (2016)</p>
+  </section>
+  <section class="panel" id="system-nordisk-standard" aria-labelledby="navn-nordisk-standard">
+    <h2 id="navn-nordisk-standard" data-en="Nordic Standard">Nordisk Standard</h2>
+    <p data-en="Responses to 1<span class='su su-h'>♥</span> and 1<span class='su su-s'>♠</span>: single and double raise, own suit at the one level, two over one with 11+ HCP and a discouraging 1NT.">Svarers melding over 1<span class="su su-h">♥</span> og 1<span class="su su-s">♠</span>: enkelt og dobbelt hævning, egen farve på 1-trinnet, to over en med 11+ hp og afvisende 1NT.</p>
+    <div class="handl">
+      <a class="pri" href="../traener.html?k=grundsystem-nordisk-standard" data-en="Open the trainer →">Åbn træneren →</a>
+      <a class="sek" href="../kort/grundsystem-nordisk-standard.html" data-en="Convention card">Konventionskort</a>
+      <a class="sek" href="../systembygger/?skabelon=nordisk-standard" data-en="Build an agreement with this system">Byg aftale med systemet</a>
     </div>
-    <div class="tile">
-      <div class="grp" data-en="Conventions">Konventioner</div>
-      <h3 data-en="Center system">Center-system</h3>
-      <p><strong data-en="Mentioned in the source:">Nævnt i kilden:</strong> <a href="../kort/stayman.html">Stayman</a> · <a href="../kort/transfer.html" data-en="Transfers">Overføringer</a> · <span data-en="Blackwood Morrow (no card yet)">Blackwood Morrow (intet kort endnu)</span> · <a href="../kort/ff-gerber.html">Gerber</a> · <a href="../kort/ff-doblinger.html" data-en="Takeout double">Oplysningsdobling</a> · <span data-en="Pre-empts 2♦–5♦ (no card yet)">Spærremeldinger 2♦–5♦ (intet kort endnu)</span></p>
-      <p style="margin-top:.5rem"><strong data-en="Common option (not in the source):">Almindeligt tilvalg (ikke i kilden):</strong> <span data-en="not stated">ikke angivet</span></p>
-      <p class="meta" data-en="Source: Sven Gerlith, Centersystemet">Kilde: Sven Gerlith, Centersystemet</p>
+  </section>
+  <section class="panel" id="system-polsk-klor" aria-labelledby="navn-polsk-klor">
+    <h2 id="navn-polsk-klor" data-en="Polish Club">Polsk klør</h2>
+    <p data-en="The opening choice as first hand, responses to the multi-meaning 1<span class='su su-s'>♣</span>, opener's rebid and responder's second bid.">Åbningsvalget som 1. hånd, svar på den flertydige 1<span class="su su-s">♣</span>, åbners 2. melding og svarers 2. melding.</p>
+    <div class="handl">
+      <a class="pri" href="../traener.html?k=grundsystem-polsk-klor" data-en="Open the trainer →">Åbn træneren →</a>
+      <a class="sek" href="../kort/grundsystem-polsk-klor.html" data-en="Convention card">Konventionskort</a>
+      <a class="sek" href="../systembygger/?skabelon=polsk-klor" data-en="Build an agreement with this system">Byg aftale med systemet</a>
     </div>
-    <div class="tile">
-      <div class="grp" data-en="Conventions">Konventioner</div>
-      <h3 data-en="Polish Club">Polsk klør</h3>
-      <p><strong data-en="Mentioned in the source:">Nævnt i kilden:</strong> <a href="../kort/stayman.html">Stayman</a> · <a href="../kort/transfer.html" data-en="Jacoby transfers">Jacoby-overføringer</a> · <a href="../kort/splinter.html">Splinter</a> · <a href="../kort/multi-2ru.html">Multi 2♦</a> · <a href="../kort/omvendt-drury.html" data-en="Reverse Drury">Omvendt Drury</a> · <a href="../kort/lebensohl.html">Lebensohl</a> · <a href="../kort/michaels.html">Michaels</a> · <a href="../kort/josephine-5nt.html">Josephine 5NT</a> · <span data-en="Odwrotka and Bubrotka (no card yet)">Odwrotka og Bubrotka (intet kort endnu)</span></p>
-      <p style="margin-top:.5rem"><strong data-en="Common option (not in the source):">Almindeligt tilvalg (ikke i kilden):</strong> <span data-en="not stated">ikke angivet</span></p>
-      <p class="meta" data-en="Source: Wikipedia, Polish Club">Kilde: Wikipedia, Polish Club</p>
+  </section>
+  <section class="panel" id="system-praecisionskloer" aria-labelledby="navn-praecisionskloer">
+    <h2 id="navn-praecisionskloer" data-en="Precision Club">Præcisionsklør</h2>
+    <p data-en="The opening choice as first hand (the artificial strong 1<span class='su su-s'>♣</span>, 16+ HCP, and the limited openings), responder's bid over 1<span class='su su-s'>♣</span>, 1<span class='su su-h'>♥</span> and 1<span class='su su-s'>♠</span>, and the continuations after 1<span class='su su-s'>♣</span>–1<span class='su su-h'>♦</span>.">Åbningsvalget som 1. hånd (den kunstige, stærke 1<span class="su su-s">♣</span> med 16+ hp og de begrænsede åbninger), svarers melding på 1<span class="su su-s">♣</span>, 1<span class="su su-h">♥</span> og 1<span class="su su-s">♠</span> og fortsættelserne efter 1<span class="su su-s">♣</span>–1<span class="su su-h">♦</span>.</p>
+    <div class="handl">
+      <a class="pri" href="../traener.html?k=grundsystem-praecisionskloer" data-en="Open the trainer →">Åbn træneren →</a>
+      <a class="sek" href="../kort/grundsystem-praecisionskloer.html" data-en="Convention card">Konventionskort</a>
+      <a class="sek" href="../systembygger/?skabelon=praecisionskloer" data-en="Build an agreement with this system">Byg aftale med systemet</a>
     </div>
-  </div>
+  </section>
+  <section class="panel" id="system-center-system" aria-labelledby="navn-center-system">
+    <h2 id="navn-center-system" data-en="Center system">Center-system</h2>
+    <p data-en="The opening choice as first hand, responder's bid over 1<span class='su su-h'>♥</span> and 1<span class='su su-s'>♠</span> (support, new suit, jump shift and emergency notrump), opener's rebid and responder's second bid.">Åbningsvalget som 1. hånd, svarers melding over 1<span class="su su-h">♥</span> og 1<span class="su su-s">♠</span> (støtte, ny farve, spring og nødsans), åbners 2. melding og svarers 2. melding.</p>
+    <div class="handl">
+      <a class="pri" href="../traener.html?k=grundsystem-center-system" data-en="Open the trainer →">Åbn træneren →</a>
+      <a class="sek" href="../kort/grundsystem-center-system.html" data-en="Convention card">Konventionskort</a>
+      <a class="sek" href="../systembygger/?skabelon=center-system" data-en="Build an agreement with this system">Byg aftale med systemet</a>
+    </div>
+  </section>
 
 </div>
 <footer id="sidefod"></footer>
 <script src="../assets/footer.js"></script>
+<script src="valg.js"></script>
 </body>
 </html>

@@ -127,6 +127,12 @@ a.kort:hover{ box-shadow:inset 0 0 0 1px var(--sg-ink); color:var(--sg-ink); tex
 .kort-cta{ grid-area:cta; align-self:end; justify-self:end; padding-top:var(--sg-space-xs); font-size:.875rem; line-height:1.25rem; font-weight:600; white-space:nowrap; }
 .kort.kommer{ background:transparent; box-shadow:inset 0 0 0 1px rgba(26,26,26,.16); color:var(--sg-body); }
 .kort.kommer .kort-cta{ font-weight:400; }
+/* Grundsystemer: ét kort med et link pr. system */
+.systemvalg{ padding:var(--sg-space-xl); border-radius:var(--sg-radius-xl); background:var(--sg-canvas); }
+.systemvalg h4{ margin:0 0 var(--sg-space-xs); font-size:1.125rem; line-height:1.5rem; font-weight:600; }
+.systemvalg p{ margin:0 0 var(--sg-space-md); font-size:.875rem; line-height:1.25rem; color:var(--sg-body); }
+.systemvalg .pills .pill{ box-shadow:inset 0 0 0 1px var(--sg-hairline); }
+.systemvalg .pills .pill:hover{ box-shadow:inset 0 0 0 1px var(--sg-ink); }
 
 @media (max-width:600px){
   .forside{ gap:20px; }
