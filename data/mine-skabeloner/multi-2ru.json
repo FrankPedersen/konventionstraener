@@ -2,7 +2,7 @@
  "skabelon": "minekonv/1",
  "id": "egen-multi-2ru",
  "navn": "Multi 2♦",
- "noter": "2♦ viser en seksfarve i hjerter eller spar, 5–10 hp, ingen firfarve i den anden major og højst ét es (Jyderup Bridgeklubs ark). Svarets regler prøves oppefra i samme rækkefølge som i træneren: 4♥/4♠, 3♣/3♦, 2NT, 4♦, 2♠, 3♠, 3♥ og til sidst 2♥. Tallene i svarets regler er trænerens grænser, hvor kilderne ikke giver tal. 4♣ og 3NT som svar er ikke med. Åbningshænder med 5–10 hp og to esser eller en firfarve i den anden major står som huller (kortets åbne spørgsmål), og det samme gør svarhænder med to lige lange gode minorer og 13+ hp.",
+ "noter": "2♦ viser en seksfarve i hjerter eller spar, 5–10 hp, ingen firfarve i den anden major og højst ét es (Jyderup Bridgeklubs ark). Svarets regler prøves oppefra i samme rækkefølge som i træneren: 4♥/4♠, 3♣/3♦, 2NT, 4♦, 2♠, 3♠, 3♥ og til sidst 2♥. Tallene i svarets regler er trænerens grænser, hvor kilderne ikke giver tal. 4♣ og 3NT som svar er ikke med. Med 5–10 hp og to esser passes. Åbningshænder med en firfarve i den anden major står som huller, og det samme gør svarhænder med to lige lange gode minorer og 13+ hp.",
  "kilde": { "kort": "multi-2ru" },
  "situationer": [
   {
@@ -16,8 +16,9 @@
     { "hp": [16, null] }
    ] },
    "regler": [
-    { "bud": "Pas", "viser": "Seksfarve i major, men under 5 hp: for svag til Multi 2♦", "kunstig": false, "naeste": null,
-      "hvis": { "hp": [null, 4] } },
+    { "bud": "Pas", "viser": "Seksfarve i major, men under 5 hp eller med to esser: hånden åbnes ikke med 2♦", "kunstig": false, "naeste": null,
+      "hvis": { "enten": [ { "hp": [null, 4] },
+                           { "hp": [5, 10], "esser": [2, 2], "enten": [ { "H": [6, 6], "S": [null, 3] }, { "S": [6, 6], "H": [null, 3] } ] } ] } },
     { "bud": "1♥", "viser": "Seksfarve i hjerter og 11–15 hp: for stærk til Multi 2♦", "kunstig": false, "naeste": null,
       "hvis": { "H": [6, 6], "hp": [11, 15] } },
     { "bud": "1♠", "viser": "Seksfarve i spar og 11–15 hp: for stærk til Multi 2♦", "kunstig": false, "naeste": null,

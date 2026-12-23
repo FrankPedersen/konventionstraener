@@ -126,7 +126,9 @@ def aabning(h):
         return 'Pas'
     if gyldig_2ru(h):
         return '2♦'
-    return None  # 5–10 hp med to esser eller en firfarve i den anden major: kilderne siger ikke hvad
+    if 5 <= hp <= 10 and esser(h) == 2 and L[anden(M)] <= 3:
+        return 'Pas'  # to esser: Franks valg 23. december 2026
+    return None  # 5–10 hp med en firfarve i den anden major: kilderne siger ikke hvad
 
 
 def svar(h, med_rest=True):
@@ -165,9 +167,9 @@ def dobling(h):
         return 'Pas'
     if hp >= g('STRAF_XX', 'hp') and L['H'] <= g('STRAF_XX', 'major_max') and L['S'] <= g('STRAF_XX', 'major_max'):
         return 'XX'
-    if L['H'] >= g('SVAG_FIT_X', 'begge') and L['S'] >= g('SVAG_FIT_X', 'begge') and hp <= g('SVAG_FIT_X', 'hp_max'):
+    if L['D'] < g('PAS_RUDER', 'laengde') and hp <= g('SVAG_X', 'hp_max'):
         return '2♥'
-    return svar(h, med_rest=False)  # svage hænder uden ruder og uden fit i begge majorer: ikke med (Afklaret, punkt 4)
+    return svar(h, med_rest=False)  # som under svar
 
 
 def indmelding(h, deres):

@@ -83,7 +83,7 @@ Mærkningen i tabellerne viser, hvor hver regel kommer fra: **J** er Jyderup-ark
 | --- | --- |
 | Pas | Svag hånd med ruder, for at spille. |
 | XX | Styrke med interesse for straf. |
-| 2♥ | Svag hånd med fit i begge majorer: pas eller ret. |
+| 2♥ | Svag hånd uden lang ruder, også uden fit i begge majorer: pas eller ret. |
 | Resten | Doblingen ignoreres, og der meldes som uden dobling. |
 
 ### Når modparten melder ind
@@ -179,6 +179,10 @@ Svarers 3♥/3♠ efter 3♣ (krav med egen farve) står på kortet og i et bonu
 ### `svar`, `dobling` og `indmelding`
 Reglerne prøves i den rækkefølge, der står under Grænser. Den første regel, der passer, giver svaret.
 
+## Rettet 23. december 2026 (Franks valg)
+
+Efter dobling meldes 2♥ med en svag hånd uden lang ruder, også uden fit i begge majorer. Med 5–10 hp, seksfarve og to esser passes. Punkt 4 og de steder nedenfor, der siger andet, er forældede.
+
 ## Grænser, som kilderne ikke giver tal for – ret dem her
 
 Tallene står som konstanter øverst i `dealer/multi_2ru.py` med denne overskrift. De bruges kun i generatoren og står ikke på kortet. Facit-eksemplerne giver kildens svar med disse grænser, og den kontrol står i accepttesten.
@@ -201,9 +205,8 @@ SPAER_TRE_HJ = dict(begge=3, hp=(6, 10))        # 3♥: 3+ i begge majorer, 6–
 # dobling: 2♦ – X – ?  (første regel, der passer)
 PAS_RUDER    = dict(laengde=6, hp_max=10)       # Pas: 6+ ruder, højst 10 hp
 STRAF_XX     = dict(hp=12, major_max=2)         # XX: 12+ hp og højst 2 kort i hver major
-SVAG_FIT_X   = dict(begge=3, hp_max=5)          # 2♥: 3+ i begge majorer, højst 5 hp
+SVAG_X       = dict(hp_max=5)                   # 2♥: højst 5 hp uden lang ruder, også uden fit i begge majorer
 # derefter som under svar (2♠, 2NT, 3♣/3♦, 3♥/3♠, 4♦, 4♥/4♠ med samme grænser)
-# svage hænder uden ruder og uden fit i begge majorer genereres ikke (Afklaret, punkt 4)
 
 # indmelding over 2♠: 2♦ – (2♠) – ?
 NEGATIV_X    = dict(hp=10)                      # X: 10+ hp
