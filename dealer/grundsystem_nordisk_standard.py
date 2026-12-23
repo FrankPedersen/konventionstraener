@@ -163,6 +163,13 @@ def _spoergsmaal(q, rigtig, forkerte, hvorfor):
 
 def bonus(sid):
     """Hvad viser 1NT i Nordisk Standard?"""
+    if sid.startswith('aabnerp'):
+        return _spoergsmaal(
+            ("Hvornår byder åbner igen, når svarer har givet præference i Nordisk Standard?", "When does opener bid again after responder's preference in Nordic Standard?"),
+            ("Kun med 17–18 hp; med højst 16 hp passer åbner", "Only with 17–18 HCP; with at most 16 HCP opener passes"),
+            [("Altid, fordi præference viser støtte", "Always, because preference shows support"), ("Med 14+ hp", "With 14+ HCP")],
+            ("Præference er ofte kun to kort og 6–10 hp, så den tæller ikke som støtte. Kilden rpbridge.net (Richard Pavlicek) byder igen med 17+ eller ekstrem fordeling.",
+             "Preference is often just two cards and 6–10 HCP, so it is not support. rpbridge.net (Richard Pavlicek) bids again with 17+ or extreme shape."))
     if sid.startswith('aabner3'):
         return _spoergsmaal(
             ("Må åbner passe, når svarer melder fjerde farve i Nordisk Standard?", "May opener pass when responder bids the fourth suit in Nordic Standard?"),
@@ -194,18 +201,18 @@ def bonus(sid):
              "In Nordic Standard 1NT is a discouraging response with 6–10 HCP (the DBf system overview). Responder bids a new suit at the two level with 11+ HCP (forcing for one round), and 10–12 HCP with support double raises."))
     if sid in ('aabner_1hj_3hj', 'aabner_1sp_3sp'):
         return _spoergsmaal(
-            ("Hvornår melder åbner udgang efter makkers 3M (dobbelthævning, 10–12 hp)?", "When does opener bid game after partner's 3M (double raise, 10–12 HCP)?"),
-            ("Med 15+ hp; med højst 14 hp passer åbner", "With 15+ HCP; with at most 14 HCP opener passes"),
+            ("Hvornår melder åbner udgang efter makkers 3M (dobbelthævning, 10–12 htp)?", "When does opener bid game after partner's 3M (double raise, 10–12 points)?"),
+            ("Med 14+ htp; med højst 13 htp passer åbner", "With 14+ points; with at most 13 opener passes"),
             [("Altid, fordi 3M er forcerende", "Always, because 3M is forcing"), ("Kun med 19+ hp", "Only with 19+ HCP")],
-            ("3M viser 10–12 hp og inviterer. 10 + 15 giver 25 hp, så åbner med 15+ hp melder udgang (grænsen er regnet; oversigten siger intet om åbners svar).",
-             "3M shows 10–12 HCP and invites. 10 + 15 gives 25 HCP, so opener with 15+ HCP bids game (the limit is calculated; the overview says nothing about opener's reply)."))
+            ("3M viser 10–12 htp og inviterer. Med 14+ htp hos åbner er der omkring 26 point, så åbner melder udgang (grænsen er regnet; oversigten siger intet om åbners svar).",
+             "3M shows 10–12 points and invites. With 14+ points opener reaches about 26, so opener bids game (the limit is calculated; the overview says nothing about opener's reply)."))
     if sid.endswith('_inv'):
         return _spoergsmaal(
             ("Hvornår tager åbner imod svarers invit (3 i åbners farve) efter 1M – 1♠/2M?", "When does opener accept responder's invitation (3 in opener's suit) after 1M – 1♠/2M?"),
-            ("Med 14–15 hp (og 4+ i farven); med mindre passer åbner", "With 14–15 HCP (and 4+ in the suit); with less opener passes"),
+            ("Med 14+ htp efter 2♠ og 15+ htp efter 2♥; med mindre passer åbner", "With 14+ points after 2♠ and 15+ after 2♥; with less opener passes"),
             [("Altid, fordi invitten er forcerende", "Always, because the invitation is forcing"), ("Kun med 12 hp", "Only with 12 HCP")],
-            ("Åbner har 12–15 hp og svarer 10–12. Med 14–15 hp er der omkring 25 hp, så åbner melder udgang (grænsen er regnet; oversigten siger intet om åbners svar).",
-             "Opener has 12–15 HCP and responder 10–12. With 14–15 HCP there are about 25 HCP, so opener bids game (the limit is calculated; the overview says nothing about opener's reply)."))
+            ("Svarer har 10–12 point, og omkring 26 point giver udgang, så åbner melder udgang fra 14–15 htp (grænsen er regnet; oversigten siger intet om åbners svar).",
+             "Responder has 10–12 points and game needs about 26, so opener bids game from 14–15 points (the limit is calculated; the overview says nothing about opener's reply)."))
     if '_21' in sid:
         return _spoergsmaal(
             ("Hvad viser åbners 2NT efter makkers to over en i Nordisk Standard?", "What does opener's 2NT show after partner's two over one in Nordic Standard?"),

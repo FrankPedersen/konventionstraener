@@ -2527,3 +2527,138 @@ situationer:
         betingelse: "(hjerter >= 2 og htphjerter <= 14) eller (hjerter <= 1 og hp <= 13)"
         viser: "Passer invitten (regnet grænse)"
         viser_en: "Declines the invitation"
+
+  # ================= Åbners svar på svarers præference (23. dec 2026) =================
+  # Kilde: rpbridge.net (Richard Pavlicek, Opener's Third Bid): byd kun igen med 17+ eller ekstrem fordeling; 2NT efter præference er 17–18. 3-trinnet er tolket.
+  - id: aabnerp_1sp_1nt_2hj
+    forloeb: "1♠ - Pas - 1NT - Pas - 2♥ - Pas - 2♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "trumf >= 5 og hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og ((trumf <= 5 og hjerter >= 4 og hp <= 18))"
+    uden_for:
+    regler:
+      - melding: "Pas"
+        betingelse: "hp <= 16"
+        viser: "Ikke nok til mere, højst 16 hp: passer præferencen (svarer har ofte kun to kort)"
+        viser_en: "At most 16 HCP: passes the preference (often only a doubleton)"
+      - melding: "3♥"
+        betingelse: "hp >= 17 og hjerter >= 5"
+        viser: "17+ hp og 5+ hjerter: viser en 5-5-hånd; inviterer til udgang (tolket)"
+        viser_en: "17+ HCP and five hearts: a 5-5 hand, invites (interpreted)"
+      - melding: "2NT"
+        betingelse: "hp >= 17 og hjerter <= 4"
+        viser: "17–18 hp: inviterer til udgang i sans"
+        viser_en: "17–18 HCP: invites game in notrump"
+
+  - id: aabnerp_1sp_1nt_2ru
+    forloeb: "1♠ - Pas - 1NT - Pas - 2♦ - Pas - 2♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "trumf >= 5 og hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og ((trumf <= 5 og hjerter <= 3 og ikke jævn og hp <= 18 og ruder >= 3 og ruder længere end kloer))"
+    uden_for:
+    regler:
+      - melding: "Pas"
+        betingelse: "hp <= 16"
+        viser: "Ikke nok til mere, højst 16 hp: passer præferencen (svarer har ofte kun to kort)"
+        viser_en: "At most 16 HCP: passes the preference (often only a doubleton)"
+      - melding: "3♦"
+        betingelse: "hp >= 17 og ruder >= 5"
+        viser: "17+ hp og 5+ ruder: viser en 5-5-hånd; inviterer til udgang (tolket)"
+        viser_en: "17+ HCP and five diamonds: a 5-5 hand, invites (interpreted)"
+      - melding: "2NT"
+        betingelse: "hp >= 17 og ruder <= 4"
+        viser: "17–18 hp: inviterer til udgang i sans"
+        viser_en: "17–18 HCP: invites game in notrump"
+
+  - id: aabnerp_1sp_1nt_2kl
+    forloeb: "1♠ - Pas - 1NT - Pas - 2♣ - Pas - 2♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "trumf >= 5 og hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og ((trumf <= 5 og hjerter <= 3 og ikke jævn og hp <= 18 og ikke (ruder længere end kloer)))"
+    uden_for:
+    regler:
+      - melding: "Pas"
+        betingelse: "hp <= 16"
+        viser: "Ikke nok til mere, højst 16 hp: passer præferencen (svarer har ofte kun to kort)"
+        viser_en: "At most 16 HCP: passes the preference (often only a doubleton)"
+      - melding: "3♣"
+        betingelse: "hp >= 17 og kloer >= 5"
+        viser: "17+ hp og 5+ klør: viser en 5-5-hånd; inviterer til udgang (tolket)"
+        viser_en: "17+ HCP and five clubs: a 5-5 hand, invites (interpreted)"
+      - melding: "2NT"
+        betingelse: "hp >= 17 og kloer <= 4"
+        viser: "17–18 hp: inviterer til udgang i sans"
+        viser_en: "17–18 HCP: invites game in notrump"
+
+  - id: aabnerp_1hj_1nt_2ru
+    forloeb: "1♥ - Pas - 1NT - Pas - 2♦ - Pas - 2♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "trumf >= 5 og hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og ((trumf <= 5 og ikke jævn og hp <= 18 og ikke (spar == 4 og hp >= 17) og ruder >= 3 og ruder længere end kloer))"
+    uden_for:
+    regler:
+      - melding: "Pas"
+        betingelse: "hp <= 16"
+        viser: "Ikke nok til mere, højst 16 hp: passer præferencen (svarer har ofte kun to kort)"
+        viser_en: "At most 16 HCP: passes the preference (often only a doubleton)"
+      - melding: "3♦"
+        betingelse: "hp >= 17 og ruder >= 5"
+        viser: "17+ hp og 5+ ruder: viser en 5-5-hånd; inviterer til udgang (tolket)"
+        viser_en: "17+ HCP and five diamonds: a 5-5 hand, invites (interpreted)"
+      - melding: "2NT"
+        betingelse: "hp >= 17 og ruder <= 4"
+        viser: "17–18 hp: inviterer til udgang i sans"
+        viser_en: "17–18 HCP: invites game in notrump"
+
+  - id: aabnerp_1hj_1nt_2kl
+    forloeb: "1♥ - Pas - 1NT - Pas - 2♣ - Pas - 2♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "trumf >= 5 og hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og ((trumf <= 5 og ikke jævn og hp <= 18 og ikke (spar == 4 og hp >= 17) og ikke (ruder længere end kloer)))"
+    uden_for:
+    regler:
+      - melding: "Pas"
+        betingelse: "hp <= 16"
+        viser: "Ikke nok til mere, højst 16 hp: passer præferencen (svarer har ofte kun to kort)"
+        viser_en: "At most 16 HCP: passes the preference (often only a doubleton)"
+      - melding: "3♣"
+        betingelse: "hp >= 17 og kloer >= 5"
+        viser: "17+ hp og 5+ klør: viser en 5-5-hånd; inviterer til udgang (tolket)"
+        viser_en: "17+ HCP and five clubs: a 5-5 hand, invites (interpreted)"
+      - melding: "2NT"
+        betingelse: "hp >= 17 og kloer <= 4"
+        viser: "17–18 hp: inviterer til udgang i sans"
+        viser_en: "17–18 HCP: invites game in notrump"
+
+  - id: aabnerp_1hj_1sp_2kl
+    forloeb: "1♥ - Pas - 1♠ - Pas - 2♣ - Pas - 2♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "trumf >= 5 og hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og ((trumf <= 5 og spar <= 3 og (spar <= 2 eller htpspar >= 16 eller trumf >= 6) og ikke jævn og hp <= 18 og ikke (ruder længere end kloer)))"
+    uden_for:
+    regler:
+      - melding: "Pas"
+        betingelse: "hp <= 16"
+        viser: "Ikke nok til mere, højst 16 hp: passer præferencen (svarer har ofte kun to kort)"
+        viser_en: "At most 16 HCP: passes the preference (often only a doubleton)"
+      - melding: "3♣"
+        betingelse: "hp >= 17 og kloer >= 5"
+        viser: "17+ hp og 5+ klør: viser en 5-5-hånd; inviterer til udgang (tolket)"
+        viser_en: "17+ HCP and five clubs: a 5-5 hand, invites (interpreted)"
+      - melding: "2NT"
+        betingelse: "hp >= 17 og kloer <= 4"
+        viser: "17–18 hp: inviterer til udgang i sans"
+        viser_en: "17–18 HCP: invites game in notrump"
+
+  - id: aabnerp_1hj_1sp_2ru
+    forloeb: "1♥ - Pas - 1♠ - Pas - 2♦ - Pas - 2♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "trumf >= 5 og hp >= 12 og hp <= 21 og ikke (jævn og hp >= 15 og hp <= 17) og ikke (jævn og hp >= 20) og ((trumf <= 5 og spar <= 3 og (spar <= 2 eller htpspar >= 16 eller trumf >= 6) og ikke jævn og hp <= 18 og ruder >= 3 og ruder længere end kloer))"
+    uden_for:
+    regler:
+      - melding: "Pas"
+        betingelse: "hp <= 16"
+        viser: "Ikke nok til mere, højst 16 hp: passer præferencen (svarer har ofte kun to kort)"
+        viser_en: "At most 16 HCP: passes the preference (often only a doubleton)"
+      - melding: "3♦"
+        betingelse: "hp >= 17 og ruder >= 5"
+        viser: "17+ hp og 5+ ruder: viser en 5-5-hånd; inviterer til udgang (tolket)"
+        viser_en: "17+ HCP and five diamonds: a 5-5 hand, invites (interpreted)"
+      - melding: "2NT"
+        betingelse: "hp >= 17 og ruder <= 4"
+        viser: "17–18 hp: inviterer til udgang i sans"
+        viser_en: "17–18 HCP: invites game in notrump"

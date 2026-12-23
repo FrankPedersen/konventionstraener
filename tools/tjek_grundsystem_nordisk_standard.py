@@ -63,7 +63,7 @@ for _sid, _m in (('svarer2_1sp_1nt_2hj', '2♠'), ('svarer2_1sp_1nt_2ru', '2♠'
     NYE[_sid] = (NYE[_sid][0], [_m, 'Pas'])
 NYE['svarer2_1hj_1nt_2sp'] = (NYE['svarer2_1hj_1nt_2sp'][0], ['4♥', '3♥', '3NT', '3♦', '3♣', '2NT'])
 for _sid in K.situationer:   # åbners svar på invit og fjerde farve (22. dec 2026); meldingerne følger regelfilen
-    if _sid.startswith('aabner3_'):
+    if _sid.startswith(('aabner3_', 'aabnerp_')):
         NYE[_sid] = (K.situationer[_sid]['forloeb'], list(dict.fromkeys(r['melding'] for r in K.situationer[_sid]['regler'])))
 SIDS += list(NYE)
 skal(set(K.raekkefoelge) == set(SIDS) and len(K.raekkefoelge) == len(SIDS), f'Situationerne er {K.raekkefoelge}')
@@ -300,7 +300,7 @@ for sid in [x for x in K.raekkefoelge if x.startswith('svarer_')]:
             skal(hp >= 11 and len(hand[{'2♣': 'C', '2♦': 'D', '2♥': 'H'}[melding]]) >= mindst, f'{sid}: {melding} med {hp} hp')
 
 # --- Åbners grænser: ingen hånd i stikprøven bryder dem ------------------------------------------------------------
-for sid in [x for x in K.raekkefoelge if x.startswith('aabner') and not x.startswith('aabner3_')]:
+for sid in [x for x in K.raekkefoelge if x.startswith('aabner') and not x.startswith(('aabner3_', 'aabnerp_'))]:
     base = M.sampler_for(sid)
     for _ in range(3000):
         hand, hp, sp = base()

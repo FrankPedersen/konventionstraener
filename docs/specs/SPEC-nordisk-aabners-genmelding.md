@@ -91,3 +91,10 @@ Frank sagde ja til begge dele.
 **Øvehænder:** fordelingen trækkes nu med den hyppighed, den har ved bordet (før trak alle fordelinger lige tit, så renoncer og lange farver var stærkt overrepræsenteret).
 **Ikke med:** åbners svar efter svarers præference, ny farve på 3-trinnet og spring i ny farve.
 Pulje: 3005 hænder (85 situationer); huljæger 0 huller, 0 overlap, 0 døde regler.
+
+## 13. Åbners svar på svarers præference (23. december 2026)
+Frank bad om hullet. Syv forløb: efter `1M - 1NT` og `1♥ - 1♠`, når åbner har vist en anden farve, og svarer går tilbage til 2 i åbningsfarven.
+**Kilder:** rpbridge.net (Richard Pavlicek, *Opener's Third Bid*, læst 23. december 2026): efter en præference byder åbner kun igen med 17+ eller ekstrem fordeling, og 2NT er 17–18; præference tæller ikke som støtte. DBf-oversigten er tavs.
+**Regler:** Pas med højst 16 hp; 3 i åbners anden farve med 17–18 og 5+ kort (tolket); ellers 2NT med 17–18. 3 i åbningsfarven findes ikke, fordi en 6-farve med 16+ hp melder 3M i 2. melding.
+**Ikke med:** svarers svar på invitten.
+Pulje: 3152 hænder (92 situationer); huljæger 0 huller, 0 overlap, 0 døde regler (200.000 hænder).
