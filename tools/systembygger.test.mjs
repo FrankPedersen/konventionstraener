@@ -107,7 +107,7 @@ test('Bilag A samles af de valgte modulers kort', () => {
 });
 
 // ---------- Opgave 2: 56 felter med valg (SPEC-systembygger-valg.md) ----------
-import { valgLinjer, effektiveSvar, valgStatus, oversigt } from '../systembygger/logik.js';
+import { valgLinjer, effektiveSvar, valgStatus, oversigt, tommeRubrikker, bluffTekst } from '../systembygger/logik.js';
 const valgData = laes('data/valg.json');
 
 test('der er 56 felter med unikke id, nummer 1–56 og et mål, der findes', () => {
@@ -256,4 +256,28 @@ test('det store kort får DBf-numre og skabelonens tekster', () => {
   assert.equal(c.find((x) => x.navn === 'Spiller b').tekst, '222');
   assert.ok(c.find((x) => x.navn === 'Grundsystem').tekst);
   assert.ok(c.find((x) => x.navn === 'Åbning 1♣ besk').tekst);
+});
+
+test('Tomt tæller som besvaret, og et felt kan tages af det lille kort', () => {
+  const rubrikker = laes('data/rubrikker.json');
+  const s = { format: 'systembygger/1', navne: {}, svar: {}, moduler: [], valg: { v06: { v: [], eget: '', tomt: true } } };
+  assert.equal(valgStatus(s, valgData).besvaret, 1);
+  assert.deepEqual([...tommeRubrikker(s, valgData)], ['aab-2d-besk']);
+  assert.deepEqual(validerSystem(s, rubrikker, laes('data/moduler.json'), valgData), []);
+  s.valg = { v03: { v: ['a'], eget: '' } };
+  const paaKort = () => kortTekster(s, valgData, rubrikker).celler.some((c) => c.tekst.includes('15–17'));
+  assert.ok(paaKort());
+  s.valg.v03.udenLille = true;
+  assert.ok(!paaKort());
+  assert.ok(effektiveSvar(s, valgData, rubrikker)['aab-1nt-besk'].includes('15–17'), 'det store kort har stadig teksten');
+});
+
+test('Bluff-afkrydsningen kommer i rubrikken og i dokumentet uden at savne plads på det lille kort', () => {
+  const rubrikker = laes('data/rubrikker.json');
+  const s = { format: 'systembygger/1', navne: {}, svar: {}, moduler: [], bluff: { spiller1: 'sjældent', spiller2: 'aldrig' } };
+  assert.equal(bluffTekst(s), 'a sjældent, b aldrig');
+  assert.deepEqual(validerSystem(s, rubrikker, laes('data/moduler.json'), valgData), []);
+  assert.equal(effektiveSvar(s, valgData, rubrikker)['bluff-hyppighed'], 'a sjældent, b aldrig');
+  assert.deepEqual(kortTekster(s, valgData, rubrikker).udenPlads, []);
+  assert.ok(validerSystem({ ...s, bluff: { spiller1: 'altid' } }, rubrikker, laes('data/moduler.json'), valgData).length);
 });
