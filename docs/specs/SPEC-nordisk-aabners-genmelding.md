@@ -98,3 +98,10 @@ Frank bad om hullet. Syv forløb: efter `1M - 1NT` og `1♥ - 1♠`, når åbner
 **Regler:** Pas med højst 16 hp; 3 i åbners anden farve med 17–18 og 5+ kort (tolket); ellers 2NT med 17–18. 3 i åbningsfarven findes ikke, fordi en 6-farve med 16+ hp melder 3M i 2. melding.
 **Ikke med:** svarers svar på invitten.
 Pulje: 3152 hænder (92 situationer); huljæger 0 huller, 0 overlap, 0 døde regler (200.000 hænder).
+
+## 14. Svarers meldinger efter åbners spring og 2NT (23. december 2026)
+Frank sagde ja. 13 forløb: efter 1♥ – 1♠ og åbners 3♠, 3♥, 2NT, 3♦, 3♣; efter 1♠ – 1NT og 2NT, 3♥, 3♦, 3♣; efter 1♥ – 1NT og 2NT, 3♠, 3♦, 3♣.
+**Kilder:** DBf-oversigten giver kun åbners styrke (2NT 18–19, spring i ny farve 19–21, 3 i egen farve eller støtte 16–18). **Alle svarers meldinger er tolket eller regnet.**
+**Valg:** efter invit (3M) udgang med 9+ htp ved fit, ellers Pas; efter 2NT udgang med 7+ hp; spring i ny farve er udgangskrav, så svarer vælger udgang (støtte, egen farve, 5 i åbners minor uden hold i den umeldte farve, ellers 3NT). Ingen nye kunstige meldinger.
+**Ikke med:** slemhænder (16+ hp efter 3♠/3♥ og 13+ hp efter 2NT og spring ved 1♥ – 1♠) og svarers svar på spring efter to over en.
+Pulje: 3446 hænder (105 situationer); huljæger 0 huller, 0 overlap, 0 døde regler (200.000 hænder).
