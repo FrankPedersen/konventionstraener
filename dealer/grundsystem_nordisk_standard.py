@@ -163,6 +163,13 @@ def _spoergsmaal(q, rigtig, forkerte, hvorfor):
 
 def bonus(sid):
     """Hvad viser 1NT i Nordisk Standard?"""
+    if sid.startswith('svarerj'):
+        return _spoergsmaal(
+            ("Må svarer passe, når åbner springer i ny farve i Nordisk Standard?", "May responder pass when opener makes a jump shift in Nordic Standard?"),
+            ("Nej: spring i ny farve viser 19–21 hp og er udgangskrav", "No: a jump shift shows 19–21 HCP and is game forcing"),
+            [("Ja, med 6–7 hp", "Yes, with 6–7 HCP"), ("Ja, uden støtte til nogen af farverne", "Yes, without support for either suit")],
+            ("DBf-oversigten: spring i ny farve viser 19–21 hp. At det er udgangskrav, og hvilken udgang svarer vælger, er tolket. 3 i åbners egen farve og 2NT kan derimod passes.",
+             "DBf overview: a jump shift shows 19–21 HCP. That it is game forcing, and which game responder picks, is interpreted. A jump rebid or 2NT can be passed."))
     if sid.startswith('aabnerp'):
         return _spoergsmaal(
             ("Hvornår byder åbner igen, når svarer har givet præference i Nordisk Standard?", "When does opener bid again after responder's preference in Nordic Standard?"),

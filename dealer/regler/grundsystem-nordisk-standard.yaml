@@ -2662,3 +2662,269 @@ situationer:
         betingelse: "hp >= 17 og ruder <= 4"
         viser: "17–18 hp: inviterer til udgang i sans"
         viser_en: "17–18 HCP: invites game in notrump"
+
+  # ================= Svarers meldinger efter åbners spring og 2NT (23. dec 2026) =================
+  # Alt er tolket eller regnet: DBf-oversigten giver åbners styrke (jævn 18–19, spring 19–21, 3 i egen farve/støtte 16–18), men ikke svarers meldinger. Spring i ny farve er udgangskrav.
+  - id: svarerj_1hj_1sp_3sp
+    forloeb: "1♥ - Pas - 1♠ - Pas - 3♠ - Pas - ?"
+    trumf: spar
+    forudsaetning: "spar >= 4 og hp >= 6 og (hjerter <= 2 eller hp >= 16 eller (hjerter == 3 og hp >= 13 og hp <= 15) eller (hjerter == 3 og hp >= 10 og hp <= 12 og (spar >= 5 eller (hp >= 11 og (ruder >= 5 eller kloer >= 5)) eller (spar == 4 og ruder >= 3 og kloer >= 3))) eller (hjerter >= 4 og hjerter <= 5 og hp >= 10 og hp <= 12 og spar >= 5 og ruder >= 1 og kloer >= 1))"
+    uden_for:
+      - "hp >= 16"
+    regler:
+      - melding: "4♠"
+        betingelse: "htpspar >= 9"
+        viser: "9+ htp: tager invitten (17 i snit hos åbner + 9 = 26; regnet)"
+        viser_en: "9+ points counting distribution: accepts (calculated)"
+      - melding: "Pas"
+        betingelse: "htpspar <= 8"
+        viser: "Minimum, højst 8 htp: passer invitten (regnet)"
+        viser_en: "At most 8 points: declines"
+
+  - id: svarerj_1hj_1sp_3hj
+    forloeb: "1♥ - Pas - 1♠ - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "spar >= 4 og hp >= 6 og (trumf <= 2 eller hp >= 16 eller (trumf == 3 og hp >= 13 og hp <= 15) eller (trumf == 3 og hp >= 10 og hp <= 12 og (spar >= 5 eller (hp >= 11 og (ruder >= 5 eller kloer >= 5)) eller (spar == 4 og ruder >= 3 og kloer >= 3))) eller (trumf >= 4 og trumf <= 5 og hp >= 10 og hp <= 12 og spar >= 5 og ruder >= 1 og kloer >= 1))"
+    uden_for:
+      - "hp >= 16"
+    regler:
+      - melding: "4♥"
+        betingelse: "hjerter >= 2 og htphjerter >= 9"
+        viser: "2+ hjerter og 9+ htp: tager invitten; 8 trumfer sammen med åbners 6 (regnet)"
+        viser_en: "Two or more hearts and 9+ points: accepts, eight trumps (calculated)"
+      - melding: "4♠"
+        betingelse: "hjerter <= 1 og spar >= 6 og hp >= 8"
+        viser: "Højst 1 hjerte, 6+ spar og 8+ hp: udgang i egen farve (tolket)"
+        viser_en: "At most one heart, six spades and 8+ HCP: game in own suit (interpreted)"
+      - melding: "3NT"
+        betingelse: "hjerter <= 1 og spar <= 5 og hp >= 9"
+        viser: "Højst 1 hjerte og 9+ hp: udgang i sans (tolket, uden hold-tjek)"
+        viser_en: "At most one heart and 9+ HCP: 3NT (interpreted)"
+      - melding: "Pas"
+        betingelse: "(hjerter >= 2 og htphjerter <= 8) eller (hjerter <= 1 og spar >= 6 og hp <= 7) eller (hjerter <= 1 og spar <= 5 og hp <= 8)"
+        viser: "Minimum: passer invitten (regnet)"
+        viser_en: "Minimum: declines the invitation"
+
+  - id: svarerj_1hj_1sp_2nt
+    forloeb: "1♥ - Pas - 1♠ - Pas - 2NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "spar >= 4 og hp >= 6 og (trumf <= 2 eller hp >= 16 eller (trumf == 3 og hp >= 13 og hp <= 15) eller (trumf == 3 og hp >= 10 og hp <= 12 og (spar >= 5 eller (hp >= 11 og (ruder >= 5 eller kloer >= 5)) eller (spar == 4 og ruder >= 3 og kloer >= 3))) eller (trumf >= 4 og trumf <= 5 og hp >= 10 og hp <= 12 og spar >= 5 og ruder >= 1 og kloer >= 1))"
+    uden_for:
+      - "hp >= 13"
+    regler:
+      - melding: "4♥"
+        betingelse: "hjerter >= 3 og hp >= 7"
+        viser: "3+ hjerter og 7+ hp: udgang i major (tolket; 18 + 7 = 25)"
+        viser_en: "Three hearts and 7+ HCP: game in the major (interpreted)"
+      - melding: "4♠"
+        betingelse: "hjerter <= 2 og spar >= 6 og hp >= 7"
+        viser: "6+ spar og 7+ hp: udgang i egen farve (tolket)"
+        viser_en: "Six spades and 7+ HCP: game in own suit (interpreted)"
+      - melding: "3NT"
+        betingelse: "hjerter <= 2 og spar <= 5 og hp >= 7"
+        viser: "7+ hp: udgang i sans (tolket; 18 + 7 = 25)"
+        viser_en: "7+ HCP: 3NT (interpreted)"
+      - melding: "Pas"
+        betingelse: "hp <= 6"
+        viser: "Højst 6 hp: passer 2NT (regnet)"
+        viser_en: "At most 6 HCP: passes 2NT"
+
+  - id: svarerj_1hj_1sp_3ru
+    forloeb: "1♥ - Pas - 1♠ - Pas - 3♦ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "spar >= 4 og hp >= 6 og (trumf <= 2 eller hp >= 16 eller (trumf == 3 og hp >= 13 og hp <= 15) eller (trumf == 3 og hp >= 10 og hp <= 12 og (spar >= 5 eller (hp >= 11 og (ruder >= 5 eller kloer >= 5)) eller (spar == 4 og ruder >= 3 og kloer >= 3))) eller (trumf >= 4 og trumf <= 5 og hp >= 10 og hp <= 12 og spar >= 5 og ruder >= 1 og kloer >= 1))"
+    uden_for:
+      - "hp >= 13"
+    regler:
+      - melding: "4♥"
+        betingelse: "hjerter >= 3"
+        viser: "3+ hjerter: støtter åbningsfarven; springet er udgangskrav (tolket)"
+        viser_en: "Three hearts: supports the opening suit; the jump is game forcing (interpreted)"
+      - melding: "4♠"
+        betingelse: "hjerter <= 2 og spar >= 6"
+        viser: "6+ spar: udgang i egen farve (tolket)"
+        viser_en: "Six spades: game in own suit (interpreted)"
+      - melding: "5♦"
+        betingelse: "hjerter <= 2 og spar <= 5 og ruder >= 5 og ikke stop(kloer)"
+        viser: "5+ ruder uden hold i klør: udgang i minor (tolket)"
+        viser_en: "Five diamonds without a club stopper: game in the minor (interpreted)"
+      - melding: "3NT"
+        betingelse: "hjerter <= 2 og spar <= 5 og ikke (ruder >= 5 og ikke stop(kloer))"
+        viser: "Ellers: udgang i sans; springet er udgangskrav, så der kan ikke passes (tolket)"
+        viser_en: "Otherwise 3NT; the jump is game forcing (interpreted)"
+
+  - id: svarerj_1hj_1sp_3kl
+    forloeb: "1♥ - Pas - 1♠ - Pas - 3♣ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "spar >= 4 og hp >= 6 og (trumf <= 2 eller hp >= 16 eller (trumf == 3 og hp >= 13 og hp <= 15) eller (trumf == 3 og hp >= 10 og hp <= 12 og (spar >= 5 eller (hp >= 11 og (ruder >= 5 eller kloer >= 5)) eller (spar == 4 og ruder >= 3 og kloer >= 3))) eller (trumf >= 4 og trumf <= 5 og hp >= 10 og hp <= 12 og spar >= 5 og ruder >= 1 og kloer >= 1))"
+    uden_for:
+      - "hp >= 13"
+    regler:
+      - melding: "4♥"
+        betingelse: "hjerter >= 3"
+        viser: "3+ hjerter: støtter åbningsfarven; springet er udgangskrav (tolket)"
+        viser_en: "Three hearts: supports the opening suit; the jump is game forcing (interpreted)"
+      - melding: "4♠"
+        betingelse: "hjerter <= 2 og spar >= 6"
+        viser: "6+ spar: udgang i egen farve (tolket)"
+        viser_en: "Six spades: game in own suit (interpreted)"
+      - melding: "5♣"
+        betingelse: "hjerter <= 2 og spar <= 5 og kloer >= 5 og ikke stop(ruder)"
+        viser: "5+ klør uden hold i ruder: udgang i minor (tolket)"
+        viser_en: "Five clubs without a diamond stopper: game in the minor (interpreted)"
+      - melding: "3NT"
+        betingelse: "hjerter <= 2 og spar <= 5 og ikke (kloer >= 5 og ikke stop(ruder))"
+        viser: "Ellers: udgang i sans; springet er udgangskrav, så der kan ikke passes (tolket)"
+        viser_en: "Otherwise 3NT; the jump is game forcing (interpreted)"
+
+  - id: svarerj_1sp_1nt_2nt
+    forloeb: "1♠ - Pas - 1NT - Pas - 2NT - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 6 og hp <= 10 og trumf <= 2"
+    uden_for:
+    regler:
+      - melding: "4♥"
+        betingelse: "hjerter >= 6 og hp >= 7"
+        viser: "6+ hjerter og 7+ hp: udgang i egen farve (tolket)"
+        viser_en: "Six hearts and 7+ HCP: game in own suit (interpreted)"
+      - melding: "4♠"
+        betingelse: "hjerter <= 5 og trumf == 2 og ikke jævn og hp >= 7"
+        viser: "2 spar, ujævn og 7+ hp: udgang i major (tolket)"
+        viser_en: "Two spades, unbalanced, 7+ HCP: game in the major (interpreted)"
+      - melding: "3NT"
+        betingelse: "hjerter <= 5 og hp >= 7 og ikke (trumf == 2 og ikke jævn)"
+        viser: "7+ hp: udgang i sans (tolket; 18 + 7 = 25)"
+        viser_en: "7+ HCP: 3NT (interpreted)"
+      - melding: "Pas"
+        betingelse: "hp <= 6"
+        viser: "Højst 6 hp: passer 2NT (regnet)"
+        viser_en: "At most 6 HCP: passes 2NT"
+
+  - id: svarerj_1sp_1nt_3ru
+    forloeb: "1♠ - Pas - 1NT - Pas - 3♦ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 6 og hp <= 10 og trumf <= 2"
+    uden_for:
+    regler:
+      - melding: "4♠"
+        betingelse: "trumf == 2 og ikke stop(hjerter)"
+        viser: "2 spar uden hold i hjerter: udgang i åbningsfarven (tolket)"
+        viser_en: "Two spades without a stopper in the unbid major: game in the opening suit (interpreted)"
+      - melding: "5♦"
+        betingelse: "trumf <= 1 og ikke stop(hjerter) og ruder >= 5"
+        viser: "5+ ruder og højst 1 spar: udgang i minor (tolket)"
+        viser_en: "Five diamonds and at most one spade: game in the minor (interpreted)"
+      - melding: "3NT"
+        betingelse: "stop(hjerter) eller (trumf <= 1 og ruder <= 4)"
+        viser: "Ellers: udgang i sans; springet er udgangskrav, så der kan ikke passes (tolket)"
+        viser_en: "Otherwise 3NT; the jump is game forcing (interpreted)"
+
+  - id: svarerj_1sp_1nt_3kl
+    forloeb: "1♠ - Pas - 1NT - Pas - 3♣ - Pas - ?"
+    trumf: spar
+    forudsaetning: "hp >= 6 og hp <= 10 og trumf <= 2"
+    uden_for:
+    regler:
+      - melding: "4♠"
+        betingelse: "trumf == 2 og ikke stop(hjerter)"
+        viser: "2 spar uden hold i hjerter: udgang i åbningsfarven (tolket)"
+        viser_en: "Two spades without a stopper in the unbid major: game in the opening suit (interpreted)"
+      - melding: "5♣"
+        betingelse: "trumf <= 1 og ikke stop(hjerter) og kloer >= 5"
+        viser: "5+ klør og højst 1 spar: udgang i minor (tolket)"
+        viser_en: "Five clubs and at most one spade: game in the minor (interpreted)"
+      - melding: "3NT"
+        betingelse: "stop(hjerter) eller (trumf <= 1 og kloer <= 4)"
+        viser: "Ellers: udgang i sans; springet er udgangskrav, så der kan ikke passes (tolket)"
+        viser_en: "Otherwise 3NT; the jump is game forcing (interpreted)"
+
+  - id: svarerj_1hj_1nt_2nt
+    forloeb: "1♥ - Pas - 1NT - Pas - 2NT - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 6 og hp <= 10 og trumf <= 2 og spar <= 3"
+    uden_for:
+    regler:
+      - melding: "4♥"
+        betingelse: "trumf == 2 og ikke jævn og hp >= 7"
+        viser: "2 hjerter, ujævn og 7+ hp: udgang i major (tolket)"
+        viser_en: "Two hearts, unbalanced, 7+ HCP: game in the major (interpreted)"
+      - melding: "3NT"
+        betingelse: "hp >= 7 og ikke (trumf == 2 og ikke jævn)"
+        viser: "7+ hp: udgang i sans (tolket; 18 + 7 = 25)"
+        viser_en: "7+ HCP: 3NT (interpreted)"
+      - melding: "Pas"
+        betingelse: "hp <= 6"
+        viser: "Højst 6 hp: passer 2NT (regnet)"
+        viser_en: "At most 6 HCP: passes 2NT"
+
+  - id: svarerj_1hj_1nt_3ru
+    forloeb: "1♥ - Pas - 1NT - Pas - 3♦ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 6 og hp <= 10 og trumf <= 2 og spar <= 3"
+    uden_for:
+    regler:
+      - melding: "4♥"
+        betingelse: "trumf == 2 og ikke stop(spar)"
+        viser: "2 hjerter uden hold i spar: udgang i åbningsfarven (tolket)"
+        viser_en: "Two hearts without a stopper in the unbid major: game in the opening suit (interpreted)"
+      - melding: "5♦"
+        betingelse: "trumf <= 1 og ikke stop(spar) og ruder >= 5"
+        viser: "5+ ruder og højst 1 hjerter: udgang i minor (tolket)"
+        viser_en: "Five diamonds and at most one heart: game in the minor (interpreted)"
+      - melding: "3NT"
+        betingelse: "stop(spar) eller (trumf <= 1 og ruder <= 4)"
+        viser: "Ellers: udgang i sans; springet er udgangskrav, så der kan ikke passes (tolket)"
+        viser_en: "Otherwise 3NT; the jump is game forcing (interpreted)"
+
+  - id: svarerj_1hj_1nt_3kl
+    forloeb: "1♥ - Pas - 1NT - Pas - 3♣ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 6 og hp <= 10 og trumf <= 2 og spar <= 3"
+    uden_for:
+    regler:
+      - melding: "4♥"
+        betingelse: "trumf == 2 og ikke stop(spar)"
+        viser: "2 hjerter uden hold i spar: udgang i åbningsfarven (tolket)"
+        viser_en: "Two hearts without a stopper in the unbid major: game in the opening suit (interpreted)"
+      - melding: "5♣"
+        betingelse: "trumf <= 1 og ikke stop(spar) og kloer >= 5"
+        viser: "5+ klør og højst 1 hjerter: udgang i minor (tolket)"
+        viser_en: "Five clubs and at most one heart: game in the minor (interpreted)"
+      - melding: "3NT"
+        betingelse: "stop(spar) eller (trumf <= 1 og kloer <= 4)"
+        viser: "Ellers: udgang i sans; springet er udgangskrav, så der kan ikke passes (tolket)"
+        viser_en: "Otherwise 3NT; the jump is game forcing (interpreted)"
+
+  - id: svarerj_1sp_1nt_3hj
+    forloeb: "1♠ - Pas - 1NT - Pas - 3♥ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 6 og hp <= 10 og spar <= 2"
+    uden_for:
+    regler:
+      - melding: "4♥"
+        betingelse: "hjerter >= 4"
+        viser: "4+ hjerter: støtter den nye major (tolket)"
+        viser_en: "Four hearts: supports the new major (interpreted)"
+      - melding: "4♠"
+        betingelse: "hjerter <= 3 og spar == 2"
+        viser: "2 spar: udgang i åbningsfarven (tolket)"
+        viser_en: "Two spades: game in the opening suit (interpreted)"
+      - melding: "3NT"
+        betingelse: "hjerter <= 3 og spar <= 1"
+        viser: "Ellers: udgang i sans; springet er udgangskrav (tolket)"
+        viser_en: "Otherwise 3NT; the jump is game forcing (interpreted)"
+
+  - id: svarerj_1hj_1nt_3sp
+    forloeb: "1♥ - Pas - 1NT - Pas - 3♠ - Pas - ?"
+    trumf: hjerter
+    forudsaetning: "hp >= 6 og hp <= 10 og trumf <= 2 og spar <= 3"
+    uden_for:
+    regler:
+      - melding: "4♥"
+        betingelse: "trumf == 2"
+        viser: "2 hjerter: udgang i åbningsfarven (tolket)"
+        viser_en: "Two hearts: game in the opening suit (interpreted)"
+      - melding: "3NT"
+        betingelse: "trumf <= 1"
+        viser: "Ellers: udgang i sans; springet er udgangskrav (tolket)"
+        viser_en: "Otherwise 3NT; the jump is game forcing (interpreted)"

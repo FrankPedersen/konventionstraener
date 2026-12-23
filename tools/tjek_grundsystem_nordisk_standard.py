@@ -63,7 +63,7 @@ for _sid, _m in (('svarer2_1sp_1nt_2hj', '2♠'), ('svarer2_1sp_1nt_2ru', '2♠'
     NYE[_sid] = (NYE[_sid][0], [_m, 'Pas'])
 NYE['svarer2_1hj_1nt_2sp'] = (NYE['svarer2_1hj_1nt_2sp'][0], ['4♥', '3♥', '3NT', '3♦', '3♣', '2NT'])
 for _sid in K.situationer:   # åbners svar på invit og fjerde farve (22. dec 2026); meldingerne følger regelfilen
-    if _sid.startswith(('aabner3_', 'aabnerp_')):
+    if _sid.startswith(('aabner3_', 'aabnerp_', 'svarerj_')):
         NYE[_sid] = (K.situationer[_sid]['forloeb'], list(dict.fromkeys(r['melding'] for r in K.situationer[_sid]['regler'])))
 SIDS += list(NYE)
 skal(set(K.raekkefoelge) == set(SIDS) and len(K.raekkefoelge) == len(SIDS), f'Situationerne er {K.raekkefoelge}')
