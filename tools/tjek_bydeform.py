@@ -40,7 +40,7 @@ SPRING_OVER = re.compile(r'^(data/kort/|kort/|data/sitets-konventioner\.json$|po
 UNDTAGELSER = [
     # Knapper og links
     'Udskriv kortet',
-    'Vælg system', 'Vælg grundsystem', 'Byg aftale med systemet',
+    'Træn Jacoby 2NT →', 'Vælg system', 'Vælg grundsystem', 'Byg aftale med systemet',
     'Spec. dobl.',
     'Vis alle trænere',
     'Øv konventioner og meldesekvenser',
