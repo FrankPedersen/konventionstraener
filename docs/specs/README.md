@@ -73,3 +73,4 @@ Konventionstrænerens specer. De ligger på GitHub, men ikke på www.kontraktbri
 - [SPEC-systembygger-grundsystemer.md](SPEC-systembygger-grundsystemer.md) – Systembygger: de seks grundsystemer som skabeloner, røde ♥♦, Eget valg på egen linje og flere valg til 2NT på major; Frank 22. dec 2026.
 - [SPEC-systembygger-dbf-lille.md](SPEC-systembygger-dbf-lille.md) – Systembygger: det lille systemkort i rigtig størrelse, egen tegning, to kort pr. A4; Frank 22. dec 2026.
 - [SPEC-systembygger-dbf-stort.md](SPEC-systembygger-dbf-stort.md) – Systembygger: det store systemkort, egen tegning, to liggende A4-sider; Frank 23. dec 2026.
+- [SPEC-systembygger-forloeb.md](SPEC-systembygger-forloeb.md) – Systembygger: fanerne samlet i fire trin med niveauvalg; Frank 23. dec 2026.

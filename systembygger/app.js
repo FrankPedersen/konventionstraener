@@ -93,10 +93,11 @@ function statuslinje() {
     el('div', { class: 'sb-niv' }, [1, 2, 3, 4, 5].filter((k) => k <= vis && s.niveauer[k].i_alt).map((k) => el('span', {}, `${k} ${NIVEAUNAVN[k]}: ${s.niveauer[k].udfyldt}/${s.niveauer[k].i_alt}`))));
 }
 
-function visFilter() {
-  return el('label', {}, 'Rubrikker til og med niveau ',
-    el('select', { onchange: (e) => { vis = Number(e.target.value); gIndex = 0; gem(); tegn(); } },
-      [1, 2, 3, 4, 5].map((k) => el('option', { value: k, selected: k === vis }, `${k} ${NIVEAUNAVN[k]}`))));
+function niveauValg() {
+  return el('div', { class: 'sb-niveau', role: 'group', 'aria-label': 'Niveau' },
+    el('p', { class: 'sb-niveau-titel' }, 'Niveau: rubrikker til og med'),
+    el('div', { class: 'sb-faner' }, [1, 2, 3, 4, 5].map((k) => el('button', { type: 'button', 'aria-pressed': String(k === vis), onclick: () => { vis = k; gIndex = 0; gem(); tegn(); } }, `${k} ${NIVEAUNAVN[k]}`))),
+    el('p', { class: 'sb-lille sb-forklaring' }, 'Niveauet styrer, hvilke rubrikker Guiden, dokumentet og statuslinjen viser.'));
 }
 
 function start() {
@@ -105,6 +106,7 @@ function start() {
     el('h2', {}, 'Start'),
     el('p', {}, 'Systembyggeren beskriver jeres system rubrik for rubrik. Rubrikkerne følger DBf’s store systemkort. Alt gemmes kun i denne browser; der er ingen login og ingen cookies.'),
     el('p', { class: 'sb-forklaring' }, 'DBf-numrene kommer med på systemkortet. De gemmes kun i denne browser og i jeres egen fil.'),
+    niveauValg(),
     el('div', { class: 'sb-raekke' }, navnefelt('spiller1', 'DBf-nr. a '), navnefelt('spiller2', 'DBf-nr. b ')),
     tilbudt ? el('div', { class: 'sb-besked', role: 'status' }, `Der ligger allerede et udfyldt system her, så skabelonen ${tilbudt[1]} er ikke indlæst. `,
       el('button', { type: 'button', class: 'sb-knap', onclick: () => {
@@ -117,7 +119,7 @@ function start() {
       laesSkabelon(id); besked = id === 'tomt' ? 'Tomt system.' : `Skabelonen ${t} er indlæst.`; tegn();
     } }, t))),
     el('p', { class: 'sb-lille sb-forklaring' }, 'Et grundsystem udfylder valg og rubrikker efter sitets systemkort. Det, kortet ikke beskriver, står tomt. Alt kan rettes bagefter.'),
-    el('h3', {}, 'Niveau'), el('div', { class: 'sb-raekke' }, visFilter()));
+    el('h3', {}, 'Hent en gemt fil'), el('p', { class: 'sb-lille sb-forklaring' }, 'Kun filer fra Systembyggeren. Filen læses som tekst og kontrolleres, før den bruges.'), filFelt());
 }
 
 function modulerFane() {
@@ -144,14 +146,14 @@ function guide() {
   const ta = el('textarea', { maxlength: r.max, 'aria-label': r.dbf, oninput: (e) => { const v = e.target.value; if (v.trim()) sys.svar[r.id] = v; else delete sys.svar[r.id]; gem(); stat(); } }, sys.svar[r.id] || '');
   return el('section', {},
     el('h2', {}, 'Guide'),
-    el('div', { class: 'sb-raekke' }, visFilter(), el('span', { class: 'sb-lille' }, `Rubrik ${gIndex + 1} af ${liste.length}`)),
+    el('p', { class: 'sb-lille' }, `Rubrik ${gIndex + 1} af ${liste.length}`),
     el('div', { class: 'sb-boks' },
       el('p', { class: 'sb-lille sb-forklaring' }, `${r.gruppe} · niveau ${r.niveau}`),
       el('h3', {}, r.dbf), el('p', { class: 'sb-forklaring' }, r.forklaring), ta,
       el('p', { class: 'sb-lille sb-forklaring' }, `Højst ${r.max} tegn. Rubrikken kan springes over.`)),
     el('div', { class: 'sb-guide-nav' },
-      el('button', { type: 'button', class: 'sb-knap', disabled: gIndex === 0, onclick: () => flyt(-1) }, 'Forrige'),
-      el('button', { type: 'button', class: 'sb-knap pri', disabled: gIndex === liste.length - 1, onclick: () => flyt(1) }, 'Næste'),
+      el('button', { type: 'button', class: 'sb-knap', disabled: gIndex === 0, onclick: () => flyt(-1) }, 'Forrige rubrik'),
+      el('button', { type: 'button', class: 'sb-knap pri', disabled: gIndex === liste.length - 1, onclick: () => flyt(1) }, 'Næste rubrik'),
       el('button', { type: 'button', class: 'sb-knap', onclick: () => { const i = liste.findIndex((x, j) => j > gIndex && !(sys.svar[x.id] || '').trim()); if (i >= 0) { gIndex = i; tegn(); } } }, 'Næste tomme')));
 }
 
@@ -194,7 +196,7 @@ function feltEl(f) {
 }
 
 function valgFane() {
-  const ud = [el('h2', {}, 'Valg'), el('p', {}, 'Hvert felt har valg, som overføres til kortets rubrik og til dokumentet. Eget valg bruges begge steder.')];
+  const ud = [el('h2', {}, 'Alle felter'), el('p', {}, 'Hvert felt har valg, som overføres til kortets rubrik og til dokumentet. Eget valg bruges begge steder.')];
   let sek = 0;
   for (const f of valgData.felter) {
     if (f.sektion !== sek) { sek = f.sektion; ud.push(el('h3', {}, 'Sektion ' + sek + ': ' + f.sektionsnavn)); }
@@ -240,7 +242,7 @@ function oversigtDOM(medFarver) {
 }
 
 function aftalen() {
-  const sec = el('section', {}, el('h2', {}, 'Aftalen'));
+  const sec = el('section', {}, el('h2', {}, 'Dokument'));
   const s = status({ svar: effektiveSvar(sys, valgData, rubrikker) }, synlige());
   sec.append(s.mangler.length ? el('div', { class: 'sb-besked advar' }, 'Mangler: ' + s.mangler.slice(0, 5).map((m) => m.dbf).join('; ') + (s.mangler.length > 5 ? ' og ' + (s.mangler.length - 5) + ' flere.' : '.')) : el('div', { class: 'sb-besked' }, 'Alle rubrikker på dette niveau er udfyldt.'));
   const boks = el('div', { class: 'sb-visning' });
@@ -252,10 +254,9 @@ function aftalen() {
 function oversigtFane() {
   const boks = el('div', { class: 'sb-visning' }, oversigtDOM(farver));
   return el('section', {}, el('h2', {}, 'Oversigtsark'),
-    el('p', {}, 'Ét ark med alle 56 felter og det valgte. Arket kan udskrives.'),
+    el('p', {}, 'Ét ark med alle 56 felter og det valgte. Arket udskrives under Gem og print.'),
     el('div', { class: 'sb-raekke' },
-      el('label', {}, el('input', { type: 'checkbox', checked: farver, onchange: (e) => { farver = e.target.checked; gem(); tegn(); } }), ' Med beskrivende farver'),
-      el('button', { type: 'button', class: 'sb-knap pri', onclick: () => udskriv('ovs') }, 'Udskriv oversigtsark')), boks);
+      el('label', {}, el('input', { type: 'checkbox', checked: farver, onchange: (e) => { farver = e.target.checked; gem(); tegn(); } }), ' Med beskrivende farver')), boks);
 }
 
 function tabel(medNoter) {
@@ -391,10 +392,10 @@ let kortValg = 'lille';
 function kortFane() {
   const boks = el('div', {});
   const valgt = (v, t) => el('label', {}, el('input', { type: 'radio', name: 'kort', checked: kortValg === v, onchange: () => { kortValg = v; tegn(); } }), t);
-  const sec = el('section', {}, el('h2', {}, 'DBf-kort'),
+  const sec = el('section', {}, el('h2', {}, 'Systemkort'),
     el('p', {}, 'Kortene er tegnet efter DBf’s lille og store systemkort med samme rubrikker, men det er ikke DBf’s egne blanketter.'),
     el('div', { class: 'sb-raekke' }, valgt('lille', ' Lille kort (to ens på et A4-ark)'), valgt('stort', ' Stort kort (to liggende A4-sider)')),
-    el('p', { class: 'sb-lille sb-forklaring' }, 'Her ses kortet. Det udskrives under Hent og gem.'),
+    el('p', { class: 'sb-lille sb-forklaring' }, 'Her ses kortet. Det udskrives under Gem og print.'),
     boks);
   const hvilket = kortValg;
   lavArk(hvilket).then(({ ark, forLange, udenPlads }) => {
@@ -446,8 +447,8 @@ async function udskriv(hvad) {
   window.print();
 }
 
-function hentOgGem() {
-  const fil = el('input', { type: 'file', accept: '.json,application/json', 'aria-label': 'Systemfil', onchange: async (e) => {
+function filFelt() {
+  return el('input', { type: 'file', accept: '.json,application/json', 'aria-label': 'Systemfil', onchange: async (e) => {
     const f = e.target.files[0];
     if (!f) return;
     if (f.size > 500000) { besked = 'Filen er for stor.'; return tegn(); }
@@ -458,9 +459,12 @@ function hentOgGem() {
       sys = d; gem(); besked = 'Systemet er indlæst.'; tegn();
     } catch { besked = 'Filen er ikke gyldig JSON.'; tegn(); }
   } });
+}
+
+function hentOgGem() {
   const k = (t, f, pri) => el('button', { type: 'button', class: 'sb-knap' + (pri ? ' pri' : ''), onclick: f }, t);
   return el('section', {},
-    el('h2', {}, 'Hent og gem'),
+    el('h2', {}, 'Gem og print'),
     el('p', {}, 'Ændringerne gemmes automatisk i denne browser. En fil giver en kopi eller flytter systemet til en anden enhed.'),
     el('label', {}, el('input', { type: 'checkbox', checked: farver, onchange: (e) => { farver = e.target.checked; gem(); } }), ' Med beskrivende farver i oversigtsark og dokument'),
     el('h3', {}, 'Systemkortet'),
@@ -475,25 +479,56 @@ function hentOgGem() {
       k('Hent som HTML', () => dokumentFil('html')),
       k('Hent som Markdown', () => hentFil('Systemaftale.md', tilMarkdown(sys, rubrikker, valgData), 'text/markdown')),
       k('Hent som systemfil', () => hentFil('Systemaftale.json', JSON.stringify(sys, null, 1), 'application/json'))),
-    el('h3', {}, 'Indlæs en systemfil'), el('p', { class: 'sb-lille sb-forklaring' }, 'Kun filer fra Systembyggeren. Filen læses som tekst og kontrolleres, før den bruges.'), fil,
     el('h3', {}, 'Sletning'), el('button', { type: 'button', class: 'sb-knap', onclick: () => { if (confirm('Alt, der er udfyldt, slettes fra denne browser.')) { sys = tomtSystem(); gem(); besked = 'Alt er slettet.'; tegn(); } } }, 'Slet alt'));
 }
 
-const FANER = [['start', 'Start', start], ['valg', 'Valg', valgFane], ['moduler', 'Moduler', modulerFane], ['guide', 'Guide', guide], ['aftalen', 'Aftalen', aftalen], ['ovs', 'Oversigtsark', oversigtFane], ['kort', 'DBf-kort', kortFane], ['alerter', 'Alerteringer', alerter], ['hent', 'Hent og gem', hentOgGem]];
+// Forløbet i fire trin (SPEC-systembygger-forloeb.md). Hvert trin har en eller flere visninger.
+const TRIN = [
+  ['Start', [['start', 'Start', start]]],
+  ['Udfyld', [['guide', 'Guide', guide], ['valg', 'Alle felter', valgFane], ['moduler', 'Moduler', modulerFane]]],
+  ['Tjek', [['aftalen', 'Dokument', aftalen], ['ovs', 'Oversigtsark', oversigtFane], ['kort', 'Systemkort', kortFane], ['alerter', 'Alerteringer', alerter]]],
+  ['Gem og print', [['hent', 'Gem og print', hentOgGem]]]];
+const sidst = {};
+const trinNr = (id) => TRIN.findIndex(([, v]) => v.some((x) => x[0] === id));
+function gaaTil(id, rul) {
+  fane = id; sidst[trinNr(id)] = id; tegn();
+  if (rul) rod.querySelector('.sb-trin').scrollIntoView({ block: 'start' });
+  rod.querySelector(rul ? '.sb-trin [aria-current=step]' : '[aria-selected=true], [aria-current=step]')?.focus({ preventScroll: true });
+}
+const gaaTilTrin = (i, rul) => gaaTil(sidst[i] || TRIN[i][1][0][0], rul);
+
+function trinLinje(nu) {
+  return el('nav', { 'aria-label': 'Trin' }, el('ol', { class: 'sb-trin' }, TRIN.map(([navn], i) => el('li', { class: i < nu ? 'gjort' : i === nu ? 'nu' : '' },
+    el('button', { type: 'button', 'aria-current': i === nu ? 'step' : null, onclick: () => gaaTilTrin(i) },
+      el('span', { class: 'sb-nr', 'aria-hidden': 'true' }, i < nu ? '✓' : String(i + 1)), el('span', { class: 'sb-navn' }, navn))))));
+}
+
+function trinKnapper(nu) {
+  return el('div', { class: 'sb-videre' },
+    nu > 0 ? el('button', { type: 'button', class: 'sb-knap', onclick: () => gaaTilTrin(nu - 1, true) }, `← ${TRIN[nu - 1][0]}`) : null,
+    nu < TRIN.length - 1 ? el('button', { type: 'button', class: 'sb-knap pri', onclick: () => gaaTilTrin(nu + 1, true) }, `Næste: ${TRIN[nu + 1][0]} →`) : null);
+}
+
 let statEl;
 function stat() { const ny = statuslinje(); statEl.replaceWith(ny); statEl = ny; }
 
 function tegn() {
   statEl = statuslinje();
   const b = besked; besked = null;
-  const side = FANER.find((f) => f[0] === fane)[2]();
+  const nu = trinNr(fane);
+  const visninger = TRIN[nu][1];
+  const side = visninger.find((v) => v[0] === fane)[2]();
+  const valg = visninger.length > 1 ? el('div', { class: 'sb-faner', role: 'tablist', 'aria-label': TRIN[nu][0] }, visninger.map(([id, t]) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(id === fane), onclick: () => gaaTil(id) }, t))) : null;
   rod.replaceChildren(...[
     el('p', { class: 'eyebrow' }, 'Systembygger'),
     el('h1', {}, 'Jeres system, rubrik for rubrik'),
+    trinLinje(nu),
     statEl,
-    el('div', { class: 'sb-faner', role: 'tablist', 'aria-label': 'Afsnit' }, FANER.map(([id, t]) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(id === fane), onclick: () => { fane = id; tegn(); } }, t))),
+    valg,
+    nu === 1 ? niveauValg() : null,
     b ? el('div', { class: 'sb-besked', role: 'status' }, b) : null,
-    side].filter(Boolean));
+    side,
+    trinKnapper(nu)].filter(Boolean));
 }
 
 Promise.all([hent('data/rubrikker.json'), hent('data/moduler.json'), hent('data/valg.json'), ...SKABELONER.map(([id]) => hent(`data/skabeloner/${id}.json`))]).then(([r, m, v, ...sk]) => {
