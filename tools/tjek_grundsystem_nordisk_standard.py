@@ -204,6 +204,7 @@ EKS = [
     ('svarer2_1sp_1nt_3sp', H('K4', 'Q32', 'J73', 'Q9854'), 'Pas'),    # 8 hp uden kortfarvepoint ud over sparen
     ('svarer2_1sp_2sp_3sp', H('J84', 'K2', 'QJ73', 'Q985'), '4♠'),     # 9 hp, 3 spar
     ('svarer2_1sp_2sp_3sp', H('J84', 'K32', 'J73', 'Q985'), 'Pas'),    # 7 hp, 7 htp
+    ('svarer2_1sp_2sp_3sp', H('K432', '7', 'Q98732', '85'), '4♠'),     # 5 hp, 8 htp
     ('aabner_1hj_1sp_inv', H('KJ84', 'AJ953', 'AQ', '65'), '4♠'),      # 14 hp, 4 spar
     ('aabner_1hj_1sp_inv', H('KJ4', 'AJ953', 'K43', '65'), 'Pas'),     # 12 hp, 13 htp
     ('aabner_1hj_3hj', H('K4', 'AQJ53', 'Q3', 'K865'), '4♥'),         # 15 hp

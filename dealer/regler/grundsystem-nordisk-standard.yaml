@@ -1093,7 +1093,7 @@ situationer:
   - id: svarer2_1sp_2sp_3sp
     forloeb: "1♠ - Pas - 2♠ - Pas - 3♠ - Pas - ?"
     trumf: spar
-    forudsaetning: "hp >= 6 og hp <= 9 og trumf >= 3"
+    forudsaetning: "(hp <= 9 og htp >= 6 og trumf == 3) eller (hp <= 9 og htp >= 6 og htp <= 9 og trumf >= 4) eller (hp == 10 og trumf == 3 og hjerter >= 3 og ruder >= 3 og kloer >= 3)"
     regler:
       - melding: "4♠"
         betingelse: "htp >= 8"
@@ -1107,7 +1107,7 @@ situationer:
   - id: svarer2_1hj_2hj_3hj
     forloeb: "1♥ - Pas - 2♥ - Pas - 3♥ - Pas - ?"
     trumf: hjerter
-    forudsaetning: "hp >= 6 og hp <= 9 og trumf >= 3"
+    forudsaetning: "(hp <= 9 og htp >= 6 og trumf == 3) eller (hp <= 9 og htp >= 6 og htp <= 9 og trumf >= 4) eller (hp == 10 og trumf == 3 og spar >= 3 og ruder >= 3 og kloer >= 3 og spar <= 3)"
     regler:
       - melding: "4♥"
         betingelse: "htp >= 8"
