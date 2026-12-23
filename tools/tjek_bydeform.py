@@ -39,7 +39,8 @@ SPRING_OVER = re.compile(r'^(data/kort/|kort/|data/sitets-konventioner\.json$|po
 # dækker en tekst med et indsat navn eller tal.
 UNDTAGELSER = [
     # Knapper og links
-    'Udskriv kortet',
+    'Udskriv det lille kort',
+    'Udskriv det store kort',
     'Træn Jacoby 2NT →', 'Vælg system', 'Vælg grundsystem', 'Byg aftale med systemet',
     'Spec. dobl.',
     'Vis alle trænere',

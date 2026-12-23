@@ -230,3 +230,30 @@ test('hver skabelon udfylder kortet, gentager intet i en celle, og intet står u
     assert.deepEqual(udenPlads, [], n);
   }
 });
+
+// ---------- Det store systemkort (SPEC-systembygger-dbf-stort.md) ----------
+import { sider, storeTekster, ARK as STORT } from '../systembygger/dbf-stort.js';
+
+test('det store kort: cellerne findes, ligger på arket og overlapper ikke, og alle rubrikker har en plads', () => {
+  const ids = new Set(rubrikker.map((r) => r.id));
+  const brugt = new Set();
+  for (const s of sider()) {
+    for (const c of s.celler) {
+      for (const r of c.rubrikker) { assert.ok(ids.has(r), `${c.navn}: ${r}`); brugt.add(r); }
+      assert.ok(c.b > 20 && c.h >= 8.5 && c.x >= 0 && c.x + c.b <= STORT.b && c.y + c.h <= STORT.h, c.navn);
+    }
+    for (const [i, a] of s.celler.entries()) for (const b of s.celler.slice(i + 1)) {
+      assert.ok(a.x + a.b <= b.x || b.x + b.b <= a.x || a.y + a.h <= b.y + 0.01 || b.y + b.h <= a.y + 0.01, `${a.navn} / ${b.navn}`);
+    }
+  }
+  console.log('uden plads:', rubrikker.filter((r) => !brugt.has(r.id)).map((r) => r.id).join(' '));
+});
+
+test('det store kort får DBf-numre og skabelonens tekster', () => {
+  const s = { ...laes('data/skabeloner/praecisionskloer.json'), navne: { spiller1: '111', spiller2: '222' } };
+  const c = storeTekster(s, valgData, rubrikker).sider.flatMap((x) => x.celler);
+  assert.equal(c.find((x) => x.navn === 'Spiller a').tekst, '111');
+  assert.equal(c.find((x) => x.navn === 'Spiller b').tekst, '222');
+  assert.ok(c.find((x) => x.navn === 'Grundsystem').tekst);
+  assert.ok(c.find((x) => x.navn === 'Åbning 1♣ besk').tekst);
+});

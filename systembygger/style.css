@@ -80,7 +80,12 @@
 /* Det lille systemkort: et A4-ark i punkt */
 .sb-ramme{ width:100%; overflow:hidden; margin:var(--sg-space-md) 0; }
 .sb-ark{ position:relative; width:595pt; height:842pt; overflow:hidden; background:#fff; color:#000; font-family:Arial,Helvetica,sans-serif; transform-origin:0 0; }
-.sb-ark-tegning{ display:block; width:595pt; height:842pt; font-size:8px; }
+.sb-ark-tegning{ display:block; width:100%; height:100%; font-size:8px; }
+.sb-ark.sb-liggende{ width:842pt; height:595pt; }
+.sb-liggende + .sb-liggende{ break-before:page; }
+.sb-liggende .sb-ark-tegning{ font-size:7.5px; }
+/* Store fritekstfelter udfyldes fra oven. */
+.sb-liggende .sb-celle[data-navn="Grundsystem"], .sb-liggende .sb-celle[data-navn="Signaler"], .sb-liggende .sb-celle[data-navn="Slemkonventioner"]{ align-items:flex-start; }
 .sb-ark-tegning .sb-rod{ fill:var(--suit-red,#c62828); }
 .sb-celle{ position:absolute; background:#fff; overflow:hidden; box-sizing:border-box; padding:0 .5pt; line-height:1.08; display:flex; align-items:center; overflow-wrap:anywhere; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 .sb-maal{ position:absolute; left:-10000px; top:0; visibility:hidden; }
@@ -102,5 +107,6 @@
   @page{ size:A4; margin:10mm; }
   body[data-print=kort], body[data-print=kort] main{ margin:0; padding:0; max-width:none; min-height:0; background:#fff; }
   body[data-print=kort] .sb-ark{ transform:none !important; break-inside:avoid; }
+  body[data-print=kort] .sb-liggende{ height:594pt; }
   body[data-print=kort] .sb-ark .sb-rod{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 }
