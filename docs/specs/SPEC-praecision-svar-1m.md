@@ -100,3 +100,4 @@ Afgjort (Frank, 19. dec): 3 trumf med 11–12 hp bliver i `uden_for`; 1NT dække
 - 1NT har i praksis 8–11 hp: en hånd med 12 hp uden støtte og uden 4+ spar har altid en 4+ farve i en lavere farve og melder to over en (12+). Teksten på meldingen siger fortsat 8–12.
 - Analysemotoren (`tools/maaling/analysemotor.py`) har Præcisionsklør med sin egen åbning; den er ikke i den fælles snitflade. 8.000 giv, seed 20261218: 1.561 i omfang, 465 fuldført (29,8 %), 875 ufuldstændige (åbners genmelding), 221 uden for. Splinteren 4♥ efter 1♠ tælles ikke som udgang.
 - Fuldførte forløb er mest Pas (0–7 hp), 3NT og enkelt hævning med åbners pas; tallene (IMP-tab 1,56 pr. giv) kan derfor ikke sammenlignes med de andre systemers, før åbners genmelding findes.
+- **23. december 2026 (Franks valg):** Jacoby 2NT og splinter er taget ud af grundsystemtræneren (regelfil, pulje og kort). Hænder med 4+ trumf og 13+ hp står som `uden_for`; konventionerne har egne trænere.
