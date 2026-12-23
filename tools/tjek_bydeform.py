@@ -41,6 +41,7 @@ UNDTAGELSER = [
     # Knapper og links
     'Udskriv det lille kort',
     'Udskriv det store kort',
+    'Skift',
     'Træn Jacoby 2NT →', 'Vælg system', 'Vælg grundsystem', 'Byg aftale med systemet',
     'Spec. dobl.',
     'Vis alle trænere',

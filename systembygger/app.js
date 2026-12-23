@@ -1,6 +1,6 @@
 // Systembygger: siden (SPEC-systembygger.md). Al tekst sættes med textContent, aldrig som HTML.
-import { dbfNummer, status, niveau, konflikter, validerSystem, tilMarkdown, tomtSystem, alerteringer, valgLinjer, effektiveSvar, valgStatus, oversigt, kanVaereTom, tommeRubrikker, BLUFF, bluffTekst } from './logik.js';
-import { ARK, KORT_AFSTAND, Y, UDSPIL, felter, kortTekster } from './dbf.js';
+import { dbfNummer, status, niveau, konflikter, validerSystem, tilMarkdown, tomtSystem, alerteringer, valgLinjer, effektiveSvar, valgStatus, oversigt, kanVaereTom, tommeRubrikker, BLUFF, bluffTekst, erObligatorisk } from './logik.js';
+import { ARK, KORT_AFSTAND, Y, UDSPIL, felter, kortTekster, kortLinje } from './dbf.js';
 import { ARK as STORT, storeTekster } from './dbf-stort.js';
 
 const NOEGLE = 'systembygger:v1';
@@ -188,7 +188,7 @@ function farvenoegle() {
   return el('p', { class: 'sb-noegle' }, 'Farvenøgle: ', Object.entries(valgData.typer).map(([t, n]) => el('span', { class: 'sb-chip', style: 'background:' + FARVE[t] }, n)));
 }
 
-// ---------- Valgfane: de 56 felter ----------
+// ---------- Valgfane: alle felter med valg ----------
 function feltEl(f) {
   const x = (sys.valg || {})[f.id] || { v: [], eget: '' };
   const udelukket = new Set();
@@ -209,6 +209,8 @@ function feltEl(f) {
   let fs0;
   fs0 = el('fieldset', { class: 'sb-felt', id: 'felt-' + f.nr },
     el('legend', {}, el('b', {}, f.nr + '. '), f.rubrik, f.multi ? el('small', {}, ' (flere valg)') : null),
+    el('p', { class: 'sb-maerke' }, el('span', { class: erObligatorisk(f) ? 'sb-oblig' : null }, erObligatorisk(f) ? 'Obligatorisk' : 'Kan springes over'),
+      kortLinje(f.maal) ? ' · Linje på det lille kort: ' + kortLinje(f.maal) : ''),
     f.valg.map((o) => el('label', { class: 'sb-valg' },
       el('input', { type: 'checkbox', checked: x.v.includes(o.id), disabled: udelukket.has(o.id), title: udelukket.has(o.id) ? 'Kan ikke vælges sammen med et valgt valg' : null,
         onchange: (e) => gem2({ v: e.target.checked ? (f.multi ? [...x.v, o.id] : [o.id]) : x.v.filter((v) => v !== o.id) }) }),
@@ -283,7 +285,7 @@ function aftalen() {
 function oversigtFane() {
   const boks = el('div', { class: 'sb-visning' }, oversigtDOM(farver));
   return el('section', {}, el('h2', {}, 'Oversigtsark'),
-    el('p', {}, 'Ét ark med alle 56 felter og det valgte. Arket udskrives under Gem og print.'),
+    el('p', {}, 'Ét ark med alle felter og det valgte. Arket udskrives under Gem og print.'),
     el('div', { class: 'sb-raekke' },
       el('label', {}, el('input', { type: 'checkbox', checked: farver, onchange: (e) => { farver = e.target.checked; gem(); tegn(); } }), ' Med beskrivende farver')), boks);
 }
@@ -561,7 +563,7 @@ function tegn() {
     trinLinje(nu),
     statEl,
     valg,
-    nu === 1 ? niveauValg() : null,
+    fane === 'guide' ? el('p', { class: 'sb-nivkort' }, `Niveau: ${vis} ${NIVEAUNAVN[vis]} · `, el('button', { type: 'button', class: 'sb-link', onclick: () => gaaTil('start', true) }, 'Skift')) : null,
     b ? el('div', { class: 'sb-besked', role: 'status' }, b) : null,
     side,
     trinKnapper(nu)].filter(Boolean));

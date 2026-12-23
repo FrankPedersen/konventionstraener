@@ -128,11 +128,13 @@ F(2, 'Svar på stærk 2♣-åbning', 'aab-2c-svar', 3, [
   ['Kontrolsvar: es = 2, konge = 1', '2♣: kontrolsvar (es 2, konge 1)', 'Svarer tæller kontroller (es = 2, konge = 1): 2♦ 0–1, 2♥ 2, 2♠ 3, 2NT 4, 3♣ 5+ (se kortet).', { t: 's', k: 'forslag-2kl-kontrolsvar' }],
 ]);
 F(2, 'Svar på 2NT-åbning', 'aab-2nt-svar', 3, [
-  ['Stayman (3♣)', '2NT: Stayman (3♣)', '3♣ er Stayman og spørger efter en 4-korts major.', { t: 's', k: 'stayman', x: ['b'] }],
-  ['Puppet Stayman (3♣)', '2NT: Puppet Stayman (3♣)', '3♣ er Puppet Stayman og spørger efter åbners major.', { t: 's', x: ['a'] }],
+  ['Stayman (3♣)', '2NT: Stayman (3♣)', '3♣ er Stayman og spørger efter en 4-korts major.', { t: 's', k: 'stayman', x: ['b', 'f'] }],
+  ['Puppet Stayman (3♣)', '2NT: Puppet Stayman (3♣)', '3♣ er Puppet Stayman og spørger efter åbners major.', { t: 's', x: ['a', 'f'] }],
   ['Jacoby-overføring (3♦/3♥)', '2NT: overføring (3♦/3♥)', '3♦ og 3♥ er overføringer til henholdsvis ♥ og ♠.', { t: 's', k: 'transfer' }],
   ['Texas-overføring (4♦/4♥)', '2NT: Texas (4♦/4♥)', '4♦ og 4♥ er overføringer til henholdsvis 4♥ og 4♠ (Texas).', { t: 's', k: 'texas' }],
   ['Gerber (4♣)', '2NT: Gerber (4♣)', '4♣ er Gerber og spørger efter esser.', { t: 'd', k: 'ff-gerber' }],
+  // Sidst, så de gemte valg-id'er a–e ikke flyttes.
+  ['Amerikansk Stayman (3♣)', '2NT: AM Stayman (3♣)', '3♣ er amerikansk Stayman (ASS) og undersøger åbners majorfarver.', { t: 's', x: ['a', 'b'] }],
 ], { multi: true });
 F(2, 'Omvendt minor (1♣–2♣ og 1♦–2♦)', 'aab-1d-svar', 3, [
   ['Ja: 2 stærk, 3 spærrende', 'Omvendt minor: 2 stærk, 3 spær', '2 i åbningsfarven er stærk støtte (10+ støttepoint), og 3 i farven er spærrende (6–9 støttepoint). En 4-farve i major meldes først.', { t: 's', k: 'ff-omvendt-minor' }],
@@ -158,7 +160,7 @@ F(3, 'Esspørgsmål (Blackwood)', 'slemkonventioner', 5, [
   ['Almindelig Blackwood (4 esser)', 'Blackwood (4 esser)', '4NT spørger efter de 4 esser.', { t: 'd' }],
 ]);
 F(3, 'Drury efter majoråbning i 3. og 4. hånd', 'aab-1h-forhaand', 3, [
-  ['Omvendt Drury: 2♣ = 3+ trumf', 'Omvendt Drury (2♣)', '2♣ viser 3+ trumf og en inviterende hånd (omvendt Drury).', { t: 's' }],
+  ['Omvendt Drury (Omvendt Toronto): 2♣ = 3+ trumf', 'Omvendt Drury (2♣)', '2♣ viser 3+ trumf og en inviterende hånd (omvendt Drury).', { t: 's' }],
   ['2-vejs Drury: 2♣ = 3 trumf, 2♦ = 4 trumf', '2-vejs Drury (2♣/2♦)', '2♣ viser 3 trumf, og 2♦ viser 4 trumf (2-vejs Drury).', { t: 's' }],
   ['Nej: naturlig 2♣', 'Ingen Drury', '2♣ er naturligt.', { t: 'n' }],
 ]);
@@ -262,7 +264,50 @@ F(6, 'Længdemarkering', 'sig-beskrivelse', 5, [
 F(6, 'Farvepræference-signal', 'sig-beskrivelse', 5, JN(
   'Ja: højt eller lavt kort viser farve', 'Farvepræference: højt/lavt = farve', 'Når et signal ikke har en anden betydning, viser et højt kort den højeste og et lavt kort den laveste af de to andre farver (farvepræference).', 'Nej: kald og længde gælder altid', 'Ingen farvepræference-signal', 'Kald og længdemarkering gælder altid.', { ja: { t: 'd' }, nej: { t: 'n' } }));
 
-if (felter.length !== 56) throw new Error(`Forventede 56 felter, fik ${felter.length}`);
+// ---------- Felter tilføjet 23. december 2026. Numrene fortsætter fra 57, så ældre systemer stadig passer. ----------
+const minor = (farve, maal, valg) => F(1, `Åbning ${farve}`, maal, 2, valg);
+minor('1♣', 'aab-1c-besk', [
+  ['Naturlig: 3+ klør, 12–21 hp', '3+ klør, 12–21 hp', '1♣ viser mindst 3 klør og 12–21 hp.'],
+  ['Kan være 2 klør, 12–21 hp', '2+ klør, 12–21 hp', '1♣ kan være en 2-korts farve og viser 12–21 hp.', { t: 's' }],
+  ['Stærk klør: 16+ hp, kunstig', 'Stærk, kunstig, 16+ hp', '1♣ er kunstig og stærk med mindst 16 hp.', { t: 'k' }],
+]);
+minor('1♦', 'aab-1d-besk', [
+  ['Naturlig: 4+ ruder, 12–21 hp', '4+ ruder, 12–21 hp', '1♦ viser mindst 4 ruder og 12–21 hp.'],
+  ['Naturlig: 3+ ruder, 12–21 hp', '3+ ruder, 12–21 hp', '1♦ viser mindst 3 ruder og 12–21 hp.'],
+  ['Kunstig eller kort ruder', 'Kan være kort ruder', '1♦ lover ikke en ægte ruderfarve.', { t: 's' }],
+]);
+for (const [f, maal] of [['1♣', 'aab-1c-svar'], ['1♦', 'aab-1d-svar']]) F(2, `Svarene på ${f}`, maal, 3, [
+  ['1NT 6–10, 2NT 11–12, 3NT 13–15', '1NT 6–10, 2NT 11–12, 3NT 13–15', `Sanssvarene på ${f}: 1NT 6–10 hp, 2NT 11–12 hp og 3NT 13–15 hp.`, { t: 'u' }],
+  ['Løft til 2 viser 6–10 hp', `2${f[1]}: løft, 6–10`, `Et løft af ${f} til 2-trinnet viser støtte og 6–10 hp.`],
+  ['2 i ny minor er udgangskrav', f === '1♣' ? '2♦: udgangskrav' : '2♣: udgangskrav', 'Den anden minor på 2-trinnet er krav til udgang.', { t: 'k' }],
+], { multi: true });
+F(5, 'Svarene på 1NT-indmeldingen', 'indmelding-1nt-svar', 4, [
+  ['Stayman og overføringer', 'Stayman, overføringer', 'Efter en 1NT-indmelding gælder Stayman og overføringer.', { t: 's' }],
+  ['Naturlige meldinger', 'Naturlige svar', 'Efter en 1NT-indmelding er svarene naturlige.'],
+]);
+F(5, '1NT i 4. hånd (genåbning)', 'indmelding-4haand', 4, [
+  ['11–14 hp', '11–14 hp', 'En genåbning med 1NT viser 11–14 hp.', { t: 'u' }],
+  ['12–17 hp', '12–17 hp', 'En genåbning med 1NT viser 12–17 hp.', { t: 'u' }],
+  ['Samme som direkte', 'Som direkte', '1NT i 4. hånd viser det samme som direkte.', { t: 'u' }],
+]);
+F(5, 'Minorspring', 'minorspring', 4, [
+  ['Svagt: 6-korts farve', 'Svagt, 6-farve', 'Et spring i minor er svagt med en 6-korts farve.', { t: 'p' }],
+  ['Mellemstærkt: god 6-farve', 'Mellemstærkt, 6-farve', 'Et spring i minor er mellemstærkt med en god 6-korts farve.'],
+  ['Tofarvet', 'Tofarvet', 'Et spring i minor viser to farver.', { t: 's' }],
+]);
+for (const [titel, maal] of [['Forsvar mod Multi 2♦', 'mod-multi'], ['Forsvar mod svag 3- og 4-åbning', 'mod-spaer-34']]) F(5, titel, maal, 4, [
+  ['Dobling er oplysning', 'Dobling: oplysning', 'Dobling er til oplysning.'],
+  ['Dobling er straf', 'Dobling: straf', 'Dobling er til straf.', { t: 'p' }],
+  ['Naturlige indmeldinger', 'Naturligt', 'Indmeldinger er naturlige.'],
+], { multi: true });
+F(6, 'Farveskift', 'farveskift', 5, [
+  ['Lavinthal', 'Lavinthal', 'Ved farveskift bruges Lavinthal.', { t: 's' }],
+  ['Kald og afvisning', 'Kald/afvisning', 'Ved farveskift vises kald eller afvisning.', { t: 'd' }],
+]);
+// Vises sektion for sektion; 1♣ og 1♦ står lige efter styrken for åbning.
+felter.sort((a, b) => a.sektion - b.sektion || (a.nr === 57 || a.nr === 58 ? 2.5 : a.nr) - (b.nr === 57 || b.nr === 58 ? 2.5 : b.nr));
+
+if (felter.length !== 66) throw new Error(`Forventede 66 felter, fik ${felter.length}`);
 const typer = { n: 'Naturlig, støtte', k: 'Krav, rundekrav', s: 'Specialaftale (alertér)', u: 'Sans, jævn', p: 'Spærrende, advarsel', d: 'Definition' };
 writeFileSync(new URL('../systembygger/data/valg.json', import.meta.url), JSON.stringify({ format: 'systembygger-valg/1', typer, felter }, null, 1) + '\n');
 console.log(felter.length, 'felter,', felter.reduce((s, f) => s + f.valg.length, 0), 'valg');

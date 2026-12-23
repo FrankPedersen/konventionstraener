@@ -77,6 +77,72 @@
    ]
   },
   {
+   "id": "v57",
+   "nr": 57,
+   "sektion": 1,
+   "sektionsnavn": "Åbningsmeldinger",
+   "rubrik": "Åbning 1♣",
+   "maal": "aab-1c-besk",
+   "dokumentdel": "Del 2: Åbninger",
+   "multi": false,
+   "valg": [
+    {
+     "id": "a",
+     "label": "Naturlig: 3+ klør, 12–21 hp",
+     "kort": "3+ klør, 12–21 hp",
+     "dok": "1♣ viser mindst 3 klør og 12–21 hp.",
+     "type": "n"
+    },
+    {
+     "id": "b",
+     "label": "Kan være 2 klør, 12–21 hp",
+     "kort": "2+ klør, 12–21 hp",
+     "dok": "1♣ kan være en 2-korts farve og viser 12–21 hp.",
+     "type": "s"
+    },
+    {
+     "id": "c",
+     "label": "Stærk klør: 16+ hp, kunstig",
+     "kort": "Stærk, kunstig, 16+ hp",
+     "dok": "1♣ er kunstig og stærk med mindst 16 hp.",
+     "type": "k"
+    }
+   ]
+  },
+  {
+   "id": "v58",
+   "nr": 58,
+   "sektion": 1,
+   "sektionsnavn": "Åbningsmeldinger",
+   "rubrik": "Åbning 1♦",
+   "maal": "aab-1d-besk",
+   "dokumentdel": "Del 2: Åbninger",
+   "multi": false,
+   "valg": [
+    {
+     "id": "a",
+     "label": "Naturlig: 4+ ruder, 12–21 hp",
+     "kort": "4+ ruder, 12–21 hp",
+     "dok": "1♦ viser mindst 4 ruder og 12–21 hp.",
+     "type": "n"
+    },
+    {
+     "id": "b",
+     "label": "Naturlig: 3+ ruder, 12–21 hp",
+     "kort": "3+ ruder, 12–21 hp",
+     "dok": "1♦ viser mindst 3 ruder og 12–21 hp.",
+     "type": "n"
+    },
+    {
+     "id": "c",
+     "label": "Kunstig eller kort ruder",
+     "kort": "Kan være kort ruder",
+     "dok": "1♦ lover ikke en ægte ruderfarve.",
+     "type": "s"
+    }
+   ]
+  },
+  {
    "id": "v03",
    "nr": 3,
    "sektion": 1,
@@ -769,7 +835,8 @@
      "type": "s",
      "kortId": "stayman",
      "udelukker": [
-      "b"
+      "b",
+      "f"
      ]
     },
     {
@@ -779,7 +846,8 @@
      "dok": "3♣ er Puppet Stayman og spørger efter åbners major.",
      "type": "s",
      "udelukker": [
-      "a"
+      "a",
+      "f"
      ]
     },
     {
@@ -805,6 +873,17 @@
      "dok": "4♣ er Gerber og spørger efter esser.",
      "type": "d",
      "kortId": "ff-gerber"
+    },
+    {
+     "id": "f",
+     "label": "Amerikansk Stayman (3♣)",
+     "kort": "2NT: AM Stayman (3♣)",
+     "dok": "3♣ er amerikansk Stayman (ASS) og undersøger åbners majorfarver.",
+     "type": "s",
+     "udelukker": [
+      "a",
+      "b"
+     ]
     }
    ]
   },
@@ -832,6 +911,72 @@
      "kort": "Minor: 2 = 6–9, 3 = invit",
      "dok": "Et løft til 2 i åbningsfarven viser 6–9 hp, og 3 i farven er inviterende.",
      "type": "n"
+    }
+   ]
+  },
+  {
+   "id": "v59",
+   "nr": 59,
+   "sektion": 2,
+   "sektionsnavn": "Svarmeldinger",
+   "rubrik": "Svarene på 1♣",
+   "maal": "aab-1c-svar",
+   "dokumentdel": "Del 3: Svar og genmeldinger",
+   "multi": true,
+   "valg": [
+    {
+     "id": "a",
+     "label": "1NT 6–10, 2NT 11–12, 3NT 13–15",
+     "kort": "1NT 6–10, 2NT 11–12, 3NT 13–15",
+     "dok": "Sanssvarene på 1♣: 1NT 6–10 hp, 2NT 11–12 hp og 3NT 13–15 hp.",
+     "type": "u"
+    },
+    {
+     "id": "b",
+     "label": "Løft til 2 viser 6–10 hp",
+     "kort": "2♣: løft, 6–10",
+     "dok": "Et løft af 1♣ til 2-trinnet viser støtte og 6–10 hp.",
+     "type": "n"
+    },
+    {
+     "id": "c",
+     "label": "2 i ny minor er udgangskrav",
+     "kort": "2♦: udgangskrav",
+     "dok": "Den anden minor på 2-trinnet er krav til udgang.",
+     "type": "k"
+    }
+   ]
+  },
+  {
+   "id": "v60",
+   "nr": 60,
+   "sektion": 2,
+   "sektionsnavn": "Svarmeldinger",
+   "rubrik": "Svarene på 1♦",
+   "maal": "aab-1d-svar",
+   "dokumentdel": "Del 3: Svar og genmeldinger",
+   "multi": true,
+   "valg": [
+    {
+     "id": "a",
+     "label": "1NT 6–10, 2NT 11–12, 3NT 13–15",
+     "kort": "1NT 6–10, 2NT 11–12, 3NT 13–15",
+     "dok": "Sanssvarene på 1♦: 1NT 6–10 hp, 2NT 11–12 hp og 3NT 13–15 hp.",
+     "type": "u"
+    },
+    {
+     "id": "b",
+     "label": "Løft til 2 viser 6–10 hp",
+     "kort": "2♦: løft, 6–10",
+     "dok": "Et løft af 1♦ til 2-trinnet viser støtte og 6–10 hp.",
+     "type": "n"
+    },
+    {
+     "id": "c",
+     "label": "2 i ny minor er udgangskrav",
+     "kort": "2♣: udgangskrav",
+     "dok": "Den anden minor på 2-trinnet er krav til udgang.",
+     "type": "k"
     }
    ]
   },
@@ -975,7 +1120,7 @@
    "valg": [
     {
      "id": "a",
-     "label": "Omvendt Drury: 2♣ = 3+ trumf",
+     "label": "Omvendt Drury (Omvendt Toronto): 2♣ = 3+ trumf",
      "kort": "Omvendt Drury (2♣)",
      "dok": "2♣ viser 3+ trumf og en inviterende hånd (omvendt Drury).",
      "type": "s"
@@ -1625,6 +1770,164 @@
    ]
   },
   {
+   "id": "v61",
+   "nr": 61,
+   "sektion": 5,
+   "sektionsnavn": "Indmeldinger og forsvar mod 1NT og spær",
+   "rubrik": "Svarene på 1NT-indmeldingen",
+   "maal": "indmelding-1nt-svar",
+   "dokumentdel": "Del 4: Konkurrence og forsvar",
+   "multi": false,
+   "valg": [
+    {
+     "id": "a",
+     "label": "Stayman og overføringer",
+     "kort": "Stayman, overføringer",
+     "dok": "Efter en 1NT-indmelding gælder Stayman og overføringer.",
+     "type": "s"
+    },
+    {
+     "id": "b",
+     "label": "Naturlige meldinger",
+     "kort": "Naturlige svar",
+     "dok": "Efter en 1NT-indmelding er svarene naturlige.",
+     "type": "n"
+    }
+   ]
+  },
+  {
+   "id": "v62",
+   "nr": 62,
+   "sektion": 5,
+   "sektionsnavn": "Indmeldinger og forsvar mod 1NT og spær",
+   "rubrik": "1NT i 4. hånd (genåbning)",
+   "maal": "indmelding-4haand",
+   "dokumentdel": "Del 4: Konkurrence og forsvar",
+   "multi": false,
+   "valg": [
+    {
+     "id": "a",
+     "label": "11–14 hp",
+     "kort": "11–14 hp",
+     "dok": "En genåbning med 1NT viser 11–14 hp.",
+     "type": "u"
+    },
+    {
+     "id": "b",
+     "label": "12–17 hp",
+     "kort": "12–17 hp",
+     "dok": "En genåbning med 1NT viser 12–17 hp.",
+     "type": "u"
+    },
+    {
+     "id": "c",
+     "label": "Samme som direkte",
+     "kort": "Som direkte",
+     "dok": "1NT i 4. hånd viser det samme som direkte.",
+     "type": "u"
+    }
+   ]
+  },
+  {
+   "id": "v63",
+   "nr": 63,
+   "sektion": 5,
+   "sektionsnavn": "Indmeldinger og forsvar mod 1NT og spær",
+   "rubrik": "Minorspring",
+   "maal": "minorspring",
+   "dokumentdel": "Del 4: Konkurrence og forsvar",
+   "multi": false,
+   "valg": [
+    {
+     "id": "a",
+     "label": "Svagt: 6-korts farve",
+     "kort": "Svagt, 6-farve",
+     "dok": "Et spring i minor er svagt med en 6-korts farve.",
+     "type": "p"
+    },
+    {
+     "id": "b",
+     "label": "Mellemstærkt: god 6-farve",
+     "kort": "Mellemstærkt, 6-farve",
+     "dok": "Et spring i minor er mellemstærkt med en god 6-korts farve.",
+     "type": "n"
+    },
+    {
+     "id": "c",
+     "label": "Tofarvet",
+     "kort": "Tofarvet",
+     "dok": "Et spring i minor viser to farver.",
+     "type": "s"
+    }
+   ]
+  },
+  {
+   "id": "v64",
+   "nr": 64,
+   "sektion": 5,
+   "sektionsnavn": "Indmeldinger og forsvar mod 1NT og spær",
+   "rubrik": "Forsvar mod Multi 2♦",
+   "maal": "mod-multi",
+   "dokumentdel": "Del 4: Konkurrence og forsvar",
+   "multi": true,
+   "valg": [
+    {
+     "id": "a",
+     "label": "Dobling er oplysning",
+     "kort": "Dobling: oplysning",
+     "dok": "Dobling er til oplysning.",
+     "type": "n"
+    },
+    {
+     "id": "b",
+     "label": "Dobling er straf",
+     "kort": "Dobling: straf",
+     "dok": "Dobling er til straf.",
+     "type": "p"
+    },
+    {
+     "id": "c",
+     "label": "Naturlige indmeldinger",
+     "kort": "Naturligt",
+     "dok": "Indmeldinger er naturlige.",
+     "type": "n"
+    }
+   ]
+  },
+  {
+   "id": "v65",
+   "nr": 65,
+   "sektion": 5,
+   "sektionsnavn": "Indmeldinger og forsvar mod 1NT og spær",
+   "rubrik": "Forsvar mod svag 3- og 4-åbning",
+   "maal": "mod-spaer-34",
+   "dokumentdel": "Del 4: Konkurrence og forsvar",
+   "multi": true,
+   "valg": [
+    {
+     "id": "a",
+     "label": "Dobling er oplysning",
+     "kort": "Dobling: oplysning",
+     "dok": "Dobling er til oplysning.",
+     "type": "n"
+    },
+    {
+     "id": "b",
+     "label": "Dobling er straf",
+     "kort": "Dobling: straf",
+     "dok": "Dobling er til straf.",
+     "type": "p"
+    },
+    {
+     "id": "c",
+     "label": "Naturlige indmeldinger",
+     "kort": "Naturligt",
+     "dok": "Indmeldinger er naturlige.",
+     "type": "n"
+    }
+   ]
+  },
+  {
    "id": "v51",
    "nr": 51,
    "sektion": 6,
@@ -1821,6 +2124,32 @@
      "kort": "Ingen farvepræference-signal",
      "dok": "Kald og længdemarkering gælder altid.",
      "type": "n"
+    }
+   ]
+  },
+  {
+   "id": "v66",
+   "nr": 66,
+   "sektion": 6,
+   "sektionsnavn": "Udspil og markeringer",
+   "rubrik": "Farveskift",
+   "maal": "farveskift",
+   "dokumentdel": "Del 5: Slem og modspil",
+   "multi": false,
+   "valg": [
+    {
+     "id": "a",
+     "label": "Lavinthal",
+     "kort": "Lavinthal",
+     "dok": "Ved farveskift bruges Lavinthal.",
+     "type": "s"
+    },
+    {
+     "id": "b",
+     "label": "Kald og afvisning",
+     "kort": "Kald/afvisning",
+     "dok": "Ved farveskift vises kald eller afvisning.",
+     "type": "d"
     }
    ]
   }
