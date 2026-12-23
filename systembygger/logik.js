@@ -5,6 +5,10 @@ export const FORMAT = 'systembygger/1';
 export const MAX_SVAR = 2000;
 const NAVNEFELTER = ['spiller1', 'spiller2', 'turnering', 'division', 'holdnr'];
 
+export const BLUFF = ['aldrig', 'sjældent', 'ofte'];
+/** "a sjældent, b aldrig" ud fra afkrydsningen på Start; tom, når intet er krydset af. */
+export const bluffTekst = (system) => [['a', 'spiller1'], ['b', 'spiller2']].filter(([, k]) => BLUFF.includes(system.bluff?.[k])).map(([n, k]) => `${n} ${system.bluff[k]}`).join(', ');
+
 export function tomtSystem() {
   return { format: FORMAT, navne: { spiller1: '', spiller2: '' }, svar: {}, moduler: [] };
 }
@@ -15,13 +19,13 @@ export const dbfNummer = (system, k) => { const v = String((system.navne || {})[
 const udfyldt = (v) => typeof v === 'string' && v.trim() !== '';
 
 /** Udfyldte og samlede rubrikker, procent, tal pr. niveau og de tomme rubrikker med de vigtigste først. */
-export function status(system, rubrikker) {
+export function status(system, rubrikker, tomme = new Set()) {
   const niveauer = {};
   for (let n = 1; n <= 5; n++) niveauer[n] = { udfyldt: 0, i_alt: 0 };
   let u = 0;
   const mangler = [];
   rubrikker.forEach((r, i) => {
-    const ok = udfyldt(system.svar[r.id]);
+    const ok = udfyldt(system.svar[r.id]) || tomme.has(r.id);
     niveauer[r.niveau].i_alt++;
     if (ok) { u++; niveauer[r.niveau].udfyldt++; } else mangler.push({ id: r.id, dbf: r.dbf, niveau: r.niveau, vigtig: r.vigtig ?? 9, raekke: i });
   });
@@ -71,6 +75,10 @@ export function validerSystem(s, rubrikker, moduler, valgData) {
     if (!s.navne || typeof s.navne !== 'object') fejl.push('Navnene er ugyldige.');
     else for (const [k, v] of Object.entries(s.navne)) if (!NAVNEFELTER.includes(k) || typeof v !== 'string' || v.length > 100) fejl.push(`Ugyldigt navn: ${k}.`);
   }
+  if (s.bluff !== undefined) {
+    if (!s.bluff || typeof s.bluff !== 'object') fejl.push('Bluff-afkrydsningen er ugyldig.');
+    else for (const [k, v] of Object.entries(s.bluff)) if (!['spiller1', 'spiller2'].includes(k) || !BLUFF.includes(v)) fejl.push('Ugyldig bluff-afkrydsning.');
+  }
   if (s.valg !== undefined) fejl.push(...validerValg(s.valg, valgData));
   return fejl;
 }
@@ -92,6 +100,8 @@ function validerValg(valg, valgData) {
     if (new Set(x.v).size !== x.v.length) fejl.push(`Dobbelt valg i ${fid}.`);
     if (!f.multi && x.v.length > 1) fejl.push(`Kun ét valg er tilladt i ${fid}.`);
     for (const v of x.v) for (const u of (f.valg.find((o) => o.id === v)?.udelukker || [])) if (x.v.includes(u)) fejl.push(`Valgene i ${fid} kan ikke vælges sammen.`);
+    for (const k of ['tomt', 'udenLille']) if (x[k] !== undefined && typeof x[k] !== 'boolean') fejl.push(`Ugyldigt mærke i ${fid}.`);
+    if (x.tomt && (!kanVaereTom(f) || x.v.length || String(x.eget || '').trim())) fejl.push(`Feltet ${fid} kan ikke være tomt.`);
     if (x.eget !== undefined && (typeof x.eget !== 'string' || x.eget.length > MAX_EGET)) fejl.push(`Eget valg i ${fid} er ugyldigt eller for langt.`);
   }
   return fejl;
@@ -121,14 +131,34 @@ export function effektiveSvar(system, valgData, rubrikker) {
   const ud = {};
   for (const [k, v] of Object.entries(system.svar || {})) if (udfyldt(v)) ud[k] = v.trim();
   const ids = new Set(rubrikker.map((r) => r.id));
+  const bluff = bluffTekst(system);
+  if (bluff && ids.has('bluff-hyppighed')) ud['bluff-hyppighed'] = [bluff, ud['bluff-hyppighed']].filter(Boolean).join('\n');
   const fraValg = {};
   for (const l of valgLinjer(system, valgData)) if (ids.has(l.felt.maal)) (fraValg[l.felt.maal] ||= []).push(l.kortTekst);
   for (const [k, t] of Object.entries(fraValg)) ud[k] = [t.join('; '), ud[k]].filter(Boolean).join('\n');
   return ud;
 }
 
+/** Felt 1–3 (grundsystem, mindste styrke og 1NT) udfyldes altid; alle andre kan markeres som tomme. */
+export const kanVaereTom = (felt) => felt.nr > 3;
+const erTom = (system, f) => (system.valg || {})[f.id]?.tomt === true;
+
+/** Rubrikker, hvor alle tilhørende felter er markeret som tomme. De tæller ikke som mangler. */
+export function tommeRubrikker(system, valgData) {
+  const pr = {};
+  for (const f of valgData.felter) pr[f.maal] = (pr[f.maal] ?? true) && erTom(system, f);
+  return new Set(Object.keys(pr).filter((k) => pr[k]));
+}
+
+/** Systemet uden de valg, der er taget af det lille systemkort. Det, parret selv har skrevet i guiden, bliver stående. */
+export function tilLilleKort(system) {
+  if (!system.valg) return system;
+  return { ...system, valg: Object.fromEntries(Object.entries(system.valg).filter(([, x]) => !x.udenLille)) };
+}
+
 export function valgStatus(system, valgData) {
-  return { besvaret: valgLinjer(system, valgData).length, i_alt: valgData.felter.length };
+  const tomme = valgData.felter.filter((f) => erTom(system, f)).length;
+  return { besvaret: valgLinjer(system, valgData).length + tomme, i_alt: valgData.felter.length };
 }
 
 /** Oversigtsarket: alle felter efter sektion med valgets kortTekst (tom, når feltet ikke er besvaret) og valgets type. */
@@ -158,6 +188,7 @@ export function tilMarkdown(system, rubrikker, valgData) {
     }
     if (del) ud.push('');
   }
+  if (bluffTekst(system)) ud.push(`**Bluff:** ${md(bluffTekst(system))}`, '');
   let gruppe = '';
   for (const r of rubrikker) {
     const v = system.svar[r.id];

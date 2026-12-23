@@ -1,5 +1,5 @@
 // Systembygger: siden (SPEC-systembygger.md). Al tekst sættes med textContent, aldrig som HTML.
-import { dbfNummer, status, niveau, konflikter, validerSystem, tilMarkdown, tomtSystem, alerteringer, valgLinjer, effektiveSvar, valgStatus, oversigt } from './logik.js';
+import { dbfNummer, status, niveau, konflikter, validerSystem, tilMarkdown, tomtSystem, alerteringer, valgLinjer, effektiveSvar, valgStatus, oversigt, kanVaereTom, tommeRubrikker, BLUFF, bluffTekst } from './logik.js';
 import { ARK, KORT_AFSTAND, Y, UDSPIL, felter, kortTekster } from './dbf.js';
 import { ARK as STORT, storeTekster } from './dbf-stort.js';
 
@@ -59,9 +59,10 @@ function saetModul(id, til) {
 }
 
 function laesSkabelon(navn) {
-  const navne = sys.navne;
+  const { navne, bluff } = sys;
   sys = JSON.parse(JSON.stringify(skabeloner[navn]));
   if (navn !== 'tomt' && navne) sys.navne = navne;
+  if (navn !== 'tomt' && bluff) sys.bluff = bluff;
   for (const id of sys.moduler) for (const [rid, t] of Object.entries(moduler.find((x) => x.id === id).tekst || {})) {
     const nu = (sys.svar[rid] || '').split('\n').filter(Boolean);
     if (!nu.includes(t)) sys.svar[rid] = [...nu, t].join('\n');
@@ -69,7 +70,7 @@ function laesSkabelon(navn) {
   gem();
 }
 
-const erUdfyldt = () => Object.keys(sys.svar).length || Object.keys(sys.valg || {}).length || sys.moduler.length;
+const erUdfyldt = () => Object.keys(sys.svar).length || Object.keys(sys.valg || {}).length || sys.moduler.length || sys.bluff;
 
 // ?skabelon=<id> fra Grundsystemer-siden. Et tomt system får skabelonen med det samme; et udfyldt røres ikke uden et ja.
 let tilbudt = null;
@@ -83,8 +84,10 @@ function skabelonFraAdressen() {
   history.replaceState(null, '', u);
 }
 
+const nuStatus = () => status({ svar: effektiveSvar(sys, valgData, rubrikker) }, synlige(), tommeRubrikker(sys, valgData));
+
 function statuslinje() {
-  const s = status({ svar: effektiveSvar(sys, valgData, rubrikker) }, synlige());
+  const s = nuStatus();
   const n = niveau(sys.moduler, moduler);
   return el('div', { class: 'sb-status', role: 'region', 'aria-label': 'Status' },
     el('div', { class: 'sb-raekke' }, el('span', { class: 'sb-tal' }, `${s.udfyldt} af ${s.i_alt} rubrikker udfyldt (${s.pct} %)`), el('span', {}, `${valgStatus(sys, valgData).besvaret} af ${valgData.felter.length} valgfelter besvaret`),
@@ -113,6 +116,7 @@ function start() {
         if (!confirm('Alt, der er udfyldt nu, erstattes.')) return;
         laesSkabelon(tilbudt[0]); besked = `Skabelonen ${tilbudt[1]} er indlæst.`; tilbudt = null; tegn();
       } }, `Indlæs ${tilbudt[1]}`)) : null,
+    bluffValg(),
     el('h3', {}, 'Begynd med en skabelon'),
     el('div', { class: 'sb-raekke' }, SKABELONER.map(([id, t]) => el('button', { type: 'button', class: 'sb-knap', onclick: () => {
       if (erUdfyldt() && !confirm('Alt, der er udfyldt nu, erstattes.')) return;
@@ -120,6 +124,20 @@ function start() {
     } }, t))),
     el('p', { class: 'sb-lille sb-forklaring' }, 'Et grundsystem udfylder valg og rubrikker efter sitets systemkort. Det, kortet ikke beskriver, står tomt. Alt kan rettes bagefter.'),
     el('h3', {}, 'Hent en gemt fil'), el('p', { class: 'sb-lille sb-forklaring' }, 'Kun filer fra Systembyggeren. Filen læses som tekst og kontrolleres, før den bruges.'), filFelt());
+}
+
+function bluffValg() {
+  const saet = (k, v) => {
+    const ny = { ...sys.bluff };
+    if (v) ny[k] = v; else delete ny[k];
+    if (Object.keys(ny).length) sys.bluff = ny; else delete sys.bluff;
+    gem(); tegn();
+    rod.querySelector(`[data-bluff="${k} ${v}"]`)?.focus();
+  };
+  return el('div', {}, el('h3', {}, 'Bluff'),
+    [['a', 'spiller1'], ['b', 'spiller2']].map(([n, k]) => el('div', { class: 'sb-raekke sb-bluff', role: 'group', 'aria-label': 'Bluff, spiller ' + n },
+      el('span', {}, 'Spiller ' + n),
+      BLUFF.map((v) => el('label', {}, el('input', { type: 'checkbox', 'data-bluff': `${k} ${v}`, checked: sys.bluff?.[k] === v, onchange: (e) => saet(k, e.target.checked ? v : '') }), v)))));
 }
 
 function modulerFane() {
@@ -176,9 +194,15 @@ function feltEl(f) {
   const udelukket = new Set();
   for (const o of f.valg) if (x.v.includes(o.id)) for (const u of o.udelukker || []) udelukket.add(u);
   const l = valgLinjer(sys, valgData).find((y) => y.felt.id === f.id);
-  const gem2 = (ny) => {
+  const gem2 = (aendring) => {
+    const ny = { ...x, ...aendring };
+    // Et valg eller en egen tekst afløser "Tomt" og omvendt.
+    if (aendring.tomt) Object.assign(ny, { v: [], eget: '' });
+    else if (ny.v.length || ny.eget.trim()) delete ny.tomt;
+    if (!ny.tomt) delete ny.tomt;
+    if (!ny.udenLille) delete ny.udenLille;
     sys.valg = sys.valg || {};
-    if (ny.v.length || ny.eget.trim()) sys.valg[f.id] = ny; else delete sys.valg[f.id];
+    if (ny.v.length || ny.eget.trim() || ny.tomt || ny.udenLille) sys.valg[f.id] = ny; else delete sys.valg[f.id];
     if (!Object.keys(sys.valg).length) delete sys.valg;
     gem(); const nyt = feltEl(f); fs0.replaceWith(nyt); fs0 = nyt; stat();
   };
@@ -187,11 +211,15 @@ function feltEl(f) {
     el('legend', {}, el('b', {}, f.nr + '. '), f.rubrik, f.multi ? el('small', {}, ' (flere valg)') : null),
     f.valg.map((o) => el('label', { class: 'sb-valg' },
       el('input', { type: 'checkbox', checked: x.v.includes(o.id), disabled: udelukket.has(o.id), title: udelukket.has(o.id) ? 'Kan ikke vælges sammen med et valgt valg' : null,
-        onchange: (e) => gem2({ v: e.target.checked ? (f.multi ? [...x.v, o.id] : [o.id]) : x.v.filter((v) => v !== o.id), eget: x.eget }) }),
-      el('span', {}, o.label, o.kortId ? el('small', {}, el('a', { href: '../kort/' + encodeURIComponent(o.kortId) + '.html' }, ' Kort')) : null))),
-    el('label', { class: 'sb-eget' }, 'Eget valg ',
-      el('input', { type: 'text', maxlength: 200, value: x.eget || '', 'aria-label': 'Eget valg til felt ' + f.nr, onchange: (e) => gem2({ v: x.v, eget: e.target.value }) })),
-    l ? el('p', { class: 'sb-forklaring sb-lille' }, 'På kortet: ', el('b', {}, l.kortTekst), l.overflow ? el('span', { class: 'sb-advar' }, ' Eget valg er længere end ' + KORTMAX + ' tegn og kan blive afkortet på kortet.') : null) : null);
+        onchange: (e) => gem2({ v: e.target.checked ? (f.multi ? [...x.v, o.id] : [o.id]) : x.v.filter((v) => v !== o.id) }) }),
+      el('span', {}, o.label, o.kortId ? el('small', {}, el('a', { href: '../kort/' + encodeURIComponent(o.kortId) + '.html' }, 'Kort')) : null))),
+    el('div', { class: 'sb-egenraekke' },
+      el('label', { class: 'sb-eget' }, 'Eget valg ',
+        el('input', { type: 'text', maxlength: 200, value: x.eget || '', 'aria-label': 'Eget valg til felt ' + f.nr, onchange: (e) => gem2({ eget: e.target.value }) })),
+      kanVaereTom(f) ? el('label', { class: 'sb-tom' }, el('input', { type: 'checkbox', checked: x.tomt === true, 'aria-label': 'Felt ' + f.nr + ' står tomt', onchange: (e) => gem2({ tomt: e.target.checked }) }), 'Tomt') : null),
+    el('div', { class: 'sb-paakort' },
+      el('label', { class: 'sb-lillekort' }, el('input', { type: 'checkbox', checked: !x.udenLille, 'aria-label': 'Felt ' + f.nr + ' på det lille systemkort', onchange: (e) => gem2({ udenLille: !e.target.checked }) }), 'På det lille systemkort'),
+      l ? el('p', { class: 'sb-forklaring sb-lille' }, x.udenLille ? 'Ikke på det lille kort: ' : 'På kortet: ', el('b', {}, l.kortTekst), l.overflow ? el('span', { class: 'sb-advar' }, ' Eget valg er længere end ' + KORTMAX + ' tegn og kan blive afkortet på kortet.') : null) : null));
   return fs0;
 }
 
@@ -223,6 +251,7 @@ function dokumentDOM(medFarver) {
     const farve = medFarver && l.valgte[0] ? 'background:' + FARVE[l.valgte[0].type] : null;
     rod2.append(el('p', { class: 'sb-dokafsnit', style: farve }, el('b', {}, l.felt.nr + '. ' + l.felt.rubrik + ': '), l.dokTekst));
   }
+  if (bluffTekst(sys)) rod2.append(el('p', { class: 'sb-dokafsnit' }, el('b', {}, 'Bluff: '), bluffTekst(sys)));
   const tb = tabel(false);
   if (tb.length) rod2.append(el('h2', {}, 'Øvrige rubrikker'), ...tb);
   const rk = bilagRaekker();
@@ -243,7 +272,7 @@ function oversigtDOM(medFarver) {
 
 function aftalen() {
   const sec = el('section', {}, el('h2', {}, 'Dokument'));
-  const s = status({ svar: effektiveSvar(sys, valgData, rubrikker) }, synlige());
+  const s = nuStatus();
   sec.append(s.mangler.length ? el('div', { class: 'sb-besked advar' }, 'Mangler: ' + s.mangler.slice(0, 5).map((m) => m.dbf).join('; ') + (s.mangler.length > 5 ? ' og ' + (s.mangler.length - 5) + ' flere.' : '.')) : el('div', { class: 'sb-besked' }, 'Alle rubrikker på dette niveau er udfyldt.'));
   const boks = el('div', { class: 'sb-visning' });
   sec.append(el('label', {}, el('input', { type: 'checkbox', checked: farver, onchange: (e) => { farver = e.target.checked; gem(); tegn(); } }), ' Med beskrivende farver'), boks);
@@ -320,6 +349,13 @@ function tegning() {
       t(x0, Y[21] + 9, titel, { 'font-weight': 700 });
       UDSPIL.forEach((rk, i) => rk.forEach((k, j) => t(x0 + j * 31, Y[21] + 18.5 + i * 8, k, { 'font-size': 7.5 })));
     }
+    // Krydser fra Start: aldrig, sjældent og ofte har hver en boks til a og en til b.
+    [['spiller1', 0], ['spiller2', 16]].forEach(([k, forskudt]) => {
+      const x0 = [147, 216, 269][BLUFF.indexOf(sys.bluff?.[k])];
+      if (x0 === undefined) return;
+      const [x1, y1] = [x0 + forskudt, Y[2] + 2.5];
+      linje(x1, y1, x1 + 7, y1 + 7, { 'stroke-width': 1 }); linje(x1, y1 + 7, x1 + 7, y1, { 'stroke-width': 1 });
+    });
     rod3.append(g);
   }
   return rod3;
@@ -468,13 +504,13 @@ function hentOgGem() {
     el('p', {}, 'Ændringerne gemmes automatisk i denne browser. En fil giver en kopi eller flytter systemet til en anden enhed.'),
     el('label', {}, el('input', { type: 'checkbox', checked: farver, onchange: (e) => { farver = e.target.checked; gem(); } }), ' Med beskrivende farver i oversigtsark og dokument'),
     el('h3', {}, 'Systemkortet'),
-    el('div', { class: 'sb-raekke' }, k('Udskriv det lille kort', () => udskriv('lille'), true), k('Udskriv det store kort', () => udskriv('stort'), true)),
-    el('p', { class: 'sb-lille sb-forklaring' }, 'Udskrives i 100 % (faktisk størrelse). Det lille kort klippes ved de stiplede linjer, og bluff krydses af i hånden. Det store kort er to liggende A4-sider til holdturnering.'),
+    el('div', { class: 'sb-raekke' }, k('Udskriv det lille kort', () => udskriv('lille'), true), k('Udskriv det store kort', () => udskriv('stort'))),
+    el('p', { class: 'sb-lille sb-forklaring' }, 'Udskrives i 100 % (faktisk størrelse). Det lille kort klippes ved de stiplede linjer. Bluff krydses af under Start. Det store kort er to liggende A4-sider til holdturnering.'),
     el('h3', {}, 'Oversigtsark'),
-    el('div', { class: 'sb-raekke' }, k('Udskriv oversigtsark', () => udskriv('ovs'), true)),
+    el('div', { class: 'sb-raekke' }, k('Udskriv oversigtsark', () => udskriv('ovs'))),
     el('h3', {}, 'Dokumentet med Bilag A'),
     el('div', { class: 'sb-raekke' },
-      k('Udskriv eller gem som PDF', () => udskriv('dok'), true),
+      k('Udskriv eller gem som PDF', () => udskriv('dok')),
       k('Hent som Word', () => dokumentFil('doc')),
       k('Hent som HTML', () => dokumentFil('html')),
       k('Hent som Markdown', () => hentFil('Systemaftale.md', tilMarkdown(sys, rubrikker, valgData), 'text/markdown')),

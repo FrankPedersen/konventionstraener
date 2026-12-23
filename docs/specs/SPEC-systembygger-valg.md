@@ -30,3 +30,15 @@ Listen kom fra en anden AI og er kontrolleret mod konventionskortene i `data/kor
 8. Udelukkende valg: Stayman og Amerikansk Stayman; Minor Stayman og overføring til minor; Stayman og Puppet over 2NT.
 9. 2-over-1: Makker 2-kortet er 13+ hp udgangskrav, Makker 1-stilen ca. 10+ hp rundekrav; listens "12+" er ikke med.
 10. Tal står kun, hvor kortene eller en kendt kilde angiver dem.
+
+## Tomt og det lille systemkort (Franks ønske 23. december 2026)
+
+- Felt 4–56 kan markeres "Tomt" på samme linje som "Eget valg". Feltet tæller som besvaret, står ikke på kortene, og en rubrik,
+  hvor alle tilhørende felter er tomme, tæller ikke som mangel. Et valg eller en egen tekst fjerner markeringen. Felt 1–3 udfyldes altid.
+- Hvert felt har mærket "På det lille systemkort", sat fra start. Uden mærket står feltets valg ikke på det lille kort, men stadig
+  på det store kort, i oversigtsarket og i dokumentet. Tekst skrevet i guiden eller hentet fra en skabelons rubrikker ændres ikke.
+
+## Bluff (Franks ønske 23. december 2026)
+
+Under Start krydses aldrig, sjældent eller ofte af for spiller a og b. Krydserne står i boksene på det lille kort, og
+teksten ("a sjældent, b aldrig") går i rubrikken "Bluff: hyppighed" på det store kort og i dokumentet.

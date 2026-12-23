@@ -1,6 +1,6 @@
 // Det lille systemkort: egen tegning med samme rubrikker og mål som DBf's lille kort (SPEC-systembygger-dbf-lille.md).
 // Alle mål er i punkt på et A4-ark (595 × 842). Ren data og ren tekstsamling; tegningen sker i app.js.
-import { effektiveSvar, dbfNummer } from './logik.js';
+import { effektiveSvar, dbfNummer, tilLilleKort } from './logik.js';
 
 export const ARK = { b: 595, h: 842 };
 export const KORT_AFSTAND = 400; // kort nr. 2 står så meget lavere
@@ -41,8 +41,10 @@ export function felter() {
 
 /** Teksten i hver celle (gentagelser mellem rubrikkerne skrives én gang) og de udfyldte rubrikker uden plads på kortet. */
 export function kortTekster(system, valgData, rubrikker) {
-  const svar = effektiveSvar(system, valgData, rubrikker);
+  const svar = effektiveSvar(tilLilleKort(system), valgData, rubrikker);
   const brugt = new Set();
+  // Afkrydsningen fra Start står i kortets bluff-felter; kun egen tekst om hyppigheden mangler plads.
+  if (!String(system.svar?.['bluff-hyppighed'] || '').trim()) brugt.add('bluff-hyppighed');
   const celler = felter().celler.map((c) => {
     for (const r of c.rubrikker) brugt.add(r);
     if (c.person) {
