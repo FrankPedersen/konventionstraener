@@ -177,3 +177,19 @@ table.t td{ padding:var(--sg-space-md); border-bottom:1px solid var(--sg-canvas-
 table.t tr:last-child td{ border-bottom:0; }
 
 @media print{ .site-head{ display:none; } body{ background:#fff; font-size:10.5pt; } }
+
+/* Bevægelse (docs/DESIGN.md, "Bevægelse"). Keyframes står i tokens.css. */
+@media (prefers-reduced-motion:no-preference){
+  .feedback.show, .bfeedback.show{ animation:kb-facit .3s ease-out backwards; }
+  button.correct, .bidcard.correct{ animation:kb-rigtigt .3s ease; }
+  button.incorrect, .bidcard.incorrect{ animation:kb-forkert .3s ease; }
+  /* Meldingerne kommer én ad gangen: --r er rækken og --k pladsen i den. */
+  .auction > *, table.auc td{ animation:kb-bud .25s ease-out backwards; animation-delay:calc((var(--r, 0) + var(--k, 0)) * 120ms); }
+  .auction > :nth-child(2), table.auc td:nth-child(2){ --k:1; }
+  .auction > :nth-child(3), table.auc td:nth-child(3){ --k:2; }
+  .auction > :nth-child(4), table.auc td:nth-child(4){ --k:3; }
+  .auction > :nth-child(5){ --k:4; }
+  .auction > :nth-child(n+6){ --k:5; }
+  table.auc tr:nth-child(2){ --r:4; }
+  table.auc tr:nth-child(n+3){ --r:6; }
+}

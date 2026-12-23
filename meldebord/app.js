@@ -352,10 +352,13 @@ function forloebHtml(t, visAlle) {
   const gi = PLADSER.indexOf(t.giver);
   const celler = [];
   for (let i = 0; i < gi; i++) celler.push('<td></td>');
+  // Kun meldinger, der ikke har været vist, kommer ind én ad gangen; en ny tegning gentager dem ikke.
+  const set = S.vist?.nr === t.nr && S.vist.antal <= t.calls.length ? S.vist.antal : 0;
+  S.vist = { nr: t.nr, antal: t.calls.length };
   t.calls.forEach((c, i) => {
     const p = PLADSER[(gi + i) % 4];
     const a = t.alerts[i] && (visAlle || p === S.me) ? `<span class="alert" title="${esc(t.alerts[i])}">*</span>` : '';
-    celler.push(`<td>${budHtml(c)}${a}</td>`);
+    celler.push(`<td${i >= set ? ` class="mb-ny" style="--k:${Math.min(i - set, 6)}"` : ''}>${budHtml(c)}${a}</td>`);
   });
   if (!slut(t.calls)) celler.push(`<td><b>?</b></td>`);
   const rk = [];
@@ -558,6 +561,10 @@ function render() {
   const el = root();
   if (!el) return;
   const vis = { lobby: lobbyHtml, rum: rumHtml, deltag: deltagHtml, bord: bordHtml, gennem: gennemHtml }[S.vis] || lobbyHtml;
+  // Facit folder sig kun ud, når gennemgangen åbnes, ikke når den tegnes igen.
+  const gennem = S.vis === 'gennem' && S.t ? S.t.nr : null;
+  el.classList.toggle('mb-nyt', gennem !== null && gennem !== S.gennemVist);
+  S.gennemVist = gennem;
   el.innerHTML = vis();
   if (S.vis === 'gennem' && S.t && S.dom?.noegle !== domNoegle(S.t)) regnDom(S.t);
 }

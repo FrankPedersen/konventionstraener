@@ -243,6 +243,22 @@
   .hint-btn { width: 44px; height: 44px; }
   .cell { min-height: 44px; }
   .bopt { min-height: 44px; }
+
+/* Bevægelse (docs/DESIGN.md, "Bevægelse"). Keyframes står i tokens.css. */
+@media (prefers-reduced-motion:no-preference){
+  .feedback.show, .bfeedback.show{ animation:kb-facit .3s ease-out backwards; }
+  button.correct, .bidcard.correct{ animation:kb-rigtigt .3s ease; }
+  button.incorrect, .bidcard.incorrect{ animation:kb-forkert .3s ease; }
+  /* Meldingerne kommer én ad gangen: --r er rækken og --k pladsen i den. */
+  .auction > *, table.auc td{ animation:kb-bud .25s ease-out backwards; animation-delay:calc((var(--r, 0) + var(--k, 0)) * 120ms); }
+  .auction > :nth-child(2), table.auc td:nth-child(2){ --k:1; }
+  .auction > :nth-child(3), table.auc td:nth-child(3){ --k:2; }
+  .auction > :nth-child(4), table.auc td:nth-child(4){ --k:3; }
+  .auction > :nth-child(5){ --k:4; }
+  .auction > :nth-child(n+6){ --k:5; }
+  table.auc tr:nth-child(2){ --r:4; }
+  table.auc tr:nth-child(n+3){ --r:6; }
+}
 </style>
 <link rel="stylesheet" href="assets/topbjaelke.css">
 </head>

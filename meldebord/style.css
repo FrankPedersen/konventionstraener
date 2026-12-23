@@ -59,3 +59,9 @@
 .mb-facit li{ padding:var(--sg-space-xs) 0; border-top:1px solid var(--sg-hairline); }
 @media (max-width:420px){ .mb-filt{ padding:var(--sg-space-sm); gap:4px; } .mb-plads{ font-size:.8125rem; padding:4px; } .mb-kasse button{ font-size:.875rem; } .mb input.n{ width:3rem; } }
 @media (max-width:360px){ .mb-boks{ padding:var(--sg-space-md); } }
+
+/* Bevægelse (docs/DESIGN.md, "Bevægelse"): kun nye meldinger og den netop åbnede gennemgang. */
+@media (prefers-reduced-motion:no-preference){
+  .mb-tabel td.mb-ny{ animation:kb-bud .25s ease-out backwards; animation-delay:calc(var(--k, 0) * 150ms); }
+  .mb-nyt .mb-facit, .mb-nyt #mb-dom{ animation:kb-facit .3s ease-out backwards; }
+}
