@@ -177,7 +177,7 @@ export function storeTekster(system, valgData, rubrikker) {
     celler: s.celler.map((c) => {
       for (const r of c.rubrikker) brugt.add(r);
       if (c.person) {
-        const v = c.person.startsWith('spiller') ? dbfNummer(system, c.person) : (system.navne || {})[c.person] || '';
+        const v = c.person.startsWith('spiller') ? [(system.navne || {})['navn' + c.person.slice(-1)], dbfNummer(system, c.person)].filter(Boolean).join(', ') : (system.navne || {})[c.person] || '';
         return { ...c, tekst: v };
       }
       const dele = c.rubrikker.flatMap((r) => (svar[r] || '').split(/\n|; /)).map((t) => t.trim()).filter(Boolean);

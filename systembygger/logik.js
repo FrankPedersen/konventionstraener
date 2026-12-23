@@ -3,7 +3,7 @@
 
 export const FORMAT = 'systembygger/1';
 export const MAX_SVAR = 2000;
-const NAVNEFELTER = ['spiller1', 'spiller2', 'turnering', 'division', 'holdnr'];
+const NAVNEFELTER = ['spiller1', 'spiller2', 'navn1', 'navn2', 'turnering', 'division', 'holdnr'];
 
 export const BLUFF = ['aldrig', 'sjældent', 'ofte'];
 /** "a sjældent, b aldrig" ud fra afkrydsningen på Start; tom, når intet er krydset af. */
@@ -78,6 +78,10 @@ export function validerSystem(s, rubrikker, moduler, valgData) {
   if (s.bluff !== undefined) {
     if (!s.bluff || typeof s.bluff !== 'object') fejl.push('Bluff-afkrydsningen er ugyldig.');
     else for (const [k, v] of Object.entries(s.bluff)) if (!['spiller1', 'spiller2'].includes(k) || !BLUFF.includes(v)) fejl.push('Ugyldig bluff-afkrydsning.');
+  }
+  if (s.udspil !== undefined) {
+    const gyldig = (o) => o && typeof o === 'object' && Object.entries(o).every(([k, v]) => /^[0-6]-[0-2]$/.test(k) && Number.isInteger(v) && v >= 0 && v <= 4);
+    if (!s.udspil || typeof s.udspil !== 'object' || !Object.entries(s.udspil).every(([k, o]) => (k === 'farve' || k === 'sans') && gyldig(o))) fejl.push('Udspillene er ugyldige.');
   }
   if (s.valg !== undefined) fejl.push(...validerValg(s.valg, valgData));
   return fejl;
