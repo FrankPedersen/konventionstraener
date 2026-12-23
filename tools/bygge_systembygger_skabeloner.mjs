@@ -6,12 +6,12 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const felter = JSON.parse(readFileSync(new URL('../systembygger/data/valg.json', import.meta.url), 'utf8')).felter;
 
-// valg: feltnummer → valg-id ('a', 'b', …) eller {eget: 'tekst på højst 35 tegn'}
+// valg: feltnummer → valg-id ('a', 'b', …), en liste af dem eller {eget: 'tekst på højst 35 tegn'}
 function skabelon(navn, { valg, svar, moduler = [] }) {
   const v = {};
   for (const [nr, x] of Object.entries(valg)) {
     const f = felter.find((y) => y.nr === Number(nr));
-    v[f.id] = typeof x === 'string' ? { v: [x], eget: '' } : { v: [], eget: x.eget };
+    v[f.id] = typeof x === 'string' || Array.isArray(x) ? { v: [x].flat(), eget: '' } : { v: [], eget: x.eget };
   }
   for (const [k, t] of Object.entries(svar)) if (!t) delete svar[k];
   const s = { format: 'systembygger/1', navne: { spiller1: '', spiller2: '' }, svar, moduler, valg: v };
@@ -90,4 +90,16 @@ skabelon('polsk-klor', {
     'aab-1h-min': '5', 'aab-1h-besk': '12–17, 5+',
     'aab-1s-min': '5', 'aab-1s-besk': '12–17, 5+',
   },
+});
+
+// ---------- Eksempel med mange konventioner (data/skabeloner/makker2.json) ----------
+// Valgene følger modulerne nedenfor; hvor et felt ikke har et valg, der passer, står det som eget valg.
+skabelon('makker2', {
+  moduler: ['ff-gerber', 'transfer', 'ff-ogust', 'ff-1430', 'fjerde-farve', 'ff-overfoeringer', 'ff-ass', 'ff-flannery', 'ff-omvendt-minor',
+    'ff-dont', 'ff-lebensohl', 'ff-michaels', 'splinter', 'ff-trial-bids', 'bekkasin', 'ff-two-over-one', 'ff-fast-arrival',
+    'ff-staerke-genmeldinger', 'ff-revers', 'ff-genaabning', 'ff-doblinger', 'ff-revideret-omvendt-bergen', 'ff-2kl', 'ff-kravpas'],
+  valg: { 1: 'b', 2: 'a', 3: 'a', 4: 'a', 5: 'a', 6: 'd', 7: 'a', 8: 'a', 9: 'a', 14: 'b', 15: 'a', 16: 'a', 17: 'd',
+    18: EGET('3♣: 3 trumf, 3♦: 4+, 10–12 sp'), 20: ['b', 'c', 'g'], 23: 'a', 26: 'a', 27: 'a', 31: 'a', 32: 'a', 34: 'a', 41: 'a', 42: 'a',
+    44: 'b', 45: 'c', 46: 'c' },
+  svar: {},
 });
