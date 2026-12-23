@@ -6,7 +6,10 @@ beskrivelse: Over makkers 1NT (15–17 hp) viser 2♣ med mindst 9 hp en eller t
 #  - svarer melder den major, han ikke har, og åbner svarer med sin 4-farve i den anden major; svarer melder så 4M (udgangsværdier) eller 3M med 9 hp, og åbner passer med minimum (15 hp) og hæver til 4M med maksimum (16–17 hp);
 #  - begge majors: 2NT med 9 hp og 3NT med 10–14 hp; åbner passer, melder 3NT, 3M eller 4M efter minimum/maksimum og major 4-farve;
 #  - svag hånd med lang ruder: 2♣, og svarer passer efter 2♦;
-#  - teksten tier om: åbners svar med 4 kort i den major, svarer meldte, åbners svar uden 4-farve, åbner med 4-4 i begge majors efter 2NT, åbners svar efter 3NT, og svagere ruderhåndes præcise styrke og længde. Det er ikke med; grænserne 14 hp (øvre) og 8 hp og 5 ruder (ruderhånd) er træningsskøn og står ikke på kortet;
+#  - efter svarers 2♠ (4 hjerter) kan åbner ikke melde 2♥; med 4 hjerter melder åbner 3♥ med minimum (15 hp) og 4♥ med maksimum
+#    (16–17 hp) efter https://www.bridge.dk/2183/emnespil/marionet6.html (læst 23. december 2026). Kilden siger ikke, hvad svarer gør
+#    efter 3♥; pas med 9 hp og 4♥ med 10+ hp følger tekstens opfordring og minimum (træningsskøn);
+#  - teksten tier om: åbners svar uden 4-farve, åbner med 4-4 i begge majors efter 2NT, åbners svar efter 3NT, og svagere ruderhåndes præcise styrke og længde. Det er ikke med; grænserne 14 hp (øvre) og 8 hp og 5 ruder (ruderhånd) er træningsskøn og står ikke på kortet;
 #  - 4♠/4♥ med 10+ hp efter fit er et skøn (teksten viser 12 hp og 9 hp).
 # Modstanderne passer.
 
@@ -83,16 +86,20 @@ situationer:
         viser: "Har 4 spar og melder dem"
         viser_en: "Has four spades and bids them"
 
-  # Åbner efter svarers 2♠
+  # Åbner efter svarers 2♠: 2♥ er ikke længere muligt, så styrken vises med det samme
   - id: aabner_efter_2sp
     forloeb: "1NT - Pas - 2♣ - Pas - 2♦ - Pas - 2♠ - Pas - ?"
     forudsaetning: "hjerter >= 4"
     regler:
-      - melding: "2♥"
-        betingelse: "hjerter >= 4"
+      - melding: "3♥"
+        betingelse: "hp <= 15"
         naeste: "svarer_efter_fit_hj"
-        viser: "Har 4 hjerter og melder dem"
-        viser_en: "Has four hearts and bids them"
+        viser: "4 hjerter og minimum (15 hp): 3♥, da 2♥ ikke længere er muligt"
+        viser_en: "Four hearts and a minimum (15 HCP): 3♥, as 2♥ is no longer available"
+      - melding: "4♥"
+        betingelse: "hp >= 16"
+        viser: "4 hjerter og maksimum (16–17 hp): udgangen"
+        viser_en: "Four hearts and a maximum (16–17 HCP): game"
 
   # Svarer efter åbners 2♠ (fit i spar)
   - id: svarer_efter_fit_sp
@@ -108,15 +115,14 @@ situationer:
         viser: "Fit i spar og udgangsværdier: udgangen i spar"
         viser_en: "A spade fit and values for game: game in spades"
 
-  # Svarer efter åbners 2♥ (fit i hjerter)
+  # Svarer efter åbners 3♥ (fit i hjerter, minimum)
   - id: svarer_efter_fit_hj
-    forloeb: "1NT - Pas - 2♣ - Pas - 2♦ - Pas - 2♠ - Pas - 2♥ - Pas - ?"
+    forloeb: "1NT - Pas - 2♣ - Pas - 2♦ - Pas - 2♠ - Pas - 3♥ - Pas - ?"
     regler:
-      - melding: "3♥"
+      - melding: "Pas"
         betingelse: "hp <= 9"
-        naeste: "aabner_efter_3hj"
-        viser: "Fit i hjerter og kun 9 hp: opfordring til udgang"
-        viser_en: "A heart fit and only 9 HCP: an invitation to game"
+        viser: "Kun 9 hp over for åbners minimum: pas"
+        viser_en: "Only 9 HCP opposite opener's minimum: pass"
       - melding: "4♥"
         betingelse: "hp >= 10"
         viser: "Fit i hjerter og udgangsværdier: udgangen i hjerter"
@@ -132,20 +138,6 @@ situationer:
         viser: "Minimum (15 hp): pas"
         viser_en: "Minimum (15 HCP): pass"
       - melding: "4♠"
-        betingelse: "hp >= 16"
-        viser: "Maksimum (16–17 hp): udgangen"
-        viser_en: "Maximum (16–17 HCP): game"
-
-  # Åbner efter opfordringen 3♥
-  - id: aabner_efter_3hj
-    forloeb: "1NT - Pas - 2♣ - Pas - 2♦ - Pas - 2♠ - Pas - 2♥ - Pas - 3♥ - Pas - ?"
-    forudsaetning: "hjerter >= 4"
-    regler:
-      - melding: "Pas"
-        betingelse: "hp <= 15"
-        viser: "Minimum (15 hp): pas"
-        viser_en: "Minimum (15 HCP): pass"
-      - melding: "4♥"
         betingelse: "hp >= 16"
         viser: "Maksimum (16–17 hp): udgangen"
         viser_en: "Maximum (16–17 HCP): game"
