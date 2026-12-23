@@ -290,7 +290,9 @@ export function fraKort(kort) {
     });
     situationer = situationer.filter((s, i) => {
       if (!udSit.has(i)) return true;
-      sprunget.push(forloebTekst(Array.isArray(s.auction) ? s.auction : []));
+      // Hver melding i den udtagne situation tælles med blandt dem, der mangler.
+      if (s.regler.length) sprunget.push(...s.regler.map((r) => r.bud));
+      else sprunget.push(forloebTekst(Array.isArray(s.auction) ? s.auction : []));
       return false;
     });
     konvention.situationer = situationer;
@@ -499,10 +501,11 @@ function oversigtHtml() {
   }).join('');
   const kortValg = ui.valg.kort ? `<div class="valg" id="valgKort">
       <label>${T('Konventionskort', 'Convention card')}<select id="kortValg" data-felt="kortValg">${kortListe
-    ? kortListe.map((k) => `<option value="${esc(k.id)}"${k.id === ui.kortValgt ? ' selected' : ''}>${esc(k.navn)}</option>`).join('')
+    ? kortListe.map((k) => `<option value="${esc(k.id)}"${k.id === ui.kortValgt ? ' selected' : ''}>${esc(kortValgTekst(k))}</option>`).join('')
     : `<option value="">${T('Henter kortene …', 'Loading the cards …')}</option>`}</select></label>
       <div class="knapper"><button type="button" class="knap lille" id="kortKopier" data-handling="kopier-kort"${kortListe?.length ? '' : ' disabled'}>${T('Kopiér', 'Copy')}</button>
         <button type="button" class="knap lille tertiaer" data-handling="vis-kort">${T('Annullér', 'Cancel')}</button></div>
+      <p class="res-note" id="kortAntal" aria-live="polite">${kortAntalTekst()}</p>
       <p class="res-note">${kortFejl ? T('Konventionskortene kunne ikke hentes. Siden skal åbnes via GitHub Pages eller en lokal webserver.', 'The convention cards could not be loaded. The page must be opened via GitHub Pages or a local web server.')
     : T('Kortets situationer og meldinger kopieres uden betingelser, så huljægeren viser 100 % huller, indtil betingelserne er skrevet ind.', 'The situations and calls of the card are copied without conditions, so the Gap finder shows 100% holes until the conditions are filled in.')}</p>
     </div>` : '';
@@ -1182,12 +1185,33 @@ function spoerg(tekst, knapper) {
   });
 }
 
+// Kortets linje i rullelisten: navnet og antallet af meldinger, der ikke kommer med i kopien. Kort form, så tallet
+// også kan ses i den lukkede liste på en telefon.
+function kortValgTekst({ navn, kopieres, mangler }) {
+  if (!mangler) return navn;
+  if (!kopieres) return `${navn} · ${T(`alle ${mangler} mangler`, `all ${mangler} missing`)}`;
+  return `${navn} · ${mangler} ${T('mangler', 'missing')}`;
+}
+
+// Det valgte korts tal under listen, hvor et langt navn ellers kan skjule dem.
+function kortAntalTekst() {
+  const k = kortListe?.find((x) => x.id === ui.kortValgt);
+  if (!k) return '';
+  const { kopieres: n, mangler: m } = k;
+  const med = n === 1 ? T('1 melding kopieres', '1 call is copied') : T(`${n} meldinger kopieres`, `${n} calls are copied`);
+  return m ? `${med}, ${m} ${T('mangler', 'missing')}.` : `${med}.`;
+}
+
 async function hentKortListe() {
   try {
     const filer = await (await fetch('data/kort/index.json')).json();
     const kort = await Promise.all(filer.map((f) => fetch(`data/kort/${f}`).then((r) => r.json())));
     for (const k of kort) kortCache.set(k.id, k);
-    kortListe = kort.filter((k) => k.type === 'melding' && k.situation?.auction).map((k) => ({ id: k.id, navn: k.navn || k.id }))
+    kortListe = kort.filter((k) => k.type === 'melding' && k.situation?.auction).map((k) => {
+        const { konvention, sprunget } = fraKort(k);
+        const kopieres = konvention.situationer.reduce((n, s) => n + s.regler.length, 0);
+        return { id: k.id, navn: k.navn || k.id, kopieres, mangler: sprunget.length };
+      })
       .sort((a, b) => a.navn.localeCompare(b.navn, 'da'));
     if (!kortListe.some((k) => k.id === ui.kortValgt)) ui.kortValgt = kortListe[0]?.id;
   } catch {
@@ -1866,7 +1890,7 @@ function felt(el) {
   const regelEl = el.closest('.regel');
   const rr = regelEl && s ? s.regler[Number(regelEl.dataset.regel)] : null;
   switch (el.dataset.felt) {
-    case 'kortValg': ui.kortValgt = el.value; return;
+    case 'kortValg': ui.kortValgt = el.value; document.getElementById('kortAntal').textContent = kortAntalTekst(); return;
     case 'skabelonValg': ui.skabelonValgt = el.value; return;
     case 'tilfoejKonvention': ui.sysValgt = el.value; return;
     case 'sys-navn': {
