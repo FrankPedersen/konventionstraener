@@ -23,7 +23,7 @@ Den ene makker er **designer** i en omgang. Designeren vælger målet, parret sk
 
 ## Afgrænsning
 **Med i v1:** `meldebord/` (lobby, bord, gennemgang); Makkerpar og Øv alene; PeerJS med 8-tegns rumkode og link; reserve: link på skift; meldeboks `1♣`–`7NT`, Pas, Dobl, RD med ulovlige bud låst (genbruger `lovligeMeldinger`); Alert med forklaring; zone (display, rotation efter spilnummer) og giver; gennemgang med fire hænder, hp, mål, system-facit og fingeraftryk; Næste spil, Kopiér meldeforløb, Eksportér PBN; indgangskort på forsiden og link fra Mine konventioner; 320/390/1280 px, dansk og engelsk.
-**Ikke med (eventuelle tilføjelser, Franks ja 10. dec.):** fuldt bord med fire spillere (v2); Øst/Vest, der melder; spilleføring, resultat og dobbeltdummy; konventioner i selve linket (N fase 3); TURN-server.
+**Ikke med (eventuelle tilføjelser, Franks ja 10. dec.):** fuldt bord med fire spillere (v2); Øst/Vest, der melder; spilleføring, resultat og dobbeltdummy; konventioner i selve linket (N fase 3); TURN-server. Dobbeltdummy kom til 23. december 2026 som dom over kontrakten (SPEC-meldebord-dom.md).
 
 ## Accepttest (røde først)
 1. Designerens felter giver hænder, der opfylder kravene; for snævre krav giver en tekst.

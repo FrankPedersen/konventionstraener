@@ -7,6 +7,7 @@ import {
   facit, alertForslag, hpAf, moensterAf, giverForNr, zoneForNr, partner, fingeraftryk, konventionerIForloeb, haenderFraKort, anvendBud,
 } from './logik.js';
 import { Vaert, Gaest, lavRumkode, gyldigKode, renKode, renNavn, gaestTilstand } from './forbindelse.js';
+import { dom, kunPas, andreFordelinger, ddsPbn, FORDELINGER } from './dom.js';
 
 const G = globalThis;
 const T = (da, en) => (G.LANG === 'en' ? en : da);
@@ -40,7 +41,7 @@ const tomRamme = () => ({ laengder: { S: '', H: '', D: '', C: '' }, hpFra: '', h
 const S = {
   vis: 'lobby', mode: 'live', besked: null, navn: hentNavn(), live: null, navne: {}, joinKode: '', venterSvar: false,
   form: { maal: 'fri', syd: tomRamme(), nord: tomRamme(), oest: tomRamme(), vest: tomRamme(), oevMaade: 'pas', nr: 1, giver: 'N', zone: 'None', system: hentValg(), start: '' },
-  t: null, me: 'S', alene: false, valgt: null, alertAaben: false, alertTekst: '', kopieret: false,
+  t: null, dom: null, me: 'S', alene: false, valgt: null, alertAaben: false, alertTekst: '', kopieret: false,
 };
 S.form.giver = giverForNr(1);
 S.form.zone = zoneForNr(1);
@@ -435,6 +436,98 @@ const STATUS = {
   ingenSituation: ['–', '', () => T('systemet siger intet om dette forløb', 'the system says nothing about this auction')],
 };
 
+// ---------- dommen over kontrakten (SPEC-meldebord-dom.md) ----------
+
+let arbejder = null;
+let naesteSpg = 0;
+const ventende = new Map();
+function fejlAlle() {
+  for (const p of ventende.values()) p.fejl(new Error('dds'));
+  ventende.clear();
+  arbejder?.terminate();
+  arbejder = null;
+}
+/** Spilførerens stik fra DDS-arbejderen, som først startes her. */
+function ddsStik(kort, farve, melder) {
+  return new Promise((ok, fejl) => {
+    if (!arbejder) {
+      arbejder = new G.Worker('dds-arbejder.js');
+      arbejder.onmessage = (e) => {
+        const p = ventende.get(e.data.id);
+        ventende.delete(e.data.id);
+        if (e.data.fejl) p?.fejl(new Error('dds'));
+        else p?.ok(e.data.stik);
+      };
+      arbejder.onerror = fejlAlle;
+    }
+    const id = ++naesteSpg;
+    ventende.set(id, { ok, fejl });
+    arbejder.postMessage({ id, pbn: ddsPbn(kort), farve, melder });
+  });
+}
+
+const domNoegle = (t) => [ddsPbn(t.kort), t.giver, t.zone, t.calls.join(',')].join('|');
+
+/** Regner dommen for bordet og derefter de andre fordelinger, og tegner kun dommens felt om undervejs. */
+async function regnDom(t) {
+  const noegle = domNoegle(t);
+  const d = { noegle, dom: null, hjem: null, fejl: false };
+  S.dom = d;
+  const tegn = () => { const el = root().querySelector('#mb-dom'); if (el && S.dom === d && S.t && domNoegle(S.t) === noegle) el.innerHTML = domIndhold(S.t); };
+  const stik = (...a) => (S.dom === d ? ddsStik(...a) : Promise.reject(new Error('forladt')));
+  try {
+    d.dom = await dom(t, stik);
+    const { kontrakt: k, bedste: b } = d.dom;
+    if (kunPas(t.calls, t.giver)) {
+      const liste = [k, b.liste[0]].filter(Boolean);
+      if (liste.length === 2 && k.niveau === b.liste[0].niveau && k.farve === b.liste[0].farve && k.melder === b.liste[0].melder) liste.pop();
+      if (liste.length) d.hjem = { antal: 0, liste: liste.map((x) => ({ niveau: x.niveau, farve: x.farve, melder: x.melder, n: 0 })) };
+    }
+    tegn();
+    if (!d.hjem) return;
+    for (const kort of andreFordelinger(t.kort)) {
+      for (const x of d.hjem.liste) if (await stik(kort, x.farve, x.melder) >= x.niveau + 6) x.n++;
+      d.hjem.antal++;
+      tegn();
+    }
+  } catch {
+    if (S.dom !== d) return;
+    d.fejl = true;
+    tegn();
+  }
+}
+
+const medFortegn = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
+function stikTekst(niveau, stik) {
+  const d = stik - niveau - 6;
+  const ekstra = d > 0 ? ` (${d} ${T('overstik', d === 1 ? 'overtrick' : 'overtricks')})` : d < 0 ? ` (${-d} ${T('ned', 'down')})` : '';
+  return `${stik} ${T('stik', 'tricks')}${ekstra}`;
+}
+
+function domIndhold(t) {
+  const d = S.dom?.noegle === domNoegle(t) ? S.dom : null;
+  if (d?.fejl && !d.dom) return `<p class="small">${T('Dommen kan ikke regnes i denne browser.', 'The verdict cannot be calculated in this browser.')}</p>`;
+  if (!d?.dom) return `<p class="small" role="status">${T('Regner den bedste kontrakt …', 'Calculating the best contract …')}</p>`;
+  const { kontrakt: k, stik, score, bedste: b, forskel } = d.dom;
+  const vore = !k || k.melder === 'N' || k.melder === 'S';
+  const dom1 = forskel > 0
+    ? `<span class="mb-af">≠</span> ${T(`Der var ${forskel} point mere at hente.`, `There were ${forskel} more points to be had.`)}`
+    : forskel < 0 ? `<span class="mb-ok">✓</span> ${T(`I fik ${-forskel} point mere, end den bedste udoblede kontrakt giver.`, `You got ${-forskel} points more than the best undoubled contract gives.`)}`
+      : `<span class="mb-ok">✓</span> ${b.liste.length || score ? T('I fik den bedste score, der var at hente.', 'You got the best score there was to be had.') : T('Nord–Syd kunne ikke vinde nogen kontrakt, så pas var det bedste.', 'North–South could not make any contract, so passing was best.')}`;
+  const faaet = !k ? `${T('Alle passede', 'All passed')}: 0.`
+    : `${vore ? T('Jeres kontrakt', 'Your contract') : T('Øst–Vests kontrakt', 'East–West’s contract')}: <b>${sym(kontraktTekst(k))}</b> ${T('af', 'by')} ${NAVN(k.melder)}: ${stikTekst(k.niveau, stik)}, <b>${medFortegn(score)}</b>${vore ? '' : ` ${T('til jer', 'to you')}`}.`;
+  const bedst = !b.liste.length ? T('Det bedste for Nord–Syd var at passe (0), for ingen kontrakt går hjem.', 'The best for North–South was to pass (0), as no contract makes.')
+    : `${T('Det bedste for Nord–Syd', 'The best for North–South')}: ${b.liste.map((x) => `<b>${sym(`${x.niveau}${x.farve}`)}</b> ${T('af', 'by')} ${x.begge ? `${NAVN('N')} ${T('eller', 'or')} ${NAVN('S')}` : NAVN(x.melder)}: ${stikTekst(x.niveau, x.stik)}`).join(` ${T('eller', 'or')} `)}, <b>${medFortegn(b.score)}</b>.`;
+  let andre = '';
+  if (d.hjem?.antal) {
+    const led = d.hjem.liste.map((x) => `<b>${sym(`${x.niveau}${x.farve}`)}</b> ${T('af', 'by')} ${NAVN(x.melder)} ${T('hjem i', 'in')} ${x.n}`).join(` ${T('og', 'and')} `);
+    andre = `<p>${T(`I ${d.hjem.antal} andre fordelinger af Øst–Vests kort går ${led}.`, `In ${d.hjem.antal} other layouts of East–West’s cards, these make: ${led}.`)}${d.fejl || d.hjem.antal === FORDELINGER ? '' : ` <span class="small">${T('Regner videre …', 'Still calculating …')}</span>`}</p>`;
+  } else if (d.hjem) andre = `<p class="small">${T('Prøver andre fordelinger af Øst–Vests kort …', 'Trying other layouts of East–West’s cards …')}</p>`;
+  const videre = vore ? '' : ` ${T('Der ses ikke på, om I kunne have meldt videre.', 'It is not considered whether you could have bid on.')}`;
+  return `<p><b>${dom1}</b></p><p>${faaet}</p><p>${bedst}</p>${andre}
+    <p class="small">${T('Dobbeltdummy: alle hænder ses, og begge sider spiller perfekt. Ofringer er ikke regnet med.', 'Double dummy: all hands are seen and both sides play perfectly. Sacrifices are not counted.')}${videre}</p>`;
+}
+
 function gennemHtml() {
   const t = S.t;
   const haender = haenderFraKort(t.kort);
@@ -454,6 +547,7 @@ function gennemHtml() {
   const alertListe = Object.entries(t.alerts).map(([i, tekst]) => `<li>${NAVN(PLADSER[(PLADSER.indexOf(t.giver) + Number(i)) % 4])} ${budHtml(t.calls[i])}: ${esc(tekst)}</li>`).join('');
   return `${brodkrumme()}<h1>${T('Gennemgang', 'Review')}</h1>
   ${maalLinje || `<div class="mb-opg">${T('I endte i', 'You ended in')} <b>${kt}</b>.</div>`}
+  <section class="mb-boks"><h2>${T('Dom over kontrakten', 'Verdict on the contract')}</h2><div id="mb-dom">${domIndhold(t)}</div></section>
   <div class="mb-filt">${['N', 'W', 'E', 'S'].map((p) => `<div class="mb-plads mb-${p}${p === 'S' ? ' mig' : ''}"><b>${NAVN(p)}</b>${haandHtml(haender[p])}<span class="mb-tegn">${hpAf(haender[p])} hp · ${moensterAf(haender[p])}</span></div>`).join('')}<div class="mb-midte">${T('Bord', 'Board')} ${t.nr}</div></div>
   <div class="mb-sider"><div><h2>${T('Meldeforløb', 'Auction')}</h2>${forloebHtml(t, true)}${alertListe ? `<ul class="small">${alertListe}</ul>` : ''}</div><div>${facitHtml}</div></div>
   ${liveHtml()}${S.live?.rolle === 'gaest' ? `<p class="small">${T('Designeren starter næste spil; det kommer af sig selv her.', 'The designer starts the next board; it arrives here by itself.')}</p>` : ''}
@@ -465,6 +559,7 @@ function render() {
   if (!el) return;
   const vis = { lobby: lobbyHtml, rum: rumHtml, deltag: deltagHtml, bord: bordHtml, gennem: gennemHtml }[S.vis] || lobbyHtml;
   el.innerHTML = vis();
+  if (S.vis === 'gennem' && S.t && S.dom?.noegle !== domNoegle(S.t)) regnDom(S.t);
 }
 
 // ---------- handlinger ----------
