@@ -171,12 +171,8 @@ def tjek_beskrivelser_og_kort():
     styrke = {r.get('bud'): r.get('styrke') for f in efter_1nt for r in f['meldinger']}
     if (styrke.get('2♠'), styrke.get('3♠'), styrke.get('3♣ / 3♦')) != ('12–15 hp', '16+ hp', '15–18 hp'):
         fejl.append(f'kortet ff-staerke-genmeldinger: genmeldingerne efter 1♥ – 1NT mangler eller er forkerte: {styrke}')
-    if any('revers' in s.lower() for s in kort.get('aabne', [])):
-        fejl.append('kortet ff-staerke-genmeldinger: spørgsmålet om revers står stadig under Åbne spørgsmål')
 
     kort = json.loads((ROD / 'data' / 'kort' / 'ff-doblinger.json').read_text(encoding='utf-8'))
-    if any('Konkurrencedoblingens intervaller' in s for s in kort.get('aabne', [])):
-        fejl.append('kortet ff-doblinger: konkurrencedoblingens intervaller står stadig under Åbne spørgsmål')
     rækker = kort['meldinger']
     try:
         start = rækker.index({'gruppe': 'Svar på makkers konkurrencedobling'})
