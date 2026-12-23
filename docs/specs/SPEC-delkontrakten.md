@@ -1,6 +1,6 @@
 # Kampen om delkontrakten: én indgang
 
-Status: skitse på grenen `delkontrakten`, afventer Franks valg af indgang (23. december 2026).
+Status: bygget 23. december 2026. Franks valg: punkt i menuen og kort på Træn (ikke kort på forsiden); menupunktet hedder "Delkontrakten", fordi et længere navn brækker sidefodens kolonner.
 
 ## Mål
 Trænerne til konkurrerende meldeforløb findes, men er svære at finde. Siden `delkontrakten/` samler 11 eksisterende trænere efter situationen ved bordet. Ingen ny træner, ingen nye regler og ingen nye grænser.
@@ -14,7 +14,7 @@ Trænerne til konkurrerende meldeforløb findes, men er svære at finde. Siden `
 
 Hver træner viser sin aftale (Kampen om kontrakten, 2 over 1, alle systemer). Hver situation linker til det tilhørende afsnit i `viden/kampen-om-kontrakten.html`.
 
-## Forslag til navne
+## Nye navne
 - "GIF – genåbning i fjerde hånd (20-20)" → "Genåbning i fjerde hånd (GIF)". I dag står "20-20" i to titler.
 - "20-20 – kampen om delkontrakten" → "Sælg ikke ud for billigt (20-20)", da siden selv hedder Kampen om delkontrakten.
 
@@ -26,5 +26,5 @@ Hver træner viser sin aftale (Kampen om kontrakten, 2 over 1, alle systemer). H
 - Sidens korte forklaringer gentager kun reglerne i referencelaget og på trænerkortene.
 - Forsidens gruppe Meldinger går 2 x 2 op; et femte kort dér kræver nyt layout.
 
-## Bygning efter valget
+## Bygget
 Menupunkt i `data/topbjaelke.json` (kopier i fire repoer), kort på Træn, `tools/topbjaelke-sider.json`, sitemap, navne i `data/konventioner.json` og kort, `tjek_layout` ved 320/390/1280.
