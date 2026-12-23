@@ -14,11 +14,11 @@ const AABNINGER = [['1♣', 4, 2, 114, ['1c']], ['1♦', 6, 2, 114, ['1d']], ['1
 // Nederst til venstre: [mærke, første række, antal rækker, tekststart, rubrikker]
 const NEDERST = [['Spec. dobl.', 21, 2, 137, ['specielle-doblinger', 'oplysningsdobling']], ['Slemkonv.', 23, 2, 136, ['slemkonventioner']], ['Øvr. konv.', 25, 2, 134, ['vigtige-oplysninger', 'kravsituationer', 'aabent-forsvar']]];
 // Højre side: [mærke, række, antal rækker, tekststart, rubrikker]
-const HOEJRE = [['1UT', 1, 1, 317, ['indmelding-1nt']], ['svar', 2, 1, 320, []], ['Simpel indmelding', 3, 1, 365, ['indmeldinger']], ['Direkte overmelding', 4, 2, 371, ['cuebid']],
-  ['Majorspring', 6, 1, 343, ['springindmeldinger']], ['Minorspring', 7, 1, 343, []], ['Mod 1UT', 8, 2, 337, ['mod-sans']], ['Mod Multi 2♦', 10, 1, 347, []], ['Mod svag 2-åbn.', 11, 1, 361, ['mod-spaerreaabning']],
-  ['Mod svag 3/4-åbn.', 12, 1, 367, []], ['Øvr. konv.', 13, 1, 338, ['efter-od', 'mod-kunstige']], ['1. udspil mod farve', 14, 1, 367, ['udspil-farve', 'udspil-farve-makker']], ['1. udspil mod UT', 15, 1, 361, ['udspil-sans', 'udspil-sans-makker']],
+const HOEJRE = [['1UT', 1, 1, 317, ['indmelding-1nt']], ['svar', 2, 1, 320, ['indmelding-1nt-svar']], ['Simpel indmelding', 3, 1, 365, ['indmeldinger']], ['Direkte overmelding', 4, 2, 371, ['cuebid']],
+  ['Majorspring', 6, 1, 343, ['springindmeldinger']], ['Minorspring', 7, 1, 343, ['minorspring']], ['Mod 1UT', 8, 2, 337, ['mod-sans']], ['Mod Multi 2♦', 10, 1, 347, ['mod-multi']], ['Mod svag 2-åbn.', 11, 1, 361, ['mod-spaerreaabning']],
+  ['Mod svag 3/4-åbn.', 12, 1, 367, ['mod-spaer-34']], ['Øvr. konv.', 13, 1, 338, ['efter-od', 'mod-kunstige']], ['1. udspil mod farve', 14, 1, 367, ['udspil-farve', 'udspil-farve-makker']], ['1. udspil mod UT', 15, 1, 361, ['udspil-sans', 'udspil-sans-makker']],
   ['Senere udspil', 16, 1, 350, ['udspil-senere', 'udspil-senere-makker']], ['Kald', 17, 1, 320, ['sig-farve-1-makker', 'sig-sans-1-makker']], ['Markering', 18, 1, 338, ['sig-beskrivelse']],
-  ['1. afkast', 19, 1, 332, ['sig-farve-1-afkast', 'sig-sans-1-afkast']], ['Farveskift', 20, 1, 337, []]];
+  ['1. afkast', 19, 1, 332, ['sig-farve-1-afkast', 'sig-sans-1-afkast']], ['Farveskift', 20, 1, 337, ['farveskift']]];
 export const UDSPIL = [['E K', 'B 10 x', 'D x'], ['E K x', '10 9 x', '10 x'], ['K D B', 'K B 10', 'x x'], ['K D x', 'K 10 9', 'x x x'], ['D B 10', 'D x x', 'x x x x'], ['D B x', '10 x x', 'D x x x'], ['B 10 9', 'D B', 'D x x x x']];
 
 const boks = (x0, x1, række, antal) => ({ x: x0, y: Y[række], b: x1 - x0, h: Y[række + antal] - Y[række] });
@@ -32,11 +32,19 @@ export function felter() {
   }
   for (const [m, r, n, x, rubrikker] of NEDERST) celler.push({ navn: m, ...boks(x, DELER - 1, r, n), rubrikker });
   for (const [m, r, n, x, rubrikker] of HOEJRE) if (rubrikker.length) celler.push({ navn: m, ...boks(x, m === '1UT' ? 428 : H - 1, r, n), rubrikker });
+  celler.push({ navn: '4. hånd', ...boks(459, H - 1, 1, 1), rubrikker: ['indmelding-4haand'] });
   celler.push({ navn: 'Grundsystem', ...boks(161, DELER - 1, 1, 1), rubrikker: ['grundsystem'] });
   celler.push({ navn: 'a', ...boks(107, MIDT - 1, 0, 1), rubrikker: [], person: 'spiller1' });
   celler.push({ navn: 'b', ...boks(206, DELER - 1, 0, 1), rubrikker: [], person: 'spiller2' });
   for (const c of celler) Object.assign(c, { x: c.x + 0.2, y: c.y + 0.6, b: c.b - 0.4, h: c.h - 1.2 });
   return { celler, aabninger: AABNINGER, nederst: NEDERST, hoejre: HOEJRE, x: { V, MIDT, DELER, HV, H } };
+}
+
+/** Den linje på det lille kort, hvor en rubrik står, fx "1UT, konventionelle svar"; tom, når den ikke har en plads. */
+export function kortLinje(rubrik) {
+  const c = felter().celler.find((x) => x.rubrikker.includes(rubrik));
+  if (!c) return '';
+  return c.navn.replace(/ åbning$/, ', åbningsmeldinger').replace(/ svar$/, ', konventionelle svar').replace(/^svar$/, '1UT, svar');
 }
 
 /** Teksten i hver celle (gentagelser mellem rubrikkerne skrives én gang) og de udfyldte rubrikker uden plads på kortet. */

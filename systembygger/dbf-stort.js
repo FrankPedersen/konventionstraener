@@ -34,18 +34,18 @@ function side1() {
   s.bar(A, B, 40, 55, 'DEFENSIVE OG KONKURRERENDE MELDINGER', true);
   const venstre = [
     ['Indmeldinger (stil; svar; 1/2-trækket; genåbning)', 55, 74, 159, 'indmeldinger'],
-    ['Indmelding 1UT (2./4. hånd; svar; genåbning)', 159, 173, 244, 'indmelding-1nt'],
-    ['Springindmeldinger (stil; svar; usædvanlig sans)', 244, 258, 300, 'springindmeldinger'],
+    ['Indmelding 1UT (2./4. hånd; svar; genåbning)', 159, 173, 244, ['indmelding-1nt', 'indmelding-1nt-svar', 'indmelding-4haand']],
+    ['Springindmeldinger (stil; svar; usædvanlig sans)', 244, 258, 300, ['springindmeldinger', 'minorspring']],
     ['Cuebid med/uden spring (stil; svar; genåbning)', 315, 329, 386, 'cuebid'],
     ['Mod sans (stærk/svag; genåbning; passet hånd)', 386, 400, 457, 'mod-sans'],
-    ['Mod spærreåbning (dbl.; cuebids; spring; sans)', 457, 471, 542, 'mod-spaerreaabning'],
+    ['Mod spærreåbning (dbl.; cuebids; spring; sans)', 457, 471, 542, ['mod-spaerreaabning', 'mod-spaer-34', 'mod-multi']],
     ['Mod kunstige stærke åbninger (dvs. 1♣ og 2♣)', 542, 556, 613, 'mod-kunstige'],
     ['Efter modpartens oplysningsdobling', 613, 627, 684, 'efter-od']];
   for (const [titel, y0, y1, y2, r] of venstre) {
     s.bar(A, B, y0, y1, titel);
     for (let y = y1 + 14.2; y < y2 - 5; y += 14.2) s.h(A, B, y);
     s.h(A, B, y2);
-    s.celle(titel, A, B, y1, y2, [r]);
+    s.celle(titel, A, B, y1, y2, [r].flat());
   }
   s.t(32, 311, 'Genåbning:');
   s.h(A, B, 315);
@@ -61,7 +61,7 @@ function side1() {
     s.celle(`Åbningsudspil ${n}`, 456, 561, y, y + 14, [`udspil-${k}`]);
     s.celle(`Makkers farve ${n}`, 561, C, y, y + 14, [`udspil-${k}-makker`]);
   });
-  s.t(347, 156, 'Øvrigt:'); s.celle('Udspil øvrigt', 385, C, 145, 159, ['udspil-oevrigt']);
+  s.t(347, 156, 'Øvrigt:'); s.celle('Udspil øvrigt', 385, C, 145, 159, ['udspil-oevrigt', 'farveskift']);
   s.bar(B, C, 159, 173, 'Udspil (hvad det udspillede kort typisk er fra)');
   s.t(355, 184, 'Udspil'); s.t(438, 184, 'Mod farve'); s.t(580, 184, 'Mod sans');
   s.v(400, 173, 300); s.v(530, 173, 300);

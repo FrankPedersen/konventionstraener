@@ -110,11 +110,11 @@ test('Bilag A samles af de valgte modulers kort', () => {
 import { valgLinjer, effektiveSvar, valgStatus, oversigt, tommeRubrikker, bluffTekst } from '../systembygger/logik.js';
 const valgData = laes('data/valg.json');
 
-test('der er 56 felter med unikke id, nummer 1–56 og et mål, der findes', () => {
+test('der er 66 felter med unikke id, nummer 1–66 og et mål, der findes', () => {
   const ids = new Set(rubrikker.map((r) => r.id));
-  assert.equal(valgData.felter.length, 56);
-  assert.deepEqual(valgData.felter.map((f) => f.nr), Array.from({ length: 56 }, (_, i) => i + 1));
-  assert.equal(new Set(valgData.felter.map((f) => f.id)).size, 56);
+  assert.equal(valgData.felter.length, 66);
+  assert.deepEqual(valgData.felter.map((f) => f.nr).sort((a, b) => a - b), Array.from({ length: 66 }, (_, i) => i + 1));
+  assert.equal(new Set(valgData.felter.map((f) => f.id)).size, 66);
   for (const f of valgData.felter) {
     assert.ok(ids.has(f.maal), `${f.id}: mål ${f.maal}`);
     assert.ok(f.valg.length >= 2, f.id);
@@ -156,13 +156,13 @@ test('valget overføres til kortets rubrik og til dokumentet; Eget valg bruges b
 
 test('eget svar i guiden bevares sammen med valgenes tekst, og status tæller begge', () => {
   const s = tomtSystem();
-  const f = valgData.felter[2];
+  const f = valgData.felter.find((x) => x.nr === 3);
   s.valg = { [f.id]: { v: ['a'], eget: '' } };
   s.svar[f.maal] = 'Noter';
   const e = effektiveSvar(s, valgData, rubrikker);
   assert.ok(e[f.maal].includes(f.valg[0].kort) && e[f.maal].includes('Noter'));
   assert.equal(status({ svar: e }, rubrikker).udfyldt, 1);
-  assert.deepEqual(valgStatus(s, valgData), { besvaret: 1, i_alt: 56 });
+  assert.deepEqual(valgStatus(s, valgData), { besvaret: 1, i_alt: 66 });
 });
 
 test('import afviser ukendte felter og valg, flere valg i et enkeltvalg og udelukkede valg', () => {
@@ -186,7 +186,7 @@ test('Markdown og oversigt indeholder valgene; typen giver farven; rå HTML undg
   assert.match(md, /Namyats/);
   assert.doesNotMatch(md, /<b>/);
   const o = oversigt(s, valgData);
-  assert.equal(o.reduce((n, g) => n + g.rader.length, 0), 56);
+  assert.equal(o.reduce((n, g) => n + g.rader.length, 0), 66);
   const r = o.flatMap((g) => g.rader).find((x) => x.nr === 12);
   assert.equal(r.type, 's');
   assert.equal(o.flatMap((g) => g.rader).find((x) => x.nr === 1).tekst, '');

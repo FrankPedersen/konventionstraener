@@ -42,3 +42,12 @@ Listen kom fra en anden AI og er kontrolleret mod konventionskortene i `data/kor
 
 Under Start krydses aldrig, sjældent eller ofte af for spiller a og b. Krydserne står i boksene på det lille kort, og
 teksten ("a sjældent, b aldrig") går i rubrikken "Bluff: hyppighed" på det store kort og i dokumentet.
+
+## Flere felter og mærker (Franks "byg" 23. december 2026)
+
+- Felt 57–66: åbning og svar på 1♣ og 1♦, og de linjer på det lille kort, der ikke kunne udfyldes (svar på 1NT-indmelding,
+  1NT i 4. hånd, minorspring, Multi, svag 3- og 4-åbning, farveskift). Numrene fortsætter fra 57, så gemte systemer passer.
+- Felt 22 har "Amerikansk Stayman (3♣)" (kilde: viden/2-over-1-makker2.html, ét trin højere end over 1NT).
+- Hvert felt viser "Obligatorisk" eller "Kan springes over" og linjen på det lille kort. Obligatorisk er åbningerne på 1- og
+  2-trinnet (DBf's vejledning, sidst ændret 2003; Klubhåndbogen er ikke læst).
+- Niveauet vælges under Start; Guiden viser det på en kort linje.

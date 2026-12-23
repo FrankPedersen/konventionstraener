@@ -46,6 +46,11 @@ const def = [
   ['specielle-doblinger', 'Doblinger: specielle, kunstige og konkurrerende D/RD', 3, 'Støttedoblinger, negative doblinger og andre doblinger, hvis betydning ikke er "straf".']];
 def.forEach(([id, t, n, h]) => r(id, 'Defensive meldinger', t, n, h, { vigtig: n === 1 ? 8 : 9, kort: 'begge' }));
 
+// Linjerne på det lille systemkort, som de store rubrikker ikke har en plads til.
+[['indmelding-1nt-svar', 'Indmelding 1UT: svar'], ['indmelding-4haand', '1UT i 4. hånd (genåbning)'], ['minorspring', 'Minorspring'],
+  ['mod-multi', 'Mod Multi 2♦'], ['mod-spaer-34', 'Mod svag 3- og 4-åbning']].forEach(([id, t]) => r(id, 'Defensive meldinger', t, 2, 'Aftalen i få ord; den står på det lille systemkorts egen linje.', { kort: 'begge', max: 200 }));
+r('farveskift', 'Signaler', 'Farveskift', 2, 'Hvad et farveskift eller kortet ved farveskift viser.', { kort: 'begge', max: 200 });
+
 // Åbningsudspil
 ['farve', 'sans', 'senere', 'spilfoerer'].forEach((k, i) => {
   const n = ['Farve', 'Sans', 'Senere i spillet', 'Gennem spilfører'][i];
