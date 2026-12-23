@@ -44,6 +44,7 @@ UNDTAGELSER = [
     'Træn Jacoby 2NT →', 'Vælg system', 'Vælg grundsystem', 'Byg aftale med systemet',
     'Spec. dobl.',
     'Vis alle trænere',
+    'Træn dine fejl →', 'Glem mine fejl', 'Tryk igen for at slette listen', 'Prøv den igen nu', 'Prøv de   igen nu',
     'Øv konventioner og meldesekvenser',
     'Slå en konvention op',
     'Åbn menuen',

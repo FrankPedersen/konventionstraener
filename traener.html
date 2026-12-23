@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OBL8K+1GZuVl5MT1DefvVzPoftVF7tappBAc744rXrM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TUWGxB4sO7JhDJbL2wWwzg+PLhsmf2p/uyfZspHf838='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Træning — Konventionstræner</title>
@@ -24,6 +24,7 @@
 <script src="assets/lang.js"></script>
 <script src="assets/konventionskort-hint.js"></script>
 <script src="assets/markering-bord.js"></script>
+<script src="assets/fejl.js"></script>
 <style>
   .trainer{ max-width:64rem; padding-bottom:var(--sg-space-3xl); }
   .hero{ padding:var(--sg-space-2xl) 0 var(--sg-space-lg); margin-bottom:0; }
@@ -47,6 +48,11 @@
   }
   .rolechip{ display:inline-block; font-size:.875rem; line-height:1.25rem; font-weight:600; color:var(--sg-ink); background:var(--sg-canvas-soft);
              padding:var(--sg-space-xs) var(--sg-space-md); border-radius:var(--sg-radius-pill); margin-bottom:var(--sg-space-lg); }
+
+  /* Gentag dine fejl (SPEC-gentag-fejl.md) */
+  .rolechip.gentag{ background:var(--sg-primary-pale); margin-left:var(--sg-space-xs); }
+  .rolechip[hidden]{ display:none; }
+  .gentaglinje{ margin:var(--sg-space-sm) 0 0; font-weight:600; }
 
   .auction{ display:grid; grid-template-columns:repeat(4,max-content); gap:var(--sg-space-sm) clamp(var(--sg-space-xs), 2vw, var(--sg-space-md)); align-items:end; margin-bottom:var(--sg-space-lg); }
   .auction .slot{ display:flex; flex-direction:column; align-items:center; gap:var(--sg-space-xs); }
@@ -214,7 +220,7 @@
 
   <div class="board" id="board">
     <div class="play" id="meldPlay">
-      <span class="rolechip" id="role"></span>
+      <span class="rolechip" id="role"></span><span class="rolechip gentag" id="gentag" hidden></span>
       <div class="auction" id="auction"></div>
       <div class="table-view" id="tableView" style="display:none"></div>
       <p class="sitnote" id="sitnote"></p>
@@ -238,7 +244,7 @@
       <div class="bfeedback" id="bonusFeedback"></div>
     </div>
     <div class="play mark" id="mkPlay" hidden>
-      <div class="chips"><span class="chip" id="mkRole"></span><span class="chip mode" id="mkMode"></span><span class="chip" id="mkName"></span></div>
+      <div class="chips"><span class="chip" id="mkRole"></span><span class="chip mode" id="mkMode"></span><span class="chip" id="mkName"></span><span class="chip mode" id="mkGentag" hidden></span></div>
       <p class="ctx" id="mkCtx"></p>
       <div id="mkHist" class="bordhist"></div>
       <figure class="bt" id="mkTable"></figure>
@@ -386,10 +392,85 @@ function renderTable(q){
 // Aftalerne bag en træner: vises over hver opgave i en blandet runde og på Træns valg
 const AFTALER = T({ kamp:'Kampen om kontrakten', ff:'2 over 1', generel:'Alle systemer' },
                   { kamp:'The battle for the contract', ff:'2 over 1', generel:'All systems' });
-let MIX = null;   // trænerne i en blandet runde
+let MIX = null;   // trænerne i en blandet runde eller i runden med fejl
+
+// Gentag dine fejl: kun opgaver med en type (byg) huskes, og kun når browseren kan gemme
+const REPEAT_MAX = 4;   // højst så mange gentagelser i en almindelig runde
+let RETRY = false, hintBrugt = false;
+function lager(){ try { return window.localStorage; } catch (e) { return null; } }
+function typeAf(src, h){
+  return { k: src.k.id, s: h.situation, c: src.k.side === 'markering.html' ? h.mode : knap(h.correct) };
+}
+const passer = (src, h, type) => { const t = typeAf(src, h); return t.s === type.s && t.c === type.c; };
+// Alle udgaver af en hånd, én pr. profil, når træneren har profiler
+function udgaver(src, h){ return src.k.profiler ? PROFILES.map(p => resolveForProfile(h, p)).filter(Boolean) : [h]; }
+function byg(src, h){
+  const sit = src.pool.situations[h.situation];
+  const q = src.k.side === 'markering.html' ? { type: 'mark', sit, h } : buildQuestion(h, sit);
+  return { ...q, k: src.k, src, hand_: h, type_: typeAf(src, h) };
+}
+// En ny hånd af samme type; har typen kun brugte hænder, vises en af dem igen
+function nyHaand(src, type, brugt){
+  const alle = src.hands.filter(h => passer(src, h, type));
+  const nye = alle.filter(h => !brugt.has(h));
+  return shuffle(nye.length ? nye : alle)[0];
+}
+// Typer, der ikke findes i puljen mere (reglen er ændret), slettes
+function ryd(sources){
+  const items = Fejl.laes(lager());
+  let aendret = false;
+  Object.keys(items).forEach(n => {
+    const p = items[n], src = sources.find(x => x.k.id === p.k);
+    if (src && !src.alle.some(h => udgaver(src, h).some(u => passer(src, u, p)))){ delete items[n]; aendret = true; }
+  });
+  if (aendret) Fejl.gem(lager(), items);
+}
+// Forfaldne gentagelser fra trænerne i sources, ældste først
+function gentagelser(sources, max, brugt){
+  ryd(sources);
+  const ud = [];
+  for (const p of Fejl.forfaldne(Fejl.laes(lager()), Date.now(), PROFILE)){
+    if (ud.length >= max) break;
+    const src = sources.find(x => x.k.id === p.k);
+    const h = src && nyHaand(src, p, brugt);
+    if (!h) continue;
+    brugt.add(h);
+    ud.push({ ...byg(src, h), gentag: p });
+  }
+  return ud;
+}
+function hvornaar(t){
+  const dage = Math.round((new Date(Fejl.dag(Date.now())) - new Date(Fejl.dag(t))) / 86400000);
+  const uge = T(['søndags','mandags','tirsdags','onsdags','torsdags','fredags','lørdags'],
+                ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']);
+  const d = new Date(t - 4 * 3600000);
+  if (dage <= 0) return T('i dag', 'today');
+  if (dage === 1) return T('i går', 'yesterday');
+  if (dage < 7) return T('i ', 'on ') + uge[d.getDay()];
+  return T(`den ${d.getDate()}/${d.getMonth() + 1}`, `on ${d.getDate()}/${d.getMonth() + 1}`);
+}
+function visGentag(el, q){
+  el.hidden = !q.gentag;
+  el.textContent = q.gentag ? T(`Gentagelse · fejl ${hvornaar(q.gentag.t)}`, `Review · missed ${hvornaar(q.gentag.t)}`) : '';
+}
+// Efter svaret: fejllisten opdateres, og linjen under forklaringen siger, hvad der sker med typen
+function noter(q, ok, box){
+  if (!q.type_) return;
+  const items = Fejl.laes(lager());
+  const profiler = q.src.k.profiler ? PROFILES.filter(p => q.src.alle.some(h => { const u = resolveForProfile(h, p); return u && passer(q.src, u, q.type_); })) : null;
+  const r = Fejl.svar(items, q.type_, ok, hintBrugt, Date.now(), profiler);
+  if (!r || !Fejl.gem(lager(), items)) return;
+  const linje = document.createElement('p');
+  linje.className = 'gentaglinje';
+  linje.textContent = r.status === 'ude' ? T('Den er nu ude af listen over fejl.', 'It is now off the list of mistakes.')
+    : r.status === 'hint' ? T('Den bliver på listen, fordi 💡 blev brugt.', 'It stays on the list because 💡 was used.')
+    : r.dage === 1 ? T('Den kommer igen i morgen.', 'It comes back tomorrow.')
+    : T(`Den kommer igen om ${r.dage} dage.`, `It comes back in ${r.dage} days.`);
+  box.appendChild(linje);
+}
 
 function render(){
-  answered = false; hintOn = false;
+  answered = false; hintOn = false; hintBrugt = false;
   hintBtn.setAttribute('aria-pressed','false');
   const q = Q[idx];
   renderProgress();
@@ -410,6 +491,7 @@ function render(){
   auctionEl.style.display = ''; $('tableView').style.display = 'none';
   $('role').textContent = q.role ? youAre(q.role) : '';
   $('role').style.display = q.role ? '' : 'none';
+  visGentag($('gentag'), q);
   if (LAYOUT === 'bord'){ auctionEl.style.display = 'none'; $('tableView').style.display = ''; renderTable(q); }
   else renderAuction(q);
   $('sitnote').textContent = q.note;
@@ -480,6 +562,7 @@ function renderMark(q){
   $('mkMode').textContent = sit[h.mode] || (h.mode === 'giv' ? T('Giv markering', 'Give the signal') : T('Læs markering', 'Read the signal'));
   $('mkName').textContent = sit.titel || '';
   $('mkName').hidden = true;
+  visGentag($('mkGentag'), q);
   $('mkCtx').innerHTML = MarkBord.suits(h.tekst);
   $('mkHist').innerHTML = MarkBord.historyHtml(h);
   $('mkTable').innerHTML = MarkBord.tableHtml(h);
@@ -517,6 +600,7 @@ function chooseMark(q, btn){
   $('mkFeedback').className = 'feedback show ' + (ok ? 'ok' : 'no');
   $('mkFeedback').innerHTML = `<b>${ok ? T('Rigtigt — ', 'Correct — ') : T('Facit: ', 'Answer: ')}${facit}</b>${MarkBord.suits(h.hvorfor)}`;
   $('mkName').hidden = !$('mkName').textContent;
+  noter(q, ok, $('mkFeedback'));
   reveal(q, $('mkFeedback'));
   nextBtn.className = 'next show';
   nextBtn.textContent = idx === Q.length - 1 ? T('Se resultat →', 'See the result →') : T('Næste hånd →', 'Next hand →');
@@ -527,6 +611,7 @@ $('mkHintBtn').addEventListener('click', () => {
   const on = $('mkHintBtn').getAttribute('aria-pressed') !== 'true';
   $('mkHintBtn').setAttribute('aria-pressed', on ? 'true' : 'false');
   $('mkHint').className = on ? 'hintinfo show' : 'hintinfo';
+  if (on && !answered) hintBrugt = true;
 });
 
 function allCells(){ return [...boxEl.children, ...specialEl.children]; }
@@ -534,6 +619,7 @@ function allCells(){ return [...boxEl.children, ...specialEl.children]; }
 hintBtn.addEventListener('click', () => {
   if (answered) return;
   hintOn = !hintOn;
+  if (hintOn) hintBrugt = true;
   hintBtn.setAttribute('aria-pressed', hintOn ? 'true' : 'false');
   const q = Q[idx];
   allCells().forEach(b => b.classList.toggle('hinted', hintOn && q.hints.includes(b.dataset.call)));
@@ -556,6 +642,7 @@ function choose(call, btn){
   feedbackEl.className = 'feedback show ' + (isCorrect ? 'ok' : 'no');
   feedbackEl.innerHTML = `<b>${isCorrect ? T('Rigtigt — ', 'Correct — ') + fmtCall(q.correct) : T('Facit: ', 'Answer: ') + fmtCall(q.correct)}${q.aftale
     ? `<span class="aftale" title="${T('Facit hviler på jeres aftale, ikke bogens regel', 'The answer rests on your agreement, not on the book rule')}">${T('Aftale', 'Agreement')}</span>` : ''}</b>${suits(q.why)}`;
+  noter(q, isCorrect, feedbackEl);
   reveal(q, feedbackEl);
   if (MIX) $('meldBonus').hidden = false;
   nextBtn.className = 'next show';
@@ -583,18 +670,40 @@ nextBtn.addEventListener('click', () => {
 });
 
 function renderDone(){
+  const forkerte = [], set = new Set();
+  Q.forEach((q, i) => {
+    if (!q.type_ || results[i]) return;
+    const n = Fejl.noegle(q.type_);
+    if (!set.has(n)){ set.add(n); forkerte.push(q); }
+  });
+  const husket = Object.keys(Fejl.laes(lager()));
+  const gemt = forkerte.filter(q => husket.includes(Fejl.noegle(q.type_))).length;
+  const n = forkerte.length;
+  [...boardEl.children].forEach(el => { el.hidden = true; });
   boardEl.style.display = 'block';
-  boardEl.innerHTML = `
-    <div class="done">
+  const slut = document.createElement('div');
+  slut.className = 'done';
+  slut.innerHTML = `
       <p class="qtext">${T('Du klarede', 'You got')}</p>
       <div class="score">${score} / ${Q.length}</div>
-      <p>${score === Q.length ? MIX ? T('Doblingerne sidder.', 'The doubles have stuck.') : T('Hele svarstrukturen sidder.', 'The whole structure has stuck.') : T('Du kan gennemgå forklaringerne igen og prøve en gang til.', 'You can go through the explanations again and have another go.')}</p>
+      ${gemt ? `<p>${gemt === 1 ? T('1 forkert kommer igen i morgen.', '1 mistake comes back tomorrow.') : T(`${gemt} forkerte kommer igen i morgen.`, `${gemt} mistakes come back tomorrow.`)}</p>` : ''}
+      <p>${score === Q.length ? RETRY ? T('Alle er rigtige denne gang.', 'All are right this time.') : id === 'fejl' ? T('Alle gentagelser er rigtige.', 'All reviews are right.') : MIX ? T('Doblingerne sidder.', 'The doubles have stuck.') : T('Hele svarstrukturen sidder.', 'The whole structure has stuck.') : T('Du kan gennemgå forklaringerne igen og prøve en gang til.', 'You can go through the explanations again and have another go.')}</p>
       <div class="actions">
-        <button class="btn primary" id="restartBtn">${T('Ny omgang', 'New round')}</button>
+        ${n ? `<button class="btn primary" id="retryBtn">${n === 1 ? T('Prøv den igen nu', 'Try it again now') : T(`Prøv de ${n} igen nu`, `Try the ${n} again now`)}</button>` : ''}
+        <button class="btn${n ? '' : ' primary'}" id="restartBtn">${T('Ny omgang', 'New round')}</button>
         <a class="btn" href="${backLink}">${T('Vælg konvention', 'Choose a convention')}</a>
-      </div>
-    </div>`;
+      </div>`;
+  boardEl.appendChild(slut);
   $('restartBtn').addEventListener('click', () => location.reload());
+  if (n) $('retryBtn').addEventListener('click', () => {
+    const brugt = new Set(Q.map(q => q.hand_));
+    const tasks = forkerte.map(q => ({ ...byg(q.src, nyHaand(q.src, q.type_, brugt)), gentag: Fejl.laes(lager())[Fejl.noegle(q.type_)] }));
+    slut.remove();
+    boardEl.style.display = '';
+    [...boardEl.children].forEach(el => { el.hidden = false; });
+    Q = shuffle(tasks); idx = 0; score = 0; results = []; RETRY = true;
+    render();
+  });
 }
 
 function fail(msg){
@@ -623,15 +732,49 @@ function startMix(list, ids){
         const pool = L(pools[i]);
         let hands = pool.hands;
         if (k.profiler) hands = hands.map(h => resolveForProfile(h, PROFILE)).filter(Boolean);
-        return { k, pool, hands: shuffle(hands) };
+        return { k, pool, alle: pool.hands, hands, stak: shuffle(hands) };
       }));
-      const tasks = [];
-      for (let i = 0; tasks.length < ROUND_SIZE && stakke.some(s => s.hands.length); i++){
-        const s = stakke[i % stakke.length], h = s.hands.pop();
-        if (!h) continue;
-        const sit = s.pool.situations[h.situation];
-        tasks.push(s.k.side === 'markering.html' ? { type: 'mark', k: s.k, sit, h } : { ...buildQuestion(h, sit), k: s.k });
+      const brugt = new Set();
+      const tasks = gentagelser(stakke, REPEAT_MAX, brugt);
+      for (let i = 0; tasks.length < ROUND_SIZE && stakke.some(s => s.stak.length); i++){
+        const s = stakke[i % stakke.length], h = s.stak.pop();
+        if (h && !brugt.has(h)) tasks.push(byg(s, h));
       }
+      Q = shuffle(tasks);
+      render();
+    });
+}
+
+// "Dine fejl" (?k=fejl): de forfaldne typer på tværs af trænere, ældste først
+function startFejl(list){
+  const titel = T('Dine fejl', 'Your mistakes');
+  document.title = `${titel} — Konventionstræner`;
+  $('group').textContent = T('Gentagelse', 'Review');
+  $('title').textContent = titel;
+  $('desc').textContent = T('Nye hænder af de typer, der tidligere gik galt.', 'New hands of the kinds that went wrong before.');
+  const profil = getProfile();
+  const trainers = [...new Set(Fejl.forfaldne(Fejl.laes(lager()), Date.now()).map(p => p.k))]
+    .map(i => list.find(x => x.id === i && x.status === 'klar' && (!x.side || x.side === 'markering.html'))).filter(Boolean);
+  if (trainers.some(k => k.profiler)){ PROFILE = profil; setupProfiles(); }
+  return Promise.all(trainers.map(k => fetch(`pools/${k.id}.json`).then(r => r.ok ? r.json() : null)))
+    .then(pools => {
+      const sources = [];
+      trainers.forEach((k, i) => {
+        if (!pools[i]) return;
+        const pool = L(pools[i]);
+        let hands = pool.hands;
+        if (k.profiler) hands = hands.map(h => resolveForProfile(h, PROFILE)).filter(Boolean);
+        sources.push({ k, pool, alle: pool.hands, hands });
+      });
+      const tasks = gentagelser(sources, ROUND_SIZE, new Set());
+      if (!tasks.length){
+        $('progress').style.display = 'none';
+        fail(T('Ingen fejl er klar til gentagelse.', 'No mistakes are due for review.'));
+        return;
+      }
+      MIX = trainers;
+      $('omfang').textContent = tasks.length === 1 ? T('1 gentagelse i denne runde', '1 review in this round')
+        : T(`${tasks.length} gentagelser i denne runde`, `${tasks.length} reviews in this round`);
       Q = shuffle(tasks);
       render();
     });
@@ -639,7 +782,7 @@ function startMix(list, ids){
 
 const id = new URLSearchParams(location.search).get('k') || 'multiforsvar';
 let backLink = './#traen';
-let LAYOUT = 'liste', PROFILE = null, POOL = null;
+let LAYOUT = 'liste', PROFILE = null, POOL = null, POOL_ID = id;
 function getProfile(){ try { const p = localStorage.getItem('profil'); if (PROFILES.includes(p)) return p; } catch (e) {} return 'klub'; }
 function setupProfiles(){
   const el = $('profiles');
@@ -677,7 +820,7 @@ function setupChooser(k, list, systems){
     $('source').innerHTML = T(`Beskrivelsen står i <a href="${ref}">${ref.startsWith('viden/kampen') ? 'referencelaget Kampen om kontrakten' : 'konventionskortet for ' + v.navn}</a>.`,
                               `The description is in <a href="${ref}">${ref.startsWith('viden/kampen') ? 'the reference layer The battle for the contract' : 'the convention card for ' + v.navn}</a> (in Danish).`);
     fetch(`pools/${v.id}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(pool => { POOL = L(pool); startRound(); })
+      .then(pool => { POOL = L(pool); POOL_ID = v.id; startRound(); })
       .catch(() => fail(T('Kunne ikke hente hånd-puljen.', 'Could not load the hand pool.')));
   }));
 }
@@ -696,12 +839,17 @@ function startRound(){
   const antal = hands.length;
   $('omfang').textContent = antal === 1 ? T('1 opgave i denne træner', '1 task in this trainer')
     : T(`${antal} opgaver i denne træner`, `${antal} tasks in this trainer`);
-  Q = shuffle(hands).slice(0, ROUND_SIZE).map(h => buildQuestion(h, POOL.situations[h.situation]));
+  const src = { k: { id: POOL_ID, profiler: !!PROFILE }, pool: POOL, alle: POOL.hands, hands };
+  const brugt = new Set();
+  const gamle = gentagelser([src], REPEAT_MAX, brugt);
+  const nye = shuffle(hands.filter(h => !brugt.has(h))).slice(0, ROUND_SIZE - gamle.length).map(h => byg(src, h));
+  Q = shuffle(gamle.concat(nye));
   render();
 }
 Promise.all(['data/konventioner.json', 'data/systemer.json'].map(u => fetch(u).then(r => r.json())))
   .then(([list, systems]) => {
     list = L(list); systems = L(systems);
+    if (id === 'fejl') return startFejl(list);
     if (id.includes(',')) return startMix(list, [...new Set(id.split(','))]);
     const k = list.find(x => x.id === id);
     if (!k || k.status !== 'klar') throw new Error('ukendt');

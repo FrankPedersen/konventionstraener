@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yyfjSTvZLvYz9TOt+6WuuNX2Jr556xW7Tl5RkHYEOOs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ewe636avydxjUaIcC/eBMtJW8l8ZJ+oGYVabP5xqdqk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Konventionstræner</title>
@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="assets/fonts/symboler.css">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/lang.js"></script>
+<script src="assets/fejl.js"></script>
 <style>
   /* Kortet til Konventionsbygger (SPEC-mine-konventioner.md, Franks valg 12) */
   .egne{ display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"maerke pil" "titel pil" "linje pil"; gap:var(--sg-space-xs) var(--sg-space-lg);
@@ -34,6 +35,15 @@
   .egne-linje{ grid-area:linje; font-size:.875rem; line-height:1.25rem; color:var(--sg-body); }
   .egne-pil{ grid-area:pil; font-size:1.25rem; line-height:1; }
   @media (max-width:600px){ .egne{ padding:var(--sg-space-lg); } }
+  /* Dine fejl (SPEC-gentag-fejl.md) */
+  .fejl{ background:var(--sg-canvas); border-radius:var(--sg-radius-xl); padding:var(--sg-space-lg) var(--sg-space-xl); margin:0 0 var(--sg-space-lg); }
+  .fejl h2{ margin:0 0 var(--sg-space-xs); font-size:1.125rem; }
+  .fejl p{ margin:0 0 var(--sg-space-md); }
+  .fejl .handlinger{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--sg-space-sm) var(--sg-space-lg); }
+  .fejl a.start{ display:inline-flex; align-items:center; min-height:44px; background:var(--sg-primary); color:var(--sg-on-primary); text-decoration:none;
+                 border-radius:var(--sg-radius-xl); padding:var(--sg-space-sm) var(--sg-space-xl); font:600 1rem/1.4 var(--sg-sans); }
+  .fejl a.start:hover{ background:var(--sg-primary-active); }
+  .fejl button{ min-height:44px; background:none; border:0; padding:0; font:400 .875rem/1.4 var(--sg-sans); color:var(--sg-ink); text-decoration:underline; cursor:pointer; }
   /* Bland doblinger (SPEC-vaelg-flere.md) */
   .bland{ background:var(--sg-canvas); border-radius:var(--sg-radius-xl); padding:var(--sg-space-lg) var(--sg-space-xl); margin:0 0 var(--sg-space-lg); }
   .bland h4{ margin:0 0 var(--sg-space-xs); font-size:1.125rem; }
@@ -68,6 +78,15 @@
     <div class="find-sog">
       <label for="sog" data-en="Search">Søg</label>
       <input id="sog" type="search" placeholder="Stayman, Bergen, 2♣ …" autocomplete="off" spellcheck="false">
+    </div>
+  </section>
+
+  <section class="fejl" id="fejl" aria-labelledby="fejl-titel" hidden>
+    <h2 id="fejl-titel" data-en="Your mistakes">Dine fejl</h2>
+    <p id="fejlTekst"></p>
+    <div class="handlinger">
+      <a class="start" href="traener.html?k=fejl" data-en="Practise your mistakes →">Træn dine fejl →</a>
+      <button type="button" id="glem" data-en="Forget my mistakes">Glem mine fejl</button>
     </div>
   </section>
 
@@ -193,6 +212,38 @@ function renderRecent(){
   $('senestListe').innerHTML = ks.map(k => `<a class="pill" href="${esc(href(k))}"><span>${suits(k.titel)}</span></a>`).join('');
 }
 
+// Dine fejl: vises kun, når noget er forfaldent. Profilen er trænerens (Grund, Klub, Turnering).
+let ALLE = [];
+function lager(){ try { return window.localStorage; } catch (e) { return null; } }
+function renderFejl(){
+  let profil = 'klub';
+  try { profil = localStorage.getItem('profil') || profil; } catch (e) {}
+  const due = Fejl.forfaldne(Fejl.laes(lager()), Date.now(), profil)
+    .map(p => ALLE.find(k => k.id === p.k && k.status === 'klar' && (!k.side || k.side === 'markering.html'))).filter(Boolean);
+  $('fejl').hidden = !due.length;
+  if (!due.length) return;
+  const navne = [...new Set(due.map(k => k.titel))];
+  const liste = navne.slice(0, 3).join(', ') + (navne.length > 3 ? T(' m.fl.', ' and others') : '');
+  $('fejlTekst').innerHTML = suits((due.length === 1 ? T('1 opgave er klar til gentagelse', '1 task is due for review')
+    : T(`${due.length} opgaver er klar til gentagelse`, `${due.length} tasks are due for review`)) + T(', fra ', ', from ') + liste + '.');
+}
+function glemKnap(){
+  const b = $('glem');
+  let klar = 0;
+  b.addEventListener('click', () => {
+    // To tryk, så listen ikke slettes ved et uheld
+    if (!klar){
+      b.textContent = T('Tryk igen for at slette listen', 'Press again to delete the list');
+      klar = setTimeout(() => { klar = 0; b.textContent = T('Glem mine fejl', 'Forget my mistakes'); }, 5000);
+      return;
+    }
+    clearTimeout(klar); klar = 0;
+    Fejl.glem(lager());
+    b.textContent = T('Glem mine fejl', 'Forget my mistakes');
+    renderFejl();
+  });
+}
+
 function renderTrainers(){
   const q = query();
   const parts = PARTS.map(p => ({ ...p, emner: p.emner.map(e => ({ ...e, items: SHOWN.filter(k => e.match(k) && matches(k, q)) })).filter(e => e.items.length) }))
@@ -235,8 +286,12 @@ Promise.all(['data/konventioner.json', 'data/emner.json'].map(u => fetch(u).then
     $('nulstil').addEventListener('click', () => { $('sog').value = ''; renderTrainers(); $('sog').focus(); });
     renderTrainers();
     renderRecent();
+    // Variant-trænere (fx forsvar mod 1NT) står ikke på Træn, men kan have fejl
+    ALLE = L(conventions);
+    glemKnap();
+    renderFejl();
     // Tilbage fra en træner kan browseren vise siden fra sin hukommelse; listen læses derfor igen.
-    window.addEventListener('pageshow', renderRecent);
+    window.addEventListener('pageshow', () => { renderRecent(); renderFejl(); });
   })
   .catch(() => {
     $('dele').innerHTML = `<p class="small">${T('Kunne ikke hente listen over konventioner. Siden skal åbnes via GitHub Pages eller en lokal webserver.',
