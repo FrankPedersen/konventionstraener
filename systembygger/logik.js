@@ -6,8 +6,11 @@ export const MAX_SVAR = 2000;
 const NAVNEFELTER = ['spiller1', 'spiller2', 'turnering', 'division', 'holdnr'];
 
 export function tomtSystem() {
-  return { format: FORMAT, navne: { spiller1: 'Spiller 1', spiller2: 'Spiller 2' }, svar: {}, moduler: [] };
+  return { format: FORMAT, navne: { spiller1: '', spiller2: '' }, svar: {}, moduler: [] };
 }
+
+/** DBf-nummeret for spiller1/spiller2. Ældre filer har pladsholderne "Spiller 1" og "Spiller 2", som ikke er numre. */
+export const dbfNummer = (system, k) => { const v = String((system.navne || {})[k] || '').trim(); return /^(Spiller [12]|Makker [12]|Mig)$/.test(v) ? '' : v; };
 
 const udfyldt = (v) => typeof v === 'string' && v.trim() !== '';
 
@@ -145,8 +148,8 @@ const md = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace
 
 /** Systemet som Markdown; al tekst gøres sikker, så der aldrig står rå HTML. */
 export function tilMarkdown(system, rubrikker, valgData) {
-  const n = system.navne || {};
-  const ud = [`# Systemaftale: ${md(n.spiller1 || 'Spiller 1')} og ${md(n.spiller2 || 'Spiller 2')}`, ''];
+  const numre = ['spiller1', 'spiller2'].map((k) => dbfNummer(system, k)).filter(Boolean);
+  const ud = [`# Systemaftale${numre.length ? `: DBf-nr. ${md(numre.join(' og '))}` : ''}`, ''];
   if (valgData) {
     let del = '';
     for (const l of valgLinjer(system, valgData)) {

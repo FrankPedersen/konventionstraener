@@ -1,8 +1,9 @@
 // Systembygger: siden (SPEC-systembygger.md). Al tekst sættes med textContent, aldrig som HTML.
-import { status, niveau, konflikter, validerSystem, tilMarkdown, tomtSystem, alerteringer, valgLinjer, effektiveSvar, valgStatus, oversigt } from './logik.js';
+import { dbfNummer, status, niveau, konflikter, validerSystem, tilMarkdown, tomtSystem, alerteringer, valgLinjer, effektiveSvar, valgStatus, oversigt } from './logik.js';
 import { ARK, KORT_AFSTAND, Y, UDSPIL, felter, kortTekster } from './dbf.js';
 
 const NOEGLE = 'systembygger:v1';
+const dbfNr = (k) => dbfNummer(sys, k);
 const NIVEAUNAVN = { 1: 'Basis', 2: 'Let videregående', 3: 'Videregående', 4: 'Avanceret', 5: 'Ekspert' };
 // Skabelonerne på Start: fil i data/skabeloner/ og knappens navn.
 const SKABELONER = [['2-over-1', '2 over 1'], ['center-system', 'Center-system'], ['dansk-bridge-standard', 'Dansk Bridge Standard'], ['nordisk-standard', 'Nordisk Standard'], ['praecisionskloer', 'Præcisionsklør'], ['polsk-klor', 'Polsk klør'], ['makker2', 'Eksempel med mange konventioner'], ['tomt', 'Tomt system']];
@@ -59,7 +60,7 @@ function saetModul(id, til) {
 function laesSkabelon(navn) {
   const navne = sys.navne;
   sys = JSON.parse(JSON.stringify(skabeloner[navn]));
-  if (navn !== 'tomt' && navn !== 'makker2' && navne) sys.navne = navne;
+  if (navn !== 'tomt' && navne) sys.navne = navne;
   for (const id of sys.moduler) for (const [rid, t] of Object.entries(moduler.find((x) => x.id === id).tekst || {})) {
     const nu = (sys.svar[rid] || '').split('\n').filter(Boolean);
     if (!nu.includes(t)) sys.svar[rid] = [...nu, t].join('\n');
@@ -98,12 +99,12 @@ function visFilter() {
 }
 
 function start() {
-  const navnefelt = (k, t) => el('label', {}, t, el('input', { type: 'text', maxlength: 100, value: (sys.navne || {})[k] || '', oninput: (e) => { (sys.navne ||= {})[k] = e.target.value; gem(); } }));
+  const navnefelt = (k, t) => el('label', {}, t, el('input', { type: 'text', inputmode: 'numeric', maxlength: 12, value: dbfNr(k), oninput: (e) => { (sys.navne ||= {})[k] = e.target.value; gem(); } }));
   return el('section', {},
     el('h2', {}, 'Start'),
     el('p', {}, 'Systembyggeren beskriver jeres system rubrik for rubrik. Rubrikkerne følger DBf’s store systemkort. Alt gemmes kun i denne browser; der er ingen login og ingen cookies.'),
-    el('div', { class: 'sb-besked advar' }, 'Rigtige navne bør ikke stå her, hvis siden deles eller udskrives offentligt. Navnene nedenfor står kun i jeres egen fil.'),
-    el('div', { class: 'sb-raekke' }, navnefelt('spiller1', 'Spiller 1 '), navnefelt('spiller2', 'Spiller 2 ')),
+    el('p', { class: 'sb-forklaring' }, 'DBf-numrene kommer med på systemkortet. De gemmes kun i denne browser og i jeres egen fil.'),
+    el('div', { class: 'sb-raekke' }, navnefelt('spiller1', 'DBf-nr. a '), navnefelt('spiller2', 'DBf-nr. b ')),
     tilbudt ? el('div', { class: 'sb-besked', role: 'status' }, `Der ligger allerede et udfyldt system her, så skabelonen ${tilbudt[1]} er ikke indlæst. `,
       el('button', { type: 'button', class: 'sb-knap', onclick: () => {
         if (!confirm('Alt, der er udfyldt nu, erstattes.')) return;
@@ -208,10 +209,10 @@ function indlaesKort() {
   const ids = [...new Set([...sys.moduler.map((id) => moduler.find((m) => m.id === id).kort), ...kortIdFraValg()].filter(Boolean))];
   return Promise.all(ids.map((k) => (kortCache[k] ? 0 : hent('../data/kort/' + k + '.json').then((d) => { kortCache[k] = d; }).catch(() => { kortCache[k] = {}; }))));
 }
-const navneTekst = () => ((sys.navne || {}).spiller1 || 'Spiller 1') + ' og ' + ((sys.navne || {}).spiller2 || 'Spiller 2');
+const titelMed = (t) => { const n = [dbfNr('spiller1'), dbfNr('spiller2')].filter(Boolean); return n.length ? `${t}: DBf-nr. ${n.join(' og ')}` : t; };
 
 function dokumentDOM(medFarver) {
-  const rod2 = el('div', { class: 'sb-dok' }, el('h1', {}, 'Systemaftale: ' + navneTekst()));
+  const rod2 = el('div', { class: 'sb-dok' }, el('h1', {}, titelMed('Systemaftale')));
   if (medFarver) rod2.append(farvenoegle());
   let del = '';
   for (const l of valgLinjer(sys, valgData)) {
@@ -227,7 +228,7 @@ function dokumentDOM(medFarver) {
 }
 
 function oversigtDOM(medFarver) {
-  const rod2 = el('div', { class: 'sb-ovs' }, el('h1', {}, 'Oversigtsark: ' + navneTekst()));
+  const rod2 = el('div', { class: 'sb-ovs' }, el('h1', {}, titelMed('Oversigtsark')));
   if (medFarver) rod2.append(farvenoegle());
   for (const g of oversigt(sys, valgData)) {
     rod2.append(el('h2', {}, 'Sektion ' + g.sektion + ': ' + g.navn),
@@ -361,8 +362,7 @@ function kortFane() {
   const boks = el('div', {});
   const sec = el('section', {}, el('h2', {}, 'DBf-kort'),
     el('p', {}, 'Det lille systemkort i rigtig størrelse med to ens kort på et A4-ark. Kortet er tegnet efter DBf’s lille systemkort med samme rubrikker, men det er ikke DBf’s egen blanket.'),
-    el('div', { class: 'sb-raekke' }, el('button', { type: 'button', class: 'sb-knap pri', onclick: () => udskriv('kort') }, 'Udskriv kortet')),
-    el('p', { class: 'sb-lille sb-forklaring' }, 'Udskrives i 100 % (faktisk størrelse) og klippes ved de stiplede linjer. Bluff krydses af i hånden.'),
+    el('p', { class: 'sb-lille sb-forklaring' }, 'Her ses kortet. Det udskrives under Hent og gem.'),
     boks);
   lavArk().then(({ ark, forLange, udenPlads }) => {
     if (forLange.length) boks.append(el('div', { class: 'sb-besked advar' }, 'Teksten er for lang til kortet i: ' + forLange.join(', ') + '.'));
@@ -441,6 +441,7 @@ function hentOgGem() {
     el('label', {}, el('input', { type: 'checkbox', checked: farver, onchange: (e) => { farver = e.target.checked; gem(); } }), ' Med beskrivende farver i oversigtsark og dokument'),
     el('h3', {}, 'DBf’s lille systemkort'),
     el('div', { class: 'sb-raekke' }, k('Udskriv kortet', () => udskriv('kort'), true)),
+    el('p', { class: 'sb-lille sb-forklaring' }, 'Udskrives i 100 % (faktisk størrelse) og klippes ved de stiplede linjer. Bluff krydses af i hånden.'),
     el('h3', {}, 'Oversigtsark'),
     el('div', { class: 'sb-raekke' }, k('Udskriv oversigtsark', () => udskriv('ovs'), true)),
     el('h3', {}, 'Dokumentet med Bilag A'),

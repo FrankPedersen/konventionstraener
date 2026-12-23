@@ -14,7 +14,7 @@ function skabelon(navn, { valg, svar, moduler = [] }) {
     v[f.id] = typeof x === 'string' ? { v: [x], eget: '' } : { v: [], eget: x.eget };
   }
   for (const [k, t] of Object.entries(svar)) if (!t) delete svar[k];
-  const s = { format: 'systembygger/1', navne: { spiller1: 'Spiller 1', spiller2: 'Spiller 2' }, svar, moduler, valg: v };
+  const s = { format: 'systembygger/1', navne: { spiller1: '', spiller2: '' }, svar, moduler, valg: v };
   writeFileSync(new URL(`../systembygger/data/skabeloner/${navn}.json`, import.meta.url), JSON.stringify(s, null, 1) + '\n');
 }
 const EGET = (eget) => ({ eget });
