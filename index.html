@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9daDbUjC/fw3V5+evYoJPbfkkpRjty34tJO2c3WF0Do='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yyfjSTvZLvYz9TOt+6WuuNX2Jr556xW7Tl5RkHYEOOs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Konventionstræner</title>
@@ -34,6 +34,19 @@
   .egne-linje{ grid-area:linje; font-size:.875rem; line-height:1.25rem; color:var(--sg-body); }
   .egne-pil{ grid-area:pil; font-size:1.25rem; line-height:1; }
   @media (max-width:600px){ .egne{ padding:var(--sg-space-lg); } }
+  /* Bland doblinger (SPEC-vaelg-flere.md) */
+  .bland{ background:var(--sg-canvas); border-radius:var(--sg-radius-xl); padding:var(--sg-space-lg) var(--sg-space-xl); margin:0 0 var(--sg-space-lg); }
+  .bland h4{ margin:0 0 var(--sg-space-xs); font-size:1.125rem; }
+  .bland > p{ margin:0 0 var(--sg-space-sm); font-size:.875rem; color:var(--sg-body); }
+  .bland-valg{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(19rem,100%),1fr)); column-gap:var(--sg-space-xl); }
+  .bland label{ display:flex; gap:.75rem; align-items:center; min-height:44px; padding:var(--sg-space-xs) 0; border-bottom:1px solid var(--sg-canvas-soft);
+                font-size:.9375rem; line-height:1.3; cursor:pointer; }
+  .bland small{ display:block; color:var(--sg-body); font-size:.75rem; }
+  .bland input{ width:20px; height:20px; flex:none; margin:0; accent-color:var(--sg-ink); }
+  .bland button{ margin-top:var(--sg-space-lg); width:100%; max-width:19rem; min-height:48px; background:var(--sg-primary); color:var(--sg-on-primary); border:0;
+                 border-radius:var(--sg-radius-xl); padding:var(--sg-space-sm) var(--sg-space-xl); font:600 1rem/1.4 var(--sg-sans); cursor:pointer; }
+  .bland button:hover:not(:disabled){ background:var(--sg-primary-active); }
+  .bland button:disabled{ opacity:.45; cursor:default; }
 </style>
 <link rel="stylesheet" href="assets/topbjaelke.css">
 </head>
@@ -143,6 +156,36 @@ function systemvalg(items){
     + `<p>${T('Træner og konventionskort for hvert system.', 'Trainer and convention card for each system.')}</p><div class="pills">${links}</div></div>`;
 }
 
+// Bland doblinger: flere trænere i én runde (traener.html?k=a,b). Valget huskes i browseren.
+const AFTALER = T({ kamp:'Kampen om kontrakten', ff:'2 over 1', generel:'Alle systemer' },
+                  { kamp:'The battle for the contract', ff:'2 over 1', generel:'All systems' });
+// Fravalgt fra start: 1♥ (X) og 1♠ (X) står også i 2 over 1-træneren med andre aftaler
+const FRA_START = ['kamp-efter-od'];
+let BLAND = [];
+function fravalgte(){
+  try { const a = JSON.parse(localStorage.getItem('bland-fra')); if (Array.isArray(a)) return a; } catch (e) {}
+  return FRA_START;
+}
+function blandHtml(items){
+  BLAND = items.filter(k => k.status === 'klar');
+  if (BLAND.length < 2) return '';
+  const fra = fravalgte();
+  return `<div class="bland"><h4>${T('Bland doblinger', 'Mix doubles')}</h4>`
+    + `<p>${T(`En runde med ${ROUND_SIZE} opgaver fra de valgte trænere.`, `A round of ${ROUND_SIZE} tasks from the chosen trainers.`)}</p>`
+    + `<div class="bland-valg">${BLAND.map(k => `<label><input type="checkbox" value="${esc(k.id)}"${fra.includes(k.id) ? '' : ' checked'}>`
+      + `<span>${suits(k.titel)}<small>${esc(AFTALER[systemsOf(k)[0]] || '')}${k.side === 'markering.html' ? ' · ' + T('udspil ved bordet', 'leads at the table') : ''}</small></span></label>`).join('')}</div>`
+    + `<button type="button" id="blandStart"></button></div>`;
+}
+const valgte = () => [...document.querySelectorAll('.bland input:checked')].map(i => i.value);
+function blandKnap(){
+  const b = $('blandStart');
+  if (!b) return;
+  const n = valgte().length;
+  b.disabled = n < 2;
+  b.textContent = n < 2 ? T('Der skal vælges mindst to', 'At least two must be chosen')
+    : T(`Træn ${ROUND_SIZE} blandede (${n} valgt) →`, `Practise ${ROUND_SIZE} mixed (${n} chosen) →`);
+}
+
 function renderRecent(){
   const ks = recent().map(id => SHOWN.find(k => k.id === id)).filter(k => k && k.status === 'klar').slice(0, 3);
   $('senest').hidden = !ks.length;
@@ -164,9 +207,10 @@ function renderTrainers(){
       ${p.emner.map(e => `
       <div class="emne" id="${esc(e.id)}">
         <div class="emne-head"><h3>${esc(e.navn)}</h3><span>${e.id === 'grundsystemer' ? `${e.items.length} ${e.items.length === 1 ? 'system' : T('systemer', 'systems')}` : count(e.items.length)}</span></div>
-        ${e.id === 'grundsystemer' ? systemvalg(e.items) : `<div class="kortgrid">${e.items.map(card).join('')}</div>`}
+        ${e.id === 'grundsystemer' ? systemvalg(e.items) : `${e.id === 'doblinger' && !q ? blandHtml(e.items) : ''}<div class="kortgrid">${e.items.map(card).join('')}</div>`}
       </div>`).join('')}
     </section>`).join('');
+  blandKnap();
 }
 
 Promise.all(['data/konventioner.json', 'data/emner.json'].map(u => fetch(u).then(r => r.json())))
@@ -180,6 +224,14 @@ Promise.all(['data/konventioner.json', 'data/emner.json'].map(u => fetch(u).then
     PARTS.push({ id: 'andet', navn: T('Andet', 'Other'), linje: '', emner: [{ id: 'andet-emne', navn: T('Uden emne', 'Without a topic'), match: k => !known.has(k.emne) }] });
     $('optaelling').textContent = `${count(SHOWN.filter(k => k.status === 'klar').length)} · ${ROUND_SIZE} ${T('meldeforløb pr. runde', 'auctions per round')}`;
     $('sog').addEventListener('input', renderTrainers);
+    $('dele').addEventListener('change', e => {
+      if (!e.target.closest('.bland')) return;
+      try { localStorage.setItem('bland-fra', JSON.stringify([...document.querySelectorAll('.bland input:not(:checked)')].map(i => i.value))); } catch (x) {}
+      blandKnap();
+    });
+    $('dele').addEventListener('click', e => {
+      if (e.target.id === 'blandStart') location.href = `traener.html?k=${valgte().map(encodeURIComponent).join(',')}`;
+    });
     $('nulstil').addEventListener('click', () => { $('sog').value = ''; renderTrainers(); $('sog').focus(); });
     renderTrainers();
     renderRecent();

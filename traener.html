@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UzYqtQOra0SSSCOoHuUfqZVwbAnkziQ1LWqPoOMK5UY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OBL8K+1GZuVl5MT1DefvVzPoftVF7tappBAc744rXrM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Træning — Konventionstræner</title>
@@ -20,8 +20,10 @@
 <link rel="stylesheet" href="assets/fonts/tekst.css">
 <link rel="stylesheet" href="assets/fonts/symboler.css">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/markering-bord.css">
 <script src="assets/lang.js"></script>
 <script src="assets/konventionskort-hint.js"></script>
+<script src="assets/markering-bord.js"></script>
 <style>
   .trainer{ max-width:64rem; padding-bottom:var(--sg-space-3xl); }
   .hero{ padding:var(--sg-space-2xl) 0 var(--sg-space-lg); margin-bottom:0; }
@@ -121,7 +123,7 @@
   .btn.primary{ background:var(--sg-primary); color:var(--sg-on-primary); }
   .btn.primary:hover{ background:var(--sg-primary-active); box-shadow:none; }
   .source{ margin-top:var(--sg-space-lg); }
-  .omfang{ font-size:.8125rem; color:var(--sg-body); margin:calc(-1 * var(--sg-space-sm)) 0 var(--sg-space-md); }
+  .omfang{ font-size:.8125rem; color:var(--sg-body); margin:var(--sg-space-xs) 0 var(--sg-space-md); }
   .omfang:empty{ display:none; }
 
   /* profilvalg (Kampen om kontrakten) */
@@ -174,6 +176,19 @@
   .cell, .compact .cell, .bopt, .profiles button{ min-height:44px; }
   .profiles button{ min-width:44px; }
   .hint-btn{ width:44px; height:44px; flex:none; }
+
+  /* Blandet runde (?k=a,b): aftalerne over opgaven, og udspilsopgaver ved bordet som i markering.html. */
+  .aftaler{ font-size:.875rem; font-weight:600; margin:0 0 var(--sg-space-md); }
+  .aftaler span{ display:inline-block; background:var(--sg-canvas-soft); border-radius:var(--sg-radius-pill); padding:var(--sg-space-xs) var(--sg-space-md); }
+  .fra{ margin:var(--sg-space-sm) 0 0; }
+  .mark .chips{ display:flex; flex-wrap:wrap; gap:var(--sg-space-xs); margin-bottom:var(--sg-space-lg); }
+  .mark .chip{ display:inline-block; font-size:.875rem; line-height:1.25rem; font-weight:600; background:var(--sg-canvas-soft);
+               padding:var(--sg-space-xs) var(--sg-space-md); border-radius:var(--sg-radius-pill); }
+  .mark .chip.mode{ background:var(--sg-primary-pale); }
+  .mark .chip[hidden]{ display:none; }
+  .mark .ctx{ font-size:1rem; line-height:1.5; margin:0 0 var(--sg-space-lg); }
+  .mark .hintinfo{ max-width:none; font-size:.9375rem; font-weight:400; line-height:1.45; margin:0 0 var(--sg-space-md); }
+  .mark .card, .mark .opt{ min-height:44px; min-width:44px; }
 </style>
 <link rel="stylesheet" href="assets/topbjaelke.css">
 </head>
@@ -195,9 +210,10 @@
   <div class="chooser" id="chooser" style="display:none"></div>
 
   <div class="progress" id="progress"></div>
+  <p class="aftaler" id="aftaler" hidden><span></span></p>
 
   <div class="board" id="board">
-    <div class="play">
+    <div class="play" id="meldPlay">
       <span class="rolechip" id="role"></span>
       <div class="auction" id="auction"></div>
       <div class="table-view" id="tableView" style="display:none"></div>
@@ -206,7 +222,7 @@
       <div class="hintinfo" id="hintInfo"></div>
       <button class="next" id="nextBtn" data-en="Next hand →">Næste hånd →</button>
     </div>
-    <div class="bidding">
+    <div class="bidding" id="meldSvar">
       <div class="qrow">
         <p class="qtext" data-en="What do you bid?">Hvad melder du?</p>
         <button class="hint-btn" id="hintBtn" title="Vis fire mulige meldinger" data-en-title="Show four possible bids" aria-pressed="false">💡</button>
@@ -215,11 +231,26 @@
       <div class="specialrow" id="special"></div>
       <div class="feedback" id="feedback"></div>
     </div>
-    <div class="bonus">
+    <div class="bonus" id="meldBonus">
       <p class="label" data-en="Bonus question">Bonusspørgsmål</p>
       <p class="bq" id="bonusQ"></p>
       <div class="opts" id="bonusOpts"></div>
       <div class="bfeedback" id="bonusFeedback"></div>
+    </div>
+    <div class="play mark" id="mkPlay" hidden>
+      <div class="chips"><span class="chip" id="mkRole"></span><span class="chip mode" id="mkMode"></span><span class="chip" id="mkName"></span></div>
+      <p class="ctx" id="mkCtx"></p>
+      <div id="mkHist" class="bordhist"></div>
+      <figure class="bt" id="mkTable"></figure>
+    </div>
+    <div class="bidding mark" id="mkSvar" hidden>
+      <div class="qrow">
+        <p class="qtext" id="mkQ"></p>
+        <button class="hint-btn" id="mkHintBtn" title="Vis reglen" data-en-title="Show the rule" aria-pressed="false">💡</button>
+      </div>
+      <div class="hintinfo" id="mkHint"></div>
+      <div id="mkOpts"></div>
+      <div class="feedback" id="mkFeedback"></div>
     </div>
   </div>
 
@@ -352,11 +383,31 @@ function renderTable(q){
   $('tableView').innerHTML = felt + `<table class="auc"><thead><tr><th>${SEATS[3]}</th><th>${SEATS[0]}</th><th>${SEATS[1]}</th><th>${SEATS[2]}</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
+// Aftalerne bag en træner: vises over hver opgave i en blandet runde og på Træns valg
+const AFTALER = T({ kamp:'Kampen om kontrakten', ff:'2 over 1', generel:'Alle systemer' },
+                  { kamp:'The battle for the contract', ff:'2 over 1', generel:'All systems' });
+let MIX = null;   // trænerne i en blandet runde
+
 function render(){
   answered = false; hintOn = false;
   hintBtn.setAttribute('aria-pressed','false');
   const q = Q[idx];
   renderProgress();
+  const mark = q.type === 'mark';
+  ['meldPlay','meldSvar','meldBonus'].forEach(i => { $(i).hidden = mark; });
+  $('mkPlay').hidden = $('mkSvar').hidden = !mark;
+  $(mark ? 'mkPlay' : 'meldPlay').appendChild(nextBtn);
+  if (MIX){
+    const sys = [].concat(q.k.system)[0];
+    $('aftaler').hidden = !AFTALER[sys];
+    $('aftaler').firstChild.textContent = T('Aftaler: ', 'Agreements: ') + AFTALER[sys];
+    LAYOUT = q.k.layout === 'bord' ? 'bord' : 'liste';
+    boardEl.classList.toggle('compact', LAYOUT === 'bord');
+    // Bonusspørgsmålet kan røbe, at facit er en dobling: det vises først efter svaret
+    $('meldBonus').hidden = true;
+  }
+  if (mark){ renderMark(q); return; }
+  auctionEl.style.display = ''; $('tableView').style.display = 'none';
   $('role').textContent = q.role ? youAre(q.role) : '';
   $('role').style.display = q.role ? '' : 'none';
   if (LAYOUT === 'bord'){ auctionEl.style.display = 'none'; $('tableView').style.display = ''; renderTable(q); }
@@ -411,6 +462,73 @@ function render(){
   $('bonusFeedback').textContent = '';
 }
 
+// Efter svaret i en blandet runde: hvilken træner opgaven kom fra, med link til kortet
+function reveal(q, box){
+  if (!MIX) return;
+  const p = document.createElement('p'), a = document.createElement('a');
+  p.className = 'fra';
+  a.href = `kort/${encodeURIComponent(q.k.id)}.html`;
+  a.innerHTML = suits(q.k.titel);
+  p.append(T('Fra træneren: ', 'From the trainer: '), a);
+  box.appendChild(p);
+}
+
+// Udspils- og markeringsopgaver (Lightner) i en blandet runde
+function renderMark(q){
+  const sit = q.sit, h = q.h;
+  $('mkRole').textContent = T(`Du er ${h.du}`, `You are ${W(h.du)}`);
+  $('mkMode').textContent = sit[h.mode] || (h.mode === 'giv' ? T('Giv markering', 'Give the signal') : T('Læs markering', 'Read the signal'));
+  $('mkName').textContent = sit.titel || '';
+  $('mkName').hidden = true;
+  $('mkCtx').innerHTML = MarkBord.suits(h.tekst);
+  $('mkHist').innerHTML = MarkBord.historyHtml(h);
+  $('mkTable').innerHTML = MarkBord.tableHtml(h);
+  $('mkQ').innerHTML = MarkBord.suits(h.spm);
+  $('mkHintBtn').setAttribute('aria-pressed', 'false');
+  $('mkHint').className = 'hintinfo';
+  $('mkHint').innerHTML = MarkBord.suits(sit.regel || '');
+  const opts = $('mkOpts');
+  if (h.mode === 'giv'){
+    const by = {};
+    h.valg.forEach(c => (by[c[0]] = by[c[0]] || []).push(c));
+    opts.innerHTML = 'SHDC'.split('').filter(s => by[s]).map(s =>
+      `<div class="cardrow">${by[s].map(c => `<button class="card" data-c="${c}">${MarkBord.cardHtml(c)}</button>`).join('')}</div>`).join('');
+  } else {
+    opts.innerHTML = h.valg.map(v => `<button class="opt" data-c="${MarkBord.esc(v)}">${MarkBord.suits(v)}</button>`).join('');
+  }
+  opts.querySelectorAll('button').forEach(b => b.addEventListener('click', () => chooseMark(q, b)));
+  $('mkFeedback').className = 'feedback';
+  $('mkFeedback').innerHTML = '';
+  nextBtn.className = 'next';
+}
+
+function chooseMark(q, btn){
+  if (answered) return;
+  answered = true;
+  const h = q.h, ok = h.rigtige.includes(btn.dataset.c);
+  results[idx] = ok;
+  if (ok) score++;
+  $('mkOpts').querySelectorAll('button').forEach(b => {
+    if (h.rigtige.includes(b.dataset.c)) b.classList.add('correct');
+    b.disabled = true;
+  });
+  if (!ok) btn.classList.add('incorrect');
+  const facit = h.mode === 'giv' ? h.rigtige.map(MarkBord.cardHtml).join(T(' eller ', ' or ')) : MarkBord.suits(h.rigtige[0]);
+  $('mkFeedback').className = 'feedback show ' + (ok ? 'ok' : 'no');
+  $('mkFeedback').innerHTML = `<b>${ok ? T('Rigtigt — ', 'Correct — ') : T('Facit: ', 'Answer: ')}${facit}</b>${MarkBord.suits(h.hvorfor)}`;
+  $('mkName').hidden = !$('mkName').textContent;
+  reveal(q, $('mkFeedback'));
+  nextBtn.className = 'next show';
+  nextBtn.textContent = idx === Q.length - 1 ? T('Se resultat →', 'See the result →') : T('Næste hånd →', 'Next hand →');
+  renderProgress();
+}
+
+$('mkHintBtn').addEventListener('click', () => {
+  const on = $('mkHintBtn').getAttribute('aria-pressed') !== 'true';
+  $('mkHintBtn').setAttribute('aria-pressed', on ? 'true' : 'false');
+  $('mkHint').className = on ? 'hintinfo show' : 'hintinfo';
+});
+
 function allCells(){ return [...boxEl.children, ...specialEl.children]; }
 
 hintBtn.addEventListener('click', () => {
@@ -438,6 +556,8 @@ function choose(call, btn){
   feedbackEl.className = 'feedback show ' + (isCorrect ? 'ok' : 'no');
   feedbackEl.innerHTML = `<b>${isCorrect ? T('Rigtigt — ', 'Correct — ') + fmtCall(q.correct) : T('Facit: ', 'Answer: ') + fmtCall(q.correct)}${q.aftale
     ? `<span class="aftale" title="${T('Facit hviler på jeres aftale, ikke bogens regel', 'The answer rests on your agreement, not on the book rule')}">${T('Aftale', 'Agreement')}</span>` : ''}</b>${suits(q.why)}`;
+  reveal(q, feedbackEl);
+  if (MIX) $('meldBonus').hidden = false;
   nextBtn.className = 'next show';
   nextBtn.textContent = idx === Q.length - 1 ? T('Se resultat →', 'See the result →') : T('Næste hånd →', 'Next hand →');
   renderProgress();
@@ -468,7 +588,7 @@ function renderDone(){
     <div class="done">
       <p class="qtext">${T('Du klarede', 'You got')}</p>
       <div class="score">${score} / ${Q.length}</div>
-      <p>${score === Q.length ? T('Hele svarstrukturen sidder.', 'The whole structure has stuck.') : T('Du kan gennemgå forklaringerne igen og prøve en gang til.', 'You can go through the explanations again and have another go.')}</p>
+      <p>${score === Q.length ? MIX ? T('Doblingerne sidder.', 'The doubles have stuck.') : T('Hele svarstrukturen sidder.', 'The whole structure has stuck.') : T('Du kan gennemgå forklaringerne igen og prøve en gang til.', 'You can go through the explanations again and have another go.')}</p>
       <div class="actions">
         <button class="btn primary" id="restartBtn">${T('Ny omgang', 'New round')}</button>
         <a class="btn" href="${backLink}">${T('Vælg konvention', 'Choose a convention')}</a>
@@ -479,6 +599,42 @@ function renderDone(){
 
 function fail(msg){
   boardEl.innerHTML = `<p class="qtext">${msg}</p><p class="small"><a href="./#traen">${T('← Tilbage til konventionerne', '← Back to the conventions')}</a></p>`;
+}
+
+// Blandet runde (SPEC-vaelg-flere.md): opgaverne fordeles så jævnt som muligt over de valgte trænere
+function startMix(list, ids){
+  MIX = ids.map(i => list.find(x => x.id === i)).filter(k => k && k.status === 'klar' && k.emne === 'doblinger');
+  if (MIX.length < 2) throw new Error('ukendt');
+  backLink = './#doblinger';
+  const titel = T('Blandede doblinger', 'Mixed doubles');
+  document.title = `${titel} — Konventionstræner`;
+  $('group').textContent = T('Doblinger', 'Doubles');
+  $('title').textContent = titel;
+  $('desc').innerHTML = suits(MIX.map(k => k.titel).join(' · '));
+  $('omfang').textContent = T(`${ROUND_SIZE} opgaver fra ${MIX.length} trænere`, `${ROUND_SIZE} tasks from ${MIX.length} trainers`);
+  const back = document.createElement('a');
+  back.href = backLink;
+  back.textContent = T('← Vælg andre doblinger', '← Choose other doubles');
+  $('source').appendChild(back);
+  if (MIX.some(k => k.profiler)){ PROFILE = getProfile(); setupProfiles(); }
+  return Promise.all(MIX.map(k => fetch(`pools/${k.id}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })))
+    .then(pools => {
+      const stakke = shuffle(MIX.map((k, i) => {
+        const pool = L(pools[i]);
+        let hands = pool.hands;
+        if (k.profiler) hands = hands.map(h => resolveForProfile(h, PROFILE)).filter(Boolean);
+        return { k, pool, hands: shuffle(hands) };
+      }));
+      const tasks = [];
+      for (let i = 0; tasks.length < ROUND_SIZE && stakke.some(s => s.hands.length); i++){
+        const s = stakke[i % stakke.length], h = s.hands.pop();
+        if (!h) continue;
+        const sit = s.pool.situations[h.situation];
+        tasks.push(s.k.side === 'markering.html' ? { type: 'mark', k: s.k, sit, h } : { ...buildQuestion(h, sit), k: s.k });
+      }
+      Q = shuffle(tasks);
+      render();
+    });
 }
 
 const id = new URLSearchParams(location.search).get('k') || 'multiforsvar';
@@ -546,6 +702,7 @@ function startRound(){
 Promise.all(['data/konventioner.json', 'data/systemer.json'].map(u => fetch(u).then(r => r.json())))
   .then(([list, systems]) => {
     list = L(list); systems = L(systems);
+    if (id.includes(',')) return startMix(list, [...new Set(id.split(','))]);
     const k = list.find(x => x.id === id);
     if (!k || k.status !== 'klar') throw new Error('ukendt');
     const ids = Array.isArray(k.system) ? k.system : [k.system];

@@ -84,6 +84,8 @@ UNDTAGELSER = [
     # Systembygger (SPEC-systembygger.md): fanerne og knapperne
     'Start', 'Udfyld', 'Tjek', 'Hent og gem', 'Gem og print', 'Hent en gemt fil', 'Hold', 'Svar', 'Slet alt', 'Hent som systemfil', 'Hent som Word', 'Hent som HTML', 'Udskriv oversigtsark', 'Hent som Markdown', 'Udskriv eller gem som PDF', 'Næste tomme', 'Forrige', 'Næste',
     'Gå til bordet', 'Prøv igen', 'Kopiér rumlinket', 'Skift til link på skift', 'Spil med link på skift',
+    # Blandede doblinger (SPEC-vaelg-flere.md): knappen og linket
+    re.compile(r'^Træn\s+blandede\b'), 'Vælg andre doblinger',
 ]
 
 # Sætninger, der begynder med et af ordene, men ikke er bydeform: "spring" og "hold" som navneord.
