@@ -15,7 +15,7 @@ Antagelser: åbners minimum er 15–16, maksimum 17; fit = 3+ kort i åbners 5-f
 
 Over 2NT (20–21) spilles ASS et trin højere (docs/specs/SPEC-ass-over-2nt.md): 3♣ spørger, 3♦ mindst én 4-farve,
 3♥/3♠ præcis 5-farve, 3NT ingen; efter 3♦ krydsvendt 3♥ = 4 spar og 3♠ = 4 hjerter. Svarer har 6–10 hp.
-4-4 i major efter 3♦ er ikke med (kilderne er uenige).
+Med 4-4 i major efter 3♦ meldes 3♥ som over 1NT (Franks valg 23. december 2026).
 """
 from .core import SUITS, SUIT_SYM, SUIT_NAME, SUIT_NAME_EN, lengths_of, tpl, either, build_pool, tx
 
@@ -146,10 +146,12 @@ def classify_opener_2nt(hand, hp):
 
 def classify_after_3ru(hand, hp):
     L = lengths_of(hand)
-    if not responder_2nt_ok(L, hp) or (L['S'] == 4) == (L['H'] == 4):
-        return None          # præcis én 4-farve i major
+    if not responder_2nt_ok(L, hp) or max(L['H'], L['S']) < 4:
+        return None
     if L['S'] == 4:
-        return "3♥", tx("Krydsvendt: 3♥ viser 4 spar.", "Crosswise: 3♥ shows 4 spades.")
+        extra = " – også med 4 hjerter, som over 1NT" if L['H'] == 4 else ""
+        extra_en = " – also with 4 hearts, as over 1NT" if L['H'] == 4 else ""
+        return "3♥", tx(f"Krydsvendt: 3♥ viser 4 spar{extra}.", f"Crosswise: 3♥ shows 4 spades{extra_en}.")
     return "3♠", tx("Krydsvendt: 3♠ viser 4 hjerter.", "Crosswise: 3♠ shows 4 hearts.")
 
 def after_five_2nt(M):
@@ -284,7 +286,7 @@ SAMPLERS.update({
                      "3♥": tpl(STRONG, H=(5, 5), S=(2, 3), D=(2, 3), C=(2, 3)),
                      "3♠": tpl(STRONG, S=(5, 5), H=(2, 3), D=(2, 3), C=(2, 3)),
                      "3NT": tpl(STRONG, S=(2, 3), H=(2, 3), D=(2, 5), C=(2, 5))},
-    "svar_3ru": {"3♥": resp(RESP_2NT, S=(4, 4), H=(1, 3)), "3♠": resp(RESP_2NT, H=(4, 4), S=(1, 3))},
+    "svar_3ru": {"3♥": resp(RESP_2NT, S=(4, 4), H=(1, 4)), "3♠": resp(RESP_2NT, H=(4, 4), S=(1, 3))},
     "svar_3hj": {"3NT": resp(RESP_2NT, S=(4, 4), H=(1, 2)), "4♥": resp(RESP_2NT, H=(3, 4))},
     "svar_3sp": {"3NT": resp(RESP_2NT, H=(4, 4), S=(1, 2)), "4♠": resp(RESP_2NT, S=(3, 4))},
 })
