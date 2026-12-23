@@ -13,11 +13,11 @@ indmelding):
   ret_*    – 2♦ – pas – (2♥ 2♠ 3♥ 3♠ 4♣ 4♦) – pas – ?   åbners melding efter tabellen i specen
   spm      – 2♦ – pas – 2NT – pas – ?            3♣ maksimum · 3♦ minimum og hjerter · 3♥ minimum og spar
   spm2     – … 2NT – pas – 3♣ – pas – 3♦ – pas – ?   krydsmeldingen: 3♥ = spar og 3♠ = hjerter
-  dobling  – 2♦ – (X) – ?                        pas ruder · XX styrke · 2♥ svag med fit i begge majorer · ellers som svar
+  dobling  – 2♦ – (X) – ?                        pas ruder · XX styrke · 2♥ svag uden lang ruder · ellers som svar
   ind_*    – 2♦ – (2♠ 3♣ 3♦ 4♥) – ?               over 2♠ efter J: X styrke, og efter W: 3♥ pas eller ret ·
                                                  over 3♣, 3♦ og 4♥ efter W: X straf, ♥/♠ pas eller ret, minor naturligt
-Ikke med i puljen (Afklaret, punkt 4 og 5): 4♣ og 3NT som svar, pas uden indblanding, svage hænder uden ruder og uden
-fit i begge majorer efter dobling, åbningshænder med 5–10 hp og to esser eller en firfarve i den anden major, spm2
+Ikke med i puljen (Afklaret, punkt 4 og 5): 4♣ og 3NT som svar, pas uden indblanding, åbningshænder med 5–10 hp og en
+firfarve i den anden major, spm2
 med minimum og to lige lange gode minorer under svar.
 """
 from .core import SUITS, SUIT_SYM, SUIT_NAME, SUIT_NAME_EN, lengths_of, tpl, either, rnd, build_pool, tx, hp_of
@@ -39,9 +39,8 @@ SPAER_TRE_HJ = dict(begge=3, hp=(6, 10))        # 3♥: 3+ i begge majorer, 6–
 # dobling: 2♦ – X – ?  (første regel, der passer)
 PAS_RUDER    = dict(laengde=6, hp_max=10)       # Pas: 6+ ruder, højst 10 hp
 STRAF_XX     = dict(hp=12, major_max=2)         # XX: 12+ hp og højst 2 kort i hver major
-SVAG_FIT_X   = dict(begge=3, hp_max=5)          # 2♥: 3+ i begge majorer, højst 5 hp
+SVAG_X       = dict(hp_max=5)                   # 2♥: højst 5 hp uden lang ruder, også uden fit i begge majorer
 # derefter som under svar (2♠, 2NT, 3♣/3♦, 3♥/3♠, 4♦, 4♥/4♠ med samme grænser)
-# svage hænder uden ruder og uden fit i begge majorer genereres ikke (Afklaret, punkt 4)
 
 # indmelding over 2♠: 2♦ – (2♠) – ?
 NEGATIV_X    = dict(hp=10)                      # X: 10+ hp
@@ -123,6 +122,9 @@ def aabning(hand, hp):
     if hp <= 4:
         return "Pas", tx(f"6 {da} og kun {hp} hp: pas – Multi 2♦ kræver mindst 5 hp.",
                          f"6 {en} and only {hp} HCP: pass – Multi 2♦ needs at least 5 HCP.")
+    if 5 <= hp <= 10 and esser(hand) == 2 and L[anden(M)] <= 3:
+        return "Pas", tx(f"6 {da}, {hp} hp og to esser: pas – Multi 2♦ viser højst ét es.",
+                         f"6 {en}, {hp} HCP and two aces: pass – Multi 2♦ shows at most one ace.")
     if not gyldig(hand, hp):
         return None
     A = anden(M)
@@ -280,10 +282,10 @@ def dobling(hand, hp):
         b = og(antal(L['H'], 'H'), antal(L['S'], 'S'), hp_tx(hp))
         return "XX", tx(f"{b}: XX – styrke med interesse for straf.",
                         f"{b.en}: XX – strength with interest in a penalty.")
-    if L['H'] >= SVAG_FIT_X['begge'] and L['S'] >= SVAG_FIT_X['begge'] and hp <= SVAG_FIT_X['hp_max']:
+    if L['D'] < PAS_RUDER['laengde'] and hp <= SVAG_X['hp_max']:
         b = og(antal(L['H'], 'H'), antal(L['S'], 'S'), hp_tx(hp))
-        return "2♥", tx(f"{b}: 2♥ – en svag hånd med fit i begge majorer, pas eller ret.",
-                        f"{b.en}: 2♥ – a weak hand with a fit in both majors, pass or correct.")
+        return "2♥", tx(f"{b}: 2♥ – en svag hånd uden lang ruder, pas eller ret.",
+                        f"{b.en}: 2♥ – a weak hand without long diamonds, pass or correct.")
     r = svar(hand, hp, med_rest=False)
     if not r:
         return None
@@ -442,11 +444,11 @@ B_SPM2 = bonus(
 B_DOBLING = bonus(
     tx("Hvad viser redobling, når modparten dobler 2♦?", "What does a redouble show when the opponents double 2♦?"),
     tx("Styrke med interesse for straf", "Strength with interest in a penalty"),
-    [tx("Ruder, for at spille", "Diamonds, to play"), tx("En svag hånd med fit i begge majorer", "A weak hand with a fit in both majors")],
-    tx("Når modparten dobler 2♦, er pas en svag hånd med ruder, XX styrke med interesse for straf og 2♥ en svag hånd med "
-       "fit i begge majorer. Andre meldinger er som uden dobling.",
+    [tx("Ruder, for at spille", "Diamonds, to play"), tx("En svag hånd uden lang ruder", "A weak hand without long diamonds")],
+    tx("Når modparten dobler 2♦, er pas en svag hånd med ruder, XX styrke med interesse for straf og 2♥ en svag hånd uden "
+       "lang ruder. Andre meldinger er som uden dobling.",
        "When the opponents double 2♦, pass is a weak hand with diamonds, XX strength with interest in a penalty and 2♥ a "
-       "weak hand with a fit in both majors. Other bids are as without the double."))
+       "weak hand without long diamonds. Other bids are as without the double."))
 W_IND = tx("Over 3♣, 3♦ og 4♥ er dobling straf, hjerter eller spar er pas eller ret, og en minor er naturlig og ikke "
            "krav. Over 2♠ er dobling styrke.",
            "Over 3♣, 3♦ and 4♥ a double is for penalty, hearts or spades are pass or correct, and a minor is natural and "
@@ -522,6 +524,19 @@ def aab(M, hp):
 
 
 ALLE = (MIN_HP[0], MAX_HP[1])
+
+
+def to_esser(M):
+    """Åbnerhånd med 8–10 hp og to esser (kan ikke åbnes med 2♦)."""
+    base = aab(M, (8, 10))
+
+    def sampler():
+        for _ in range(200):
+            r = base()
+            if r and esser(r[0]) == 2:
+                return r
+        return None
+    return sampler
 SVAR_SAMPLERS = {
     "4♥": t((10, 15), H=(7, 8), S=(0, 3), D=(0, 4), C=(0, 4)),
     "4♠": t((10, 15), S=(7, 8), H=(0, 3), D=(0, 4), C=(0, 4)),
@@ -540,7 +555,7 @@ SAMPLERS = {
         "2♦": either(aab('H', ALLE), aab('S', ALLE)),
         "1♥": aab('H', (11, 15)),
         "1♠": aab('S', (11, 15)),
-        "Pas": either(aab('H', (0, 4)), aab('S', (0, 4))),
+        "Pas": either(aab('H', (0, 4)), aab('S', (0, 4)), to_esser('H'), to_esser('S')),
     },
     "svar": {**SVAR_SAMPLERS,
              "2♥": either(rnd((0, 12)), t(UDGANG_HP, H=(0, 2), S=(2, 5), D=(2, 5), C=(2, 5)),
@@ -556,7 +571,7 @@ SAMPLERS = {
     "dobling": {
         "Pas": t((0, 10), D=(6, 7), S=(0, 4), H=(0, 4), C=(0, 4)),
         "XX": t((12, 17), H=(0, 2), S=(0, 2), D=(3, 6), C=(3, 6)),
-        "2♥": t((0, 5), H=(3, 4), S=(3, 4)),
+        "2♥": either(t((0, 5), H=(3, 4), S=(3, 4)), t((0, 5), H=(0, 2), S=(2, 5), D=(2, 5), C=(2, 5))),
         "2♠": SVAR_SAMPLERS["2♠"],
         "2NT": either(t((16, 19), H=(3, 5), S=(2, 5), D=(2, 5), C=(2, 5)), t((16, 19), S=(3, 5), H=(2, 5), D=(2, 5), C=(2, 5))),
         "3♣": either(t((13, 16), C=(6, 7), H=(3, 3), S=(0, 2), D=(0, 2)), t((13, 16), C=(6, 7), S=(3, 3), H=(0, 2), D=(0, 2))),

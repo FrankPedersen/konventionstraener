@@ -15,7 +15,7 @@ Regelmotor til konventioner skrevet i Franks regelformat (YAML-lignende, dansk b
             viser: "..."                     # valgfri tilføjelse til træneren (bonusspørgsmål)
 
 Betingelsessproget: hp, sp, esser, kontroller, spar/hjerter/ruder/kloer (længder), jævn, toppe(farve),
-stop(farve), spild(farve) (konge, dame eller knægt i farven uden es), kontrol(farve) (1 = es/renonce, 2 = konge/singleton, 0 = ingen), trekontrol(farve) (1 = dame x x eller dobbeltton uden
+stop(farve), dobbelthold(farve) (E-K, E-D-B eller K-D-B), spild(farve) (konge, dame eller knægt i farven uden es), kontrol(farve) (1 = es/renonce, 2 = konge/singleton, 0 = ingen), trekontrol(farve) (1 = dame x x eller dobbeltton uden
 bedre kontrol), noeglekort(farve) (esser plus konge i farven), trumftoppe(farve) (E, K og D i farven),
 noeglekort_ekskl(trumf, farve) (esser uden for farven plus trumfkonge), har_dame(farve), "farve længere end farve",
 situationens `trumf:` og `alfa:` som farvenavne, sammenligninger (>= <= == != > <), og / eller / ikke / enten og
@@ -184,6 +184,11 @@ class Haand:
         k = self.hand[s]
         return 14 not in k and any(r >= 11 for r in k)
 
+    def dobbelthold(self, s):
+        """To sikre hold: E-K, E-D-B eller K-D-B."""
+        k = set(self.hand[s])
+        return {14, 13} <= k or {14, 12, 11} <= k or {13, 12, 11} <= k
+
     def stop(self, s):
         k, n = self.hand[s], len(self.hand[s])
         return 14 in k or (13 in k and n >= 2) or (12 in k and n >= 3) or (11 in k and n >= 4)
@@ -291,10 +296,12 @@ class _Parser:
             if 'trumf' not in self.bind:
                 self.fejl('htp kræver, at situationen har en trumf')
             return self.sammenlign(lambda h, t=self.bind['trumf']: h.htp(t))
-        if tok in ('toppe', 'stop', 'spild'):
+        if tok in ('toppe', 'stop', 'dobbelthold', 'spild'):
             self.tag('(')
             s = self.farve(self.tag())
             self.tag(')')
+            if tok == 'dobbelthold':
+                return lambda h: h.dobbelthold(s)
             if tok == 'stop':
                 return lambda h: h.stop(s)
             if tok == 'spild':

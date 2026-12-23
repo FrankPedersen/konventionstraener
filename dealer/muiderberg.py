@@ -11,8 +11,8 @@ Situationer (traener.html tager meldeforløbet fra situationen, så svar, ret og
   svar_2h/_2s  – 2M – pas – ?               første regel, der passer (Grænser nedenfor): 4M, 2NT, 3M, 3♣ og pas
   ret_2h/_2s   – 2M – pas – 3♣ – pas – ?    pas med klør, 3♦ med ruder
   spm_2h/_2s   – 2M – pas – 2NT – pas – ?   3♣ min/klør · 3♦ min/ruder · 3♥ maks/klør · 3♠ maks/ruder
-Ikke med i puljen (Afklaret, punkt 3, 4 og 9): ny farve og 2♠ efter 2♥ som svar, zonestilling, svarhænder uden regel
-og åbningshænder med to minorer på 4+ kort (minoren er ikke entydig).
+Ikke med i puljen (Afklaret, punkt 3, 4 og 9): ny farve og 2♠ efter 2♥ som svar, zonestilling, og svarhænder uden regel.
+Med to minorer på 4+ kort vises den længste, ved lige længde klør (Franks valg 23. december 2026).
 """
 from .core import SUITS, SUIT_SYM, SUIT_NAME, SUIT_NAME_EN, lengths_of, tpl, either, build_pool, tx, hp_of, sp_of
 from .multi_2ru import gyldig as gyldig_multi, aab as aab_multi, antal, og, hp_tx
@@ -40,13 +40,15 @@ NAVN = {'H': 'h', 'S': 's'}
 
 def fordeling(hand):
     """(major, minor) for en Muiderberg-fordeling, ellers None: præcis fem i majoren, højst tre i den anden major og
-    4–5 kort i én minor; den anden minor har højst tre, så minoren er entydig."""
+    4–5 kort i mindst én minor. Med fire i begge minorer vises klør (den længste, ved lige længde klør)."""
     L = lengths_of(hand)
     for M in 'HS':
         if L[M] == 5 and L[anden(M)] <= 3:
             minorer = [m for m in 'CD' if L[m] >= 4]
-            if len(minorer) == 1 and L[minorer[0]] <= 5:
-                return M, minorer[0]
+            if minorer:
+                m = max(minorer, key=lambda x: L[x])
+                if L[m] <= 5:
+                    return M, m
     return None
 
 
@@ -281,9 +283,13 @@ def t(hp, **b):
 
 
 def aab(M, hp, minor=None):
-    """Åbnerens hånd: fem kort i M, højst tre i den anden major, 4–5 kort i minoren og højst tre i den anden minor."""
+    """Åbnerens hånd: fem kort i M, højst tre i den anden major, 4–5 kort i minoren og højst tre i den anden minor
+    (med klør som minor også 4-4 i minorerne)."""
     def en(m):
-        return t(hp, **{M: (5, 5), anden(M): (0, 3), m: (4, 5), ('D' if m == 'C' else 'C'): (0, 3)})
+        normal = t(hp, **{M: (5, 5), anden(M): (0, 3), m: (4, 5), ('D' if m == 'C' else 'C'): (0, 3)})
+        if m == 'D':
+            return normal
+        return either(normal, normal, normal, t(hp, **{M: (5, 5), anden(M): (0, 0), 'C': (4, 4), 'D': (4, 4)}))
     return en(minor) if minor else either(en('C'), en('D'))
 
 

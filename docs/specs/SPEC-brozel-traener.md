@@ -31,7 +31,7 @@ De seksten situationer i regelfilen er alle med. Rollen følger meldeforløbet: 
    - **Strafpas efter D:** `hp >= 13 og jævn` (før 11+). Med 11–12 hp jævn melder makker relæet 2♣.
    - **Opsamling hos makker efter 2♣, 2♦, 2♥ og 2♠:** 10–12 hp uden fit og uden hold til 3NT melder 2NT (invit); 13+ hp melder egen længste nye farve på 5+ kort og ellers 2NT. Efter 2♠ melder også 10–12 hp med 2 spar 2NT, og indmelderen svarer med sin minor.
    - **Efter 3♣–3♠:** 0–10 hp melder billigste 4-farve blandt de tre viste farver, ellers billigste 3-farve (billigste trin, så 4-trin efter 3♠), og som sidste udvej billigste viste farve. 11+ hp melder 4♠/4♥ i bedste 4-4 majorfit (ved lige længde spar), 3NT med hold i den korte farve eller 5♦/5♣ med 4+ kort og to af de tre øverste honnører i minoren.
-   - Tolkninger, Frank må rette: "dobbelt hold" er `stop(farve)`; "stærk minorstøtte" er 4+ kort og `toppe >= 2`; 5♦/5♣ kommer efter 3NT.
+   - Tolkninger, Frank må rette: "dobbelt hold" er `dobbelthold(farve)`, dvs. E-K, E-D-B eller K-D-B (Franks valg 23. december 2026); "stærk minorstøtte" er 4+ kort og `toppe >= 2`; 5♦/5♣ kommer efter 3NT.
 4. **Franks sidste regler (8. december, senere):**
    - **Efter 3♣–3♠ med 11+ hp** uden majorfit, hold og stærk minorstøtte: billigste viste farve med 3+ kort på 4-trinnet (og som sidste udvej billigste viste farve).
    - **Efter 2NT (begge minorer)** uden 4-farve i minor: 11–13 hp melder 3♣ (klør mindst lige så lang som ruder) ellers 3♦; 14+ hp melder 3♥ eller 3♠ med hold i den major (holdspørgsmål) og ellers 4♣.

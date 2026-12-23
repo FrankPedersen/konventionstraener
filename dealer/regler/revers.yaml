@@ -2,7 +2,7 @@ Revers (åbners omvendte genmelding)
 beskrivelse: Åbner melder en ny farve, som er højere end åbningsfarven, på 2-trinnet (fx 1♦ – 1♠ – 2♥). Det viser 17+ hp og mindst 5-4 (åbningsfarven længst) og er rundekrav. Med mindre melder åbner 1NT (12–14 jævn) eller gentager åbningsfarven (12–16 hp). Svarer passer aldrig efter en revers.
 
 # Regelfilen er bygget af Franks specifikation "Revers" (15. december 2026) og kildetjekket (Wikipedia, Standard American-artiklen i BetterBridge, kwbridge.com, BIN Standard). Rettelser og valg, som specen ikke afgør:
-#  - Åbners situationer er tre, ikke fire: 1♣ – 1♠ – 2♦ og 1♣ – 1♠ – 2♥ har samme meldeforløb, så de er én situation med to rigtige meldinger (2♦ eller 2♥ efter hånden). Hænder med 5-4-4-0 (to 4-farver) er udeladt, fordi specen ikke siger, hvilken farve åbner melder først.
+#  - Åbners situationer er tre, ikke fire: 1♣ – 1♠ – 2♦ og 1♣ – 1♠ – 2♥ har samme meldeforløb, så de er én situation med to rigtige meldinger (2♦ eller 2♥ efter hånden). Med 5-4-4-0 (to 4-farver) melder åbner den billigste, 2♦ (Franks valg 23. december 2026).
 #  - Svarers situationer er fire: efter 1♦ – 1♠ – 2♥, 1♣ – 1♠ – 2♥, 1♣ – 1♠ – 2♦ og 1♣ – 1♥ – 2♦.
 #  - Revers = 17+ hp (specen). Kilderne siger 16+ (Wikipedia, BIN, BetterBridge) eller 16–17+ (kwbridge); med 16 hp melder åbner her 2♣/2♦ (12–16). Øvre grænse 21 hp; 22+ åbner 2♣ og er ikke med.
 #  - Hænder, som specen ikke dækker, er `uden_for`: 17+ uden revers-fordeling (springmelding, 2NT, 3 i åbningsfarven), jævne hænder med 15+ (åbner 1NT) og jævne hænder med 4-kort major (åbner majoren). 1♦ – 1♠ med 4+ klør (naturligt 2♣) er heller ikke med.
@@ -45,8 +45,6 @@ situationer:
     forudsaetning: "hp >= 12 og hp <= 21 og spar <= 3 og (kloer >= 5 eller jævn)"
     uden_for:
       - "hp >= 17 og ikke (kloer >= 5 og kloer længere end ruder og kloer længere end hjerter og (ruder >= 4 eller hjerter >= 4))"
-      # 5-4-4-0: to fire-kort-farver; specen siger ikke, hvilken der meldes først
-      - "kloer >= 5 og ruder >= 4 og hjerter >= 4"
       - "jævn og hp >= 15"
       - "jævn og hjerter >= 4"
       - "jævn og ruder længere end kloer"
@@ -59,7 +57,7 @@ situationer:
         viser: "Revers: 17+ hp, mindst 5 klør og 4 ruder (klør længst). Rundekrav; svarer passer aldrig"
         viser_en: "Reverse: 17+ HCP, at least 5 clubs and 4 diamonds (clubs longer). Forcing for one round; responder never passes"
       - melding: "2♥"
-        betingelse: "kloer >= 5 og hjerter >= 4 og kloer længere end hjerter og hp >= 17"
+        betingelse: "kloer >= 5 og hjerter >= 4 og ruder <= 3 og kloer længere end hjerter og hp >= 17"
         viser: "Revers: 17+ hp, mindst 5 klør og 4 hjerter (klør længst). Rundekrav; svarer passer aldrig"
         viser_en: "Reverse: 17+ HCP, at least 5 clubs and 4 hearts (clubs longer). Forcing for one round; responder never passes"
       - melding: "1NT"
