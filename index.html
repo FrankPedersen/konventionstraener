@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ewe636avydxjUaIcC/eBMtJW8l8ZJ+oGYVabP5xqdqk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-E2C3sC/7mEfJ+jXkqK3rxT0++cf1FH8Fs6VeiWhkEtM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Konventionstræner</title>
@@ -166,6 +166,12 @@ function card(k){
     : `<div class="kort kommer">${body}<span class="kort-cta">${T('Kommer', 'Coming')}</span></div>`;
 }
 
+// Kampen om delkontrakten har sin egen side, der ordner trænerne efter situationen ved bordet.
+const DELKONTRAKTEN = () => `<a class="egne" href="delkontrakten/"><span class="egne-maerke">${T('Efter situationen ved bordet', 'By the situation at the table')}</span>`
+  + `<span class="egne-titel">${T('Kampen om delkontrakten', 'The part-score battle')}</span>`
+  + `<span class="egne-linje">${T('Genåbning, 20-20, støtte og doblinger samlet på én side.', 'Balancing, 20-20, raises and doubles on one page.')}</span>`
+  + `<span class="egne-pil" aria-hidden="true">→</span></a>`;
+
 // Grundsystemerne har én fælles indgang: ét kort med et link pr. system til Grundsystemer-siden.
 const SYSTEMORDEN = ['2-over-1', 'dansk-bridge-standard', 'nordisk-standard', 'polsk-klor', 'praecisionskloer', 'center-system'];
 function systemvalg(items){
@@ -254,7 +260,7 @@ function renderTrainers(){
   $('gaatilListe').innerHTML = topics.map(e => `<a class="pill" href="#${esc(e.id)}">${esc(e.navn)}</a>`).join('');
   $('dele').innerHTML = parts.map(p => `
     <section class="del" aria-labelledby="del-${esc(p.id)}">
-      <div class="del-head"><h2 id="del-${esc(p.id)}">${esc(p.navn)}</h2>${p.linje ? `<p>${esc(p.linje)}</p>` : ''}</div>
+      <div class="del-head"><h2 id="del-${esc(p.id)}">${esc(p.navn)}</h2>${p.linje ? `<p>${esc(p.linje)}</p>` : ''}</div>${p.id === 'konkurrence' && !q ? DELKONTRAKTEN() : ''}
       ${p.emner.map(e => `
       <div class="emne" id="${esc(e.id)}">
         <div class="emne-head"><h3>${esc(e.navn)}</h3><span>${e.id === 'grundsystemer' ? `${e.items.length} ${e.items.length === 1 ? 'system' : T('systemer', 'systems')}` : count(e.items.length)}</span></div>

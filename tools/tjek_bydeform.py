@@ -38,6 +38,7 @@ SPRING_OVER = re.compile(r'^(data/kort/|kort/|data/sitets-konventioner\.json$|po
 # Knapper, links og navne, der bliver i bydeform (gruppe 1 og 2 i docs/beskrivende-form.md). Et regulært udtryk
 # dækker en tekst med et indsat navn eller tal.
 UNDTAGELSER = [
+    'Træn 8 →', 'Læs reglerne bag →', 'Sælg ikke ud for billigt (20-20)',
     # Knapper og links
     'Udskriv det lille kort',
     'Udskriv det store kort',
