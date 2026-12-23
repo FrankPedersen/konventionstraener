@@ -350,7 +350,7 @@ function msLinks(k){
 }
 
 /* De faste afsnit. Rækkefølge og numre er de samme for alle konventioner. */
-const FASTE = { eksempler:'Eksempler', faldgruber:'Faldgruber', aabne:'Åbne spørgsmål' };
+const FASTE = { eksempler:'Eksempler', faldgruber:'Faldgruber' };
 const afsnitTitel = (id, k) => TITLER[TYPE(k)][id] || FASTE[id];
 const AFSNIT = [
   ['meldinger', k => !k.meldinger?.length ? tom('Ikke udfyldt') : forklaring(k, true) + (msDel(k) ? (d => tabel(d.valgt, {type:TYPE(k)}) +
@@ -365,7 +365,6 @@ const AFSNIT = [
       k.eksempler.map(TYPE(k) === 'modspil' ? exModspil : exMelding).join('')}</div>`
     : tom('Ingen eksempler endnu')],
   ['faldgruber', k => k.faldgruber?.length ? `<ul class="liste">${k.faldgruber.map(f => `<li>${kort(f)}</li>`).join('')}</ul>` : tom('Ingen noteret')],
-  ['aabne', k => k.aabne?.length ? `<ul class="liste">${k.aabne.map(f => `<li>${kort(f)}</li>`).join('')}</ul>` : tom('Ingen')],
 ];
 
 function hoved(k, compact){
@@ -412,7 +411,7 @@ function kompakt(k){
 }
 
 const FELTER = [
-  ['skabelon','fast','Skabelonens version: konvention/2. Siden og tjekket afviser filer med ukendt version.'],
+  ['skabelon','fast','Skabelonens version: konvention/3. Siden og tjekket afviser filer med ukendt version.'],
   ['type','fast','melding eller modspil. Styrer afsnitstitler, farvenøgle, tabelkolonner og eksemplernes form.'],
   ['id','fast','Kort nøgle uden mellemrum. Bruges i URL og filnavn.'],
   ['navn','fast','Konventionens navn.'],
@@ -429,15 +428,14 @@ const FELTER = [
   ['indmelding','afsnit 3','Rækker med situation, noegle og regel, efter bedste praksis. Hedder "Forrang og undtagelser" ved modspil.'],
   ['eksempler','afsnit 4','Melding: auction, haand, svar og forklaring. Modspil: kontrakt, trumf, du, bordet, haand, stik, tekst, svar (kortkode som S10) og forklaring – samme format som markeringstræneren.'],
   ['faldgruber','afsnit 5','Liste af korte sætninger.'],
-  ['aabne','afsnit 6','Punkter, hvor konventionen spilles forskelligt.'],
   ['forveksles','valgfri','Konventioner med samme eller lignende navn. Vises øverst på kortet.'],
   ['relaterede','valgfri','Konventioner, den spiller sammen med. Bliver til links, når de har et kort.'],
   ['traener','valgfri','url og pool til den tilhørende træner.'],
 ];
 function skabelon(){
   return `<article class="kort">
-    <div class="head"><span class="eyebrow">Skabelon konvention/2</span><h2>Felterne</h2>
-    <p class="sub">Alle seks afsnit vises altid, også når de er tomme. Et tomt afsnit står som "Ingen aftale endnu", så hullerne bliver synlige.</p></div>
+    <div class="head"><span class="eyebrow">Skabelon konvention/3</span><h2>Felterne</h2>
+    <p class="sub">Alle fem afsnit vises altid, også når de er tomme. Et tomt afsnit står som "Ingen aftale endnu", så hullerne bliver synlige.</p></div>
     <div class="tw"><table class="felt"><thead><tr><th>Felt</th><th>Type</th><th>Indhold</th></tr></thead><tbody>${
       FELTER.map(([f,t,d]) => `<tr><td>${f}</td><td>${t}</td><td>${kort(d)}</td></tr>`).join('')}</tbody></table></div>
     <section class="afs"><header><h3>Farvenøglen for meldinger</h3></header>
@@ -450,7 +448,7 @@ function skabelon(){
       <ul class="liste">
         <li>Tabellerne bærer beskrivelsen. Tekst bruges kun til det, en tabel ikke kan vise, og gentager aldrig tabellen.</li>
         <li>Formål og kort fortalt er højst én og to sætninger.</li>
-        <li>Ingen fritekst-afsnit. Alt, der ikke passer i et af de seks afsnit, skal ind som fortsættelse, faldgrube eller åbent spørgsmål.</li>
+        <li>Ingen fritekst-afsnit. Alt, der ikke passer i et af de fem afsnit, skal ind som fortsættelse eller faldgrube.</li>
         <li>Meldeforløb skrives altid som auction med roller (Modstander, Dig, Makker), aldrig som løs tekst.</li>
         <li>Modspilseksempler bruger markeringstrænerens format, så kort og træner kan dele hænder.</li>
         <li>Udspilsaftaler samles på ét kort, Udspil. Hver markeringsaftale med eget navn, fx Lavinthal, får sit eget kort.</li>

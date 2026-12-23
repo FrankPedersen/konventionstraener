@@ -8,9 +8,10 @@ Alle konventioner beskrives som konventionskort efter den faste skabelon i `docs
 
 - Ét kort = én JSON-fil i `data/kort/`, med filnavn = `id`. Tilføj filnavnet i `data/kort/index.json`.
 - Kortene er uafhængige af makker: ingen systemnavne, makkernavne eller status som aftalt/forslag.
-- Hvert kort har `type`: `melding` eller `modspil`. Alle seks afsnit (meldinger, fortsættelser, indmelding, eksempler, faldgruber, åbne spørgsmål) bruges i den rækkefølge for begge typer. Ingen nye afsnit eller felter uden at skabelonen, skemaet og `viden/konventionskort.html` opdateres samtidig, og versionen i `skabelon` hæves.
+- Hvert kort har `type`: `melding` eller `modspil`. Alle fem afsnit (meldinger, fortsættelser, indmelding, eksempler, faldgruber) bruges i den rækkefølge for begge typer. Ingen nye afsnit eller felter uden at skabelonen, skemaet og `viden/konventionskort.html` opdateres samtidig, og versionen i `skabelon` hæves.
 - Meldeforløb og hænder bruger samme format som træner-puljerne i `pools/`. Modspilseksempler bruger markeringstrænerens format og hentes helst fra dens puljer.
 - Tal, som kilden ikke angiver, skrives ikke ind.
+- Kortene har intet afsnit med åbne spørgsmål (Franks valg 23. december 2026). Et uafklaret punkt afklares mod kilderne, før kortet udgives, eller skrives i projektets plan over åbne opgaver.
 - Kør `python3 tools/tjek_konventionskort.py` efter hver ændring. Den skal melde "i orden", før der committes.
 
 Siden `viden/konventionskort.html` viser kortene; `viden/konventionskort.html#<id>` åbner et bestemt kort. Siden genereres: ret i `tools/konventionskort.src.html` og kør `python3 tools/build_konventionskort.py`. Ret aldrig i `viden/konventionskort.html` direkte.

@@ -1,4 +1,4 @@
-# Konventionskortet — skabelon konvention/2
+# Konventionskortet — skabelon konvention/3
 
 Alle konventioner beskrives i én fast skabelon. Ét kort pr. konvention, gemt som én JSON-fil i `data/kort/`. Kortet er uafhængigt af makker: hvem man spiller konventionen med, og om den er aftalt, hører til i makkersystemet, ikke her.
 
@@ -6,7 +6,7 @@ Siden `viden/konventionskort.html` viser kortene. Filen `data/kort/konvention.sc
 
 ## To typer
 
-Feltet `type` er enten `melding` eller `modspil`. Begge typer har de samme seks afsnit i samme rækkefølge. Typen styrer afsnitstitlerne, farvenøglen, tabellens kolonner og eksemplernes form.
+Feltet `type` er enten `melding` eller `modspil`. Begge typer har de samme fem afsnit i samme rækkefølge. Typen styrer afsnitstitlerne, farvenøglen, tabellens kolonner og eksemplernes form.
 
 | | `melding` | `modspil` |
 |---|---|---|
@@ -28,7 +28,7 @@ Udspilsaftaler samles på ét kort, `udspil`. Hver markeringsaftale med eget nav
 
 ## Kortets opbygning
 
-Rækkefølgen er fast. De seks nummererede afsnit vises altid, også når de er tomme.
+Rækkefølgen er fast. De fem nummererede afsnit vises altid, også når de er tomme.
 
 | Del | Felt | Indhold |
 |---|---|---|
@@ -42,7 +42,6 @@ Rækkefølgen er fast. De seks nummererede afsnit vises altid, også når de er 
 | 3 Indmelding / Forrang og undtagelser | `indmelding` | Rækker med situation og regel. Beskrives efter bedste praksis |
 | 4 Eksempler | `eksempler` | Se formater nedenfor |
 | 5 Faldgruber | `faldgruber` | Korte sætninger om typiske fejl |
-| 6 Åbne spørgsmål | `aabne` | Punkter, hvor konventionen spilles forskelligt |
 | Fod | `relaterede`, `kilde`, `traener` | Spiller sammen med, kilde og tilhørende træner |
 
 ## Formater
@@ -74,10 +73,12 @@ Rækkefølgen er fast. De seks nummererede afsnit vises altid, også når de er 
 | `udspil` | Udspilskort | brun |
 | `gra` | Definition / regel | grå |
 
+Kortene har intet afsnit med åbne spørgsmål (Franks valg 23. december 2026). Uafklarede punkter afklares, før kortet udgives, eller skrives i projektets plan over åbne opgaver.
+
 ## Regler for ensretning
 
 1. Tabellerne bærer beskrivelsen. Tekst bruges kun til det, en tabel ikke kan vise, og gentager aldrig tabellen.
-2. Ingen fritekst-afsnit. Det, der ikke passer i de seks afsnit, skal ind som fortsættelse, faldgrube eller åbent spørgsmål.
+2. Ingen fritekst-afsnit. Det, der ikke passer i de fem afsnit, skal ind som fortsættelse eller faldgrube.
 3. Meldeforløb skrives altid som `auction` med roller, aldrig som løs tekst.
 4. Kort skrives med E K D B 10. Spar og klør sort, hjerter og ruder rød.
 5. Tal, som kilden ikke angiver, skrives ikke ind. Feltet står tomt.

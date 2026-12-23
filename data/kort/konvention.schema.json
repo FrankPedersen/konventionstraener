@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "konvention/2",
+  "$id": "konvention/3",
   "title": "Konventionskort",
   "type": "object",
   "additionalProperties": false,
@@ -18,7 +18,7 @@
   ],
   "properties": {
     "skabelon": {
-      "const": "konvention/2"
+      "const": "konvention/3"
     },
     "id": {
       "type": "string",
@@ -131,12 +131,6 @@
       "type": "array"
     },
     "faldgruber": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-    "aabne": {
       "type": "array",
       "items": {
         "type": "string"

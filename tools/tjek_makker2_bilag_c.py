@@ -154,14 +154,13 @@ krav(k.get('fravalgt') == 'ff' and k.get('system') == 'forslag', 'ff-2kl: skal v
 krav('Fravalgt' in k['beskrivelse'] and 'Not adopted' in k['en']['beskrivelse'], 'ff-2kl: beskrivelsen siger ikke, at den er fravalgt')
 for f in ('pools/ff-2kl.json', 'data/kort/ff-2kl.json', 'dealer/ff_2kl.py'):
     krav((ROD / f).exists(), f'{f}: filen skal blive')
-krav(not kort('ff-2kl').get('aabne'), 'kortet ff-2kl: det åbne spørgsmål er besvaret')
 
 # 2♣ med kontrolsvar er Makker 2's aftale.
 k = konv['forslag-2kl-kontrolsvar']
 krav(k.get('system') == 'ff' and not k.get('fravalgt'), 'forslag-2kl-kontrolsvar: skal høre til Makker 2-systemet')
 krav(k.get('viden', '').endswith('#afsnit-14'), 'forslag-2kl-kontrolsvar: skal linke til afsnit 14')
 c = kort('forslag-2kl-kontrolsvar')
-krav('waiting' not in json.dumps({n: c.get(n) for n in ('aabne', 'forveksles')}, ensure_ascii=False), 'kortet forslag-2kl-kontrolsvar: nævner stadig waiting')
+krav('waiting' not in json.dumps({n: c.get(n) for n in ('faldgruber', 'forveksles')}, ensure_ascii=False), 'kortet forslag-2kl-kontrolsvar: nævner stadig waiting')
 krav('20+ hp' in c['situation']['tekst'] and '8½' not in c['situation']['tekst'], 'kortet forslag-2kl-kontrolsvar: åbningskravet skal være dokumentets')
 krav('afsnit 14' in c['kilde'], 'kortet forslag-2kl-kontrolsvar: kilden skal være afsnit 14')
 krav('waiting' not in json.dumps(pulje('forslag-2kl-kontrolsvar'), ensure_ascii=False).lower(), 'puljen forslag-2kl-kontrolsvar: nævner stadig waiting')
@@ -177,7 +176,6 @@ k = konv['ff-flannery']
 krav(k.get('system') == 'ff' and k.get('gruppe') == 'Åbninger' and k['en'].get('gruppe') == 'Openings', 'ff-flannery: skal høre til Makker 2-systemets åbninger')
 krav('B4' not in k['beskrivelse'] and 'B4' not in k['en']['beskrivelse'], 'ff-flannery: beskrivelsen nævner stadig B4-pakken')
 c = kort('ff-flannery')
-krav(not c.get('aabne'), 'kortet ff-flannery: det åbne spørgsmål er besvaret')
 krav(c.get('indmelding'), 'kortet ff-flannery: aftalen efter indmelding mangler')
 krav(any('5-5' in f for f in c['faldgruber'][2:]), 'kortet ff-flannery: 1♥ skal nævne 5-5')
 p = pulje('ff-flannery')

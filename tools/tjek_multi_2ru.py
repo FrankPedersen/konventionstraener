@@ -592,7 +592,7 @@ def punkt7():
         fejl.append('kortet: type skal være "melding"')
     if k.get('traener') != {'url': 'traener.html?k=multi-2ru', 'pool': 'pools/multi-2ru.json'}:
         fejl.append(f'kortet: traener er {k.get("traener")}, specen siger url traener.html?k=multi-2ru og pool pools/multi-2ru.json')
-    for felt in ('meldinger', 'fortsaettelser', 'indmelding', 'eksempler', 'faldgruber', 'aabne'):
+    for felt in ('meldinger', 'fortsaettelser', 'indmelding', 'eksempler', 'faldgruber'):
         if not k.get(felt):
             fejl.append(f'kortet: afsnittet {felt} er tomt')
     eks = [(forloeb(e['auction'][:-1]), e.get('svar')) for e in k.get('eksempler', [])]
