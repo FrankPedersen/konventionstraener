@@ -220,11 +220,11 @@ test('hver skabelon udfylder kortet, gentager intet i en celle, og intet står u
   for (const n of ['2-over-1', 'center-system', 'dansk-bridge-standard', 'nordisk-standard', 'praecisionskloer', 'polsk-klor']) {
     const { celler, udenPlads } = kortTekster(laes(`data/skabeloner/${n}.json`), valgData, rubrikker);
     assert.ok(celler.find((c) => c.navn === 'Grundsystem').tekst, n);
-    assert.equal(celler.find((c) => c.navn === 'a').tekst, '', 'uden DBf-nr. er feltet tomt');
+    assert.equal(celler.find((c) => c.navn === 'Medlemsnumre').tekst, '', 'uden DBf-nr. er feltet tomt');
     const med = { ...laes(`data/skabeloner/${n}.json`), navne: { spiller1: '12345', spiller2: 'Spiller 2' } };
     const nr = kortTekster(med, valgData, rubrikker).celler;
-    assert.equal(nr.find((c) => c.navn === 'a').tekst, 'DBf-nr. 12345');
-    assert.equal(nr.find((c) => c.navn === 'b').tekst, '', 'gamle pladsholdere er ikke numre');
+    assert.equal(nr.find((c) => c.navn === 'Medlemsnumre').tekst, '12345', 'gamle pladsholdere er ikke numre');
+    assert.equal(nr.find((c) => c.navn === 'a').tekst, '', 'navnet skriver parret selv');
     const h = celler.find((c) => c.navn === '1♥/♠ svar').tekst.split('; ');
     assert.equal(new Set(h).size, h.length, n);
     assert.deepEqual(udenPlads, [], n);
