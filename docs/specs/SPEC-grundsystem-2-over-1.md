@@ -46,6 +46,8 @@ Placeringen blev valgt af Frank 18. december 2026: en egen træner i Trænere �
 8. **Semiforcerende 1NT** (nogle par passer med et svagt jævnt minimum) er ikke med: Cohen og Dubois spiller fuldt forcerende 1NT; Bath City nævner semi som tilvalg.
 9. **Ikke med i version 1:** åbners genmelding efter 2/1 (kilderne giver kun fortolkninger uden pointgrænser), svarers anden melding, konkurrence, 2♣-åbningen (egne trænere), åbningsvalget og tredje/fjerde hånd. Rubensohl, Bergen og andre tilvalg i systemet har egne trænere og kort.
 
+10. **23. december 2026 (Franks valg):** grundsystemtræneren øver ingen konventioner i svaret på 1♥/1♠: Jacoby 2NT og splinter er taget ud af regelfil, pulje og kort. Hænder med 4+ trumf og 13+ hp (eller 11–12 hp med kortfarve) står som `uden_for` i stedet for at få en tolket erstatningsmelding.
+
 ## Kilder
 
 - Larry Cohen, Two-Over-One GF (part 1 og 2: forcing 1NT, 13+ for 2/1): [larryco.com](https://larryco.com/bridge-articles/two-over-one-gf-part-2-forcing-1nt) og [oversigten med de seks 2/1-bud](https://www.larryco.com/bridge-articles/two-over-one-gf-and-forcing-1nt).
