@@ -4,7 +4,7 @@ Accepttest for Marionet Stayman (dansk)-træneren (docs/specs/SPEC-marionet_stay
     python3 tools/tjek_marionet_stayman_dk.py            # tjekker regelfil, klassiske eksempler, puljen og 10.000 genererede spil pr. situation
     python3 tools/tjek_marionet_stayman_dk.py --huller   # skriver desuden hullerne, overlap og døde regler på 200.000 helt tilfældige hænder
 
-Tjekker: regelfilens opbygning (10 situationer), at åbner altid svarer 2♦ på 2♣, klassiske eksempler, 10.000 hænder pr. situation
+Tjekker: regelfilens opbygning (9 situationer), at åbner altid svarer 2♦ på 2♣, klassiske eksempler, 10.000 hænder pr. situation
 (0 huller, 0 overlap, 0 døde regler), at puljen er bygget af regelfilen, og at konventionen står i data/konventioner.json.
 """
 import json
@@ -37,7 +37,7 @@ def H(s, h, d, c):
 # --- Regelfilen ---------------------------------------------------------------------------------------------------
 skal(K.titel == 'Marionet Stayman, dansk version (2♣ over 1NT)', f'Titlen blev {K.titel!r}')
 skal(not K.manglende_mål(), f'Løse naeste-henvisninger: {K.manglende_mål()}')
-skal(len(K.raekkefoelge) == 10, f'Der skulle være 10 situationer, der er {len(K.raekkefoelge)}')
+skal(len(K.raekkefoelge) == 9, f'Der skulle være 9 situationer, der er {len(K.raekkefoelge)}')
 skal([r['melding'] for r in K.situationer['aabner_2ru']['regler']] == ['2♦'], 'Åbner skal altid svare 2♦')
 skal(K.forloeb('svarer_2kl') == ['1NT', 'Pas', '?'], f'Meldeforløbet er {K.forloeb("svarer_2kl")}')
 
@@ -50,6 +50,9 @@ EKS = [
     ('svarer_efter_2ru', H('3', '653', 'J9763', '7432'), 'Pas'),                 # svag med lang ruder
     ('svarer_efter_fit_sp', H('AJ74', 'A3', 'QJT43', '64'), '4♠'),               # 12 hp: udgang
     ('aabner_efter_3sp', H('KQ54', 'K43', 'AJ5', 'Q32'), 'Pas'),                  # 15 hp, minimum
+    ('aabner_efter_2sp', H('K43', 'KQ54', 'AJ5', 'Q32'), '3♥'),                   # 2♥ er ikke lovligt; minimum
+    ('aabner_efter_2sp', H('K43', 'KQ54', 'AJ5', 'K32'), '4♥'),                   # maksimum
+    ('svarer_efter_fit_hj', H('32', 'AJ97', 'KT52', 'J94'), 'Pas'),              # 9 hp over for minimum
 ]
 for sid, h, forventet in EKS:
     mål = R.Haand(h)
@@ -97,7 +100,7 @@ if os.path.exists(sti):
     pulje = json.load(open(sti, encoding='utf-8'))
     skal(set(pulje['situations']) == set(K.situationer), 'Puljens situationer er ikke regelfilens')
     kald = sum(len({r['melding'] for r in s['regler']}) for s in K.situationer.values())
-    skal(kald == 23, f'Der skulle være 23 meldinger i alt, der er {kald}')
+    skal(kald == 22, f'Der skulle være 22 meldinger i alt, der er {kald}')
     skal(len(pulje['hands']) == kald * 7 + 100, f'Puljen har {len(pulje["hands"])} hænder, ikke {kald * 7 + 100}')
     set_meld = {}
     for i, h in enumerate(pulje['hands']):

@@ -4,7 +4,7 @@
  "id": "marionet-stayman-dk",
  "navn": "Marionet Stayman, dansk version (2♣ over 1NT)",
  "undertitel": "2♣ over 1NT med en eller to major 4-farver og mindst 9 hp; åbner svarer altid 2♦",
- "kilde": "Dansk tekst om Marionet Stayman, sendt af Frank 15. december 2026 (kilden er ikke fundet)",
+ "kilde": "Dansk tekst om Marionet Stayman, sendt af Frank 15. december 2026 (kilden er ikke fundet). Åbners 3♥/4♥ efter 2♠: bridge.dk, Dagens spil-eksempler, Marionet Stayman",
  "kategori": "svar",
  "noegle": "gul",
  "alert": "2♣ er Marionet Stayman: åbner svarer altid 2♦",
@@ -32,7 +32,7 @@
   "tekst": "Efter makkers 1NT viser 2♣ en eller to major 4-farver og mindst 9 hp. Åbner svarer 2♦ uanset hånd. Svarer melder så den major, han ikke har.",
   "gaelderFor": "1NT-åbning, modstanderne passer"
  },
- "kortfortalt": "Svarer melder 2♣ med en eller to major 4-farver og mindst 9 hp; åbner svarer altid 2♦. Svarer melder den major, han ikke har, og åbner melder sin 4-farve i den anden major. Med begge majors melder svarer 2NT (9 hp) eller 3NT (10–14 hp). Med en svag hånd og lang ruder passer svarer efter 2♦.",
+ "kortfortalt": "Svarer melder 2♣ med en eller to major 4-farver og mindst 9 hp; åbner svarer altid 2♦. Svarer melder den major, han ikke har, og åbner melder sin 4-farve i den anden major. Efter 2♠ melder åbner med 4 hjerter 3♥ (minimum) eller 4♥ (maksimum). Med begge majors melder svarer 2NT (9 hp) eller 3NT (10–14 hp). Med en svag hånd og lang ruder passer svarer efter 2♦.",
  "meldinger": [
   {
    "gruppe": "Svarer"
@@ -72,12 +72,87 @@
    "viser": "Relæ: altid, med og uden major 4-farve"
   },
   {
-   "bud": "2♠ / 2♥",
+   "bud": "2♠ (efter 2♥)",
    "noegle": "gul",
-   "viser": "Åbner har 4 kort i den major, svarer spørger efter"
+   "viser": "Åbner har 4 spar, som svarer spørger efter"
+  },
+  {
+   "bud": "3♥ (efter 2♠)",
+   "noegle": "gul",
+   "styrke": "15 hp",
+   "viser": "4 hjerter og minimum"
+  },
+  {
+   "bud": "4♥ (efter 2♠)",
+   "noegle": "gul",
+   "styrke": "16–17 hp",
+   "viser": "4 hjerter og maksimum"
   }
  ],
  "fortsaettelser": [
+  {
+   "titel": "Svarer efter 2♣ – 2♦ – 2♠ – 3♥ (hjerter-fit, minimum)",
+   "auction": [
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Pas",
+     "noegle": "gul",
+     "styrke": "9 hp",
+     "viser": "Intet krav om udgang over for minimum"
+    },
+    {
+     "bud": "4♥",
+     "noegle": "gul",
+     "styrke": "10+ hp",
+     "viser": "Udgang i hjerter"
+    }
+   ]
+  },
   {
    "titel": "Åbner efter 2♣ – 2♦ – 2NT (begge majors)",
    "auction": [
@@ -162,27 +237,28 @@
    "haand": {
     "S": [
      14,
-     5,
+     10,
+     3
+    ],
+    "H": [
+     14,
+     8,
+     4,
      2
     ],
-    "H": [],
     "D": [
-     11,
+     14,
      10,
-     9,
-     6,
-     4
+     6
     ],
     "C": [
      10,
-     9,
-     8,
      7,
      3
     ]
    },
    "svar": "2♣",
-   "forklaring": "5 hp og fordelingen 3-0-5-5: 2♣. Meldingen viser: Svag hånd med lang ruder: åbner svarer 2♦, og svarer passer."
+   "forklaring": "12 hp og fordelingen 3-4-3-3: 2♣. Meldingen viser: Marionet: mindst 9 hp og en eller to major 4-farver (ikke længere)."
   },
   {
    "auction": [
@@ -210,24 +286,24 @@
    "haand": {
     "S": [
      13,
-     9,
-     6,
-     5
+     10,
+     8,
+     7
     ],
     "H": [
      14,
-     13,
-     4
+     7,
+     6
     ],
     "D": [
-     13,
+     14,
      11,
      10
     ],
     "C": [
-     12,
-     4,
-     3
+     14,
+     6,
+     2
     ]
    },
    "svar": "2♦",
@@ -266,142 +342,143 @@
    ],
    "haand": {
     "S": [
-     13,
-     5,
-     4,
-     3
-    ],
-    "H": [
-     12,
-     4
-    ],
-    "D": [
-     12,
-     11,
-     9,
-     8,
-     2
-    ],
-    "C": [
-     11,
-     7
-    ]
-   },
-   "svar": "2♥",
-   "forklaring": "9 hp og fordelingen 4-2-5-2: 2♥. Meldingen viser: Har 4 spar og melder hjerter, den major han ikke har: spørger efter spar."
-  },
-  {
-   "auction": [
-    [
-     "Makker",
-     "1NT"
-    ],
-    [
-     "Modstander",
-     "Pas"
-    ],
-    [
-     "Dig",
-     "2♣"
-    ],
-    [
-     "Modstander",
-     "Pas"
-    ],
-    [
-     "Makker",
-     "2♦"
-    ],
-    [
-     "Modstander",
-     "Pas"
-    ],
-    [
-     "Dig",
-     "?"
-    ]
-   ],
-   "haand": {
-    "S": [
-     13,
-     6,
-     4,
-     3
-    ],
-    "H": [
+     14,
      13,
      12,
-     11,
-     2
-    ],
-    "D": [],
-    "C": [
-     10,
-     9,
-     7,
-     4,
-     2
-    ]
-   },
-   "svar": "2NT",
-   "forklaring": "9 hp og fordelingen 4-4-0-5: 2NT. Meldingen viser: Begge majors og 9 hp."
-  },
-  {
-   "auction": [
-    [
-     "Makker",
-     "1NT"
-    ],
-    [
-     "Modstander",
-     "Pas"
-    ],
-    [
-     "Dig",
-     "2♣"
-    ],
-    [
-     "Modstander",
-     "Pas"
-    ],
-    [
-     "Makker",
-     "2♦"
-    ],
-    [
-     "Modstander",
-     "Pas"
-    ],
-    [
-     "Dig",
-     "?"
-    ]
-   ],
-   "haand": {
-    "S": [
      9
     ],
     "H": [
-     11
+     12,
+     8,
+     7
     ],
     "D": [
-     12,
-     9,
+     10,
      8,
-     7,
      5
     ],
     "C": [
-     12,
      8,
-     7,
+     5,
+     4
+    ]
+   },
+   "svar": "2♥",
+   "forklaring": "11 hp og fordelingen 4-3-3-3: 2♥. Meldingen viser: Har 4 spar og melder hjerter, den major han ikke har: spørger efter spar."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     10,
      6,
      5,
      3
+    ],
+    "H": [
+     12,
+     11,
+     7,
+     4
+    ],
+    "D": [
+     10,
+     3
+    ],
+    "C": [
+     14,
+     12,
+     8
+    ]
+   },
+   "svar": "2NT",
+   "forklaring": "9 hp og fordelingen 4-4-2-3: 2NT. Meldingen viser: Begge majors og 9 hp."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     8,
+     4
+    ],
+    "H": [
+     13,
+     10,
+     3
+    ],
+    "D": [
+     11,
+     9,
+     8,
+     6,
+     3
+    ],
+    "C": [
+     13,
+     5,
+     4
     ]
    },
    "svar": "Pas",
-   "forklaring": "5 hp og fordelingen 1-1-5-6: Pas. Meldingen viser: Pas: svag hånd med lang ruder, 2♦ er kontrakten."
+   "forklaring": "7 hp og fordelingen 2-3-5-3: Pas. Meldingen viser: Pas: svag hånd med lang ruder, 2♦ er kontrakten."
   },
   {
    "auction": [
@@ -445,28 +522,28 @@
    "haand": {
     "S": [
      14,
-     12,
      9,
-     3
+     7,
+     6
     ],
     "H": [
-     12,
+     14,
      8,
-     4,
      3
     ],
     "D": [
      14,
-     11,
-     6
+     8,
+     3
     ],
     "C": [
-     12,
-     3
+     13,
+     11,
+     9
     ]
    },
    "svar": "2♠",
-   "forklaring": "15 hp og fordelingen 4-4-3-2: 2♠. Meldingen viser: Har 4 spar og melder dem."
+   "forklaring": "16 hp og fordelingen 4-3-3-3: 2♠. Meldingen viser: Har 4 spar og melder dem."
   },
   {
    "auction": [
@@ -517,28 +594,232 @@
    ],
    "haand": {
     "S": [
-     13,
+     14,
      10,
      7,
-     5
+     4
     ],
     "H": [
-     11
+     14,
+     9,
+     3
     ],
     "D": [
      14,
-     12,
-     11,
-     10,
+     6,
+     5
+    ],
+    "C": [
      9,
      7,
-     4,
      3
-    ],
-    "C": []
+    ]
    },
    "svar": "4♠",
-   "forklaring": "11 hp og fordelingen 4-1-8-0: 4♠. Meldingen viser: Fit i spar og udgangsværdier: udgangen i spar."
+   "forklaring": "12 hp og fordelingen 4-3-3-3: 4♠. Meldingen viser: Fit i spar og udgangsværdier: udgangen i spar."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     11,
+     4
+    ],
+    "H": [
+     14,
+     12,
+     8,
+     7
+    ],
+    "D": [
+     9,
+     8,
+     2
+    ],
+    "C": [
+     13,
+     12,
+     10
+    ]
+   },
+   "svar": "3♥",
+   "forklaring": "15 hp og fordelingen 3-4-3-3: 3♥. Meldingen viser: 4 hjerter og minimum (15 hp): 3♥, da 2♥ ikke længere er muligt."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     12,
+     2
+    ],
+    "H": [
+     14,
+     9,
+     6,
+     2
+    ],
+    "D": [
+     12,
+     10,
+     2
+    ],
+    "C": [
+     14,
+     5,
+     4
+    ]
+   },
+   "svar": "4♥",
+   "forklaring": "16 hp og fordelingen 3-4-3-3: 4♥. Meldingen viser: 4 hjerter og maksimum (16–17 hp): udgangen."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12,
+     9,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     7,
+     2
+    ],
+    "D": [
+     14,
+     6,
+     4
+    ],
+    "C": [
+     8,
+     7,
+     6
+    ]
+   },
+   "svar": "4♥",
+   "forklaring": "13 hp og fordelingen 3-4-3-3: 4♥. Meldingen viser: Fit i hjerter og udgangsværdier: udgangen i hjerter."
   },
   {
    "auction": [
@@ -581,29 +862,29 @@
    ],
    "haand": {
     "S": [
-     13,
      12,
-     8,
+     11,
+     5,
      3
     ],
     "H": [
-     11,
-     5
+     14,
+     13,
+     9
     ],
     "D": [
-     14,
-     12,
-     9,
-     6
+     13,
+     11,
+     8
     ],
     "C": [
-     14,
-     10,
-     7
+     13,
+     9,
+     8
     ]
    },
    "svar": "4♠",
-   "forklaring": "16 hp og fordelingen 4-2-4-3: 4♠. Meldingen viser: Maksimum og en major 4-farve: 4 i majoren."
+   "forklaring": "17 hp og fordelingen 4-3-3-3: 4♠. Meldingen viser: Maksimum og en major 4-farve: 4 i majoren."
   }
  ],
  "faldgruber": [
@@ -613,7 +894,8 @@
   "Denne version er en anden aftale end Marionet Stayman med 3♣ over 1NT, hvor 2♣ er almindelig Stayman."
  ],
  "aabne": [
-  "Teksten fortæller ikke, hvad åbner melder med 4 kort i den major, svarer meldte, eller uden 4-farve; det er ikke med.",
+  "Teksten fortæller ikke, hvad åbner melder uden 4-farve; det er ikke med.",
+  "Svarers pas med 9 hp og 4♥ med 10+ hp efter åbners 3♥ er træningsskøn; kilderne siger ikke, hvad svarer gør.",
   "Teksten viser ikke åbners svar efter 3NT eller åbner med 4-4 i begge majors efter 2NT; det er ikke med.",
   "Styrkegrænserne for den svage ruderhånd og 14 hp som øvre grænse er træningsskøn; kortet nævner dem ikke.",
   "Kilden er ikke fundet."

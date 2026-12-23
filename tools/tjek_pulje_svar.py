@@ -4,8 +4,6 @@ import collections, glob, json, os, sys
 
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 STRAINS = ['♣', '♦', '♥', '♠', 'NT']
-# Kendt fejl i indholdet, som venter på kilden: 2♥ efter svarers 2♠ er ikke en lovlig melding.
-KENDT = {('marionet-stayman-dk', 'aabner_efter_2sp', '2♥')}
 
 
 def rang(c):
@@ -30,7 +28,7 @@ for fil in sorted(glob.glob('pools/*.json')):
             c = knap(facit)
             ok = (c == 'Pas' or (c == 'X' and (s.get('allowX') or 'X' in calls or knap(h['correct']) == 'X'))
                   or (c == 'XX' and s.get('allowXX')) or (rang(c) is not None and rang(c) >= lavest))
-            if not ok and (pid, h['situation'], facit) not in KENDT:
+            if not ok:
                 fejl[(pid, h['situation'], facit)] += 1
 for (pid, sid, facit), n in sorted(fejl.items()):
     print(f'{pid} {sid}: facit {facit} har ingen knap ({n} hænder)')
