@@ -1,5 +1,5 @@
 // Systembygger: siden (SPEC-systembygger.md). Al tekst sættes med textContent, aldrig som HTML.
-import { dbfNummer, status, niveau, konflikter, validerSystem, tilMarkdown, tomtSystem, alerteringer, valgLinjer, effektiveSvar, valgStatus, oversigt, kanVaereTom, tommeRubrikker, BLUFF, bluffTekst, erObligatorisk } from './logik.js';
+import { dbfNummer, status, niveau, konflikter, validerSystem, tilMarkdown, tomtSystem, alerteringer, valgLinjer, effektiveSvar, valgStatus, oversigt, kanVaereTom, tommeRubrikker, BLUFF, bluffTekst, feltMaerke } from './logik.js';
 import { ARK, KORT_AFSTAND, R, Y, UDSPIL, felter, kortTekster, kortLinje } from './dbf.js';
 import { ARK as STORT, storeTekster } from './dbf-stort.js';
 
@@ -138,6 +138,7 @@ function bluffValg() {
     rod.querySelector(`[data-bluff="${k} ${v}"]`)?.focus();
   };
   return el('div', {}, el('h3', {}, 'Bluff'),
+    el('p', { class: 'sb-maerke' }, el('span', { class: 'sb-oblig' }, 'Obligatorisk'), ' for begge spillere (§ 112 B).'),
     [['a', 'spiller1'], ['b', 'spiller2']].map(([n, k]) => el('div', { class: 'sb-raekke sb-bluff', role: 'group', 'aria-label': 'Bluff, spiller ' + n },
       el('span', {}, 'Spiller ' + n),
       BLUFF.map((v) => el('label', {}, el('input', { type: 'checkbox', 'data-bluff': `${k} ${v}`, checked: sys.bluff?.[k] === v, onchange: (e) => saet(k, e.target.checked ? v : '') }), v)))));
@@ -155,6 +156,7 @@ function udspilFane() {
   };
   return el('section', {}, el('h2', {}, 'Udspil'),
     el('p', {}, 'I hver kombination markeres det kort, der spilles ud. Det understreges på det lille systemkort.'),
+    el('p', { class: 'sb-maerke' }, el('span', { class: 'sb-oblig' }, 'Obligatorisk'), ' for alle kortkombinationer (§ 113 B).'),
     [['farve', 'Udspil mod farve'], ['sans', 'Udspil mod UT']].map(([hvor, titel]) => [el('h3', {}, titel),
       el('div', { class: 'sb-udspil' }, UDSPIL.flatMap((rk, r) => rk.map((komb, k) => el('div', { class: 'sb-komb', role: 'group', 'aria-label': `${titel}: ${komb}` },
         komb.split(' ').map((kort, i) => el('button', { type: 'button', 'data-udspil': `${hvor} ${r}-${k} ${i}`, 'aria-pressed': String(sys.udspil?.[hvor]?.[`${r}-${k}`] === i), onclick: () => vaelg(hvor, `${r}-${k}`, i) }, kort))))))]));
@@ -188,7 +190,7 @@ function guide() {
     el('div', { class: 'sb-boks' },
       el('p', { class: 'sb-lille sb-forklaring' }, `${r.gruppe} · niveau ${r.niveau}`),
       el('h3', {}, r.dbf), el('p', { class: 'sb-forklaring' }, r.forklaring), ta,
-      el('p', { class: 'sb-lille sb-forklaring' }, `Højst ${r.max} tegn. Rubrikken kan springes over.`)),
+      el('p', { class: 'sb-lille sb-forklaring' }, `Højst ${r.max} tegn. ${r.gruppe === 'Supplerende beskrivelse' ? 'Noten kan springes over.' : 'Rubrikken kan kun stå tom, når I ikke har en aftale.'}`)),
     el('div', { class: 'sb-guide-nav' },
       el('button', { type: 'button', class: 'sb-knap', disabled: gIndex === 0, onclick: () => flyt(-1) }, 'Forrige rubrik'),
       el('button', { type: 'button', class: 'sb-knap pri', disabled: gIndex === liste.length - 1, onclick: () => flyt(1) }, 'Næste rubrik'),
@@ -229,7 +231,7 @@ function feltEl(f) {
   let fs0;
   fs0 = el('fieldset', { class: 'sb-felt', id: 'felt-' + f.nr },
     el('legend', {}, el('b', {}, f.nr + '. '), f.rubrik, f.multi ? el('small', {}, ' (flere valg)') : null),
-    el('p', { class: 'sb-maerke' }, el('span', { class: erObligatorisk(f) ? 'sb-oblig' : null }, erObligatorisk(f) ? 'Obligatorisk' : 'Kan springes over'),
+    el('p', { class: 'sb-maerke' }, el('span', { class: 'sb-oblig' }, feltMaerke(f)),
       kortLinje(f.maal) ? ' · Linje på det lille kort: ' + kortLinje(f.maal) : ''),
     f.valg.map((o) => el('label', { class: 'sb-valg' },
       el('input', { type: 'checkbox', checked: x.v.includes(o.id), disabled: udelukket.has(o.id), title: udelukket.has(o.id) ? 'Kan ikke vælges sammen med et valgt valg' : null,
@@ -246,7 +248,9 @@ function feltEl(f) {
 }
 
 function valgFane() {
-  const ud = [el('h2', {}, 'Alle felter'), el('p', {}, 'Hvert felt har valg, som overføres til kortets rubrik og til dokumentet. Eget valg bruges begge steder.')];
+  const ud = [el('h2', {}, 'Alle felter'), el('p', {}, 'Hvert felt har valg, som overføres til kortets rubrik og til dokumentet. Eget valg bruges begge steder.'),
+    el('p', { class: 'sb-forklaring' }, 'Alle linjer på det lille systemkort om meldinger og modspil udfyldes, når I har en aftale. Har I ingen, markeres feltet "Tomt". Kilde: ',
+      el('a', { href: 'https://www.bridge.dk/lov/love17/n95.htm' }, 'DBf’s turneringsbestemmelser § 113 B'), ' (gyldige fra 1. september 2025).')];
   let sek = 0;
   for (const f of valgData.felter) {
     if (f.sektion !== sek) { sek = f.sektion; ud.push(el('h3', {}, 'Sektion ' + sek + ': ' + f.sektionsnavn)); }

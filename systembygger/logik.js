@@ -145,8 +145,8 @@ export function effektiveSvar(system, valgData, rubrikker) {
 
 /** Felt 1–3 (grundsystem, mindste styrke og 1NT) udfyldes altid; alle andre kan markeres som tomme. */
 export const kanVaereTom = (felt) => felt.nr > 3;
-/** Efter DBf's vejledning skal åbningerne på 1- og 2-trinnet have fordeling og honnørpoint; resten kan springes over. */
-export const erObligatorisk = (felt) => felt.maal === 'grundsystem' || /^aab-(1[cdhs]|1nt|2[cdhs]|2nt)-besk$/.test(felt.maal);
+/** DBf's turneringsbestemmelser § 113 B: alle rubrikker om meldinger og modspil udfyldes, når parret har en aftale. Felt 1–3 har alle par en aftale om. */
+export const feltMaerke = (felt) => (kanVaereTom(felt) ? 'Obligatorisk, hvis I har en aftale' : 'Obligatorisk');
 const erTom = (system, f) => (system.valg || {})[f.id]?.tomt === true;
 
 /** Rubrikker, hvor alle tilhørende felter er markeret som tomme. De tæller ikke som mangler. */
