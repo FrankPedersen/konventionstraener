@@ -48,6 +48,9 @@ teksten ("a sjældent, b aldrig") går i rubrikken "Bluff: hyppighed" på det st
 - Felt 57–66: åbning og svar på 1♣ og 1♦, og de linjer på det lille kort, der ikke kunne udfyldes (svar på 1NT-indmelding,
   1NT i 4. hånd, minorspring, Multi, svag 3- og 4-åbning, farveskift). Numrene fortsætter fra 57, så gemte systemer passer.
 - Felt 22 har "Amerikansk Stayman (3♣)" (kilde: viden/2-over-1-makker2.html, ét trin højere end over 1NT).
-- Hvert felt viser "Obligatorisk" eller "Kan springes over" og linjen på det lille kort. Obligatorisk er åbningerne på 1- og
-  2-trinnet (DBf's vejledning, sidst ændret 2003; Klubhåndbogen er ikke læst).
+- Hvert felt viser et mærke og linjen på det lille kort. Mærkerne følger DBf's turneringsbestemmelser, gyldige fra
+  1. september 2025 (https://www.bridge.dk/lov/love17/n95.htm, læst 24. december 2026), og afløser vejledningen fra 2003:
+  § 113 B: alle rubrikker om meldinger og modspil udfyldes normalt; en rubrik bør kun stå tom, når parret ingen aftale har.
+  Felt 1–3 viser "Obligatorisk", felt 4–66 "Obligatorisk, hvis I har en aftale". Bluff (§ 112 B) og valg af åbningsudspil
+  for alle kortkombinationer (§ 113 B 3) viser "Obligatorisk".
 - Niveauet vælges under Start; Guiden viser det på en kort linje.
