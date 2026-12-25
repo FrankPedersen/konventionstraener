@@ -58,4 +58,4 @@ Et kort har samme `id` som konventionen i `data/konventioner.json`, når der fin
 
 ## Designskabelon
 
-Læs `docs/DESIGN.md`, før en side oprettes eller ændres. Fælles farver og mål står i `tokens.css` (kilden i Forside).
+Læs `docs/DESIGN.md`, før en side oprettes eller ændres. Fælles farver og mål står i `tokens.css` (kilden i Forside). Kør `node tools/tjek_design.mjs` efter ændringer i stilark; den fejler ved nye løse afstande og farver.

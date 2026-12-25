@@ -45,7 +45,7 @@
 .mb-tabel th,.mb-tabel td{ border:1px solid var(--sg-hairline); padding:.35rem .25rem; text-align:center; font-size:.9375rem; overflow-wrap:anywhere; }
 .mb-tabel th{ background:var(--sg-canvas); font-size:.8125rem; }
 .mb-tabel .alert{ font-size:.75rem; color:var(--sg-negative-deep); vertical-align:super; }
-.mb-kasse{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; max-width:26rem; }
+.mb-kasse{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:var(--sg-space-xs); max-width:26rem; }
 .mb-kasse button{ font:inherit; min-height:44px; min-width:0; padding:0; border-radius:var(--sg-radius-sm); border:1px solid var(--sg-mute); background:#fff; color:var(--sg-ink); cursor:pointer; }
 .mb-kasse button:disabled{ opacity:.3; cursor:not-allowed; }
 .mb-kasse button.valgt{ outline:3px solid #e0b34a; }
@@ -57,7 +57,7 @@
 .mb-opg{ border-left:4px solid #e0b34a; background:#fffaf0; padding:var(--sg-space-sm) var(--sg-space-lg); border-radius:0 var(--sg-radius-md) var(--sg-radius-md) 0; margin:var(--sg-space-md) 0; }
 .mb-facit{ list-style:none; padding:0; margin:var(--sg-space-sm) 0; }
 .mb-facit li{ padding:var(--sg-space-xs) 0; border-top:1px solid var(--sg-hairline); }
-@media (max-width:420px){ .mb-filt{ padding:var(--sg-space-sm); gap:4px; } .mb-plads{ font-size:.8125rem; padding:4px; } .mb-kasse button{ font-size:.875rem; } .mb input.n{ width:3rem; } }
+@media (max-width:420px){ .mb-filt{ padding:var(--sg-space-sm); gap:var(--sg-space-xs); } .mb-plads{ font-size:.8125rem; padding:var(--sg-space-xs); } .mb-kasse button{ font-size:.875rem; } .mb input.n{ width:3rem; } }
 @media (max-width:360px){ .mb-boks{ padding:var(--sg-space-md); } }
 
 /* Bevægelse (docs/DESIGN.md, "Bevægelse"): kun nye meldinger og den netop åbnede gennemgang. */

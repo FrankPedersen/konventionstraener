@@ -1,4 +1,4 @@
-// Accepttest: trænerne og siderne uden for viden/ har ingen vandret scroll ved 320, 390 og 1280 px på dansk og engelsk
+// Accepttest: trænerne og siderne uden for viden/ har ingen vandret scroll ved 320, 390, 768 og 1280 px på dansk og engelsk
 // (viden/ tjekkes af tools/tjek_viden_320.mjs). Hver træner tegner og besvarer alle hænder i sin pulje (med hint,
 // bonusspørgsmål og slutbillede), så en enkelt lang farve også fanges; de øvrige sider måles ved start og med alt foldet
 // ud. Modspilsaftalernes og de øvrige siders knapper trykkes der ikke på. Kører ca. 30 min. Kræver Node 22+ og Chrome
@@ -173,7 +173,7 @@ async function fane(bredde, højde = 800) {
 }
 
 
-const BREDDER = [320, 390, 1280];
+const BREDDER = [320, 390, 768, 1280];
 const SIDER = ['', '404.html', 'multi-svar-traener.html', 'modspilsaftaler.html', 'makkeraftaler.html', 'mine-konventioner.html',
   'grundsystemer/', 'meldebord/', 'systembygger/'];
 const data = JSON.parse(readFileSync(join(ROD, 'data/konventioner.json')));

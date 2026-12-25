@@ -32,7 +32,7 @@ main{ flex:1 1 620px; min-width:0; background:var(--sg-canvas); border-radius:va
     border:1px solid var(--sg-ink); border-radius:var(--sg-radius-md); margin-bottom:var(--sg-space-sm); }
 #q::placeholder{ color:var(--sg-body); }
 #cnt{ font-size:.75rem; line-height:1rem; color:var(--sg-body); padding:var(--sg-space-xs) 0 var(--sg-space-md); border-bottom:1px solid var(--sg-canvas-soft); }
-.toc{ display:flex; flex-direction:column; gap:2px; padding-top:var(--sg-space-md); }
+.toc{ display:flex; flex-direction:column; gap:var(--sg-space-xxs); padding-top:var(--sg-space-md); }
 .tp{ display:flex; flex-direction:column; gap:1px; padding-bottom:var(--sg-space-sm); }
 .toc a{ display:block; text-decoration:none; padding:6px var(--sg-space-md); border-radius:var(--sg-radius-sm); }
 .toc a.lp{ font-size:.9375rem; font-weight:600; line-height:1.3; color:var(--sg-ink); }
@@ -97,7 +97,7 @@ main tr.gruppe > td{ border-top:2px solid var(--sg-mute); }
 .k-brun{ background:#f7ebe0; } .k-rosa{ background:#f4e3e3; } .k-gra{ background:#f2f2f2; }
 .doc ul.legend{ list-style:none; margin:0 0 var(--sg-space-xl); padding:0; display:flex; flex-wrap:wrap; gap:var(--sg-space-sm); max-width:none; }
 .doc ul.legend li{ padding:7px 11px; border-radius:var(--sg-radius-pill); border:1px solid rgba(26,26,26,.1); font-size:.875rem; line-height:1.3; }
-.doc ul.legend strong{ font-weight:600; margin-right:4px; }
+.doc ul.legend strong{ font-weight:600; margin-right:var(--sg-space-xs); }
 
 /* indhold fra Claude Design-eksporten (systemet for Makker 2 & mig): inline-styles, derfor !important på skrift */
 main.export th{ font-family:var(--sg-sans) !important; font-size:.8125rem !important; font-weight:600 !important; }
