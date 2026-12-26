@@ -1,5 +1,5 @@
-// Accepttest (SPEC-sidefod.md): sidefoden er ens med forsidens efter målene under Afklaret i
-// ../Forside/docs/specs/SPEC-ny-forside.md. Siderne vises fra en lokal webserver i Chrome uden vindue, eller med --live
+// Accepttest: sidefoden er ens på alle sider med afstande fra skalaen i docs/DESIGN.md. Under 1000 px er de fire grupper
+// foldet sammen og åbnes med et tryk; fra 1000 px står de åbne som kolonner. Siderne vises fra en lokal webserver i Chrome uden vindue, eller med --live
 // fra www.kontraktbridge.dk/konventionstraener/ (SPEC-tjek-live.md).
 //
 //   node tools/tjek_sidefod.mjs                    før fletning: tjekker siderne fra arbejdsmappen
@@ -83,29 +83,31 @@ const åbn = async (side, bredde, højde = 900) => {
 };
 const MÅL = `(() => {
   const f = document.querySelector('#sidefod .sf');
+  const foldet = [...f.querySelectorAll('details')].map((d) => !d.open);
+  const faner = [...f.querySelectorAll('summary')].map((s) => s.tabIndex);
+  const lukket = Math.round(f.getBoundingClientRect().height);
+  const greb = [...f.querySelectorAll('summary')].map((s) => Math.round(s.getBoundingClientRect().height));
+  [...f.querySelectorAll('details')].forEach((d) => { d.open = true; });
   const t = (e) => e.textContent.replace(/\\s+/g, ' ').trim();
   const k = (e) => e.getBoundingClientRect();
   const cs = getComputedStyle(f);
   const logo = f.querySelector('.sf-logo');
   const links = [...f.querySelectorAll('nav a')];
-  const li = [...f.querySelectorAll('nav li')];
   const knap = f.querySelector('a.sf-knap');
   const navn = f.querySelector('a.sf-navn');
   const titel = f.querySelector('h2');
   return {
-    højde: Math.round(k(f).height),
+    foldet, faner, greb, højde: lukket,
     kolonner: [...f.querySelectorAll('nav')].map((n) => ({ titel: t(n.querySelector('h2')), links: [...n.querySelectorAll('a')].map((a) => [t(a), a.getAttribute('href')]) })),
     polstring: [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft].join(' '),
     skrift: cs.fontSize + '/' + getComputedStyle(links[0]).lineHeight,
     hjørne: cs.borderTopLeftRadius,
     logo: [Math.round(k(logo).width), Math.round(k(logo).height)],
     rækker: links.map((a) => Math.round(k(a).height)),
-    afstand: Math.round(k(li[1]).top - k(li[0]).bottom),
     titel: getComputedStyle(titel).fontSize + '/' + getComputedStyle(titel).lineHeight,
     samme: Math.abs((k(knap).top + k(knap).height / 2) - (k(navn).top + k(navn).height / 2)) < 2,
     knapHøjde: Math.round(k(knap).height),
     knap: t(knap),
-    linje: f.querySelector('.sf-om p')?.getClientRects().length > 0,
     legal: f.querySelector('.sf-legal').innerText.replace(/\\s+/g, ' ').trim(),
     ud: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     tekst: t(f),
@@ -125,18 +127,19 @@ try {
       const f = await kør(MÅL);
       const hvor = `${side} ved ${bredde} px`;
       tjek(JSON.stringify(f.kolonner) === JSON.stringify(KOLONNER('da')), `${hvor}: Trænere og Opslag i rigtig rækkefølge`, JSON.stringify(f.kolonner));
-      tjek(f.skrift === '14px/20px' && f.titel === '11px/16px' && f.hjørne === '20px', `${hvor}: 14/20 px, titler 11/16 px og hjørner 20 px`, JSON.stringify([f.skrift, f.titel, f.hjørne]));
+      tjek(f.skrift === '14px/20px' && f.titel === (bredde === 1280 ? '14px/20px' : '16px/24px') && f.hjørne === '24px', `${hvor}: tekst 14/20 px, titler ${bredde === 1280 ? '14/20' : '16/24'} px og hjørner 24 px`, JSON.stringify([f.skrift, f.titel, f.hjørne]));
       tjek(!/Aftaler og notater|Om mig\b(?! og kontakt)|Skriv til mig/.test(f.tekst), `${hvor}: Om mig, Kontakt og Aftaler og notater er væk`, f.tekst.slice(0, 120));
       if (bredde === 1280) {
-        tjek(f.polstring === '24px 28px 18px 28px' && f.logo[0] === 32 && f.afstand === 4 && f.knapHøjde === 36 && f.linje, `${hvor}: polstring 24/28 px, logo 32 px, 4 px mellem links, knappen 36 px og linjen`, JSON.stringify([f.polstring, f.logo, f.afstand, f.knapHøjde, f.linje]));
-        tjek(f.legal === '© 2026 Frank Pedersen', `${hvor}: ©-linjen`, f.legal);
-        tjek(f.knap === 'Om mig og kontakt →', `${hvor}: knappen med pil`, f.knap);
+        tjek(f.polstring === '24px 24px 24px 24px' && f.logo[0] === 32 && f.knapHøjde === 44, `${hvor}: polstring 24 px, logo 32 px og knappen 44 px`, JSON.stringify([f.polstring, f.logo, f.knapHøjde]));
+        tjek(f.foldet.every((x) => !x) && f.faner.every((x) => x === -1), `${hvor}: grupperne står åbne og kan ikke foldes`, JSON.stringify([f.foldet, f.faner]));
+        tjek(f.rækker.every((h) => h >= 28), `${hvor}: alle links har mindst 28 px rækkehøjde`, f.rækker.join());
       } else {
-        tjek(f.polstring === '18px 18px 14px 18px' && f.logo[0] === 30 && f.afstand === 2 && !f.linje, `${hvor}: polstring 18 px, logo 30 px, 2 px mellem links og uden linjen`, JSON.stringify([f.polstring, f.logo, f.afstand, f.linje]));
+        tjek(f.polstring === '16px 16px 16px 16px' && f.logo[0] === 32, `${hvor}: polstring 16 px og logo 32 px`, JSON.stringify([f.polstring, f.logo]));
         tjek(f.samme && f.knapHøjde >= 44, `${hvor}: logo og knappen på én række, med en trykflade på 44 px`, JSON.stringify([f.samme, f.knapHøjde]));
-        tjek(f.rækker.every((h) => h >= 24), `${hvor}: alle links har mindst 24 px rækkehøjde`, f.rækker.join());
-        tjek(f.legal === '© 2026 Frank Pedersen · Gratis bridgetræning i browseren', `${hvor}: ©-linjen`, f.legal);
+        tjek(f.foldet.every((x) => x) && f.faner.every((x) => x === 0) && f.højde <= 340, `${hvor}: grupperne er foldet sammen, og sidefoden er højst 340 px`, JSON.stringify([f.foldet, f.faner, f.højde]));
+        tjek(f.greb.every((h) => h >= 44) && f.rækker.every((h) => h >= 44), `${hvor}: grupper og links har mindst 44 px trykflade`, JSON.stringify([f.greb, f.rækker]));
       }
+      tjek(f.legal === '© 2026 Frank Pedersen. Alle rettigheder forbeholdes' && f.knap === 'Om mig og kontakt', `${hvor}: ©-linjen og knappen`, JSON.stringify([f.legal, f.knap]));
       tjek(f.ud <= 0, `${hvor}: intet stikker ud`, `${f.ud} px`);
     }
     await åbn(side, 320, 700);
@@ -161,7 +164,7 @@ try {
   if (LIVE) for (let i = 0; i < 100 && (await kør('document.readyState')) !== 'complete'; i++) await vent(100);
   const en = await kør(MÅL);
   tjek(JSON.stringify(en.kolonner) === JSON.stringify(KOLONNER('en')), 'Engelsk: kolonnerne', JSON.stringify(en.kolonner));
-  tjek(/Free bridge training in the browser\. Made by Frank Pedersen\./.test(en.tekst) && en.knap === 'About me and contact →', 'Engelsk: linjen og knappen', en.tekst.slice(0, 120));
+  tjek(/All rights reserved/.test(en.tekst) && en.knap === 'About me and contact', 'Engelsk: ©-linjen og knappen', en.tekst.slice(0, 120));
 
   // Skærmbillederne: kun sidefoden.
   if (BILLEDER) {
