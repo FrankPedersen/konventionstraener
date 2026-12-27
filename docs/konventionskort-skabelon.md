@@ -57,7 +57,7 @@ Rækkefølgen er fast. De fem nummererede afsnit vises altid, også når de er t
 |---|---|
 | `gron` | Naturlig / støtte |
 | `bla` | Kaptajn / rundekrav |
-| `gul` | Specialaftale, alertér |
+| `gul` | Specialaftale, alerteres |
 | `brun` | Sans / jævn |
 | `rosa` | Spærrende / advarsel |
 | `gra` | Definition / pas |

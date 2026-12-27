@@ -97,7 +97,7 @@ function exModspil(e){
 const tom = t => `<p class="tom">${t}</p>`;
 
 const NOEGLER = {
-  melding: [['gron','Naturlig / støtte'],['bla','Kaptajn / rundekrav'],['gul','Specialaftale, alertér'],['brun','Sans / jævn'],['rosa','Spærrende / advarsel'],['gra','Definition / pas']],
+  melding: [['gron','Naturlig / støtte'],['bla','Kaptajn / rundekrav'],['gul','Specialaftale, alerteres'],['brun','Sans / jævn'],['rosa','Spærrende / advarsel'],['gra','Definition / pas']],
   modspil: [['kald','Kald / opmuntrende'],['afvis','Afvisning / advarsel'],['antal','Antal'],['farvevalg','Farvevalg'],['udspil','Udspilskort'],['gra','Definition / regel']],
 };
 const NOEGLE = NOEGLER.melding;
