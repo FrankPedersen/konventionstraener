@@ -33,7 +33,7 @@
   .hero .deck{ font-size:1rem; line-height:1.5; }
   @media (max-width:600px){ .hero .deck{ display:none; } }
 
-  .progress{ display:flex; gap:6px; margin:0 0 var(--sg-space-lg); }
+  .progress{ display:flex; gap:var(--sg-space-sm); margin:0 0 var(--sg-space-lg); }
   .progress i{ flex:1; height:6px; border-radius:var(--sg-radius-pill); background:var(--sg-hairline); position:relative; overflow:hidden; }
   .progress i.done::after, .progress i.current::after{ content:""; position:absolute; inset:0; background:var(--sg-primary); }
   .progress i.wrong::after{ background:var(--sg-negative-deep); }

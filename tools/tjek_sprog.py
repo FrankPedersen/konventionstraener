@@ -40,8 +40,8 @@ FODHARNESK = r'''
 const src = require('fs').readFileSync('assets/footer.js', 'utf8');
 const ud = {};
 for (const lang of ['da', 'en']) {
-  const el = { innerHTML: '' };
-  const document = { getElementById: () => el, currentScript: { getAttribute: () => 'assets/footer.js' },
+  const el = { innerHTML: '', querySelectorAll: () => [] };
+  const document = { getElementById: () => el, querySelector: () => null, currentScript: { getAttribute: () => 'assets/footer.js' },
                      head: { appendChild() {} }, createElement: () => ({}) };
   new Function('window', 'document', src)({ LANG: lang }, document);
   ud[lang] = el.innerHTML;

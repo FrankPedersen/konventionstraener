@@ -28,8 +28,8 @@ css = re.search(r'<style>(.*?)</style>', src, re.S).group(1)
 css = re.sub(r'@media \(prefers-color-scheme: dark\)\{ :root:not\(\[data-theme="light"\]\)\{.*?\}\}\n', '', css, flags=re.S)
 css = re.sub(r':root\[data-theme="dark"\]\{.*?\}\n', '', css, flags=re.S)
 assert 'prefers-color-scheme: dark' not in css and 'data-theme' not in css
-css = css.replace(':root{', ':host{display:block;', 1).replace('--canvas:#f4f4f3', '--canvas:var(--sg-canvas-soft,#f2f3f4)', 1)
-css = re.sub(r'\nbody\{.*?\}\n', '\n.kk-body{color:var(--ink);font:16px/1.6 var(--sans);padding:24px 0 64px}\n', css, count=1, flags=re.S)
+css = css.replace(':root{', ':host{display:block;', 1).replace('--canvas:#f4f4f3', '--canvas:var(--sg-canvas-soft)', 1)
+css = re.sub(r'\nbody\{.*?\}\n', '\n.kk-body{color:var(--ink);font:16px/1.6 var(--sans);padding:var(--sg-space-xl) 0 var(--sg-space-3xl)}\n', css, count=1, flags=re.S)
 markup = re.search(r'(<div class="wrap">.*?\n</div>)\n', src, re.S).group(1)
 script = re.search(r'<script>\n(.*?)</script>', src, re.S).group(1)
 # ⓘ i trænerne bruger de samme visningsfunktioner: fra KATEGORI til vaelg(), uden sidens egen opstart
