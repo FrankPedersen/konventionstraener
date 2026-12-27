@@ -13,7 +13,7 @@
   var CSS = `/*CSS*/`;
   // Kortet står til venstre under titlen i stedet for centreret som på Viden, og uden noten under kortet
   var HINT_CSS = '.kk-body{padding:0}.ramme{justify-items:start}.ramme > p{display:none}.kompakt{justify-self:start;max-width:40rem}'
-    + '.kk-sprog{margin:0 0 8px;font-size:.85rem;color:var(--mute)}';
+    + '.kk-sprog{margin:0 0 var(--sg-space-sm);font-size:.85rem;color:var(--mute)}';
 
   var style = document.createElement('style');
   style.textContent = '.kk-i{position:relative;display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;'
@@ -23,7 +23,7 @@
     + '.kk-i:hover{color:var(--sg-ink,#1c1c1b)}'
     + '.kk-i[aria-expanded="true"]{background:var(--sg-ink,#1c1c1b);border-color:var(--sg-ink,#1c1c1b);color:#fff}'
     + '.kk-i:focus-visible{outline:2px solid #ff9f4a;outline-offset:2px}'
-    + '.kk-hint{margin:16px 0 0}'
+    + '.kk-hint{margin:var(--sg-space-lg) 0 0}'
     + '@media print{.kk-i,.kk-hint{display:none}}';
   document.head.appendChild(style);
 
