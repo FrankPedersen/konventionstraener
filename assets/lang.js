@@ -27,7 +27,7 @@
     return out;
   };
 
-  var WORDS = { 'Makker': 'Partner', 'Modstander': 'Opponent', 'Dig': 'You', 'Pas': 'Pass',
+  var WORDS = { 'Makker': 'Partner', 'Modstander': 'Opponent', 'Dig': 'You', 'Pas': 'Pass', 'Straf': 'Penalty', 'Oplysende': 'Takeout',
     'Åbner': 'Opener', 'Svarer': 'Responder', 'Indmelder': 'Overcaller', 'Modspiller': 'Defender', 'Genåbner': 'Balancer',
     'Dobler': 'Doubler', 'Fortsætter': 'Advancer', 'Spørger': 'Asker', 'Fjerde hånd': 'Fourth seat', 'Anden hånd': 'Second seat',
     'Nord': 'North', 'Øst': 'East', 'Syd': 'South', 'Vest': 'West' };

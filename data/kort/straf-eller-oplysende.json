@@ -1,0 +1,103 @@
+{
+ "skabelon": "konvention/3",
+ "type": "melding",
+ "id": "straf-eller-oplysende",
+ "navn": "Dobling: straf eller oplysende",
+ "undertitel": "Hvad makkers dobling betyder, afgøres af meldeforløbet",
+ "kilde": "kwbridge.com (Penalty doubles and exceptions); kildetjek 28. december 2026 · træneren pools/straf-eller-oplysende.json",
+ "kategori": "konkurrence",
+ "noegle": "bla",
+ "formaal": "At kunne afgøre, om en dobling skal stå som straf, eller om makker beder om en melding.",
+ "forveksles": [
+  "Lightner-dobling",
+  "Udspilsdirigerende dobling",
+  "Støttedobling"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Makker",
+    "1♠"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "2♠"
+   ],
+   [
+    "Modstander",
+    "3♣"
+   ],
+   [
+    "Makker",
+    "Dobl"
+   ]
+  ],
+  "tekst": "Makker har doblet, og du skal vide, om doblingen er straf, før du melder videre.",
+  "gaelderFor": "De klare forløb; aftaler for højere niveauer varierer"
+ },
+ "kortfortalt": "Har vi fundet trumffarven, vist styrke i sans-forløbet eller redoblet, er doblingen straf. En tidlig dobling uden fit er oplysende.",
+ "meldinger": [
+  {
+   "gruppe": "Straf"
+  },
+  {
+   "bud": "Fit fundet",
+   "noegle": "rosa",
+   "viser": "Vi har meldt og støttet en trumffarve, og modparten melder videre"
+  },
+  {
+   "bud": "1NT-indmelding",
+   "noegle": "rosa",
+   "viser": "Modparten har meldt 1NT ind over vores åbning"
+  },
+  {
+   "bud": "Efter XX eller strafpas",
+   "noegle": "rosa",
+   "viser": "Vi har redoblet, doblet for styrke eller passet en dobling til straf"
+  },
+  {
+   "gruppe": "Oplysende"
+  },
+  {
+   "bud": "Tidligt og lavt",
+   "noegle": "gron",
+   "viser": "Direkte dobling, negativ dobling og genåbning"
+  },
+  {
+   "bud": "Modparten har støttet",
+   "noegle": "gron",
+   "viser": "De har meldt og støttet, og vi har ikke fundet fit (også responsiv dobling)"
+  }
+ ],
+ "fortsaettelser": [],
+ "indmelding": [
+  {
+   "situation": "Makker dobler på højt niveau, eller efter vores egen 1NT-åbning",
+   "noegle": "gra",
+   "regel": "Aftalerne varierer; træneren har ikke disse forløb."
+  },
+  {
+   "situation": "Maksimaldobling er aftalt, og modparten melder 3 i farven lige under vores",
+   "noegle": "gra",
+   "regel": "Doblingen er en invit og ikke straf."
+  }
+ ],
+ "eksempler": [],
+ "faldgruber": [
+  "Samme dobling kan betyde to ting alt efter, om vi har fundet fit.",
+  "En dobling af en kunstig melding handler om udspillet, ikke om straf."
+ ],
+ "relaterede": [
+  "Maksimaldobling",
+  "Strafpas af makkers dobling",
+  "Responsiv dobling"
+ ],
+ "traener": {
+  "url": "traener.html?k=straf-eller-oplysende",
+  "pool": "pools/straf-eller-oplysende.json"
+ }
+}

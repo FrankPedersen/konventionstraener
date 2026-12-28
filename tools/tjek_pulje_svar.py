@@ -22,6 +22,10 @@ for fil in sorted(glob.glob('pools/*.json')):
         continue  # markeringstrænernes puljer har deres eget format
     for h in pulje['hands']:
         s = pulje['situations'][h['situation']]
+        if s.get('valg'):   # opgaver uden hånd har deres egne knapper
+            if h['correct'] not in s['valg']:
+                fejl[(pid, h['situation'], h['correct'])] += 1
+            continue
         lavest = max([rang(c) for _, c in s['auction'] if rang(c) is not None] or [0]) + 1
         calls = [knap(c) for c in s['calls']]
         for facit in [h['correct']] + [h[p]['correct'] for p in ('grund', 'klub', 'turnering') if h.get(p)]:
