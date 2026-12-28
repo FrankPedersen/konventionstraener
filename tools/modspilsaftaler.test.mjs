@@ -99,12 +99,12 @@ test('kortet viser den valgte metode øverst som Din aftale', () => {
   assert.match(s, /Andre varianter/);
 });
 
-test('quizzen tager kun de valgte metoders spørgsmål, og alle 48 ved Alle varianter', () => {
-  assert.equal(quiz.spoergsmaal.length, 48);
+test('quizzen tager kun de valgte metoders spørgsmål, og alle 50 ved Alle varianter', () => {
+  assert.equal(quiz.spoergsmaal.length, 50);
   const valgte = M.spoergsmaal(quiz, kompendiet(), false);
   assert.equal(valgte.length, 16);
   assert.ok(valgte.every((s) => kompendiet()[s.kategori] === s.metode));
-  assert.equal(M.spoergsmaal(quiz, kompendiet(), true).length, 48);
+  assert.equal(M.spoergsmaal(quiz, kompendiet(), true).length, 50);
   assert.equal(M.spoergsmaal(quiz, kompendiet(), false, 'kald').length, 2);
   assert.equal(M.spoergsmaal(quiz, kompendiet(), true, 'kald').length, 6);
 });
