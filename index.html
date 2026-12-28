@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-E2C3sC/7mEfJ+jXkqK3rxT0++cf1FH8Fs6VeiWhkEtM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BlVrVILg0Rk0D1ViPilQLCsP6AKn/iTrtmTyOTA8XfE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Konventionstræner</title>
@@ -173,7 +173,7 @@ const DELKONTRAKTEN = () => `<a class="egne" href="delkontrakten/"><span class="
   + `<span class="egne-pil" aria-hidden="true">→</span></a>`;
 
 // Grundsystemerne har én fælles indgang: ét kort med et link pr. system til Grundsystemer-siden.
-const SYSTEMORDEN = ['2-over-1', 'dansk-bridge-standard', 'nordisk-standard', 'polsk-klor', 'praecisionskloer', 'center-system'];
+const SYSTEMORDEN = ['2-over-1', 'dansk-bridge-standard', 'nordisk-standard', 'polsk-klor', 'praecisionskloer', 'center-system', 'acol'];
 function systemvalg(items){
   const plads = k => SYSTEMORDEN.indexOf(k.id.replace('grundsystem-', ''));
   const links = [...items].sort((a, b) => plads(a) - plads(b)).map(k => `<a class="pill" href="grundsystemer/#${esc(k.id.replace('grundsystem-', ''))}">${suits(k.titel.replace(/^[^:]+: /, ''))}</a>`).join('');
