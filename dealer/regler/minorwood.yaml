@@ -1,0 +1,55 @@
+Minorwood
+beskrivelse: 4 i den aftalte minor spørger efter nøglekort (1430).
+
+# Kilder: Cuebids: Minorwood. Kildetjek 28. december 2026.
+# Træneren dækker kun den fælles kerne; resten står under uden_for.
+
+situationer:
+
+  - id: mw_kl
+    forloeb: "1♦ - Pas - 2♣ - Pas - 3♣ - Pas - 4♣ - Pas - ?"
+    forudsaetning: "kloer >= 4 og ruder >= 4 og hp >= 11 og hp <= 19"
+    uden_for:
+      - "noeglekort(kloer) >= 5"
+      - "kloer >= 7"
+    regler:
+      - melding: "4♦"
+        betingelse: "noeglekort(kloer) == 1 eller noeglekort(kloer) == 4"
+        viser: "1. trin: 1 eller 4 nøglekort"
+        viser_en: "First step: 1 or 4 key cards"
+      - melding: "4♥"
+        betingelse: "noeglekort(kloer) == 0 eller noeglekort(kloer) == 3"
+        viser: "2. trin: 0 eller 3 nøglekort"
+        viser_en: "Second step: 0 or 3 key cards"
+      - melding: "4♠"
+        betingelse: "noeglekort(kloer) == 2 og ikke har_dame(kloer)"
+        viser: "3. trin: 2 nøglekort uden trumfdamen"
+        viser_en: "Third step: two key cards without the trump queen"
+      - melding: "4NT"
+        betingelse: "noeglekort(kloer) == 2 og har_dame(kloer)"
+        viser: "4. trin: 2 nøglekort med trumfdamen"
+        viser_en: "Fourth step: two key cards with the trump queen"
+
+  - id: mw_ru
+    forloeb: "1♠ - Pas - 2♦ - Pas - 3♦ - Pas - 4♦ - Pas - ?"
+    forudsaetning: "spar >= 5 og ruder >= 4 og hp >= 11 og hp <= 19"
+    uden_for:
+      - "noeglekort(ruder) >= 5"
+      - "ruder >= 7"
+    regler:
+      - melding: "4♥"
+        betingelse: "noeglekort(ruder) == 1 eller noeglekort(ruder) == 4"
+        viser: "1. trin: 1 eller 4 nøglekort"
+        viser_en: "First step: 1 or 4 key cards"
+      - melding: "4♠"
+        betingelse: "noeglekort(ruder) == 0 eller noeglekort(ruder) == 3"
+        viser: "2. trin: 0 eller 3 nøglekort"
+        viser_en: "Second step: 0 or 3 key cards"
+      - melding: "4NT"
+        betingelse: "noeglekort(ruder) == 2 og ikke har_dame(ruder)"
+        viser: "3. trin: 2 nøglekort uden trumfdamen"
+        viser_en: "Third step: two key cards without the trump queen"
+      - melding: "5♣"
+        betingelse: "noeglekort(ruder) == 2 og har_dame(ruder)"
+        viser: "4. trin: 2 nøglekort med trumfdamen"
+        viser_en: "Fourth step: two key cards with the trump queen"

@@ -1,0 +1,430 @@
+{
+ "skabelon": "konvention/3",
+ "type": "melding",
+ "id": "minorwood",
+ "navn": "Minorwood",
+ "undertitel": "4 i den aftalte minor spørger efter nøglekort",
+ "kilde": "Cuebids: Minorwood. Kildetjek 28. december 2026 · træneren pools/minorwood.json",
+ "kategori": "slem",
+ "noegle": "gul",
+ "alert": "4 i minoren alerteres",
+ "formaal": "At spørge efter nøglekort uden at komme over udgangen i minoren.",
+ "forveksles": [
+  "1430 med 4NT",
+  "Kickback",
+  "4 i minor som spærremelding"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Dig",
+    "1♦"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Makker",
+    "2♣"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "3♣"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Makker",
+    "4♣"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Klør er klart aftalt i et udgangskrav, og makker melder 4♣.",
+  "gaelderFor": "Aftalt minor i udgangskrav uden indmelding"
+ },
+ "kortfortalt": "4 i den aftalte minor er nøglekortspørgsmål. Svarene følger 1430: 1 eller 4, 0 eller 3, 2 uden dame og 2 med dame.",
+ "meldinger": [
+  {
+   "bud": "4♦",
+   "noegle": "gul",
+   "viser": "1. trin efter 4♣: 1 eller 4 nøglekort"
+  },
+  {
+   "bud": "4♥",
+   "noegle": "gul",
+   "viser": "2. trin: 0 eller 3"
+  },
+  {
+   "bud": "4♠",
+   "noegle": "bla",
+   "viser": "3. trin: 2 uden trumfdamen"
+  },
+  {
+   "bud": "4NT",
+   "noegle": "bla",
+   "viser": "4. trin: 2 med trumfdamen"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Ruder som trumf",
+   "auction": [
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "4♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "4♥",
+     "noegle": "gul",
+     "viser": "1 eller 4 nøglekort"
+    },
+    {
+     "bud": "4♠",
+     "noegle": "gul",
+     "viser": "0 eller 3"
+    },
+    {
+     "bud": "4NT",
+     "noegle": "bla",
+     "viser": "2 uden trumfdamen"
+    },
+    {
+     "bud": "5♣",
+     "noegle": "bla",
+     "viser": "2 med trumfdamen"
+    }
+   ]
+  }
+ ],
+ "indmelding": [
+  {
+   "situation": "Modparten melder ind",
+   "noegle": "gra",
+   "regel": "I konkurrence er 4 i minoren ikke Minorwood, medmindre andet er aftalt."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "4♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     11,
+     10,
+     6
+    ],
+    "H": [
+     13
+    ],
+    "D": [
+     12,
+     11,
+     4,
+     2
+    ],
+    "C": [
+     12,
+     10,
+     4,
+     2
+    ]
+   },
+   "svar": "4♦",
+   "forklaring": "13 hp og fordelingen 4-1-4-4: 4♦. Meldingen viser: 1. trin: 1 eller 4 nøglekort."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "4♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12,
+     10
+    ],
+    "H": [
+     14,
+     11,
+     9
+    ],
+    "D": [
+     14,
+     11,
+     8,
+     4
+    ],
+    "C": [
+     13,
+     7,
+     5,
+     2
+    ]
+   },
+   "svar": "4♥",
+   "forklaring": "15 hp og fordelingen 2-3-4-4: 4♥. Meldingen viser: 2. trin: 0 eller 3 nøglekort."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "4♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     7
+    ],
+    "H": [
+     14,
+     8,
+     5
+    ],
+    "D": [
+     12,
+     10,
+     7,
+     6
+    ],
+    "C": [
+     12,
+     11,
+     7,
+     3
+    ]
+   },
+   "svar": "4NT",
+   "forklaring": "13 hp og fordelingen 2-3-4-4: 4NT. Meldingen viser: 4. trin: 2 nøglekort med trumfdamen."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "4♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     12,
+     11,
+     7,
+     3
+    ],
+    "H": [
+     12,
+     11,
+     10
+    ],
+    "D": [
+     13,
+     10,
+     6,
+     2
+    ],
+    "C": [
+     13
+    ]
+   },
+   "svar": "4NT",
+   "forklaring": "16 hp og fordelingen 5-3-4-1: 4NT. Meldingen viser: 3. trin: 2 nøglekort uden trumfdamen."
+  }
+ ],
+ "faldgruber": [
+  "Trumfen skal være klart aftalt, ellers er 4 i minoren naturlig.",
+  "5 i minoren er den normale afmelding.",
+  "Spørgsmålet efter trumfdamen og konger skal aftales særskilt."
+ ],
+ "relaterede": [
+  "1430 og trumfdame",
+  "Exclusion Blackwood (Voidwood)",
+  "Cuebids"
+ ],
+ "traener": {
+  "url": "traener.html?k=minorwood",
+  "pool": "pools/minorwood.json"
+ }
+}
