@@ -1,0 +1,228 @@
+{
+ "skabelon": "konvention/3",
+ "type": "melding",
+ "id": "strafpas",
+ "navn": "Strafpas af makkers dobling",
+ "undertitel": "At passe en oplysningsdobling ned kræver lang og stærk trumf",
+ "kilde": "Larry Cohen (Double Trouble) og Wikipedia (Takeout double); grænsen fem trumf med tre tophonnører er en skærpet aftale · kildetjek 28. december 2026 · træneren pools/strafpas.json",
+ "kategori": "konkurrence",
+ "noegle": "gra",
+ "formaal": "At vide, hvornår makkers oplysningsdobling skal blive stående som straf, og hvornår der skal meldes.",
+ "forveksles": [
+  "Kravpas",
+  "Negativ dobling",
+  "Genåbningsdobling"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Modstander",
+    "1♥"
+   ],
+   [
+    "Makker",
+    "Dobl"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Makker beder dig melde. Et pas gør doblingen til straf.",
+  "gaelderFor": "Makkers oplysningsdobling af en 1-åbning i farve og svarers lurepas efter en indmelding"
+ },
+ "kortfortalt": "En oplysningsdobling på 1-trinnet passes kun med mindst fem trumf og tre af de fem tophonnører. Ellers meldes der, også med en svag hånd.",
+ "meldinger": [
+  {
+   "gruppe": "Efter makkers oplysningsdobling"
+  },
+  {
+   "bud": "Pas",
+   "noegle": "gra",
+   "viser": "Mindst fem trumf med tre af E, K, D, B og 10"
+  },
+  {
+   "bud": "Farve",
+   "noegle": "gron",
+   "viser": "Den bedste farve; pas er ingen udvej med få trumf (træneren: højst 7 hp)"
+  },
+  {
+   "gruppe": "Lurepas efter makkers åbning og en indmelding"
+  },
+  {
+   "bud": "Pas",
+   "noegle": "gra",
+   "viser": "Lang og stærk farve i modpartens trumf; venter på makkers genåbningsdobling",
+   "styrke": "8+ hp"
+  },
+  {
+   "bud": "Dobl",
+   "noegle": "bla",
+   "viser": "Negativ dobling med fire kort i den umeldte major",
+   "styrke": "8+ hp"
+  },
+  {
+   "bud": "Støtte",
+   "noegle": "gron",
+   "viser": "Tre trumf til makkers major"
+  }
+ ],
+ "fortsaettelser": [],
+ "indmelding": [
+  {
+   "situation": "Doblingen er på 3-trinnet eller højere",
+   "noegle": "gra",
+   "regel": "Kravet til trumfen er mildere; en ordentlig firfarve kan være nok (Larry Cohen). Træneren træner kun 1-trinnet."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1♥"
+    ],
+    [
+     "Makker",
+     "X"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     10,
+     9,
+     2
+    ],
+    "H": [
+     14,
+     11,
+     10,
+     9,
+     4,
+     2
+    ],
+    "D": [
+     8
+    ],
+    "C": [
+     14,
+     11,
+     2
+    ]
+   },
+   "svar": "Pas",
+   "forklaring": "10 hp med stærke hjerter: pas, og modparten spiller doblet."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1♥"
+    ],
+    [
+     "Makker",
+     "X"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11,
+     10,
+     9,
+     7,
+     3
+    ],
+    "H": [
+     12,
+     3
+    ],
+    "D": [
+     11,
+     4,
+     2
+    ],
+    "C": [
+     13,
+     9,
+     8
+    ]
+   },
+   "svar": "1♠",
+   "forklaring": "7 hp uden stærke hjerter: 1♠. En svag hånd er ikke grund til at passe."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "2♣"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     10,
+     7
+    ],
+    "H": [
+     9
+    ],
+    "D": [
+     12,
+     7,
+     5,
+     3
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     10,
+     4,
+     3
+    ]
+   },
+   "svar": "Pas",
+   "forklaring": "8 hp med stærke klør: lurepas. Åbner genåbner med dobling, når han er kort i klør."
+  }
+ ],
+ "faldgruber": [
+  "Pas med en svag hånd uden trumf forærer modparten en doblet kontrakt, der ofte vinder.",
+  "Fire små trumf er ikke nok til at passe på 1-trinnet.",
+  "Åbner skal huske at genåbne med dobling, når han er kort i indmelderens farve; ellers går lurepasset tabt."
+ ],
+ "relaterede": [
+  "Negativ dobling",
+  "Oplysningsdobling"
+ ],
+ "traener": {
+  "url": "traener.html?k=strafpas",
+  "pool": "pools/strafpas.json"
+ }
+}
