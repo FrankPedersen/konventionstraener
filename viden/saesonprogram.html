@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="../assets/saesonprogram.css">
 <style id="sidestil"></style>
 </head>
-<body>
+<body class="sp-program">
 <header id="topbjaelke" data-sektion="konventionstraener" data-under data-side="Sæsonprogram"></header>
 <script src="../assets/topbjaelke.js"></script>
 <main class="sp">
@@ -81,6 +81,12 @@
         <button type="button" class="sp-knap sp-tilfoej" id="indsaet">Læg listen ind</button>
         <p class="sp-status" id="indsaetsvar" role="status"></p>
         <div id="udenfor" role="status"></div>
+        <label for="profil">Forslag til de tomme aftener</label>
+        <div class="sp-valg">
+          <select id="profil" class="sp-profil"></select>
+          <button type="button" class="sp-knap" id="foreslaa">Udfyld tomme aftener</button>
+        </div>
+        <p class="sp-status" id="forslagsvar" role="status"></p>
         <details open>
           <summary id="antal">Spilleaftener</summary>
           <ul class="sp-liste sp-aftener" id="aftener"></ul>
@@ -96,8 +102,11 @@
           <button type="button" class="sp-knap" id="gemfil">Gem som fil</button>
           <button type="button" class="sp-knap" id="hentfil">Hent fil</button>
           <button type="button" class="sp-knap" id="nysaeson">Ny sæson</button>
+          <button type="button" class="sp-knap" id="kopier">Kopiér som tekst</button>
         </div>
         <input type="file" id="filvalg" accept=".json,application/json" hidden>
+        <p class="sp-status" id="kopisvar" role="status"></p>
+        <textarea id="tekstud" rows="6" aria-label="Programmet som tekst" readonly hidden></textarea>
         <p class="sp-fejl" id="filfejl" role="status"></p>
         <p class="sp-fejl" id="gemfejl" role="status"></p>
         <p class="small">Kladden gemmes kun i denne browser og sendes ingen steder. Filen indeholder alt, hvad der er skrevet, også eventuelle navne.</p>
