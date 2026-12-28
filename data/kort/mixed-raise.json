@@ -1,0 +1,318 @@
+{
+ "skabelon": "konvention/3",
+ "type": "melding",
+ "id": "mixed-raise",
+ "navn": "Mixed raise",
+ "undertitel": "Spring-overmelding: fire trumf og 7–9 hp til makkers indmelding",
+ "kilde": "KWBridge: Mixed raise. Kildetjek 28. december 2026 · træneren pools/mixed-raise.json",
+ "kategori": "konkurrence",
+ "noegle": "gul",
+ "alert": "Spring-overmeldingen alerteres",
+ "formaal": "At skelne en konstruktiv firkortstøtte fra den svage og den stærke.",
+ "forveksles": [
+  "Enkel overmelding (10+ hp)",
+  "Fitvisende spring",
+  "Bergen-hævninger"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Modstander",
+    "1♦"
+   ],
+   [
+    "Makker",
+    "1♥"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Modparten åbner, makker melder ind, og næste modstander passer.",
+  "gaelderFor": "Støtte til makkers indmelding på 1-trinnet"
+ },
+ "kortfortalt": "Spring til 3 i fjendens farve viser fire trumf og 7–9 hp. Spring til 3 i makkers farve er dermed den svage hævning.",
+ "meldinger": [
+  {
+   "bud": "Overmelding",
+   "noegle": "bla",
+   "styrke": "10+ hp",
+   "viser": "Mindst tre trumf"
+  },
+  {
+   "bud": "Spring-overmelding",
+   "noegle": "gul",
+   "styrke": "7–9 hp",
+   "viser": "Mixed raise: fire trumf"
+  },
+  {
+   "bud": "Spring til 3",
+   "noegle": "brun",
+   "styrke": "3–5 hp",
+   "viser": "Spærrende: fire trumf"
+  },
+  {
+   "bud": "Udgang",
+   "noegle": "brun",
+   "styrke": "højst 9 hp",
+   "viser": "Fem trumf, destruktivt"
+  },
+  {
+   "bud": "Enkeltstøtte",
+   "noegle": "gron",
+   "styrke": "6–9 hp",
+   "viser": "Tre trumf"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Indmelderen efter mixed raise",
+   "auction": [
+    [
+     "Modstander",
+     "1♦"
+    ],
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "3♥",
+     "noegle": "brun",
+     "viser": "Minimum: stopper"
+    },
+    {
+     "bud": "4♥",
+     "noegle": "gron",
+     "viser": "Nok til udgang"
+    }
+   ]
+  }
+ ],
+ "indmelding": [
+  {
+   "situation": "Modparten melder ind efter overmeldingen",
+   "noegle": "gra",
+   "regel": "Kilden beskriver intet forløb; støtten er allerede vist."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1♦"
+    ],
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     10,
+     8,
+     7,
+     2
+    ],
+    "H": [
+     13,
+     12,
+     8,
+     4
+    ],
+    "D": [
+     11,
+     5
+    ],
+    "C": [
+     11,
+     6,
+     3
+    ]
+   },
+   "svar": "3♦",
+   "forklaring": "7 hp og fordelingen 4-4-2-3: 3♦. Meldingen viser: Mixed raise: fire trumf og 7–9 hp."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1♣"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     10,
+     9,
+     8,
+     5
+    ],
+    "H": [
+     9,
+     6,
+     3
+    ],
+    "D": [
+     14,
+     12,
+     11
+    ],
+    "C": [
+     12,
+     9,
+     7
+    ]
+   },
+   "svar": "3♣",
+   "forklaring": "9 hp og fordelingen 4-3-3-3: 3♣. Meldingen viser: Mixed raise: fire trumf og 7–9 hp."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1♥"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     7,
+     3,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     7,
+     6,
+     4
+    ],
+    "D": [
+     9,
+     8,
+     7,
+     2
+    ],
+    "C": [
+     4
+    ]
+   },
+   "svar": "2♠",
+   "forklaring": "7 hp og fordelingen 3-5-4-1: 2♠. Meldingen viser: Enkeltstøtte: tre trumf og 6–9 hp."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1♦"
+    ],
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11,
+     9,
+     5,
+     4
+    ],
+    "H": [
+     14,
+     12,
+     11
+    ],
+    "D": [
+     14,
+     7,
+     3
+    ],
+    "C": [
+     12,
+     6,
+     4
+    ]
+   },
+   "svar": "2♦",
+   "forklaring": "14 hp og fordelingen 4-3-3-3: 2♦. Meldingen viser: Overmelding: 10+ hp med støtte."
+  }
+ ],
+ "faldgruber": [
+  "Med 'Støtte efter makkers indmelding' viser spring til 3 fire trumf og 6–9 hp. Mixed raise er et alternativ, og parret vælger én af de to metoder.",
+  "6 hp med fire trumf er en grænsehånd og er ikke med i træneren.",
+  "Spring i en ny farve er ikke en mixed raise."
+ ],
+ "relaterede": [
+  "Støtte efter makkers indmelding",
+  "Michaels cuebid",
+  "USP (transfersvar i defensiven)"
+ ],
+ "traener": {
+  "url": "traener.html?k=mixed-raise",
+  "pool": "pools/mixed-raise.json"
+ }
+}
