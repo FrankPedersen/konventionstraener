@@ -163,3 +163,41 @@
   body[data-print=kort] .sb-liggende{ height:594pt; }
   body[data-print=kort] .sb-ark .sb-rod{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 }
+
+/* Udfyldning side for side (SPEC-systembygger-sider.md) */
+.sb-systemer{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr)); gap:var(--sg-space-sm); margin:var(--sg-space-md) 0; }
+.sb-system{ font:inherit; text-align:left; min-height:64px; padding:var(--sg-space-md) var(--sg-space-lg); border:1px solid var(--sg-hairline); border-radius:var(--sg-radius-md); background:var(--sg-canvas); color:var(--sg-ink); cursor:pointer; }
+.sb-system:hover{ border-color:var(--sg-ink); }
+.sb-system > b,.sb-system > span{ display:block; }
+.sb-system > span{ font-size:.875rem; color:var(--sg-body); }
+.sb-chips{ display:flex; flex-wrap:wrap; gap:var(--sg-space-sm); margin:var(--sg-space-sm) 0; }
+.sb-chipknap{ font:inherit; font-size:.9375rem; line-height:1.35; text-align:left; min-height:44px; min-width:44px; max-width:100%; padding:var(--sg-space-sm) var(--sg-space-md); border:1px solid var(--sg-mute); border-radius:var(--sg-radius-md); background:#fff; color:var(--sg-ink); cursor:pointer; }
+.sb-chipknap.ekstra{ border-style:dashed; }
+.sb-chipknap[aria-pressed=true]{ background:var(--sg-ink); border-color:var(--sg-ink); border-style:solid; color:#fff; font-weight:600; }
+.sb-chipknap:disabled{ opacity:.4; cursor:default; }
+.sb-felt.mangler{ box-shadow:inset 4px 0 0 var(--sg-primary); }
+.sb-mangel{ color:var(--sg-eyebrow); }
+.sb-kortlink{ display:inline-flex; align-items:center; min-height:44px; }
+.sb label.sb-tekstlinje{ display:block; margin:var(--sg-space-sm) 0; }
+.sb-tekstlinje textarea{ display:block; min-height:4rem; margin-top:var(--sg-space-xs); }
+.sb-segmenter{ display:grid; grid-template-columns:repeat(8,1fr); gap:var(--sg-space-xs); }
+.sb-segmenter i{ height:6px; border-radius:var(--sg-radius-pill); background:var(--sg-hairline); }
+.sb-segmenter i.faerdig{ background:var(--sg-ink); }
+.sb-segmenter i.nu{ background:var(--sg-primary); }
+.sb-sidetitel{ scroll-margin-top:var(--sg-space-3xl); }
+.sb-sideliste{ list-style:none; margin:var(--sg-space-sm) 0; padding:0; }
+.sb-sideliste button{ font:inherit; box-sizing:border-box; display:flex; justify-content:space-between; align-items:center; gap:var(--sg-space-sm); width:100%; min-height:44px; padding:var(--sg-space-xs) var(--sg-space-md); border:0; border-radius:var(--sg-radius-md); background:none; color:var(--sg-ink); text-align:left; cursor:pointer; }
+.sb-sideliste button[aria-current=page]{ background:var(--sg-primary); color:var(--sg-on-primary); font-weight:700; }
+.sb-sideliste button[aria-current=page] .sb-rod{ color:inherit; }
+.sb-sideliste small{ white-space:nowrap; }
+.sb-allesider summary{ display:flex; align-items:center; min-height:44px; cursor:pointer; text-decoration:underline; }
+.sb-sidenav,.sb-kortvisning{ display:none; }
+.sb-mini{ width:100%; overflow:hidden; background:#fff; border:1px solid var(--sg-hairline); }
+@media (min-width:1000px){
+  .sb.sb-bred{ max-width:1200px; }
+  .sb-gitter{ display:grid; grid-template-columns:12rem minmax(0,1fr) 24rem; gap:var(--sg-space-xl); align-items:start; }
+  .sb-sidenav,.sb-kortvisning{ display:block; position:sticky; top:var(--sg-space-lg); }
+  .sb-sidenav{ margin-top:var(--sg-space-lg); }
+  .sb-kortvisning{ margin-top:var(--sg-space-lg); }
+  .sb-allesider{ display:none; }
+}

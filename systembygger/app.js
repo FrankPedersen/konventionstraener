@@ -1,13 +1,14 @@
 // Systembygger: siden (SPEC-systembygger.md). Al tekst sættes med textContent, aldrig som HTML.
-import { dbfNummer, status, niveau, konflikter, validerSystem, tilMarkdown, tomtSystem, alerteringer, valgLinjer, effektiveSvar, valgStatus, oversigt, kanVaereTom, tommeRubrikker, BLUFF, bluffTekst, feltMaerke } from './logik.js';
-import { ARK, KORT_AFSTAND, R, Y, UDSPIL, felter, kortTekster, kortLinje } from './dbf.js';
+import { dbfNummer, status, niveau, konflikter, validerSystem, tilMarkdown, tomtSystem, alerteringer, valgLinjer, effektiveSvar, valgStatus, oversigt, kanVaereTom, tommeRubrikker, BLUFF, bluffTekst } from './logik.js';
+import { SIDER, tekstfelter, mangler } from './sider.js';
+import { ARK, KORT_AFSTAND, R, Y, UDSPIL, felter, kortTekster } from './dbf.js';
 import { ARK as STORT, storeTekster } from './dbf-stort.js';
 
 const NOEGLE = 'systembygger:v1';
 const dbfNr = (k) => dbfNummer(sys, k);
 const NIVEAUNAVN = { 1: 'Basis', 2: 'Let videregående', 3: 'Videregående', 4: 'Avanceret', 5: 'Ekspert' };
-// Skabelonerne på Start: fil i data/skabeloner/ og knappens navn.
-const SKABELONER = [['2-over-1', '2 over 1'], ['center-system', 'Center-system'], ['dansk-bridge-standard', 'Dansk Bridge Standard'], ['nordisk-standard', 'Nordisk Standard'], ['praecisionskloer', 'Præcisionsklør'], ['polsk-klor', 'Polsk klør'], ['makker2', 'Eksempel med mange konventioner'], ['tomt', 'Tomt system']];
+// Skabelonerne på Start: fil i data/skabeloner/, knappens navn og en kort beskrivelse (efter skabelonens egne valg).
+const SKABELONER = [['2-over-1', '2 over 1', '5-korts major; 2-over-1 er udgangskrav'], ['dansk-bridge-standard', 'Dansk Bridge Standard', '1♥ viser 4+ kort, 1♠ 5+ kort'], ['nordisk-standard', 'Nordisk Standard', '5-korts major; 2-over-1 er rundekrav'], ['center-system', 'Center-system', '4-korts major'], ['praecisionskloer', 'Præcisionsklør', 'Stærk 1♣; 1♥ og 1♠ viser 5+ kort'], ['polsk-klor', 'Polsk klør', 'Flertydig 1♣; 1♥ og 1♠ viser 5+ kort'], ['makker2', 'Eksempel med mange konventioner', 'Til at se et fyldigt kort'], ['tomt', 'Tomt system', 'Alt udfyldes fra bunden']];
 const hent = (s) => fetch(s).then((r) => { if (!r.ok) throw new Error(s); return r.json(); });
 const rod = document.getElementById('systembygger');
 
@@ -32,14 +33,15 @@ const roede = (t) => String(t).split(/([♥♦]+)/).filter(Boolean).map((d) => {
   return s;
 });
 
-let rubrikker, moduler, valgData, skabeloner, sys, fane = 'start', gIndex = 0, vis = 5, besked = null, farver = false;
+let rubrikker, moduler, valgData, skabeloner, sys, fane = 'start', gIndex = 0, vis = 5, besked = null, farver = false, sideNr = 0;
+const egetAabent = new Set();
 const kortCache = {};
 
-function gem() { try { localStorage.setItem(NOEGLE, JSON.stringify({ system: sys, vis, farver })); } catch { /* lageret er slået fra */ } }
+function gem() { try { localStorage.setItem(NOEGLE, JSON.stringify({ system: sys, vis, farver, side: sideNr })); } catch { /* lageret er slået fra */ } }
 function laes() {
   try {
     const d = JSON.parse(localStorage.getItem(NOEGLE) || 'null');
-    if (d && validerSystem(d.system, rubrikker, moduler, valgData).length === 0) { sys = d.system; vis = [1, 2, 3, 4, 5].includes(d.vis) ? d.vis : 5; farver = d.farver === true; return; }
+    if (d && validerSystem(d.system, rubrikker, moduler, valgData).length === 0) { sys = d.system; vis = [1, 2, 3, 4, 5].includes(d.vis) ? d.vis : 5; farver = d.farver === true; sideNr = SIDER[d.side] ? d.side : 0; return; }
   } catch { /* ugyldigt gemt system */ }
   sys = tomtSystem();
 }
@@ -68,7 +70,7 @@ function laesSkabelon(navn) {
     const nu = (sys.svar[rid] || '').split('\n').filter(Boolean);
     if (!nu.includes(t)) sys.svar[rid] = [...nu, t].join('\n');
   }
-  gem();
+  sideNr = 0; egetAabent.clear(); gem();
 }
 
 const erUdfyldt = () => Object.keys(sys.svar).length || Object.keys(sys.valg || {}).length || sys.moduler.length || sys.bluff || sys.udspil;
@@ -80,7 +82,7 @@ function skabelonFraAdressen() {
   const fundet = SKABELONER.find(([id]) => id === u.searchParams.get('skabelon'));
   if (!fundet) return;
   if (erUdfyldt()) tilbudt = fundet;
-  else { laesSkabelon(fundet[0]); besked = `Skabelonen ${fundet[1]} er indlæst.`; }
+  else { laesSkabelon(fundet[0]); fane = 'sider'; besked = `Skabelonen ${fundet[1]} er indlæst.`; }
   u.searchParams.delete('skabelon');
   history.replaceState(null, '', u);
 }
@@ -101,32 +103,34 @@ function niveauValg() {
   return el('div', { class: 'sb-niveau', role: 'group', 'aria-label': 'Niveau' },
     el('p', { class: 'sb-niveau-titel' }, 'Niveau: rubrikker til og med'),
     el('div', { class: 'sb-faner' }, [1, 2, 3, 4, 5].map((k) => el('button', { type: 'button', 'aria-pressed': String(k === vis), onclick: () => { vis = k; gIndex = 0; gem(); tegn(); } }, `${k} ${NIVEAUNAVN[k]}`))),
-    el('p', { class: 'sb-lille sb-forklaring' }, 'Niveauet styrer, hvilke rubrikker Guiden, dokumentet og statuslinjen viser.'));
+    el('p', { class: 'sb-lille sb-forklaring' }, 'Niveauet styrer, hvilke af det store korts rubrikker Guiden, dokumentet og statuslinjen viser.'));
 }
 
 function start() {
-  const navnefelt = (k, t) => el('label', {}, t, el('input', { type: 'text', inputmode: 'numeric', maxlength: 12, value: dbfNr(k), oninput: (e) => { (sys.navne ||= {})[k] = e.target.value; gem(); } }));
-  const personfelt = (k, t) => el('label', {}, t, el('input', { type: 'text', maxlength: 40, autocomplete: 'off', value: (sys.navne || {})[k] || '', oninput: (e) => { (sys.navne ||= {})[k] = e.target.value; gem(); } }));
+  const vaelg = ([id, t]) => {
+    if (erUdfyldt() && !confirm('Alt, der er udfyldt nu, erstattes.')) return;
+    laesSkabelon(id);
+    besked = id === 'tomt' ? 'Tomt system.' : `Skabelonen ${t} er indlæst.`; gaaTil('sider', true);
+  };
   return el('section', {},
-    el('h2', {}, 'Start'),
-    el('p', {}, 'Systembyggeren beskriver jeres system rubrik for rubrik. Rubrikkerne følger DBf’s store systemkort. Alt gemmes kun i denne browser; der er ingen login og ingen cookies.'),
-    el('p', { class: 'sb-forklaring' }, 'Navne og DBf-numre kommer med på systemkortet. De gemmes kun i denne browser og i jeres egen fil.'),
-    niveauValg(),
-    el('div', { class: 'sb-raekke' }, personfelt('navn1', 'Navn a '), personfelt('navn2', 'Navn b ')),
-    el('div', { class: 'sb-raekke' }, navnefelt('spiller1', 'DBf-nr. a '), navnefelt('spiller2', 'DBf-nr. b ')),
-    tilbudt ? el('div', { class: 'sb-besked', role: 'status' }, `Der ligger allerede et udfyldt system her, så skabelonen ${tilbudt[1]} er ikke indlæst. `,
-      el('button', { type: 'button', class: 'sb-knap', onclick: () => {
-        if (!confirm('Alt, der er udfyldt nu, erstattes.')) return;
-        laesSkabelon(tilbudt[0]); besked = `Skabelonen ${tilbudt[1]} er indlæst.`; tilbudt = null; tegn();
-      } }, `Indlæs ${tilbudt[1]}`)) : null,
-    bluffValg(),
-    el('h3', {}, 'Begynd med en skabelon'),
-    el('div', { class: 'sb-raekke' }, SKABELONER.map(([id, t]) => el('button', { type: 'button', class: 'sb-knap', onclick: () => {
-      if (erUdfyldt() && !confirm('Alt, der er udfyldt nu, erstattes.')) return;
-      laesSkabelon(id); besked = id === 'tomt' ? 'Tomt system.' : `Skabelonen ${t} er indlæst.`; tegn();
-    } }, t))),
-    el('p', { class: 'sb-lille sb-forklaring' }, 'Et grundsystem udfylder valg og rubrikker efter sitets systemkort. Det, kortet ikke beskriver, står tomt. Alt kan rettes bagefter.'),
-    el('h3', {}, 'Hent en gemt fil'), el('p', { class: 'sb-lille sb-forklaring' }, 'Kun filer fra Systembyggeren. Filen læses som tekst og kontrolleres, før den bruges.'), filFelt());
+    erUdfyldt() ? el('div', { class: 'sb-boks' }, el('p', {}, 'Der ligger allerede et system her.'),
+      el('button', { type: 'button', class: 'sb-knap pri', onclick: () => gaaTil('sider', true) }, `Fortsæt: ${SIDER[sideNr].kort} →`)) : null,
+    tilbudt ? el('div', { class: 'sb-besked', role: 'status' }, `Skabelonen ${tilbudt[1]} er ikke indlæst, da der allerede er udfyldt noget. `,
+      el('button', { type: 'button', class: 'sb-knap', onclick: () => { const v = tilbudt; tilbudt = null; vaelg(v); } }, `Indlæs ${tilbudt[1]}`)) : null,
+    el('h2', {}, erUdfyldt() ? 'Eller begynd forfra' : 'Hvilket system spiller I?'),
+    el('p', {}, 'Det system, der ligner mest, udfylder en del af kortet. Resten udfyldes side for side.'),
+    el('div', { class: 'sb-systemer' }, SKABELONER.map((x) => el('button', { type: 'button', class: 'sb-system', onclick: () => vaelg(x) }, el('b', {}, x[1]), el('span', {}, x[2])))),
+    el('h3', {}, 'Hent en gemt fil'), el('p', { class: 'sb-lille sb-forklaring' }, 'Kun filer fra Systembyggeren. Filen læses som tekst og kontrolleres, før den bruges.'), filFelt(),
+    el('p', { class: 'sb-lille sb-forklaring' }, 'Alt gemmes kun i denne browser; der er ingen login og ingen cookies.'));
+}
+
+function navneSide() {
+  const felt = (k, t, a) => el('label', {}, t, el('input', { type: 'text', ...a, value: k.startsWith('navn') ? (sys.navne || {})[k] || '' : dbfNr(k), oninput: (e) => { (sys.navne ||= {})[k] = e.target.value; gem(); }, onchange: () => visKort() }));
+  return [el('p', { class: 'sb-forklaring' }, 'Navne og DBf-numre kommer med på systemkortet. De gemmes kun i denne browser og i jeres egen fil.'),
+    el('div', { class: 'sb-boks' },
+      el('div', { class: 'sb-raekke' }, felt('navn1', 'Navn a ', { maxlength: 40, autocomplete: 'off' }), felt('navn2', 'Navn b ', { maxlength: 40, autocomplete: 'off' })),
+      el('div', { class: 'sb-raekke' }, felt('spiller1', 'DBf-nr. a ', { maxlength: 12, inputmode: 'numeric' }), felt('spiller2', 'DBf-nr. b ', { maxlength: 12, inputmode: 'numeric' }))),
+    el('div', { class: 'sb-boks' }, bluffValg())];
 }
 
 function bluffValg() {
@@ -154,10 +158,10 @@ function udspilFane() {
     gem(); tegn();
     rod.querySelector(`[data-udspil="${hvor} ${n} ${i}"]`)?.focus();
   };
-  return el('section', {}, el('h2', {}, 'Udspil'),
+  return el('div', {}, el('h3', {}, 'Udspil i hver kortkombination'),
     el('p', {}, 'I hver kombination markeres det kort, der spilles ud. Det understreges på det lille systemkort.'),
     el('p', { class: 'sb-maerke' }, el('span', { class: 'sb-oblig' }, 'Obligatorisk'), ' for alle kortkombinationer (§ 113 B).'),
-    [['farve', 'Udspil mod farve'], ['sans', 'Udspil mod UT']].map(([hvor, titel]) => [el('h3', {}, titel),
+    [['farve', 'Udspil mod farve'], ['sans', 'Udspil mod UT']].map(([hvor, titel]) => [el('h4', {}, titel),
       el('div', { class: 'sb-udspil' }, UDSPIL.flatMap((rk, r) => rk.map((komb, k) => el('div', { class: 'sb-komb', role: 'group', 'aria-label': `${titel}: ${komb}` },
         komb.split(' ').map((kort, i) => el('button', { type: 'button', 'data-udspil': `${hvor} ${r}-${k} ${i}`, 'aria-pressed': String(sys.udspil?.[hvor]?.[`${r}-${k}`] === i), onclick: () => vaelg(hvor, `${r}-${k}`, i) }, kort))))))]));
 }
@@ -210,53 +214,120 @@ function farvenoegle() {
   return el('p', { class: 'sb-noegle' }, 'Farvenøgle: ', Object.entries(valgData.typer).map(([t, n]) => el('span', { class: 'sb-chip', style: 'background:' + FARVE[t] }, n)));
 }
 
-// ---------- Valgfane: alle felter med valg ----------
+// ---------- Udfyldning side for side ----------
+const paaKortet = (f) => {
+  const x = (sys.valg || {})[f.id];
+  const l = valgLinjer(sys, valgData).find((y) => y.felt.id === f.id);
+  if (!l) return [];
+  const kort = l.valgte.filter((o) => o.kortId);
+  return [el('p', { class: 'sb-lille' }, x.udenLille ? 'Ikke på det lille kort: ' : 'På kortet: ', el('b', {}, l.kortTekst),
+      l.overflow ? el('span', { class: 'sb-advar' }, ' Egen tekst er længere end ' + KORTMAX + ' tegn og kan blive afkortet på kortet.') : null),
+    el('div', { class: 'sb-egenraekke' },
+      el('label', { class: 'sb-lillekort' }, el('input', { type: 'checkbox', 'data-k': f.id + ' lille', checked: !x.udenLille, onchange: (e) => saetFelt(f, { udenLille: !e.target.checked }, f.id + ' lille') }), 'På det lille systemkort'),
+      kort.map((o) => el('a', { class: 'sb-kortlink', href: '../kort/' + encodeURIComponent(o.kortId) + '.html' }, `Om ${/^(Ja|Nej)/.test(o.label) ? f.rubrik : o.label.split(':')[0]}`)))];
+};
+
+function gemFelt(f, aendring) {
+  const x = (sys.valg || {})[f.id] || { v: [], eget: '' };
+  const ny = { ...x, ...aendring };
+  // Et valg eller en egen tekst afløser "Ingen aftale" og omvendt.
+  if (aendring.tomt) Object.assign(ny, { v: [], eget: '' });
+  else if (ny.v.length || ny.eget.trim()) delete ny.tomt;
+  if (!ny.tomt) delete ny.tomt;
+  if (!ny.udenLille) delete ny.udenLille;
+  sys.valg ||= {};
+  if (ny.v.length || ny.eget.trim() || ny.tomt || ny.udenLille) sys.valg[f.id] = ny; else delete sys.valg[f.id];
+  if (!Object.keys(sys.valg).length) delete sys.valg;
+  gem();
+}
+function saetFelt(f, aendring, fokus) {
+  gemFelt(f, aendring); tegn();
+  rod.querySelector(`[data-k="${fokus}"]`)?.focus({ preventScroll: true });
+}
+
 function feltEl(f) {
   const x = (sys.valg || {})[f.id] || { v: [], eget: '' };
   const udelukket = new Set();
   for (const o of f.valg) if (x.v.includes(o.id)) for (const u of o.udelukker || []) udelukket.add(u);
-  const l = valgLinjer(sys, valgData).find((y) => y.felt.id === f.id);
-  const gem2 = (aendring) => {
-    const ny = { ...x, ...aendring };
-    // Et valg eller en egen tekst afløser "Tomt" og omvendt.
-    if (aendring.tomt) Object.assign(ny, { v: [], eget: '' });
-    else if (ny.v.length || ny.eget.trim()) delete ny.tomt;
-    if (!ny.tomt) delete ny.tomt;
-    if (!ny.udenLille) delete ny.udenLille;
-    sys.valg = sys.valg || {};
-    if (ny.v.length || ny.eget.trim() || ny.tomt || ny.udenLille) sys.valg[f.id] = ny; else delete sys.valg[f.id];
-    if (!Object.keys(sys.valg).length) delete sys.valg;
-    gem(); const nyt = feltEl(f); fs0.replaceWith(nyt); fs0 = nyt; stat();
-  };
-  let fs0;
-  fs0 = el('fieldset', { class: 'sb-felt', id: 'felt-' + f.nr },
-    el('legend', {}, el('b', {}, f.nr + '. '), f.rubrik, f.multi ? el('small', {}, ' (flere valg)') : null),
-    el('p', { class: 'sb-maerke' }, el('span', { class: 'sb-oblig' }, feltMaerke(f)),
-      kortLinje(f.maal) ? ' · Linje på det lille kort: ' + kortLinje(f.maal) : ''),
-    f.valg.map((o) => el('label', { class: 'sb-valg' },
-      el('input', { type: 'checkbox', checked: x.v.includes(o.id), disabled: udelukket.has(o.id), title: udelukket.has(o.id) ? 'Kan ikke vælges sammen med et valgt valg' : null,
-        onchange: (e) => gem2({ v: e.target.checked ? (f.multi ? [...x.v, o.id] : [o.id]) : x.v.filter((v) => v !== o.id) }) }),
-      el('span', {}, o.label, o.kortId ? el('small', {}, el('a', { href: '../kort/' + encodeURIComponent(o.kortId) + '.html' }, 'Kort')) : null))),
-    el('div', { class: 'sb-egenraekke' },
-      el('label', { class: 'sb-eget' }, 'Eget valg ',
-        el('input', { type: 'text', maxlength: 200, value: x.eget || '', 'aria-label': 'Eget valg til felt ' + f.nr, onchange: (e) => gem2({ eget: e.target.value }) })),
-      kanVaereTom(f) ? el('label', { class: 'sb-tom' }, el('input', { type: 'checkbox', checked: x.tomt === true, 'aria-label': 'Felt ' + f.nr + ' står tomt', onchange: (e) => gem2({ tomt: e.target.checked }) }), 'Tomt') : null),
-    el('div', { class: 'sb-paakort' },
-      el('label', { class: 'sb-lillekort' }, el('input', { type: 'checkbox', checked: !x.udenLille, 'aria-label': 'Felt ' + f.nr + ' på det lille systemkort', onchange: (e) => gem2({ udenLille: !e.target.checked }) }), 'På det lille systemkort'),
-      l ? el('p', { class: 'sb-forklaring sb-lille' }, x.udenLille ? 'Ikke på det lille kort: ' : 'På kortet: ', el('b', {}, l.kortTekst), l.overflow ? el('span', { class: 'sb-advar' }, ' Eget valg er længere end ' + KORTMAX + ' tegn og kan blive afkortet på kortet.') : null) : null));
-  return fs0;
+  const visEget = !!x.eget || egetAabent.has(f.id);
+  const knap = (noegle, tekst, valgt, klik, a = {}) => el('button', { type: 'button', class: 'sb-chipknap' + (a.ekstra ? ' ekstra' : ''), 'aria-pressed': String(valgt), 'data-k': `${f.id} ${noegle}`, disabled: a.fra, title: a.fra ? 'Kan ikke vælges sammen med et valgt valg' : null, onclick: klik }, tekst);
+  const paa = el('div', {}, paaKortet(f));
+  const ubesvaret = !x.tomt && !x.v.length && !x.eget?.trim();
+  return el('fieldset', { class: 'sb-felt' + (ubesvaret ? ' mangler' : ''), id: 'felt-' + f.nr },
+    el('legend', {}, f.rubrik, f.multi ? el('small', {}, ' (flere valg)') : null, ubesvaret ? el('small', { class: 'sb-mangel' }, ' · mangler') : null),
+    el('div', { class: 'sb-chips' },
+      f.valg.map((o) => knap(o.id, o.label, x.v.includes(o.id), () => saetFelt(f, { v: x.v.includes(o.id) ? x.v.filter((v) => v !== o.id) : f.multi ? [...x.v, o.id] : [o.id] }, `${f.id} ${o.id}`), { fra: udelukket.has(o.id) })),
+      knap('eget', 'Andet …', visEget, () => {
+        if (visEget) { egetAabent.delete(f.id); saetFelt(f, { eget: '' }, `${f.id} eget`); } else { egetAabent.add(f.id); tegn(); rod.querySelector(`#felt-${f.nr} input[type=text]`)?.focus(); }
+      }, { ekstra: true }),
+      kanVaereTom(f) ? knap('tom', 'Ingen aftale', x.tomt === true, () => { egetAabent.delete(f.id); saetFelt(f, { tomt: !x.tomt }, `${f.id} tom`); }, { ekstra: true }) : null),
+    visEget ? el('label', { class: 'sb-eget' }, 'Egen tekst ',
+      el('input', { type: 'text', maxlength: 200, value: x.eget || '', 'aria-label': 'Egen tekst: ' + f.rubrik,
+        onchange: (e) => { gemFelt(f, { eget: e.target.value }); paa.replaceChildren(...paaKortet(f)); opdater(); } })) : null,
+    paa);
 }
 
-function valgFane() {
-  const ud = [el('h2', {}, 'Alle felter'), el('p', {}, 'Hvert felt har valg, som overføres til kortets rubrik og til dokumentet. Eget valg bruges begge steder.'),
-    el('p', { class: 'sb-forklaring' }, 'Alle linjer på det lille systemkort om meldinger og modspil udfyldes, når I har en aftale. Har I ingen, markeres feltet "Tomt". Kilde: ',
-      el('a', { href: 'https://www.bridge.dk/lov/love17/n95.htm' }, 'DBf’s turneringsbestemmelser § 113 B'), ' (gyldige fra 1. september 2025).')];
-  let sek = 0;
-  for (const f of valgData.felter) {
-    if (f.sektion !== sek) { sek = f.sektion; ud.push(el('h3', {}, 'Sektion ' + sek + ': ' + f.sektionsnavn)); }
-    ud.push(feltEl(f));
-  }
-  return el('section', {}, ud);
+// Tekstfelter til de linjer på kortet, som valgfelterne ikke dækker.
+function tekstDel(side) {
+  const liste = tekstfelter(side, sys, valgData);
+  if (!liste.length) return null;
+  return el('div', {}, el('h3', {}, 'Tekst på kortet'),
+    el('p', { class: 'sb-lille sb-forklaring' }, 'Linjer uden faste valg og tekst, der allerede står på kortet. Kan rettes.'),
+    el('div', { class: 'sb-boks' }, liste.map(({ linje, rubrik }) => {
+      const r = rubrikker.find((x) => x.id === rubrik);
+      return el('label', { class: 'sb-tekstlinje' }, el('span', {}, el('b', {}, linje), ' · ', r.dbf),
+        el('textarea', { rows: 2, maxlength: r.max, oninput: (e) => { if (e.target.value.trim()) sys.svar[rubrik] = e.target.value; else delete sys.svar[rubrik]; gem(); }, onchange: () => visKort() }, sys.svar[rubrik] || ''));
+    })));
+}
+
+const antalTekst = (side) => { const n = mangler(side, sys, valgData); return n ? `${n} mangler` : side.felt.length || side.id === 'navne' ? '✓' : ''; };
+function gaaTilSide(i) {
+  sideNr = i; gem(); fane = 'sider'; tegn();
+  const h = rod.querySelector('.sb-sidetitel');
+  rod.querySelector('.sb-trin').scrollIntoView({ block: 'start' });
+  h.focus({ preventScroll: true });
+}
+const sideListe = () => el('ol', { class: 'sb-sideliste' }, SIDER.map((x, i) => el('li', {}, el('button', { type: 'button', 'aria-current': i === sideNr ? 'page' : null, onclick: () => gaaTilSide(i) },
+  el('span', {}, x.kort), el('small', { 'data-antal': i }, antalTekst(x))))));
+
+let miniBoks = null, miniNr = 0;
+/** Det lille kort (øverste eksemplar) ved siden af siderne på brede skærme. */
+async function visKort() {
+  const boks = miniBoks, nr = ++miniNr;
+  if (!boks || !window.matchMedia('(min-width:1000px)').matches) return;
+  const { ark } = await lavArk('lille');
+  if (nr !== miniNr || !boks.isConnected) return;
+  const ramme = el('div', { class: 'sb-mini' }, ark[0]);
+  boks.replaceChildren(ramme);
+  // Udsnittet 87–512 × 45–390 punkt er det øverste kort; 1 punkt er 4/3 px.
+  const k = ramme.clientWidth / (425 * 4 / 3);
+  ark[0].style.transform = `scale(${k}) translate(-87pt, -45pt)`;
+  ramme.style.height = 345 * 4 / 3 * k + 'px';
+}
+function opdater() {
+  SIDER.forEach((x, i) => { for (const e of rod.querySelectorAll(`[data-antal="${i}"]`)) e.textContent = antalTekst(x); });
+  visKort();
+}
+
+function siderFane() {
+  const side = SIDER[sideNr];
+  const i = sideNr;
+  miniBoks = el('div', {});
+  const indhold = el('div', { class: 'sb-side' },
+    el('p', { class: 'sb-lille sb-forklaring' }, `Side ${i + 1} af ${SIDER.length}`),
+    el('div', { class: 'sb-segmenter', 'aria-hidden': 'true' }, SIDER.map((x, j) => el('i', { class: j === i ? 'nu' : mangler(x, sys, valgData) ? '' : 'faerdig' }))),
+    el('h2', { class: 'sb-sidetitel', tabindex: '-1' }, side.titel),
+    el('details', { class: 'sb-allesider' }, el('summary', {}, 'Alle sider'), sideListe()),
+    side.felt.length ? el('p', { class: 'sb-forklaring' }, 'Det, I spiller, markeres med et tryk. Felterne udfyldes, når I har en aftale (', el('a', { href: 'https://www.bridge.dk/lov/love17/n95.htm' }, 'DBf § 113 B'), ').') : null,
+    side.id === 'navne' ? navneSide() : side.felt.map((n) => feltEl(valgData.felter.find((f) => f.nr === n))),
+    side.id === 'udspil' ? udspilFane() : null,
+    tekstDel(side),
+    el('div', { class: 'sb-videre' },
+      el('button', { type: 'button', class: 'sb-knap', onclick: () => (i ? gaaTilSide(i - 1) : gaaTil('start', true)) }, `← ${i ? SIDER[i - 1].kort : 'Start'}`),
+      el('button', { type: 'button', class: 'sb-knap pri', onclick: () => (i < SIDER.length - 1 ? gaaTilSide(i + 1) : gaaTil('aftalen', true)) }, `Næste: ${i < SIDER.length - 1 ? SIDER[i + 1].kort : 'Tjek'} →`)),
+    el('p', { class: 'sb-lille sb-forklaring' }, 'Til holdturnering kan det store kort udfyldes: ', el('button', { type: 'button', class: 'sb-link', onclick: () => gaaTil('guide', true) }, 'alle rubrikker og moduler')));
+  return el('section', { class: 'sb-gitter' }, el('nav', { class: 'sb-sidenav', 'aria-label': 'Sider' }, sideListe()), indhold,
+    el('aside', { class: 'sb-kortvisning', 'aria-label': 'Det lille systemkort' }, el('p', { class: 'sb-lille sb-forklaring' }, 'Det lille kort lige nu'), miniBoks));
 }
 
 // ---------- Dokument og oversigtsark ----------
@@ -298,8 +369,8 @@ function oversigtDOM(medFarver) {
 
 function aftalen() {
   const sec = el('section', {}, el('h2', {}, 'Dokument'));
-  const s = nuStatus();
-  sec.append(s.mangler.length ? el('div', { class: 'sb-besked advar' }, 'Mangler: ' + s.mangler.slice(0, 5).map((m) => m.dbf).join('; ') + (s.mangler.length > 5 ? ' og ' + (s.mangler.length - 5) + ' flere.' : '.')) : el('div', { class: 'sb-besked' }, 'Alle rubrikker på dette niveau er udfyldt.'));
+  const rest = SIDER.map((x, i) => [x, i, mangler(x, sys, valgData)]).filter(([, , n]) => n);
+  sec.append(rest.length ? el('div', { class: 'sb-besked advar' }, el('p', {}, 'Der mangler noget på disse sider:'), el('div', { class: 'sb-raekke' }, rest.map(([x, i, n]) => el('button', { type: 'button', class: 'sb-knap', onclick: () => gaaTilSide(i) }, `${x.kort}: ${n}`)))) : el('div', { class: 'sb-besked' }, 'Alle felter er besvaret.'));
   const boks = el('div', { class: 'sb-visning' });
   sec.append(el('label', {}, el('input', { type: 'checkbox', checked: farver, onchange: (e) => { farver = e.target.checked; gem(); tegn(); } }), ' Med beskrivende farver'), boks);
   indlaesKort().then(() => boks.append(dokumentDOM(farver)));
@@ -567,7 +638,7 @@ function filFelt() {
       const d = JSON.parse(await f.text());
       const fejl = validerSystem(d, rubrikker, moduler, valgData);
       if (fejl.length) { besked = 'Filen kunne ikke bruges: ' + fejl.slice(0, 3).join(' '); return tegn(); }
-      sys = d; gem(); besked = 'Systemet er indlæst.'; tegn();
+      sys = d; sideNr = 0; gem(); besked = 'Systemet er indlæst.'; gaaTil('sider', true);
     } catch { besked = 'Filen er ikke gyldig JSON.'; tegn(); }
   } });
 }
@@ -580,7 +651,7 @@ function hentOgGem() {
     el('label', {}, el('input', { type: 'checkbox', checked: farver, onchange: (e) => { farver = e.target.checked; gem(); } }), ' Med beskrivende farver i oversigtsark og dokument'),
     el('h3', {}, 'Systemkortet'),
     el('div', { class: 'sb-raekke' }, k('Udskriv det lille kort', () => udskriv('lille'), true), k('Udskriv det store kort', () => udskriv('stort'))),
-    el('p', { class: 'sb-lille sb-forklaring' }, 'Udskrives i 100 % (faktisk størrelse). Det lille kort klippes ved de stiplede linjer. Bluff krydses af under Start. Det store kort er to liggende A4-sider til holdturnering.'),
+    el('p', { class: 'sb-lille sb-forklaring' }, 'Udskrives i 100 % (faktisk størrelse). Det lille kort klippes ved de stiplede linjer. Bluff krydses af på siden Navne og bluff. Det store kort er to liggende A4-sider til holdturnering.'),
     el('h3', {}, 'Oversigtsark'),
     el('div', { class: 'sb-raekke' }, k('Udskriv oversigtsark', () => udskriv('ovs'))),
     el('h3', {}, 'Dokumentet med Bilag A'),
@@ -596,7 +667,7 @@ function hentOgGem() {
 // Forløbet i fire trin (SPEC-systembygger-forloeb.md). Hvert trin har en eller flere visninger.
 const TRIN = [
   ['Start', [['start', 'Start', start]]],
-  ['Udfyld', [['guide', 'Guide', guide], ['valg', 'Alle felter', valgFane], ['udspil', 'Udspil', udspilFane], ['moduler', 'Moduler', modulerFane]]],
+  ['Udfyld', [['sider', 'Siderne', siderFane], ['guide', 'Guide', guide], ['moduler', 'Moduler', modulerFane]]],
   ['Tjek', [['aftalen', 'Dokument', aftalen], ['ovs', 'Oversigtsark', oversigtFane], ['kort', 'Systemkort', kortFane], ['alerter', 'Alerteringer', alerter]]],
   ['Gem og print', [['hent', 'Gem og print', hentOgGem]]]];
 const sidst = {};
@@ -621,25 +692,29 @@ function trinKnapper(nu) {
 }
 
 let statEl;
-function stat() { const ny = statuslinje(); statEl.replaceWith(ny); statEl = ny; }
+function stat() { if (!statEl) return; const ny = statuslinje(); statEl.replaceWith(ny); statEl = ny; }
 
 function tegn() {
-  statEl = statuslinje();
+  // Statuslinjen og niveauet hører til det store kort.
+  const stort = fane === 'guide' || fane === 'moduler';
+  statEl = stort ? statuslinje() : null;
   const b = besked; besked = null;
   const nu = trinNr(fane);
   const visninger = TRIN[nu][1];
   const side = visninger.find((v) => v[0] === fane)[2]();
-  const valg = visninger.length > 1 ? el('div', { class: 'sb-faner', role: 'tablist', 'aria-label': TRIN[nu][0] }, visninger.map(([id, t]) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(id === fane), onclick: () => gaaTil(id) }, t))) : null;
+  const valg = visninger.length > 1 && fane !== 'sider' ? el('div', { class: 'sb-faner', role: 'tablist', 'aria-label': TRIN[nu][0] }, visninger.map(([id, t]) => el('button', { type: 'button', role: 'tab', 'aria-selected': String(id === fane), onclick: () => gaaTil(id) }, t))) : null;
   rod.replaceChildren(...[
     el('p', { class: 'eyebrow' }, 'Systembygger'),
-    el('h1', {}, 'Jeres system, rubrik for rubrik'),
+    el('h1', {}, 'Jeres systemkort'),
     trinLinje(nu),
     statEl,
     valg,
-    fane === 'guide' ? el('p', { class: 'sb-nivkort' }, `Niveau: ${vis} ${NIVEAUNAVN[vis]} · `, el('button', { type: 'button', class: 'sb-link', onclick: () => gaaTil('start', true) }, 'Skift')) : null,
+    fane === 'guide' ? niveauValg() : null,
     b ? el('div', { class: 'sb-besked', role: 'status' }, b) : null,
     side,
-    trinKnapper(nu)].filter(Boolean));
+    fane === 'start' || fane === 'sider' ? null : trinKnapper(nu)].filter(Boolean));
+  rod.classList.toggle('sb-bred', fane === 'sider');
+  if (fane === 'sider') visKort();
 }
 
 Promise.all([hent('data/rubrikker.json'), hent('data/moduler.json'), hent('data/valg.json'), ...SKABELONER.map(([id]) => hent(`data/skabeloner/${id}.json`))]).then(([r, m, v, ...sk]) => {

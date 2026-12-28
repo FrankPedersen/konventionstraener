@@ -42,6 +42,7 @@ UNDTAGELSER = [
     # Knapper og links
     'Udskriv det lille kort',
     'Udskriv det store kort',
+    re.compile(r'^Fortsæt$'),
     'Skift',
     'Træn Jacoby 2NT →', 'Vælg system', 'Vælg grundsystem', 'Byg aftale med systemet',
     'Spec. dobl.',
