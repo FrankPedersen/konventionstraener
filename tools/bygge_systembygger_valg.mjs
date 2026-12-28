@@ -2,7 +2,7 @@
 // Hvert valg har label (formularen), kort (højst 35 tegn, til DBf-kortets rubrik), dok (forklaring til dokumentet),
 // kortId (valgfrit, kort i data/kort/ til Bilag A og trænerlinks), type (farven i oversigtsarket) og udelukker
 // (valg-id'er i samme felt, som ikke kan vælges sammen med dette).
-// Typer: n naturlig/støtte, k krav/rundekrav, s specialaftale (alertér), u sans/jævn, p spærrende/advarsel, d definition.
+// Typer: n naturlig/støtte, k krav/rundekrav, s specialaftale (alerteres), u sans/jævn, p spærrende/advarsel, d definition.
 // Kør fra repoets rod:  node tools/bygge_systembygger_valg.mjs
 import { writeFileSync } from 'node:fs';
 
@@ -308,6 +308,6 @@ F(6, 'Farveskift', 'farveskift', 5, [
 felter.sort((a, b) => a.sektion - b.sektion || (a.nr === 57 || a.nr === 58 ? 2.5 : a.nr) - (b.nr === 57 || b.nr === 58 ? 2.5 : b.nr));
 
 if (felter.length !== 66) throw new Error(`Forventede 66 felter, fik ${felter.length}`);
-const typer = { n: 'Naturlig, støtte', k: 'Krav, rundekrav', s: 'Specialaftale (alertér)', u: 'Sans, jævn', p: 'Spærrende, advarsel', d: 'Definition' };
+const typer = { n: 'Naturlig, støtte', k: 'Krav, rundekrav', s: 'Specialaftale (alerteres)', u: 'Sans, jævn', p: 'Spærrende, advarsel', d: 'Definition' };
 writeFileSync(new URL('../systembygger/data/valg.json', import.meta.url), JSON.stringify({ format: 'systembygger-valg/1', typer, felter }, null, 1) + '\n');
 console.log(felter.length, 'felter,', felter.reduce((s, f) => s + f.valg.length, 0), 'valg');
