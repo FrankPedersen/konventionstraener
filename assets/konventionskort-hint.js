@@ -285,7 +285,8 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;color:var(--ink)}
 
 /* top bar */
 .top{display:flex;flex-wrap:wrap;gap:var(--sg-space-md);align-items:end;justify-content:space-between}
-.top h1,.top .h1{font-size:var(--sg-h1-size);line-height:var(--sg-h1-line);font-weight:800;letter-spacing:-.02em}
+.top .h1{font-size:var(--sg-h1-size);line-height:var(--sg-h1-line);font-weight:800;letter-spacing:-.02em}
+.top div.h1{font-family:var(--display);text-wrap:balance;color:var(--ink)}
 .top p{margin:var(--sg-space-xxs) 0 0;color:var(--body);font-size:.92rem}
 .bar{display:flex;gap:var(--sg-space-sm)}
 .bar input,.bar select{font:500 .95rem var(--sans);height:44px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:0 var(--sg-space-lg);min-width:0}
