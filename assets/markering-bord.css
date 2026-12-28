@@ -3,7 +3,7 @@
    kompasset med N, Ø, S, V i midten. Ved hver plads står kortet, pladsen har spillet i stikket (med rækkefølgen).
    Bordet er symmetrisk om kompasset: siderne er lige brede, og Nord og Syd begynder på samme lodrette linje (DESIGN.md). */
 .bt{ margin:0 0 var(--sg-space-sm); }
-.bt-grid{ display:grid; grid-template-columns:1fr minmax(112px,auto) 1fr; grid-template-rows:auto minmax(112px,auto) auto;
+.bt-grid{ display:grid; grid-template-columns:minmax(min-content,1fr) minmax(112px,auto) minmax(min-content,1fr); grid-template-rows:auto minmax(112px,auto) auto;
           gap:var(--sg-space-lg); align-items:center; justify-items:center; }
 .bt-info, .bt-notes{ align-self:start; justify-self:start; font-size:12px; line-height:16px; color:var(--sg-body); white-space:pre-line; }
 .bt-notes{ align-self:end; }
@@ -37,18 +37,24 @@ ol.hist .win{ color:var(--sg-body); }
 .bt-play .bc.ask{ background:var(--sg-canvas-soft); border-color:transparent; color:var(--sg-body); }
 .bt-play .bc.part{ box-shadow:inset 0 0 0 2px var(--sg-ink); border-color:transparent; }
 @media (max-width:520px){
-  .bt-grid{ grid-template-columns:1fr minmax(72px,auto) 1fr; grid-template-rows:auto minmax(72px,auto) auto; gap:var(--sg-space-sm); }
+  .bt-grid{ grid-template-columns:minmax(min-content,1fr) minmax(72px,auto) minmax(min-content,1fr); grid-template-rows:auto minmax(72px,auto) auto; gap:var(--sg-space-sm); }
   .bt-compass{ width:72px; height:72px; }
   .bt-seat{ min-width:0; padding:var(--sg-space-xs) var(--sg-space-sm); }
   .bt-hand, .bt-seat.is-highlight .bt-hand{ font-size:15px; line-height:22px; }
   .bt-info, .bt-notes{ font-size:11px; }
+  /* Midterspalten er bredere end kompasset; Vest og Øst bruger luften ved siden af det, så en lang farve er inden for bordet. */
+  .bt-seat-W{ margin-right:calc(-1 * var(--sg-space-sm)); }
+  .bt-seat-E{ margin-left:calc(-1 * var(--sg-space-sm)); }
 }
-/* 320–359 px: en lang farve i din hånd (6 kort og derover) giver ellers vandret scroll. */
-@media (max-width:359px){
+/* Under 400 px: en lang farve i din hånd (6 kort og derover) skubber ellers kompasset til siden. */
+@media (max-width:399px){
   .bt-grid{ column-gap:var(--sg-space-xs); }
   .bt-seat{ padding-left:var(--sg-space-xs); padding-right:var(--sg-space-xs); }
   .bt-line{ gap:var(--sg-space-xs); }
   .bt-cards{ letter-spacing:0; }
+}
+@media (max-width:359px){
+  .bt-hand, .bt-seat.is-highlight .bt-hand{ font-size:14px; }
 }
 
 .cardrow{ display:flex; flex-wrap:wrap; gap:var(--sg-space-sm); margin-bottom:var(--sg-space-sm); }
