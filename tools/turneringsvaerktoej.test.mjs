@@ -9,6 +9,7 @@ test('intet forslag overskrider tiden', () => {
       assert.ok(f.minutter <= minutter + 0.99, `${par} par ${minutter} min: ${f.type} ${f.minutter}`);
       assert.ok(f.antal === f.runder * f.spil && f.runder <= f.fuldeRunder);
       assert.ok(!f.forkortet || f.antal >= 18);
+      if (par > 24 && par <= 32) assert.equal(f.forkortet, f.runder < (Math.ceil(par / 2) % 2 ? Math.ceil(par / 2) : Math.ceil(par / 2) - 1));
     }
   }
 });

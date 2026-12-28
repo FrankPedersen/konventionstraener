@@ -138,5 +138,5 @@ if (typeof document !== 'undefined') {
   }));
   vis('alle');
   const maal = location.hash && $(location.hash.slice(1));
-  if (maal) { maal.querySelector('details').open = true; maal.scrollIntoView(); }
+  if (maal && maal.classList.contains('tf-kort')) { maal.querySelector('details').open = true; maal.scrollIntoView(); }
 }

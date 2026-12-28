@@ -60,6 +60,12 @@ for (const bredde of [320, 390, 768, 1280]) {
     assert.match(await a.side.textContent('#aendring'), /Før: 14 par\. Nu: 13 par/);
     assert.equal(await vandret(a.side), 0);
     if (UD) await a.side.screenshot({ path: `${UD}/skifte-${bredde}.png`, fullPage: true });
+    await a.side.fill('#par', '14');
+    await a.side.locator('#par').blur();
+    await a.side.locator('#par').press('Backspace');
+    await a.side.locator('#par').press('3');
+    await a.side.locator('#par').blur();
+    assert.match(await a.side.textContent('#aendring'), /Før: 14 par\. Nu: 13 par/);
     await a.side.fill('#par', '4');
     assert.match(await a.side.textContent('#forslag'), /holdkamp/);
     await a.side.fill('#par', '12');

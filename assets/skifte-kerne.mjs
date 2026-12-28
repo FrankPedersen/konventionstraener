@@ -36,7 +36,7 @@ export function skemaer(par) {
   // 13-16 borde: Mitchell med 2 spil pr. runde (skip ved lige bordantal), forkortet efter behov.
   const lige = borde % 2 === 0;
   const fuld = lige ? borde - 1 : borde;
-  return [13, 12, 11].filter((r) => r <= fuld).map((runder) => ({ type: lige ? 'skip' : 'mitchell', spil: 2, runder, ibrug: borde * 2, relae: '' }));
+  return [13, 12, 11].filter((r) => r <= fuld).map((runder) => ({ type: lige ? 'skip' : 'mitchell', spil: 2, runder, fuld, ibrug: borde * 2, relae: '' }));
 }
 
 /** Hvorfor der ikke er et skema, eller ''. */
@@ -63,8 +63,9 @@ export function forslag({ par, minutter, pause, tempo }) {
     const runder = Math.min(s.runder, maks);
     if (runder < 1 || (runder < s.runder && runder * s.spil < 18)) continue;
     const antal = runder * s.spil;
+    const fuldeRunder = s.fuld || s.runder;
     ud.push({
-      ...s, runder, antal, fuldeRunder: s.runder, forkortet: runder < s.runder, oversidder,
+      ...s, runder, antal, fuldeRunder, forkortet: runder < fuldeRunder, oversidder,
       prPar: oversidder ? antal - s.spil : antal,
       minutter: Math.ceil(antal * tempo) + pause,
       pilskifte: TYPER[s.type].vindere === 2 ? (runder > 11 ? 2 : 1) : 0,
