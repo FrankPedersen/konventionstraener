@@ -1,0 +1,15 @@
+# Besked til søgemaskinerne (IndexNow) om nye og ændrede sider efter udgivelsen. Workflow og script ligger i Forside.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    uses: FrankPedersen/frankpedersen.github.io/.github/workflows/indexnow.yml@main
+    with:
+      rod: /konventionstraener/
