@@ -119,6 +119,7 @@ def main():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kampen om kontrakten — Konventionstræner</title>
+<meta name="description" content="Konkurrerende meldeforløb i regelform: antal trumfer og stik, støtte med støtte, 20-20-situationer, doblinger og forsvar mod indmeldinger.">
 <link rel="canonical" href="https://www.kontraktbridge.dk/konventionstraener/viden/kampen-om-kontrakten.html">
 <!-- Genereret af tools/build_kamp_viden.py fra docs/kampen-om-kontrakten.md – ret i markdown-filen. -->
 <link rel="stylesheet" href="../assets/fonts/tekst.css">
