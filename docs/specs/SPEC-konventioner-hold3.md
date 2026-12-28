@@ -5,7 +5,7 @@
 ## Kilder
 
 - København-konventionen: Franks noter, Dagens Bridge (København-konventionen), Wikipedia (Copenhagen convention).
-- Garbage Stayman: Wikipedia (Stayman convention). Kelsey: MereBridge. Pointsvar: Wikipedia (Strong two clubs).
+- Garbage Stayman: Wikipedia (Stayman convention). Kelsey: dansk undervisningsmateriale. Pointsvar: Wikipedia (Strong two clubs).
 
 ## Valg og grænser
 
