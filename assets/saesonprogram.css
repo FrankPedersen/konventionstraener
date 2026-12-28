@@ -36,9 +36,13 @@
 .sp-status{ font-size:.875rem; margin:var(--sg-space-sm) 0 0; overflow-wrap:anywhere; }
 .sp-besked{ background:var(--sg-primary-pale); border-radius:var(--sg-radius-md); padding:var(--sg-space-md); margin-top:var(--sg-space-sm); font-size:.875rem; overflow-wrap:anywhere; }
 .sp-besked p{ margin:0 0 var(--sg-space-sm); }
-.sp summary{ min-height:44px; display:flex; align-items:center; font-weight:600; cursor:pointer; }
+.sp summary{ min-height:44px; display:flex; align-items:center; gap:var(--sg-space-sm); font-weight:600; cursor:pointer; }
+.sp summary::before{ content:"▸"; }
+.sp details[open] > summary::before{ content:"▾"; }
 .sp-linje{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--sg-space-sm) var(--sg-space-lg);
   background:var(--sg-canvas-soft); padding:var(--sg-space-sm) 0; }
+
+.sp select.sp-profil{ width:auto; flex:1 1 180px; }
 
 /* ---------- arket ---------- */
 .sp-ark{ background:var(--sg-canvas); color:var(--sg-ink); padding:var(--sg-space-xl); margin:0 0 var(--sg-space-lg); font-size:.8125rem; line-height:1.35;
@@ -80,7 +84,8 @@
 
 @media print{
   body{ background:var(--sg-canvas); padding:0; }
-  body > :not(main), .sp > :not(.sp-grid), .sp-venstre, .sp-linje{ display:none !important; }
+  body > :not(main){ display:none !important; }
+  body.sp-program .sp > :not(.sp-grid), body.sp-program .sp-venstre, body.sp-program .sp-linje{ display:none !important; }
   .sp{ max-width:none; padding:0; }
   .sp-grid{ display:block; }
   .sp-ark{ padding:0; margin:0; }
@@ -95,3 +100,23 @@
   .sp-dag{ height:15px; }
   .sp-kalside .sp-forkl{ columns:4; }
 }
+.sp-linjetekst{ margin:var(--sg-space-xs) 0; font-size:.9375rem; }
+.sp input[type=number], .sp input[type=time]{ width:100%; min-height:48px; font:400 1rem/1.5 var(--sg-sans); color:var(--sg-ink); background:var(--sg-canvas); border:1px solid var(--sg-ink); border-radius:var(--sg-radius-md); padding:var(--sg-space-sm) var(--sg-space-md); }
+
+/* ---------- turneringsformer ---------- */
+.tf-filter{ margin-bottom:var(--sg-space-lg); }
+.tf-liste{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr)); gap:var(--sg-space-lg); align-items:start; }
+.tf-kort{ margin:0; overflow-wrap:anywhere; }
+.tf-kort h3{ font-size:1rem; margin:var(--sg-space-md) 0 var(--sg-space-xs); }
+.tf-kort ul{ margin:0; padding-left:var(--sg-space-xl); }
+.tf-kort a{ display:inline-block; min-height:44px; min-width:44px; padding:var(--sg-space-md) 0; }
+@media print{
+  body.tf-enkelt .sp > :not(.tf-liste){ display:none !important; }
+  body.tf-enkelt .tf-liste{ display:block; }
+  body.tf-enkelt .tf-kort:not(.tf-udskriv){ display:none; }
+  body.tf-enkelt .tf-kort{ padding:0; font-size:1rem; }
+  body.tf-enkelt .tf-kort button, body.tf-enkelt .tf-kort summary{ display:none; }
+}
+
+/* Sæsonprogrammet sætter sin egen @page efter visningen; her gælder de andre sider. */
+@page{ margin:12mm; }

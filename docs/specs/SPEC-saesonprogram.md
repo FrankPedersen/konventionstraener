@@ -12,7 +12,7 @@ Kun tekster med en læst kilde er indbyggede forslag. Alle kan rettes eller slet
 | --- | --- | --- |
 | Monrad | Efter hver runde møder man et par eller hold med omtrent samme pointtal. | [DBf § 307 I](https://www.bridge.dk/lov/love17/n95.htm) (runderne lægges efter mellemstillingen) og ordbogen: Schweizerturnering |
 | Klubsølv | Landsdækkende parturnering i en uge, som DBf fastsætter. Alle klubber spiller de samme kort. | [DBf § 371](https://www.bridge.dk/lov/love17/n95.htm). Alternativ Klubsølv (§ 371 D) følger klubbens eget format |
-| Enkeltmand | Ingen | Ikke fundet |
+| Enkeltmand | Der er ingen faste par: man skifter makker undervejs. | [Det engelske forbund](https://www.ebu.co.uk/documents/cmh/Individuals.pdf) (læst 28. december 2026) |
 | Tvungen holddannelse | Ingen | Ikke fundet |
 | Op- og nedrykning | Ingen | Ikke fundet |
 

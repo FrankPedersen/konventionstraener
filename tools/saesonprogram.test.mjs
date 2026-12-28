@@ -79,8 +79,8 @@ test('serier samles til én form, og tal gives efter første gang', () => {
   const f = K.former(K.poster(k));
   assert.deepEqual(f.map((x) => x.navn), ['Parturnering', 'Holdturnering', 'Enkeltmand']);
   const n = K.nummerer(f);
-  assert.deepEqual(n.liste.map((x) => [x.tal, x.navn]), [[1, 'Parturnering'], [2, 'Holdturnering']]);
-  assert.equal(K.former(K.poster(k), { enkeltmand: 'Skiftende makker.' })[2].tekst, 'Skiftende makker.');
+  assert.deepEqual(n.liste.map((x) => [x.tal, x.navn]), [[1, 'Parturnering'], [2, 'Holdturnering'], [3, 'Enkeltmand']]);
+  assert.equal(K.former(K.poster(k), { enkeltmand: 'Egen tekst.' })[2].tekst, 'Egen tekst.');
 });
 
 test('filen: rundtur, og alt ukendt afvises', () => {
@@ -128,4 +128,14 @@ test('lange tekster afkortes, så kladden altid kan læses igen', () => {
 
 test('holdturnering med imp får holdteksten', () => {
   assert.equal(K.indbygget('Holdturnering med imp-beregning'), K.INDBYGGEDE.hold);
+});
+
+test('forslag udfylder kun tomme spilleaftener, og teksten har program og forklaringer', () => {
+  const k = onsdag({ aftener: { '2026-09-02': 'Sæsonstart' }, ferier: { u42: true, u7: false, u8: false, paaske: false } });
+  const r = K.foreslaa(k, 'social');
+  assert.equal(r.kladde.aftener['2026-09-02'], 'Sæsonstart');
+  assert.equal(r.kladde.aftener['2026-10-14'], undefined);
+  assert.equal(K.poster(r.kladde).filter((p) => p.slags === 'tom').length, 0);
+  assert.equal(r.kladde.aftener['2026-09-09'], 'Parturnering (1 af 3)');
+  assert.match(K.somTekst(r.kladde), /9\. sep\. 2026: Parturnering \(1 af 3\)[\s\S]*Turneringsformerne/);
 });

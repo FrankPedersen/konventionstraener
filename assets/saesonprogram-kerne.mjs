@@ -111,6 +111,7 @@ export const INDBYGGEDE = {
   handicap: 'Handicappet er et tal for spillerens styrke, hvor lavt er godt.',
   imp: 'Forskellen til feltet omregnes til imp. Størrelsen af gevinsten tæller.',
   hold: '4–6 spillere pr. hold, 4 spiller ad gangen. Der sammenlignes med et andet hold og regnes i imp.',
+  enkeltmand: 'Der er ingen faste par: man skifter makker undervejs.',
   par: 'Resultatet på hvert spil sammenlignes med de par, der har haft de samme kort i samme retning.',
 };
 export function indbygget(navn) {
@@ -119,7 +120,8 @@ export function indbygget(navn) {
   if (/monrad|schweizer/.test(n)) return INDBYGGEDE.monrad;
   if (/barometer/.test(n)) return INDBYGGEDE.barometer;
   if (/handicap/.test(n)) return INDBYGGEDE.handicap;
-  if (/enkeltmand|klubmesterskab/.test(n)) return '';
+  if (/enkeltmand/.test(n)) return INDBYGGEDE.enkeltmand;
+  if (/klubmesterskab/.test(n)) return '';
   if (/holdturnering/.test(n)) return INDBYGGEDE.hold;
   if (/\bimp\b|imp-/.test(n)) return INDBYGGEDE.imp;
   if (/parturnering/.test(n)) return INDBYGGEDE.par;
@@ -356,3 +358,33 @@ export const forkort = (navn) => navn
   .replace(/ (med|m\/) ?imp-?(beregning|score)/i, ' imp')
   .replace(/\s{2,}/g, ' ')
   .trim();
+
+/* ---------- forslag til de tomme aftener ---------- */
+// Blokke [navn, antal aftener]. Et forslag, ikke en regel; kun tomme spilleaftener udfyldes.
+export const PROFILER = {
+  klassisk: { navn: 'Klassisk og sportslig', blokke: [['Parturnering', 4], ['Holdturnering', 3], ['Barometer', 1], ['Parturnering med imp-beregning', 2], ['Klubmesterskab', 3]] },
+  social: { navn: 'Social og varieret', blokke: [['Parturnering', 3], ['Handicapturnering', 3], ['Pro-Am', 1], ['Holdturnering', 2], ['Enkeltmand', 1]] },
+  blandet: { navn: 'Blandet klub', blokke: [['Parturnering', 3], ['Handicapturnering', 2], ['Holdturnering', 3], ['Monrad', 2], ['Pro-Am', 1], ['Barometer', 1]] },
+};
+export function foreslaa(kladde, profil) {
+  const k = structuredClone(kladde);
+  const p = PROFILER[profil] || PROFILER.blandet;
+  const tomme = poster(k).filter((x) => x.slags === 'tom').map((x) => x.dato);
+  let i = 0;
+  for (let b = 0; i < tomme.length; b++) {
+    const [navn, antal] = p.blokke[b % p.blokke.length];
+    const n = Math.min(antal, tomme.length - i);
+    for (let j = 1; j <= n; j++, i++) k.aftener[tomme[i]] = n > 1 ? `${navn} (${j} af ${n})` : navn;
+  }
+  return { kladde: k, antal: tomme.length };
+}
+
+/** Programmet som ren tekst til klubbens hjemmeside eller nyhedsbrev. */
+export function somTekst(k) {
+  const liste = poster(k).filter((x) => x.slags !== 'tom');
+  const linjer = [k.titel.trim() || 'Sæsonprogram', ''];
+  for (const p of liste) linjer.push(`${kortDato(p.dato)} ${p.dato.slice(0, 4)}: ${p.navn}`);
+  const { liste: forkl } = nummerer(former(liste, k.forklaringer));
+  if (forkl.length) linjer.push('', 'Turneringsformerne', ...forkl.map((f) => `${f.navn}: ${f.tekst}`));
+  return linjer.join('\n');
+}

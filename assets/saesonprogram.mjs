@@ -2,7 +2,7 @@
 import {
   UGEDAGE, MAANEDER, MAKS_BYTES, tomKladde, periodeFejl, spilledage, poster, former, nummerer, lukketNavn, uafklarede,
   helligdag, ugedag, isoUge, iso, erDato, erLukketTekst, kortDato, langDato, grundnavn, indsaet, tilfoejAnden, nySaeson, tilFil, fraFil,
-  kalenderSider, forkort,
+  kalenderSider, forkort, PROFILER, foreslaa, somTekst,
 } from './saesonprogram-kerne.mjs';
 
 const NOEGLE = 'saesonprogram:v1';
@@ -257,6 +257,28 @@ function alt() { visFelter(); visUdenfor(); visForklaringer(poster(k)); visArk()
 function start() {
   $('ugedag').replaceChildren(...UGEDAGE.map((n, i) => el('option', { value: String(i) }, n)));
   laesGemt();
+  $('profil').replaceChildren(...Object.entries(PROFILER).map(([v, p]) => el('option', { value: v }, p.navn)));
+  $('profil').value = 'blandet';
+  $('foreslaa').addEventListener('click', () => {
+    if (periodeFejl(k)) { $('forslagsvar').textContent = 'Første og sidste aften vælges først.'; return; }
+    const r = foreslaa(k, $('profil').value);
+    k = r.kladde;
+    $('forslagsvar').textContent = r.antal ? `${r.antal} ${r.antal === 1 ? 'aften' : 'aftener'} er udfyldt med et forslag, der kan rettes.` : 'Der er ingen tomme aftener.';
+    aendret(true);
+  });
+  $('kopier').addEventListener('click', async () => {
+    const tekst = somTekst(k);
+    try {
+      await navigator.clipboard.writeText(tekst);
+      $('kopisvar').textContent = 'Teksten er kopieret.';
+      $('tekstud').hidden = true;
+    } catch {
+      $('tekstud').value = tekst;
+      $('tekstud').hidden = false;
+      $('tekstud').select();
+      $('kopisvar').textContent = 'Teksten står nedenfor og kan kopieres.';
+    }
+  });
   $('titel').addEventListener('input', (e) => { k.titel = e.target.value; gem(); visArk(); });
   $('ugedag').addEventListener('change', (e) => { k.ugedag = +e.target.value; aendret(true); });
   for (const id of ['start', 'slut']) $(id).addEventListener('change', (e) => { k[id] = erDato(e.target.value) ? e.target.value : ''; aendret(true); });
