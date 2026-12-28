@@ -1,1 +1,12 @@
-{"ekstra":["kort/bergen.html","kort/crowhurst.html","kort/ff-flannery.html","kort/ms-kald.html","traener.html?k=bergen"]}
+{
+  "ekstra": ["kort/bergen.html", "kort/crowhurst.html", "kort/ff-flannery.html", "kort/ms-kald.html", "traener.html?k=bergen"],
+  "tilstande": [
+    {"navn": "træneren efter et svar", "sti": "traener.html?k=bergen", "klik": ["button.bopt"], "vent": "button.bopt.correct"},
+    {"navn": "kortet bag ⓘ åbent", "sti": "traener.html?k=bergen", "klik": ["button.kk-i"]},
+    {"navn": "Multi-svar efter et svar", "sti": "multi-svar-traener.html", "klik": ["button.bopt"], "vent": "button.bopt.correct"},
+    {"navn": "Meldebordet i gang", "sti": "meldebord/", "klik": [{"skriv": "select[data-f=mode]", "vaerdi": "alene"}, "[data-h=start]"]},
+    {"navn": "Systembyggeren med et valgt system", "sti": "systembygger/", "klik": [{"klik": "button.sb-system", "tekst": "2 over 1"}], "vent": "button.sb-chipknap"},
+    {"navn": "konventionskort, Kompakt", "sti": "kort/bergen.html", "klik": ["[role=tab][data-v=kompakt]"], "vent": "#v-kompakt"},
+    {"navn": "konventionskort, Skabelonen", "sti": "kort/bergen.html", "klik": [{"klik": "[role=tab][data-v=skabelon]"}], "vent": "#v-skabelon"}
+  ]
+}
