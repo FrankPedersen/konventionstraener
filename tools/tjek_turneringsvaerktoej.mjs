@@ -76,6 +76,8 @@ for (const bredde of [320, 390, 768, 1280]) {
   const b = await ny(bredde, URL_FORMER);
   await trin(`${bredde} px: turneringsformer`, async () => {
     assert.equal(await b.side.locator('.tf-kort').count(), FORMER.length);
+    const ids = await b.side.locator('.tf-ordbog a').evaluateAll((l) => l.map((x) => x.hash.slice(1)));
+    assert.ok(ids.length >= FORMER.length);
     for (const d of await b.side.locator('.tf-kort summary').all()) await d.click();
     assert.equal(await vandret(b.side), 0, 'vandret scroll');
     assert.deepEqual(await smaa(b.side), []);

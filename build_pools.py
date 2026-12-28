@@ -23,7 +23,7 @@ from dealer import (ass, bekkasin, cuebids, dont, fjerde_farve, kontrolsvar, leb
                     ff_michaels, ff_genaabning, ff_doblinger, ff_kravpas, ff_lebensohl, ff_flannery, ff_revers,
                     landy, kamp_stoette, kamp_konk, markering, truscott, crowhurst, multi_2ru, muiderberg, brozel, okuneff, gazzilli, smolen, texas, trelde, splinter, exclusion_blackwood, jacoby_2nt, josephine_5nt,
                     ekren_2ru, rubensohl, namyats, leaping_michaels, marionet_stayman, marionet_stayman_dk, fishbein, voigt, benjamin,
-                    cappelletti, revers, omvendt_drury, bergen, kokish, feature_ask, grundsystem_2_over_1, grundsystem_acol, grundsystem_dansk_bridge_standard, grundsystem_nordisk_standard, grundsystem_polsk_klor, grundsystem_center_system, grundsystem_praecisionskloer, serious_3nt, xyz, responsiv_dobling, ostot, usp, minor_swiss)
+                    cappelletti, revers, omvendt_drury, bergen, kokish, feature_ask, grundsystem_2_over_1, grundsystem_acol, grundsystem_dansk_bridge_standard, grundsystem_nordisk_standard, grundsystem_polsk_klor, grundsystem_center_system, grundsystem_praecisionskloer, serious_3nt, xyz, responsiv_dobling, ostot, usp, minor_swiss, gaaende_minor, spaer_relae, svag_springstoette, svagt_springskift, steens_2nt)
 
 CONVENTIONS = {
     "multiforsvar": multiforsvar,
@@ -114,6 +114,11 @@ CONVENTIONS = {
     "ostot": ostot,
     "usp": usp,
     "minor-swiss": minor_swiss,
+    "gaaende-minor": gaaende_minor,
+    "spaer-relae": spaer_relae,
+    "svag-springstoette": svag_springstoette,
+    "svagt-springskift": svagt_springskift,
+    "steens-2nt": steens_2nt,
 }
 
 def main(names):

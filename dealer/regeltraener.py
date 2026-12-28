@@ -19,25 +19,31 @@ def spoergsmaal(q, rigtig, forkerte, hvorfor):
 
 
 class Traener:
-    def __init__(self, cid, foerste, bonus):
+    def __init__(self, cid, foerste, bonus, roller=None, max_hp=20):
         """foerste: 'Makker' eller 'Modstander' (den første melding i forløbet). bonus: funktion (sid) -> spørgsmål."""
         self.K = R.laes(os.path.join(HER, 'regler', f'{cid}.yaml'))
-        self.foerste = foerste
+        self.foerste, self.max_hp = foerste, max_hp
         self.SITUATIONS, self.CLASSIFIERS, self.SAMPLERS, self.PER = {}, {}, {}, {}
         for sid in self.K.raekkefoelge:
-            self.SITUATIONS[sid] = {"rolle": self.K.rolle(sid), "auction": self.auction(sid), "calls": self.calls(sid), "bonus": bonus(sid)}
+            self.SITUATIONS[sid] = {"rolle": (roller or {}).get(sid) or self.K.rolle(sid), "auction": self.auction(sid), "calls": self.calls(sid), "bonus": bonus(sid)}
+            if 'XX' in self.SITUATIONS[sid]["calls"]:
+                self.SITUATIONS[sid]["allowXX"] = True
             self.CLASSIFIERS[sid] = self._classify(sid)
             self.SAMPLERS[sid] = {m: self._sampler(sid, m) for m in dict.fromkeys(r['melding'] for r in self.K.situationer[sid]['regler'])}
             self.PER[sid] = PER_CALL
 
     def auction(self, sid):
-        roller = ['Makker', 'Modstander'] if self.foerste == 'Makker' else ['Modstander', 'Makker']
-        return [[roller[i % 2], kald(t)] for i, t in enumerate(self.K.forloeb(sid)[:-1])]
+        forud = self.K.forloeb(sid)[:-1]
+        if len(forud) % 4 == 0:  # fire meldinger før: du har selv meldt først (åbners 2. melding)
+            roller = ['Dig', 'Modstander', 'Makker', 'Modstander']
+        else:
+            roller = ['Makker', 'Modstander'] if self.foerste == 'Makker' else ['Modstander', 'Makker']
+        return [[roller[i % len(roller)], kald(t)] for i, t in enumerate(forud)]
 
     def calls(self, sid):
         """Meldeknapperne: reglernes meldinger, Pas og nærliggende bud, så der er mindst syv."""
         c = {kald(r['melding']) for r in self.K.situationer[sid]['regler']} | {'Pas'}
-        laveste = max(rang(x) for _, x in self.auction(sid)) + 1
+        laveste = max((rang(x) for _, x in self.auction(sid)), default=0) + 1
         for b in ['1♥', '1♠', '1NT', '2♣', '2♦', '2♥', '2♠', '2NT', '3♣', '3♦', '3♥', '3♠', '3NT', '4♣']:
             if len(c) >= 7:
                 break
@@ -70,7 +76,7 @@ class Traener:
                     continue
                 hand = {s: sorted(random.sample(range(2, 15), n), reverse=True) for s, n in zip(SUITS, form)}
                 h = R.Haand(hand)
-                if h.hp > 20 or not self.K.naar_frem(sid, h):
+                if h.hp > self.max_hp or not self.K.naar_frem(sid, h):
                     continue
                 m, regel = self.K.svar(sid, h)
                 if regel is not None and m == melding:
