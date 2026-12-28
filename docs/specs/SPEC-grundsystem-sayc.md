@@ -26,9 +26,34 @@
 
 11 hp, 10 hp med to 5-farver, 7+ farver og spærremeldinger, ujævn 20–24 hp, svarer med 18+ hp eller ujævn 17, 12+ point med 3+ trumf, 5+ trumf og kortfarve med højst 9 hp, 10+ hp med 4 spar og længere minor over 1♥, 10+ hp uden en 4-farve i minor og uden støtte, svar på 1NT med 16+ hp, 5-4 i major, lang minor eller ujævn uden major, og åbners spring i ny farve (19+) samt 15 hp med støtte og revers med 16 hp.
 
-## Ikke med i version 1
+## Version 2 (28. december 2026): svar på 1♣ og 1♦ og svarers 2. melding
 
-Svar på 1♣ og 1♦ og på 2-åbningerne, andre genmeldinger og svarers 2. melding, meldinger efter Stayman og overføring, konkurrence og skabelon i Systembygger.
+Franks valg: trænerne gøres færdige med de to manglende stykker. Situationerne er svar på 1♣, svar på 1♦ og svarers 2. melding efter 1♥–1♠ og 1♦–1♠, når åbner har genmeldt 1NT, hævet til 2♠, genmeldt sin farve eller meldt 2♣.
+
+| Emne | Valg | Grundlag |
+| --- | --- | --- |
+| Ny farve på 1-trinnet | 6+ hp, 4+ kort, nedefra | hæftet |
+| Støtte i minor | 2♦ og 3♦ med 4+ ruder, 2♣ og 3♣ med 5+ klør; 6–9 og 10–11 hp | hæftet, den annoterede SAYC |
+| 1NT | 6–9 hp | nyere hæfte |
+| 2NT og 3NT | 13–15 (udgangskrav) og 16–17 jævn uden 4-korts major | hæftet (3NT 16–18; fællesmængden med det ældre kort er valgt) |
+| 2♣ over 1♦ | 10+ hp, 4+ klør | hæftet |
+| Efter 1NT (12–14) | pas 6–9, 2NT og 3♠ 10–11, udgang 13+ | hæftet |
+| Efter 2♠, egen farve og 2♣ | slut 6–9, invitation 10–11, udgang 13+ | hæftet |
+
+### Kritisk gennemgang
+
+- Det nyere hæftes 3NT (16–18) og det ældre korts (16–17) er uenige; 16–17 er valgt. 18+ er uden for.
+- En oversigt (asivura) har 2NT 11–12 og 3NT 13–15 og afviger fra hæftet; den er ikke fulgt.
+- 12 hp i svarers 2. melding er uden for: kilderne sætter udgangsgrænsen til 12 eller 13.
+- Fjerde farve er en konvention og er holdt ude.
+
+### Uden for i version 2
+
+Svarer med 18+ hp eller ujævn 17, 10+ hp med 4-korts major og længere klør, og svar på 1♣ og 1♦: spring i ny farve, ujævne stærke hænder uden major. Svarers 2. melding: hænder uden et naturligt bud (fx fjerde farve), ujævne hænder efter 1NT og 6-farve med fit.
+
+## Ikke med endnu
+
+Åbners genmelding efter 1♣ og 1♦-svar (undtagen 1♦–1♠), svarers 2. melding efter åbners spring, 2NT, 2♦ (efter 1♥) og 2♥ (efter 1♦), svar på 2-åbningerne, meldinger efter Stayman og overføring, konkurrence og skabelon i Systembygger.
 
 ## Kilder (læst 28. december 2026)
 

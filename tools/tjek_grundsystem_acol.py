@@ -35,7 +35,7 @@ def H(s, h, d, c):
 
 
 # --- Regelfilen ---------------------------------------------------------------------------------------------------
-SIDS = ['aabning', 'svarer_1hj', 'svarer_1sp', 'svar_1nt', 'aa_1hj_1sp', 'aa_1ru_1sp']
+SIDS = ['aabning', 'svarer_1hj', 'svarer_1sp', 'svar_1nt', 'aa_1hj_1sp', 'aa_1ru_1sp', 'svarer_1kl', 'svarer_1ru', 'sv2_1hj_1nt', 'sv2_1hj_2sp', 'sv2_1hj_2hj', 'sv2_1hj_2kl', 'sv2_1ru_1nt', 'sv2_1ru_2sp', 'sv2_1ru_2ru', 'sv2_1ru_2kl']
 skal(K.titel.startswith('Grundsystem ACOL'), f'Titlen blev {K.titel!r}')
 skal(K.raekkefoelge == SIDS, f'Situationerne er {K.raekkefoelge}')
 for sid in SIDS:
@@ -66,6 +66,16 @@ EKS = [
     ('aa_1hj_1sp', H('K84', 'AQ732', 'K7', 'A62'), '1NT'),   # jævn 16
     ('aa_1hj_1sp', H('KJ84', 'AQ732', 'K72', '6'), '2♠'),    # 13 hp, støtte
     ('aa_1ru_1sp', H('K8', 'AQ3', 'KQJ32', 'QJ6'), '2NT'),   # jævn 18
+    ('svarer_1kl', H('K84', 'Q92', 'KJ73', '962'), '1♦'),
+    ('svarer_1kl', H('KJ84', 'Q92', 'K73', '962'), '1♠'),
+    ('svarer_1ru', H('A4', 'KQ72', 'K732', '962'), '1♥'),
+    ('svarer_1ru', H('A4', 'Q92', '73', 'KQJ632'), '2♣'),
+    ('sv2_1hj_2sp', H('KJ84', 'Q2', 'K732', '962'), 'Pas'),
+    ('sv2_1hj_2sp', H('KQ84', 'A2', 'KJ32', '962'), '4♠'),
+    ('sv2_1hj_2hj', H('KJ9762', '4', 'K73', '962'), '2♠'),
+    ('sv2_1hj_1nt', H('KJ84', 'Q92', 'J73', '962'), '2♥'),
+    ('sv2_1ru_1nt', H('KQ84', 'A92', 'K73', '962'), '3NT'),
+    ('sv2_1hj_2kl', H('KJ84', 'Q2', 'K732', '962'), '2♥'),
 ]
 EKS[1] = ('aabning', H('AQ84', 'KQ72', 'K73', '96'), '1NT')
 EKS[8] = ('aabning', H('8', 'KQJ7', 'KQ75', 'K962'), '1♦')   # 4-4-4-1 med spar som singleton: 1♦
