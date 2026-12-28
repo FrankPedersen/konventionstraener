@@ -15,7 +15,8 @@ from dealer import regelmotor as R  # noqa: E402
 from dealer.brozel import kald  # noqa: E402
 
 TRAENERE = {'ostot': 'ostot', 'usp': 'usp', 'minor-swiss': 'minor_swiss',
-            'gaaende-minor': 'gaaende_minor', 'spaer-relae': 'spaer_relae', 'svag-springstoette': 'svag_springstoette', 'svagt-springskift': 'svagt_springskift', 'steens-2nt': 'steens_2nt'}
+            'gaaende-minor': 'gaaende_minor', 'spaer-relae': 'spaer_relae', 'svag-springstoette': 'svag_springstoette', 'svagt-springskift': 'svagt_springskift', 'steens-2nt': 'steens_2nt',
+            'koebenhavn': 'koebenhavn', 'garbage-stayman': 'garbage_stayman', 'kelsey': 'kelsey', 'pointsvar-2kl': 'pointsvar_2kl'}
 fejl = []
 liste = {k['id']: k for k in json.load(open(os.path.join(ROD, 'data', 'konventioner.json'), encoding='utf-8'))}
 

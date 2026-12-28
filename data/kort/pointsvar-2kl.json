@@ -1,0 +1,285 @@
+{
+ "skabelon": "konvention/3",
+ "type": "melding",
+ "id": "pointsvar-2kl",
+ "navn": "Pointsvar på 2♣",
+ "undertitel": "Svarer viser styrken i trin over makkers stærke 2♣",
+ "kilde": "Wikipedia: Strong two clubs. Kildetjek 28. december 2026 · træneren pools/pointsvar-2kl.json",
+ "kategori": "svar",
+ "noegle": "gul",
+ "alert": "2♥, 2♠ og 2NT alerteres",
+ "formaal": "At give åbner svarers styrke med ét bud.",
+ "forveksles": [
+  "2♦ waiting",
+  "Kontrolsvar (Makker 2)"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Makker",
+    "2♣"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Makker åbner 2♣, og modparten passer.",
+  "gaelderFor": "Åbners stærke 2♣"
+ },
+ "kortfortalt": "Svarer melder efter hp uden hensyn til fordelingen: 2♦ 0–3, 2♥ 4–6, 2♠ 7–9 og 2NT 10+.",
+ "meldinger": [
+  {
+   "bud": "2♦",
+   "noegle": "gron",
+   "styrke": "0–3 hp",
+   "viser": "Meget svag"
+  },
+  {
+   "bud": "2♥",
+   "noegle": "gul",
+   "styrke": "4–6 hp",
+   "viser": "Udgangskrav"
+  },
+  {
+   "bud": "2♠",
+   "noegle": "gul",
+   "styrke": "7–9 hp",
+   "viser": "Sleminvit"
+  },
+  {
+   "bud": "2NT",
+   "noegle": "gul",
+   "styrke": "10+ hp",
+   "viser": "Slemkrav"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Videre meldinger",
+   "auction": [
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Ny farve",
+     "noegle": "bla",
+     "viser": "Naturlig; søger trumffit"
+    },
+    {
+     "bud": "2NT",
+     "noegle": "brun",
+     "viser": "Jævn hånd; Stayman og overføringer gælder"
+    }
+   ]
+  }
+ ],
+ "indmelding": [
+  {
+   "situation": "Modparten melder ind",
+   "noegle": "gra",
+   "regel": "Kilden beskriver intet forløb efter indmelding."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     9,
+     6,
+     4
+    ],
+    "H": [
+     10,
+     8,
+     2
+    ],
+    "D": [
+     12,
+     11,
+     9,
+     2
+    ],
+    "C": [
+     7,
+     6,
+     2
+    ]
+   },
+   "svar": "2♦",
+   "forklaring": "3 hp og fordelingen 3-3-4-3: 2♦. Meldingen viser: 0–3 hp."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12,
+     9,
+     2
+    ],
+    "H": [
+     11,
+     8,
+     7,
+     3
+    ],
+    "D": [
+     12,
+     6,
+     3
+    ],
+    "C": [
+     10,
+     6,
+     2
+    ]
+   },
+   "svar": "2♥",
+   "forklaring": "5 hp og fordelingen 3-4-3-3: 2♥. Meldingen viser: 4–6 hp, udgangskrav."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     8,
+     7,
+     2
+    ],
+    "H": [
+     5,
+     4,
+     3
+    ],
+    "D": [
+     13,
+     12,
+     9,
+     2
+    ],
+    "C": [
+     12,
+     10,
+     9
+    ]
+   },
+   "svar": "2♠",
+   "forklaring": "7 hp og fordelingen 3-3-4-3: 2♠. Meldingen viser: 7–9 hp, sleminvit."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     12,
+     8
+    ],
+    "H": [
+     14,
+     12,
+     4,
+     3
+    ],
+    "D": [
+     8,
+     7,
+     3
+    ],
+    "C": [
+     13,
+     7,
+     6
+    ]
+   },
+   "svar": "2NT",
+   "forklaring": "15 hp og fordelingen 3-4-3-3: 2NT. Meldingen viser: 10+ hp, slemkrav."
+  }
+ ],
+ "faldgruber": [
+  "Svarene viser kun hp, ikke farver.",
+  "2♠ og 2NT er ikke naturlige."
+ ],
+ "relaterede": [
+  "2♣ stærkåbning og 2♦ waiting",
+  "Kontrolsvar efter 2♣"
+ ],
+ "traener": {
+  "url": "traener.html?k=pointsvar-2kl",
+  "pool": "pools/pointsvar-2kl.json"
+ }
+}
