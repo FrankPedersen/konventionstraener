@@ -1,0 +1,393 @@
+{
+ "skabelon": "konvention/3",
+ "type": "melding",
+ "id": "stayman-invit",
+ "navn": "Invit med 5-farve efter Stayman",
+ "undertitel": "2♥/2♠ efter 1NT – 2♣ – 2♦ med 5-4 i major",
+ "kilde": "Wikipedia: Stayman convention. Kildetjek 28. december 2026 · træneren pools/stayman-invit.json",
+ "kategori": "svar",
+ "noegle": "gul",
+ "formaal": "At finde en 5-3-tilpasning i major med en invithånd, efter at åbner har benægtet 4-farve.",
+ "forveksles": [
+  "Smolen",
+  "Stayman (mindst invit)",
+  "Transfer og 2NT"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Makker",
+    "1NT"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "2♣"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Makker",
+    "2♦"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Du har spurgt med Stayman, og åbner har ingen 4-farve i major.",
+  "gaelderFor": "1NT – 2♣ – 2♦ uden indmelding"
+ },
+ "kortfortalt": "Med 5-4 i major og 8–9 hp melder svarer femfarven på 2-trinnet. Det er en invit, og åbner må passe.",
+ "meldinger": [
+  {
+   "bud": "2♥",
+   "noegle": "gul",
+   "styrke": "8–9 hp",
+   "viser": "Fem hjerter og fire spar, invit"
+  },
+  {
+   "bud": "2♠",
+   "noegle": "gul",
+   "styrke": "8–9 hp",
+   "viser": "Fem spar og fire hjerter, invit"
+  },
+  {
+   "bud": "2NT",
+   "noegle": "brun",
+   "styrke": "8–9 hp",
+   "viser": "Invit uden 5-farve"
+  },
+  {
+   "bud": "3NT",
+   "noegle": "gron",
+   "styrke": "10–15 hp",
+   "viser": "Udgang uden 5-farve"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Åbner efter 2♠",
+   "auction": [
+    [
+     "Dig",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Pas",
+     "noegle": "gron",
+     "viser": "Minimum med støtte"
+    },
+    {
+     "bud": "2NT",
+     "noegle": "brun",
+     "viser": "Minimum uden støtte"
+    },
+    {
+     "bud": "3♠",
+     "noegle": "bla",
+     "viser": "Støtte og invit"
+    },
+    {
+     "bud": "4♠",
+     "noegle": "bla",
+     "viser": "Støtte og maksimum"
+    }
+   ]
+  }
+ ],
+ "indmelding": [
+  {
+   "situation": "Modparten melder ind",
+   "noegle": "gra",
+   "regel": "Aftalen gælder kun uden indmelding."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     8,
+     7,
+     2
+    ],
+    "H": [
+     12,
+     11,
+     10,
+     8,
+     2
+    ],
+    "D": [
+     12,
+     11,
+     10
+    ],
+    "C": [
+     2
+    ]
+   },
+   "svar": "2♥",
+   "forklaring": "9 hp og fordelingen 4-5-3-1: 2♥. Meldingen viser: Fem hjerter og fire spar: invit, ikke krav."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11,
+     9,
+     8,
+     7,
+     5
+    ],
+    "H": [
+     12,
+     10,
+     9,
+     2
+    ],
+    "D": [
+     13,
+     12,
+     3
+    ],
+    "C": [
+     9
+    ]
+   },
+   "svar": "2♠",
+   "forklaring": "8 hp og fordelingen 5-4-3-1: 2♠. Meldingen viser: Fem spar og fire hjerter: invit, ikke krav."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     7,
+     6,
+     3
+    ],
+    "H": [
+     14,
+     11,
+     10,
+     3
+    ],
+    "D": [
+     14,
+     4
+    ],
+    "C": [
+     10,
+     9,
+     7,
+     6
+    ]
+   },
+   "svar": "2NT",
+   "forklaring": "9 hp og fordelingen 3-4-2-4: 2NT. Meldingen viser: Invit uden 5-farve i major."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     10,
+     8,
+     3
+    ],
+    "H": [
+     14,
+     12,
+     7,
+     6
+    ],
+    "D": [
+     11,
+     10,
+     7
+    ],
+    "C": [
+     13,
+     12,
+     4
+    ]
+   },
+   "svar": "3NT",
+   "forklaring": "12 hp og fordelingen 3-4-3-3: 3NT. Meldingen viser: Udgang uden 5-farve i major."
+  }
+ ],
+ "faldgruber": [
+  "2♥ og 2♠ er ikke krav.",
+  "Med 10+ hp og 5-4 bruges Smolen eller et krav; det er ikke med her.",
+  "Smolen-træneren overfører med 5-4 og højst 9 hp. Parret vælger én af de to metoder."
+ ],
+ "relaterede": [
+  "Stayman",
+  "Smolen",
+  "Garbage Stayman"
+ ],
+ "traener": {
+  "url": "traener.html?k=stayman-invit",
+  "pool": "pools/stayman-invit.json"
+ }
+}

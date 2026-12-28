@@ -1,0 +1,373 @@
+{
+ "skabelon": "konvention/3",
+ "type": "melding",
+ "id": "dopi-ropi",
+ "navn": "DOPI og ROPI",
+ "undertitel": "Svar på 4NT, når modparten melder ind eller dobler",
+ "kilde": "ACBL: DOPI, ROPI and DEPO; Cuebids: DOPI, ROPI and DEPO; Pattaya Bridge: DOPI. Kildetjek 28. december 2026 · træneren pools/dopi-ropi.json",
+ "kategori": "slem",
+ "noegle": "gul",
+ "alert": "Meldingerne alerteres ikke i meldeforløbet; de forklares før udspillet",
+ "formaal": "At vise nøglekort, selv om modparten forstyrrer spørgsmålet.",
+ "forveksles": [
+  "1430 uden indmelding",
+  "DEPO",
+  "Exclusion Blackwood"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Dig",
+    "3♠"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Makker",
+    "4NT"
+   ],
+   [
+    "Modstander",
+    "5♣"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Spar er trumf. Makker spørger med 4NT, og modparten melder ind.",
+  "gaelderFor": "Indmelding (DOPI) og dobling (ROPI) over 4NT"
+ },
+ "kortfortalt": "Dobling viser 0 eller 3 nøglekort og pas 1 eller 4. De to næste meldinger viser 2 uden og 2 med trumfdamen. Efter en dobling af 4NT bruges redobling i stedet for dobling.",
+ "meldinger": [
+  {
+   "bud": "X",
+   "noegle": "gul",
+   "viser": "0 eller 3 nøglekort"
+  },
+  {
+   "bud": "Pas",
+   "noegle": "gron",
+   "viser": "1 eller 4 nøglekort"
+  },
+  {
+   "bud": "1. ledige melding",
+   "noegle": "bla",
+   "viser": "2 nøglekort uden trumfdamen"
+  },
+  {
+   "bud": "2. ledige melding",
+   "noegle": "bla",
+   "viser": "2 nøglekort med trumfdamen"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "ROPI: modparten dobler 4NT",
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "4NT"
+    ],
+    [
+     "Modstander",
+     "X"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "XX",
+     "noegle": "gul",
+     "viser": "0 eller 3 nøglekort"
+    },
+    {
+     "bud": "Pas",
+     "noegle": "gron",
+     "viser": "1 eller 4 nøglekort"
+    },
+    {
+     "bud": "5♥",
+     "noegle": "bla",
+     "viser": "2 nøglekort uden trumfdamen"
+    },
+    {
+     "bud": "5♠",
+     "noegle": "bla",
+     "viser": "2 nøglekort med trumfdamen"
+    }
+   ]
+  }
+ ],
+ "indmelding": [
+  {
+   "situation": "Modparten melder ind over 4NT i en højere farve på højt niveau",
+   "noegle": "gra",
+   "regel": "Nogle par bruger DEPO: dobling viser lige antal og pas ulige antal. Grænsen aftales."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "4NT"
+    ],
+    [
+     "Modstander",
+     "5♣"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     10,
+     5,
+     3
+    ],
+    "H": [
+     14,
+     10,
+     4,
+     2
+    ],
+    "D": [
+     14,
+     6,
+     5
+    ],
+    "C": [
+     6,
+     2
+    ]
+   },
+   "svar": "X",
+   "forklaring": "11 hp og fordelingen 4-4-3-2: X. Meldingen viser: Dobling: 0 eller 3 nøglekort."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "4NT"
+    ],
+    [
+     "Modstander",
+     "5♣"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     11,
+     9,
+     3,
+     2
+    ],
+    "H": [
+     12,
+     10,
+     7
+    ],
+    "D": [
+     6,
+     4
+    ],
+    "C": [
+     12,
+     7,
+     3
+    ]
+   },
+   "svar": "Pas",
+   "forklaring": "9 hp og fordelingen 5-3-2-3: Pas. Meldingen viser: Pas: 1 eller 4 nøglekort."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "4NT"
+    ],
+    [
+     "Modstander",
+     "5♦"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11,
+     10,
+     7,
+     6,
+     2
+    ],
+    "H": [
+     2
+    ],
+    "D": [
+     14,
+     6,
+     4
+    ],
+    "C": [
+     14,
+     12,
+     11,
+     7
+    ]
+   },
+   "svar": "5♥",
+   "forklaring": "12 hp og fordelingen 5-1-3-4: 5♥. Meldingen viser: 2 nøglekort uden trumfdamen."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "4NT"
+    ],
+    [
+     "Modstander",
+     "X"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     9,
+     8,
+     7,
+     6,
+     4
+    ],
+    "H": [
+     11,
+     7,
+     3
+    ],
+    "D": [
+     13,
+     11,
+     8
+    ],
+    "C": [
+     13,
+     12
+    ]
+   },
+   "svar": "XX",
+   "forklaring": "10 hp og fordelingen 5-3-3-2: XX. Meldingen viser: Redobling: 0 eller 3 nøglekort."
+  }
+ ],
+ "faldgruber": [
+  "Nogle 1430-par bytter de to første trin (DIPO): dobling viser 1 eller 4, og pas 0 eller 3. Det skal aftales.",
+  "Pas er et svar og ikke et ønske om at forsvare.",
+  "Spørgeren kan passe en dobling eller redobling, hvis straf er bedst."
+ ],
+ "relaterede": [
+  "1430 og trumfdame",
+  "RKC 1430, trumfdame og konger"
+ ],
+ "traener": {
+  "url": "traener.html?k=dopi-ropi",
+  "pool": "pools/dopi-ropi.json"
+ }
+}

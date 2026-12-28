@@ -1,0 +1,115 @@
+Svar på 2NT
+beskrivelse: Svarers meldinger over makkers 2NT (20–21 hp): Stayman, overføringer, 3NT, 4NT og 6NT.
+
+# Kilder: bridge.fandom: 2NT opening; Warrington Bridge Club: Opening 2NT and responses; Carnegie Mellon: The 2NT opening. Kildetjek 28. december 2026.
+# Træneren dækker kun den fælles kerne: hænder, hvor kilderne er uenige eller tavse, står under uden_for.
+
+situationer:
+
+  - id: s2_svar
+    forloeb: "2NT - Pas - ?"
+    uden_for:
+      - "hp == 4"
+      - "hp >= 15"
+      - "kloer >= 6 eller ruder >= 6"
+      - "spar >= 4 og hjerter >= 4 og (spar >= 5 eller hjerter >= 5)"
+      - "spar >= 7 eller hjerter >= 7"
+      - "(spar >= 4 eller hjerter >= 4) og hp >= 11"
+      - "(spar == 4 eller hjerter == 4) og spar <= 4 og hjerter <= 4 og hp <= 3"
+      - "hp >= 11 og ikke jævn"
+    regler:
+      - melding: "3♦"
+        betingelse: "hjerter >= 5 og hp <= 10"
+        viser: "Overføring til hjerter: 5+ hjerter"
+        viser_en: "A transfer to hearts: five or more hearts"
+      - melding: "3♥"
+        betingelse: "spar >= 5 og hp <= 10"
+        viser: "Overføring til spar: 5+ spar"
+        viser_en: "A transfer to spades: five or more spades"
+      - melding: "3♣"
+        betingelse: "hp >= 5 og hp <= 10 og spar <= 4 og hjerter <= 4 og (spar == 4 eller hjerter == 4)"
+        viser: "Stayman: udgangsværdier og 4-farve i major"
+        viser_en: "Stayman: game values and a four-card major"
+      - melding: "3NT"
+        betingelse: "hp >= 5 og hp <= 10 og spar <= 3 og hjerter <= 3"
+        viser: "Udgang i sans uden 4-farve i major"
+        viser_en: "Game in notrump with no four-card major"
+      - melding: "4NT"
+        betingelse: "hp >= 11 og hp <= 12 og spar <= 3 og hjerter <= 3 og jævn"
+        viser: "Invit til lilleslem i sans"
+        viser_en: "An invitation to a small slam in notrump"
+      - melding: "6NT"
+        betingelse: "hp >= 13 og hp <= 14 og spar <= 3 og hjerter <= 3 og jævn"
+        viser: "Lilleslem i sans"
+        viser_en: "A small slam in notrump"
+      - melding: "Pas"
+        betingelse: "hp <= 3 og spar <= 3 og hjerter <= 3"
+        viser: "For svag til udgang"
+        viser_en: "Too weak for game"
+
+  - id: s2_aabn
+    forloeb: "2NT - Pas - 3♣ - Pas - ?"
+    uden_for:
+      - "hp <= 19"
+      - "hp >= 22"
+      - "spar >= 5 eller hjerter >= 5"
+      - "ikke jævn"
+    regler:
+      - melding: "3♦"
+        betingelse: "spar <= 3 og hjerter <= 3"
+        viser: "Ingen 4-farve i major"
+        viser_en: "No four-card major"
+      - melding: "3♥"
+        betingelse: "hjerter == 4"
+        viser: "4-farve i hjerter; spar kan også være 4"
+        viser_en: "Four hearts; there may be four spades too"
+      - melding: "3♠"
+        betingelse: "spar == 4 og hjerter <= 3"
+        viser: "4-farve i spar og ikke 4 hjerter"
+        viser_en: "Four spades and not four hearts"
+
+  - id: s2_efter_hj
+    forloeb: "2NT - Pas - 3♦ - Pas - 3♥ - Pas - ?"
+    uden_for:
+      - "hjerter <= 4"
+      - "hjerter >= 7"
+      - "spar >= 4"
+      - "hp == 4"
+      - "hp >= 11"
+      - "kloer >= 6 eller ruder >= 6"
+    regler:
+      - melding: "Pas"
+        betingelse: "hp <= 3"
+        viser: "Svag: overføringen har fundet kontrakten"
+        viser_en: "Weak: the transfer has found the contract"
+      - melding: "3NT"
+        betingelse: "hp >= 5 og hjerter == 5"
+        viser: "Præcis 5 hjerter: åbner vælger mellem 3NT og 4 i farven"
+        viser_en: "Exactly five hearts: opener chooses between 3NT and four of the suit"
+      - melding: "4♥"
+        betingelse: "hp >= 5 og hjerter == 6"
+        viser: "6-farve i hjerter: udgang i farven"
+        viser_en: "Six hearts: game in the suit"
+
+  - id: s2_efter_sp
+    forloeb: "2NT - Pas - 3♥ - Pas - 3♠ - Pas - ?"
+    uden_for:
+      - "spar <= 4"
+      - "spar >= 7"
+      - "hjerter >= 4"
+      - "hp == 4"
+      - "hp >= 11"
+      - "kloer >= 6 eller ruder >= 6"
+    regler:
+      - melding: "Pas"
+        betingelse: "hp <= 3"
+        viser: "Svag: overføringen har fundet kontrakten"
+        viser_en: "Weak: the transfer has found the contract"
+      - melding: "3NT"
+        betingelse: "hp >= 5 og spar == 5"
+        viser: "Præcis 5 spar: åbner vælger mellem 3NT og 4 i farven"
+        viser_en: "Exactly five spades: opener chooses between 3NT and four of the suit"
+      - melding: "4♠"
+        betingelse: "hp >= 5 og spar == 6"
+        viser: "6-farve i spar: udgang i farven"
+        viser_en: "Six spades: game in the suit"

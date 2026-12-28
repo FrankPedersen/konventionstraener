@@ -17,7 +17,8 @@ from dealer.brozel import kald  # noqa: E402
 TRAENERE = {'ostot': 'ostot', 'usp': 'usp', 'minor-swiss': 'minor_swiss',
             'gaaende-minor': 'gaaende_minor', 'spaer-relae': 'spaer_relae', 'svag-springstoette': 'svag_springstoette', 'svagt-springskift': 'svagt_springskift', 'steens-2nt': 'steens_2nt', 'stenberg-2nt': 'stenberg_2nt',
             'koebenhavn': 'koebenhavn', 'garbage-stayman': 'garbage_stayman', 'kelsey': 'kelsey', 'pointsvar-2kl': 'pointsvar_2kl',
-            'maksimaldobling': 'maksimaldobling', 'strafpas': 'strafpas', 'udspilsdirigerende-dobling': 'udspilsdirigerende_dobling'}
+            'maksimaldobling': 'maksimaldobling', 'strafpas': 'strafpas', 'udspilsdirigerende-dobling': 'udspilsdirigerende_dobling',
+            'svar-2nt': 'svar_2nt', 'dopi-ropi': 'dopi_ropi', 'stayman-invit': 'stayman_invit'}
 fejl = []
 liste = {k['id']: k for k in json.load(open(os.path.join(ROD, 'data', 'konventioner.json'), encoding='utf-8'))}
 

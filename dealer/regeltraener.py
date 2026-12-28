@@ -36,6 +36,8 @@ class Traener:
         forud = self.K.forloeb(sid)[:-1]
         if len(forud) % 4 == 0:  # fire meldinger før: du har selv meldt først (åbners 2. melding)
             roller = ['Dig', 'Modstander', 'Makker', 'Modstander']
+        elif len(forud) > 2 and self.foerste == 'Makker':  # seks meldinger før: makker først, dit svar, makkers næste
+            roller = ['Makker', 'Modstander', 'Dig', 'Modstander']
         else:
             roller = ['Makker', 'Modstander'] if self.foerste == 'Makker' else ['Modstander', 'Makker']
         return [[roller[i % len(roller)], kald(t)] for i, t in enumerate(forud)]

@@ -1,0 +1,39 @@
+Invit med 5-farve efter Stayman
+beskrivelse: Svarers melding efter 1NT – 2♣ – 2♦.
+
+# Kilder: Wikipedia: Stayman convention. Kildetjek 28. december 2026.
+# Træneren dækker kun den fælles kerne. 5-4 med 10+ hp hører til Smolen og står under uden_for.
+
+situationer:
+
+  - id: si_svar
+    forloeb: "1NT - Pas - 2♣ - Pas - 2♦ - Pas - ?"
+    uden_for:
+      - "hp <= 7"
+      - "hp >= 16"
+      - "spar <= 3 og hjerter <= 3"
+      - "spar >= 6 eller hjerter >= 6"
+      - "kloer >= 5 eller ruder >= 5"
+      - "spar == 0 eller hjerter == 0 eller ruder == 0 eller kloer == 0"
+      - "spar >= 5 og hjerter >= 5"
+      - "spar >= 5 og hjerter <= 3"
+      - "hjerter >= 5 og spar <= 3"
+      - "(spar >= 5 eller hjerter >= 5) og hp >= 10"
+      - "spar <= 4 og hjerter <= 4 og ikke jævn"
+    regler:
+      - melding: "2♥"
+        betingelse: "hjerter == 5 og spar == 4 og hp <= 9"
+        viser: "Fem hjerter og fire spar: invit, ikke krav"
+        viser_en: "Five hearts and four spades: invitational, not forcing"
+      - melding: "2♠"
+        betingelse: "spar == 5 og hjerter == 4 og hp <= 9"
+        viser: "Fem spar og fire hjerter: invit, ikke krav"
+        viser_en: "Five spades and four hearts: invitational, not forcing"
+      - melding: "2NT"
+        betingelse: "hp <= 9 og spar <= 4 og hjerter <= 4"
+        viser: "Invit uden 5-farve i major"
+        viser_en: "An invitation with no five-card major"
+      - melding: "3NT"
+        betingelse: "hp >= 10 og spar <= 4 og hjerter <= 4"
+        viser: "Udgang uden 5-farve i major"
+        viser_en: "Game with no five-card major"
