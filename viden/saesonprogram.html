@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sæsonprogram til udskrift — Konventionstræner</title>
+<meta name="description" content="Klubbens sæsonprogram med spilleaftener, klubkampe og forklaringer af turneringsformerne, til udskrift som liste eller kalender.">
+<link rel="canonical" href="https://www.kontraktbridge.dk/konventionstraener/viden/saesonprogram.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="da_DK">
+<meta property="og:site_name" content="Kontraktbridge">
+<meta property="og:title" content="Sæsonprogram til udskrift — Konventionstræner">
+<meta property="og:description" content="Klubbens sæsonprogram med spilleaftener, klubkampe og forklaringer af turneringsformerne, til udskrift som liste eller kalender.">
+<meta property="og:url" content="https://www.kontraktbridge.dk/konventionstraener/viden/saesonprogram.html">
+<meta property="og:image" content="https://www.kontraktbridge.dk/assets/og-kontraktbridge.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="7NT-logoet og teksten Kontraktbridge: gratis bridgetræning">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/fonts/tekst.css">
+<link rel="stylesheet" href="../assets/fonts/symboler.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/lang.js"></script>
+<link rel="stylesheet" href="../assets/topbjaelke.css">
+<link rel="stylesheet" href="../assets/saesonprogram.css">
+<style id="sidestil"></style>
+</head>
+<body class="sp-program">
+<header id="topbjaelke" data-sektion="konventionstraener" data-under data-side="Sæsonprogram"></header>
+<script src="../assets/topbjaelke.js"></script>
+<main class="sp">
+  <div class="hero">
+    <p class="eyebrow">Værktøj</p>
+    <h1>Sæsonprogram</h1>
+    <p class="deck">Spilleaftener, klubkampe og turneringer samlet ét sted, med korte forklaringer af turneringsformerne og udskrift som liste eller kalender.</p>
+  </div>
+  <div class="sp-grid">
+    <div class="sp-venstre">
+      <section class="sp-kort" aria-labelledby="t1">
+        <h2 id="t1">1. Spilledage</h2>
+        <label for="titel">Overskrift</label><input id="titel" type="text" maxlength="100">
+        <label for="ugedag">Fast spilledag</label><select id="ugedag"></select>
+        <div class="sp-to">
+          <div><label for="start">Sæsonen starter</label><input id="start" type="date"></div>
+          <div><label for="slut">Sæsonen slutter</label><input id="slut" type="date"></div>
+        </div>
+        <p class="sp-fejl" id="periodefejl" role="status"></p>
+        <p class="sp-etiket" id="ferielabel">Ferier</p>
+        <div class="sp-valg" role="group" aria-labelledby="ferielabel">
+          <button type="button" class="sp-knap" data-ferie="u42" aria-pressed="false">Uge 42</button>
+          <button type="button" class="sp-knap" data-ferie="u7" aria-pressed="false">Uge 7</button>
+          <button type="button" class="sp-knap" data-ferie="u8" aria-pressed="false">Uge 8</button>
+          <button type="button" class="sp-knap" data-ferie="paaske" aria-pressed="false">Påske</button>
+        </div>
+        <ul class="sp-liste" id="lukkede" aria-label="Aftener uden bridge"></ul>
+        <div class="sp-to">
+          <div><label for="luk-dato">Aften uden bridge</label><input id="luk-dato" type="date"></div>
+          <div><label for="luk-navn">Årsag (kan være tom)</label><input id="luk-navn" type="text" maxlength="100"></div>
+        </div>
+        <button type="button" class="sp-knap sp-tilfoej" id="luk-tilfoej">Tilføj lukket aften</button>
+        <p class="sp-fejl" id="lukfejl" role="status"></p>
+        <div id="helligdage" role="status"></div>
+      </section>
+      <section class="sp-kort" aria-labelledby="t2">
+        <h2 id="t2">2. Klubkampe og andre datoer</h2>
+        <ul class="sp-liste" id="andre"></ul>
+        <div class="sp-to">
+          <div><label for="andet-dato">Dato</label><input id="andet-dato" type="date"></div>
+          <div><label for="andet-sted">Sted (kan være tomt)</label><input id="andet-sted" type="text" maxlength="100"></div>
+        </div>
+        <label for="andet-navn">Navn</label><input id="andet-navn" type="text" maxlength="200">
+        <button type="button" class="sp-knap sp-tilfoej" id="andet-tilfoej">Tilføj turnering</button>
+        <p class="sp-fejl" id="andetfejl" role="status"></p>
+      </section>
+      <section class="sp-kort" aria-labelledby="t3">
+        <h2 id="t3">3. Hver aften</h2>
+        <label for="liste">Liste med datoer og turneringer, fx kopieret fra klubbens side</label>
+        <textarea id="liste" rows="4" maxlength="20000"></textarea>
+        <button type="button" class="sp-knap sp-tilfoej" id="indsaet">Læg listen ind</button>
+        <p class="sp-status" id="indsaetsvar" role="status"></p>
+        <div id="udenfor" role="status"></div>
+        <label for="profil">Forslag til de tomme aftener</label>
+        <div class="sp-valg">
+          <select id="profil" class="sp-profil"></select>
+          <button type="button" class="sp-knap" id="foreslaa">Udfyld tomme aftener</button>
+        </div>
+        <p class="sp-status" id="forslagsvar" role="status"></p>
+        <details open>
+          <summary id="antal">Spilleaftener</summary>
+          <ul class="sp-liste sp-aftener" id="aftener"></ul>
+        </details>
+      </section>
+      <section class="sp-kort" aria-labelledby="t4">
+        <h2 id="t4">4. Forklaringer</h2>
+        <div id="forklaringer"></div>
+      </section>
+      <section class="sp-kort" aria-labelledby="t5">
+        <h2 id="t5">5. Gem og del</h2>
+        <div class="sp-valg">
+          <button type="button" class="sp-knap" id="gemfil">Gem som fil</button>
+          <button type="button" class="sp-knap" id="hentfil">Hent fil</button>
+          <button type="button" class="sp-knap" id="nysaeson">Ny sæson</button>
+          <button type="button" class="sp-knap" id="kopier">Kopiér som tekst</button>
+        </div>
+        <input type="file" id="filvalg" accept=".json,application/json" hidden>
+        <p class="sp-status" id="kopisvar" role="status"></p>
+        <textarea id="tekstud" rows="6" aria-label="Programmet som tekst" readonly hidden></textarea>
+        <p class="sp-fejl" id="filfejl" role="status"></p>
+        <p class="sp-fejl" id="gemfejl" role="status"></p>
+        <p class="small">Kladden gemmes kun i denne browser og sendes ingen steder. Filen indeholder alt, hvad der er skrevet, også eventuelle navne.</p>
+      </section>
+    </div>
+    <div class="sp-hoejre" id="hoejre">
+      <div class="sp-linje">
+        <div class="sp-valg" role="group" aria-label="Visning">
+          <label class="sp-check"><input type="radio" name="visning" id="vis-liste"> Liste med forklaringer</label>
+          <label class="sp-check"><input type="radio" name="visning" id="vis-kalender"> Kalender</label>
+        </div>
+        <div class="sp-valg" role="group" aria-label="Forklaringer" id="placering">
+          <span class="small">Forklaringer:</span>
+          <label class="sp-check"><input type="radio" name="placering" id="plac-nederst"> Nederst</label>
+          <label class="sp-check"><input type="radio" name="placering" id="plac-linje"> På linjen</label>
+        </div>
+        <label class="sp-check"><input type="checkbox" id="tomme"> Vis spilleaftener uden turnering</label>
+        <button type="button" class="sp-knap sp-primaer" id="udskriv">Udskriv eller gem som PDF</button>
+      </div>
+      <div id="ark"></div>
+    </div>
+  </div>
+</main>
+<footer id="sidefod"></footer>
+<script src="../assets/footer.js"></script>
+<script type="module" src="../assets/saesonprogram.mjs"></script>
+</body>
+</html>

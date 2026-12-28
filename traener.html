@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TUWGxB4sO7JhDJbL2wWwzg+PLhsmf2p/uyfZspHf838='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-82lsIx+d85Ogjol7RXCNczQBPGx9b13gcsa1ayw7Lfk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Træning — Konventionstræner</title>
@@ -311,6 +311,8 @@ const knap = call => call === 'Dobl' ? 'X' : call;
 function buildQuestion(h, sit){
   const calls = sit.calls.map(knap), correct = knap(h.correct);
   const auction = sit.auction.map(([who, call]) => [who, knap(call)]);
+  // Opgaver uden hånd: meldeforløbet vises, og svaret vælges blandt situationens `valg`
+  if (sit.valg) return { valg: sit.valg, role: sit.rolle || '', note: '', auction, correct: h.correct, hints: [], why: h.why, bonus: null };
   const others = shuffle(calls.filter(c => c !== correct)).slice(0, 3);
   return {
     role: sit.rolle || '',
@@ -337,6 +339,7 @@ const progressEl = $('progress'), auctionEl = $('auction'), handEl = $('hand'), 
       boardEl = $('board');
 
 function fmtCall(call){
+  if (call === 'Straf' || call === 'Oplysende') return W(call);
   if (call === 'X' || call === 'XX' || call === 'Pas') return W(call);
   const p = parseCall(call);
   return p.strain === 'NT' ? `${p.level}NT` : `${p.level}<span class="su ${suitClass(p.strain)}">${p.strain}</span>`;
@@ -357,7 +360,7 @@ function renderProgress(){
 function renderAuction(q){
   const slots = q.auction.map(([who, call]) =>
     `<div class="slot"><span class="who">${W(who)}</span><span class="bc${callClass(call)}${who === 'Modstander' && call !== 'Pas' ? ' them' : ''}">${fmtCall(call)}</span></div>`);
-  slots.push(`<div class="slot"><span class="who">${W('Dig')}</span><span class="bc ask">?</span></div>`);
+  if (!q.valg) slots.push(`<div class="slot"><span class="who">${W('Dig')}</span><span class="bc ask">?</span></div>`);
   auctionEl.innerHTML = slots.join('');
 }
 
@@ -492,8 +495,11 @@ function render(){
   $('role').textContent = q.role ? youAre(q.role) : '';
   $('role').style.display = q.role ? '' : 'none';
   visGentag($('gentag'), q);
-  if (LAYOUT === 'bord'){ auctionEl.style.display = 'none'; $('tableView').style.display = ''; renderTable(q); }
+  if (LAYOUT === 'bord' && !q.valg){ auctionEl.style.display = 'none'; $('tableView').style.display = ''; renderTable(q); }
   else renderAuction(q);
+  handEl.style.display = boxEl.style.display = hintBtn.style.display = q.valg ? 'none' : '';
+  document.querySelector('#meldSvar .qtext').textContent = q.valg ? T('Hvad er doblingen?', 'What is the double?') : T('Hvad melder du?', 'What do you bid?');
+  if (q.valg){ renderValg(q); return; }
   $('sitnote').textContent = q.note;
   handEl.innerHTML = q.hand.map(([s,c]) => `<div class="row"><span class="s ${suitClass(s)}">${s}</span><span>${c}</span></div>`).join('');
   $('hintInfo').className = 'hintinfo';
@@ -542,6 +548,25 @@ function render(){
   });
   $('bonusFeedback').className = 'bfeedback';
   $('bonusFeedback').textContent = '';
+}
+
+function renderValg(q){
+  $('sitnote').textContent = '';
+  $('hintInfo').className = 'hintinfo';
+  boxEl.innerHTML = '';
+  specialEl.innerHTML = '';
+  q.valg.forEach(v => {
+    const btn = document.createElement('button');
+    btn.className = 'cell';
+    btn.dataset.call = v;
+    btn.textContent = W(v);
+    btn.addEventListener('click', () => choose(v, btn));
+    specialEl.appendChild(btn);
+  });
+  feedbackEl.className = 'feedback';
+  feedbackEl.innerHTML = '';
+  nextBtn.className = 'next';
+  $('meldBonus').hidden = true;
 }
 
 // Efter svaret i en blandet runde: hvilken træner opgaven kom fra, med link til kortet
@@ -644,9 +669,9 @@ function choose(call, btn){
     ? `<span class="aftale" title="${T('Facit hviler på jeres aftale, ikke bogens regel', 'The answer rests on your agreement, not on the book rule')}">${T('Aftale', 'Agreement')}</span>` : ''}</b>${suits(q.why)}`;
   noter(q, isCorrect, feedbackEl);
   reveal(q, feedbackEl);
-  if (MIX) $('meldBonus').hidden = false;
+  if (MIX && q.bonus) $('meldBonus').hidden = false;
   nextBtn.className = 'next show';
-  nextBtn.textContent = idx === Q.length - 1 ? T('Se resultat →', 'See the result →') : T('Næste hånd →', 'Next hand →');
+  nextBtn.textContent = idx === Q.length - 1 ? T('Se resultat →', 'See the result →') : (q.valg ? T('Næste →', 'Next →') : T('Næste hånd →', 'Next hand →'));
   renderProgress();
 }
 

@@ -1,0 +1,252 @@
+{
+ "skabelon": "konvention/3",
+ "type": "melding",
+ "id": "udspilsdirigerende-dobling",
+ "navn": "Udspilsdirigerende dobling",
+ "undertitel": "Dobling af en kunstig melding beder om udspil i den farve",
+ "kilde": "Larry Cohen (Lead-directing doubles) og kwbridge.com (Lead-directing doubles); kildetjek 28. december 2026 · træneren pools/udspilsdirigerende-dobling.json",
+ "kategori": "konkurrence",
+ "noegle": "bla",
+ "formaal": "At give makker udspillet, mens modparten bruger en melding, der ikke viser farven selv.",
+ "forveksles": [
+  "Lightner-dobling (beder om et usædvanligt udspil mod et slem)",
+  "Oplysningsdobling",
+  "Strafdobling"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Modstander",
+    "1NT"
+   ],
+   [
+    "Makker",
+    "Pas"
+   ],
+   [
+    "Modstander",
+    "2♣"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Modparten bruger en kunstig melding, og makker skal spille ud, hvis de får kontrakten.",
+  "gaelderFor": "Stayman og overføring over 1NT, kontrolmeldinger og svar på Blackwood"
+ },
+ "kortfortalt": "Dobling af en kunstig melding siger: spil denne farve ud. Jo lavere niveauet er, jo stærkere skal farven være.",
+ "meldinger": [
+  {
+   "gruppe": "Stayman og overføring"
+  },
+  {
+   "bud": "Dobl",
+   "noegle": "bla",
+   "viser": "Fem kort med tre af de fem tophonnører eller seks kort med to af de fire øverste"
+  },
+  {
+   "bud": "Pas",
+   "noegle": "gra",
+   "viser": "Kortere eller svagere farve"
+  },
+  {
+   "gruppe": "Kontrolmelding og svar på Blackwood"
+  },
+  {
+   "bud": "Dobl",
+   "noegle": "bla",
+   "viser": "Es eller konge i farven og grund til at tro på udspillet (træneren: to af E, K og D)"
+  },
+  {
+   "bud": "Pas",
+   "noegle": "gra",
+   "viser": "Intet at bede om"
+  }
+ ],
+ "fortsaettelser": [],
+ "indmelding": [
+  {
+   "situation": "Modparten redobler",
+   "noegle": "gra",
+   "regel": "Risikoen ved en tynd dobling: modparten kan vinde kontrakten redoblet på lavt niveau."
+  },
+  {
+   "situation": "Du har selv udspillet",
+   "noegle": "gra",
+   "regel": "Pas normalt: doblingen hjælper kun spilføreren (kwbridge)."
+  },
+  {
+   "situation": "Splinter",
+   "noegle": "gra",
+   "regel": "Kan også være aftalt som forslag om at ofre; ikke med i træneren (kwbridge)."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Makker",
+     "Pas"
+    ],
+    [
+     "Modstander",
+     "2♣"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     9,
+     2
+    ],
+    "H": [
+     8,
+     5
+    ],
+    "D": [
+     12,
+     10,
+     9,
+     8
+    ],
+    "C": [
+     13,
+     12,
+     10,
+     9,
+     4
+    ]
+   },
+   "svar": "X",
+   "forklaring": "7 hp med en stærk klør: dobling beder om klørudspil."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Makker",
+     "Pas"
+    ],
+    [
+     "Modstander",
+     "2♦"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     9,
+     3,
+     2
+    ],
+    "H": [
+     14,
+     12,
+     10,
+     8,
+     6,
+     5
+    ],
+    "D": [
+     14,
+     5
+    ],
+    "C": [
+     11,
+     3
+    ]
+   },
+   "svar": "Pas",
+   "forklaring": "11 hp uden en god ruder: pas."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1♠"
+    ],
+    [
+     "Makker",
+     "Pas"
+    ],
+    [
+     "Modstander",
+     "3♠"
+    ],
+    [
+     "Makker",
+     "Pas"
+    ],
+    [
+     "Modstander",
+     "4NT"
+    ],
+    [
+     "Makker",
+     "Pas"
+    ],
+    [
+     "Modstander",
+     "5♦"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     7,
+     6,
+     2
+    ],
+    "H": [
+     8,
+     5
+    ],
+    "D": [
+     14,
+     13,
+     11,
+     6,
+     5,
+     3
+    ],
+    "C": [
+     7,
+     4
+    ]
+   },
+   "svar": "X",
+   "forklaring": "8 hp: dobling af 5♦ beder om ruderudspil."
+  }
+ ],
+ "faldgruber": [
+  "Dobl ikke en kort eller tom farve: makker spiller den ud.",
+  "Meldingen skal være kunstig; dobling af en naturlig melding betyder noget andet.",
+  "Lightner er noget andet: den beder om et usædvanligt udspil mod et slem."
+ ],
+ "relaterede": [
+  "Lightner-dobling",
+  "Stayman",
+  "Overføringer"
+ ],
+ "traener": {
+  "url": "traener.html?k=udspilsdirigerende-dobling",
+  "pool": "pools/udspilsdirigerende-dobling.json"
+ }
+}

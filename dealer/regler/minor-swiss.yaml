@@ -1,0 +1,75 @@
+Minor Swiss (slemstøtte til makkers minor med kortfarve)
+beskrivelse: Makker åbner 1♣ eller 1♦. Spring til 3 i en ny farve viser mindst fem trumf, 13+ hp og singleton eller renonce i den meldte farve.
+
+# Kilder: Bernard Magee (Minor Suit Swiss): 3♥/3♠ (efter 1♣ også 3♦), god trumfstøtte, mindst værdier til 3NT og sleminteresse.
+# Franks noter: 13+ hp. Franks aftale 28. december 2026: den meldte farve viser singleton eller renonce (ikke fra en kilde).
+
+situationer:
+
+  - id: ms_1kl
+    forloeb: "1♣ - Pas - ?"
+    forudsaetning: "kloer >= 5 og hp >= 10"
+    uden_for:
+      - "hp >= 21"
+      - "spar >= 4 og hjerter >= 4"
+      - "spar <= 3 og hjerter <= 3 og ((ruder <= 1 og hjerter <= 1) eller (ruder <= 1 og spar <= 1) eller (hjerter <= 1 og spar <= 1))"
+      - "spar <= 3 og hjerter <= 3 og hp <= 12 og ikke (ruder >= 2 og hjerter >= 2 og spar >= 2)"
+      - "spar <= 3 og hjerter <= 3 og jævn og hp >= 13 og hp <= 15"
+    regler:
+      - melding: "3♦"
+        betingelse: "hp >= 13 og spar <= 3 og hjerter <= 3 og ruder <= 1"
+        viser: "Minor Swiss: mindst fem klør, 13+ hp og singleton eller renonce i ruder. Sleminteresse"
+        viser_en: "Minor Swiss: at least five clubs, 13+ HCP and a singleton or void in diamonds. Slam interest"
+      - melding: "3♥"
+        betingelse: "hp >= 13 og spar <= 3 og hjerter <= 3 og hjerter <= 1"
+        viser: "Minor Swiss: mindst fem klør, 13+ hp og singleton eller renonce i hjerter. Sleminteresse"
+        viser_en: "Minor Swiss: at least five clubs, 13+ HCP and a singleton or void in hearts. Slam interest"
+      - melding: "3♠"
+        betingelse: "hp >= 13 og spar <= 3 og hjerter <= 3 og spar <= 1"
+        viser: "Minor Swiss: mindst fem klør, 13+ hp og singleton eller renonce i spar. Sleminteresse"
+        viser_en: "Minor Swiss: at least five clubs, 13+ HCP and a singleton or void in spades. Slam interest"
+      - melding: "2♣"
+        betingelse: "spar <= 3 og hjerter <= 3 og ruder >= 2 og hjerter >= 2 og spar >= 2"
+        viser: "Omvendt minor: støtte til klør og 10+ hp uden kortfarve"
+        viser_en: "Inverted minor: clubs support and 10+ HCP without a short suit"
+      - melding: "1♥"
+        betingelse: "hjerter >= 4 og spar <= 3"
+        viser: "Naturlig: firefarven i major meldes før minorstøtten"
+        viser_en: "Natural: the four-card major is bid before the minor support"
+      - melding: "1♠"
+        betingelse: "spar >= 4 og hjerter <= 3"
+        viser: "Naturlig: firefarven i major meldes før minorstøtten"
+        viser_en: "Natural: the four-card major is bid before the minor support"
+
+  - id: ms_1ru
+    forloeb: "1♦ - Pas - ?"
+    forudsaetning: "ruder >= 5 og hp >= 10"
+    uden_for:
+      - "hp >= 21"
+      - "spar >= 4 og hjerter >= 4"
+      - "spar <= 3 og hjerter <= 3 og ((kloer <= 1 og hjerter <= 1) eller (kloer <= 1 og spar <= 1) eller (hjerter <= 1 og spar <= 1))"
+      - "spar <= 3 og hjerter <= 3 og hp <= 12 og ikke (kloer >= 2 og hjerter >= 2 og spar >= 2)"
+      - "spar <= 3 og hjerter <= 3 og jævn og hp >= 13 og hp <= 15"
+      - "spar <= 3 og hjerter <= 3 og kloer <= 1"
+    regler:
+      - melding: "3♥"
+        betingelse: "hp >= 13 og spar <= 3 og hjerter <= 3 og hjerter <= 1"
+        viser: "Minor Swiss: mindst fem ruder, 13+ hp og singleton eller renonce i hjerter. Sleminteresse"
+        viser_en: "Minor Swiss: at least five diamonds, 13+ HCP and a singleton or void in hearts. Slam interest"
+      - melding: "3♠"
+        betingelse: "hp >= 13 og spar <= 3 og hjerter <= 3 og spar <= 1"
+        viser: "Minor Swiss: mindst fem ruder, 13+ hp og singleton eller renonce i spar. Sleminteresse"
+        viser_en: "Minor Swiss: at least five diamonds, 13+ HCP and a singleton or void in spades. Slam interest"
+      - melding: "2♦"
+        betingelse: "spar <= 3 og hjerter <= 3 og kloer >= 2 og hjerter >= 2 og spar >= 2"
+        viser: "Omvendt minor: støtte til ruder og 10+ hp uden kortfarve"
+        viser_en: "Inverted minor: diamonds support and 10+ HCP without a short suit"
+      - melding: "1♥"
+        betingelse: "hjerter >= 4 og spar <= 3"
+        viser: "Naturlig: firefarven i major meldes før minorstøtten"
+        viser_en: "Natural: the four-card major is bid before the minor support"
+      - melding: "1♠"
+        betingelse: "spar >= 4 og hjerter <= 3"
+        viser: "Naturlig: firefarven i major meldes før minorstøtten"
+        viser_en: "Natural: the four-card major is bid before the minor support"
+

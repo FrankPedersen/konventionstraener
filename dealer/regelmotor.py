@@ -14,7 +14,8 @@ Regelmotor til konventioner skrevet i Franks regelformat (YAML-lignende, dansk b
             naeste: "advancer_efter_dobl"    # valgfri: situationen, meldingen fører til
             viser: "..."                     # valgfri tilføjelse til træneren (bonusspørgsmål)
 
-Betingelsessproget: hp, sp, esser, kontroller, spar/hjerter/ruder/kloer (længder), jævn, toppe(farve),
+Betingelsessproget: hp, sp, esser, kontroller, tabere, spar/hjerter/ruder/kloer (længder), jævn, toppe(farve),
+honnoerer(farve) (antal af E, K, D, B og 10), topfire(farve) (antal af E, K, D og B),
 stop(farve), dobbelthold(farve) (E-K, E-D-B eller K-D-B), spild(farve) (konge, dame eller knægt i farven uden es), kontrol(farve) (1 = es/renonce, 2 = konge/singleton, 0 = ingen), trekontrol(farve) (1 = dame x x eller dobbeltton uden
 bedre kontrol), noeglekort(farve) (esser plus konge i farven), trumftoppe(farve) (E, K og D i farven),
 noeglekort_ekskl(trumf, farve) (esser uden for farven plus trumfkonge), har_dame(farve), "farve længere end farve",
@@ -141,6 +142,8 @@ class Haand:
         self.esser = sum(1 for s in SUITS if 14 in hand[s])
         self.kontroller = sum((2 if r == 14 else 1) for s in SUITS for r in hand[s] if r >= 13)
         self.jaevn = sorted(self.L.values()) in BALANCED
+        # tabertælling: højst tre tabere pr. farve; esset, kongen (mindst to kort) og damen (mindst tre kort) tæller fra
+        self.tabere = sum(min(len(hand[s]), 3) - (14 in hand[s]) - (13 in hand[s] and len(hand[s]) >= 2) - (12 in hand[s] and len(hand[s]) >= 3) for s in SUITS)
 
     def htp(self, trumf):
         """hp plus trumfpoint: 1 pr. doubleton, 2 pr. singleton og 3 pr. renonce i de andre farver (Nordisk Standard tæller dem, når der er støtte)."""
@@ -288,7 +291,7 @@ class _Parser:
             return f
         if tok == 'jævn':
             return lambda h: h.jaevn
-        if tok in ('hp', 'sp', 'esser', 'kontroller'):
+        if tok in ('hp', 'sp', 'esser', 'kontroller', 'tabere'):
             return self.sammenlign(lambda h, a=tok: getattr(h, a))
         if tok in ('htpspar', 'htphjerter'):   # støtten gælder en anden farve end situationens trumf
             return self.sammenlign(lambda h, t={'htpspar': 'S', 'htphjerter': 'H'}[tok]: h.htp(t))
@@ -307,6 +310,11 @@ class _Parser:
             if tok == 'spild':
                 return lambda h: h.spild(s)
             return self.sammenlign(lambda h: h.toppe(s))
+        if tok in ('honnoerer', 'topfire'):
+            self.tag('(')
+            s = self.farve(self.tag())
+            self.tag(')')
+            return self.sammenlign(lambda h, n={'honnoerer': 5, 'topfire': 4}[tok]: h.toppe(s, n))
         if tok == 'har_dame':
             self.tag('(')
             s = self.farve(self.tag())

@@ -60,7 +60,7 @@ const BREDDER = [390, 393, 395, 398];
 const VISNINGER = ['fuld', 'kompakt', 'skabelon'];
 // Kort, der er kommet til efter tagget, findes ikke dér og tjekkes kun for vandret scroll, ved de bredder, hvor de andre kort
 // sammenlignes med tagget (SPEC-muiderberg.md, Afklaret 10; som SPEC-multi-2ru.md, Franks svar 21. november 2026).
-const NYE_KORT = ['muiderberg', 'ms-udspil-sans', 'ms-udspil-farve', 'ms-honnoerudspil', 'ms-kald', 'ms-laengde', 'ms-afkast', 'ms-forsinket'];
+const NYE_KORT = ['muiderberg', 'ms-udspil-sans', 'ms-udspil-farve', 'ms-honnoerudspil', 'ms-kald', 'ms-laengde', 'ms-afkast', 'ms-forsinket', 'ms-senere-udspil'];
 const browser = [
   process.env.CHROME,
   'C:/Program Files/Google/Chrome/Application/chrome.exe',

@@ -1,0 +1,248 @@
+{
+ "skabelon": "konvention/3",
+ "type": "melding",
+ "id": "spaer-relae",
+ "navn": "Spær med relæ",
+ "undertitel": "2NT, 3♣, 3♦ og 3♥ viser en lang farve i næste farve",
+ "kilde": "Dansk undervisningsmateriale. Kildetjek 28. december 2026 · træneren pools/spaer-relae.json",
+ "kategori": "aabning",
+ "noegle": "gul",
+ "alert": "Alle relæ-spærreåbninger alerteres",
+ "formaal": "At spærre i farven og lade makker blive spilfører i farven.",
+ "forveksles": [
+  "Almindelige spærreåbninger",
+  "2NT som jævn hånd"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Du åbner i 1., 2. eller 3. hånd.",
+  "gaelderFor": "Åbningerne 2NT, 3♣, 3♦, 3♥ og 3♠"
+ },
+ "kortfortalt": "Åbningen viser mindst syv kort i farven over: 2NT klør, 3♣ ruder, 3♦ hjerter og 3♥ spar. Makker melder næste trin som relæ.",
+ "meldinger": [
+  {
+   "bud": "2NT",
+   "noegle": "gul",
+   "styrke": "4–10 hp",
+   "viser": "Mindst syv klør, god farve"
+  },
+  {
+   "bud": "3♣",
+   "noegle": "gul",
+   "styrke": "4–10 hp",
+   "viser": "Mindst syv ruder"
+  },
+  {
+   "bud": "3♦",
+   "noegle": "gul",
+   "styrke": "4–10 hp",
+   "viser": "Mindst syv hjerter"
+  },
+  {
+   "bud": "3♥",
+   "noegle": "gul",
+   "styrke": "4–10 hp",
+   "viser": "Mindst syv spar"
+  },
+  {
+   "bud": "3♠",
+   "noegle": "gul",
+   "viser": "Fem klør og fem ruder; ikke en sparspærre"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Makker efter 2NT",
+   "auction": [
+    [
+     "Dig",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "3♣",
+     "noegle": "bla",
+     "viser": "Relæ, den normale melding"
+    },
+    {
+     "bud": "Pas",
+     "noegle": "gron",
+     "viser": "2NT er den bedste kontrakt"
+    },
+    {
+     "bud": "Anden farve",
+     "noegle": "bla",
+     "viser": "Stærk hånd eller afslutning i egen farve"
+    }
+   ]
+  }
+ ],
+ "indmelding": [
+  {
+   "situation": "Modparten melder ind",
+   "noegle": "gra",
+   "regel": "Kilden beskriver intet forløb efter indmelding."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12,
+     9
+    ],
+    "H": [
+     4,
+     2
+    ],
+    "D": [
+     11,
+     3
+    ],
+    "C": [
+     14,
+     12,
+     11,
+     8,
+     7,
+     6,
+     3
+    ]
+   },
+   "svar": "2NT",
+   "forklaring": "10 hp og fordelingen 2-2-2-7: 2NT. Meldingen viser: Spær med mindst syv klør og god farve, 4–10 hp. Makker melder næste trin som relæ."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     8,
+     3
+    ],
+    "H": [
+     14,
+     13,
+     11,
+     10,
+     8,
+     7,
+     3
+    ],
+    "D": [
+     8,
+     7
+    ],
+    "C": [
+     7,
+     5
+    ]
+   },
+   "svar": "3♦",
+   "forklaring": "8 hp og fordelingen 2-7-2-2: 3♦. Meldingen viser: Spær med mindst syv hjertere og god farve, 4–10 hp. Makker melder næste trin som relæ."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     12,
+     11,
+     8,
+     7,
+     6,
+     2
+    ],
+    "H": [
+     11,
+     2
+    ],
+    "D": [
+     8,
+     6
+    ],
+    "C": [
+     13,
+     7
+    ]
+   },
+   "svar": "3♥",
+   "forklaring": "10 hp og fordelingen 7-2-2-2: 3♥. Meldingen viser: Spær med mindst syv spar og god farve, 4–10 hp. Makker melder næste trin som relæ."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     12,
+     11,
+     10,
+     9,
+     7,
+     5
+    ],
+    "H": [
+     13,
+     11
+    ],
+    "D": [
+     14,
+     6
+    ],
+    "C": [
+     13,
+     7
+    ]
+   },
+   "svar": "1♠",
+   "forklaring": "17 hp og fordelingen 7-2-2-2: 1♠. Meldingen viser: Med 12+ hp åbnes på 1-trinnet."
+  }
+ ],
+ "faldgruber": [
+  "2NT kan ikke samtidig være en sansåbning.",
+  "Kravet om to af de tre tophonnører er et træningsskøn; kilden siger god farve.",
+  "Makker må ikke læse åbningen som den meldte farve."
+ ],
+ "relaterede": [
+  "Gående minor",
+  "Spærremeldinger"
+ ],
+ "traener": {
+  "url": "traener.html?k=spaer-relae",
+  "pool": "pools/spaer-relae.json"
+ }
+}

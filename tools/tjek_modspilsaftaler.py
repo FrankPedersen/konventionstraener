@@ -42,6 +42,7 @@ SPEC = next((p for p in [ROD / 'SPEC-modspilsaftaler.md', ROD / 'docs' / 'specs'
 RELATEREDE = {
     'udspil-sans': ['Udspil'], 'udspil-farve': ['Udspil'], 'honnoerudspil': ['Udspil'],
     'kald': ['Markeringer'], 'laengde': ['Markeringer'], 'afkast': ['Markeringer', 'Lavinthal'], 'forsinket': ['Markeringer'],
+    'senere-udspil': ['Udspil'],
 }
 UDSPIL_ART = {'udspil-sans': 'sans', 'udspil-farve': 'farve'}
 VAERDI = {'E': 14, 'K': 13, 'D': 12, 'B': 11}
@@ -122,8 +123,8 @@ def punkt2():
             if len(regel) != 1 or regel[0].get('viser') != x['aftale']:
                 fejl.append(f"{kid}: rækken Aftalen for {x['tekst']} er ikke metodens aftale ordret")
     ekstra = sorted(p.stem for p in KORT.glob('ms-*.json')) 
-    if len(ekstra) != 7:
-        fejl.append(f'{len(ekstra)} kort ms-*, ikke 7')
+    if len(ekstra) != 8:
+        fejl.append(f'{len(ekstra)} kort ms-*, ikke 8')
     return fejl
 
 

@@ -1,0 +1,278 @@
+{
+ "skabelon": "konvention/3",
+ "type": "melding",
+ "id": "kelsey",
+ "navn": "Kelsey",
+ "undertitel": "Forsvar mod 1NT med korthed i den meldte farvegruppe",
+ "kilde": "Dansk undervisningsmateriale. Kildetjek 28. december 2026 · træneren pools/kelsey.json",
+ "kategori": "konkurrence",
+ "noegle": "gul",
+ "alert": "2♣ og 2♦ alerteres",
+ "formaal": "At få modpartens 1NT ud af kontrakten med en tre-farvet hånd.",
+ "forveksles": [
+  "Landy",
+  "DONT",
+  "Multiforsvar"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Modstander",
+    "1NT"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Modparten åbner 1NT, og du melder direkte.",
+  "gaelderFor": "Indmelding direkte efter 1NT"
+ },
+ "kortfortalt": "2♣ viser korthed i ruder eller hjerter, 2♦ korthed i klør eller spar. 2♥ og 2♠ er naturlige.",
+ "meldinger": [
+  {
+   "bud": "2♣",
+   "noegle": "gul",
+   "viser": "Korthed i ruder eller hjerter, typisk 4-4-4-1"
+  },
+  {
+   "bud": "2♦",
+   "noegle": "gul",
+   "viser": "Korthed i klør eller spar"
+  },
+  {
+   "bud": "2♥ / 2♠",
+   "noegle": "gron",
+   "viser": "Naturlig: lang farve"
+  },
+  {
+   "gruppe": "Udvidet Kelsey"
+  },
+  {
+   "bud": "2NT",
+   "noegle": "rosa",
+   "viser": "Mindst 5-5 i minorfarverne"
+  },
+  {
+   "bud": "3♣",
+   "noegle": "rosa",
+   "viser": "Mindst 5-5 i majorfarverne"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Makker efter udvidet 2NT",
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Dig",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "3♣ / 3♦",
+     "noegle": "gron",
+     "viser": "Fit i den meldte farve; du passer"
+    },
+    {
+     "bud": "3♥ / 3♠",
+     "noegle": "gron",
+     "viser": "Egen lang major; du passer"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "viser": "Slutmelding"
+    },
+    {
+     "bud": "4♣ / 4♦",
+     "noegle": "gron",
+     "viser": "Fit; du passer med minimum"
+    }
+   ]
+  }
+ ],
+ "indmelding": [
+  {
+   "situation": "Modparten melder ind",
+   "noegle": "gra",
+   "regel": "Kilden beskriver ikke makkers svar på 2♣ og 2♦."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11,
+     10,
+     9,
+     6
+    ],
+    "H": [
+     8
+    ],
+    "D": [
+     14,
+     8,
+     6,
+     3
+    ],
+    "C": [
+     14,
+     13,
+     12,
+     11
+    ]
+   },
+   "svar": "2♣",
+   "forklaring": "15 hp og fordelingen 4-1-4-4: 2♣. Meldingen viser: Korthed i ruder eller hjerter."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     11,
+     7,
+     6
+    ],
+    "H": [
+     14,
+     12,
+     10,
+     2
+    ],
+    "D": [
+     13,
+     9,
+     5,
+     3
+    ],
+    "C": [
+     2
+    ]
+   },
+   "svar": "2♦",
+   "forklaring": "13 hp og fordelingen 4-4-4-1: 2♦. Meldingen viser: Korthed i klør eller spar."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     3
+    ],
+    "H": [
+     14,
+     12,
+     7,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     14,
+     5
+    ],
+    "C": [
+     11,
+     6,
+     2
+    ]
+   },
+   "svar": "2♥",
+   "forklaring": "14 hp og fordelingen 2-6-2-3: 2♥. Meldingen viser: Naturlig: lang hjerterfarve."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1NT"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     12,
+     10,
+     9,
+     7,
+     2
+    ],
+    "H": [
+     12,
+     8
+    ],
+    "D": [
+     12,
+     11
+    ],
+    "C": [
+     13,
+     12,
+     8
+    ]
+   },
+   "svar": "2♠",
+   "forklaring": "15 hp og fordelingen 6-2-2-3: 2♠. Meldingen viser: Naturlig: lang sparfarve."
+  }
+ ],
+ "faldgruber": [
+  "2♣ viser ikke klør.",
+  "Kilden angiver ingen styrke; træneren bruger 11–15 hp som træningsskøn.",
+  "Vælg ét forsvar mod 1NT sammen med makker."
+ ],
+ "relaterede": [
+  "Landy",
+  "DONT mod 1NT",
+  "Multiforsvar mod 1NT"
+ ],
+ "traener": {
+  "url": "traener.html?k=kelsey",
+  "pool": "pools/kelsey.json"
+ }
+}

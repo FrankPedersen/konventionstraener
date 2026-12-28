@@ -1,0 +1,247 @@
+{
+ "skabelon": "konvention/3",
+ "type": "melding",
+ "id": "svag-springstoette",
+ "navn": "Svag springstøtte",
+ "undertitel": "Et spring i makkers farve viser mange trumf og en svag hånd",
+ "kilde": "Dansk undervisningsmateriale. Kildetjek 28. december 2026 · træneren pools/svag-springstoette.json",
+ "kategori": "svar",
+ "noegle": "rosa",
+ "alert": "Spring i makkers farve alerteres",
+ "formaal": "At tage meldeplads fra modparten med en svag hånd og god trumfstøtte.",
+ "forveksles": [
+  "Omvendt Bergen",
+  "Invitstøtte ved spring"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Makker",
+    "1♥"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Makker åbner 1 i farve, og modparten passer.",
+  "gaelderFor": "Alle 1-åbninger i farve"
+ },
+ "kortfortalt": "3♣ og 3♦ viser fem trumf, 3♥ og 3♠ fire trumf, alle med 0–5 hp. 4 i major er en spærremelding.",
+ "meldinger": [
+  {
+   "bud": "3♣ / 3♦",
+   "noegle": "rosa",
+   "styrke": "0–5 hp",
+   "viser": "Mindst fem trumf"
+  },
+  {
+   "bud": "3♥ / 3♠",
+   "noegle": "rosa",
+   "styrke": "0–5 hp",
+   "viser": "Mindst fire trumf"
+  },
+  {
+   "bud": "4♥ / 4♠",
+   "noegle": "rosa",
+   "styrke": "højst ca. 9 hp",
+   "viser": "Spærremelding: mindst fem trumf"
+  },
+  {
+   "bud": "2 i major",
+   "noegle": "gron",
+   "styrke": "6–9 hp",
+   "viser": "Enkel støtte: tre trumf"
+  }
+ ],
+ "fortsaettelser": [],
+ "indmelding": [
+  {
+   "situation": "Modparten melder ind",
+   "noegle": "gra",
+   "regel": "Kilden beskriver intet forløb efter indmelding."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11,
+     10,
+     3
+    ],
+    "H": [
+     6,
+     4
+    ],
+    "D": [
+     8,
+     4,
+     3
+    ],
+    "C": [
+     10,
+     9,
+     8,
+     4,
+     3
+    ]
+   },
+   "svar": "3♣",
+   "forklaring": "1 hp og fordelingen 3-2-3-5: 3♣. Meldingen viser: Svag springstøtte: mindst fem trumf og 0–5 hp."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     5,
+     3
+    ],
+    "H": [
+     6,
+     5,
+     3
+    ],
+    "D": [
+     14,
+     9,
+     6,
+     4,
+     2
+    ],
+    "C": [
+     9,
+     8,
+     7
+    ]
+   },
+   "svar": "3♦",
+   "forklaring": "4 hp og fordelingen 2-3-5-3: 3♦. Meldingen viser: Svag springstøtte: mindst fem trumf og 0–5 hp."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     7,
+     6,
+     5
+    ],
+    "H": [
+     10,
+     9,
+     7,
+     3
+    ],
+    "D": [
+     8,
+     6,
+     5
+    ],
+    "C": [
+     11,
+     10,
+     9
+    ]
+   },
+   "svar": "3♥",
+   "forklaring": "1 hp og fordelingen 3-4-3-3: 3♥. Meldingen viser: Svag springstøtte: fire trumf og 0–5 hp."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     8,
+     7,
+     5,
+     4,
+     2
+    ],
+    "H": [
+     10,
+     5,
+     2
+    ],
+    "D": [
+     14,
+     6,
+     3
+    ],
+    "C": [
+     14,
+     9
+    ]
+   },
+   "svar": "4♠",
+   "forklaring": "8 hp og fordelingen 5-3-3-2: 4♠. Meldingen viser: Spærremelding: mindst fem trumf og højst 9 hp."
+  }
+ ],
+ "faldgruber": [
+  "Nogle sætter 4♥ og 4♠ til mindst 13 htp. Sitet bruger dem som spærremeldinger.",
+  "Meldingen er ikke en invit."
+ ],
+ "relaterede": [
+  "Omvendt Bergen",
+  "Kampen om kontrakten"
+ ],
+ "traener": {
+  "url": "traener.html?k=svag-springstoette",
+  "pool": "pools/svag-springstoette.json"
+ }
+}

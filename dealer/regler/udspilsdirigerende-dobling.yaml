@@ -1,0 +1,73 @@
+Udspilsdirigerende dobling af kunstige meldinger
+beskrivelse: Doblingen af en kunstig melding (Stayman, overføring, kontrolmelding eller svar på Blackwood) beder makker om udspil i netop den farve.
+
+# Kilder: Larry Cohen (Lead-directing doubles), kwbridge.com (Lead-directing doubles); kildetjek 28. december 2026.
+# Franks valg 28. december 2026: uden splinter i første udgave. På lavt niveau: fem kort med tre af de fem tophonnører eller seks med to af de fire.
+# Højt niveau: kilden kræver es eller konge og grund til at tro på udspillet; træneren bruger kun klare hænder (to af E K D, eller ingen af dem).
+
+situationer:
+
+  - id: u_stayman
+    forloeb: "1NT - Pas - 2♣ - ?"
+    forudsaetning: "hp <= 12 og (((kloer >= 5 og honnoerer(kloer) >= 3) eller (kloer >= 6 og topfire(kloer) >= 2)) eller (kloer <= 3 eller (kloer == 5 og honnoerer(kloer) <= 1)))"
+    regler:
+      - melding: "Dobl"
+        betingelse: "(kloer >= 5 og honnoerer(kloer) >= 3) eller (kloer >= 6 og topfire(kloer) >= 2)"
+        viser: "Dobling beder om udspil i klør: fem kort med tre tophonnører eller seks med to"
+        viser_en: "The double asks for a clubs lead: five cards with three top honours or six with two"
+      - melding: "Pas"
+        betingelse: "kloer <= 3 eller (kloer == 5 og honnoerer(kloer) <= 1)"
+        viser: "Farven i klør er ikke god nok til at bede om udspil"
+        viser_en: "The clubs suit is not good enough to ask for the lead"
+
+  - id: u_overf_hj
+    forloeb: "1NT - Pas - 2♦ - ?"
+    forudsaetning: "hp <= 12 og (((ruder >= 5 og honnoerer(ruder) >= 3) eller (ruder >= 6 og topfire(ruder) >= 2)) eller (ruder <= 3 eller (ruder == 5 og honnoerer(ruder) <= 1)))"
+    regler:
+      - melding: "Dobl"
+        betingelse: "(ruder >= 5 og honnoerer(ruder) >= 3) eller (ruder >= 6 og topfire(ruder) >= 2)"
+        viser: "Dobling beder om udspil i ruder: fem kort med tre tophonnører eller seks med to"
+        viser_en: "The double asks for a diamonds lead: five cards with three top honours or six with two"
+      - melding: "Pas"
+        betingelse: "ruder <= 3 eller (ruder == 5 og honnoerer(ruder) <= 1)"
+        viser: "Farven i ruder er ikke god nok til at bede om udspil"
+        viser_en: "The diamonds suit is not good enough to ask for the lead"
+
+  - id: u_overf_sp
+    forloeb: "1NT - Pas - 2♥ - ?"
+    forudsaetning: "hp <= 12 og (((hjerter >= 5 og honnoerer(hjerter) >= 3) eller (hjerter >= 6 og topfire(hjerter) >= 2)) eller (hjerter <= 3 eller (hjerter == 5 og honnoerer(hjerter) <= 1)))"
+    regler:
+      - melding: "Dobl"
+        betingelse: "(hjerter >= 5 og honnoerer(hjerter) >= 3) eller (hjerter >= 6 og topfire(hjerter) >= 2)"
+        viser: "Dobling beder om udspil i hjerter: fem kort med tre tophonnører eller seks med to"
+        viser_en: "The double asks for a hearts lead: five cards with three top honours or six with two"
+      - melding: "Pas"
+        betingelse: "hjerter <= 3 eller (hjerter == 5 og honnoerer(hjerter) <= 1)"
+        viser: "Farven i hjerter er ikke god nok til at bede om udspil"
+        viser_en: "The hearts suit is not good enough to ask for the lead"
+
+  - id: u_bw
+    forloeb: "1♠ - Pas - 3♠ - Pas - 4NT - Pas - 5♦ - ?"
+    forudsaetning: "hp <= 10 og ((toppe(ruder) >= 2) eller (toppe(ruder) == 0))"
+    regler:
+      - melding: "Dobl"
+        betingelse: "toppe(ruder) >= 2"
+        viser: "Dobling beder om udspil i ruder: to af E, K og D"
+        viser_en: "The double asks for a diamonds lead: two of the A, K and Q"
+      - melding: "Pas"
+        betingelse: "toppe(ruder) == 0"
+        viser: "Uden E, K eller D i ruder passes der"
+        viser_en: "Without the A, K or Q of diamonds you pass"
+
+  - id: u_cue
+    forloeb: "1♠ - Pas - 3♠ - Pas - 4♣ - ?"
+    forudsaetning: "hp <= 10 og ((toppe(kloer) >= 2) eller (toppe(kloer) == 0))"
+    regler:
+      - melding: "Dobl"
+        betingelse: "toppe(kloer) >= 2"
+        viser: "Dobling beder om udspil i klør: to af E, K og D"
+        viser_en: "The double asks for a clubs lead: two of the A, K and Q"
+      - melding: "Pas"
+        betingelse: "toppe(kloer) == 0"
+        viser: "Uden E, K eller D i klør passes der"
+        viser_en: "Without the A, K or Q of clubs you pass"

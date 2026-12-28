@@ -1,4 +1,4 @@
-// Systemvælgeren på Grundsystemer: ét panel ad gangen. Uden JavaScript står alle seks paneler under hinanden.
+// Systemvælgeren på Grundsystemer: ét panel ad gangen. Uden JavaScript står alle otte paneler under hinanden.
 // Panelerne hedder system-<id>, så #<id> i adressen ikke ruller forbi vælgeren.
 // Valget kommer fra #adressen og ellers fra sidste besøg (localStorage 'grundsystem').
 (function () {

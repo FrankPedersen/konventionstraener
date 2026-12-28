@@ -1,0 +1,129 @@
+København-konventionen
+beskrivelse: 2NT, 3♣ og 3♦ viser to femfarver, når modparten har åbnet.
+
+# Kilder: Franks noter; Dagens Bridge: København-konventionen; Wikipedia: Copenhagen convention. Kildetjek 28. december 2026. Alene i zonen højst fem, lige zone seks, alene uden for zonen syv (Dagens Bridge, Jyderup), så træneren bruger højst fem (passer i alle zoner).
+# Træneren dækker kun den fælles kerne: hænder, hvor kilderne er uenige eller tavse, står under uden_for.
+
+situationer:
+
+  - id: kk_1kl
+    forloeb: "1♣ - ?"
+    uden_for:
+      - "((ruder >= 5 og hjerter >= 5) eller (ruder >= 5 og spar >= 5) eller (hjerter >= 5 og spar >= 5)) og tabere >= 6 og tabere <= 7"
+      - "((ruder >= 5 og hjerter >= 5) eller (ruder >= 5 og spar >= 5) eller (hjerter >= 5 og spar >= 5)) og tabere >= 8 og hp >= 10"
+      - "ikke ((ruder >= 5 og hjerter >= 5) eller (ruder >= 5 og spar >= 5) eller (hjerter >= 5 og spar >= 5)) og (hp >= 8) og (tabere <= 7)"
+      - "ikke ((ruder >= 5 og hjerter >= 5) eller (ruder >= 5 og spar >= 5) eller (hjerter >= 5 og spar >= 5)) og hp >= 10"
+      - "ikke ((ruder >= 5 og hjerter >= 5) eller (ruder >= 5 og spar >= 5) eller (hjerter >= 5 og spar >= 5)) og (kloer >= 5 eller ruder >= 5 eller hjerter >= 5 eller spar >= 5) og hp >= 6"
+    regler:
+      - melding: "2NT"
+        betingelse: "ruder >= 5 og hjerter >= 5 og tabere <= 5"
+        viser: "To femfarver: ruder og hjertere, højst fem tabere"
+        viser_en: "Two five-card suits: diamonds and hearts, at most five losers"
+      - melding: "3♣"
+        betingelse: "ruder >= 5 og spar >= 5 og tabere <= 5"
+        viser: "To femfarver: ruder og spar, højst fem tabere"
+        viser_en: "Two five-card suits: diamonds and spades, at most five losers"
+      - melding: "3♦"
+        betingelse: "hjerter >= 5 og spar >= 5 og tabere <= 5"
+        viser: "To femfarver: hjertere og spar, højst fem tabere"
+        viser_en: "Two five-card suits: hearts and spades, at most five losers"
+      - melding: "Pas"
+        betingelse: "(ikke ((ruder >= 5 og hjerter >= 5) eller (ruder >= 5 og spar >= 5) eller (hjerter >= 5 og spar >= 5)) og hp <= 5) eller (tabere >= 8 og hp <= 9) eller (kloer <= 4 og ruder <= 4 og hjerter <= 4 og spar <= 4 og hp <= 7)"
+        viser: "For svag til at melde ind"
+        viser_en: "Too weak to overcall"
+
+  - id: kk_1ru
+    forloeb: "1♦ - ?"
+    uden_for:
+      - "((kloer >= 5 og hjerter >= 5) eller (kloer >= 5 og spar >= 5) eller (hjerter >= 5 og spar >= 5)) og tabere >= 6 og tabere <= 7"
+      - "((kloer >= 5 og hjerter >= 5) eller (kloer >= 5 og spar >= 5) eller (hjerter >= 5 og spar >= 5)) og tabere >= 8 og hp >= 10"
+      - "ikke ((kloer >= 5 og hjerter >= 5) eller (kloer >= 5 og spar >= 5) eller (hjerter >= 5 og spar >= 5)) og (hp >= 8) og (tabere <= 7)"
+      - "ikke ((kloer >= 5 og hjerter >= 5) eller (kloer >= 5 og spar >= 5) eller (hjerter >= 5 og spar >= 5)) og hp >= 10"
+      - "ikke ((kloer >= 5 og hjerter >= 5) eller (kloer >= 5 og spar >= 5) eller (hjerter >= 5 og spar >= 5)) og (kloer >= 5 eller ruder >= 5 eller hjerter >= 5 eller spar >= 5) og hp >= 6"
+    regler:
+      - melding: "2NT"
+        betingelse: "kloer >= 5 og hjerter >= 5 og tabere <= 5"
+        viser: "To femfarver: klør og hjertere, højst fem tabere"
+        viser_en: "Two five-card suits: clubs and hearts, at most five losers"
+      - melding: "3♣"
+        betingelse: "kloer >= 5 og spar >= 5 og tabere <= 5"
+        viser: "To femfarver: klør og spar, højst fem tabere"
+        viser_en: "Two five-card suits: clubs and spades, at most five losers"
+      - melding: "3♦"
+        betingelse: "hjerter >= 5 og spar >= 5 og tabere <= 5"
+        viser: "To femfarver: hjertere og spar, højst fem tabere"
+        viser_en: "Two five-card suits: hearts and spades, at most five losers"
+      - melding: "Pas"
+        betingelse: "(ikke ((kloer >= 5 og hjerter >= 5) eller (kloer >= 5 og spar >= 5) eller (hjerter >= 5 og spar >= 5)) og hp <= 5) eller (tabere >= 8 og hp <= 9) eller (kloer <= 4 og ruder <= 4 og hjerter <= 4 og spar <= 4 og hp <= 7)"
+        viser: "For svag til at melde ind"
+        viser_en: "Too weak to overcall"
+
+  - id: kk_1hj
+    forloeb: "1♥ - ?"
+    uden_for:
+      - "((kloer >= 5 og ruder >= 5) eller (kloer >= 5 og spar >= 5) eller (ruder >= 5 og spar >= 5)) og tabere >= 6 og tabere <= 7"
+      - "((kloer >= 5 og ruder >= 5) eller (kloer >= 5 og spar >= 5) eller (ruder >= 5 og spar >= 5)) og tabere >= 8 og hp >= 10"
+      - "ikke ((kloer >= 5 og ruder >= 5) eller (kloer >= 5 og spar >= 5) eller (ruder >= 5 og spar >= 5)) og (hp >= 8) og (tabere <= 7)"
+      - "ikke ((kloer >= 5 og ruder >= 5) eller (kloer >= 5 og spar >= 5) eller (ruder >= 5 og spar >= 5)) og hp >= 10"
+      - "ikke ((kloer >= 5 og ruder >= 5) eller (kloer >= 5 og spar >= 5) eller (ruder >= 5 og spar >= 5)) og (kloer >= 5 eller ruder >= 5 eller hjerter >= 5 eller spar >= 5) og hp >= 6"
+    regler:
+      - melding: "2NT"
+        betingelse: "kloer >= 5 og ruder >= 5 og tabere <= 5"
+        viser: "To femfarver: klør og ruder, højst fem tabere"
+        viser_en: "Two five-card suits: clubs and diamonds, at most five losers"
+      - melding: "3♣"
+        betingelse: "kloer >= 5 og spar >= 5 og tabere <= 5"
+        viser: "To femfarver: klør og spar, højst fem tabere"
+        viser_en: "Two five-card suits: clubs and spades, at most five losers"
+      - melding: "3♦"
+        betingelse: "ruder >= 5 og spar >= 5 og tabere <= 5"
+        viser: "To femfarver: ruder og spar, højst fem tabere"
+        viser_en: "Two five-card suits: diamonds and spades, at most five losers"
+      - melding: "Pas"
+        betingelse: "(ikke ((kloer >= 5 og ruder >= 5) eller (kloer >= 5 og spar >= 5) eller (ruder >= 5 og spar >= 5)) og hp <= 5) eller (tabere >= 8 og hp <= 9) eller (kloer <= 4 og ruder <= 4 og hjerter <= 4 og spar <= 4 og hp <= 7)"
+        viser: "For svag til at melde ind"
+        viser_en: "Too weak to overcall"
+
+  - id: kk_1sp
+    forloeb: "1♠ - ?"
+    uden_for:
+      - "((kloer >= 5 og ruder >= 5) eller (kloer >= 5 og hjerter >= 5) eller (ruder >= 5 og hjerter >= 5)) og tabere >= 6 og tabere <= 7"
+      - "((kloer >= 5 og ruder >= 5) eller (kloer >= 5 og hjerter >= 5) eller (ruder >= 5 og hjerter >= 5)) og tabere >= 8 og hp >= 10"
+      - "ikke ((kloer >= 5 og ruder >= 5) eller (kloer >= 5 og hjerter >= 5) eller (ruder >= 5 og hjerter >= 5)) og (hp >= 8) og (tabere <= 7)"
+      - "ikke ((kloer >= 5 og ruder >= 5) eller (kloer >= 5 og hjerter >= 5) eller (ruder >= 5 og hjerter >= 5)) og hp >= 10"
+      - "ikke ((kloer >= 5 og ruder >= 5) eller (kloer >= 5 og hjerter >= 5) eller (ruder >= 5 og hjerter >= 5)) og (kloer >= 5 eller ruder >= 5 eller hjerter >= 5 eller spar >= 5) og hp >= 6"
+    regler:
+      - melding: "2NT"
+        betingelse: "kloer >= 5 og ruder >= 5 og tabere <= 5"
+        viser: "To femfarver: klør og ruder, højst fem tabere"
+        viser_en: "Two five-card suits: clubs and diamonds, at most five losers"
+      - melding: "3♣"
+        betingelse: "kloer >= 5 og hjerter >= 5 og tabere <= 5"
+        viser: "To femfarver: klør og hjertere, højst fem tabere"
+        viser_en: "Two five-card suits: clubs and hearts, at most five losers"
+      - melding: "3♦"
+        betingelse: "ruder >= 5 og hjerter >= 5 og tabere <= 5"
+        viser: "To femfarver: ruder og hjertere, højst fem tabere"
+        viser_en: "Two five-card suits: diamonds and hearts, at most five losers"
+      - melding: "Pas"
+        betingelse: "(ikke ((kloer >= 5 og ruder >= 5) eller (kloer >= 5 og hjerter >= 5) eller (ruder >= 5 og hjerter >= 5)) og hp <= 5) eller (tabere >= 8 og hp <= 9) eller (kloer <= 4 og ruder <= 4 og hjerter <= 4 og spar <= 4 og hp <= 7)"
+        viser: "For svag til at melde ind"
+        viser_en: "Too weak to overcall"
+
+  - id: kk_2farver
+    forloeb: "1♣ - Pas - 1♥ - ?"
+    uden_for:
+      - "((ruder >= 5 og spar >= 5)) og tabere >= 6 og tabere <= 7"
+      - "((ruder >= 5 og spar >= 5)) og tabere >= 8 og hp >= 10"
+      - "ikke ((ruder >= 5 og spar >= 5)) og (hp >= 8) og (tabere <= 7)"
+      - "ikke ((ruder >= 5 og spar >= 5)) og hp >= 10"
+      - "ikke ((ruder >= 5 og spar >= 5)) og (kloer >= 5 eller ruder >= 5 eller hjerter >= 5 eller spar >= 5) og hp >= 6"
+    regler:
+      - melding: "2NT"
+        betingelse: "ruder >= 5 og spar >= 5 og tabere <= 5"
+        viser: "To femfarver: ruder og spar, højst fem tabere"
+        viser_en: "Two five-card suits: diamonds and spades, at most five losers"
+      - melding: "Pas"
+        betingelse: "(ikke ((ruder >= 5 og spar >= 5)) og hp <= 5) eller (tabere >= 8 og hp <= 9) eller (kloer <= 4 og ruder <= 4 og hjerter <= 4 og spar <= 4 og hp <= 7)"
+        viser: "For svag til at melde ind"
+        viser_en: "Too weak to overcall"

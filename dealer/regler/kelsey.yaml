@@ -1,0 +1,39 @@
+Kelsey
+beskrivelse: Forsvar mod modpartens 1NT: 2♣ og 2♦ viser korthed i en af to farver.
+
+# Kilder: Dansk undervisningsmateriale. Kildetjek 28. december 2026. Kilden angiver ingen styrke; 11–15 hp er et træningsskøn.
+# Træneren dækker kun den fælles kerne: hænder, hvor kilderne er uenige eller tavse, står under uden_for.
+
+situationer:
+
+  - id: ke_1nt
+    forloeb: "1NT - ?"
+    uden_for:
+      - "hp >= 16"
+      - "hp >= 11 og hjerter == 6 og spar >= 4"
+      - "hp >= 11 og spar == 6 og hjerter >= 4"
+      - "hp >= 8 og hp <= 10"
+      - "hp <= 10 og ikke (spar <= 3 og hjerter <= 3 og ruder <= 3 og kloer <= 4)"
+      - "hp >= 11 og hjerter <= 5 og spar <= 5 og ikke (spar >= 4 og hjerter >= 4 og ruder >= 4 og kloer == 1) og ikke (spar >= 4 og hjerter >= 4 og kloer >= 4 og ruder == 1) og ikke (spar >= 4 og ruder >= 4 og kloer >= 4 og hjerter == 1) og ikke (hjerter >= 4 og ruder >= 4 og kloer >= 4 og spar == 1)"
+      - "hp >= 11 og (hjerter >= 7 eller spar >= 7)"
+    regler:
+      - melding: "2♣"
+        betingelse: "hp >= 11 og ((spar == 4 og hjerter == 4 og kloer == 4 og ruder == 1) eller (spar == 4 og ruder == 4 og kloer == 4 og hjerter == 1))"
+        viser: "Korthed i ruder eller hjerter"
+        viser_en: "Shortness in diamonds or hearts"
+      - melding: "2♦"
+        betingelse: "hp >= 11 og ((spar == 4 og hjerter == 4 og ruder == 4 og kloer == 1) eller (hjerter == 4 og ruder == 4 og kloer == 4 og spar == 1))"
+        viser: "Korthed i klør eller spar"
+        viser_en: "Shortness in clubs or spades"
+      - melding: "2♥"
+        betingelse: "hp >= 11 og hjerter == 6 og spar <= 3"
+        viser: "Naturlig: lang hjerterfarve"
+        viser_en: "Natural: a long heart suit"
+      - melding: "2♠"
+        betingelse: "hp >= 11 og spar == 6 og hjerter <= 3"
+        viser: "Naturlig: lang sparfarve"
+        viser_en: "Natural: a long spade suit"
+      - melding: "Pas"
+        betingelse: "hp <= 7 og spar <= 3 og hjerter <= 3 og ruder <= 3 og kloer <= 4"
+        viser: "For svag til at melde ind"
+        viser_en: "Too weak to overcall"

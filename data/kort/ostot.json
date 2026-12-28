@@ -1,0 +1,368 @@
+{
+ "skabelon": "konvention/3",
+ "type": "melding",
+ "id": "ostot",
+ "navn": "Ostot",
+ "undertitel": "Transfer efter modpartens oplysningsdobling af makkers åbning",
+ "kilde": "Kromann: Ostot (bridge.kromann.info); kildetjek 28. december 2026 · træneren pools/ostot.json",
+ "kategori": "svar",
+ "noegle": "gul",
+ "alert": "Alle transfermeldinger alerteres",
+ "formaal": "At lade åbner blive spilfører og kunne vise både svage og gode hænder, efter at modparten har doblet.",
+ "forveksles": [
+  "Truscott 2NT (andre aftaler i samme situation)",
+  "Jacoby-transfer efter 1NT"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Makker",
+    "1♥"
+   ],
+   [
+    "Modstander",
+    "X"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Makker åbner 1 i farve, og modparten dobler til oplysning.",
+  "gaelderFor": "Åbningerne 1♦, 1♥ og 1♠; træneren øver 1♥ og 1♠"
+ },
+ "kortfortalt": "Fra 1NT til farven under åbningsfarven er en melding transfer til farven over. Den øverste transfer viser god støtte til makkers farve.",
+ "meldinger": [
+  {
+   "bud": "XX",
+   "noegle": "bla",
+   "styrke": "ca. 7+ hp",
+   "viser": "Ingen god melding: hverken femfarve at transferere til eller trekorts støtte"
+  },
+  {
+   "bud": "1♠ (efter 1♥)",
+   "noegle": "gron",
+   "viser": "Naturlig: mindst fire spar"
+  },
+  {
+   "gruppe": "Transfer"
+  },
+  {
+   "bud": "1NT",
+   "noegle": "gul",
+   "viser": "Transfer til klør: mindst fem klør, svag eller stærk"
+  },
+  {
+   "bud": "2♣",
+   "noegle": "gul",
+   "viser": "Transfer til ruder: mindst fem ruder"
+  },
+  {
+   "bud": "2♦ (efter 1♠)",
+   "noegle": "gul",
+   "viser": "Transfer til hjerter: mindst fem hjerter"
+  },
+  {
+   "gruppe": "Støtte til makkers farve"
+  },
+  {
+   "bud": "Øverste transfer (2♦ efter 1♥, 2♥ efter 1♠)",
+   "noegle": "gul",
+   "styrke": "8+ hp",
+   "viser": "Transfer til makkers farve: trekorts støtte, rundekrav"
+  },
+  {
+   "bud": "2 i åbningsfarven",
+   "noegle": "rosa",
+   "styrke": "ca. 5–7 hp",
+   "viser": "Direkte støtte: trekorts støtte, svagere end transferen"
+  },
+  {
+   "bud": "Firekorts støtte",
+   "noegle": "gra",
+   "viser": "Vises med Bergen-hævninger og spærremeldinger"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Åbner efter 1♦ – X – 1NT (transfer til klør)",
+   "auction": [
+    [
+     "Dig",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "X"
+    ],
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "2♣",
+     "noegle": "gron",
+     "viser": "Accept: minimum"
+    },
+    {
+     "bud": "2♦",
+     "noegle": "gron",
+     "viser": "Mindst seks ruder, højst to klør, minimum"
+    },
+    {
+     "bud": "3♣",
+     "noegle": "gron",
+     "viser": "Mindst tre klør og tillæg"
+    },
+    {
+     "bud": "3♦",
+     "noegle": "gron",
+     "styrke": "16–18 hp",
+     "viser": "Mindst seks ruder"
+    },
+    {
+     "bud": "2NT",
+     "noegle": "brun",
+     "styrke": "18–19 hp",
+     "viser": "Jævn"
+    },
+    {
+     "bud": "2♥ / 2♠",
+     "noegle": "bla",
+     "styrke": "18+ hp",
+     "viser": "Revers",
+     "krav": "Rundekrav"
+    }
+   ]
+  },
+  {
+   "titel": "Åbner efter transfer til egen farve",
+   "auction": [
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "X"
+    ],
+    [
+     "Makker",
+     "2♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "2♠",
+     "noegle": "gron",
+     "viser": "Minimum; stærkere hænder melder videre"
+    }
+   ]
+  }
+ ],
+ "indmelding": [
+  {
+   "situation": "Indmelding",
+   "noegle": "gra",
+   "regel": "Ostot gælder kun efter dobling."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "X"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     9,
+     4
+    ],
+    "H": [
+     3,
+     2
+    ],
+    "D": [
+     10,
+     5,
+     3
+    ],
+    "C": [
+     13,
+     8,
+     6,
+     4,
+     3
+    ]
+   },
+   "svar": "1NT",
+   "forklaring": "6 hp og fordelingen 3-2-3-5: 1NT. Meldingen viser: Transfer til klør: mindst fem klør. Hånden kan være svag eller stærk."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "X"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     12,
+     7
+    ],
+    "H": [
+     13,
+     10,
+     8
+    ],
+    "D": [
+     11,
+     9,
+     6,
+     3
+    ],
+    "C": [
+     6,
+     4,
+     3
+    ]
+   },
+   "svar": "2♦",
+   "forklaring": "10 hp og fordelingen 3-3-4-3: 2♦. Meldingen viser: Transfer til åbners farve: trekorts støtte og 8–10 hp."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "X"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11,
+     4,
+     3
+    ],
+    "H": [
+     7,
+     6,
+     4
+    ],
+    "D": [
+     13,
+     12,
+     10,
+     7
+    ],
+    "C": [
+     11,
+     4,
+     3
+    ]
+   },
+   "svar": "2♠",
+   "forklaring": "7 hp og fordelingen 3-3-4-3: 2♠. Meldingen viser: Direkte støtte: trekorts støtte og svagere end transferen (5–7 hp)."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "X"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12,
+     8
+    ],
+    "H": [
+     14,
+     10,
+     9,
+     5
+    ],
+    "D": [
+     10,
+     9,
+     5,
+     4
+    ],
+    "C": [
+     14,
+     7,
+     2
+    ]
+   },
+   "svar": "XX",
+   "forklaring": "10 hp og fordelingen 2-4-4-3: XX. Meldingen viser: Ingen god melding: mindst omkring syv point uden femfarve at transferere til og uden trekorts støtte."
+  }
+ ],
+ "faldgruber": [
+  "1NT er ikke naturlig: den viser klør.",
+  "Ostot spilles ikke sammen med Truscott 2NT's melding af ny farve; parret vælger ét svarsystem efter dobling.",
+  "Efter 1♣ er der ingen farve under åbningsfarven, og Ostot bruges ikke."
+ ],
+ "relaterede": [
+  "Truscott 2NT",
+  "Bergen-hævninger",
+  "Steens 2NT"
+ ],
+ "traener": {
+  "url": "traener.html?k=ostot",
+  "pool": "pools/ostot.json"
+ }
+}

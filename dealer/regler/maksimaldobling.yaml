@@ -1,0 +1,50 @@
+Maksimaldobling (dobling som udgangsforsøg, når der ikke er plads til andet)
+beskrivelse: Modparten konkurrerer til 3 i farven lige under jeres. Dobling er en invit til udgang, og 3 i jeres farve er kun konkurrence.
+
+# Kilder: Makker 2-dokumentet afsnit 17 (aftalen), bridgebum.com (Maximal Double), kwbridge.com (Penalty doubles); kildetjek 28. december 2026.
+# Franks valg 28. december 2026: 15-17 sp (samme som trial bid), kun farven lige under. Grænserne mod 3 i farven og pas følger
+# trumfantallet som i Kravpas-træneren. forudsaetning afgrænser til klare hænder.
+
+situationer:
+
+  - id: m_hj
+    forloeb: "1♥ - 2♦ - 2♥ - 3♦ - ?"
+    forudsaetning: "hjerter >= 5 og hjerter <= 6 og ruder <= 3 og spar <= 3 og kloer <= 4 og hp >= 11 og hp <= 19 og ikke (jævn og hp >= 15 og hp <= 17) og ((sp >= 15 og sp <= 17 og hp >= 12) eller (sp >= 18) eller (sp <= 14 og hjerter == 6) eller (sp <= 14 og hjerter == 5))"
+    regler:
+      - melding: "Dobl"
+        betingelse: "sp >= 15 og sp <= 17 og hp >= 12"
+        viser: "Maksimaldobling: invit til udgang med 15–17 sp"
+        viser_en: "Maximal double: game invitation with 15–17 support points"
+      - melding: "4♥"
+        betingelse: "sp >= 18"
+        viser: "Udgang med 18+ sp"
+        viser_en: "Game with 18+ support points"
+      - melding: "3♥"
+        betingelse: "sp <= 14 og hjerter == 6"
+        viser: "Konkurrence, ikke invit: seks trumf og højst 14 sp"
+        viser_en: "Competitive, not invitational: six trumps and at most 14 support points"
+      - melding: "Pas"
+        betingelse: "sp <= 14 og hjerter == 5"
+        viser: "Minimum med kun fem trumf"
+        viser_en: "Minimum with only five trumps"
+
+  - id: m_sp
+    forloeb: "1♠ - 2♥ - 2♠ - 3♥ - ?"
+    forudsaetning: "spar >= 5 og spar <= 6 og hjerter <= 3 og ruder <= 3 og kloer <= 4 og hp >= 11 og hp <= 19 og ikke (jævn og hp >= 15 og hp <= 17) og ((sp >= 15 og sp <= 17 og hp >= 12) eller (sp >= 18) eller (sp <= 14 og spar == 6) eller (sp <= 14 og spar == 5))"
+    regler:
+      - melding: "Dobl"
+        betingelse: "sp >= 15 og sp <= 17 og hp >= 12"
+        viser: "Maksimaldobling: invit til udgang med 15–17 sp"
+        viser_en: "Maximal double: game invitation with 15–17 support points"
+      - melding: "4♠"
+        betingelse: "sp >= 18"
+        viser: "Udgang med 18+ sp"
+        viser_en: "Game with 18+ support points"
+      - melding: "3♠"
+        betingelse: "sp <= 14 og spar == 6"
+        viser: "Konkurrence, ikke invit: seks trumf og højst 14 sp"
+        viser_en: "Competitive, not invitational: six trumps and at most 14 support points"
+      - melding: "Pas"
+        betingelse: "sp <= 14 og spar == 5"
+        viser: "Minimum med kun fem trumf"
+        viser_en: "Minimum with only five trumps"

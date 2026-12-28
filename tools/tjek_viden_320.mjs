@@ -62,7 +62,7 @@ const SMALLE = [320, 340, 360, 375];
 const ÆNDRET = new Set(['390:crowhurst:fuld']);
 // Kort, der er kommet til efter tagget, findes ikke dér og tjekkes kun for vandret scroll: ved 320 og 375 px som de andre
 // kort og ved 390 og 1280 px i stedet for pixelsammenligningen (SPEC-muiderberg.md, Afklaret 10; som SPEC-multi-2ru.md).
-const NYE_KORT = ['muiderberg', 'ms-udspil-sans', 'ms-udspil-farve', 'ms-honnoerudspil', 'ms-kald', 'ms-laengde', 'ms-afkast', 'ms-forsinket'];
+const NYE_KORT = ['muiderberg', 'ms-udspil-sans', 'ms-udspil-farve', 'ms-honnoerudspil', 'ms-kald', 'ms-laengde', 'ms-afkast', 'ms-forsinket', 'ms-senere-udspil'];
 const browser = [
   process.env.CHROME,
   'C:/Program Files/Google/Chrome/Application/chrome.exe',

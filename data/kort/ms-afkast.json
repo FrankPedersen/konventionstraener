@@ -4,15 +4,15 @@
   "id": "ms-afkast",
   "navn": "Første afkast",
   "undertitel": "Det første kort, når en modspiller ikke kan bekende",
-  "kilde": "Modspil i Fordelingstræneren (metoder.json) · Kompendium over modspilsaftaler",
+  "kilde": "Modspil i Fordelingstræneren (metoder.json) · Kompendium over modspilsaftaler · DBf, Vejledning til det store systemkort",
   "kategori": "modspil",
   "noegle": "farvevalg",
-  "formaal": "At vise makker, hvilken farve du vil have spillet.",
+  "formaal": "At give makker den oplysning, parret har aftalt: en ønsket farve eller et antal kort.",
   "situation": {
     "tekst": "Første gang en modspiller ikke kan bekende.",
     "gaelderFor": "Første afkast mod farve og sans"
   },
-  "kortfortalt": "Tre varianter: som kald eller afvisning, O/E og Lavinthal. Varianten vælges i indstillingen Modspilsaftaler, som deles med Modspil.",
+  "kortfortalt": "Fire varianter: som kald eller afvisning, O/E, Lavinthal og længdemarkering. Varianten vælges i indstillingen Modspilsaftaler, som deles med Modspil.",
   "meldinger": [
     {
       "gruppe": "som kald eller afvisning"
@@ -72,6 +72,24 @@
       "kort": "Spilfører spiller ♥; afkast ♦9",
       "noegle": "farvevalg",
       "viser": "Højt: beder om spar"
+    },
+    {
+      "gruppe": "længdemarkering"
+    },
+    {
+      "kort": "Aftalen",
+      "noegle": "gra",
+      "viser": "Første afkast viser antallet af kort i afkastfarven efter aftalen om længdemarkering, ikke ønske om farve."
+    },
+    {
+      "kort": "Med lavt-højt = lige: ♦2 fra ♦8 6 4 2",
+      "noegle": "antal",
+      "viser": "Lige antal ruder"
+    },
+    {
+      "kort": "Med lavt-højt = lige: ♦9 fra ♦9 6 3",
+      "noegle": "antal",
+      "viser": "Ulige antal ruder"
     }
   ],
   "fortsaettelser": [],
@@ -89,7 +107,8 @@
   ],
   "eksempler": [],
   "faldgruber": [
-    "Aftalen gælder kun første gang, en modspiller ikke kan bekende."
+    "Aftalen gælder kun første gang, en modspiller ikke kan bekende.",
+    "Med længdemarkering siger første afkast intet om, hvilken farve der ønskes."
   ],
   "relaterede": [
     "Markeringer",

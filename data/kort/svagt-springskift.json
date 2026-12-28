@@ -1,0 +1,244 @@
+{
+ "skabelon": "konvention/3",
+ "type": "melding",
+ "id": "svagt-springskift",
+ "navn": "Svagt springskift",
+ "undertitel": "Et spring i en ny farve viser en lang farve og en meget svag hånd",
+ "kilde": "Dansk undervisningsmateriale. Kildetjek 28. december 2026 · træneren pools/svagt-springskift.json",
+ "kategori": "svar",
+ "noegle": "rosa",
+ "alert": "Springskiftet alerteres",
+ "formaal": "At spærre med en svag hånd og lang farve, når modparten ikke har meldt.",
+ "forveksles": [
+  "Stærkt springskift",
+  "Minor Swiss",
+  "Bergen og splinter"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Makker",
+    "1♣"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Makker åbner 1 i farve, og højre modstander passer.",
+  "gaelderFor": "Alle 1-åbninger i farve"
+ },
+ "kortfortalt": "Spring til 2 viser en seksfarve, spring til 3 en syvfarve, begge med 0–5 hp.",
+ "meldinger": [
+  {
+   "bud": "Spring til 2",
+   "noegle": "rosa",
+   "styrke": "0–5 hp",
+   "viser": "Seksfarve"
+  },
+  {
+   "bud": "Spring til 3",
+   "noegle": "rosa",
+   "styrke": "0–5 hp",
+   "viser": "Syvfarve (efter 1♦ viser 3♣ seks eller syv klør)"
+  },
+  {
+   "bud": "1 i ny farve",
+   "noegle": "gron",
+   "styrke": "6+ hp",
+   "viser": "Naturlig"
+  }
+ ],
+ "fortsaettelser": [],
+ "indmelding": [
+  {
+   "situation": "Modparten melder ind",
+   "noegle": "gra",
+   "regel": "Springskiftet bruges kun, når højre modstander passer."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     8,
+     7
+    ],
+    "H": [
+     14,
+     10,
+     7,
+     6,
+     3,
+     2
+    ],
+    "D": [
+     7,
+     6,
+     2
+    ],
+    "C": [
+     8,
+     2
+    ]
+   },
+   "svar": "2♥",
+   "forklaring": "4 hp og fordelingen 2-6-3-2: 2♥. Meldingen viser: Svagt springskift: seks hjertere og 0–5 hp."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11,
+     9,
+     8
+    ],
+    "H": [
+     9,
+     4
+    ],
+    "D": [
+     8,
+     6
+    ],
+    "C": [
+     13,
+     11,
+     8,
+     7,
+     6,
+     3
+    ]
+   },
+   "svar": "3♣",
+   "forklaring": "5 hp og fordelingen 3-2-2-6: 3♣. Meldingen viser: Svagt springskift: seks eller syv klør og 0–5 hp."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12,
+     10,
+     9,
+     8,
+     4,
+     3
+    ],
+    "H": [
+     8,
+     4
+    ],
+    "D": [
+     11,
+     7
+    ],
+    "C": [
+     11,
+     9,
+     7
+    ]
+   },
+   "svar": "2♠",
+   "forklaring": "4 hp og fordelingen 6-2-2-3: 2♠. Meldingen viser: Svagt springskift: seks spar og 0–5 hp."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     5,
+     3
+    ],
+    "H": [
+     14,
+     10,
+     9,
+     8,
+     5,
+     4,
+     3
+    ],
+    "D": [
+     6,
+     3
+    ],
+    "C": [
+     11,
+     6
+    ]
+   },
+   "svar": "3♥",
+   "forklaring": "5 hp og fordelingen 2-7-2-2: 3♥. Meldingen viser: Svagt springskift: syv hjertere og 0–5 hp."
+  }
+ ],
+ "faldgruber": [
+  "3♣ og 3♦ efter 1♥ og 1♠ går til Bergen, og 3♠ efter 1♥ går til splinter.",
+  "Minor Swiss og svagt springskift bruger de samme meldinger og kan ikke spilles sammen.",
+  "Med fit til makker bruges støtte."
+ ],
+ "relaterede": [
+  "Spærremeldinger",
+  "Svag springstøtte",
+  "Minor Swiss"
+ ],
+ "traener": {
+  "url": "traener.html?k=svagt-springskift",
+  "pool": "pools/svagt-springskift.json"
+ }
+}

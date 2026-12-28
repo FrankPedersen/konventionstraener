@@ -23,7 +23,7 @@ from dealer import (ass, bekkasin, cuebids, dont, fjerde_farve, kontrolsvar, leb
                     ff_michaels, ff_genaabning, ff_doblinger, ff_kravpas, ff_lebensohl, ff_flannery, ff_revers,
                     landy, kamp_stoette, kamp_konk, markering, truscott, crowhurst, multi_2ru, muiderberg, brozel, okuneff, gazzilli, smolen, texas, trelde, splinter, exclusion_blackwood, jacoby_2nt, josephine_5nt,
                     ekren_2ru, rubensohl, namyats, leaping_michaels, marionet_stayman, marionet_stayman_dk, fishbein, voigt, benjamin,
-                    cappelletti, revers, omvendt_drury, bergen, kokish, feature_ask, grundsystem_2_over_1, grundsystem_dansk_bridge_standard, grundsystem_nordisk_standard, grundsystem_polsk_klor, grundsystem_center_system, grundsystem_praecisionskloer, serious_3nt, xyz, responsiv_dobling)
+                    cappelletti, revers, omvendt_drury, bergen, kokish, feature_ask, grundsystem_2_over_1, grundsystem_acol, grundsystem_sayc, grundsystem_dansk_bridge_standard, grundsystem_nordisk_standard, grundsystem_polsk_klor, grundsystem_center_system, grundsystem_praecisionskloer, serious_3nt, xyz, responsiv_dobling, ostot, usp, minor_swiss, gaaende_minor, spaer_relae, svag_springstoette, svagt_springskift, steens_2nt, koebenhavn, garbage_stayman, kelsey, pointsvar_2kl, maksimaldobling, strafpas, udspilsdirigerende_dobling, straf_eller_oplysende)
 
 CONVENTIONS = {
     "multiforsvar": multiforsvar,
@@ -105,11 +105,29 @@ CONVENTIONS = {
     "grundsystem-dansk-bridge-standard": grundsystem_dansk_bridge_standard,
     "grundsystem-nordisk-standard": grundsystem_nordisk_standard,
     "grundsystem-polsk-klor": grundsystem_polsk_klor,
+    "grundsystem-acol": grundsystem_acol,
+    "grundsystem-sayc": grundsystem_sayc,
     "grundsystem-praecisionskloer": grundsystem_praecisionskloer,
     "grundsystem-center-system": grundsystem_center_system,
     "serious-3nt": serious_3nt,
     "responsiv-dobling": responsiv_dobling,
     "xyz": xyz,
+    "ostot": ostot,
+    "maksimaldobling": maksimaldobling,
+    "strafpas": strafpas,
+    "udspilsdirigerende-dobling": udspilsdirigerende_dobling,
+    "straf-eller-oplysende": straf_eller_oplysende,
+    "usp": usp,
+    "minor-swiss": minor_swiss,
+    "gaaende-minor": gaaende_minor,
+    "spaer-relae": spaer_relae,
+    "svag-springstoette": svag_springstoette,
+    "svagt-springskift": svagt_springskift,
+    "steens-2nt": steens_2nt,
+    "koebenhavn": koebenhavn,
+    "garbage-stayman": garbage_stayman,
+    "kelsey": kelsey,
+    "pointsvar-2kl": pointsvar_2kl,
 }
 
 def main(names):
