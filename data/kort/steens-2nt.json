@@ -3,15 +3,16 @@
  "type": "melding",
  "id": "steens-2nt",
  "navn": "Steens 2NT",
- "undertitel": "Revideret udgave: 2NT efter 1♥/1♠ med udgangskrav, og åbner viser styrke",
- "kilde": "Dansk undervisningsmateriale. Kildetjek 28. december 2026 · træneren pools/steens-2nt.json",
+ "undertitel": "Klassisk udgave: 2NT efter 1♥/1♠ med udgangskrav, og åbner viser kortfarven først",
+ "kilde": "Dagens Bridge: Steens 2UT; efter 1♠ desuden egen aftaletekst. Kildetjek 28. december 2026 · træneren pools/steens-2nt.json",
  "kategori": "svar",
  "noegle": "gul",
  "alert": "2NT og åbners svar alerteres",
- "formaal": "At vise fire trumf og udgangsværdier og lade åbner beskrive sin hånd.",
+ "formaal": "At vise fire trumf og udgangsværdier og få åbners kortfarve at vide.",
  "forveksles": [
-  "Jacoby 2NT (samme melding, andre svar)",
-  "Cyberbridges udgave med singletons"
+  "Revideret Steens 2NT (styrken i tre trin)",
+  "Stenberg 2NT",
+  "Jacoby 2NT"
  ],
  "situation": {
   "auction": [
@@ -31,14 +32,14 @@
   "tekst": "Makker åbner 1♥ eller 1♠, og modparten passer.",
   "gaelderFor": "Åbningerne 1♥ og 1♠"
  },
- "kortfortalt": "2NT viser mindst fire trumf og 12+ hp. Åbner viser derefter sin styrke i trin eller en kortfarve.",
+ "kortfortalt": "2NT viser mindst fire trumf og 13+ hp. Åbner viser en kortfarve, uanset styrke; kun uden kortfarve meldes efter styrke.",
  "meldinger": [
   {
    "bud": "2NT",
    "noegle": "gul",
-   "styrke": "12+ hp",
+   "styrke": "13+ hp",
    "viser": "Mindst fire kort i makkers major",
-   "krav": "Udgangskrav"
+   "krav": "Udgangskrav, ingen øvre grænse"
   },
   {
    "gruppe": "Efter 1♥ – 2NT"
@@ -46,30 +47,29 @@
   {
    "bud": "3♣",
    "noegle": "gul",
-   "styrke": "12–15 hp",
-   "viser": "Minimum"
+   "styrke": "15+ hp",
+   "viser": "Ingen kortfarve, tillæg"
   },
   {
    "bud": "3♦",
    "noegle": "gul",
-   "styrke": "16–18 hp",
-   "viser": "Mellemstyrke"
+   "viser": "Singleton i ruder"
   },
   {
    "bud": "3♥",
    "noegle": "gul",
-   "styrke": "19–21 hp",
-   "viser": "Stærk"
+   "viser": "Singleton i klør"
   },
   {
    "bud": "3♠",
    "noegle": "gul",
-   "viser": "Ukendt singleton"
+   "viser": "Singleton eller renonce i spar"
   },
   {
    "bud": "3NT",
-   "noegle": "gul",
-   "viser": "Renonce i spar"
+   "noegle": "brun",
+   "styrke": "12–14 hp",
+   "viser": "Ingen kortfarve, minimum"
   },
   {
    "bud": "4♣ / 4♦",
@@ -79,30 +79,44 @@
   {
    "bud": "4♥",
    "noegle": "rosa",
-   "viser": "Makker burde have meldt 2♥"
+   "styrke": "12–14 hp",
+   "viser": "Minimum, seksfarve, højst to af de fem esser"
   },
   {
    "bud": "4♠",
    "noegle": "gul",
-   "viser": "1430 uden spar"
+   "styrke": "17+ hp",
+   "viser": "Renonce i spar og stort tillæg"
   },
   {
    "gruppe": "Efter 1♠ – 2NT"
   },
   {
-   "bud": "3♣ / 3♦ / 3♥",
+   "bud": "3♣",
    "noegle": "gul",
-   "viser": "12–15, 16–18 og 19–21 hp"
+   "styrke": "15+ hp",
+   "viser": "Ingen kortfarve, tillæg"
+  },
+  {
+   "bud": "3♦",
+   "noegle": "gul",
+   "viser": "Singleton i ruder"
+  },
+  {
+   "bud": "3♥",
+   "noegle": "gul",
+   "viser": "Singleton i hjerter"
   },
   {
    "bud": "3♠",
    "noegle": "gul",
-   "viser": "Seks spar og en ukendt firefarve"
+   "viser": "Singleton i klør"
   },
   {
    "bud": "3NT",
-   "noegle": "gul",
-   "viser": "Ukendt singleton"
+   "noegle": "brun",
+   "styrke": "12–14 hp",
+   "viser": "Ingen kortfarve, minimum"
   },
   {
    "bud": "4♣ / 4♦ / 4♥",
@@ -112,15 +126,16 @@
   {
    "bud": "4♠",
    "noegle": "rosa",
-   "viser": "Makker burde have meldt 2♠"
+   "styrke": "12–14 hp",
+   "viser": "Minimum, seksfarve"
   }
  ],
  "fortsaettelser": [
   {
-   "titel": "Videre efter styrkesvaret",
+   "titel": "Efter en kortfarve",
    "auction": [
     [
-     "Dig",
+     "Makker",
      "1♥"
     ],
     [
@@ -128,7 +143,7 @@
      "Pas"
     ],
     [
-     "Makker",
+     "Dig",
      "2NT"
     ],
     [
@@ -136,25 +151,80 @@
      "Pas"
     ],
     [
+     "Makker",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
      "Dig",
-     "3♣"
+     "?"
     ]
    ],
    "meldinger": [
     {
-     "bud": "Ny farve billigst muligt",
-     "noegle": "bla",
-     "viser": "Cuebid; mulig singleton"
+     "bud": "4 i trumffarven",
+     "noegle": "brun",
+     "viser": "Stop: minimum eller spild i kortfarven"
     },
     {
-     "bud": "3NT",
+     "bud": "Ny farve",
      "noegle": "bla",
-     "viser": "Beder om cuebid"
+     "viser": "Cuebid: sleminteresse"
     },
+    {
+     "bud": "4NT",
+     "noegle": "bla",
+     "viser": "Spørger efter esser"
+    }
+   ]
+  },
+  {
+   "titel": "Efter 3NT",
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
     {
      "bud": "4 i trumffarven",
      "noegle": "brun",
+     "styrke": "under 17–18 hp",
      "viser": "Stop"
+    },
+    {
+     "bud": "Ny farve / 4NT",
+     "noegle": "bla",
+     "styrke": "ca. 18+ hp",
+     "viser": "Sleminteresse"
     }
    ]
   }
@@ -163,7 +233,7 @@
   {
    "situation": "Modparten melder ind",
    "noegle": "gra",
-   "regel": "Konventionen bortfalder, hvis modparten melder ind."
+   "regel": "Konventionen bruges uden modmeldinger."
   }
  ],
  "eksempler": [
@@ -185,69 +255,28 @@
    "haand": {
     "S": [
      14,
-     8,
      7,
-     5
+     3
     ],
     "H": [
      14,
-     9,
-     6,
+     13,
+     10,
      2
     ],
     "D": [
-     14,
-     11,
+     13,
+     7,
      6
     ],
     "C": [
      13,
-     3
-    ]
-   },
-   "svar": "2NT",
-   "forklaring": "16 hp og fordelingen 4-4-3-2: 2NT. Meldingen viser: Steens 2NT: mindst fire trumf og 12+ hp."
-  },
-  {
-   "auction": [
-    [
-     "Makker",
-     "1♠"
-    ],
-    [
-     "Modstander",
-     "Pas"
-    ],
-    [
-     "Dig",
-     "?"
-    ]
-   ],
-   "haand": {
-    "S": [
-     14,
-     7,
-     6,
-     2
-    ],
-    "H": [
-     14,
-     9,
-     7
-    ],
-    "D": [
-     14,
-     12,
-     6
-    ],
-    "C": [
-     11,
-     4,
+     3,
      2
     ]
    },
    "svar": "2NT",
-   "forklaring": "15 hp og fordelingen 4-3-3-3: 2NT. Meldingen viser: Steens 2NT: mindst fire trumf og 12+ hp."
+   "forklaring": "17 hp og fordelingen 3-4-3-3: 2NT. Meldingen viser: Steens 2NT: mindst fire trumf og 13+ hp."
   },
   {
    "auction": [
@@ -274,29 +303,78 @@
    ],
    "haand": {
     "S": [
+     14,
+     13,
+     8,
+     4,
+     3
+    ],
+    "H": [
+     13,
+     12,
      10,
+     9,
+     2
+    ],
+    "D": [
+     8,
+     4
+    ],
+    "C": [
+     8
+    ]
+   },
+   "svar": "3♥",
+   "forklaring": "12 hp og fordelingen 5-5-2-1: 3♥. Meldingen viser: Singleton i klør, uanset styrke."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     4,
+     3
+    ],
+    "H": [
+     14,
+     12,
      6,
      3,
      2
     ],
-    "H": [
-     14,
-     13,
-     11,
-     10,
-     5
-    ],
     "D": [
-     13,
-     6
+     14,
+     9,
+     8
     ],
     "C": [
-     13,
-     12
+     14,
+     8,
+     5
     ]
    },
-   "svar": "3♦",
-   "forklaring": "16 hp og fordelingen 4-5-2-2: 3♦. Meldingen viser: 16–18 hp uden kortfarve."
+   "svar": "3NT",
+   "forklaring": "14 hp og fordelingen 2-5-3-3: 3NT. Meldingen viser: Ingen kortfarve, minimum."
   },
   {
    "auction": [
@@ -323,39 +401,40 @@
    ],
    "haand": {
     "S": [
-     13,
+     14,
+     9,
      8,
-     7,
+     6,
+     5
+    ],
+    "H": [
+     14,
+     4
+    ],
+    "D": [
+     12,
+     11,
      6,
      2
     ],
-    "H": [
-     13,
-     11,
-     10,
-     8,
-     6
-    ],
-    "D": [
+    "C": [
      14,
-     13,
-     2
-    ],
-    "C": []
+     11
+    ]
    },
-   "svar": "4♣",
-   "forklaring": "14 hp og fordelingen 5-5-3-0: 4♣. Meldingen viser: Renonce i klør."
+   "svar": "3♣",
+   "forklaring": "16 hp og fordelingen 5-2-4-2: 3♣. Meldingen viser: Ingen kortfarve, tillæg."
   }
  ],
  "faldgruber": [
-  "2NT er ikke en sanshånd: den viser trumfstøtte.",
-  "Med færre end fire trumf bruges en anden melding.",
-  "Kortfarven går forud for styrken. Rækkefølgen er sitets valg og står ikke i kilden."
+  "3 i åbningsfarven viser ikke trumf: efter 1♥ er 3♥ singleton i klør, og efter 1♠ er 3♠ singleton i klør.",
+  "2NT er ikke en sanshånd.",
+  "Nogle tillader tre trumf, når åbner har fem i major. Aftal det med makker."
  ],
  "relaterede": [
+  "Stenberg 2NT",
   "Jacoby 2NT",
-  "Splinter",
-  "Spærremeldinger"
+  "Blackwood"
  ],
  "traener": {
   "url": "traener.html?k=steens-2nt",
