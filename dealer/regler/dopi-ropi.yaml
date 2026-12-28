@@ -1,0 +1,79 @@
+DOPI og ROPI
+beskrivelse: Svar på 4NT, når modparten melder ind (DOPI) eller dobler (ROPI).
+
+# Kilder: ACBL: DOPI, ROPI and DEPO; Cuebids: DOPI, ROPI and DEPO; Pattaya Bridge: DOPI. Spar er trumf. Rækkefølgen 0/3 og 1/4 er Franks valg; 1430-par kan bytte den (DIPO). Kildetjek 28. december 2026.
+# Træneren dækker kun den fælles kerne: hænder, hvor kilderne er uenige eller tavse, står under uden_for.
+
+situationer:
+
+  - id: dp_5kl
+    forloeb: "1♠ - Pas - 3♠ - Pas - 4NT - 5♣ - ?"
+    forudsaetning: "spar >= 4 og hp >= 9 og hp <= 12"
+    uden_for:
+      - "spar >= 7"
+      - "noeglekort(spar) >= 5"
+    regler:
+      - melding: "Dobl"
+        betingelse: "noeglekort(spar) == 0 eller noeglekort(spar) == 3"
+        viser: "Dobling: 0 eller 3 nøglekort"
+        viser_en: "Double: 0 or 3 key cards"
+      - melding: "Pas"
+        betingelse: "noeglekort(spar) == 1 eller noeglekort(spar) == 4"
+        viser: "Pas: 1 eller 4 nøglekort"
+        viser_en: "Pass: 1 or 4 key cards"
+      - melding: "5♦"
+        betingelse: "noeglekort(spar) == 2 og ikke har_dame(spar)"
+        viser: "2 nøglekort uden trumfdamen"
+        viser_en: "Two key cards without the trump queen"
+      - melding: "5♥"
+        betingelse: "noeglekort(spar) == 2 og har_dame(spar)"
+        viser: "2 nøglekort med trumfdamen"
+        viser_en: "Two key cards with the trump queen"
+
+  - id: dp_5ru
+    forloeb: "1♠ - Pas - 3♠ - Pas - 4NT - 5♦ - ?"
+    forudsaetning: "spar >= 4 og hp >= 9 og hp <= 12"
+    uden_for:
+      - "spar >= 7"
+      - "noeglekort(spar) >= 5"
+    regler:
+      - melding: "Dobl"
+        betingelse: "noeglekort(spar) == 0 eller noeglekort(spar) == 3"
+        viser: "Dobling: 0 eller 3 nøglekort"
+        viser_en: "Double: 0 or 3 key cards"
+      - melding: "Pas"
+        betingelse: "noeglekort(spar) == 1 eller noeglekort(spar) == 4"
+        viser: "Pas: 1 eller 4 nøglekort"
+        viser_en: "Pass: 1 or 4 key cards"
+      - melding: "5♥"
+        betingelse: "noeglekort(spar) == 2 og ikke har_dame(spar)"
+        viser: "2 nøglekort uden trumfdamen"
+        viser_en: "Two key cards without the trump queen"
+      - melding: "5♠"
+        betingelse: "noeglekort(spar) == 2 og har_dame(spar)"
+        viser: "2 nøglekort med trumfdamen"
+        viser_en: "Two key cards with the trump queen"
+
+  - id: rp_dbl
+    forloeb: "1♠ - Pas - 3♠ - Pas - 4NT - Dobl - ?"
+    forudsaetning: "spar >= 4 og hp >= 9 og hp <= 12"
+    uden_for:
+      - "spar >= 7"
+      - "noeglekort(spar) >= 5"
+    regler:
+      - melding: "Redobl"
+        betingelse: "noeglekort(spar) == 0 eller noeglekort(spar) == 3"
+        viser: "Redobling: 0 eller 3 nøglekort"
+        viser_en: "Redouble: 0 or 3 key cards"
+      - melding: "Pas"
+        betingelse: "noeglekort(spar) == 1 eller noeglekort(spar) == 4"
+        viser: "Pas: 1 eller 4 nøglekort"
+        viser_en: "Pass: 1 or 4 key cards"
+      - melding: "5♥"
+        betingelse: "noeglekort(spar) == 2 og ikke har_dame(spar)"
+        viser: "2 nøglekort uden trumfdamen"
+        viser_en: "Two key cards without the trump queen"
+      - melding: "5♠"
+        betingelse: "noeglekort(spar) == 2 og har_dame(spar)"
+        viser: "2 nøglekort med trumfdamen"
+        viser_en: "Two key cards with the trump queen"
