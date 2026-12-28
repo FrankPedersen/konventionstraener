@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-82lsIx+d85Ogjol7RXCNczQBPGx9b13gcsa1ayw7Lfk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9gGfb0wLRvlO7jvkAkjsSN8HxOu9vRMaxIg/GUQ4B+U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Træning — Konventionstræner</title>
@@ -314,7 +314,7 @@ function buildQuestion(h, sit){
   const calls = sit.calls.map(knap), correct = knap(h.correct);
   const auction = sit.auction.map(([who, call]) => [who, knap(call)]);
   // Opgaver uden hånd: meldeforløbet vises, og svaret vælges blandt situationens `valg`
-  if (sit.valg) return { valg: sit.valg, role: sit.rolle || '', note: '', auction, correct: h.correct, hints: [], why: h.why, bonus: null };
+  if (sit.valg) return { valg: sit.valg, role: sit.rolle || '', note: '', auction, correct: h.correct, hints: [], why: h.why, bonus: null, spm: sit.spm };
   const others = shuffle(calls.filter(c => c !== correct)).slice(0, 3);
   return {
     role: sit.rolle || '',
@@ -341,7 +341,7 @@ const progressEl = $('progress'), auctionEl = $('auction'), handEl = $('hand'), 
       boardEl = $('board');
 
 function fmtCall(call){
-  if (call === 'Straf' || call === 'Oplysende') return W(call);
+  if (['Straf', 'Oplysende', 'Esser', 'Invit'].includes(call)) return W(call);
   if (call === 'X' || call === 'XX' || call === 'Pas') return W(call);
   const p = parseCall(call);
   return p.strain === 'NT' ? `${p.level}NT` : `${p.level}<span class="su ${suitClass(p.strain)}">${p.strain}</span>`;
@@ -500,7 +500,7 @@ function render(){
   if (LAYOUT === 'bord' && !q.valg){ auctionEl.style.display = 'none'; $('tableView').style.display = ''; renderTable(q); }
   else renderAuction(q);
   handEl.style.display = boxEl.style.display = hintBtn.style.display = q.valg ? 'none' : '';
-  document.querySelector('#meldSvar .qtext').textContent = q.valg ? T('Hvad er doblingen?', 'What is the double?') : T('Hvad melder du?', 'What do you bid?');
+  document.querySelector('#meldSvar .qtext').textContent = q.valg ? (q.spm ? T(q.spm[0], q.spm[1]) : T('Hvad er doblingen?', 'What is the double?')) : T('Hvad melder du?', 'What do you bid?');
   if (q.valg){ renderValg(q); return; }
   $('sitnote').textContent = q.note;
   handEl.innerHTML = q.hand.map(([s,c]) => `<div class="row"><span class="s ${suitClass(s)}">${s}</span><span>${c}</span></div>`).join('');
@@ -876,6 +876,8 @@ function startRound(){
 Promise.all(['data/konventioner.json', 'data/systemer.json'].map(u => fetch(u).then(r => r.json())))
   .then(([list, systems]) => {
     list = L(list); systems = L(systems);
+    // Titlen sættes herfra; uden dette kan den engelske standardtekst (data-en) lande oven på den bagefter
+    $('title').removeAttribute('data-en');
     if (id === 'fejl') return startFejl(list);
     if (id.includes(',')) return startMix(list, [...new Set(id.split(','))]);
     const k = list.find(x => x.id === id);
