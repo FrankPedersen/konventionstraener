@@ -1,0 +1,685 @@
+{
+ "skabelon": "konvention/3",
+ "type": "melding",
+ "id": "grundsystem-sayc",
+ "navn": "Grundsystem: SAYC",
+ "undertitel": "Standard American Yellow Card: 5-korts major, 1NT 15–17 og svage 2-åbninger; en ny farve på 2-trinnet viser 10+ hp og er ikke udgangskrav",
+ "kilde": "American Contract Bridge League, SAYC System Booklet (nyere udgave), sammenholdt med BridgeHands (SAYC) og zaremba.ch (SAYC); kildetjek 28. december 2026",
+ "kategori": "aabning",
+ "noegle": "bla",
+ "alert": "2♣ alerteres (kunstig); overføringerne over 1NT alerteres",
+ "formaal": "At vælge åbning, svar og genmelding i SAYC, systemet som mange begyndere og spillere på nettet bruger.",
+ "forveksles": [
+  "2 over 1 (en ny farve på 2-trinnet er udgangskrav)",
+  "ACOL (4-korts major og svag sans 12–14)",
+  "Dansk Bridge Standard (1♥ lover 4 kort)"
+ ],
+ "kortfortalt": "SAYC åbner 1♥ og 1♠ på mindst 5 kort. Uden en 5-farve i major åbnes den længste minor, med 4-4 1♦ og med 3-3 1♣. 1NT er stærk (15–17) og kan indeholde en 5-farve. Jævne hænder med 12–14 hp åbner i farve og genmelder 1NT, med 18–19 hp 2NT; 20–21 hp åbner 2NT. 2♣ er den stærke åbning fra 22 hp, og 2♦, 2♥ og 2♠ er svage med 6 kort. En ny farve på 2-trinnet lover 10+ hp og er krav i en runde, men ikke udgangskrav. Over 1NT er 2♣ Stayman fra 8 hp, og 2♦ og 2♥ er overføringer.",
+ "situation": {
+  "auction": [
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Du er første hånd og åbner, eller makker har åbnet og modparten passer.",
+  "gaelderFor": "Åbningsvalget som 1. hånd og uforstyrret meldeforløb til åbners 2. melding"
+ },
+ "meldinger": [
+  {
+   "gruppe": "Åbningsvalg"
+  },
+  {
+   "bud": "1♣",
+   "noegle": "gron",
+   "styrke": "12–21 hp",
+   "viser": "Ingen 5-farve i major; den længste minor, 3-3 giver 1♣"
+  },
+  {
+   "bud": "1♦",
+   "noegle": "gron",
+   "styrke": "12–21 hp",
+   "viser": "Ingen 5-farve i major; den længste minor, 4-4 giver 1♦"
+  },
+  {
+   "bud": "1♥ / 1♠",
+   "noegle": "gron",
+   "styrke": "12–21 hp",
+   "viser": "5+ kort; med to 5-farver den højeste"
+  },
+  {
+   "bud": "1NT",
+   "noegle": "brun",
+   "styrke": "15–17 hp",
+   "viser": "Jævn hånd, gerne med en 5-farve (stærk sans)"
+  },
+  {
+   "bud": "2♣",
+   "noegle": "bla",
+   "styrke": "22+ hp",
+   "viser": "Kunstig og stærkeste åbning (alerteres)"
+  },
+  {
+   "bud": "2♦ / 2♥ / 2♠",
+   "noegle": "rosa",
+   "styrke": "5–10 hp",
+   "viser": "Svag 2-åbning med 6 kort"
+  },
+  {
+   "bud": "2NT",
+   "noegle": "brun",
+   "styrke": "20–21 hp",
+   "viser": "Jævn hånd"
+  },
+  {
+   "bud": "3NT",
+   "noegle": "brun",
+   "styrke": "25–27 hp",
+   "viser": "Jævn hånd"
+  },
+  {
+   "bud": "Pas",
+   "noegle": "gra",
+   "styrke": "0–10 hp",
+   "viser": "Ingen åbning"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Svarer efter 1♥",
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Pas",
+     "noegle": "gra",
+     "styrke": "0–5 hp",
+     "viser": "For få point til at svare"
+    },
+    {
+     "bud": "2♥",
+     "noegle": "gron",
+     "styrke": "6–9 point",
+     "viser": "3+ ♥: enkelt støtte (hp plus trumfpoint)"
+    },
+    {
+     "bud": "3♥",
+     "noegle": "gron",
+     "styrke": "10–11 point",
+     "viser": "3+ ♥: støtte med spring, inviterer"
+    },
+    {
+     "bud": "1♠",
+     "noegle": "bla",
+     "styrke": "6+ hp",
+     "viser": "4+ spar uden hjerterstøtte; rundekrav"
+    },
+    {
+     "bud": "2♣ / 2♦",
+     "noegle": "bla",
+     "styrke": "10+ hp",
+     "viser": "4+ kort; rundekrav, ikke udgangskrav"
+    },
+    {
+     "bud": "1NT",
+     "noegle": "brun",
+     "styrke": "6–9 hp",
+     "viser": "Ingen støtte; ikke krav"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "styrke": "15–17 hp",
+     "viser": "Jævn med 2 kort i åbningsfarven"
+    }
+   ]
+  },
+  {
+   "titel": "Svarer efter 1♠",
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Pas",
+     "noegle": "gra",
+     "styrke": "0–5 hp",
+     "viser": "For få point til at svare"
+    },
+    {
+     "bud": "2♠",
+     "noegle": "gron",
+     "styrke": "6–9 point",
+     "viser": "3+ ♠: enkelt støtte (hp plus trumfpoint)"
+    },
+    {
+     "bud": "3♠",
+     "noegle": "gron",
+     "styrke": "10–11 point",
+     "viser": "3+ ♠: støtte med spring, inviterer"
+    },
+    {
+     "bud": "2♥",
+     "noegle": "bla",
+     "styrke": "10+ hp",
+     "viser": "5+ hjerter; rundekrav, ikke udgangskrav"
+    },
+    {
+     "bud": "2♣ / 2♦",
+     "noegle": "bla",
+     "styrke": "10+ hp",
+     "viser": "4+ kort; rundekrav, ikke udgangskrav"
+    },
+    {
+     "bud": "1NT",
+     "noegle": "brun",
+     "styrke": "6–9 hp",
+     "viser": "Ingen støtte; ikke krav"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "styrke": "15–17 hp",
+     "viser": "Jævn med 2 kort i åbningsfarven"
+    }
+   ]
+  },
+  {
+   "titel": "Svarer efter 1NT",
+   "auction": [
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Pas",
+     "noegle": "gra",
+     "styrke": "0–7 hp",
+     "viser": "Ingen 5-korts major"
+    },
+    {
+     "bud": "2♣",
+     "noegle": "bla",
+     "styrke": "8+ hp",
+     "viser": "Stayman: mindst én 4-farve i major"
+    },
+    {
+     "bud": "2♦",
+     "noegle": "bla",
+     "styrke": "0+ hp",
+     "viser": "Overføring: 5+ hjerter (alerteres)"
+    },
+    {
+     "bud": "2♥",
+     "noegle": "bla",
+     "styrke": "0+ hp",
+     "viser": "Overføring: 5+ spar (alerteres)"
+    },
+    {
+     "bud": "2NT",
+     "noegle": "brun",
+     "styrke": "8–9 hp",
+     "viser": "Jævn uden 4-korts major: inviterer"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "styrke": "10–15 hp",
+     "viser": "Jævn uden 4-korts major"
+    }
+   ]
+  },
+  {
+   "titel": "Åbner efter 1♥ – 1♠",
+   "auction": [
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "2♠",
+     "noegle": "gron",
+     "styrke": "12–15 hp",
+     "viser": "4 spar: støtte"
+    },
+    {
+     "bud": "3♠",
+     "noegle": "gron",
+     "styrke": "16–18 hp",
+     "viser": "4 spar: støtte med spring"
+    },
+    {
+     "bud": "1NT",
+     "noegle": "brun",
+     "styrke": "12–14 hp",
+     "viser": "Jævn hånd uden 4 spar"
+    },
+    {
+     "bud": "2NT",
+     "noegle": "brun",
+     "styrke": "18–19 hp",
+     "viser": "Jævn hånd uden 4 spar"
+    },
+    {
+     "bud": "2♥",
+     "noegle": "gron",
+     "styrke": "12–14 hp",
+     "viser": "6+ hjerter"
+    },
+    {
+     "bud": "3♥",
+     "noegle": "gron",
+     "styrke": "16–17 hp",
+     "viser": "6+ hjerter; inviterer"
+    },
+    {
+     "bud": "2♣ / 2♦",
+     "noegle": "bla",
+     "styrke": "12–17 hp",
+     "viser": "5 hjerter og 4+ kort i den nye farve"
+    }
+   ]
+  },
+  {
+   "titel": "Åbner efter 1♦ – 1♠",
+   "auction": [
+    [
+     "Dig",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "2♠",
+     "noegle": "gron",
+     "styrke": "12–15 hp",
+     "viser": "4 spar: støtte"
+    },
+    {
+     "bud": "3♠",
+     "noegle": "gron",
+     "styrke": "16–18 hp",
+     "viser": "4 spar: støtte med spring"
+    },
+    {
+     "bud": "4♠",
+     "noegle": "gron",
+     "styrke": "19+ hp",
+     "viser": "4 spar: udgang"
+    },
+    {
+     "bud": "1NT",
+     "noegle": "brun",
+     "styrke": "12–14 hp",
+     "viser": "Jævn hånd uden 4 spar"
+    },
+    {
+     "bud": "2NT",
+     "noegle": "brun",
+     "styrke": "18–19 hp",
+     "viser": "Jævn hånd uden 4 spar"
+    },
+    {
+     "bud": "2♣",
+     "noegle": "bla",
+     "styrke": "12–17 hp",
+     "viser": "Ny farve: 4+ klør"
+    },
+    {
+     "bud": "2♦",
+     "noegle": "gron",
+     "styrke": "12–15 hp",
+     "viser": "Genmeldt ruder"
+    },
+    {
+     "bud": "3♦",
+     "noegle": "gron",
+     "styrke": "16–17 hp",
+     "viser": "6+ ruder; inviterer"
+    },
+    {
+     "bud": "2♥",
+     "noegle": "bla",
+     "styrke": "17 hp",
+     "viser": "Revers: 4 hjerter og længere ruder; rundekrav"
+    }
+   ]
+  }
+ ],
+ "indmelding": [
+  {
+   "situation": "Modparten melder ind efter åbningen",
+   "noegle": "gra",
+   "regel": "Træneren dækker kun uforstyrret meldeforløb."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11,
+     10
+    ],
+    "H": [
+     13,
+     11,
+     8
+    ],
+    "D": [
+     12,
+     11,
+     3,
+     2
+    ],
+    "C": [
+     14,
+     12,
+     11,
+     6
+    ]
+   },
+   "svar": "1NT",
+   "forklaring": "15 hp og fordelingen 2-3-4-4: 1NT. Meldingen viser: Stærk sans: jævn hånd med 15–17 hp, gerne med en 5-farve."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     12,
+     6,
+     2
+    ],
+    "H": [
+     14,
+     12,
+     8,
+     6
+    ],
+    "D": [
+     13,
+     8,
+     6
+    ],
+    "C": [
+     6,
+     4
+    ]
+   },
+   "svar": "1♦",
+   "forklaring": "14 hp og fordelingen 4-4-3-2: 1♦. Meldingen viser: Ingen 5-farve i major at åbne i: længste minor; 4-4 i minor giver 1♦."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     7,
+     6
+    ],
+    "H": [
+     12,
+     9,
+     7,
+     5
+    ],
+    "D": [
+     12,
+     3,
+     2
+    ],
+    "C": [
+     12,
+     9,
+     7,
+     6
+    ]
+   },
+   "svar": "2♥",
+   "forklaring": "6 hp og fordelingen 2-4-3-4: 2♥. Meldingen viser: Enkelt støtte: 3+ hjerter og 6–9 point (hp plus trumfpoint)."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     10,
+     3
+    ],
+    "H": [
+     14,
+     7,
+     6,
+     4
+    ],
+    "D": [
+     10,
+     6,
+     3
+    ],
+    "C": [
+     12,
+     9,
+     6
+    ]
+   },
+   "svar": "2♣",
+   "forklaring": "9 hp og fordelingen 3-4-3-3: 2♣. Meldingen viser: Stayman: 8+ hp og mindst én 4-farve i major."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     6,
+     5
+    ],
+    "H": [
+     13,
+     12,
+     7,
+     5,
+     4
+    ],
+    "D": [
+     9,
+     7,
+     5
+    ],
+    "C": [
+     14,
+     12,
+     11
+    ]
+   },
+   "svar": "1NT",
+   "forklaring": "12 hp og fordelingen 2-5-3-3: 1NT. Meldingen viser: Jævn hånd med 12–14 hp."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     10
+    ],
+    "H": [
+     14,
+     5,
+     2
+    ],
+    "D": [
+     13,
+     12,
+     11,
+     6
+    ],
+    "C": [
+     14,
+     11,
+     10,
+     9
+    ]
+   },
+   "svar": "2NT",
+   "forklaring": "18 hp og fordelingen 2-3-4-4: 2NT. Meldingen viser: Jævn hånd med 18–19 hp."
+  }
+ ],
+ "faldgruber": [
+  "En ny farve på 2-trinnet er ikke udgangskrav i SAYC; det er den i 2 over 1.",
+  "1NT er 15–17, så en jævn hånd med 13 hp åbner i farve og genmelder 1NT.",
+  "Med 3 kort i makkers major støttes farven, før en ny farve på 1-trinnet overvejes.",
+  "Jacoby 2NT og splinter trænes i egne trænere og er ikke med her."
+ ],
+ "relaterede": [
+  "2 over 1 (grundsystem)",
+  "ACOL (grundsystem)"
+ ],
+ "traener": {
+  "url": "traener.html?k=grundsystem-sayc",
+  "pool": "pools/grundsystem-sayc.json"
+ }
+}
