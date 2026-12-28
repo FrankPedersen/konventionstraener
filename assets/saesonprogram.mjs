@@ -1,7 +1,7 @@
 // Siden viden/saesonprogram.html. Al indtastet tekst sættes med textContent og value, aldrig som HTML.
 import {
   UGEDAGE, MAANEDER, MAKS_BYTES, tomKladde, periodeFejl, spilledage, poster, former, nummerer, lukketNavn, uafklarede,
-  helligdag, ugedag, isoUge, iso, erDato, kortDato, langDato, grundnavn, indsaet, tilfoejAnden, nySaeson, tilFil, fraFil,
+  helligdag, ugedag, isoUge, iso, erDato, erLukketTekst, kortDato, langDato, grundnavn, indsaet, tilfoejAnden, nySaeson, tilFil, fraFil,
   kalenderSider, forkort,
 } from './saesonprogram-kerne.mjs';
 
@@ -29,7 +29,12 @@ let venter = []; // indsatte datoer uden for sæsonen, som brugeren skal tage st
 function laesGemt() {
   try {
     const t = localStorage.getItem(NOEGLE);
-    if (t) k = fraFil(t) || k;
+    const gemt = t && fraFil(t);
+    if (gemt) k = gemt;
+    else if (t) {
+      localStorage.setItem(`${NOEGLE}:ulaest`, t); // overskrives ikke af den nye kladde
+      $('gemfejl').textContent = 'Den gemte kladde kunne ikke læses.';
+    }
   } catch { $('gemfejl').textContent = 'Kladden gemmes ikke i denne browser. Gem den som fil.'; }
 }
 function gem() {
@@ -67,6 +72,7 @@ function visDage() {
       onclick: () => {
         delete k.lukkede[d];
         delete k.hellig[d];
+        if (erLukketTekst(k.aftener[d])) { delete k.aftener[d]; delete k.beskrivelser[d]; }
         if (lukketNavn(k, d)) k.aabne[d] = true;
         aendret(true);
       },
@@ -87,6 +93,7 @@ function visDage() {
       oninput: (e) => {
         if (e.target.value) k.aftener[d] = e.target.value;
         else delete k.aftener[d];
+        delete k.beskrivelser[d]; // teksten fra listen hører til det gamle navn
         aendret(false);
       },
       onchange: () => { if (lukketNavn(k, d)) visDage(); },
@@ -154,6 +161,12 @@ function arkListe(liste, nr) {
     !paaLinjen && nr.liste.length ? el('div', {}, el('h3', {}, 'Turneringsformerne'), forklaringsliste(nr.liste)) : null);
 }
 
+/** Fylder teksten mere end rækken har plads til på A4 (en femtedel af 281 mm)? Så får rækken et notetal. */
+const maaler = document.createElement('canvas').getContext('2d');
+function forLang(tekst, fed, optaget) {
+  maaler.font = `${fed ? 800 : 400} 11px Inter, system-ui, sans-serif`;
+  return maaler.measureText(tekst).width > 160 - optaget;
+}
 const bogstav = (i) => (i < 26 ? String.fromCharCode(97 + i) : bogstav(Math.floor(i / 26) - 1) + bogstav(i % 26));
 
 function arkKalender(liste, nr) {
@@ -178,13 +191,14 @@ function arkKalender(liste, nr) {
         const navne = her.map((p) => (p.slags === 'luk' ? `Lukket: ${forkort(p.navn).replace(/^lukket:?\s*/i, '') || 'ingen bridge'}` : p.navn)).filter(Boolean);
         const korte = her.map((p, i) => (p.slags === 'luk' ? navne[i] : forkort(p.navn))).filter(Boolean);
         let tekst = korte.join(' · ') || hellig;
-        let note = '';
-        if (korte.length > 1 || (korte.length === 1 && korte[0].length > 24)) {
-          note = bogstav(noter.length);
-          noter.push({ note, tekst: `${kortDato(d)}: ${navne.join(' · ')}` });
-        }
         const numre = [...new Set(her.filter((p) => p.slags !== 'luk' && p.slags !== 'tom').map((p) => nr.numre.get(grundnavn(p.navn).toLowerCase())).filter(Boolean))];
         numre.forEach((n) => brugteTal.add(n));
+        let note = '';
+        const optaget = numre.length * 20 + (wd === 0 ? 18 : 0);
+        if (korte.length > 1 || (tekst && forLang(`${saer ? '★ ' : ''}${tekst}`, her.some((p) => p.slags === 'spil'), optaget))) {
+          note = bogstav(noter.length);
+          noter.push({ note, tekst: `${kortDato(d)}: ${navne.join(' · ') || hellig}` });
+        }
         const laeses = [saer && 'særlig dato', lukket && 'lukket'].filter(Boolean).join(', ');
         kol.append(el('div', { class: klasser },
           el('span', { class: 'sp-dt' }, `${UGEDAGE[wd].slice(0, 2)} ${dag}`),
@@ -245,7 +259,7 @@ function start() {
   laesGemt();
   $('titel').addEventListener('input', (e) => { k.titel = e.target.value; gem(); visArk(); });
   $('ugedag').addEventListener('change', (e) => { k.ugedag = +e.target.value; aendret(true); });
-  for (const id of ['start', 'slut']) $(id).addEventListener('change', (e) => { k[id] = e.target.value; aendret(true); });
+  for (const id of ['start', 'slut']) $(id).addEventListener('change', (e) => { k[id] = erDato(e.target.value) ? e.target.value : ''; aendret(true); });
   for (const b of document.querySelectorAll('[data-ferie]')) b.addEventListener('click', () => {
     const f = b.dataset.ferie;
     k.ferier[f] = !k.ferier[f];
@@ -280,7 +294,8 @@ function start() {
     k = r.kladde;
     venter = r.udenfor;
     const svar = [`${r.antal} ${r.antal === 1 ? 'linje' : 'linjer'} er lagt ind.`];
-    if (r.sat) svar.push('Sæsonen og den faste spilledag er sat efter listen.');
+    if (r.sat) svar.push(r.sat === 'alt' ? 'Sæsonen og den faste spilledag er sat efter listen.' : 'Sæsonens manglende dato er sat efter listen.');
+    if (r.afkortet) svar.push('Meget lange tekster er afkortet.');
     if (r.andredage.length) svar.push(`${r.andredage.map(kortDato).join(', ')} er ikke en ${UGEDAGE[k.ugedag].toLowerCase()} og er lagt ind som anden dato.`);
     if (r.toAar.length) svar.push(`${r.toAar.map(kortDato).join(', ')}: datoen findes to gange i sæsonen, og den første er valgt.`);
     if (r.fejl.length) svar.push(`${r.fejl.length} ${r.fejl.length === 1 ? 'linje' : 'linjer'} kunne ikke læses: ${r.fejl.map((f) => `”${f}”`).join(', ')}.`);
@@ -328,5 +343,6 @@ function start() {
   });
   window.addEventListener('resize', foelgMed);
   alt();
+  document.fonts.ready.then(visArk); // tekstbredderne i kalenderen måles med sidens skrift
 }
 start();

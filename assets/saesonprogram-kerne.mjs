@@ -120,8 +120,8 @@ export function indbygget(navn) {
   if (/barometer/.test(n)) return INDBYGGEDE.barometer;
   if (/handicap/.test(n)) return INDBYGGEDE.handicap;
   if (/enkeltmand|klubmesterskab/.test(n)) return '';
-  if (/\bimp\b|imp-/.test(n)) return INDBYGGEDE.imp;
   if (/holdturnering/.test(n)) return INDBYGGEDE.hold;
+  if (/\bimp\b|imp-/.test(n)) return INDBYGGEDE.imp;
   if (/parturnering/.test(n)) return INDBYGGEDE.par;
   return '';
 }
@@ -165,13 +165,17 @@ export function nummerer(formliste) {
 
 /* ---------- indlæsning af en indsat liste ---------- */
 const UGE = '(?:(?:man|tirs|ons|tors|fre|lør|søn)dag|ma|ti|on|to|fr|lø|sø)\\.?\\s+(?:d\\.\\s*)?';
-const DATO_ORD = new RegExp(`^(?:${UGE})?(\\d{1,2})\\s*[./]?\\s*(jan|feb|mar|apr|maj|jun|jul|aug|sep|okt|nov|dec)[a-zæøå]*\\.?(?:\\s+'?(\\d{4}|\\d{2}(?![\\d./])))?`, 'i');
+const MND_ORD = 'jan(?:uar)?|feb(?:ruar)?|mar(?:ts)?|apr(?:il)?|maj|jun(?:i)?|jul(?:i)?|aug(?:ust)?|sep(?:t(?:ember)?)?|okt(?:ober)?|nov(?:ember)?|dec(?:ember)?';
+const DATO_ORD = new RegExp(`^(?:${UGE})?(\\d{1,2})\\s*[./]?\\s*(${MND_ORD})(?![a-zæøå])\\.?(?:\\s+'?(\\d{4}|\\d{2}(?![\\d./])))?`, 'i');
 const DATO_TAL = new RegExp(`^(?:${UGE})?(\\d{1,2})[./-](\\d{1,2})[./-](\\d{4}|\\d{2})(?!\\d)`, 'i');
+// Uden år læses 2/9 og 2.9. kun i linjens første felt, så seriens nummer (1/3) ikke bliver til en dato.
+const DATO_UDEN_AAR = new RegExp(`^(?:${UGE})?(\\d{1,2})[./](\\d{1,2})\\.?(?![\\d./-])`, 'i');
+export const MAKS_NAVN = 200, MAKS_BESKRIVELSE = 600, MAKS_ANDRE = 500;
 
-function laesDato(celle) {
+function laesDato(celle, foerst) {
   let m = DATO_ORD.exec(celle), mnd;
-  if (m) mnd = KORT_MND.indexOf(m[2].toLowerCase()) + 1;
-  else { m = DATO_TAL.exec(celle); if (!m) return null; mnd = +m[2]; }
+  if (m) mnd = KORT_MND.indexOf(m[2].slice(0, 3).toLowerCase()) + 1;
+  else { m = DATO_TAL.exec(celle) || (foerst ? DATO_UDEN_AAR.exec(celle) : null); if (!m) return null; mnd = +m[2]; }
   const rest = celle.slice(m[0].length);
   if (rest && !/^[\s:–—-]/.test(rest)) return null;
   const aar = m[3] ? (m[3].length === 2 ? 2000 + +m[3] : +m[3]) : null;
@@ -206,9 +210,9 @@ export function laesListe(tekst) {
     const celler = linje.split(/\t| {2,}/).map((c) => c.trim());
     const nye = [];
     let her = null;
-    for (const celle of celler) {
+    for (const [i, celle] of celler.entries()) {
       if (!celle) continue;
-      const d = laesDato(celle);
+      const d = laesDato(celle, i === 0);
       if (d) { her = { dag: d.dag, mnd: d.mnd, aar: d.aar, navn: d.rest, beskrivelse: '' }; nye.push(her); }
       else if (!her) continue;
       else if (!her.navn) her.navn = celle;
@@ -220,7 +224,13 @@ export function laesListe(tekst) {
     } else if (forrige && forrige.beskrivelse) forrige.beskrivelse += ` ${linje.trim()}`;
     else fejl.push(linje.trim());
   }
-  return { poster: fundet, fejl };
+  let afkortet = 0;
+  for (const p of fundet) {
+    if (p.navn.length > MAKS_NAVN || p.beskrivelse.length > MAKS_BESKRIVELSE) afkortet++;
+    p.navn = p.navn.slice(0, MAKS_NAVN);
+    p.beskrivelse = p.beskrivelse.slice(0, MAKS_BESKRIVELSE);
+  }
+  return { poster: fundet, fejl: fejl.map((f) => (f.length > 80 ? `${f.slice(0, 80)}…` : f)), afkortet };
 }
 
 /**
@@ -229,25 +239,33 @@ export function laesListe(tekst) {
  */
 export function indsaet(kladde, tekst, idag) {
   const k = structuredClone(kladde);
-  const { poster: raa, fejl } = laesListe(tekst);
+  const { poster: raa, fejl, afkortet } = laesListe(tekst);
+  // Er kun den ene ende af sæsonen valgt, placeres årstallene ud fra den.
+  const fra = k.start || (k.slut && plusDage(k.slut, -365));
+  const til = k.slut || (k.start && plusDage(k.start, 365));
   const toAar = [];
   const liste = [];
   for (const p of raa) {
-    const { dato, to: flere } = findAar(p, k.start, k.slut, idag);
+    const { dato, to: flere } = findAar(p, fra, til, idag);
     if (!erDato(dato)) { fejl.push(`${p.dag}/${p.mnd} ${p.navn}`.trim()); continue; }
     if (flere) toAar.push(dato);
     liste.push({ dato, navn: p.navn, beskrivelse: p.beskrivelse });
   }
   let sat = false;
   const medNavn = liste.filter((p) => p.navn).sort((a, b) => a.dato.localeCompare(b.dato));
+  // Kun tomme felter udfyldes; ugedagen ændres kun, når ingen af datoerne var valgt.
   if (periodeFejl(k) === 'mangler' && medNavn.length) {
-    const antal = [0, 0, 0, 0, 0, 0, 0];
-    medNavn.forEach((p) => antal[ugedag(p.dato)]++);
-    k.ugedag = antal.indexOf(Math.max(...antal));
+    if (!k.start && !k.slut) {
+      const taelling = [0, 0, 0, 0, 0, 0, 0];
+      medNavn.forEach((p) => taelling[ugedag(p.dato)]++);
+      k.ugedag = taelling.indexOf(Math.max(...taelling));
+      sat = 'alt';
+    } else sat = 'ene';
     const faste = medNavn.filter((p) => ugedag(p.dato) === k.ugedag);
-    k.start = faste[0].dato;
-    k.slut = faste[faste.length - 1].dato;
-    sat = true;
+    if (faste.length) {
+      k.start = k.start || faste[0].dato;
+      k.slut = k.slut || faste[faste.length - 1].dato;
+    } else sat = false;
   }
   const udenfor = [];
   const andredage = [];
@@ -266,10 +284,10 @@ export function indsaet(kladde, tekst, idag) {
       tilfoejAnden(k, p);
     }
   }
-  return { kladde: k, fejl, udenfor, andredage, toAar, sat, antal };
+  return { kladde: k, fejl, udenfor, andredage, toAar, sat, antal, afkortet };
 }
 export function tilfoejAnden(k, { dato, navn, sted = '', beskrivelse = '' }) {
-  if (k.andre.some((a) => a.dato === dato && a.navn === navn && a.sted === sted)) return;
+  if (k.andre.length >= MAKS_ANDRE || k.andre.some((a) => a.dato === dato && a.navn === navn && a.sted === sted)) return;
   k.andre.push({ dato, navn, sted, beskrivelse });
 }
 

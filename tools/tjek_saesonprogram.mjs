@@ -121,6 +121,16 @@ for (const bredde of [320, 390, 768, 1280]) {
     assert.ok(spild.every((h) => h <= 733), `højder ${spild} (siden er 733 px)`);
     await side.setViewportSize({ width: 1280, height: 900 });
     await side.emulateMedia({ media: null });
+  });
+  await trin('afkortet tekst i kalenderen har altid et notetal', async () => {
+    const lange = ['Juleafslutning med gløgg', 'Generalforsamling og spil', 'Parturnering med handicap', 'Sæsonstart og velkomst', 'Kort navn'];
+    for (const [i, navn] of lange.entries()) await side.fill(`#a-2026-${['09-09', '09-16', '09-23', '09-30', '10-07'][i]}`, navn);
+    await side.emulateMedia({ media: 'print' });
+    await side.setViewportSize({ width: 1062, height: 740 });
+    const uden = await side.evaluate(() => [...document.querySelectorAll('.sp-dag')].filter((r) => { const t = r.querySelector('.sp-t'); return t && t.scrollWidth > t.clientWidth && !r.querySelector('sup'); }).map((r) => r.textContent));
+    assert.deepEqual(uden, []);
+    await side.setViewportSize({ width: 1280, height: 900 });
+    await side.emulateMedia({ media: null });
     await side.check('#vis-liste');
   });
   await trin('gem som fil, ny sæson og hent fil giver samme ark', async () => {

@@ -50,7 +50,7 @@ test('årstal for datoer uden år', () => {
 test('tabel med beskrivelser læses ind i rigtig rækkefølge', () => {
   const r = K.indsaet(K.tomKladde(), TABEL, idag);
   assert.deepEqual(r.fejl, []);
-  assert.equal(r.sat, true);
+  assert.equal(r.sat, 'alt');
   assert.deepEqual([r.kladde.ugedag, r.kladde.start, r.kladde.slut], [2, '2026-09-02', '2027-04-28']);
   const p = K.poster(r.kladde).filter((x) => x.slags !== 'tom');
   assert.deepEqual(p.map((x) => x.dato), [...p.map((x) => x.dato)].sort());
@@ -107,4 +107,25 @@ test('kalenderen går fra første til sidste måned, fem pr. side', () => {
   const s = K.kalenderSider(K.poster(onsdag()), onsdag());
   assert.deepEqual(s.map((x) => x.length), [5, 3]);
   assert.deepEqual([s[0][0], s[1][2]], [{ aar: 2026, mnd: 9 }, { aar: 2027, mnd: 4 }]);
+});
+
+test('almindelige ord efter et tal er ikke datoer, og 2/9 læses kun først på linjen', () => {
+  assert.deepEqual(K.laesListe('4 novice par').poster, []);
+  assert.deepEqual(K.laesListe('8 separate borde').poster, []);
+  assert.deepEqual(K.laesListe('2/9\tParturnering\n9.9. Barometer').poster.map((p) => [p.dag, p.mnd, p.navn]), [[2, 9, 'Parturnering'], [9, 9, 'Barometer']]);
+  assert.deepEqual(K.laesListe('16. sept.\t1/3').poster.map((p) => [p.dag, p.mnd, p.navn]), [[16, 9, '1/3']]);
+});
+
+test('valgt startdato og ugedag bevares, når en liste lægges ind', () => {
+  const r = K.indsaet({ ...K.tomKladde(), ugedag: 3, start: '2027-09-02' }, '9. sep.\tPar\n16. sep.\tHold', idag);
+  assert.deepEqual([r.kladde.ugedag, r.kladde.start, r.kladde.slut], [3, '2027-09-02', '2027-09-16']);
+});
+
+test('lange tekster afkortes, så kladden altid kan læses igen', () => {
+  const k = K.indsaet(K.tomKladde(), `2. sep.\t${'n'.repeat(500)}\t${'b'.repeat(3000)}`, idag).kladde;
+  assert.ok(K.fraFil(K.tilFil(k)));
+});
+
+test('holdturnering med imp får holdteksten', () => {
+  assert.equal(K.indbygget('Holdturnering med imp-beregning'), K.INDBYGGEDE.hold);
 });
