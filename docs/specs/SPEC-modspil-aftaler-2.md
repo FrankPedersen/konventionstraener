@@ -32,10 +32,10 @@ Franks ønske efter gennemgangen af merebridge.dk/systemkort. Aftalerne ligger i
   Larry Cohen (https://www.larryco.com/bridge-articles/defensive-carding) har kald som det normale ved første afkast.
 - Senere udspil: DBf, Vejledning til det lille systemkort; https://www.advinbridge.com/this-week-in-bridge/501
 
-## Mangler (trin 2)
+## Øvelserne (trin 2, bygget samme dag)
 
-Øvelser i Modspil for Smith og for længdemarkering som første afkast. Indtil da springes Signal i spilførers første
-farve (ved Smith) og Første afkast (ved længdemarkering) over i Modspil.
+Modspil har nu øvelser i Smith (kun mod sans) og i længdemarkering som første afkast; reglerne står i
+Fordelingstrænerens `docs/specs/SPEC-modspil.md`.
 
 ## Rusinow (tilføjet samme dag, Franks ønske)
 
