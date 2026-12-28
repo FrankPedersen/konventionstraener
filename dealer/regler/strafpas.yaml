@@ -1,0 +1,105 @@
+Strafpas af makkers dobling (og lurepas)
+beskrivelse: Efter makkers oplysningsdobling passes kun med lang og stærk farve i modpartens trumf. Svarer lurepasser med samme slags farve efter en indmelding.
+
+# Kilder: Larry Cohen (Double Trouble: mindst fem gode kort for at passe en dobling på 1-trinnet), Wikipedia (Takeout double); kildetjek 28. december 2026.
+# Franks valg 28. december 2026: pas kun med mindst fem trumf og tre af de fem tophonnører (hans grænse, ikke kildernes).
+# Kun klare hænder: forudsaetning er foreningen af reglerne. Trumfhænder mellem grænserne, to firfarver og 8+ hp med få trumf er ikke med.
+
+situationer:
+
+  - id: p_1ru
+    forloeb: "1♦ - Dobl - Pas - ?"
+    forudsaetning: "(ruder >= 5 og honnoerer(ruder) >= 3 og hp <= 12) eller (ruder <= 3 og hjerter >= 4 og spar <= 3 og kloer <= 3 og hp <= 7) eller (ruder <= 3 og spar >= 4 og hjerter <= 3 og kloer <= 3 og hp <= 7) eller (ruder <= 3 og kloer >= 4 og hjerter <= 3 og spar <= 3 og hp <= 7)"
+    regler:
+      - melding: "Pas"
+        betingelse: "ruder >= 5 og honnoerer(ruder) >= 3 og hp <= 12"
+        viser: "Strafpas: mindst fem ruder med tre af de fem tophonnører"
+        viser_en: "Penalty pass: at least five diamonds with three of the top five honours"
+      - melding: "1♥"
+        betingelse: "ruder <= 3 og hjerter >= 4 og spar <= 3 og kloer <= 3 og hp <= 7"
+        viser: "Svar på oplysningsdoblingen: mindst fire hjerter. Pas er ikke en mulighed med få trumf"
+        viser_en: "Answer to the takeout double: at least four hearts. Passing is not an option with few trumps"
+      - melding: "1♠"
+        betingelse: "ruder <= 3 og spar >= 4 og hjerter <= 3 og kloer <= 3 og hp <= 7"
+        viser: "Svar på oplysningsdoblingen: mindst fire spar. Pas er ikke en mulighed med få trumf"
+        viser_en: "Answer to the takeout double: at least four spades. Passing is not an option with few trumps"
+      - melding: "2♣"
+        betingelse: "ruder <= 3 og kloer >= 4 og hjerter <= 3 og spar <= 3 og hp <= 7"
+        viser: "Svar på oplysningsdoblingen: mindst fire klør. Pas er ikke en mulighed med få trumf"
+        viser_en: "Answer to the takeout double: at least four clubs. Passing is not an option with few trumps"
+
+  - id: p_1hj
+    forloeb: "1♥ - Dobl - Pas - ?"
+    forudsaetning: "(hjerter >= 5 og honnoerer(hjerter) >= 3 og hp <= 12) eller (hjerter <= 3 og spar >= 4 og kloer <= 3 og ruder <= 3 og hp <= 7) eller (hjerter <= 3 og kloer >= 4 og spar <= 3 og ruder <= 3 og hp <= 7) eller (hjerter <= 3 og ruder >= 4 og spar <= 3 og kloer <= 3 og hp <= 7)"
+    regler:
+      - melding: "Pas"
+        betingelse: "hjerter >= 5 og honnoerer(hjerter) >= 3 og hp <= 12"
+        viser: "Strafpas: mindst fem hjerter med tre af de fem tophonnører"
+        viser_en: "Penalty pass: at least five hearts with three of the top five honours"
+      - melding: "1♠"
+        betingelse: "hjerter <= 3 og spar >= 4 og kloer <= 3 og ruder <= 3 og hp <= 7"
+        viser: "Svar på oplysningsdoblingen: mindst fire spar. Pas er ikke en mulighed med få trumf"
+        viser_en: "Answer to the takeout double: at least four spades. Passing is not an option with few trumps"
+      - melding: "2♣"
+        betingelse: "hjerter <= 3 og kloer >= 4 og spar <= 3 og ruder <= 3 og hp <= 7"
+        viser: "Svar på oplysningsdoblingen: mindst fire klør. Pas er ikke en mulighed med få trumf"
+        viser_en: "Answer to the takeout double: at least four clubs. Passing is not an option with few trumps"
+      - melding: "2♦"
+        betingelse: "hjerter <= 3 og ruder >= 4 og spar <= 3 og kloer <= 3 og hp <= 7"
+        viser: "Svar på oplysningsdoblingen: mindst fire ruder. Pas er ikke en mulighed med få trumf"
+        viser_en: "Answer to the takeout double: at least four diamonds. Passing is not an option with few trumps"
+
+  - id: p_1sp
+    forloeb: "1♠ - Dobl - Pas - ?"
+    forudsaetning: "(spar >= 5 og honnoerer(spar) >= 3 og hp <= 12) eller (spar <= 3 og kloer >= 4 og ruder <= 3 og hjerter <= 3 og hp <= 7) eller (spar <= 3 og ruder >= 4 og kloer <= 3 og hjerter <= 3 og hp <= 7) eller (spar <= 3 og hjerter >= 4 og kloer <= 3 og ruder <= 3 og hp <= 7)"
+    regler:
+      - melding: "Pas"
+        betingelse: "spar >= 5 og honnoerer(spar) >= 3 og hp <= 12"
+        viser: "Strafpas: mindst fem spar med tre af de fem tophonnører"
+        viser_en: "Penalty pass: at least five spades with three of the top five honours"
+      - melding: "2♣"
+        betingelse: "spar <= 3 og kloer >= 4 og ruder <= 3 og hjerter <= 3 og hp <= 7"
+        viser: "Svar på oplysningsdoblingen: mindst fire klør. Pas er ikke en mulighed med få trumf"
+        viser_en: "Answer to the takeout double: at least four clubs. Passing is not an option with few trumps"
+      - melding: "2♦"
+        betingelse: "spar <= 3 og ruder >= 4 og kloer <= 3 og hjerter <= 3 og hp <= 7"
+        viser: "Svar på oplysningsdoblingen: mindst fire ruder. Pas er ikke en mulighed med få trumf"
+        viser_en: "Answer to the takeout double: at least four diamonds. Passing is not an option with few trumps"
+      - melding: "2♥"
+        betingelse: "spar <= 3 og hjerter >= 4 og kloer <= 3 og ruder <= 3 og hp <= 7"
+        viser: "Svar på oplysningsdoblingen: mindst fire hjerter. Pas er ikke en mulighed med få trumf"
+        viser_en: "Answer to the takeout double: at least four hearts. Passing is not an option with few trumps"
+
+  - id: l_1hj_2kl
+    forloeb: "1♥ - 2♣ - ?"
+    forudsaetning: "(kloer >= 5 og honnoerer(kloer) >= 3 og hp >= 8 og hp <= 12 og hjerter <= 2 og spar <= 3) eller (spar == 4 og hp >= 8 og hp <= 11 og kloer <= 3 og hjerter <= 2 og ruder <= 4) eller (hjerter == 3 og hp >= 7 og hp <= 9 og spar <= 3 og kloer <= 3)"
+    regler:
+      - melding: "Pas"
+        betingelse: "kloer >= 5 og honnoerer(kloer) >= 3 og hp >= 8 og hp <= 12 og hjerter <= 2 og spar <= 3"
+        viser: "Lurepas: mindst fem klør med tre af de fem tophonnører. Åbner genåbner med dobling, og den passes"
+        viser_en: "Trap pass: at least five clubs with three of the top five honours. Opener reopens with a double, which you pass"
+      - melding: "Dobl"
+        betingelse: "spar == 4 og hp >= 8 og hp <= 11 og kloer <= 3 og hjerter <= 2 og ruder <= 4"
+        viser: "Negativ dobling: fire spar og 8+ hp"
+        viser_en: "Negative double: four spades and 8+ HCP"
+      - melding: "2♥"
+        betingelse: "hjerter == 3 og hp >= 7 og hp <= 9 og spar <= 3 og kloer <= 3"
+        viser: "Støtte med tre trumf"
+        viser_en: "Raise with three trumps"
+
+  - id: l_1sp_2ru
+    forloeb: "1♠ - 2♦ - ?"
+    forudsaetning: "(ruder >= 5 og honnoerer(ruder) >= 3 og hp >= 8 og hp <= 12 og spar <= 2 og hjerter <= 3) eller (hjerter == 4 og hp >= 8 og hp <= 11 og ruder <= 3 og spar <= 2 og kloer <= 4) eller (spar == 3 og hp >= 7 og hp <= 9 og hjerter <= 3 og ruder <= 3)"
+    regler:
+      - melding: "Pas"
+        betingelse: "ruder >= 5 og honnoerer(ruder) >= 3 og hp >= 8 og hp <= 12 og spar <= 2 og hjerter <= 3"
+        viser: "Lurepas: mindst fem ruder med tre af de fem tophonnører. Åbner genåbner med dobling, og den passes"
+        viser_en: "Trap pass: at least five diamonds with three of the top five honours. Opener reopens with a double, which you pass"
+      - melding: "Dobl"
+        betingelse: "hjerter == 4 og hp >= 8 og hp <= 11 og ruder <= 3 og spar <= 2 og kloer <= 4"
+        viser: "Negativ dobling: fire hjerter og 8+ hp"
+        viser_en: "Negative double: four hearts and 8+ HCP"
+      - melding: "2♠"
+        betingelse: "spar == 3 og hp >= 7 og hp <= 9 og hjerter <= 3 og ruder <= 3"
+        viser: "Støtte med tre trumf"
+        viser_en: "Raise with three trumps"

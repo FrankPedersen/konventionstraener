@@ -1,0 +1,248 @@
+{
+ "skabelon": "konvention/3",
+ "type": "melding",
+ "id": "maksimaldobling",
+ "navn": "Maksimaldobling",
+ "undertitel": "Dobling som udgangsforsøg, når modparten har taget al plads",
+ "kilde": "bridgebum.com (Maximal Double) og kwbridge.com (Penalty doubles); kildetjek 28. december 2026 · træneren pools/maksimaldobling.json",
+ "kategori": "konkurrence",
+ "noegle": "bla",
+ "formaal": "At kunne skelne mellem en invit til udgang og en ren konkurrencemelding, når der ikke er plads til et udgangsforsøg i en ny farve.",
+ "forveksles": [
+  "Støttedobling",
+  "Negativ dobling",
+  "Strafdobling",
+  "Trial bid (udgangsforsøg i en ny farve)"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Dig",
+    "1♥"
+   ],
+   [
+    "Modstander",
+    "2♦"
+   ],
+   [
+    "Makker",
+    "2♥"
+   ],
+   [
+    "Modstander",
+    "3♦"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "I har fundet fit i major, og modparten konkurrerer til 3 i farven lige under jeres. Din dobling er en invit og ikke straf.",
+  "gaelderFor": "1♥ – (2♦) – 2♥ – (3♦) og 1♠ – (2♥) – 2♠ – (3♥)"
+ },
+ "kortfortalt": "Melder modparten 3 i farven lige under jeres, er dobling invit til udgang, og 3 i jeres farve er kun konkurrence.",
+ "meldinger": [
+  {
+   "gruppe": "Åbners meldinger"
+  },
+  {
+   "bud": "Dobl",
+   "noegle": "bla",
+   "viser": "Invit til udgang",
+   "styrke": "15–17 sp"
+  },
+  {
+   "bud": "4 i major",
+   "noegle": "gron",
+   "viser": "Udgang",
+   "styrke": "18+ sp"
+  },
+  {
+   "bud": "3 i major",
+   "noegle": "gron",
+   "viser": "Konkurrence med sjette trumf, ikke invit",
+   "styrke": "højst 14 sp"
+  },
+  {
+   "bud": "Pas",
+   "noegle": "gra",
+   "viser": "Minimum uden sjette trumf",
+   "styrke": "højst 14 sp"
+  }
+ ],
+ "fortsaettelser": [],
+ "indmelding": [
+  {
+   "situation": "Der er plads til et udgangsforsøg (1♠ – (2♦) – 2♠ – (3♦))",
+   "noegle": "gra",
+   "regel": "3♥ er ledig som udgangsforsøg, så doblingen er ikke maksimal, men normalt straf (kwbridge). Nogle par spiller den også her som maksimal."
+  },
+  {
+   "situation": "Vores side har meldt ind og støttet",
+   "noegle": "gra",
+   "regel": "Aftalen kan også bruges her; pointintervallet ovenfor gælder åbner."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "2♦"
+    ],
+    [
+     "Makker",
+     "2♥"
+    ],
+    [
+     "Modstander",
+     "3♦"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     8
+    ],
+    "H": [
+     14,
+     10,
+     7,
+     6,
+     4
+    ],
+    "D": [
+     9,
+     5,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     11,
+     9
+    ]
+   },
+   "svar": "X",
+   "forklaring": "12 hp og 15 sp: dobling. Hånden vil invitere, men der er ikke plads til andet."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "2♥"
+    ],
+    [
+     "Makker",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "3♥"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     12,
+     9,
+     8,
+     4,
+     2
+    ],
+    "H": [
+     14,
+     7,
+     4
+    ],
+    "D": [
+     9,
+     5
+    ],
+    "C": [
+     12,
+     3
+    ]
+   },
+   "svar": "3♠",
+   "forklaring": "12 hp og 14 sp med seks spar: 3♠ konkurrerer uden at invitere."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "2♦"
+    ],
+    [
+     "Makker",
+     "2♥"
+    ],
+    [
+     "Modstander",
+     "3♦"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     6,
+     4
+    ],
+    "H": [
+     11,
+     10,
+     9,
+     7,
+     5
+    ],
+    "D": [
+     14,
+     11,
+     3
+    ],
+    "C": [
+     14,
+     11,
+     9
+    ]
+   },
+   "svar": "Pas",
+   "forklaring": "11 hp og 12 sp med fem hjerter: pas."
+  }
+ ],
+ "faldgruber": [
+  "Doblingen er ikke straf: makker skal ikke passe den ned.",
+  "3 i jeres farve er ikke en invit, når dobling er til rådighed.",
+  "Aftalen skal være aftalt på forhånd, ellers læses doblingen som straf."
+ ],
+ "relaterede": [
+  "Trial bids",
+  "Støttedobling"
+ ],
+ "traener": {
+  "url": "traener.html?k=maksimaldobling",
+  "pool": "pools/maksimaldobling.json"
+ }
+}
