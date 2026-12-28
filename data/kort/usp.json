@@ -1,0 +1,333 @@
+{
+ "skabelon": "konvention/3",
+ "type": "melding",
+ "id": "usp",
+ "navn": "USP (transfersvar i defensiven)",
+ "undertitel": "Transfersvar til makkers indmelding",
+ "kilde": "Dagens Bridge: Transfersvar i defensiven (artikel og PDF); kildetjek 28. december 2026 · træneren pools/usp.json",
+ "kategori": "konkurrence",
+ "noegle": "gul",
+ "alert": "Alle transfermeldinger alerteres",
+ "formaal": "At give indmelderens makker flere meldinger til at skelne mellem egen farve, invit og svag støtte.",
+ "forveksles": [
+  "Rubensohl og Lebensohl (svar på makkers dobling)",
+  "Overføringer efter 1NT"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Modstander",
+    "1♣"
+   ],
+   [
+    "Makker",
+    "1♠"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Modparten åbner, makker melder en farve ind på 1-trinnet, og næste hånd passer, dobler eller melder 1NT.",
+  "gaelderFor": "Simple indmeldinger på 1-trinnet"
+ },
+ "kortfortalt": "Fra overmeldingen i fjendens farve til farven under makkers farve er en melding transfer til farven over. Transfer til makkers farve er mindst invit.",
+ "meldinger": [
+  {
+   "bud": "Overmelding og opefter",
+   "noegle": "gul",
+   "viser": "Transfer til farven over: mindst fem kort, svag eller stærk"
+  },
+  {
+   "bud": "Øverste transfer",
+   "noegle": "gul",
+   "styrke": "10+ hp",
+   "viser": "Transfer til makkers farve: mindst trekorts støtte"
+  },
+  {
+   "bud": "2 i makkers farve",
+   "noegle": "gron",
+   "styrke": "6–9 hp",
+   "viser": "Direkte støtte: trekorts støtte"
+  },
+  {
+   "bud": "3 i makkers farve",
+   "noegle": "rosa",
+   "viser": "Spærrende: firekorts støtte, under invit"
+  },
+  {
+   "bud": "Ny farve under fjendens farve",
+   "noegle": "gron",
+   "viser": "Naturlig"
+  },
+  {
+   "bud": "Pas",
+   "noegle": "gra",
+   "viser": "Svag hånd uden noget at vise"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Indmelder efter en transfer til ny farve",
+   "auction": [
+    [
+     "Modstander",
+     "1♣"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "2♥",
+     "noegle": "gron",
+     "viser": "Accept: indmelder ville have passet en naturlig, ikke-inviterende melding"
+    },
+    {
+     "bud": "2♠",
+     "noegle": "gron",
+     "viser": "Egen stærk farve uden tilpasning; lover ikke tillæg"
+    },
+    {
+     "bud": "3♥",
+     "noegle": "gron",
+     "viser": "God indmelding med mindst trekorts støtte"
+    },
+    {
+     "bud": "Spring i ny farve",
+     "noegle": "bla",
+     "viser": "Splinter med god støtte til transferfarven; ikke udgangskrav"
+    }
+   ]
+  }
+ ],
+ "indmelding": [
+  {
+   "situation": "X på transfer",
+   "noegle": "gra",
+   "regel": "XX viser stærk hånd uden tilpasning; accept viser tre kort eller to med honnør."
+  },
+  {
+   "situation": "Støtte bag dig",
+   "noegle": "gra",
+   "regel": "Kræver aftalen om udvidet USP, hvor dobling er første transfer."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1♣"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     7,
+     5
+    ],
+    "H": [
+     14,
+     12,
+     10,
+     6,
+     5
+    ],
+    "D": [
+     8,
+     6,
+     4
+    ],
+    "C": [
+     13,
+     11,
+     2
+    ]
+   },
+   "svar": "2♦",
+   "forklaring": "10 hp og fordelingen 2-5-3-3: 2♦. Meldingen viser: Transfer til hjerter: mindst fem hjerter. Hånden kan være svag eller stærk."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1♣"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     10,
+     8,
+     7
+    ],
+    "H": [
+     14,
+     11,
+     9
+    ],
+    "D": [
+     13,
+     8,
+     6
+    ],
+    "C": [
+     13,
+     9,
+     8,
+     5
+    ]
+   },
+   "svar": "2♥",
+   "forklaring": "11 hp og fordelingen 3-3-3-4: 2♥. Meldingen viser: Transfer til makkers farve: mindst trekorts støtte og mindst invit (10+ hp)."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1♦"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     9,
+     6,
+     4
+    ],
+    "H": [
+     12,
+     8,
+     6,
+     4
+    ],
+    "D": [
+     12,
+     7,
+     2
+    ],
+    "C": [
+     13,
+     7,
+     2
+    ]
+   },
+   "svar": "2♠",
+   "forklaring": "7 hp og fordelingen 3-4-3-3: 2♠. Meldingen viser: Direkte støtte: trekorts støtte og 6–9 hp."
+  },
+  {
+   "auction": [
+    [
+     "Modstander",
+     "1♣"
+    ],
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     7,
+     5
+    ],
+    "H": [
+     6,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     12,
+     4,
+     2
+    ],
+    "C": [
+     13,
+     6,
+     5
+    ]
+   },
+   "svar": "3♥",
+   "forklaring": "8 hp og fordelingen 3-4-3-3: 3♥. Meldingen viser: Spærrende: firekorts støtte og under invit."
+  }
+ ],
+ "faldgruber": [
+  "2 i fjendens farve er ikke naturlig: den viser farven over.",
+  "Transfer til ny farve kan være helt svag; indmelder må ikke gå ud fra styrke.",
+  "Efter indmelding på 2-trinnet eller uden aftale om udvidelser er meldingerne naturlige."
+ ],
+ "relaterede": [
+  "Michaels cuebid",
+  "Responsiv dobling"
+ ],
+ "traener": {
+  "url": "traener.html?k=usp",
+  "pool": "pools/usp.json"
+ }
+}

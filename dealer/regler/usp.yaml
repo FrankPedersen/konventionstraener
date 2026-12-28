@@ -1,0 +1,108 @@
+USP (transfersvar i defensiven)
+beskrivelse: Modparten åbner, makker melder ind på 1-trinnet, og næste hånd passer. Fra overmeldingen i fjendens farve til farven under indmeldingsfarven er en melding transfer til farven over.
+
+# Kilder: Dagens Bridge, "Transfersvar i defensiven" (artikel og PDF), Franks note og kildetjek 28. december 2026.
+# Franks valg 28. december: transfer til makkers farve er mindst invit (ca. 10+ hp).
+# Træneren dækker kun den fælles kerne: uden for er bl.a. hænder med naturlige meldinger og 6+ hp uden støtte eller femfarve.
+
+situationer:
+
+  - id: u_1kl_1sp
+    forloeb: "1♣ - 1♠ - Pas - ?"
+    uden_for:
+      - "hp >= 17"
+      - "kloer >= 5"
+      - "spar >= 3 og (ruder >= 5)"
+      - "spar >= 3 og (hjerter >= 5)"
+      - "ruder >= 5 og hjerter >= 5"
+      - "ruder >= 5 og spar <= 2 og hp <= 5"
+      - "hjerter >= 5 og spar <= 2 og hp <= 5"
+      - "spar <= 2 og hp >= 6 og ruder <= 4 og hjerter <= 4"
+    regler:
+      - melding: "2♣"
+        betingelse: "hp >= 6 og ruder >= 5 og spar <= 2"
+        viser: "Transfer til ruder: mindst fem ruder. Hånden kan være svag eller stærk"
+        viser_en: "Transfer to diamonds: at least five diamonds. The hand may be weak or strong"
+      - melding: "2♦"
+        betingelse: "hp >= 6 og hjerter >= 5 og spar <= 2"
+        viser: "Transfer til hjerter: mindst fem hjerter. Hånden kan være svag eller stærk"
+        viser_en: "Transfer to hearts: at least five hearts. The hand may be weak or strong"
+      - melding: "2♥"
+        betingelse: "hp >= 10 og spar >= 3"
+        viser: "Transfer til makkers farve: mindst trekorts støtte og mindst invit (10+ hp)"
+        viser_en: "Transfer to partner's suit: at least three-card support and at least invitational (10+ HCP)"
+      - melding: "2♠"
+        betingelse: "hp >= 6 og hp <= 9 og spar == 3"
+        viser: "Direkte støtte: trekorts støtte og 6–9 hp"
+        viser_en: "Direct raise: three-card support and 6–9 HCP"
+      - melding: "3♠"
+        betingelse: "hp <= 9 og spar >= 4"
+        viser: "Spærrende: firekorts støtte og under invit"
+        viser_en: "Preemptive: four-card support, below invitational"
+      - melding: "Pas"
+        betingelse: "hp <= 5 og spar <= 3 og ruder <= 4 og hjerter <= 4"
+        viser: "Pas: under 6 hp og ingen grund til at melde"
+        viser_en: "Pass: under 6 HCP and no reason to bid"
+
+  - id: u_1ru_1sp
+    forloeb: "1♦ - 1♠ - Pas - ?"
+    uden_for:
+      - "hp >= 17"
+      - "ruder >= 5"
+      - "kloer >= 5"
+      - "spar >= 3 og (hjerter >= 5)"
+      - "hjerter >= 5 og spar <= 2 og hp <= 5"
+      - "spar <= 2 og hp >= 6 og hjerter <= 4"
+    regler:
+      - melding: "2♦"
+        betingelse: "hp >= 6 og hjerter >= 5 og spar <= 2"
+        viser: "Transfer til hjerter: mindst fem hjerter. Hånden kan være svag eller stærk"
+        viser_en: "Transfer to hearts: at least five hearts. The hand may be weak or strong"
+      - melding: "2♥"
+        betingelse: "hp >= 10 og spar >= 3"
+        viser: "Transfer til makkers farve: mindst trekorts støtte og mindst invit (10+ hp)"
+        viser_en: "Transfer to partner's suit: at least three-card support and at least invitational (10+ HCP)"
+      - melding: "2♠"
+        betingelse: "hp >= 6 og hp <= 9 og spar == 3"
+        viser: "Direkte støtte: trekorts støtte og 6–9 hp"
+        viser_en: "Direct raise: three-card support and 6–9 HCP"
+      - melding: "3♠"
+        betingelse: "hp <= 9 og spar >= 4"
+        viser: "Spærrende: firekorts støtte og under invit"
+        viser_en: "Preemptive: four-card support, below invitational"
+      - melding: "Pas"
+        betingelse: "hp <= 5 og spar <= 3 og hjerter <= 4"
+        viser: "Pas: under 6 hp og ingen grund til at melde"
+        viser_en: "Pass: under 6 HCP and no reason to bid"
+
+  - id: u_1kl_1hj
+    forloeb: "1♣ - 1♥ - Pas - ?"
+    uden_for:
+      - "hp >= 17"
+      - "kloer >= 5"
+      - "spar >= 5"
+      - "hjerter >= 3 og (ruder >= 5)"
+      - "ruder >= 5 og hjerter <= 2 og hp <= 5"
+      - "hjerter <= 2 og hp >= 6 og ruder <= 4"
+    regler:
+      - melding: "2♣"
+        betingelse: "hp >= 6 og ruder >= 5 og hjerter <= 2"
+        viser: "Transfer til ruder: mindst fem ruder. Hånden kan være svag eller stærk"
+        viser_en: "Transfer to diamonds: at least five diamonds. The hand may be weak or strong"
+      - melding: "2♦"
+        betingelse: "hp >= 10 og hjerter >= 3"
+        viser: "Transfer til makkers farve: mindst trekorts støtte og mindst invit (10+ hp)"
+        viser_en: "Transfer to partner's suit: at least three-card support and at least invitational (10+ HCP)"
+      - melding: "2♥"
+        betingelse: "hp >= 6 og hp <= 9 og hjerter == 3"
+        viser: "Direkte støtte: trekorts støtte og 6–9 hp"
+        viser_en: "Direct raise: three-card support and 6–9 HCP"
+      - melding: "3♥"
+        betingelse: "hp <= 9 og hjerter >= 4"
+        viser: "Spærrende: firekorts støtte og under invit"
+        viser_en: "Preemptive: four-card support, below invitational"
+      - melding: "Pas"
+        betingelse: "hp <= 5 og hjerter <= 3 og ruder <= 4"
+        viser: "Pas: under 6 hp og ingen grund til at melde"
+        viser_en: "Pass: under 6 HCP and no reason to bid"
+
