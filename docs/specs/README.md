@@ -85,3 +85,4 @@ Konventionstrænerens specer. De ligger på GitHub, men ikke på www.kontraktbri
 - [SPEC-delkontrakten.md](SPEC-delkontrakten.md): samlet indgang til kampen om delkontrakten.
 - [SPEC-saesonprogram.md](SPEC-saesonprogram.md): sæsonprogram til udskrift under Viden; Frank 28. dec 2026.
 - [SPEC-turneringsvaerktoej.md](SPEC-turneringsvaerktoej.md): Hvilket skifte?, turneringsformer med huskekort og sæsonforslag; Frank 28. dec 2026.
+- [SPEC-grundsystem-acol.md](SPEC-grundsystem-acol.md) – Grundsystem ACOL: åbning, svar og åbners 2. melding; Frank 28. dec 2026.
