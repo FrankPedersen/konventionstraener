@@ -4,15 +4,15 @@
 
 ## Kilder
 
-- Steens 2NT: MereBridge, Revideret Steens 2NT (undervisning/system). Franks valg: hp-udgaven. MereBridge har også en side med en anden udgave ("kvalitet"), som ikke er bygget.
-- Gående minor: MereBridge (spærremeldinger), Kromann 1000442, Wikipedia Gambling 3NT.
-- Spær med relæ, svag springstøtte og svagt springskift: MereBridges materialesider.
+- Steens 2NT: dansk undervisningsmateriale. Franks valg: hp-udgaven. Der findes også en anden udgave ("kvalitet"), som ikke er bygget.
+- Gående minor: Kromann 1000442, Wikipedia Gambling 3NT.
+- Spær med relæ, svag springstøtte og svagt springskift: dansk undervisningsmateriale.
 
 ## Valg, der ikke står i kilderne
 
 - Steens: kortfarven går forud for hp hos åbner (koordinatorens valg 28. december, kan ændres).
 - Spær med relæ: "god farve" er sat til to af de tre tophonnører.
-- 4 i major ved svag springstøtte er en spærremelding (5+ trumf, højst 9 hp) som på sitets øvrige kort, ikke MereBridges 13 htp.
+- 4 i major ved svag springstøtte er en spærremelding (5+ trumf, højst 9 hp) som på sitets øvrige kort, ikke de 13 htp, som nogle angiver.
 
 ## Træneren dækker den fælles kerne
 

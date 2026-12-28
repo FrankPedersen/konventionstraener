@@ -1,6 +1,6 @@
 # Flere modspilsaftaler (28. december 2026)
 
-Franks ønske efter gennemgangen af merebridge.dk/systemkort. Aftalerne ligger i Fordelingstrænerens
+Franks ønske efter en gennemgang af systemkort. Aftalerne ligger i Fordelingstrænerens
 `src/modspil/content/metoder.json` og kopieres byte for byte til `data/modspilsaftaler.json`.
 
 ## Aftalerne
