@@ -1,13 +1,14 @@
 /* Bridgebordet og svarknapperne til udspil og markering; bruges af markering.html og den blandede runde i traener.html. */
 /* Bridgebordet – BridgeTable fra designsystemet: Nord øverst, Syd nederst, Vest til venstre, Øst til højre,
-   kompasset med N, Ø, S, V i midten. Ved hver plads står kortet, pladsen har spillet i stikket (med rækkefølgen). */
+   kompasset med N, Ø, S, V i midten. Ved hver plads står kortet, pladsen har spillet i stikket (med rækkefølgen).
+   Bordet er symmetrisk om kompasset: siderne er lige brede, og Nord og Syd begynder på samme lodrette linje (DESIGN.md). */
 .bt{ margin:0 0 var(--sg-space-sm); }
-.bt-grid{ display:grid; grid-template-columns:minmax(112px,auto) 112px minmax(112px,auto); grid-template-rows:auto minmax(112px,auto) auto;
-          gap:var(--sg-space-lg); align-items:center; justify-items:center; justify-content:center; }
+.bt-grid{ display:grid; grid-template-columns:1fr minmax(112px,auto) 1fr; grid-template-rows:auto minmax(112px,auto) auto;
+          gap:var(--sg-space-lg); align-items:center; justify-items:center; }
 .bt-info, .bt-notes{ align-self:start; justify-self:start; font-size:12px; line-height:16px; color:var(--sg-body); white-space:pre-line; }
 .bt-notes{ align-self:end; }
 .bt-seat{ display:flex; flex-direction:column; gap:var(--sg-space-xs); min-width:96px; padding:var(--sg-space-sm); border-radius:var(--sg-radius-md); }
-.bt-seat-N, .bt-seat-S{ justify-self:center; } .bt-seat-W{ justify-self:end; } .bt-seat-E{ justify-self:start; }
+.bt-seat-N, .bt-seat-S{ justify-self:stretch; } .bt-seat-W{ justify-self:end; } .bt-seat-E{ justify-self:start; }
 .bt-seat.is-highlight{ background:var(--sg-primary-pale); }
 .bt-name{ font-size:12px; font-weight:600; line-height:16px; color:var(--sg-body); }
 .bt-compass{ position:relative; width:112px; height:112px; border-radius:var(--sg-radius-md); background:var(--sg-table); color:var(--sg-table-text); }
@@ -36,7 +37,7 @@ ol.hist .win{ color:var(--sg-body); }
 .bt-play .bc.ask{ background:var(--sg-canvas-soft); border-color:transparent; color:var(--sg-body); }
 .bt-play .bc.part{ box-shadow:inset 0 0 0 2px var(--sg-ink); border-color:transparent; }
 @media (max-width:520px){
-  .bt-grid{ grid-template-columns:minmax(0,auto) 72px minmax(0,auto); grid-template-rows:auto minmax(72px,auto) auto; gap:var(--sg-space-sm); }
+  .bt-grid{ grid-template-columns:1fr minmax(72px,auto) 1fr; grid-template-rows:auto minmax(72px,auto) auto; gap:var(--sg-space-sm); }
   .bt-compass{ width:72px; height:72px; }
   .bt-seat{ min-width:0; padding:var(--sg-space-xs) var(--sg-space-sm); }
   .bt-hand, .bt-seat.is-highlight .bt-hand{ font-size:15px; line-height:22px; }
