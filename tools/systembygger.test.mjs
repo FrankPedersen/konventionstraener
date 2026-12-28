@@ -281,3 +281,17 @@ test('Bluff-afkrydsningen kommer i rubrikken og i dokumentet uden at savne plads
   assert.deepEqual(kortTekster(s, valgData, rubrikker).udenPlads, []);
   assert.ok(validerSystem({ ...s, bluff: { spiller1: 'altid' } }, rubrikker, laes('data/moduler.json'), valgData).length);
 });
+
+test('hvert valgfelt og hver linje på det lille kort hører til præcis én udfyldningsside', async () => {
+  const { SIDER, tekstfelter, mangler } = await import('../systembygger/sider.js');
+  const { felter } = await import('../systembygger/dbf.js');
+  const valgData = laes('data/valg.json');
+  assert.equal(SIDER.length, 8);
+  assert.deepEqual(SIDER.flatMap((s) => s.felt).sort((a, b) => a - b), valgData.felter.map((f) => f.nr).sort((a, b) => a - b));
+  const linjer = SIDER.flatMap((s) => s.linjer);
+  assert.equal(new Set(linjer).size, linjer.length);
+  assert.deepEqual([...new Set(felter().celler.filter((c) => c.rubrikker.length).map((c) => c.navn))].sort(), [...linjer].sort());
+  const tom = tomtSystem();
+  assert.equal(SIDER.reduce((n, s) => n + mangler(s, tom, valgData), 0), valgData.felter.length + 4);
+  assert.ok(tekstfelter(SIDER[1], tom, valgData).some((t) => t.rubrik === 'aab-1h-besk'));
+});
