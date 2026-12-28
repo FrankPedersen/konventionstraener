@@ -1,0 +1,69 @@
+Gående minor (3NT-åbningen)
+beskrivelse: 3NT viser en gående minorfarve: mindst syv kort med es, konge og dame.
+
+# Kilder: MereBridge: Spærremeldinger; Kromann: Gambling 3NT (bridge.kromann.info/Convention/1000442); Wikipedia: Gambling 3NT. Kildetjek 28. december 2026.
+# Træneren dækker kun den fælles kerne: hænder, hvor kilderne er uenige eller tavse, står under uden_for.
+
+situationer:
+
+  - id: gm_aabn
+    forloeb: "?"
+    uden_for:
+      - "kloer <= 6 og ruder <= 6"
+      - "kloer >= 8 eller ruder >= 8"
+      - "spar >= 4 eller hjerter >= 4"
+      - "toppe(kloer) == 3 og kloer == 7 og kontroller != 3 og hp <= 11"
+      - "toppe(ruder) == 3 og ruder == 7 og kontroller != 3 og hp <= 11"
+      - "toppe(kloer) == 3 og kloer == 7 og kontroller == 3 og hp <= 8"
+      - "toppe(ruder) == 3 og ruder == 7 og kontroller == 3 og hp <= 8"
+      - "hp >= 19"
+      - "hp <= 4"
+    regler:
+      - melding: "3NT"
+        betingelse: "hp >= 9 og hp <= 11 og kontroller == 3 og ((kloer == 7 og toppe(kloer) == 3) eller (ruder == 7 og toppe(ruder) == 3))"
+        viser: "Gående minor: syv kort i klør eller ruder med es, konge og dame, 9–11 hp og ingen es eller konge i sidefarverne"
+        viser_en: "A running minor: seven clubs or diamonds with the ace, king and queen, 9–11 HCP and no side ace or king"
+      - melding: "1♣"
+        betingelse: "hp >= 12 og kloer >= 7"
+        viser: "Med 12+ hp åbnes på 1-trinnet"
+        viser_en: "With 12+ HCP the hand opens at the one level"
+      - melding: "1♦"
+        betingelse: "hp >= 12 og ruder >= 7"
+        viser: "Med 12+ hp åbnes på 1-trinnet"
+        viser_en: "With 12+ HCP the hand opens at the one level"
+      - melding: "3♣"
+        betingelse: "hp <= 11 og kloer == 7 og toppe(kloer) <= 2"
+        viser: "Almindelig spærreåbning: farven er ikke gående"
+        viser_en: "An ordinary preempt: the suit is not running"
+      - melding: "3♦"
+        betingelse: "hp <= 11 og ruder == 7 og toppe(ruder) <= 2"
+        viser: "Almindelig spærreåbning: farven er ikke gående"
+        viser_en: "An ordinary preempt: the suit is not running"
+
+  - id: gm_svar
+    forloeb: "3NT - Pas - ?"
+    uden_for:
+      - "hp >= 15"
+      - "kloer >= 5 eller ruder >= 5"
+      - "spar >= 7 og toppe(spar) <= 2"
+      - "hjerter >= 7 og toppe(hjerter) <= 2"
+      - "stop(spar) og ikke stop(hjerter) og spar <= 6"
+      - "stop(hjerter) og ikke stop(spar) og hjerter <= 6"
+      - "stop(spar) og stop(hjerter) og ikke stop(kloer) og ikke stop(ruder)"
+    regler:
+      - melding: "4♥"
+        betingelse: "hjerter >= 7 og toppe(hjerter) == 3"
+        viser: "Egen gående hjerterfarve: stopmelding"
+        viser_en: "A solid heart suit of your own: to play"
+      - melding: "4♠"
+        betingelse: "spar >= 7 og toppe(spar) == 3"
+        viser: "Egen gående sparfarve: stopmelding"
+        viser_en: "A solid spade suit of your own: to play"
+      - melding: "Pas"
+        betingelse: "stop(spar) og stop(hjerter) og (stop(kloer) eller stop(ruder)) og spar <= 6 og hjerter <= 6"
+        viser: "Stop i sidefarverne: 3NT spilles"
+        viser_en: "The side suits are stopped: play 3NT"
+      - melding: "4♣"
+        betingelse: "ikke stop(spar) og ikke stop(hjerter)"
+        viser: "Ingen stop i majorfarverne: pas eller ret til 4♦"
+        viser_en: "No major-suit stoppers: pass or correct to 4♦"
