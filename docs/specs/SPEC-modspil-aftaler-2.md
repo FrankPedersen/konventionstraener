@@ -42,4 +42,4 @@ Fordelingstrænerens `docs/specs/SPEC-modspil.md`.
 En variant under Honnørudspil: mod farve spilles den næsthøjeste af to honnører i træk (K fra E K, D fra K D, B fra D B,
 10 fra B 10, 9 fra 10 9), fra doubleton den højeste; mod sans top af sekvens. Kilder: https://en.wikipedia.org/wiki/Rusinow_leads,
 https://bridgebum.com/rusinow_leads.php og https://kwbridge.com/bb/leads-conv.htm. Kilderne er enige om mod farve; nogle
-par bruger den også mod sans, og det er ikke med. **Schneider-Rusinow** er ikke fundet i nogen kilde og er ikke bygget.
+par bruger den også mod sans, og det er ikke med.
