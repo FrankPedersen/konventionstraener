@@ -1,0 +1,71 @@
+{
+  "skabelon": "konvention/3",
+  "type": "modspil",
+  "id": "ms-senere-udspil",
+  "navn": "Senere udspil",
+  "undertitel": "Hvilket kort der spilles ud, når en modspiller skifter farve",
+  "kilde": "Modspil i Fordelingstræneren (metoder.json) · DBf, Vejledning til det lille systemkort · advinbridge.com, nr. 501",
+  "kategori": "modspil",
+  "noegle": "udspil",
+  "formaal": "At vise makker, hvad der er i den farve, der skiftes til.",
+  "situation": {
+    "tekst": "En modspiller er inde og spiller en ny farve.",
+    "gaelderFor": "Farve- og sanskontrakter"
+  },
+  "kortfortalt": "To varianter: som første udspil og lavt fra honnør. Varianten vælges i indstillingen Modspilsaftaler, som deles med Modspil.",
+  "meldinger": [
+    {
+      "gruppe": "som første udspil"
+    },
+    {
+      "kort": "Aftalen",
+      "noegle": "gra",
+      "viser": "Skifter en modspiller farve senere i spillet, vælges kortet efter de samme aftaler som i første udspil."
+    },
+    {
+      "kort": "Med 4.-højeste: K 9 6 3 2",
+      "noegle": "udspil",
+      "viser": "3"
+    },
+    {
+      "gruppe": "lavt fra honnør"
+    },
+    {
+      "kort": "Aftalen",
+      "noegle": "gra",
+      "viser": "Skifter en modspiller farve senere i spillet, spilles lavt fra en farve med honnør og højt fra en farve uden. Fra en honnørsekvens spilles toppen."
+    },
+    {
+      "kort": "K 9 6",
+      "noegle": "udspil",
+      "viser": "6"
+    },
+    {
+      "kort": "8 6 3",
+      "noegle": "udspil",
+      "viser": "8"
+    },
+    {
+      "kort": "D B 10",
+      "noegle": "udspil",
+      "viser": "D"
+    }
+  ],
+  "fortsaettelser": [],
+  "indmelding": [
+    {
+      "situation": "Gennem spilførers hånd",
+      "noegle": "gra",
+      "regel": "Spiller parret anderledes gennem spilførers hånd end gennem bordet, aftales det særskilt."
+    }
+  ],
+  "eksempler": [],
+  "faldgruber": [
+    "Fra en dame tredje eller tier fjerde kan stillingen kræve et andet kort end aftalens."
+  ],
+  "relaterede": [
+    "Udspil",
+    "Honnørudspil",
+    "Udspil mod farve, lavt kort"
+  ]
+}

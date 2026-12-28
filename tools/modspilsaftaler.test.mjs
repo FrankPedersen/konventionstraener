@@ -99,12 +99,20 @@ test('kortet viser den valgte metode øverst som Din aftale', () => {
   assert.match(s, /Andre varianter/);
 });
 
-test('quizzen tager kun de valgte metoders spørgsmål, og alle 34 ved Alle varianter', () => {
-  assert.equal(quiz.spoergsmaal.length, 34);
+test('quizzen tager kun de valgte metoders spørgsmål, og alle 48 ved Alle varianter', () => {
+  assert.equal(quiz.spoergsmaal.length, 48);
   const valgte = M.spoergsmaal(quiz, kompendiet(), false);
-  assert.equal(valgte.length, 14);
+  assert.equal(valgte.length, 16);
   assert.ok(valgte.every((s) => kompendiet()[s.kategori] === s.metode));
-  assert.equal(M.spoergsmaal(quiz, kompendiet(), true).length, 34);
+  assert.equal(M.spoergsmaal(quiz, kompendiet(), true).length, 48);
   assert.equal(M.spoergsmaal(quiz, kompendiet(), false, 'kald').length, 2);
   assert.equal(M.spoergsmaal(quiz, kompendiet(), true, 'kald').length, 6);
+});
+
+test('gemte data fra før Senere udspil får Standards valg uden note', () => {
+  const o = JSON.parse(MODSPIL);
+  delete o.metoder['senere-udspil'];
+  const v = M.laesValg(lager(JSON.stringify(o)), data);
+  assert.equal(v.note, false);
+  assert.equal(v.metoder['senere-udspil'], 'som-foerste-udspil');
 });

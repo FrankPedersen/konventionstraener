@@ -646,6 +646,272 @@
       ],
       "why": "I den første farve, spilfører spiller, gælder aftalen for både udspiller og tilspiller.",
       "whyEn": "In the first suit declarer plays, the agreement applies to both the opening leader and his partner."
+    },
+    {
+      "id": "udspil-sans/anden-fjerde/1",
+      "kategori": "udspil-sans",
+      "metode": "anden-fjerde",
+      "q": "Hvilket kort spilles ud mod sans fra K 9 6 3 2 ved 2./4.?",
+      "qEn": "Which card is led against notrump from K 9 6 3 2 with second and fourth?",
+      "correct": "Det fjerdehøjeste",
+      "correctEn": "The fourth highest",
+      "wrong": [
+        "Det næsthøjeste",
+        "Det laveste"
+      ],
+      "wrongEn": [
+        "The second highest",
+        "The lowest"
+      ],
+      "why": "Fra mindst fire kort med en honnør spilles det fjerdehøjeste.",
+      "whyEn": "From four or more cards with an honour the fourth highest is led."
+    },
+    {
+      "id": "udspil-sans/anden-fjerde/2",
+      "kategori": "udspil-sans",
+      "metode": "anden-fjerde",
+      "q": "Hvilket kort spilles ud mod sans fra fire kort uden honnør ved 2./4.?",
+      "qEn": "Which card is led against notrump from four cards without an honour with second and fourth?",
+      "correct": "Det næsthøjeste",
+      "correctEn": "The second highest",
+      "wrong": [
+        "Det fjerdehøjeste",
+        "Det højeste"
+      ],
+      "wrongEn": [
+        "The fourth highest",
+        "The highest"
+      ],
+      "why": "Uden honnør spilles det næsthøjeste fra tre kort eller flere.",
+      "whyEn": "Without an honour the second highest is led from three or more cards."
+    },
+    {
+      "id": "udspil-farve/anden-fjerde/1",
+      "kategori": "udspil-farve",
+      "metode": "anden-fjerde",
+      "q": "Hvilket kort spilles ud mod farve fra K 9 6 3 2 ved 2./4.?",
+      "qEn": "Which card is led against a suit from K 9 6 3 2 with second and fourth?",
+      "correct": "Det fjerdehøjeste",
+      "correctEn": "The fourth highest",
+      "wrong": [
+        "Det næsthøjeste",
+        "Det laveste"
+      ],
+      "wrongEn": [
+        "The second highest",
+        "The lowest"
+      ],
+      "why": "Fra mindst fire kort med en honnør spilles det fjerdehøjeste.",
+      "whyEn": "From four or more cards with an honour the fourth highest is led."
+    },
+    {
+      "id": "udspil-farve/anden-fjerde/2",
+      "kategori": "udspil-farve",
+      "metode": "anden-fjerde",
+      "q": "Hvilket kort spilles ud mod farve fra fire kort uden honnør ved 2./4.?",
+      "qEn": "Which card is led against a suit from four cards without an honour with second and fourth?",
+      "correct": "Det næsthøjeste",
+      "correctEn": "The second highest",
+      "wrong": [
+        "Det fjerdehøjeste",
+        "Det højeste"
+      ],
+      "wrongEn": [
+        "The fourth highest",
+        "The highest"
+      ],
+      "why": "Uden honnør spilles det næsthøjeste fra tre kort eller flere.",
+      "whyEn": "Without an honour the second highest is led from three or more cards."
+    },
+    {
+      "id": "afkast/laengdemarkering/1",
+      "kategori": "afkast",
+      "metode": "laengdemarkering",
+      "q": "Hvad viser første afkast, når det er aftalt som længdemarkering?",
+      "qEn": "What does the first discard show when it is agreed as count?",
+      "correct": "Antallet af kort i afkastfarven",
+      "correctEn": "The number of cards in the suit discarded",
+      "wrong": [
+        "Ønsket om en af de andre farver",
+        "Ønsket om afkastfarven"
+      ],
+      "wrongEn": [
+        "A wish for one of the other suits",
+        "A wish for the suit discarded"
+      ],
+      "why": "Første afkast viser længden i afkastfarven, ikke ønske om farve.",
+      "whyEn": "The first discard shows the length of the suit discarded, not a wish for a suit."
+    },
+    {
+      "id": "afkast/laengdemarkering/2",
+      "kategori": "afkast",
+      "metode": "laengdemarkering",
+      "q": "Hvordan aflæses højt og lavt, når første afkast er længdemarkering?",
+      "qEn": "How are high and low read when the first discard is count?",
+      "correct": "Efter parrets aftale om længdemarkering",
+      "correctEn": "By the partnership's count agreement",
+      "wrong": [
+        "Altid lavt = lige",
+        "Efter aftalen om kald eller afvisning"
+      ],
+      "wrongEn": [
+        "Always low = even",
+        "By the attitude agreement"
+      ],
+      "why": "Afkastet følger aftalen om længdemarkering.",
+      "whyEn": "The discard follows the count agreement."
+    },
+    {
+      "id": "forsinket/smith/1",
+      "kategori": "forsinket",
+      "metode": "smith",
+      "q": "Hvordan vises det ved Smith, at udspilsfarven er god?",
+      "qEn": "How does Smith show that the suit led is good?",
+      "correct": "Høj-lav",
+      "correctEn": "High-low",
+      "wrong": [
+        "Lav-høj",
+        "Ved det første afkast"
+      ],
+      "wrongEn": [
+        "Low-high",
+        "By the first discard"
+      ],
+      "why": "Ved Smith betyder høj-lav i spilførers første farve, at udspilsfarven er god.",
+      "whyEn": "With Smith, high-low in declarer's first suit means the suit led is good."
+    },
+    {
+      "id": "forsinket/smith/2",
+      "kategori": "forsinket",
+      "metode": "smith",
+      "q": "Hvornår gælder Smith?",
+      "qEn": "When does Smith apply?",
+      "correct": "Mod sans, i den første farve, spilfører spiller",
+      "correctEn": "Against notrump, in the first suit declarer plays",
+      "wrong": [
+        "Mod farve, ved hvert udspil",
+        "Kun ved det første afkast"
+      ],
+      "wrongEn": [
+        "Against a suit, at every lead",
+        "Only at the first discard"
+      ],
+      "why": "Smith gælder mod sans i spilførers første farve.",
+      "whyEn": "Smith applies against notrump in declarer's first suit."
+    },
+    {
+      "id": "forsinket/omvendt-smith/1",
+      "kategori": "forsinket",
+      "metode": "omvendt-smith",
+      "q": "Hvordan vises det ved omvendt Smith, at udspilsfarven er god?",
+      "qEn": "How does reverse Smith show that the suit led is good?",
+      "correct": "Lav-høj",
+      "correctEn": "Low-high",
+      "wrong": [
+        "Høj-lav",
+        "Ved det første afkast"
+      ],
+      "wrongEn": [
+        "High-low",
+        "By the first discard"
+      ],
+      "why": "Ved omvendt Smith betyder lav-høj i spilførers første farve, at udspilsfarven er god.",
+      "whyEn": "With reverse Smith, low-high in declarer's first suit means the suit led is good."
+    },
+    {
+      "id": "forsinket/omvendt-smith/2",
+      "kategori": "forsinket",
+      "metode": "omvendt-smith",
+      "q": "Hvornår gælder omvendt Smith?",
+      "qEn": "When does reverse Smith apply?",
+      "correct": "Mod sans, i den første farve, spilfører spiller",
+      "correctEn": "Against notrump, in the first suit declarer plays",
+      "wrong": [
+        "Mod farve, ved hvert udspil",
+        "Kun ved det første afkast"
+      ],
+      "wrongEn": [
+        "Against a suit, at every lead",
+        "Only at the first discard"
+      ],
+      "why": "Omvendt Smith gælder mod sans i spilførers første farve.",
+      "whyEn": "Reverse Smith applies against notrump in declarer's first suit."
+    },
+    {
+      "id": "senere-udspil/som-foerste-udspil/1",
+      "kategori": "senere-udspil",
+      "metode": "som-foerste-udspil",
+      "q": "Hvordan vælges kortet ved et farveskift, når senere udspil følger første udspil?",
+      "qEn": "How is the card chosen in a switch when later leads follow the opening lead?",
+      "correct": "Efter de samme aftaler som i første udspil",
+      "correctEn": "By the same agreements as for the opening lead",
+      "wrong": [
+        "Altid det laveste",
+        "Altid det højeste"
+      ],
+      "wrongEn": [
+        "Always the lowest",
+        "Always the highest"
+      ],
+      "why": "Farveskift følger aftalerne for første udspil.",
+      "whyEn": "A switch follows the opening-lead agreements."
+    },
+    {
+      "id": "senere-udspil/som-foerste-udspil/2",
+      "kategori": "senere-udspil",
+      "metode": "som-foerste-udspil",
+      "q": "Parret spiller 3. og 5. højeste og senere udspil som første udspil. Gælder 3. og 5. højeste også ved et farveskift?",
+      "qEn": "The pair plays third and fifth and later leads as the opening lead. Does third and fifth also apply to a switch?",
+      "correct": "Ja",
+      "correctEn": "Yes",
+      "wrong": [
+        "Nej, altid 4.-højeste",
+        "Nej, altid toppen"
+      ],
+      "wrongEn": [
+        "No, always fourth highest",
+        "No, always the top"
+      ],
+      "why": "Senere udspil følger de samme aftaler som første udspil.",
+      "whyEn": "Later leads follow the same agreements as the opening lead."
+    },
+    {
+      "id": "senere-udspil/lavt-fra-honnoer/1",
+      "kategori": "senere-udspil",
+      "metode": "lavt-fra-honnoer",
+      "q": "Hvilket kort spilles ved farveskift fra en farve med honnør?",
+      "qEn": "Which card is led in a switch from a suit with an honour?",
+      "correct": "Et lavt kort",
+      "correctEn": "A low card",
+      "wrong": [
+        "Det højeste kort",
+        "Det midterste kort"
+      ],
+      "wrongEn": [
+        "The highest card",
+        "The middle card"
+      ],
+      "why": "Der spilles lavt fra en farve med honnør.",
+      "whyEn": "A low card is led from a suit with an honour."
+    },
+    {
+      "id": "senere-udspil/lavt-fra-honnoer/2",
+      "kategori": "senere-udspil",
+      "metode": "lavt-fra-honnoer",
+      "q": "Hvilket kort spilles ved farveskift fra en farve uden honnør?",
+      "qEn": "Which card is led in a switch from a suit without an honour?",
+      "correct": "Et højt kort",
+      "correctEn": "A high card",
+      "wrong": [
+        "Et lavt kort",
+        "Det fjerdehøjeste"
+      ],
+      "wrongEn": [
+        "A low card",
+        "The fourth highest"
+      ],
+      "why": "Der spilles højt fra en farve uden honnør.",
+      "whyEn": "A high card is led from a suit without an honour."
     }
   ]
 }

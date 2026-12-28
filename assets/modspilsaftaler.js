@@ -29,20 +29,30 @@
     });
   }
 
+  /* Senere udspil kom til 28. december 2026. Data fra før har ikke kategorien og får Standards valg. */
+  var NYE = ['senere-udspil'];
+  function udfyld(data, m) {
+    if (!isObj(m)) return m;
+    var u = kopi(m), s = standard(data);
+    NYE.forEach(function (k) { if (u[k] === undefined) u[k] = s[k]; });
+    return u;
+  }
+
   /** Læser den gemte tilstand: { status: 'tom' | 'gyldig' | 'ugyldig', obj }. */
-  function laesTilstand(storage) {
+  function laesTilstand(storage, data) {
     var tekst = null;
     try { tekst = storage.getItem(NOEGLE); } catch (e) { return { status: 'ugyldig' }; }
     if (tekst === null || tekst === undefined) return { status: 'tom' };
     var obj;
     try { obj = JSON.parse(tekst); } catch (e) { return { status: 'ugyldig' }; }
     if (!isObj(obj)) return { status: 'ugyldig' };
+    if (isObj(obj.metoder)) obj.metoder = udfyld(data, obj.metoder);
     return { status: 'gyldig', obj: obj };
   }
 
   /** Valget: { profil, metoder, kilde: 'standard' | 'gemt', note: true, når de gemte data ikke kunne læses }. */
   function laesValg(storage, data) {
-    var t = laesTilstand(storage);
+    var t = laesTilstand(storage, data);
     if (t.status === 'gyldig' && typeof t.obj.profil === 'string' && gyldigeMetoder(data, t.obj.metoder)) {
       var m = {};
       data.kategorier.forEach(function (k) { m[k.id] = t.obj.metoder[k.id]; });
@@ -60,7 +70,7 @@
   /** Gemmer metoderne. Skriver kun profil og metoder; returnerer false, når intet blev skrevet. */
   function gemValg(storage, data, metoder) {
     if (!gyldigeMetoder(data, metoder)) return false;
-    var t = laesTilstand(storage);
+    var t = laesTilstand(storage, data);
     var ud;
     if (t.status === 'tom') ud = nyTilstand(data, metoder);
     else if (t.status === 'gyldig' && typeof t.obj.profil === 'string' && gyldigeMetoder(data, t.obj.metoder)) {
