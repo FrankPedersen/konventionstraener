@@ -7,3 +7,5 @@
 .kk-seo{max-width:52rem;margin:0 auto;font:16px/1.6 var(--sans,system-ui,sans-serif);color:#1c1c1b}
 .kk-seo table{border-collapse:collapse;width:100%}.kk-seo td,.kk-seo th{border-bottom:1px solid #e3e2de;padding:var(--sg-space-xs) var(--sg-space-sm);text-align:left}
 .kk-seo .rd{color:var(--suit-red)}
+/* oversigtssidens h1 ligger i den lyse DOM og arver udseendet fra pladsen i shadow DOM (foran site.css) */
+#kk-app>h1{font:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;margin:0;text-wrap:inherit}

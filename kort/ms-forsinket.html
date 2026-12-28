@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GFx8DGp2G7xuNer35NtWgFmzY88A8JMEwI9Bux6v7ug=' 'sha256-nu/4mer9/Gqve/7tqVLIYhLigYG3uu+clm1wtOGgpfE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GFx8DGp2G7xuNer35NtWgFmzY88A8JMEwI9Bux6v7ug=' 'sha256-DrZDAaV31BYPWYTZC69wBrlfmi8UkyJicWOoVT2T7Ag='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Forsinket kald og Smith – konventionskort | Kontraktbridge</title>
@@ -35,7 +35,9 @@
 .kk-oversigt .rd{color:var(--suit-red)}
 .kk-seo{max-width:52rem;margin:0 auto;font:16px/1.6 var(--sans,system-ui,sans-serif);color:#1c1c1b}
 .kk-seo table{border-collapse:collapse;width:100%}.kk-seo td,.kk-seo th{border-bottom:1px solid #e3e2de;padding:var(--sg-space-xs) var(--sg-space-sm);text-align:left}
-.kk-seo .rd{color:var(--suit-red)}</style>
+.kk-seo .rd{color:var(--suit-red)}
+/* oversigtssidens h1 ligger i den lyse DOM og arver udseendet fra pladsen i shadow DOM (foran site.css) */
+#kk-app>h1{font:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;margin:0;text-wrap:inherit}</style>
 </head>
 <body>
 <header id="topbjaelke" data-sektion="konventionstraener" data-under data-side="Forsinket kald og Smith"></header>
@@ -83,7 +85,8 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;color:var(--ink)}
 
 /* top bar */
 .top{display:flex;flex-wrap:wrap;gap:var(--sg-space-md);align-items:end;justify-content:space-between}
-.top h1,.top .h1{font-size:var(--sg-h1-size);line-height:var(--sg-h1-line);font-weight:800;letter-spacing:-.02em}
+.top .h1{font-size:var(--sg-h1-size);line-height:var(--sg-h1-line);font-weight:800;letter-spacing:-.02em}
+.top div.h1{font-family:var(--display);text-wrap:balance;color:var(--ink)}
 .top p{margin:var(--sg-space-xxs) 0 0;color:var(--body);font-size:.92rem}
 .bar{display:flex;gap:var(--sg-space-sm)}
 .bar input,.bar select{font:500 .95rem var(--sans);height:44px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:0 var(--sg-space-lg);min-width:0}
@@ -232,7 +235,7 @@ a.chip,button.chip,.traen,.kompakt .mere{display:inline-flex;align-items:center;
 </style><div class="kk-body"><div class="wrap">
   <div class="top">
     <div>
-      <h1 id="kk-h1">Konventionskortet</h1>
+      <div class="h1" id="kk-h1"><slot name="h1">Konventionskortet</slot></div>
       <p>Én fast skabelon for alle konventioner, uafhængig af makker.</p>
     </div>
   </div>
