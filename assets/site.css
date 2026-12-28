@@ -109,6 +109,7 @@ a.tile:hover{ box-shadow:inset 0 0 0 1px var(--sg-ink); color:var(--sg-ink); }
 
 /* ---------- forsiden: dele, emner og kort ---------- */
 .del{ display:flex; flex-direction:column; gap:var(--sg-space-2xl); padding-top:var(--sg-space-lg); }
+.del + .del{ padding-top:var(--sg-space-3xl); }
 .del-head h2{ margin:0 0 var(--sg-space-sm); font-size:clamp(1.75rem,3.2vw,2.5rem); }
 .del-head p{ margin:0; color:var(--sg-body); }
 .emne{ display:flex; flex-direction:column; gap:var(--sg-space-lg); scroll-margin-top:var(--sg-space-xl); }
@@ -121,7 +122,7 @@ a.tile:hover{ box-shadow:inset 0 0 0 1px var(--sg-ink); color:var(--sg-ink); }
   text-decoration:none; box-shadow:inset 0 0 0 1px transparent; transition:box-shadow .12s ease; }
 a.kort:hover{ box-shadow:inset 0 0 0 1px var(--sg-ink); color:var(--sg-ink); text-decoration:none; }
 .kort-titel{ grid-area:titel; margin:0; font-size:1.125rem; line-height:1.5rem; font-weight:600; letter-spacing:-.01em; }
-.kort-tekst{ grid-area:tekst; margin:0; font-size:.875rem; line-height:1.25rem; color:var(--sg-body);
+.kort-tekst{ grid-area:tekst; align-self:start; margin:0; font-size:.875rem; line-height:1.25rem; color:var(--sg-body);
   display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 .kort-roller{ grid-area:roller; align-self:end; padding-top:var(--sg-space-xs); font-size:.875rem; line-height:1.25rem; color:var(--sg-body); }
 .kort-cta{ grid-area:cta; align-self:end; justify-self:end; padding-top:var(--sg-space-xs); font-size:.875rem; line-height:1.25rem; font-weight:600; white-space:nowrap; }
@@ -129,7 +130,7 @@ a.kort:hover{ box-shadow:inset 0 0 0 1px var(--sg-ink); color:var(--sg-ink); tex
 .kort.kommer .kort-cta{ font-weight:400; }
 /* Grundsystemer: ét kort med et link pr. system */
 .systemvalg{ padding:var(--sg-space-xl); border-radius:var(--sg-radius-xl); background:var(--sg-canvas); }
-.systemvalg h4{ margin:0 0 var(--sg-space-xs); font-size:1.125rem; line-height:1.5rem; font-weight:600; }
+.systemvalg h3{ margin:0 0 var(--sg-space-xs); font-size:1.125rem; line-height:1.5rem; font-weight:600; }
 .systemvalg p{ margin:0 0 var(--sg-space-md); font-size:.875rem; line-height:1.25rem; color:var(--sg-body); }
 .systemvalg .pills .pill{ box-shadow:inset 0 0 0 1px var(--sg-hairline); }
 .systemvalg .pills .pill:hover{ box-shadow:inset 0 0 0 1px var(--sg-ink); }
