@@ -1,0 +1,328 @@
+{
+ "skabelon": "konvention/3",
+ "type": "melding",
+ "id": "stenberg-2nt",
+ "navn": "Stenberg 2NT",
+ "undertitel": "2NT efter 1♥/1♠ med udgangskrav, og åbner viser kortfarve eller styrke",
+ "kilde": "Store Heddinge Bridgeklub: Stenbergs 2 NT; husarbejde.dk: Bridgebog, konventioner; Kromann: Stenberg-varianter. Kildetjek 28. december 2026 · træneren pools/stenberg-2nt.json",
+ "kategori": "svar",
+ "noegle": "gul",
+ "alert": "2NT og åbners svar alerteres",
+ "formaal": "At vise fire trumf og udgangsværdier og få åbners kortfarve at vide.",
+ "forveksles": [
+  "Steens 2NT (3♣ viser tillæg)",
+  "Jacoby 2NT"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Makker",
+    "1♥"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Makker åbner 1♥ eller 1♠, og modparten passer.",
+  "gaelderFor": "Åbningerne 1♥ og 1♠"
+ },
+ "kortfortalt": "2NT viser mindst fire trumf og 13+ hp. Åbner melder sin kortfarve og viser uden kortfarve minimum eller maksimum.",
+ "meldinger": [
+  {
+   "bud": "2NT",
+   "noegle": "gul",
+   "styrke": "13+ hp",
+   "viser": "Mindst fire kort i makkers major",
+   "krav": "Udgangskrav"
+  },
+  {
+   "gruppe": "Åbners svar"
+  },
+  {
+   "bud": "3♣ / 3♦",
+   "noegle": "gul",
+   "viser": "Kortfarve i den meldte farve"
+  },
+  {
+   "bud": "3 i den anden major",
+   "noegle": "gul",
+   "viser": "Kortfarve i den farve"
+  },
+  {
+   "bud": "3 i åbningsfarven",
+   "noegle": "gron",
+   "styrke": "15+",
+   "viser": "Ingen kortfarve, maksimum"
+  },
+  {
+   "bud": "3NT",
+   "noegle": "brun",
+   "styrke": "12–14",
+   "viser": "Ingen kortfarve, minimum"
+  },
+  {
+   "gruppe": "Svarer med renonce"
+  },
+  {
+   "bud": "Dobbeltspring i ny farve",
+   "noegle": "bla",
+   "styrke": "13+ hp",
+   "viser": "Renonce i farven og mindst fire trumf"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Svarer efter en kortfarve",
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "4 i trumffarven",
+     "noegle": "brun",
+     "viser": "Stop"
+    },
+    {
+     "bud": "4NT",
+     "noegle": "bla",
+     "viser": "Spørger efter esser"
+    }
+   ]
+  }
+ ],
+ "indmelding": [
+  {
+   "situation": "Modparten melder ind",
+   "noegle": "gra",
+   "regel": "Kilderne beskriver intet forløb efter indmelding."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     11,
+     9
+    ],
+    "H": [
+     13,
+     8,
+     7,
+     4
+    ],
+    "D": [
+     14,
+     9,
+     2
+    ],
+    "C": [
+     11,
+     7,
+     6
+    ]
+   },
+   "svar": "2NT",
+   "forklaring": "13 hp og fordelingen 3-4-3-3: 2NT. Meldingen viser: Stenberg 2NT: mindst fire trumf og 13+ hp."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     12,
+     6,
+     5
+    ],
+    "H": [
+     11,
+     5
+    ],
+    "D": [
+     12,
+     8,
+     6
+    ],
+    "C": [
+     14,
+     12,
+     8,
+     6
+    ]
+   },
+   "svar": "2NT",
+   "forklaring": "14 hp og fordelingen 4-2-3-4: 2NT. Meldingen viser: Stenberg 2NT: mindst fire trumf og 13+ hp."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     7,
+     4
+    ],
+    "H": [
+     13,
+     12,
+     11,
+     10,
+     9
+    ],
+    "D": [
+     13,
+     6,
+     4
+    ],
+    "C": [
+     10
+    ]
+   },
+   "svar": "3♣",
+   "forklaring": "16 hp og fordelingen 4-5-3-1: 3♣. Meldingen viser: Kortfarve i klør: singleton eller renonce."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     12,
+     11,
+     7,
+     4
+    ],
+    "H": [
+     13,
+     5
+    ],
+    "D": [
+     10,
+     9
+    ],
+    "C": [
+     12,
+     11,
+     10,
+     9
+    ]
+   },
+   "svar": "3NT",
+   "forklaring": "12 hp og fordelingen 5-2-2-4: 3NT. Meldingen viser: Minimum, 12–14, uden kortfarve."
+  }
+ ],
+ "faldgruber": [
+  "2NT er ikke en sanshånd: den viser trumfstøtte.",
+  "Stenberg findes i flere udgaver; nogle melder 4 i major med minimum uden kortfarve. Aftal udgaven med makker.",
+  "Nogle tæller 13+ med fordelingspoint (HTP). Træneren bruger kun hænder, hvor det ikke gør forskel."
+ ],
+ "relaterede": [
+  "Steens 2NT",
+  "Jacoby 2NT",
+  "Splinter"
+ ],
+ "traener": {
+  "url": "traener.html?k=stenberg-2nt",
+  "pool": "pools/stenberg-2nt.json"
+ }
+}

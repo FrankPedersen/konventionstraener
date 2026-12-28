@@ -4,13 +4,13 @@
 
 ## Kilder
 
-- Steens 2NT: dansk undervisningsmateriale. Franks valg: hp-udgaven. Der findes også en anden udgave ("kvalitet"), som ikke er bygget.
+- Steens 2NT: først bygget i en revideret udgave; skiftet til den klassiske samme dag (Franks valg). Kilde: Dagens Bridge, Steens 2UT, og Franks aftaletekst.
 - Gående minor: Kromann 1000442, Wikipedia Gambling 3NT.
 - Spær med relæ, svag springstøtte og svagt springskift: dansk undervisningsmateriale.
 
 ## Valg, der ikke står i kilderne
 
-- Steens: kortfarven går forud for hp hos åbner (koordinatorens valg 28. december, kan ændres).
+- Steens: efter 1♠ bygger svarene på Franks aftaletekst; tvivlstilfælde står under `uden_for`.
 - Spær med relæ: "god farve" er sat til to af de tre tophonnører.
 - 4 i major ved svag springstøtte er en spærremelding (5+ trumf, højst 9 hp) som på sitets øvrige kort, ikke de 13 htp, som nogle angiver.
 
