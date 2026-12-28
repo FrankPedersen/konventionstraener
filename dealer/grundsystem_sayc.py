@@ -1,5 +1,5 @@
 """
-Grundsystem SAYC (Standard American Yellow Card): åbningsvalget som 1. hånd, svar på 1♥, 1♠ og 1NT og åbners 2. melding efter 1♥–1♠ og 1♦–1♠ – træner bygget af
+Grundsystem SAYC (Standard American Yellow Card): åbningsvalget som 1. hånd, svar på 1♣, 1♦, 1♥, 1♠ og 1NT, åbners 2. melding og svarers 2. melding efter 1♥–1♠ og 1♦–1♠ – træner bygget af
 regelfilen dealer/regler/grundsystem-sayc.yaml på samme måde som de øvrige grundsystemer. Ret reglerne i regelfilen og kør `python3 build_pools.py grundsystem-sayc`.
 
 Meldeforløbet er uforstyrret. Rollen er hånden: Åbner (åbningsvalget og aa…) eller Svarer. Hænder uden en passende regel (huller) kommer ikke i puljen.
@@ -160,6 +160,20 @@ def bonus(sid):
             [("Med 1♣", "With 1♣"), ("Med 1NT uanset styrke", "With 1NT whatever the strength")],
             ("Med 4-4 i minor åbnes 1♦ og med 3-3 åbnes 1♣. 1NT kræver 15–17 hp og en jævn hånd.",
              "With 4-4 in the minors open 1♦ and with 3-3 open 1♣. 1NT needs 15–17 HCP and a balanced hand."))
+    if sid.startswith('sv2') and sid.endswith('1nt'):
+        return _spoergsmaal(
+            ("Hvad viser åbners genmelding 1NT i SAYC?", "What does opener's 1NT rebid show in SAYC?"),
+            ("Jævn hånd med 12–14 hp", "A balanced hand with 12–14 HCP"),
+            [("Jævn hånd med 15–17 hp", "A balanced hand with 15–17 HCP"), ("Jævn hånd med 18–19 hp", "A balanced hand with 18–19 HCP")],
+            ("Åbningen 1NT dækker 15–17 hp, så genmeldingen dækker det andet interval. Den styrer, hvor højt svarer går.",
+             "The 1NT opening covers 15–17 HCP, so the rebid covers the other range. It decides how high responder goes."))
+    if sid.startswith('sv2'):
+        return _spoergsmaal(
+            ("Hvad viser en invitation i svarers 2. melding i SAYC?", "What does an invitation in responder's second bid show in SAYC?"),
+            ("10–11 hp", "10–11 HCP"),
+            [("6–9 hp", "6–9 HCP"), ("13+ hp", "13+ HCP")],
+            ("Svag hånd (6–9 hp) slutter lavt, 10–11 hp inviterer, og 13+ hp melder udgang.",
+             "A weak hand (6–9 HCP) stops low, 10–11 HCP invites, and 13+ HCP bids game."))
     if sid.startswith('svarer'):
         return _spoergsmaal(
             ("Hvad viser en ny farve på 2-trinnet i SAYC?", "What does a new suit at the two level show in SAYC?"),

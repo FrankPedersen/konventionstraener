@@ -4,7 +4,7 @@
  "id": "grundsystem-acol",
  "navn": "Grundsystem: ACOL",
  "undertitel": "4-korts major, svag sans 12–14 og svage 2-åbninger; en ny farve på 2-trinnet viser 10+ hp og er ikke udgangskrav",
- "kilde": "English Bridge Union, Bridge for All Acol, Level 2 System File (version 2, 2014); klubbernes ACOL-kort (Meon, Oakham) og Wikipedia (Acol); kildetjek 28. december 2026",
+ "kilde": "English Bridge Union, Bridge for All Acol, Level 2 System File (version 2, 2014); klubbernes ACOL-kort (Meon, Oakham) og Wikipedia (Acol); Chris Ryall (Acol); kildetjek 28. december 2026",
  "kategori": "aabning",
  "noegle": "bla",
  "alert": "2♣ alerteres (kunstig); overføringerne over 1NT alerteres",
@@ -14,7 +14,7 @@
   "2 over 1 (5-korts major, sans 15–17 og en ny farve på 2-trinnet er udgangskrav)",
   "Klassisk ACOL med stærke 2-åbninger i ruder, hjerter og spar"
  ],
- "kortfortalt": "ACOL åbner i den længste farve, også på kun 4 kort i hjerter eller spar. Med 4 hjerter og 4 spar åbnes 1♥, ellers den højeste af to 4-farver, og med 4-4-4-1 afgør singletonen: klør giver 1♥, ruder 1♣, hjerter og spar 1♦. 1NT er svag (12–14). Jævne hænder med 15–17 hp åbner i farve og genmelder 1NT, med 18–19 hp 2NT, og 20–22 hp åbner 2NT. 2♣ er den stærke åbning, og 2♦, 2♥ og 2♠ er svage med 6 kort. En ny farve på 2-trinnet lover 10+ hp og er krav i en runde, men ikke udgangskrav. Over 1NT er 2♦ og 2♥ overføringer.",
+ "kortfortalt": "ACOL åbner i den længste farve, også på kun 4 kort i hjerter eller spar. Med 4 hjerter og 4 spar åbnes 1♥, ellers den højeste af to 4-farver, og med 4-4-4-1 afgør singletonen: klør giver 1♥, ruder 1♣, hjerter og spar 1♦. 1NT er svag (12–14). Jævne hænder med 15–17 hp åbner i farve og genmelder 1NT, med 18–19 hp 2NT, og 20–22 hp åbner 2NT. 2♣ er den stærke åbning, og 2♦, 2♥ og 2♠ er svage med 6 kort. En ny farve på 2-trinnet lover 10+ hp og er krav i en runde, men ikke udgangskrav. Over 1NT er 2♦ og 2♥ overføringer. Over 1♣ og 1♦ meldes en ny farve på 1-trinnet fra 6 hp, og efter 1♥ – 1♠ og 1♦ – 1♠ viser svarers 2. melding normalt 6–9 hp (slut), 10–12 hp (invitation) eller 13+ hp (udgang).",
  "situation": {
   "auction": [
    [
@@ -23,7 +23,7 @@
    ]
   ],
   "tekst": "Du er første hånd og åbner, eller makker har åbnet og modparten passer.",
-  "gaelderFor": "Åbningsvalget som 1. hånd og uforstyrret meldeforløb til åbners 2. melding"
+  "gaelderFor": "Uforstyrret meldeforløb: åbningsvalget, svar på 1♣, 1♦, 1♥, 1♠ og 1NT, åbners 2. melding og svarers 2. melding efter 1♥ – 1♠ og 1♦ – 1♠"
  },
  "meldinger": [
   {
@@ -79,6 +79,134 @@
   }
  ],
  "fortsaettelser": [
+  {
+   "titel": "Svarer efter 1♣",
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Pas",
+     "noegle": "gra",
+     "styrke": "0–5 hp",
+     "viser": "For få point til at svare"
+    },
+    {
+     "bud": "1♦ / 1♥ / 1♠",
+     "noegle": "bla",
+     "styrke": "6+ hp",
+     "viser": "4+ kort: længste først, med to 4-farver den billigste; rundekrav"
+    },
+    {
+     "bud": "1NT",
+     "noegle": "brun",
+     "styrke": "8–9 hp",
+     "viser": "Jævn uden 4-farve i major og ruder"
+    },
+    {
+     "bud": "2♣",
+     "noegle": "gron",
+     "styrke": "6–9 hp",
+     "viser": "4+ klør, ingen 4-farve i major eller ruder"
+    },
+    {
+     "bud": "3♣",
+     "noegle": "gron",
+     "styrke": "10–12 hp",
+     "viser": "4+ klør, ujævn; inviterer"
+    },
+    {
+     "bud": "2NT",
+     "noegle": "brun",
+     "styrke": "11–12 hp",
+     "viser": "Jævn med hold i de andre farver; inviterer"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "styrke": "13–15 hp",
+     "viser": "Jævn med hold i de andre farver"
+    }
+   ]
+  },
+  {
+   "titel": "Svarer efter 1♦",
+   "auction": [
+    [
+     "Makker",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Pas",
+     "noegle": "gra",
+     "styrke": "0–5 hp",
+     "viser": "For få point til at svare"
+    },
+    {
+     "bud": "1♥ / 1♠",
+     "noegle": "bla",
+     "styrke": "6+ hp",
+     "viser": "4+ kort; med længere klør og 13+ hp meldes 2♣ først"
+    },
+    {
+     "bud": "1NT",
+     "noegle": "brun",
+     "styrke": "6–9 hp",
+     "viser": "Ingen 4-farve i major og ingen støtte; ikke krav"
+    },
+    {
+     "bud": "2♦",
+     "noegle": "gron",
+     "styrke": "6–9 hp",
+     "viser": "4+ ruder, ingen 4-farve i major"
+    },
+    {
+     "bud": "3♦",
+     "noegle": "gron",
+     "styrke": "10–12 hp",
+     "viser": "4+ ruder, ujævn; inviterer"
+    },
+    {
+     "bud": "2♣",
+     "noegle": "bla",
+     "styrke": "10+ hp",
+     "viser": "4+ klør; rundekrav, ikke udgangskrav"
+    },
+    {
+     "bud": "2NT",
+     "noegle": "brun",
+     "styrke": "11–12 hp",
+     "viser": "Jævn med hold i de andre farver; inviterer"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "styrke": "13–15 hp",
+     "viser": "Jævn med hold i de andre farver"
+    }
+   ]
+  },
   {
    "titel": "Svarer efter 1♥",
    "auction": [
@@ -417,6 +545,580 @@
      "viser": "Revers: 4 hjerter og længere ruder; rundekrav"
     }
    ]
+  },
+  {
+   "titel": "Svarers 2. melding efter 1♥ – 1♠ – 1NT",
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Pas",
+     "noegle": "gra",
+     "styrke": "6–7 hp",
+     "viser": "Jævn hånd uden grund til at rette"
+    },
+    {
+     "bud": "2♠",
+     "noegle": "bla",
+     "styrke": "6–7 hp",
+     "viser": "6+ spar: melder slut"
+    },
+    {
+     "bud": "2♥",
+     "noegle": "gron",
+     "styrke": "6–7 hp",
+     "viser": "3 hjerter: tilbage til åbners farve"
+    },
+    {
+     "bud": "3♥",
+     "noegle": "gron",
+     "styrke": "10+ hp",
+     "viser": "3 hjerter; udgangskrav"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "styrke": "10+ hp",
+     "viser": "Jævn uden fit"
+    },
+    {
+     "bud": "4♠",
+     "noegle": "gron",
+     "styrke": "10+ hp",
+     "viser": "6+ spar"
+    }
+   ]
+  },
+  {
+   "titel": "Svarers 2. melding efter 1♥ – 1♠ – 2♠",
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Pas",
+     "noegle": "gra",
+     "styrke": "6–9 hp",
+     "viser": "Passer støtten"
+    },
+    {
+     "bud": "3♠",
+     "noegle": "gron",
+     "styrke": "10–12 hp",
+     "viser": "Inviterer til udgang"
+    },
+    {
+     "bud": "4♠",
+     "noegle": "gron",
+     "styrke": "13+ hp",
+     "viser": "Udgang"
+    }
+   ]
+  },
+  {
+   "titel": "Svarers 2. melding efter 1♥ – 1♠ – 2♥",
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Pas",
+     "noegle": "gra",
+     "styrke": "6–9 hp",
+     "viser": "Passer genmeldingen"
+    },
+    {
+     "bud": "2♠",
+     "noegle": "bla",
+     "styrke": "6–9 hp",
+     "viser": "6+ spar uden fit i hjerter"
+    },
+    {
+     "bud": "3♥",
+     "noegle": "gron",
+     "styrke": "10–12 hp",
+     "viser": "2+ hjerter: inviterer"
+    },
+    {
+     "bud": "3♠",
+     "noegle": "bla",
+     "styrke": "10–12 hp",
+     "viser": "6+ spar uden fit i hjerter: inviterer"
+    },
+    {
+     "bud": "4♥",
+     "noegle": "gron",
+     "styrke": "13+ hp",
+     "viser": "2+ hjerter: udgang"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "styrke": "13+ hp",
+     "viser": "Hold i de andre farver"
+    },
+    {
+     "bud": "4♠",
+     "noegle": "gron",
+     "styrke": "13+ hp",
+     "viser": "6+ spar uden fit i hjerter"
+    }
+   ]
+  },
+  {
+   "titel": "Svarers 2. melding efter 1♥ – 1♠ – 2♣",
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Pas",
+     "noegle": "gra",
+     "styrke": "6–9 hp",
+     "viser": "4+ klør, flere end hjerter"
+    },
+    {
+     "bud": "2♥",
+     "noegle": "gron",
+     "styrke": "6–9 hp",
+     "viser": "2+ hjerter: tilbage til åbners farve"
+    },
+    {
+     "bud": "2♠",
+     "noegle": "bla",
+     "styrke": "6–9 hp",
+     "viser": "6+ spar, højst 2 hjerter"
+    },
+    {
+     "bud": "3♥",
+     "noegle": "gron",
+     "styrke": "10–12 hp",
+     "viser": "3 hjerter: inviterer"
+    },
+    {
+     "bud": "4♥",
+     "noegle": "gron",
+     "styrke": "13+ hp",
+     "viser": "3 hjerter: udgang"
+    },
+    {
+     "bud": "3♣",
+     "noegle": "gron",
+     "styrke": "10–12 hp",
+     "viser": "4+ klør, højst 2 hjerter"
+    },
+    {
+     "bud": "2NT",
+     "noegle": "brun",
+     "styrke": "10–12 hp",
+     "viser": "Hold i ruder: inviterer"
+    },
+    {
+     "bud": "3♠",
+     "noegle": "bla",
+     "styrke": "10–12 hp",
+     "viser": "6+ spar: inviterer"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "styrke": "13+ hp",
+     "viser": "Hold i ruder"
+    },
+    {
+     "bud": "4♠",
+     "noegle": "gron",
+     "styrke": "13+ hp",
+     "viser": "6+ spar"
+    }
+   ]
+  },
+  {
+   "titel": "Svarers 2. melding efter 1♦ – 1♠ – 1NT",
+   "auction": [
+    [
+     "Makker",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Pas",
+     "noegle": "gra",
+     "styrke": "6–7 hp",
+     "viser": "Jævn hånd uden grund til at rette"
+    },
+    {
+     "bud": "2♠",
+     "noegle": "bla",
+     "styrke": "6–7 hp",
+     "viser": "6+ spar: melder slut"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "styrke": "10+ hp",
+     "viser": "Jævn uden fit"
+    },
+    {
+     "bud": "4♠",
+     "noegle": "gron",
+     "styrke": "10+ hp",
+     "viser": "6+ spar"
+    }
+   ]
+  },
+  {
+   "titel": "Svarers 2. melding efter 1♦ – 1♠ – 2♠",
+   "auction": [
+    [
+     "Makker",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Pas",
+     "noegle": "gra",
+     "styrke": "6–9 hp",
+     "viser": "Passer støtten"
+    },
+    {
+     "bud": "3♠",
+     "noegle": "gron",
+     "styrke": "10–12 hp",
+     "viser": "Inviterer til udgang"
+    },
+    {
+     "bud": "4♠",
+     "noegle": "gron",
+     "styrke": "13+ hp",
+     "viser": "Udgang"
+    }
+   ]
+  },
+  {
+   "titel": "Svarers 2. melding efter 1♦ – 1♠ – 2♦",
+   "auction": [
+    [
+     "Makker",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Pas",
+     "noegle": "gra",
+     "styrke": "6–9 hp",
+     "viser": "Passer genmeldingen"
+    },
+    {
+     "bud": "2♠",
+     "noegle": "bla",
+     "styrke": "6–9 hp",
+     "viser": "6+ spar uden fit i ruder"
+    },
+    {
+     "bud": "3♦",
+     "noegle": "gron",
+     "styrke": "10–12 hp",
+     "viser": "3+ ruder: inviterer"
+    },
+    {
+     "bud": "3♠",
+     "noegle": "bla",
+     "styrke": "10–12 hp",
+     "viser": "6+ spar uden fit i ruder: inviterer"
+    },
+    {
+     "bud": "2NT",
+     "noegle": "brun",
+     "styrke": "10–12 hp",
+     "viser": "Jævn med hold i de andre farver: inviterer"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "styrke": "13+ hp",
+     "viser": "Hold i de andre farver"
+    },
+    {
+     "bud": "4♠",
+     "noegle": "gron",
+     "styrke": "13+ hp",
+     "viser": "6+ spar uden fit i ruder"
+    }
+   ]
+  },
+  {
+   "titel": "Svarers 2. melding efter 1♦ – 1♠ – 2♣",
+   "auction": [
+    [
+     "Makker",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Pas",
+     "noegle": "gra",
+     "styrke": "6–9 hp",
+     "viser": "4+ klør, flere end ruder"
+    },
+    {
+     "bud": "2♦",
+     "noegle": "gron",
+     "styrke": "6–9 hp",
+     "viser": "3+ ruder: tilbage til åbners farve"
+    },
+    {
+     "bud": "2♠",
+     "noegle": "bla",
+     "styrke": "6–9 hp",
+     "viser": "6+ spar, højst 2 ruder"
+    },
+    {
+     "bud": "3♦",
+     "noegle": "gron",
+     "styrke": "10–12 hp",
+     "viser": "4+ ruder: inviterer"
+    },
+    {
+     "bud": "3♣",
+     "noegle": "gron",
+     "styrke": "10–12 hp",
+     "viser": "4+ klør: inviterer"
+    },
+    {
+     "bud": "2NT",
+     "noegle": "brun",
+     "styrke": "10–12 hp",
+     "viser": "Hold i hjerter: inviterer"
+    },
+    {
+     "bud": "3♠",
+     "noegle": "bla",
+     "styrke": "10–12 hp",
+     "viser": "6+ spar: inviterer"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "brun",
+     "styrke": "13+ hp",
+     "viser": "Hold i hjerter"
+    },
+    {
+     "bud": "4♠",
+     "noegle": "gron",
+     "styrke": "13+ hp",
+     "viser": "6+ spar"
+    }
+   ]
   }
  ],
  "indmelding": [
@@ -438,27 +1140,27 @@
     "S": [
      13,
      11,
-     7
+     9
     ],
     "H": [
-     13,
-     12,
+     11,
      6,
-     4
+     5
     ],
     "D": [
-     10,
-     8
+     14,
+     12,
+     11,
+     7
     ],
     "C": [
-     13,
-     5,
-     3,
+     11,
+     8,
      2
     ]
    },
    "svar": "1NT",
-   "forklaring": "12 hp og fordelingen 3-4-2-4: 1NT. Meldingen viser: Svag sans: jævn hånd med 12–14 hp uden 5-korts major."
+   "forklaring": "13 hp og fordelingen 3-3-4-3: 1NT. Meldingen viser: Svag sans: jævn hånd med 12–14 hp uden 5-korts major."
   },
   {
    "auction": [
@@ -470,28 +1172,28 @@
    "haand": {
     "S": [
      14,
-     3
+     11,
+     7,
+     2
     ],
     "H": [
-     12,
-     5,
-     4,
-     3
+     14,
+     11,
+     8,
+     4
     ],
     "D": [
      12,
-     11,
-     10
+     5
     ],
     "C": [
-     13,
-     12,
+     14,
      11,
-     10
+     3
     ]
    },
    "svar": "1♥",
-   "forklaring": "15 hp og fordelingen 2-4-3-4: 1♥. Meldingen viser: 4+ hjerter og 12–19 hp; med 4 spar og 4 hjerter åbnes 1♥."
+   "forklaring": "17 hp og fordelingen 4-4-2-3: 1♥. Meldingen viser: 4+ hjerter og 12–19 hp; med 4 spar og 4 hjerter åbnes 1♥."
   },
   {
    "auction": [
@@ -510,29 +1212,29 @@
    ],
    "haand": {
     "S": [
-     13,
-     3
+     11,
+     10,
+     5
     ],
     "H": [
      12,
-     4,
      3
     ],
     "D": [
-     13,
+     14,
+     12,
      11,
-     10,
-     3
+     2
     ],
     "C": [
+     12,
      11,
-     5,
      4,
      2
     ]
    },
    "svar": "2♣",
-   "forklaring": "10 hp og fordelingen 2-3-4-4: 2♣. Meldingen viser: 10+ hp og klør; rundekrav, ikke udgangskrav."
+   "forklaring": "13 hp og fordelingen 3-2-4-4: 2♣. Meldingen viser: 10+ hp og klør; rundekrav, ikke udgangskrav."
   },
   {
    "auction": [
@@ -551,29 +1253,29 @@
    ],
    "haand": {
     "S": [
-     13,
-     11
+     14,
+     10,
+     7
     ],
     "H": [
-     14,
      11,
-     9,
-     7,
-     5
+     8,
+     6,
+     5,
+     3
     ],
     "D": [
-     13,
-     12,
-     4
+     10,
+     5,
+     3
     ],
     "C": [
-     13,
      10,
-     9
+     6
     ]
    },
    "svar": "2♦",
-   "forklaring": "17 hp og fordelingen 2-5-3-3: 2♦. Meldingen viser: Overføring: 5+ hjerter, enhver styrke (alerteres)."
+   "forklaring": "5 hp og fordelingen 3-5-3-2: 2♦. Meldingen viser: Overføring: 5+ hjerter, enhver styrke (alerteres)."
   },
   {
    "auction": [
@@ -600,29 +1302,29 @@
    ],
    "haand": {
     "S": [
-     14,
-     10,
-     7
-    ],
-    "H": [
-     13,
-     11,
-     9,
+     5,
+     4,
      2
     ],
+    "H": [
+     14,
+     12,
+     10,
+     6
+    ],
     "D": [
-     8,
+     14,
+     11,
      5
     ],
     "C": [
      14,
-     13,
-     8,
-     6
+     10,
+     8
     ]
    },
    "svar": "1NT",
-   "forklaring": "15 hp og fordelingen 3-4-2-4: 1NT. Meldingen viser: Jævn hånd med 15–17 hp."
+   "forklaring": "15 hp og fordelingen 3-4-3-3: 1NT. Meldingen viser: Jævn hånd med 15–17 hp."
   },
   {
    "auction": [
@@ -649,29 +1351,127 @@
    ],
    "haand": {
     "S": [
-     14,
-     11
+     9,
+     7
     ],
     "H": [
      14,
      13,
-     5,
+     10,
      3
     ],
     "D": [
      14,
-     9,
-     6,
-     5,
-     4
+     13,
+     12,
+     8,
+     5
     ],
     "C": [
-     7,
+     6,
      3
     ]
    },
    "svar": "2♥",
    "forklaring": "16 hp og fordelingen 2-4-5-2: 2♥. Meldingen viser: Revers: 4 hjerter og længere ruder, 16–18 hp; rundekrav."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     10,
+     8,
+     3,
+     2
+    ],
+    "H": [
+     13,
+     8,
+     5
+    ],
+    "D": [
+     14,
+     10
+    ],
+    "C": [
+     12,
+     9,
+     4,
+     2
+    ]
+   },
+   "svar": "1♠",
+   "forklaring": "9 hp og fordelingen 4-3-2-4: 1♠. Meldingen viser: 4+ spar og 6+ hp; rundekrav."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     10,
+     7,
+     3
+    ],
+    "H": [
+     14,
+     13,
+     11
+    ],
+    "D": [
+     5,
+     4,
+     2
+    ],
+    "C": [
+     11,
+     3,
+     2
+    ]
+   },
+   "svar": "3♠",
+   "forklaring": "12 hp og fordelingen 4-3-3-3: 3♠. Meldingen viser: 10–12 hp: inviterer til udgang."
   }
  ],
  "faldgruber": [
