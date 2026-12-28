@@ -1,0 +1,282 @@
+{
+ "skabelon": "konvention/3",
+ "type": "melding",
+ "id": "gaaende-minor",
+ "navn": "Gående minor (3NT-åbningen)",
+ "undertitel": "3NT viser en lang, gående minorfarve",
+ "kilde": "MereBridge: Spærremeldinger; Kromann: Gambling 3NT; Wikipedia: Gambling 3NT. Kildetjek 28. december 2026 · træneren pools/gaaende-minor.json",
+ "kategori": "aabning",
+ "noegle": "gul",
+ "alert": "3NT, 4♣ og 4♦ alerteres",
+ "formaal": "At spærre med en gående minor og lade makker vælge mellem sans og farvekontrakt.",
+ "forveksles": [
+  "3NT som jævn stærk hånd",
+  "Spærreåbning i minor"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Du åbner i 1., 2. eller 3. hånd.",
+  "gaelderFor": "3NT-åbningen"
+ },
+ "kortfortalt": "3NT viser mindst syv kort i klør eller ruder med es, konge og dame. MereBridge angiver 9–11 hp.",
+ "meldinger": [
+  {
+   "bud": "3NT",
+   "noegle": "gul",
+   "styrke": "9–11 hp",
+   "viser": "Gående minor, ingen es eller konge i sidefarverne"
+  },
+  {
+   "gruppe": "Makkers svar"
+  },
+  {
+   "bud": "Pas",
+   "noegle": "gron",
+   "viser": "Stop i de tre sidefarver; 3NT spilles"
+  },
+  {
+   "bud": "4♣",
+   "noegle": "gul",
+   "viser": "Kan ikke styre sidefarverne: pas eller ret til 4♦"
+  },
+  {
+   "bud": "4♦",
+   "noegle": "bla",
+   "viser": "Krav: spørger efter singleton eller renonce (Wikipedia)"
+  },
+  {
+   "bud": "4♥ / 4♠",
+   "noegle": "brun",
+   "viser": "Egen stærk majorfarve, slutmelding"
+  },
+  {
+   "bud": "4NT",
+   "noegle": "bla",
+   "viser": "1430 med begge minorfarver (MereBridge)"
+  },
+  {
+   "bud": "5♣ / 6♣ / 7♣",
+   "noegle": "gul",
+   "viser": "Slutmelding: pas eller ret til ruder"
+  },
+  {
+   "bud": "5 i en farve",
+   "noegle": "rosa",
+   "viser": "Mindst ni kort og 4–10 hp (MereBridge)"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Åbner efter 4♣",
+   "auction": [
+    [
+     "Dig",
+     "3NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "4♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "Pas",
+     "noegle": "gron",
+     "viser": "Farven er klør"
+    },
+    {
+     "bud": "4♦",
+     "noegle": "gron",
+     "viser": "Farven er ruder"
+    }
+   ]
+  }
+ ],
+ "indmelding": [
+  {
+   "situation": "Modparten melder ind",
+   "noegle": "gra",
+   "regel": "Kilderne beskriver intet forløb efter indmelding."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11,
+     6
+    ],
+    "H": [
+     9,
+     6
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     8,
+     5
+    ],
+    "C": [
+     9,
+     8
+    ]
+   },
+   "svar": "3NT",
+   "forklaring": "11 hp og fordelingen 2-2-7-2: 3NT. Meldingen viser: Gående minor: syv kort i klør eller ruder med es, konge og dame, 9–11 hp og ingen es eller konge i sidefarverne."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     4,
+     2
+    ],
+    "H": [
+     12,
+     2
+    ],
+    "D": [
+     11,
+     9
+    ],
+    "C": [
+     14,
+     11,
+     10,
+     8,
+     6,
+     3,
+     2
+    ]
+   },
+   "svar": "3♣",
+   "forklaring": "8 hp og fordelingen 2-2-2-7: 3♣. Meldingen viser: Almindelig spærreåbning: farven er ikke gående."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "3NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12,
+     4,
+     3
+    ],
+    "H": [
+     13,
+     9,
+     5,
+     4
+    ],
+    "D": [
+     13,
+     11,
+     3
+    ],
+    "C": [
+     12,
+     10,
+     5
+    ]
+   },
+   "svar": "Pas",
+   "forklaring": "11 hp og fordelingen 3-4-3-3: Pas. Meldingen viser: Stop i sidefarverne: 3NT spilles."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "3NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     9,
+     8,
+     6
+    ],
+    "H": [
+     10,
+     9,
+     3
+    ],
+    "D": [
+     9,
+     8,
+     4,
+     3
+    ],
+    "C": [
+     12,
+     11,
+     6
+    ]
+   },
+   "svar": "4♣",
+   "forklaring": "3 hp og fordelingen 3-3-4-3: 4♣. Meldingen viser: Ingen stop i majorfarverne: pas eller ret til 4♦."
+  }
+ ],
+ "faldgruber": [
+  "3NT er ikke en jævn hånd.",
+  "Et es eller en konge i en sidefarve udelukker 3NT.",
+  "Træneren øver ikke 4♦, 4NT og femtrinssvarene."
+ ],
+ "relaterede": [
+  "Spær med relæ",
+  "Blackwood"
+ ],
+ "traener": {
+  "url": "traener.html?k=gaaende-minor",
+  "pool": "pools/gaaende-minor.json"
+ }
+}

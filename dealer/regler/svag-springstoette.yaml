@@ -1,0 +1,92 @@
+Svag springstøtte
+beskrivelse: Et spring i makkers farve viser god trumfstøtte og en svag hånd.
+
+# Kilder: MereBridge: Weak jump support. Kildetjek 28. december 2026. 4 i major følger sitets øvrige kort (fem trumf, højst 9 hp).
+# Træneren dækker kun den fælles kerne: hænder, hvor kilderne er uenige eller tavse, står under uden_for.
+
+situationer:
+
+  - id: ss_1kl
+    forloeb: "1♣ - Pas - ?"
+    uden_for:
+      - "hp >= 6"
+      - "hjerter >= 4 eller spar >= 4"
+    regler:
+      - melding: "3♣"
+        betingelse: "kloer >= 5 og hp <= 5"
+        viser: "Svag springstøtte: mindst fem trumf og 0–5 hp"
+        viser_en: "A weak jump raise: five or more trumps and 0–5 HCP"
+      - melding: "Pas"
+        betingelse: "kloer <= 4 og hp <= 5"
+        viser: "For svag og uden femkorts støtte"
+        viser_en: "Too weak and without five-card support"
+
+  - id: ss_1ru
+    forloeb: "1♦ - Pas - ?"
+    uden_for:
+      - "hp >= 6"
+      - "hjerter >= 4 eller spar >= 4"
+    regler:
+      - melding: "3♦"
+        betingelse: "ruder >= 5 og hp <= 5"
+        viser: "Svag springstøtte: mindst fem trumf og 0–5 hp"
+        viser_en: "A weak jump raise: five or more trumps and 0–5 HCP"
+      - melding: "Pas"
+        betingelse: "ruder <= 4 og hp <= 5"
+        viser: "For svag og uden femkorts støtte"
+        viser_en: "Too weak and without five-card support"
+
+  - id: ss_1hj
+    forloeb: "1♥ - Pas - ?"
+    uden_for:
+      - "hp >= 10"
+      - "hjerter <= 3 og spar >= 6"
+      - "hjerter == 3 og hp <= 5"
+      - "hjerter >= 5 og hp <= 5"
+      - "hjerter == 4 og hp >= 6"
+      - "hjerter <= 2 og hp >= 6"
+      - "spar >= 4 og hp >= 6"
+    regler:
+      - melding: "3♥"
+        betingelse: "hjerter == 4 og hp <= 5"
+        viser: "Svag springstøtte: fire trumf og 0–5 hp"
+        viser_en: "A weak jump raise: four trumps and 0–5 HCP"
+      - melding: "4♥"
+        betingelse: "hjerter >= 5 og hp >= 6 og hp <= 9"
+        viser: "Spærremelding: mindst fem trumf og højst 9 hp"
+        viser_en: "A preempt: five or more trumps and at most 9 HCP"
+      - melding: "2♥"
+        betingelse: "hjerter == 3 og hp >= 6 og hp <= 9"
+        viser: "Enkel støtte: tre trumf og 6–9 hp"
+        viser_en: "A simple raise: three trumps and 6–9 HCP"
+      - melding: "Pas"
+        betingelse: "hjerter <= 2 og hp <= 5"
+        viser: "For svag og uden trumfstøtte"
+        viser_en: "Too weak and without trump support"
+
+  - id: ss_1sp
+    forloeb: "1♠ - Pas - ?"
+    uden_for:
+      - "hp >= 10"
+      - "spar <= 3 og hjerter >= 6"
+      - "spar == 3 og hp <= 5"
+      - "spar >= 5 og hp <= 5"
+      - "spar == 4 og hp >= 6"
+      - "spar <= 2 og hp >= 6"
+    regler:
+      - melding: "3♠"
+        betingelse: "spar == 4 og hp <= 5"
+        viser: "Svag springstøtte: fire trumf og 0–5 hp"
+        viser_en: "A weak jump raise: four trumps and 0–5 HCP"
+      - melding: "4♠"
+        betingelse: "spar >= 5 og hp >= 6 og hp <= 9"
+        viser: "Spærremelding: mindst fem trumf og højst 9 hp"
+        viser_en: "A preempt: five or more trumps and at most 9 HCP"
+      - melding: "2♠"
+        betingelse: "spar == 3 og hp >= 6 og hp <= 9"
+        viser: "Enkel støtte: tre trumf og 6–9 hp"
+        viser_en: "A simple raise: three trumps and 6–9 HCP"
+      - melding: "Pas"
+        betingelse: "spar <= 2 og hp <= 5"
+        viser: "For svag og uden trumfstøtte"
+        viser_en: "Too weak and without trump support"

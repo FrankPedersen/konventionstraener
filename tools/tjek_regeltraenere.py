@@ -1,5 +1,5 @@
 """
-Accepttest for trænerne bygget med dealer/regeltraener.py (Ostot, USP, Minor Swiss).
+Accepttest for trænerne bygget med dealer/regeltraener.py (Ostot, USP, Minor Swiss, gående minor, spær med relæ, svag springstøtte, svagt springskift, Steens 2NT).
 
     python3 tools/tjek_regeltraenere.py          # 200.000 tilfældige hænder pr. situation: 0 huller, 0 overlap, 0 døde regler,
                                                  # og hver hånd i puljen giver det svar, reglerne giver
@@ -14,7 +14,8 @@ sys.path.insert(0, ROD)
 from dealer import regelmotor as R  # noqa: E402
 from dealer.brozel import kald  # noqa: E402
 
-TRAENERE = {'ostot': 'ostot', 'usp': 'usp', 'minor-swiss': 'minor_swiss'}
+TRAENERE = {'ostot': 'ostot', 'usp': 'usp', 'minor-swiss': 'minor_swiss',
+            'gaaende-minor': 'gaaende_minor', 'spaer-relae': 'spaer_relae', 'svag-springstoette': 'svag_springstoette', 'svagt-springskift': 'svagt_springskift', 'steens-2nt': 'steens_2nt'}
 fejl = []
 liste = {k['id']: k for k in json.load(open(os.path.join(ROD, 'data', 'konventioner.json'), encoding='utf-8'))}
 
