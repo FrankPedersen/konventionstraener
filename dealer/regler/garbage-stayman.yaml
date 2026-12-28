@@ -1,0 +1,31 @@
+Garbage Stayman
+beskrivelse: 2♣ over 1NT kan bruges med en svag hånd, der kan passe alle svar.
+
+# Kilder: Wikipedia: Stayman convention. Kildetjek 28. december 2026.
+# Træneren dækker kun den fælles kerne: hænder, hvor kilderne er uenige eller tavse, står under uden_for.
+
+situationer:
+
+  - id: gs_svar
+    forloeb: "1NT - Pas - ?"
+    uden_for:
+      - "hp >= 16"
+      - "hjerter >= 6 eller spar >= 6 eller kloer >= 6 eller ruder >= 6"
+      - "hp <= 7 og (hjerter >= 5 eller spar >= 5) og ikke (spar == 4 og hjerter == 4)"
+      - "hp >= 8 og hjerter <= 3 og spar <= 3"
+      - "hp >= 8 og (hjerter >= 5 eller spar >= 5)"
+      - "hp <= 7 og spar == 4 og hjerter == 4 og ruder <= 3 og kloer <= 2"
+      - "hp <= 7 og (spar == 4 eller hjerter == 4) og ikke (spar == 4 og hjerter == 4 og ruder >= 4 og kloer <= 1)"
+    regler:
+      - melding: "2♣"
+        betingelse: "hp <= 7 og spar == 4 og hjerter == 4 og ruder >= 4 og kloer <= 1"
+        viser: "Garbage Stayman: begge majorer og ruder, så ethvert svar kan passes"
+        viser_en: "Garbage Stayman: both majors and diamonds, so any reply can be passed"
+      - melding: "2♣"
+        betingelse: "hp >= 8 og (hjerter == 4 eller spar == 4)"
+        viser: "Stayman: 4-farve i major og mindst invit"
+        viser_en: "Stayman: a four-card major and at least an invitation"
+      - melding: "Pas"
+        betingelse: "hp <= 7 og spar <= 3 og hjerter <= 3"
+        viser: "For svag og ingen major at vise"
+        viser_en: "Too weak with no major to show"

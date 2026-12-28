@@ -1,0 +1,197 @@
+{
+ "skabelon": "konvention/3",
+ "type": "melding",
+ "id": "garbage-stayman",
+ "navn": "Garbage Stayman",
+ "undertitel": "2♣ over 1NT med en svag hånd, der kan passe alle svar",
+ "kilde": "Wikipedia: Stayman convention. Kildetjek 28. december 2026 · træneren pools/garbage-stayman.json",
+ "kategori": "svar",
+ "noegle": "gul",
+ "alert": "2♣ alerteres ikke som Stayman",
+ "formaal": "At finde en bedre kontrakt end 1NT med en svag hånd.",
+ "forveksles": [
+  "Stayman (mindst invit)",
+  "Crawling Stayman (svarer melder 2♥ med begge majorer)"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Makker",
+    "1NT"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Makker åbner 1NT, og modparten passer.",
+  "gaelderFor": "1NT-åbningen"
+ },
+ "kortfortalt": "Med en svag hånd med begge majorer og mindst fire ruder, højst to klør, melder svarer 2♣ og passer åbners svar.",
+ "meldinger": [
+  {
+   "bud": "2♣",
+   "noegle": "gul",
+   "styrke": "0–7 hp",
+   "viser": "Begge majorer (4-4), mindst fire ruder og højst én klør"
+  },
+  {
+   "bud": "Pas efter åbners svar",
+   "noegle": "gron",
+   "viser": "Hånden kan spille i 2♦, 2♥ eller 2♠"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Åbners svar",
+   "auction": [
+    [
+     "Dig",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "2♦",
+     "noegle": "gron",
+     "viser": "Ingen 4-farve i major"
+    },
+    {
+     "bud": "2♥",
+     "noegle": "gron",
+     "viser": "Fire hjerter"
+    },
+    {
+     "bud": "2♠",
+     "noegle": "gron",
+     "viser": "Fire spar"
+    }
+   ]
+  }
+ ],
+ "indmelding": [
+  {
+   "situation": "Modparten melder ind",
+   "noegle": "gra",
+   "regel": "Aftalen gælder kun uden indmelding."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     4,
+     3
+    ],
+    "H": [
+     12,
+     9,
+     8
+    ],
+    "D": [
+     12,
+     10,
+     3
+    ],
+    "C": [
+     8,
+     7,
+     5
+    ]
+   },
+   "svar": "2♣",
+   "forklaring": "11 hp og fordelingen 4-3-3-3: 2♣. Meldingen viser: Stayman: 4-farve i major og mindst invit."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12,
+     9,
+     7
+    ],
+    "H": [
+     9,
+     8,
+     4
+    ],
+    "D": [
+     12,
+     9,
+     4
+    ],
+    "C": [
+     12,
+     11,
+     8,
+     7
+    ]
+   },
+   "svar": "Pas",
+   "forklaring": "7 hp og fordelingen 3-3-3-4: Pas. Meldingen viser: For svag og ingen major at vise."
+  }
+ ],
+ "faldgruber": [
+  "Svarer må ikke melde videre efter åbners svar.",
+  "Med en femfarve i major bruges transfer.",
+  "Svarer kan ikke vide, om der er fit; hånden skal kunne tåle ethvert svar."
+ ],
+ "relaterede": [
+  "Stayman",
+  "Smolen",
+  "Jacoby-transfer"
+ ],
+ "traener": {
+  "url": "traener.html?k=garbage-stayman",
+  "pool": "pools/garbage-stayman.json"
+ }
+}
