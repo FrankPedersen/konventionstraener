@@ -104,6 +104,9 @@ def main():
     skabelon = (ROD / 'viden' / 'konventionskort.html').read_text(encoding='utf-8')
     assert '<!--SEO-->' not in skabelon, 'viden/konventionskort.html skal bygges først (python3 tools/build_konventionskort.py)'
     # Skabelonen har ikke <!--SEO-->-mærket mere; sæt det ind igen foran oversigten
+    # Overskriften i den lyse DOM er oversigtssidens h1; på kortsiderne er kortets navn eneste h1, og pladsen i shadow DOM viser teksten selv
+    assert '<h1 slot="h1">Konventionskortet</h1>' in skabelon
+    skabelon = skabelon.replace('<h1 slot="h1">Konventionskortet</h1>', '')
     skabelon = skabelon.replace('<nav class="kk-oversigt"', '<!--SEO-->\n<nav class="kk-oversigt"', 1)
     maal = {ROD / 'kort' / f'{id}.html': med_csp(side(skabelon, id, kort[id]), f'kort/{id}.html') for id in alle}
     maal[ROD / 'kort' / 'sitemap.xml'] = sitemap(alle, '--lastmod' in sys.argv)
