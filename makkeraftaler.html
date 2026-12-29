@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HNumzpCNQullg13FQcsEMVDqiE3+T6XBLBcZxG2ASEs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-b/kHkT5FNQKAAcz71MqJGMIK24CQdBLvYFucQzVfX8w='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mine makkeraftaler — Om mig</title>
@@ -42,6 +42,7 @@
     table.cmp td{ border:0; padding:var(--sg-space-xxs) 0; }
     table.cmp td[data-l]::before{ content:attr(data-l) ": "; font-weight:600; color:var(--sg-body); }
   }
+.kulor-rod{ color:var(--suit-red); }
 </style>
 <link rel="stylesheet" href="assets/topbjaelke.css">
 </head>
@@ -84,6 +85,8 @@
 
 <script>
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c])); }
+// ♥ og ♦ er røde overalt (docs/DESIGN.md)
+function kulør(s){ return esc(s).replace(/[♥♦]/g, '<span class="kulor-rod">$&</span>'); }
 function suits(s){
   return esc(s).replace(/[♠♥♦♣]/g, c => `<span class="su ${c === '♥' || c === '♦' ? 'su-h' : 'su-s'}">${c}</span>`);
 }
@@ -117,7 +120,7 @@ Promise.all(['data/systemer.json', 'data/viden.json', 'data/konventioner.json', 
       <p class="small">${suits(s.kort)}</p>
       <h3>${T('Aftaler og notater', 'Agreements and notes')}</h3>
       <div class="tiles">${docs.filter(d => d.system === id).map(d =>
-        `<a class="tile" href="${esc(d.href)}"><div class="grp">${esc(d.type)}${T('', ' · in Danish')}</div><h3>${esc(d.titel)}</h3><p>${esc(d.beskrivelse)}</p></a>`).join('')}</div>
+        `<a class="tile" href="${esc(d.href)}"><div class="grp">${esc(d.type)}${T('', ' · in Danish')}</div><h3>${kulør(d.titel)}</h3><p>${kulør(d.beskrivelse)}</p></a>`).join('')}</div>
       <h3>${T('Trænere', 'Trainers')} <span class="small">${count(own.filter(k => k.status === 'klar').length)}</span></h3>
       ${groups.map(g => `<div class="mk-emne"><h4>${esc(g.e.navn)}</h4><div class="pills">${g.items.map(pill).join('')}</div></div>`).join('')}
     </section>`;

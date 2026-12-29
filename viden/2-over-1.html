@@ -64,6 +64,7 @@ main{ min-width:0; }
 .toc li{ margin:0; }
 .toc a{ display:grid; grid-template-columns:1.4rem 1fr; padding:.28rem 0; color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line); }
 .toc a:hover{ color:var(--felt); }
+@media (max-width:999px){ .toc a{ min-height:44px; align-content:center; } }
 .toc a .n{ color:var(--felt); font-weight:800; font-variant-numeric:tabular-nums; }
 @media (max-width:1119px){
   .toc{ order:2; margin:1.2rem 0 0; padding:1rem 1.1rem; background:var(--panel); border-radius:.5rem; }
@@ -241,7 +242,7 @@ table.auc .x{ font-weight:800; }
 .q .seq{ font-family:var(--sans); font-weight:700; margin:.25rem 0 .5rem; }
 .q .hand{ margin:.4rem 0 .6rem; }
 .q details{ border-top:1px solid var(--line); padding-top:.5rem; }
-.q summary{ cursor:pointer; font-family:var(--sans); font-weight:700; color:var(--felt); }
+.q summary{ cursor:pointer; padding:var(--sg-space-md) 0; font-family:var(--sans); font-weight:700; color:var(--felt); }
 .q details p{ margin:.45rem 0 0; font-size:1rem; }
 
 /* ---------- conclusions ---------- */

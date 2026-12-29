@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-83FMPvug7Gy64u7HnxaL6WamcXqo6ClI+S82v4Xn8Ng='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DmRVRgJ45cQDOqRcd8IKrVuhxeZh1CBmSNcN2SiFvmU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Svar på doblingen — Multitræner</title>
@@ -142,6 +142,7 @@
   .bopt.incorrect { background: var(--bad-bg); border-color: var(--bad); color: var(--bad-ink); }
   .bonus .bfeedback { margin-top: var(--sg-space-md); font-size: 13px; line-height: 1.5; color: var(--ink-dim); display: none; }
   .bonus .bfeedback.show { display: block; }
+  .bfeedback .kulor-rod { color: var(--suit-red); }
 
   /* Bidding box */
   .box { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--sg-space-xs); margin-bottom: var(--sg-space-sm); }
@@ -1099,7 +1100,8 @@ function chooseBonus(opt, btn){
   if (!isCorrect) btn.classList.add('incorrect');
   const bf = document.getElementById('bonusFeedback');
   bf.className = 'bfeedback show';
-  bf.textContent = q.bonus.why;
+  bf.replaceChildren(...q.bonus.why.split(/([♥♦])/).map(del => /^[♥♦]$/.test(del)
+    ? Object.assign(document.createElement('span'), { className:'kulor-rod', textContent:del }) : del));
 }
 
 nextBtn.addEventListener('click', () => {
