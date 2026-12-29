@@ -27,3 +27,20 @@ Status: bygget på grenen `systembygger-grundsystemer`.
 | Invit eller bedre, 10+, 4+ trumf | Wikipedia, Jacoby 2NT (afsnittet om invitational raise) |
 
 Åbne punkter: Wikipedia angiver "normally at least 12 HCP" for Stenberg; valget skriver "åbningsstyrke" uden tal. Barons 2NT (16+) er udeladt.
+
+## Flere færdige svar (29. december 2026)
+
+Frank bad om færre ubesvarede spørgsmål og valgte at bygge ACOL, SAYC, Nordisk Standard og Center-system først. Skabelonerne får nu også svar, der ikke står på systemkortet, men i systemets egen kilde; kilden står ved hver blok i `tools/bygge_systembygger_skabeloner.mjs`. Tier kilden, står spørgsmålet tomt. Kortets svar ændres ikke, og gemte systemer røres ikke.
+
+| System | Kilde (læst 29. december 2026) | Siden »Tjek kortet«: mangler før → efter |
+| --- | --- | --- |
+| ACOL | EBU, Bridge for All Acol, Level 2 System File (2014): https://www.ebu.co.uk/documents/laws-and-ethics/convention-cards/Modern%20Acolv2.pdf | 55 → 18 |
+| SAYC | ACBL's SAYC-hæfte, gengivet på https://www.sao.ru/hq/dim/bridge/biddings/natural/bridgebsysyellowcard.html | 55 → 37 |
+| Nordisk Standard | Danmarks Bridgeforbunds folder Systemoversigt Nordisk Standard | 66 → 40 |
+| Center-system | Sven Gerlith, Centersystemet (Offensive og defensive meldinger) | 64 → 47 |
+
+Tolkede svar: ACOL 29 (spring med fire trumf efter overføring); Nordisk 4 (5-3-3-2 kan indeholde en femfarve i major).
+
+Åbent: Dansk Bridge Standard, 2 over 1, Polsk klør og Præcisionsklør er ikke gennemgået spørgsmål for spørgsmål.
+
+På det lille kort er nogle af de nye svar ved 1♥ og 1♠ taget fra (`udenLille`), så skriften i cellen ikke bliver mindre.

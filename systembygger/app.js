@@ -228,7 +228,7 @@ function start() {
   };
   const videre = SIDER.find((s) => mangler(s, sys, valgData)) || SIDER[0];
   return [overskrift('Hvilket system spiller I?'),
-    el('p', { class: 'sb-intro' }, 'Det system, der ligner mest, udfylder de første svar. Alt kan ændres bagefter.'),
+    el('p', { class: 'sb-intro' }, 'Det system, der ligner mest, udfylder en del af svarene med systemets standard. Det er ikke jeres aftale, før I har set dem igennem sammen. Alt kan ændres.'),
     tilbudt ? el('div', { class: 'sb-besked', role: 'status' }, `Skabelonen ${tilbudt[1]} er ikke indlæst, da der allerede er udfyldt noget. `, knap(`Indlæs ${tilbudt[1]}`, () => vaelg(tilbudt)())) : null,
     erUdfyldt() ? el('p', { class: 'sb-efter' }, knap(`Fortsæt: ${videre.kort}`, () => gaaTil(videre.id), 'sb-knap pri'), el('span', { class: 'sb-note' }, 'Et nyt valg herunder erstatter de svar, der allerede er givet.')) : null,
     el('div', { class: 'sb-aaben' }, el('ul', {}, SKABELONER.map((s) => svarKnap([s[1], s[2]], valgtSystem === s[0], vaelg(s), { id: s[0] })))),
