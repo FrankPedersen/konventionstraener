@@ -72,7 +72,7 @@ page = """<!DOCTYPE html>
 <!-- Genereret fra Claude Design-eksporten »2 over 1 - Moderne majorstotte.html« (udgave 3).
      Opdatering: eksportér igen fra Claude Design og kør tools/import_design.py. -->
 <link rel="stylesheet" href="../assets/fonts/tekst.css">
-<link rel="stylesheet" href="../assets/doc-sg.css?v=2026-10-18">
+<link rel="stylesheet" href="../assets/doc-sg.css?v=2026-12-29">
 </head>
 <body>
 <header class="top"><div class="in">

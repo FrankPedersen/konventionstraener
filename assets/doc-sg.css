@@ -108,8 +108,11 @@ main h2, main h3, main h4{ overflow-wrap:anywhere; hyphens:auto; }
 
 /* knapper: udskriv / Word / Markdown (assets/doc-export.js) */
 .export-bar{ display:flex; flex-wrap:wrap; gap:var(--sg-space-sm); margin-top:var(--sg-space-xl); }
-.export-bar button{ font:600 .875rem/1.25rem var(--sg-sans); border:0; border-radius:var(--sg-radius-xl); padding:var(--sg-space-sm) var(--sg-space-lg);
+.export-bar button{ min-height:44px; font:600 .875rem/1.25rem var(--sg-sans); border:0; border-radius:var(--sg-radius-xl); padding:var(--sg-space-sm) var(--sg-space-lg);
                     background:var(--sg-canvas-soft); color:var(--sg-ink); cursor:pointer; }
+.hero .m a{ display:inline-flex; align-items:center; min-height:44px; }
+/* trykflader mindst 44 px på mobil og tablet; på pc er indholdslisten kompakt med vilje */
+@media (max-width:999px){ .toc a.lp, .toc a.li{ display:block; min-height:44px; padding-top:var(--sg-space-md); padding-bottom:var(--sg-space-md); } }
 .export-bar button:hover{ box-shadow:inset 0 0 0 1px var(--sg-ink); }
 .export-bar button.primary{ background:var(--sg-primary); color:var(--sg-on-primary); }
 .export-bar button.primary:hover{ background:var(--sg-primary-active); box-shadow:none; }
