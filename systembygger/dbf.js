@@ -14,13 +14,13 @@ const V = 95.6, MIDT = 195.9, DELER = 296.2, HV = 298.1, H = 499.3;
 const AABNINGER = [['1♣', 4, 2, 114, ['1c']], ['1♦', 6, 2, 114, ['1d']], ['1♥', 8, 2, 114, ['1h']], ['1♠', 10, 1, 114, ['1s']], ['1UT', 11, 2, 118, ['1nt']], ['2♣', 13, 2, 114, ['2c']],
   ['2♦', 15, 1, 114, ['2d']], ['2♥', 16, 1, 114, ['2h']], ['2♠', 17, 1, 114, ['2s']], ['2UT', 18, 1, 118, ['2nt']], ['3/4 i farve', 19, 1, 136, ['3c', '3d', '3h', '3s', '4c', '4d', '4h', '4s']], ['3UT', 20, 1, 118, ['3nt']]];
 // Nederst til venstre: [mærke, første række, antal rækker, tekststart, rubrikker]
-const NEDERST = [['Spec. dobl.', 21, 2, 137, ['specielle-doblinger', 'oplysningsdobling']], ['Slemkonv.', 23, 2, 136, ['slemkonventioner']], ['Øvr. konv.', 25, 2, 134, ['vigtige-oplysninger', 'kravsituationer', 'aabent-forsvar']]];
+const NEDERST = [['Spec. dobl.', 21, 2, 140.5, ['specielle-doblinger', 'oplysningsdobling']], ['Slemkonv.', 23, 2, 138, ['slemkonventioner']], ['Øvr. konv.', 25, 2, 136.5, ['vigtige-oplysninger', 'kravsituationer', 'aabent-forsvar']]];
 // Højre side: [mærke, række, antal rækker, tekststart, rubrikker]
-const HOEJRE = [['1UT', 1, 1, 317, ['indmelding-1nt']], ['svar', 2, 1, 320, ['indmelding-1nt-svar']], ['Simpel indmelding', 3, 1, 365, ['indmeldinger']], ['Direkte overmelding', 4, 2, 371, ['cuebid']],
-  ['Majorspring', 6, 1, 343, ['springindmeldinger']], ['Minorspring', 7, 1, 343, ['minorspring']], ['Mod 1UT', 8, 2, 337, ['mod-sans']], ['Mod Multi 2♦', 10, 1, 347, ['mod-multi']], ['Mod svag 2-åbn.', 11, 1, 361, ['mod-spaerreaabning']],
-  ['Mod svag 3/4-åbn.', 12, 1, 367, ['mod-spaer-34']], ['Øvr. konv.', 13, 1, 338, ['efter-od', 'mod-kunstige']], ['1. udspil mod farve', 14, 1, 367, ['udspil-farve', 'udspil-farve-makker']], ['1. udspil mod UT', 15, 1, 361, ['udspil-sans', 'udspil-sans-makker']],
-  ['Senere udspil', 16, 1, 350, ['udspil-senere', 'udspil-senere-makker']], ['Kald', 17, 1, 320, ['sig-farve-1-makker', 'sig-sans-1-makker']], ['Markering', 18, 1, 338, ['sig-beskrivelse']],
-  ['1. afkast', 19, 1, 332, ['sig-farve-1-afkast', 'sig-sans-1-afkast']], ['Farveskift', 20, 1, 337, ['farveskift']]];
+const HOEJRE = [['1UT', 1, 1, 320, ['indmelding-1nt']], ['svar', 2, 1, 320, ['indmelding-1nt-svar']], ['Simpel indmelding', 3, 1, 370, ['indmeldinger']], ['Direkte overmelding', 4, 2, 376, ['cuebid']],
+  ['Majorspring', 6, 1, 346.5, ['springindmeldinger']], ['Minorspring', 7, 1, 346.5, ['minorspring']], ['Mod 1UT', 8, 2, 338, ['mod-sans']], ['Mod Multi 2♦', 10, 1, 350, ['mod-multi']], ['Mod svag 2-åbn.', 11, 1, 364.5, ['mod-spaerreaabning']],
+  ['Mod svag 3/4-åbn.', 12, 1, 371, ['mod-spaer-34']], ['Øvr. konv.', 13, 1, 340.5, ['efter-od', 'mod-kunstige']], ['1. udspil mod farve', 14, 1, 372.5, ['udspil-farve', 'udspil-farve-makker']], ['1. udspil mod UT', 15, 1, 365, ['udspil-sans', 'udspil-sans-makker']],
+  ['Senere udspil', 16, 1, 353.5, ['udspil-senere', 'udspil-senere-makker']], ['Kald', 17, 1, 321, ['sig-farve-1-makker', 'sig-sans-1-makker']], ['Markering', 18, 1, 340.5, ['sig-beskrivelse']],
+  ['1. afkast', 19, 1, 335, ['sig-farve-1-afkast', 'sig-sans-1-afkast']], ['Farveskift', 20, 1, 339.5, ['farveskift']]];
 export const UDSPIL = [['E K', 'B 10 x', 'D x'], ['E K x', '10 9 x', '10 x'], ['K D B', 'K B 10', 'x x'], ['K D x', 'K 10 9', 'x x x'], ['D B 10', 'D x x', 'x x x x'], ['D B x', '10 x x', 'D x x x'], ['B 10 9', 'D B', 'D x x x x']];
 
 const boks = (x0, x1, række, antal) => ({ x: x0, y: Y[række], b: x1 - x0, h: Y[række + antal] - Y[række] });
@@ -64,8 +64,8 @@ export function kortTekster(system, valgData, rubrikker) {
     if (c.person === 'numre') return { ...c, tekst: ['spiller1', 'spiller2'].map((k) => dbfNummer(system, k)).filter(Boolean).join(' / ') };
     if (c.person) return { ...c, tekst: String((system.navne || {})[c.person] || '').trim() };
     // Linjens eget navn gentages ikke: "1NT: 15–17 hp" bliver til "15–17 hp" på 1UT-linjen.
-    const eget = c.navn.match(/^(1UT|2UT|2♣)/)?.[1].replace('UT', 'NT');
-    const dele = c.rubrikker.flatMap((r) => (svar[r] || '').split(/\n|; /)).map((t) => t.trim()).map((t) => (eget && t.startsWith(eget + ': ') ? t.slice(eget.length + 2) : t)).filter(Boolean);
+    const eget = c.navn.match(/^(\dUT|\d[♣♦♥♠])/)?.[1].replace('UT', 'NT');
+    const dele = c.rubrikker.flatMap((r) => (svar[r] || '').split(/\n|; /)).map((t) => t.trim()).map((t) => (eget && t.startsWith(eget + ': ') ? t.slice(eget.length + 2) : c.navn === 'Mod 1UT' ? t.replace(' mod 1NT:', ':') : c.navn === '1UT' ? t.replace(/^1NT-indmelding: /, '') : t)).filter(Boolean);
     return { ...c, dele: [...new Set(dele)], tekst: [...new Set(dele)].join('; ') };
   });
   // Længde, kunstig og negativ dobling er det store korts kolonner; på det lille kort står de i beskrivelsen.

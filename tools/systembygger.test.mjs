@@ -35,7 +35,7 @@ test('alle moduler peger på kort og rubrikker, der findes', () => {
 test('skabelonerne er gyldige og uden rigtige navne', () => {
   const filer = readdirSync(new URL('../systembygger/data/skabeloner/', import.meta.url));
   assert.ok(filer.includes('makker2.json') && filer.includes('tomt.json'));
-  for (const n of ['2-over-1', 'center-system', 'dansk-bridge-standard', 'nordisk-standard', 'praecisionskloer', 'polsk-klor']) assert.ok(filer.includes(n + '.json'), n);
+  for (const n of ['2-over-1', 'center-system', 'dansk-bridge-standard', 'nordisk-standard', 'praecisionskloer', 'polsk-klor', 'acol', 'sayc']) assert.ok(filer.includes(n + '.json'), n);
   const valg = laes('data/valg.json');
   for (const f of filer) {
     const s = laes('data/skabeloner/' + f);
@@ -110,14 +110,16 @@ test('Bilag A samles af de valgte modulers kort', () => {
 import { valgLinjer, effektiveSvar, valgStatus, oversigt, tommeRubrikker, bluffTekst } from '../systembygger/logik.js';
 const valgData = laes('data/valg.json');
 
-test('der er 66 felter med unikke id, nummer 1–66 og et mål, der findes', () => {
+test('der er 80 felter med unikke id, nummer 1–80, et spørgsmål og linjer, der findes', () => {
   const ids = new Set(rubrikker.map((r) => r.id));
-  assert.equal(valgData.felter.length, 66);
-  assert.deepEqual(valgData.felter.map((f) => f.nr).sort((a, b) => a - b), Array.from({ length: 66 }, (_, i) => i + 1));
-  assert.equal(new Set(valgData.felter.map((f) => f.id)).size, 66);
+  assert.equal(valgData.felter.length, 80);
+  assert.deepEqual(valgData.felter.map((f) => f.nr).sort((a, b) => a - b), Array.from({ length: 80 }, (_, i) => i + 1));
+  assert.equal(new Set(valgData.felter.map((f) => f.id)).size, 80);
   for (const f of valgData.felter) {
-    assert.ok(ids.has(f.maal), `${f.id}: mål ${f.maal}`);
-    assert.ok(f.valg.length >= 2, f.id);
+    for (const m of [f.maal, ...(f.naar || []).map((n) => n[2]), ...f.valg.flatMap((o) => o.maal || [])]) assert.ok(ids.has(m), `${f.id}: mål ${m}`);
+    assert.ok(f.valg.length >= 1, f.id);
+    assert.match(f.spoergsmaal, /\?$/, f.id);
+    for (const [id, valg] of f.naar || []) { const a = valgData.felter.find((x) => x.id === id); assert.ok(valg.every((v) => a.valg.some((o) => o.id === v)), f.id); }
   }
 });
 
@@ -162,7 +164,7 @@ test('eget svar i guiden bevares sammen med valgenes tekst, og status tæller be
   const e = effektiveSvar(s, valgData, rubrikker);
   assert.ok(e[f.maal].includes(f.valg[0].kort) && e[f.maal].includes('Noter'));
   assert.equal(status({ svar: e }, rubrikker).udfyldt, 1);
-  assert.deepEqual(valgStatus(s, valgData), { besvaret: 1, i_alt: 66 });
+  assert.deepEqual(valgStatus(s, valgData), { besvaret: 1, i_alt: valgData.felter.filter((x) => !x.valgfri && !x.naar).length });
 });
 
 test('import afviser ukendte felter og valg, flere valg i et enkeltvalg og udelukkede valg', () => {
@@ -186,7 +188,7 @@ test('Markdown og oversigt indeholder valgene; typen giver farven; rå HTML undg
   assert.match(md, /Namyats/);
   assert.doesNotMatch(md, /<b>/);
   const o = oversigt(s, valgData);
-  assert.equal(o.reduce((n, g) => n + g.rader.length, 0), 66);
+  assert.equal(o.reduce((n, g) => n + g.rader.length, 0), 80);
   const r = o.flatMap((g) => g.rader).find((x) => x.nr === 12);
   assert.equal(r.type, 's');
   assert.equal(o.flatMap((g) => g.rader).find((x) => x.nr === 1).tekst, '');
@@ -217,7 +219,7 @@ test('kortets celler peger på rubrikker, der findes, ligger på arket og overla
 });
 
 test('hver skabelon udfylder kortet, gentager intet i en celle, og intet står uden plads', () => {
-  for (const n of ['2-over-1', 'center-system', 'dansk-bridge-standard', 'nordisk-standard', 'praecisionskloer', 'polsk-klor']) {
+  for (const n of ['2-over-1', 'center-system', 'dansk-bridge-standard', 'nordisk-standard', 'praecisionskloer', 'polsk-klor', 'acol', 'sayc', 'makker2']) {
     const { celler, udenPlads } = kortTekster(laes(`data/skabeloner/${n}.json`), valgData, rubrikker);
     assert.ok(celler.find((c) => c.navn === 'Grundsystem').tekst, n);
     assert.equal(celler.find((c) => c.navn === 'Medlemsnumre').tekst, '', 'uden DBf-nr. er feltet tomt');
@@ -283,15 +285,105 @@ test('Bluff-afkrydsningen kommer i rubrikken og i dokumentet uden at savne plads
 });
 
 test('hvert valgfelt og hver linje på det lille kort hører til præcis én udfyldningsside', async () => {
-  const { SIDER, tekstfelter, mangler } = await import('../systembygger/sider.js');
+  const { SIDER, tekstfelter, mangler, raekker } = await import('../systembygger/sider.js');
   const { felter } = await import('../systembygger/dbf.js');
   const valgData = laes('data/valg.json');
-  assert.equal(SIDER.length, 8);
+  assert.equal(SIDER.length, 7);
   assert.deepEqual(SIDER.flatMap((s) => s.felt).sort((a, b) => a - b), valgData.felter.map((f) => f.nr).sort((a, b) => a - b));
   const linjer = SIDER.flatMap((s) => s.linjer);
   assert.equal(new Set(linjer).size, linjer.length);
   assert.deepEqual([...new Set(felter().celler.filter((c) => c.rubrikker.length).map((c) => c.navn))].sort(), [...linjer].sort());
   const tom = tomtSystem();
-  assert.equal(SIDER.reduce((n, s) => n + mangler(s, tom, valgData), 0), valgData.felter.length + 4);
+  // Spillerne og de to udspilstabeller tæller med; valgfrie spørgsmål og spørgsmål om bestemte åbninger gør ikke.
+  assert.equal(SIDER.reduce((n, s) => n + mangler(s, tom, valgData), 0), valgData.felter.filter((f) => !f.valgfri && !f.naar).length + 3);
+  assert.equal(raekker(SIDER[0], tom, valgData)[0].id, 'jer', 'navne og bluff er det første spørgsmål');
   assert.ok(tekstfelter(SIDER[1], tom, valgData).some((t) => t.rubrik === 'aab-1h-besk'));
+});
+
+// ---------- Ét spørgsmål ad gangen og de nye valg (SPEC-systembygger-spoergsmaal.md) ----------
+import { udfyldSaet, synligt } from '../systembygger/logik.js';
+import { naeste, SIDER as ALLE } from '../systembygger/sider.js';
+import { standardudspil } from '../systembygger/udspil.js';
+import { UDSPIL } from '../systembygger/dbf.js';
+const nr = (n) => valgData.felter.find((f) => f.nr === n);
+const med = (valg) => ({ ...tomtSystem(), valg: Object.fromEntries(Object.entries(valg).map(([n, v]) => [nr(Number(n)).id, typeof v === 'string' ? { v: [...v], eget: '' } : v])) });
+
+test('hvert konventionskort har en plads i systemkortet eller en begrundelse', () => {
+  const daekning = laes('data/kort-daekning.json');
+  const direkte = new Set(valgData.felter.flatMap((f) => f.valg.map((o) => o.kortId)));
+  const filer = readdirSync(new URL('../systembygger/data/skabeloner/', import.meta.url));
+  const indeks = JSON.parse(readFileSync(new URL('../data/kort/index.json', import.meta.url), 'utf8'));
+  const ids = (Array.isArray(indeks) ? indeks : Object.values(indeks).find(Array.isArray)).map((k) => (typeof k === 'string' ? k : k.id).replace('.json', ''));
+  const uden = ids.filter((id) => !direkte.has(id) && !daekning.daekket[id] && !daekning.uden[id] && !(id.startsWith('grundsystem-') && filer.includes(id.replace('grundsystem-', '') + '.json')));
+  assert.deepEqual(uden, [], 'nye kort får et valg i tools/bygge_systembygger_valg.mjs eller en linje i systembygger/data/kort-daekning.json');
+  for (const [id, sted] of Object.entries(daekning.daekket)) {
+    const [, felt, valg] = sted.match(/^(v\d+)([a-z])$/);
+    assert.ok(valgData.felter.find((f) => f.id === felt)?.valg.some((o) => o.id === valg), `${id}: ${sted}`);
+  }
+  for (const id of [...Object.keys(daekning.daekket), ...Object.keys(daekning.uden)]) assert.ok(ids.includes(id), `${id} findes ikke`);
+});
+
+test('hver modspilsaftale kan vælges', () => {
+  const data = JSON.parse(readFileSync(new URL('../data/modspilsaftaler.json', import.meta.url), 'utf8'));
+  const valgte = new Set(valgData.felter.flatMap((f) => f.valg.map((o) => o.aftale)).filter(Boolean));
+  const alle = data.kategorier.flatMap((k) => k.metoder.map((m) => `${k.id}/${m.id}`));
+  assert.deepEqual(alle.filter((a) => !valgte.has(a)), []);
+  assert.deepEqual([...valgte].filter((a) => !alle.includes(a)), []);
+});
+
+test('hvert grundsystem på Grundsystemer-siden har en skabelon, og hver skabelon står på Start', () => {
+  const side = readFileSync(new URL('../grundsystemer/index.html', import.meta.url), 'utf8');
+  const app = readFileSync(new URL('../systembygger/app.js', import.meta.url), 'utf8');
+  const links = [...side.matchAll(/\?skabelon=([\w-]+)/g)].map((m) => m[1]);
+  assert.equal(links.length, [...side.matchAll(/<section class="panel" id="system-/g)].length);
+  for (const f of readdirSync(new URL('../systembygger/data/skabeloner/', import.meta.url))) assert.ok(app.includes(`['${f.replace('.json', '')}', '`), f);
+  for (const l of links) assert.ok(app.includes(`['${l}', '`), l);
+});
+
+test('2NT-svaret på en svag 2-åbning stilles kun efter svage åbninger og skrives på deres linjer', () => {
+  const f = nr(71), svar = (s) => effektiveSvar(s, valgData, rubrikker);
+  assert.ok(!synligt(f, tomtSystem()));
+  const svag = med({ 7: 'a', 8: 'b', 71: 'a' });
+  assert.ok(synligt(f, svag));
+  assert.match(svar(svag)['aab-2h-svar'], /Ogust/);
+  assert.equal(svar(svag)['aab-2s-svar'], undefined);
+  assert.ok(!synligt(f, med({ 6: 'a', 7: 'b', 8: 'b' })), 'ikke ved Multi og Muiderberg');
+  assert.ok(synligt(nr(72), med({ 6: 'a' })) && synligt(nr(73), med({ 7: 'b' })));
+  assert.equal(svar(med({ 7: 'b', 71: 'a' }))['aab-2h-svar'], undefined, 'et skjult svar kommer ikke på kortet');
+  assert.ok(synligt(f, med({ 7: { v: [], eget: '2♥: svag to, 6 kort, 6–9 hp' } })), 'også når den svage to er skrevet med egne ord');
+});
+
+test('en konvention over flere felter udfylder de tomme felter og rører ikke de besvarede', () => {
+  const s = med({ 44: 'c', 46: 'd' });
+  assert.deepEqual(udfyldSaet(s, valgData, 'brozel').map((f) => f.nr).sort(), [45, 78]);
+  assert.deepEqual(s.valg.v46.v, ['d']);
+  assert.deepEqual(validerSystem(s, rubrikker, moduler, valgData), []);
+  assert.deepEqual(udfyldSaet(s, valgData, undefined), []);
+});
+
+test('standardudspil følger aftalerne', () => {
+  const kort = (s, hvor) => Object.fromEntries(Object.entries(standardudspil(s, valgData, hvor)).map(([k, i]) => { const [r, c] = k.split('-').map(Number); const t = UDSPIL[r][c]; return [t, `${t.split(' ')[i]}${i}`]; }));
+  const std = kort(tomtSystem(), 'farve');
+  assert.equal(std['E K x'], 'E0'); assert.equal(std['K D B'], 'K0'); assert.equal(std['K B 10'], 'B1'); assert.equal(std['x x x x'], 'x3'); assert.equal(std['D x x x x'], 'x3'); assert.equal(std['D x x'], 'x2');
+  assert.equal(std['10 x x'], undefined, 'aftalen afgør det ikke');
+  const rus = med({ 67: 'b', 52: 'b', 51: 'd' });
+  assert.equal(kort(rus, 'farve')['E K x'], 'K1'); assert.equal(kort(rus, 'farve')['E K'], 'E0'); assert.equal(kort(rus, 'farve')['K 10 9'], undefined);
+  assert.equal(kort(rus, 'farve')['D x x x x'], 'x4'); assert.equal(kort(rus, 'farve')['x x x'], 'x2');
+  assert.equal(kort(rus, 'sans')['E K x'], 'E0', 'Rusinow gælder kun mod farve');
+  assert.equal(kort(rus, 'sans')['x x x'], 'x1'); assert.equal(kort(rus, 'sans')['x x x x'], 'x1'); assert.equal(kort(rus, 'sans')['10 x x'], 'x2');
+  const ala = kort(med({ 67: 'c' }), 'sans');
+  assert.equal(ala['K D x'], 'D1'); assert.equal(ala['K D B'], 'K0'); assert.equal(ala['E K'], undefined);
+  assert.equal(kort(med({ 67: { v: [], eget: 'Egen' }, 52: { v: [], eget: '', tomt: true } }), 'farve')['K D B'], undefined);
+  for (const s of [tomtSystem(), rus]) for (const h of ['farve', 'sans']) assert.deepEqual(validerSystem({ ...s, udspil: { [h]: standardudspil(s, valgData, h) } }, rubrikker, moduler, valgData), []);
+});
+
+test('næste spørgsmål er det næste ubesvarede, derefter det første, der mangler', () => {
+  const s = med({ 2: 'a' });
+  const side = ALLE[0];
+  assert.equal(naeste(side, s, valgData, 'jer'), 'f1');
+  assert.equal(naeste(side, s, valgData, 'f1'), 'f57');
+  assert.equal(naeste(side, s, valgData, 'f32'), 'jer');
+  const major = ALLE[1];
+  assert.equal(naeste(major, s, valgData, 'f31'), 'f75', 'valgfrie spørgsmål stilles på vejen');
+  assert.ok(naeste(major, s, valgData, 'f75') !== 'f75');
 });

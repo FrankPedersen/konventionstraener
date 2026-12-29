@@ -81,6 +81,7 @@ Konventionstrænerens specer. De ligger på GitHub, men ikke på www.kontraktbri
 - [SPEC-systembygger-dbf-stort.md](SPEC-systembygger-dbf-stort.md) – Systembygger: det store systemkort, egen tegning, to liggende A4-sider; Frank 23. dec 2026.
 - [SPEC-systembygger-forloeb.md](SPEC-systembygger-forloeb.md) – Systembygger: fanerne samlet i fire trin med niveauvalg; Frank 23. dec 2026.
 - [SPEC-systembygger-sider.md](SPEC-systembygger-sider.md) – Systembygger: udfyldning på 8 sider i kortets rækkefølge; Frank 28. dec 2026.
+- [SPEC-systembygger-spoergsmaal.md](SPEC-systembygger-spoergsmaal.md) – Systembygger: ét spørgsmål ad gangen, alle konventioner og modspilsaftaler som valg, standardudspil, ACOL og SAYC; Frank 29. dec 2026.
 - [SPEC-vaelg-flere.md](SPEC-vaelg-flere.md) – Vælg flere: blandede doblinger (også Lightner) fra Træn; Franks valg 23. dec 2026.
 - [SPEC-gentag-fejl.md](SPEC-gentag-fejl.md) – Gentag dine fejl: forkerte opgavetyper kommer igen med nye hænder efter 1, 3 og 7 dage; Frank 23. dec 2026.
 - [SPEC-ass-over-2nt.md](SPEC-ass-over-2nt.md) – Amerikansk Stayman over 2NT i træneren ff-ass; 4-4 efter 3♦ meldes 3♥ (23. december 2026).

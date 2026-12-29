@@ -42,7 +42,7 @@ UNDTAGELSER = [
     # Knapper og links
     'Udskriv det lille kort',
     'Udskriv det store kort',
-    re.compile(r'^Fortsæt$'),
+    re.compile(r'^Fortsæt:?$'),
     'Skift',
     'Træn Jacoby 2NT →', 'Vælg system', 'Vælg grundsystem', 'Byg aftale med systemet',
     'Spec. dobl.',
@@ -86,6 +86,7 @@ UNDTAGELSER = [
     # Meldebordet (SPEC-meldebord.md): knapperne, meldeboksens Dobl og valget Øv alene
     'Start spillet', 'Meld', 'Dobl', 'Kopiér link', 'Kopiér meldeforløb', 'Eksportér PBN', 'Afbryd spillet', 'Øv alene (begge pladser)',
     # Systembygger (SPEC-systembygger.md): fanerne og knapperne
+    'Tjek kortet', 'Se kortet', 'Udfyld standardudspil', 'Ryd tabellen', 'Vis kortet stort', 'Vis igen på det lille kort', 'Skjul på det lille kort', 'Spring over', 'Læs om', 'Vælg',
     'Start', 'Udfyld', 'Tjek', 'Hent og gem', 'Gem og print', 'Hent en gemt fil', 'Hold', 'Svar', 'Slet alt', 'Hent som systemfil', 'Hent som Word', 'Hent som HTML', 'Udskriv oversigtsark', 'Hent som Markdown', 'Udskriv eller gem som PDF', 'Næste tomme', 'Forrige', 'Næste',
     'Gå til bordet', 'Prøv igen', 'Kopiér rumlinket', 'Skift til link på skift', 'Spil med link på skift',
     # Blandede doblinger (SPEC-vaelg-flere.md): knappen og linket
@@ -97,7 +98,9 @@ FALSKE_TRÆF = [
     # Navne på valg og felter i systembyggeren og trænerne (navneord, ikke instruktioner).
     re.compile(r'^Spring (er naturlige|i (en )?ny farve|til \d)', re.I),
     re.compile(r'^Svar og (genmeldinger|fortsættelse beskrives)'),
-    re.compile(r'^Svar på (1NT|2NT|stærk 2♣)'),
+    re.compile(r'^Svar på (1NT|2NT|stærk 2♣|Multi 2♦|Muiderberg)'),
+    re.compile(r'^svar( mangler|, når de melder over 4NT)'),
+    re.compile(r'^spring viser\b'),
     re.compile(r'^Spring i ny farve er\b', re.I),
     re.compile(r'^Hold i farven\b'),
 ]

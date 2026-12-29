@@ -92,6 +92,29 @@ skabelon('polsk-klor', {
   },
 });
 
+// ---------- ACOL ----------
+const mA = (k) => major('', k, '4+, 12–19', '3M 10–12 (4+)', 'Trin 12–15/16–18/19+', '4');
+skabelon('acol', {
+  valg: {
+    1: 'c', 2: 'a', 57: EGET('4+ klør, 12–19 hp'), 58: EGET('4+ ruder, 12–19 hp'), 3: 'b', 4: 'b', 5: EGET('2♣: kunstig, 23+ hp'),
+    6: EGET('2♦: svag to, 6 kort, 6–9 hp'), 7: EGET('2♥: svag to, 6 kort, 6–9 hp'), 8: EGET('2♠: svag to, 6 kort, 6–9 hp'), 9: EGET('2NT: 20–22 hp, jævn'),
+    14: 'c', 15: 'b', 16: 'b', 17: 'b', 19: EGET('3NT: 13–15 hp, jævn med hold'), 20: ['a', 'c'], 23: 'b',
+    59: EGET('1NT 8–9, 2NT 11–12, 3NT 13–15'), 60: EGET('1NT 6–9, 2NT 11–12, 3NT 13–15'), 32: 'a',
+  },
+  svar: { grundsystem: 'ACOL', 'aab-1c-min': '4', 'aab-1d-min': '4', ...mA('1h'), ...mA('1s') },
+});
+
+// ---------- SAYC ----------
+const mS = (k) => major('', k, '5+, 12–21', '3M 10–11 (3+)', 'Trin 12–15/16–18/19+');
+skabelon('sayc', {
+  valg: {
+    1: 'a', 2: 'a', 57: 'a', 58: 'b', 3: 'a', 4: 'a', 5: EGET('2♣: kunstig, 22+ hp'), 6: 'b', 7: 'a', 8: 'a', 9: 'a', 11: 'b',
+    14: 'c', 15: 'a', 16: 'b', 19: EGET('3NT: 15–17 hp, jævn, 2 trumf'), 20: ['a', 'c'], 23: 'b',
+    59: EGET('1NT 6–9, 2NT 13–15 UK, 3NT 16–17'), 60: EGET('1NT 6–9, 2NT 13–15 UK, 3NT 16–17'), 32: EGET('Revers: 17+ hp, rundekrav'),
+  },
+  svar: { grundsystem: 'SAYC', 'aab-1c-min': '3', 'aab-1d-min': '3', ...mS('1h'), ...mS('1s') },
+});
+
 // ---------- Eksempel med mange konventioner (data/skabeloner/makker2.json) ----------
 // Valgene følger modulerne nedenfor; hvor et felt ikke har et valg, der passer, står det som eget valg.
 skabelon('makker2', {
@@ -99,7 +122,7 @@ skabelon('makker2', {
     'ff-dont', 'ff-lebensohl', 'ff-michaels', 'splinter', 'ff-trial-bids', 'bekkasin', 'ff-two-over-one', 'ff-fast-arrival',
     'ff-staerke-genmeldinger', 'ff-revers', 'ff-genaabning', 'ff-doblinger', 'ff-revideret-omvendt-bergen', 'ff-2kl', 'ff-kravpas'],
   valg: { 1: 'b', 2: 'a', 3: 'a', 4: 'a', 5: 'a', 6: 'd', 7: 'a', 8: 'a', 9: 'a', 14: 'b', 15: 'a', 16: 'a', 17: 'd',
-    18: EGET('3♣: 3 trumf, 3♦: 4+, 10–12 sp'), 20: ['b', 'c', 'g'], 23: 'a', 26: 'a', 27: 'a', 31: 'a', 32: 'a', 34: 'a', 41: 'a', 42: 'a',
-    44: 'b', 45: 'c', 46: 'c' },
+    18: 'd', 20: ['b', 'c', 'g'], 21: 'a', 23: 'a', 26: 'a', 27: 'a', 31: 'a', 32: 'a', 34: 'a', 36: 'a', 41: 'a', 42: 'a',
+    44: 'b', 45: 'c', 46: 'c', 62: 'a', 71: 'a', 75: ['a', 'c', 'd'], 76: ['f'], 78: 'c' },
   svar: {},
 });

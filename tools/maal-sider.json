@@ -5,7 +5,13 @@
     {"navn": "kortet bag ⓘ åbent", "sti": "traener.html?k=bergen", "klik": ["button.kk-i"]},
     {"navn": "Multi-svar efter et svar", "sti": "multi-svar-traener.html", "klik": ["button.bopt"], "vent": "button.bopt.correct"},
     {"navn": "Meldebordet i gang", "sti": "meldebord/", "klik": [{"skriv": "select[data-f=mode]", "vaerdi": "alene"}, "[data-h=start]"]},
-    {"navn": "Systembyggeren med et valgt system", "sti": "systembygger/", "klik": [{"klik": "button.sb-system", "tekst": "2 over 1"}], "vent": "button.sb-chipknap"},
+    {"navn": "Systembyggeren, spillerne og bluff", "sti": "systembygger/", "klik": [{"klik": ".sb-svar button", "tekst": "2 over 1"}], "vent": ".sb-jer"},
+    {"navn": "Systembyggeren, et spørgsmål med flere svar", "sti": "systembygger/?skabelon=acol", "klik": [".sb-linje[data-id=f59]"], "vent": ".sb-aaben[data-id=f59]"},
+    {"navn": "Systembyggeren, udspilstabellen", "sti": "systembygger/?skabelon=acol", "klik": [{"klik": ".sb-skift", "valgfri": true}, "[data-kap=udspil]", ".sb-linje[data-id=u-farve]", {"klik": ".sb-aaben button", "tekst": "Udfyld standardudspil", "valgfri": true}], "vent": ".sb-komb"},
+    {"navn": "Systembyggeren, kortet stort", "sti": "systembygger/?skabelon=sayc", "klik": [{"klik": ".sb-bund button", "valgfri": true}, {"klik": ".sb-kortet .sb-link", "valgfri": true}], "vent": "dialog .sb-kortramme"},
+    {"navn": "Systembyggeren, Tjek kortet", "sti": "systembygger/?skabelon=sayc", "klik": [{"klik": ".sb-skift", "valgfri": true}, "[data-kap=tjek]"], "vent": ".sb-stort .sb-kortramme"},
+    {"navn": "Systembyggeren, Gem og print", "sti": "systembygger/?skabelon=sayc", "klik": [{"klik": ".sb-skift", "valgfri": true}, "[data-kap=gem]"], "vent": ".sb-streg"},
+    {"navn": "Systembyggeren, Alle rubrikker", "sti": "systembygger/?skabelon=sayc", "klik": [{"klik": ".sb-skift", "valgfri": true}, "[data-kap=rubrikker]"], "vent": ".sb-del textarea"},
     {"navn": "konventionskort, Kompakt", "sti": "kort/bergen.html", "klik": ["[role=tab][data-v=kompakt]"], "vent": "#v-kompakt"},
     {"navn": "konventionskort, Skabelonen", "sti": "kort/bergen.html", "klik": [{"klik": "[role=tab][data-v=skabelon]"}], "vent": "#v-skabelon"}
   ]
