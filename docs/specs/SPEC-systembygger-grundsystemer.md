@@ -41,6 +41,19 @@ Frank bad om færre ubesvarede spørgsmål og valgte at bygge ACOL, SAYC, Nordis
 
 Tolkede svar: ACOL 29 (spring med fire trumf efter overføring); Nordisk 4 (5-3-3-2 kan indeholde en femfarve i major).
 
-Åbent: Dansk Bridge Standard, 2 over 1, Polsk klør og Præcisionsklør er ikke gennemgået spørgsmål for spørgsmål.
+### De sidste fire systemer (29. december 2026)
+
+Kun åbninger, svar og videre forløb. Det, kilderne ikke siger klart, eller hvor de er uenige, står tomt.
+
+| System | Kilde | Siden »Tjek kortet«: mangler før → efter |
+| --- | --- | --- |
+| Dansk Bridge Standard | Torben Erlandsson, Dansk Bridge Standard (rev. 2009): http://vodskov.wp.bridge.dk/wp-content/uploads/sites/6/2014/11/DBS.pdf | 69 → 54 |
+| 2 over 1 | https://en.wikipedia.org/wiki/2/1_game_forcing (Bridge Bum og Larry Cohens oversigt gav ikke mere) | 65 → 62 |
+| Polsk klør | WJ 2005: https://par.cse.nsysu.edu.tw/~kbc/class/Polish_Club/WJ2005Full_original.pdf, https://en.wikipedia.org/wiki/Polish_Club og https://jdh8.github.io/bridge-systems/wj.htm | 73 → 69 |
+| Præcisionsklør | Joe Hildebrand, Our Precision: https://hildjj.github.io/bidding/precision.htm | 61 → 54 |
+
+Uenige og derfor tomme i Polsk klør: 2♥, 2♠ og esspørgsmålet. Tolket i Dansk Bridge Standard: 4 (5-3-3-2 kan indeholde en femfarve i major) og 25 (ny farve er rundekrav, som på kortet).
+
+Udskriften af det lille og det store kort er set efter for alle otte systemer: ingen tekst løber ud af felterne.
 
 På det lille kort er nogle af de nye svar ved 1♥ og 1♠ taget fra (`udenLille`), så skriften i cellen ikke bliver mindre.
