@@ -111,12 +111,35 @@ function validerValg(valg, valgData) {
   return fejl;
 }
 
+/** Linjerne, som et felt med `naar` skriver i nu: tom, når ingen af åbningerne er valgt. */
+const aabneLinjer = (f, system) => f.naar.filter(([id, valg, , ord]) => {
+  const x = (system.valg || {})[id];
+  return x && ((x.v || []).some((v) => valg.includes(v)) || (ord && String(x.eget || '').toLowerCase().includes(ord)));
+}).map((n) => n[2]);
+/** Et felt med `naar` stilles kun, når åbningen, det hører til, er valgt (fx 2NT-svaret på en svag 2-åbning). */
+export const synligt = (f, system) => !f.naar || aabneLinjer(f, system).length > 0;
+const linjerFor = (f, o, system) => (f.naar ? aabneLinjer(f, system) : [o?.maal || f.maal].flat());
+
+/** Vælger et svar og udfylder de ubesvarede felter, som hører til samme konvention (fx de andre meldinger i Brozel). */
+export function udfyldSaet(system, valgData, saet) {
+  if (!saet) return [];
+  const nye = [];
+  for (const f of valgData.felter) {
+    const x = (system.valg || {})[f.id];
+    const o = f.valg.find((y) => y.saet === saet);
+    if (!o || f.multi || !synligt(f, system) || (x && (x.tomt || x.v?.length || x.eget?.trim()))) continue;
+    (system.valg ||= {})[f.id] = { v: [o.id], eget: '' };
+    nye.push(f);
+  }
+  return nye;
+}
+
 /** Valgene pr. felt i feltets rækkefølge: valgte valg, Eget valg, kortTekst (til kortet), dokTekst (til dokumentet) og overløb. */
 export function valgLinjer(system, valgData) {
   const ud = [];
   for (const f of valgData.felter) {
     const x = (system.valg || {})[f.id];
-    if (!x) continue;
+    if (!x || !synligt(f, system)) continue;
     const valgte = f.valg.filter((o) => (x.v || []).includes(o.id));
     const eget = typeof x.eget === 'string' ? x.eget.trim() : '';
     if (!valgte.length && !eget) continue;
@@ -138,8 +161,12 @@ export function effektiveSvar(system, valgData, rubrikker) {
   const bluff = bluffTekst(system);
   if (bluff && ids.has('bluff-hyppighed')) ud['bluff-hyppighed'] = [bluff, ud['bluff-hyppighed']].filter(Boolean).join('\n');
   const fraValg = {};
-  for (const l of valgLinjer(system, valgData)) if (ids.has(l.felt.maal)) (fraValg[l.felt.maal] ||= []).push(l.kortTekst);
-  for (const [k, t] of Object.entries(fraValg)) ud[k] = [t.join('; '), ud[k]].filter(Boolean).join('\n');
+  for (const l of valgLinjer(system, valgData)) {
+    const dele = [...l.valgte.map((o) => [o.kort, linjerFor(l.felt, o, system)]), ...(l.eget ? [[l.eget, linjerFor(l.felt, null, system)]] : [])];
+    for (const [tekst, maal] of dele) for (const m of maal) if (ids.has(m)) (fraValg[m] ||= []).push(tekst);
+  }
+  // Systemets navn står først i linjen Grundsystem; ellers kommer valgene før parrets egen tekst.
+  for (const [k, t] of Object.entries(fraValg)) ud[k] = (k === 'grundsystem' ? [ud[k], t.join('; ')] : [t.join('; '), ud[k]]).filter(Boolean).join('\n');
   return ud;
 }
 
@@ -152,7 +179,8 @@ const erTom = (system, f) => (system.valg || {})[f.id]?.tomt === true;
 /** Rubrikker, hvor alle tilhørende felter er markeret som tomme. De tæller ikke som mangler. */
 export function tommeRubrikker(system, valgData) {
   const pr = {};
-  for (const f of valgData.felter) pr[f.maal] = (pr[f.maal] ?? true) && erTom(system, f);
+  const besvaret = new Set(valgLinjer(system, valgData).map((l) => l.felt.id));
+  for (const f of valgData.felter) if (synligt(f, system) && !(f.valgfri && !besvaret.has(f.id) && !erTom(system, f))) pr[f.maal] = (pr[f.maal] ?? true) && erTom(system, f);
   return new Set(Object.keys(pr).filter((k) => pr[k]));
 }
 
@@ -163,8 +191,9 @@ export function tilLilleKort(system) {
 }
 
 export function valgStatus(system, valgData) {
-  const tomme = valgData.felter.filter((f) => erTom(system, f)).length;
-  return { besvaret: valgLinjer(system, valgData).length + tomme, i_alt: valgData.felter.length };
+  const med = valgData.felter.filter((f) => !f.valgfri && synligt(f, system));
+  const besvaret = new Set(valgLinjer(system, valgData).map((l) => l.felt.id));
+  return { besvaret: med.filter((f) => erTom(system, f) || besvaret.has(f.id)).length, i_alt: med.length };
 }
 
 /** Oversigtsarket: alle felter efter sektion med valgets kortTekst (tom, når feltet ikke er besvaret) og valgets type. */
