@@ -208,10 +208,13 @@ class Oversaetter(R._Parser):
             return self.sammenlign_led(tok)
         if tok in ('kontrol', 'trekontrol', 'noeglekort', 'trumftoppe', 'noeglekort_ekskl', 'spild', 'har_dame'):
             return self.slemled(tok)
-        if tok in ('stop', 'toppe'):
+        if tok in ('stop', 'toppe', 'dobbelthold'):
             self.tag('(')
             s = self.farve(self.tag())
             self.tag(')')
+            if tok == 'dobbelthold':
+                # Mine konventioner har intet led for det; E-K, E-D-B eller K-D-B skrives som honnører.
+                return {'enten': [{'honnoer': {'farve': s, 'kort': list(k)}} for k in ('EK', 'EDB', 'KDB')]}
             if tok == 'stop':
                 return {'stop': {'farve': s}}
             op = self.tag()

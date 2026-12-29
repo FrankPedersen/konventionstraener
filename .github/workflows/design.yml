@@ -19,5 +19,6 @@ jobs:
         with:
           node-version: 24
       - run: node tools/tjek_design.mjs
-      # Fejler, når et nyt konventionskort eller en ny modspilsaftale mangler i Systembyggeren.
-      - run: node --test tools/systembygger.test.mjs
+      # Alle tools/*.test.mjs. Fejler bl.a., når et nyt konventionskort eller en ny modspilsaftale mangler i
+      # Systembyggeren, og når data/sitets-konventioner.json (Meldebordet) ikke er bygget af de nuværende regler.
+      - run: node --test tools/*.test.mjs
