@@ -28,17 +28,17 @@ const major = (farve, k, besk, svar, videre, min = '5') => ({
 // M er majoren.
 
 // ---------- 2 over 1 ----------
-const m21 = (k) => major('', k, '5+, 12–21', '3M 10–12 (4+); splinter 11–14', 'Trin 12–15/16–18/19+; revers 17+');
+const m21 = (k) => major('', k, '5+, 12–21', 'Splinter 11–14', 'Trin 12–15/16–18/19+; revers 17+');
 skabelon('2-over-1', {
   moduler: ['splinter', 'jacoby-2nt'],
-  valg: { 1: 'b', 2: 'a', 3: 'a', 4: 'a', 14: 'b', 15: 'a', 16: 'a', 17: 'a', 26: EGET('4. farve: kunstig, udgangskrav'), 31: 'a' },
+  valg: { 1: 'b', 2: 'a', 3: 'a', 4: 'a', 14: 'b', 15: 'a', 16: 'a', 17: 'a', 26: EGET('4. farve: kunstig, udgangskrav'), 31: 'a', 82: 'a' },
   svar: { grundsystem: '2 over 1 game force', ...m21('1h'), ...m21('1s') },
 });
 
 // ---------- Center-system ----------
-const mC = (k) => major('', k, '4+, 12–21', '3M 10–12; 4M 13–15; 1-o-1 6+', 'Svag/mellem/stærk', '4');
+const mC = (k) => major('', k, '4+, 12–21', '4M 13–15; 1-o-1 6+', 'Svag/mellem/stærk', '4');
 skabelon('center-system', {
-  valg: { 1: 'c', 2: 'a', 3: 'a', 4: 'a', 5: 'a', 9: 'a', 14: 'c', 15: 'a', 16: 'b', 18: EGET('Spring i ny farve: 16+, krav'), 26: EGET('4. farve: kunstig, udgangskrav') },
+  valg: { 1: 'c', 2: 'a', 3: 'a', 4: 'a', 5: 'a', 9: 'a', 14: 'c', 15: 'a', 16: 'b', 18: EGET('Spring i ny farve: 16+, krav'), 26: EGET('4. farve: kunstig, udgangskrav'), 82: EGET('3M: 10–12') },
   svar: {
     grundsystem: 'Center-system (Gerlith)',
     'aab-1c-min': '4', 'aab-1c-besk': '12–21, længste farve',
@@ -49,24 +49,24 @@ skabelon('center-system', {
 });
 
 // ---------- Dansk Bridge Standard ----------
-const mD = (k, besk, min) => major('', k, besk, '3M 12–15 (4+)', 'Trin 12–15/16–17/18+', min);
+const mD = (k, besk, min) => major('', k, besk, '', 'Trin 12–15/16–17/18+', min);
 skabelon('dansk-bridge-standard', {
-  valg: { 1: EGET('1♥ lover 4+ kort, 1♠ 5+ kort'), 14: 'c', 15: EGET('2♥: 4+ trumf, 2♠: 3+ trumf'), 16: 'b', 17: EGET('2NT: 10–12 hp uden 5-farve'), 26: EGET('4. farve: kunstig, udgangskrav') },
+  valg: { 1: EGET('1♥ lover 4+ kort, 1♠ 5+ kort'), 14: 'c', 15: EGET('2♥: 4+ trumf, 2♠: 3+ trumf'), 16: 'b', 17: EGET('2NT: 10–12 hp uden 5-farve'), 26: EGET('4. farve: kunstig, udgangskrav'), 82: EGET('3M: 12–15, 4+ trumf') },
   svar: { grundsystem: 'Dansk Bridge Standard', ...mD('1h', '♥ 4+', '4'), ...mD('1s', '♠ 5+', '5') },
 });
 
 // ---------- Nordisk Standard ----------
-const mN = (k) => major('', k, '5+, 12–21', '3M 10–12, 4M 13+ htp', 'Trin 12–15/16–18/19–21; revers 17–18');
+const mN = (k) => major('', k, '5+, 12–21', '4M 13+ htp', 'Trin 12–15/16–18/19–21; revers 17–18');
 skabelon('nordisk-standard', {
-  valg: { 1: EGET('5-korts major i 1♥ og 1♠'), 2: 'a', 14: EGET('1NT: 6–10 hp, afvisende'), 15: 'a', 16: EGET('2-over-1: 11+ hp, rundekrav'), 17: 'b', 19: 'a', 25: 'a', 26: EGET('4. farve: kunstig, rundekrav') },
+  valg: { 1: EGET('5-korts major i 1♥ og 1♠'), 2: 'a', 14: EGET('1NT: 6–10 hp, afvisende'), 15: 'a', 16: EGET('2-over-1: 11+ hp, rundekrav'), 17: 'b', 19: 'a', 25: 'a', 26: EGET('4. farve: kunstig, rundekrav'), 82: EGET('3M: 10–12 htp') },
   svar: { grundsystem: 'Nordisk Standard', ...mN('1h'), ...mN('1s') },
 });
 
 // ---------- Præcisionsklør ----------
 // Åbners genmelding efter svar på 1♥/1♠ står ikke på systemkortet.
-const mP = (k) => major('', k, '5+, 11–15', '3M 10–12; splinter 13+', '');
+const mP = (k) => major('', k, '5+, 11–15', 'Splinter 13+', '');
 skabelon('praecisionskloer', {
-  valg: { 1: EGET('Præcisionsklør: stærk 1♣, 1♥/1♠ 5+'), 2: EGET('11 hp'), 3: EGET('1NT: 13–15 hp'), 4: 'a', 5: EGET('2♣: 11–15 hp, lang klør'), 6: EGET('2♦: 11–15 hp, højst 1 ruder'), 7: EGET('2♥: svag to, 6+ kort, 6–10 hp'), 8: EGET('2♠: svag to, 6+ kort, 6–10 hp'), 9: 'c', 14: 'a', 15: 'a', 16: EGET('2-over-1: 12+ hp, udgangskrav'), 17: 'a', 19: EGET('3NT: 13–15 hp, præcis 3 trumf'), 31: 'a' },
+  valg: { 1: EGET('Præcisionsklør: stærk 1♣, 1♥/1♠ 5+'), 2: EGET('11 hp'), 3: EGET('1NT: 13–15 hp'), 4: 'a', 5: EGET('2♣: 11–15 hp, lang klør'), 6: EGET('2♦: 11–15 hp, højst 1 ruder'), 7: EGET('2♥: svag to, 6+ kort, 6–10 hp'), 8: EGET('2♠: svag to, 6+ kort, 6–10 hp'), 9: 'c', 14: 'a', 15: 'a', 16: EGET('2-over-1: 12+ hp, udgangskrav'), 17: 'a', 19: EGET('3NT: 13–15 hp, præcis 3 trumf'), 31: 'a', 82: EGET('3M: 10–12') },
   svar: {
     grundsystem: 'Præcisionsklør',
     'aab-1c-kunstig': 'Ja', 'aab-1c-besk': '16+, ikke jævn 22–24',
@@ -93,24 +93,24 @@ skabelon('polsk-klor', {
 });
 
 // ---------- ACOL ----------
-const mA = (k) => major('', k, '4+, 12–19', '3M 10–12 (4+)', 'Trin 12–15/16–18/19+', '4');
+const mA = (k) => major('', k, '4+, 12–19', '', 'Trin 12–15/16–18/19+', '4');
 skabelon('acol', {
   valg: {
     1: 'c', 2: 'a', 57: EGET('4+ klør, 12–19 hp'), 58: EGET('4+ ruder, 12–19 hp'), 3: 'b', 4: 'b', 5: EGET('2♣: kunstig, 23+ hp'),
     6: EGET('2♦: svag to, 6 kort, 6–9 hp'), 7: EGET('2♥: svag to, 6 kort, 6–9 hp'), 8: EGET('2♠: svag to, 6 kort, 6–9 hp'), 9: EGET('2NT: 20–22 hp, jævn'),
     14: 'c', 15: 'b', 16: 'b', 17: 'b', 19: EGET('3NT: 13–15 hp, jævn med hold'), 20: ['a', 'c'], 23: 'b',
-    59: EGET('1NT 8–9, 2NT 11–12, 3NT 13–15'), 60: EGET('1NT 6–9, 2NT 11–12, 3NT 13–15'), 32: 'a',
+    59: EGET('1NT 8–9, 2NT 11–12, 3NT 13–15'), 60: EGET('1NT 6–9, 2NT 11–12, 3NT 13–15'), 32: 'a', 82: 'a',
   },
   svar: { grundsystem: 'ACOL', 'aab-1c-min': '4', 'aab-1d-min': '4', ...mA('1h'), ...mA('1s') },
 });
 
 // ---------- SAYC ----------
-const mS = (k) => major('', k, '5+, 12–21', '3M 10–11 (3+)', 'Trin 12–15/16–18/19+');
+const mS = (k) => major('', k, '5+, 12–21', '', 'Trin 12–15/16–18/19+');
 skabelon('sayc', {
   valg: {
     1: 'a', 2: 'a', 57: 'a', 58: 'b', 3: 'a', 4: 'a', 5: EGET('2♣: kunstig, 22+ hp'), 6: 'b', 7: 'a', 8: 'a', 9: 'a', 11: 'b',
     14: 'c', 15: 'a', 16: 'b', 19: EGET('3NT: 15–17 hp, jævn, 2 trumf'), 20: ['a', 'c'], 23: 'b',
-    59: EGET('1NT 6–9, 2NT 13–15 UK, 3NT 16–17'), 60: EGET('1NT 6–9, 2NT 13–15 UK, 3NT 16–17'), 32: EGET('Revers: 17+ hp, rundekrav'),
+    59: EGET('1NT 6–9, 2NT 13–15 UK, 3NT 16–17'), 60: EGET('1NT 6–9, 2NT 13–15 UK, 3NT 16–17'), 32: 'c', 82: EGET('3M: 10–11, 3+ trumf'),
   },
   svar: { grundsystem: 'SAYC', 'aab-1c-min': '3', 'aab-1d-min': '3', ...mS('1h'), ...mS('1s') },
 });
@@ -122,7 +122,7 @@ skabelon('makker2', {
     'ff-dont', 'ff-lebensohl', 'ff-michaels', 'splinter', 'ff-trial-bids', 'bekkasin', 'ff-two-over-one', 'ff-fast-arrival',
     'ff-staerke-genmeldinger', 'ff-revers', 'ff-genaabning', 'ff-doblinger', 'ff-revideret-omvendt-bergen', 'ff-2kl', 'ff-kravpas'],
   valg: { 1: 'b', 2: 'a', 3: 'a', 4: 'a', 5: 'a', 6: 'd', 7: 'a', 8: 'a', 9: 'a', 14: 'b', 15: 'a', 16: 'a', 17: 'd',
-    18: 'd', 20: ['b', 'c', 'g'], 21: 'a', 23: 'a', 26: 'a', 27: 'a', 31: 'a', 32: 'a', 34: 'a', 36: 'a', 41: 'a', 42: 'a',
-    44: 'b', 45: 'c', 46: 'c', 62: 'a', 71: 'a', 75: ['a', 'c', 'd'], 76: ['f'], 78: 'c' },
+    18: 'd', 20: ['b', 'c', 'g'], 21: 'a', 23: 'a', 26: 'a', 27: 'a', 31: 'a', 30: 'c', 32: 'a', 34: 'a', 41: 'a', 42: 'a',
+    44: 'b', 45: 'c', 46: 'c', 62: 'a', 71: 'a', 75: ['a', 'c'], 76: ['f'], 78: 'c', 82: 'b', 83: 'a', 86: 'a' },
   svar: {},
 });
