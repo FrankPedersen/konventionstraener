@@ -111,6 +111,32 @@ function validerValg(valg, valgData) {
   return fejl;
 }
 
+/** Flytter valg, som har fået et andet spørgsmål (valgData.flyttet), i et gemt system eller en fil. Kaldes før validerSystem.
+ *  Et besvaret spørgsmål beholder sit svar; er der ikke plads nogen af de nye steder, skrives aftalen til som egen tekst. */
+export function flytValg(s, valgData) {
+  const valg = s?.valg;
+  if (!valg || typeof valg !== 'object' || Array.isArray(valg)) return s;
+  for (const [fra, til] of Object.entries(valgData.flyttet || {})) {
+    const fid = fra.slice(0, 3), id = fra.slice(3), gl = valg[fid];
+    if (!gl || !Array.isArray(gl.v) || !gl.v.includes(id)) continue;
+    gl.v = gl.v.filter((v) => v !== id);
+    if (!gl.v.length && !String(gl.eget || '').trim()) delete valg[fid];
+    const steder = til.map((t) => ({ f: valgData.felter.find((f) => f.id === t.slice(0, 3)), v: t.slice(3) }));
+    let staar = false;
+    for (const { f, v } of steder) {
+      const x = valg[f.id];
+      if (!x || (Array.isArray(x.v) && !x.v.length && !x.tomt && !String(x.eget || '').trim())) { valg[f.id] = { v: [v], eget: '' }; staar = true; }
+      else if (Array.isArray(x.v) && x.v.includes(v)) staar = true;
+      else if (f.multi && Array.isArray(x.v) && !x.tomt) { x.v.push(v); staar = true; }
+    }
+    if (staar) continue;
+    const { f, v } = steder[0], x = valg[f.id], tekst = f.valg.find((o) => o.id === v).kort;
+    const ny = [String(x.eget || '').trim(), tekst].filter(Boolean).join('; ');
+    if (ny.length <= MAX_EGET && !String(x.eget || '').includes(tekst)) { x.eget = ny; delete x.tomt; }
+  }
+  return s;
+}
+
 /** Linjerne, som et felt med `naar` skriver i nu: tom, når ingen af åbningerne er valgt. */
 const aabneLinjer = (f, system) => f.naar.filter(([id, valg, , ord]) => {
   const x = (system.valg || {})[id];

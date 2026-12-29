@@ -1,6 +1,6 @@
 // Systembygger: siden (SPEC-systembygger-spoergsmaal.md). Ét åbent spørgsmål ad gangen, svaret på en linje og det lille
 // kort ved siden af. Al tekst sættes med textContent, aldrig som HTML.
-import { dbfNummer, status, niveau, konflikter, validerSystem, tilMarkdown, tomtSystem, alerteringer, valgLinjer, effektiveSvar, valgStatus, oversigt, kanVaereTom, tommeRubrikker, udfyldSaet, BLUFF, bluffTekst } from './logik.js';
+import { dbfNummer, status, niveau, konflikter, validerSystem, tilMarkdown, tomtSystem, alerteringer, valgLinjer, effektiveSvar, valgStatus, oversigt, kanVaereTom, tommeRubrikker, udfyldSaet, flytValg, BLUFF, bluffTekst } from './logik.js';
 import { SIDER, raekker, mangler, spoergsmaal, naeste, maalFor, udenBluff, antalUdspil, KOMBINATIONER } from './sider.js';
 import { Y, UDSPIL, felter } from './dbf.js';
 import { el, lavArk, visArk } from './kort.js';
@@ -25,6 +25,7 @@ function gem() { try { localStorage.setItem(NOEGLE, JSON.stringify({ system: sys
 function laes() {
   try {
     const d = JSON.parse(localStorage.getItem(NOEGLE) || 'null');
+    if (d) flytValg(d.system, valgData);
     if (d && validerSystem(d.system, rubrikker, moduler, valgData).length === 0) {
       sys = d.system; vis = [1, 2, 3, 4, 5].includes(d.vis) ? d.vis : 5; farver = d.farver === true;
       if (SKABELONER.some(([id]) => id === d.valgtSystem)) valgtSystem = d.valgtSystem;
@@ -332,7 +333,7 @@ function modulerFane() {
   const k = konflikter(sys.moduler, moduler);
   const titel = (id) => moduler.find((x) => x.id === id).titel;
   return [overskrift('Moduler', 'Det store kort'),
-    el('p', { class: 'sb-intro' }, 'Her markeres de konventioner, I spiller. Et modul udfylder de rubrikker, det hører til på det store kort, og kan altid rettes bagefter.'), statuslinje(),
+    el('p', { class: 'sb-intro' }, 'Her markeres de konventioner, I spiller. Et modul udfylder de rubrikker, det hører til på det store kort, og kan altid rettes bagefter. Konventioner, der ikke står på listen, vælges ved spørgsmålene og kommer også på det store kort.'), statuslinje(),
     n.advarsler.map((a) => el('div', { class: 'sb-besked advar' }, `${a.titel} er niveau ${a.niveau}, mindst tre trin over jeres niveau (${n.niveau}). Det bør overvejes, om det passer til resten af systemet.`)),
     k.map((x) => el('div', { class: 'sb-besked advar' }, `Samme plads i systemet: ${x.moduler.map(titel).join(' og ')}. Aftal, hvilken der gælder.`)),
     [1, 2, 3, 4, 5].map((nv) => [
@@ -459,7 +460,7 @@ function filFelt() {
     if (!f) return;
     if (f.size > 500000) { besked = 'Filen er for stor.'; return tegn(); }
     try {
-      const d = JSON.parse(await f.text());
+      const d = flytValg(JSON.parse(await f.text()), valgData);
       const fejl = validerSystem(d, rubrikker, moduler, valgData);
       if (fejl.length) { besked = `Filen kunne ikke bruges: ${fejl.slice(0, 3).join(' ')}`; return tegn(); }
       sys = d; valgtSystem = ''; besked = 'Systemet er indlæst.'; gaaTil(SIDER[0].id);

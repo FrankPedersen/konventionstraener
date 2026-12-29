@@ -110,14 +110,14 @@ test('Bilag A samles af de valgte modulers kort', () => {
 import { valgLinjer, effektiveSvar, valgStatus, oversigt, tommeRubrikker, bluffTekst } from '../systembygger/logik.js';
 const valgData = laes('data/valg.json');
 
-test('der er 80 felter med unikke id, nummer 1–80, et spørgsmål og linjer, der findes', () => {
+test('der er 89 felter med unikke id, nummer 1–89, et spørgsmål og linjer, der findes', () => {
   const ids = new Set(rubrikker.map((r) => r.id));
-  assert.equal(valgData.felter.length, 80);
-  assert.deepEqual(valgData.felter.map((f) => f.nr).sort((a, b) => a - b), Array.from({ length: 80 }, (_, i) => i + 1));
-  assert.equal(new Set(valgData.felter.map((f) => f.id)).size, 80);
+  assert.equal(valgData.felter.length, 89);
+  assert.deepEqual(valgData.felter.map((f) => f.nr).sort((a, b) => a - b), Array.from({ length: 89 }, (_, i) => i + 1));
+  assert.equal(new Set(valgData.felter.map((f) => f.id)).size, 89);
   for (const f of valgData.felter) {
     for (const m of [f.maal, ...(f.naar || []).map((n) => n[2]), ...f.valg.flatMap((o) => o.maal || [])]) assert.ok(ids.has(m), `${f.id}: mål ${m}`);
-    assert.ok(f.valg.length >= 1, f.id);
+    assert.ok(f.valg.length > 1, `${f.id}: mindst to svar at vælge mellem`);
     assert.match(f.spoergsmaal, /\?$/, f.id);
     for (const [id, valg] of f.naar || []) { const a = valgData.felter.find((x) => x.id === id); assert.ok(valg.every((v) => a.valg.some((o) => o.id === v)), f.id); }
   }
@@ -188,7 +188,7 @@ test('Markdown og oversigt indeholder valgene; typen giver farven; rå HTML undg
   assert.match(md, /Namyats/);
   assert.doesNotMatch(md, /<b>/);
   const o = oversigt(s, valgData);
-  assert.equal(o.reduce((n, g) => n + g.rader.length, 0), 80);
+  assert.equal(o.reduce((n, g) => n + g.rader.length, 0), 89);
   const r = o.flatMap((g) => g.rader).find((x) => x.nr === 12);
   assert.equal(r.type, 's');
   assert.equal(o.flatMap((g) => g.rader).find((x) => x.nr === 1).tekst, '');
@@ -386,4 +386,60 @@ test('næste spørgsmål er det næste ubesvarede, derefter det første, der man
   const major = ALLE[1];
   assert.equal(naeste(major, s, valgData, 'f31'), 'f75', 'valgfrie spørgsmål stilles på vejen');
   assert.ok(naeste(major, s, valgData, 'f75') !== 'f75');
+});
+
+// ---------- Valgene står ved det spørgsmål, hvor man leder efter dem ----------
+import { flytValg } from '../systembygger/logik.js';
+
+/** Siden, som kortets eget meldeforløb peger på: den første melding, og om modstanderne melder derefter. */
+function sideFor(kort) {
+  if (kort.kategori === 'slem') return ['hoej'];
+  if (kort.type === 'modspil') return ['udspil'];
+  const a = (kort.situation.auction || []).filter(([, bud]) => !/^\(?(pas|\?)\)?$/i.test(bud)).map(([h, bud]) => [/^mod/i.test(h), bud]);
+  if (!a.length) return ['minor', 'major', 'ut', 'hoej']; // kortet handler om en åbning
+  if (a[0][0]) return ['forsvar'];
+  if (a.some(([mod]) => mod)) return ['indgreb'];
+  return [/^1[♣♦]/.test(a[0][1]) ? 'minor' : /^1[♥♠]/.test(a[0][1]) ? 'major' : /^1NT/.test(a[0][1]) ? 'ut' : 'hoej'];
+}
+
+test('hvert konventionskort kan vælges på den side, som kortets meldeforløb hører til', () => {
+  const { daekket, uden, sted } = laes('data/kort-daekning.json');
+  const indeks = JSON.parse(readFileSync(new URL('../data/kort/index.json', import.meta.url), 'utf8'));
+  const ids = (Array.isArray(indeks) ? indeks : Object.values(indeks).find(Array.isArray)).map((k) => (typeof k === 'string' ? k : k.id).replace('.json', ''));
+  const forkert = [];
+  for (const id of ids.filter((x) => !x.startsWith('grundsystem-') && !uden[x])) {
+    const felter = valgData.felter.filter((f) => f.valg.some((o) => o.kortId === id) || daekket[id]?.slice(0, 3) === f.id);
+    const sider = ALLE.filter((s) => felter.some((f) => s.felt.includes(f.nr))).map((s) => s.id);
+    const ventet = sted[id] ? [sted[id][0]] : sideFor(kort(id));
+    if (!ventet.some((s) => sider.includes(s))) forkert.push(`${id}: står på ${sider}, ventet ${ventet}`);
+  }
+  assert.deepEqual(forkert, [], 'flyt valget i tools/bygge_systembygger_valg.mjs, eller skriv siden og begrundelsen under sted i systembygger/data/kort-daekning.json');
+  for (const [id, [side, hvorfor]] of Object.entries(sted)) assert.ok(ids.includes(id) && ALLE.some((s) => s.id === side) && hvorfor && !sideFor(kort(id)).includes(side), `sted: ${id}`);
+});
+
+test('konventionerne stilles ved deres eget spørgsmål', () => {
+  const felt = (id) => valgData.felter.filter((f) => f.valg.some((o) => o.kortId === id)).map((f) => f.nr).sort((a, b) => a - b);
+  const plads = { 'minor-swiss': [81], 'svagt-springskift': [13, 18, 81], 'svag-springstoette': [23, 82], xyz: [88], ostot: [35], okuneff: [85], 'kamp-stoette-off': [85], 'kamp-stoette-minor': [85], 'ff-lebensohl': [83], 'truscott-1klor': [84], 'ff-flannery': [6, 86], 'ekren-2ru': [6, 87], benjamin: [5, 6, 21], revers: [32], 'ff-overfoeringer': [20], 'ff-staerke-genmeldinger': [30], 'responsiv-dobling': [89] };
+  for (const [id, nr] of Object.entries(plads)) assert.deepEqual(felt(id), nr, id);
+  const minor = ALLE.find((s) => s.id === 'minor').felt;
+  assert.equal(minor[minor.indexOf(23) + 1], 81, 'Minor Swiss lige efter løftet i minor');
+});
+
+test('gemte systemer med flyttede valg virker, og ingen aftale går tabt', () => {
+  const gyldig = (s) => assert.deepEqual(validerSystem(s, rubrikker, moduler, valgData), []);
+  const gammel = () => ({ ...tomtSystem(), valg: { v13: { v: ['a'], eget: '' }, v23: { v: ['b'], eget: '' }, v24: { v: ['e'], eget: '' }, v59: { v: ['a', 'b'], eget: '' }, v74: { v: ['a', 'f'], eget: '' }, v75: { v: ['a', 'd', 'e', 'f'], eget: '' }, v76: { v: ['a', 'b'], eget: '' }, v77: { v: ['c', 'd', 'e', 'f', 'g'], eget: '' } } });
+  assert.ok(validerSystem(gammel(), rubrikker, moduler, valgData).length > 0);
+  const s = flytValg(gammel(), valgData);
+  gyldig(s);
+  const v = (nr) => s.valg[nr]?.v;
+  assert.deepEqual([v('v81'), v('v88'), v('v35'), v('v85'), v('v83'), v('v84'), v('v30'), v('v82'), v('v18'), v('v89')], [['a'], ['a'], ['c'], ['c'], ['a'], ['a'], ['c'], ['c'], ['e'], ['a']]);
+  assert.deepEqual([v('v13'), v('v24'), v('v59'), v('v74'), v('v75'), v('v76'), v('v77')], [['a'], undefined, ['a'], ['a'], ['a'], ['b'], ['g']]);
+  assert.deepEqual(s.valg.v23, { v: ['b'], eget: 'Minor: 2 = 6–10' }, 'et besvaret spørgsmål beholder svaret, og aftalen skrives til');
+  assert.deepEqual(flytValg(structuredClone(s), valgData), s, 'at flytte igen ændrer intet');
+  for (const [fra, til] of Object.entries(valgData.flyttet)) {
+    const x = flytValg({ ...tomtSystem(), valg: { [fra.slice(0, 3)]: { v: [fra.slice(3)], eget: '' } } }, valgData);
+    gyldig(x);
+    for (const t of til) assert.deepEqual(x.valg[t.slice(0, 3)]?.v, [t.slice(3)], fra);
+  }
+  for (const y of [null, {}, { valg: [] }, { valg: { v74: null } }, { valg: { v74: { v: 'f' } } }]) assert.doesNotThrow(() => flytValg(y, valgData));
 });

@@ -1,21 +1,40 @@
 {
- "_": "Konventionskort, som ikke er knyttet direkte til et valg i valg.json. daekket: kortets aftale står i dette valg (felt og valg-id). uden: hvorfor kortet ikke er et valg. Grundsystemerne er skabeloner på Start. tools/systembygger.test.mjs fejler, hvis et kort i data/kort/index.json ikke har en plads.",
+ "_": "Konventionskort, som ikke er knyttet direkte til et valg i valg.json. daekket: kortets aftale står i dette valg (felt og valg-id). uden: hvorfor kortet ikke er et valg. Grundsystemerne er skabeloner på Start. tools/systembygger.test.mjs fejler, hvis et kort i data/kort/index.json ikke har en plads. sted: kort, der med vilje ikke stilles på den side, som kortets eget meldeforløb peger på: siden og hvorfor. Ellers fejler testen, når et valg står det forkerte sted.",
  "daekket": {
-  "ff-overfoeringer": "v20c",
   "ff-1430": "v27a",
   "ff-michaels": "v42a",
   "usaedvanlig-2nt": "v42a",
   "svar-2nt": "v22c",
-  "revers": "v32a",
   "udspil": "v52d",
   "kamp-forsvar-1ut": "v45a",
-  "kamp-stoette-off": "v77g",
-  "kamp-stoette-minor": "v77g",
-  "kamp-gif": "v62a"
+  "kamp-gif": "v62a",
+  "lebensohl": "v83a"
  },
  "uden": {
   "kamp-2020": "Tommelfingerregel om, hvor højt der meldes; ikke en aftale, der skrives på et systemkort.",
   "kamp-doblinger": "Styrken i oplysningsdoblinger efter position; et par, der har aftalt den, skriver den som tekst i linjen med specielle doblinger.",
-  "straf-eller-oplysende": "Regel til at skelne straf fra oplysning; aftalte doblinger er valg i felt 34, 41, 44 og 76."
+  "straf-eller-oplysende": "Regel til at skelne straf fra oplysning; aftalte doblinger er valg i felt 34, 41, 44, 76 og 89."
+ },
+ "sted": {
+  "fjerde-farve": [
+   "major",
+   "Aftalen gælder efter alle 1-åbninger og spørges sammen med svarers nye farve."
+  ],
+  "rubensohl": [
+   "ut",
+   "Spørgsmålet om indmelding over jeres egen 1NT står sammen med de andre svar på 1NT."
+  ],
+  "kamp-1ut-forsvar": [
+   "ut",
+   "Spørgsmålet om indmelding over jeres egen 1NT står sammen med de andre svar på 1NT."
+  ],
+  "serious-3nt": [
+   "hoej",
+   "Konventionen er et slemforsøg og står under slem."
+  ],
+  "lightner-dobling": [
+   "forsvar",
+   "Doblingen af modstandernes slem står sammen med de andre doblinger, når modstanderne har åbnet."
+  ]
  }
 }

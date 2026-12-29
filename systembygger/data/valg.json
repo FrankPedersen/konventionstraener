@@ -8,6 +8,56 @@
   "p": "Spærrende, advarsel",
   "d": "Definition"
  },
+ "flyttet": {
+  "v59b": [
+   "v23d"
+  ],
+  "v60b": [
+   "v23d"
+  ],
+  "v24e": [
+   "v88a"
+  ],
+  "v74f": [
+   "v81a"
+  ],
+  "v75d": [
+   "v30c"
+  ],
+  "v75e": [
+   "v13c",
+   "v18e",
+   "v81b"
+  ],
+  "v75f": [
+   "v23c",
+   "v82c"
+  ],
+  "v76a": [
+   "v89a"
+  ],
+  "v76c": [
+   "v89b"
+  ],
+  "v76d": [
+   "v89c"
+  ],
+  "v76e": [
+   "v89d"
+  ],
+  "v77c": [
+   "v35c"
+  ],
+  "v77d": [
+   "v85c"
+  ],
+  "v77e": [
+   "v83a"
+  ],
+  "v77f": [
+   "v84a"
+  ]
+ },
  "felter": [
   {
    "id": "v01",
@@ -560,6 +610,15 @@
      "kort": "Spring i ny farve: svagt, 6-korts",
      "dok": "Et spring i en ny farve over 1♣/1♦ er svagt og viser en 6-korts farve med 5–7 hp.",
      "type": "p"
+    },
+    {
+     "id": "c",
+     "label": "Svagt springskift: 6-korts farve, 0–5 hp",
+     "kort": "Spring til 2: seksfarve, 0–5 hp",
+     "dok": "Et spring til 2 i en ny farve viser en seksfarve og 0–5 hp (svagt springskift, se kortet).",
+     "type": "s",
+     "kortId": "svagt-springskift",
+     "saet": "springskift"
     }
    ]
   },
@@ -759,6 +818,15 @@
      "dok": "3♣ og 3♦ viser begge 10–12 støttepoint: 3♣ med præcis 3 trumf og 3♦ med 4+ (Revideret omvendt Bergen, se kortet).",
      "type": "s",
      "kortId": "ff-revideret-omvendt-bergen"
+    },
+    {
+     "id": "e",
+     "label": "Svagt springskift: syvfarve, 0–5 hp",
+     "kort": "3♣/3♦: syvfarve, 0–5 hp",
+     "dok": "3♣ og 3♦ viser en syvfarve og 0–5 hp (svagt springskift, se kortet).",
+     "type": "s",
+     "kortId": "svagt-springskift",
+     "saet": "springskift"
     }
    ]
   },
@@ -839,7 +907,8 @@
      "dok": "2♠ er relæ til 3♣, og 2NT er relæ til 3♦ (overføring til minor).",
      "type": "s",
      "udelukker": [
-      "e"
+      "e",
+      "l"
      ]
     },
     {
@@ -849,7 +918,8 @@
      "dok": "2♠ spørger efter en 4-korts minor (Minor Stayman).",
      "type": "s",
      "udelukker": [
-      "d"
+      "d",
+      "l"
      ]
     },
     {
@@ -888,7 +958,10 @@
      "kort": "Puppet Stayman (3♣)",
      "dok": "3♣ er udgangskrav og spørger efter åbners 5-korts major (Puppet Stayman, se kortet).",
      "type": "s",
-     "kortId": "marionet-stayman"
+     "kortId": "marionet-stayman",
+     "udelukker": [
+      "l"
+     ]
     },
     {
      "id": "j",
@@ -910,6 +983,19 @@
      "kortId": "stayman-invit",
      "udelukker": [
       "h"
+     ]
+    },
+    {
+     "id": "l",
+     "label": "Svage overføringer til minor (2♠ til klør, 3♣ til ruder)",
+     "kort": "Svagt til minor (2♠ = ♣, 3♣ = ♦)",
+     "dok": "2♠ er overføring til klør og 3♣ til ruder, begge med en svag hånd og mindst seks kort (se kortet).",
+     "type": "s",
+     "kortId": "ff-overfoeringer",
+     "udelukker": [
+      "d",
+      "e",
+      "i"
      ]
     }
    ]
@@ -948,6 +1034,15 @@
      "dok": "Svarer viser styrken i trin: 2♦ 0–3 hp, 2♥ 4–6, 2♠ 7–9 og 2NT 10+ (sjælden variant, se kortet).",
      "type": "s",
      "kortId": "pointsvar-2kl"
+    },
+    {
+     "id": "d",
+     "label": "Benjamin: 2♦ er negativt, 0–7 hp",
+     "kort": "2♦: negativt, 0–7 hp",
+     "dok": "2♦ er det negative svar på 2♣ og viser 0–7 hp (Benjamin, se kortet).",
+     "type": "s",
+     "kortId": "benjamin",
+     "saet": "benjamin"
     }
    ]
   },
@@ -1028,15 +1123,15 @@
    "nr": 23,
    "sektion": 2,
    "sektionsnavn": "Svarmeldinger",
-   "rubrik": "Omvendt minor (1♣–2♣ og 1♦–2♦)",
-   "spoergsmaal": "Er løftet til 2♣ og 2♦ stærkt?",
+   "rubrik": "Løft i makkers minor",
+   "spoergsmaal": "Hvad viser løft til 2 og 3 i makkers minor?",
    "maal": "aab-1d-svar",
    "dokumentdel": "Del 3: Svar og genmeldinger",
    "multi": false,
    "valg": [
     {
      "id": "a",
-     "label": "Ja: 2 stærk, 3 spærrende",
+     "label": "Omvendt minor: 2 er stærk, 3 er spærrende",
      "kort": "Omvendt minor: 2 stærk, 3 spær",
      "dok": "2 i åbningsfarven er stærk støtte (10+ støttepoint), og 3 i farven er spærrende (6–9 støttepoint). En 4-farve i major meldes først.",
      "type": "s",
@@ -1044,9 +1139,25 @@
     },
     {
      "id": "b",
-     "label": "Nej: 2 viser 6–9, 3 er invit",
+     "label": "Naturligt: 2 viser 6–9 hp, 3 er invit",
      "kort": "Minor: 2 = 6–9, 3 = invit",
      "dok": "Et løft til 2 i åbningsfarven viser 6–9 hp, og 3 i farven er inviterende.",
+     "type": "n"
+    },
+    {
+     "id": "c",
+     "label": "Svag springstøtte: 3 viser 5 trumf og 0–5 hp",
+     "kort": "Minor: 3 = 5 trumf, 0–5 hp",
+     "dok": "3 i makkers minor viser mindst fem trumf og 0–5 hp (svag springstøtte, se kortet).",
+     "type": "s",
+     "kortId": "svag-springstoette",
+     "saet": "springstoette"
+    },
+    {
+     "id": "d",
+     "label": "Naturligt: 2 viser 6–10 hp",
+     "kort": "Minor: 2 = 6–10",
+     "dok": "Et løft til 2 i åbningsfarven viser støtte og 6–10 hp.",
      "type": "n"
     }
    ]
@@ -1068,13 +1179,6 @@
      "kort": "1NT 6–10, 2NT 11–12, 3NT 13–15",
      "dok": "Sanssvarene på 1♣: 1NT 6–10 hp, 2NT 11–12 hp og 3NT 13–15 hp.",
      "type": "u"
-    },
-    {
-     "id": "b",
-     "label": "Løft til 2 viser 6–10 hp",
-     "kort": "2♣: løft, 6–10",
-     "dok": "Et løft af 1♣ til 2-trinnet viser støtte og 6–10 hp.",
-     "type": "n"
     },
     {
      "id": "c",
@@ -1102,13 +1206,6 @@
      "kort": "1NT 6–10, 2NT 11–12, 3NT 13–15",
      "dok": "Sanssvarene på 1♦: 1NT 6–10 hp, 2NT 11–12 hp og 3NT 13–15 hp.",
      "type": "u"
-    },
-    {
-     "id": "b",
-     "label": "Løft til 2 viser 6–10 hp",
-     "kort": "2♦: løft, 6–10",
-     "dok": "Et løft af 1♦ til 2-trinnet viser støtte og 6–10 hp.",
-     "type": "n"
     },
     {
      "id": "c",
@@ -1263,6 +1360,146 @@
    ]
   },
   {
+   "id": "v81",
+   "nr": 81,
+   "sektion": 2,
+   "sektionsnavn": "Svarmeldinger",
+   "rubrik": "Spring til 3 i ny farve over 1♣/1♦",
+   "spoergsmaal": "Hvad viser et spring til 3 i en ny farve over 1♣ og 1♦?",
+   "maal": "aab-1c-svar",
+   "dokumentdel": "Del 3: Svar og genmeldinger",
+   "multi": false,
+   "valg": [
+    {
+     "id": "a",
+     "label": "Minor Swiss: 5+ trumf, 13+ hp og korthed i farven",
+     "kort": "Minor Swiss: 3 i ny farve",
+     "dok": "Et spring til 3 i en ny farve over 1♣/1♦ viser mindst fem trumf, 13+ hp og singleton eller renonce i farven (Minor Swiss, se kortet).",
+     "type": "s",
+     "kortId": "minor-swiss"
+    },
+    {
+     "id": "b",
+     "label": "Svagt springskift: syvfarve, 0–5 hp",
+     "kort": "Spring til 3: syvfarve, 0–5 hp",
+     "dok": "Et spring til 3 i en ny farve viser en syvfarve og 0–5 hp; efter 1♦ viser 3♣ seks eller syv klør (svagt springskift, se kortet).",
+     "type": "s",
+     "kortId": "svagt-springskift",
+     "saet": "springskift"
+    }
+   ]
+  },
+  {
+   "id": "v82",
+   "nr": 82,
+   "sektion": 2,
+   "sektionsnavn": "Svarmeldinger",
+   "rubrik": "Støtte til makkers major på 3-trinnet",
+   "spoergsmaal": "Hvad viser et løft til 3♥ eller 3♠?",
+   "maal": "aab-1h-svar",
+   "dokumentdel": "Del 3: Svar og genmeldinger",
+   "multi": false,
+   "valg": [
+    {
+     "id": "a",
+     "label": "Invit: 10–12 hp og mindst 4 trumf",
+     "kort": "3M: 10–12 hp, 4+ trumf",
+     "dok": "Et løft af makkers major til 3-trinnet er en invit med 10–12 hp og mindst 4 trumf.",
+     "type": "n"
+    },
+    {
+     "id": "b",
+     "label": "Spærrende: svag hånd med mindst 4 trumf",
+     "kort": "3M: spærrende, 4+ trumf",
+     "dok": "Et løft af makkers major til 3-trinnet er spærrende med mindst 4 trumf, som når Bergen spilles.",
+     "type": "p"
+    },
+    {
+     "id": "c",
+     "label": "Svag springstøtte: 0–5 hp og mindst 4 trumf",
+     "kort": "3M: 0–5 hp, 4+ trumf",
+     "dok": "Et løft af makkers major til 3-trinnet viser mindst fire trumf og 0–5 hp (svag springstøtte, se kortet).",
+     "type": "s",
+     "kortId": "svag-springstoette",
+     "saet": "springstoette"
+    }
+   ]
+  },
+  {
+   "id": "v86",
+   "nr": 86,
+   "sektion": 2,
+   "sektionsnavn": "Svarmeldinger",
+   "rubrik": "Svar på Flannery",
+   "spoergsmaal": "Hvad viser svarene på Flannery?",
+   "maal": "aab-2d-svar",
+   "dokumentdel": "Del 3: Svar og genmeldinger",
+   "multi": false,
+   "naar": [
+    [
+     "v06",
+     [
+      "d"
+     ],
+     "aab-2d-svar"
+    ]
+   ],
+   "valg": [
+    {
+     "id": "a",
+     "label": "2NT spørger, 2♥ og 2♠ er præference",
+     "kort": "2NT spørger; 2♥/2♠ præference",
+     "dok": "2NT er krav og spørger om åbners fordeling og styrke, og 2♥ og 2♠ er præference med en svag hånd (se kortet Flannery).",
+     "type": "s",
+     "kortId": "ff-flannery"
+    },
+    {
+     "id": "b",
+     "label": "Naturlige svar",
+     "kort": "Naturlige svar",
+     "dok": "Svarene på Flannery er naturlige.",
+     "type": "n"
+    }
+   ]
+  },
+  {
+   "id": "v87",
+   "nr": 87,
+   "sektion": 2,
+   "sektionsnavn": "Svarmeldinger",
+   "rubrik": "Svar på Ekren",
+   "spoergsmaal": "Hvad viser svarene på Ekren?",
+   "maal": "aab-2d-svar",
+   "dokumentdel": "Del 3: Svar og genmeldinger",
+   "multi": false,
+   "naar": [
+    [
+     "v06",
+     [
+      "c"
+     ],
+     "aab-2d-svar"
+    ]
+   ],
+   "valg": [
+    {
+     "id": "a",
+     "label": "2NT er relæ med 11+ hp, 2♥ og 2♠ er afmelding",
+     "kort": "2NT relæ 11+; 2♥/2♠ afmelding",
+     "dok": "2NT er relæ med 11+ hp og spørger om styrke og længder, og 2♥ og 2♠ er afmelding (se kortet Ekren).",
+     "type": "s",
+     "kortId": "ekren-2ru"
+    },
+    {
+     "id": "b",
+     "label": "Naturlige svar",
+     "kort": "Naturlige svar",
+     "dok": "Svarene på Ekren er naturlige.",
+     "type": "n"
+    }
+   ]
+  },
+  {
    "id": "v24",
    "nr": 24,
    "sektion": 3,
@@ -1301,14 +1538,6 @@
      "kort": "Efter 1NT-genmelding: naturligt",
      "dok": "Meldingerne efter åbners 1NT-genmelding er naturlige.",
      "type": "n"
-    },
-    {
-     "id": "e",
-     "label": "XYZ: 2♣ relæ, 2♦ udgangskrav",
-     "kort": "XYZ: 2♣ relæ, 2♦ krav",
-     "dok": "Efter tre meldinger på 1-trinnet er 2♣ relæ til 2♦, og 2♦ er kunstigt udgangskrav (XYZ, se kortet).",
-     "type": "s",
-     "kortId": "xyz"
     }
    ]
   },
@@ -1469,8 +1698,8 @@
    "nr": 30,
    "sektion": 3,
    "sektionsnavn": "Genmeldinger, konventioner og slem",
-   "rubrik": "System på efter åbners 2NT-genmelding",
-   "spoergsmaal": "Gælder Stayman og overføringer efter åbners 2NT-genmelding?",
+   "rubrik": "Efter åbners 2NT-genmelding",
+   "spoergsmaal": "Hvad gælder efter åbners 2NT-genmelding?",
    "maal": "aab-1c-videre",
    "dokumentdel": "Del 3: Svar og genmeldinger",
    "multi": false,
@@ -1488,6 +1717,14 @@
      "kort": "2NT-genmelding: naturligt",
      "dok": "Meldingerne efter åbners 2NT-genmelding er naturlige.",
      "type": "n"
+    },
+    {
+     "id": "c",
+     "label": "3♣ spørger efter major (checkback)",
+     "kort": "3♣ checkback efter 2NT",
+     "dok": "Åbners spring viser styrken, og efter åbners 2NT spørger 3♣ efter majorfordelingen (se kortet).",
+     "type": "s",
+     "kortId": "ff-staerke-genmeldinger"
     }
    ]
   },
@@ -1544,6 +1781,14 @@
      "kort": "Revers: ikke krav",
      "dok": "Åbners revers er naturlig og ikke krav.",
      "type": "n"
+    },
+    {
+     "id": "c",
+     "label": "Ja: 17+ hp og rundekrav",
+     "kort": "Revers: 17+ hp, rundekrav",
+     "dok": "Åbners revers viser 17+ hp og mindst 5-4 med åbningsfarven længst og er rundekrav (se kortet).",
+     "type": "k",
+     "kortId": "revers"
     }
    ]
   },
@@ -1628,14 +1873,6 @@
      "kortId": "minorwood"
     },
     {
-     "id": "f",
-     "label": "Minor Swiss: spring viser støtte og korthed",
-     "kort": "Minor Swiss",
-     "dok": "Et spring til 3 i en ny farve over 1♣/1♦ viser mindst fem trumf, 13+ hp og singleton eller renonce i farven (se kortet).",
-     "type": "s",
-     "kortId": "minor-swiss"
-    },
-    {
      "id": "g",
      "label": "Serious 3NT: slemforsøg, når spar er aftalt",
      "kort": "Serious 3NT",
@@ -1666,8 +1903,8 @@
    "nr": 75,
    "sektion": 3,
    "sektionsnavn": "Genmeldinger, konventioner og slem",
-   "rubrik": "Øvrige konventioner efter 1-åbninger",
-   "spoergsmaal": "Hvilke andre konventioner bruger I efter 1♣, 1♦, 1♥ og 1♠?",
+   "rubrik": "Øvrige konventioner efter 1♥/1♠",
+   "spoergsmaal": "Hvilke andre konventioner bruger I efter 1♥ og 1♠?",
    "maal": "vigtige-oplysninger",
    "dokumentdel": "Del 3: Svar og genmeldinger",
    "multi": true,
@@ -1696,30 +1933,6 @@
      "dok": "I et udgangskrav viser et direkte spring til udgang minimum, og en langsom vej viser tillæg (se kortet).",
      "type": "n",
      "kortId": "ff-fast-arrival"
-    },
-    {
-     "id": "d",
-     "label": "Åbners stærke genmeldinger og 3♣ checkback",
-     "kort": "3♣ checkback efter 2NT",
-     "dok": "Åbners spring viser styrken, og efter åbners 2NT spørger 3♣ efter majorfordelingen (se kortet).",
-     "type": "s",
-     "kortId": "ff-staerke-genmeldinger"
-    },
-    {
-     "id": "e",
-     "label": "Svagt springskift: 0–5 hp og en lang farve",
-     "kort": "Svagt springskift, 0–5 hp",
-     "dok": "Et spring til 2 i en ny farve viser en seksfarve og et spring til 3 en syvfarve, begge med 0–5 hp (se kortet).",
-     "type": "s",
-     "kortId": "svagt-springskift"
-    },
-    {
-     "id": "f",
-     "label": "Svag springstøtte: mange trumf og 0–5 hp",
-     "kort": "Svag springstøtte, 0–5 hp",
-     "dok": "Et spring til 3 i makkers farve viser mange trumf og 0–5 hp (se kortet).",
-     "type": "s",
-     "kortId": "svag-springstoette"
     }
    ]
   },
@@ -1761,6 +1974,35 @@
    ]
   },
   {
+   "id": "v88",
+   "nr": 88,
+   "sektion": 3,
+   "sektionsnavn": "Genmeldinger, konventioner og slem",
+   "rubrik": "Efter tre meldinger på 1-trinnet",
+   "spoergsmaal": "Hvad bruger svarer, når de tre første meldinger er på 1-trinnet?",
+   "maal": "aab-1d-videre",
+   "dokumentdel": "Del 3: Svar og genmeldinger",
+   "multi": false,
+   "valgfri": true,
+   "valg": [
+    {
+     "id": "a",
+     "label": "XYZ: 2♣ relæ, 2♦ udgangskrav",
+     "kort": "XYZ: 2♣ relæ, 2♦ krav",
+     "dok": "Efter tre meldinger på 1-trinnet, fx 1♦ – 1♥ – 1♠, er 2♣ relæ til 2♦, og 2♦ er kunstigt udgangskrav (XYZ, se kortet).",
+     "type": "s",
+     "kortId": "xyz"
+    },
+    {
+     "id": "b",
+     "label": "Naturlige meldinger",
+     "kort": "Efter 1♦–1♥–1♠: naturligt",
+     "dok": "Svarers meldinger efter tre meldinger på 1-trinnet er naturlige.",
+     "type": "n"
+    }
+   ]
+  },
+  {
    "id": "v34",
    "nr": 34,
    "sektion": 4,
@@ -1793,15 +2035,15 @@
    "nr": 35,
    "sektion": 4,
    "sektionsnavn": "Konkurrerende meldinger og doblinger",
-   "rubrik": "Truscott/Jordan efter oplysningsdobling",
-   "spoergsmaal": "Hvad viser 2NT, når modstanderne dobler makkers åbning?",
+   "rubrik": "Svar, når makkers åbning dobles",
+   "spoergsmaal": "Hvad bruger I, når modstanderne dobler makkers åbning?",
    "maal": "efter-od",
    "dokumentdel": "Del 4: Konkurrence og forsvar",
    "multi": false,
    "valg": [
     {
      "id": "a",
-     "label": "Ja: 2NT = støtte, invit eller mere",
+     "label": "Truscott/Jordan: 2NT viser støtte og mindst invit",
      "kort": "Truscott/Jordan: 2NT = støtte",
      "dok": "2NT viser støtte og mindst invit, og 3 i åbningsfarven er spærrende (Truscott/Jordan, se kortet).",
      "type": "s",
@@ -1809,10 +2051,18 @@
     },
     {
      "id": "b",
-     "label": "Nej: 2NT er naturlig",
+     "label": "Naturlige meldinger: 2NT er naturlig",
      "kort": "Efter dobling: 2NT naturlig",
      "dok": "2NT er naturlig efter makkers åbning og modstanderens dobling.",
      "type": "n"
+    },
+    {
+     "id": "c",
+     "label": "Ostot: transfer fra 1NT og op",
+     "kort": "Ostot efter dobling",
+     "dok": "Efter modpartens oplysningsdobling er meldingerne fra 1NT transfer til farven over (Ostot, se kortet).",
+     "type": "s",
+     "kortId": "ostot"
     }
    ]
   },
@@ -1832,8 +2082,7 @@
      "label": "Lebensohl: 2NT er relæ til 3♣",
      "kort": "Lebensohl (2NT relæ til 3♣)",
      "dok": "Efter indmelding over 1NT er 2NT relæ til 3♣ (Lebensohl).",
-     "type": "s",
-     "kortId": "lebensohl"
+     "type": "s"
     },
     {
      "id": "b",
@@ -2010,8 +2259,76 @@
    "nr": 76,
    "sektion": 4,
    "sektionsnavn": "Konkurrerende meldinger og doblinger",
-   "rubrik": "Øvrige doblinger",
-   "spoergsmaal": "Hvilke andre doblinger har I aftalt?",
+   "rubrik": "Øvrige doblinger efter egen åbning",
+   "spoergsmaal": "Hvilke andre doblinger bruger I efter jeres egen åbning?",
+   "maal": "specielle-doblinger",
+   "dokumentdel": "Del 4: Konkurrence og forsvar",
+   "multi": true,
+   "valgfri": true,
+   "valg": [
+    {
+     "id": "b",
+     "label": "Maksimaldobling: invit, når pladsen er taget",
+     "kort": "Maksimaldobling",
+     "dok": "Melder modparten 3 i farven lige under parrets, er dobling invit til udgang (se kortet).",
+     "type": "s",
+     "kortId": "maksimaldobling"
+    },
+    {
+     "id": "f",
+     "label": "Genåbning med dobling, når makker kan strafpasse",
+     "kort": "Genåbning med X (kravpas)",
+     "dok": "Er åbner kort i indmelderens farve, og passer makker, genåbner åbner med dobling, så makker kan strafpasse (se kortet).",
+     "type": "s",
+     "kortId": "ff-kravpas"
+    }
+   ]
+  },
+  {
+   "id": "v85",
+   "nr": 85,
+   "sektion": 4,
+   "sektionsnavn": "Konkurrerende meldinger og doblinger",
+   "rubrik": "Svar efter indmelding over makkers åbning",
+   "spoergsmaal": "Hvilke svar bruger I efter en indmelding over makkers åbning?",
+   "maal": "vigtige-oplysninger",
+   "dokumentdel": "Del 4: Konkurrence og forsvar",
+   "multi": true,
+   "valgfri": true,
+   "valg": [
+    {
+     "id": "a",
+     "label": "Støtte efter antal trumf: 2, 3 og 4 i major viser 3, 4 og 5",
+     "kort": "Efter indm.: støtte = antal trumf",
+     "dok": "Efter en indmelding over makkers åbning viser 2, 3 og 4 i major 3, 4 og 5 trumf med 6–9 hp; med 10+ hp og støtte meldes fjendens farve (se kortet).",
+     "type": "n",
+     "kortId": "kamp-stoette-off"
+    },
+    {
+     "id": "b",
+     "label": "Minorstøtte: 2 viser 4 trumf, 3 viser 5",
+     "kort": "Efter indm.: minor 4 og 5 trumf",
+     "dok": "Efter en indmelding over 1♣ eller 1♦ viser løft til 2 fire trumf og løft til 3 fem trumf, begge med 6–9 hp (se kortet).",
+     "type": "n",
+     "kortId": "kamp-stoette-minor"
+    },
+    {
+     "id": "c",
+     "label": "Okuneff: overmelding spørger efter hold til 3NT",
+     "kort": "Okuneff: spørger efter hold",
+     "dok": "Den billigste overmelding i fjendens farve under 3NT er udgangskrav og spørger efter hold i farven (Okuneff, se kortet).",
+     "type": "s",
+     "kortId": "okuneff"
+    }
+   ]
+  },
+  {
+   "id": "v89",
+   "nr": 89,
+   "sektion": 4,
+   "sektionsnavn": "Konkurrerende meldinger og doblinger",
+   "rubrik": "Doblinger, når modstanderne har åbnet",
+   "spoergsmaal": "Hvilke andre doblinger bruger I, når modstanderne har åbnet?",
    "maal": "specielle-doblinger",
    "dokumentdel": "Del 4: Konkurrence og forsvar",
    "multi": true,
@@ -2027,14 +2344,6 @@
     },
     {
      "id": "b",
-     "label": "Maksimaldobling: invit, når pladsen er taget",
-     "kort": "Maksimaldobling",
-     "dok": "Melder modparten 3 i farven lige under parrets, er dobling invit til udgang (se kortet).",
-     "type": "s",
-     "kortId": "maksimaldobling"
-    },
-    {
-     "id": "c",
      "label": "Lightner: dobling af slem beder om et usædvanligt udspil",
      "kort": "Lightner",
      "dok": "Dobling af et frivilligt meldt slem beder om et usædvanligt udspil, oftest den farve, bordet meldte først (se kortet).",
@@ -2042,7 +2351,7 @@
      "kortId": "lightner-dobling"
     },
     {
-     "id": "d",
+     "id": "c",
      "label": "Udspilsdirigerende: dobling af en kunstig melding",
      "kort": "Udspilsdirigerende dobling",
      "dok": "Dobling af en kunstig melding beder om udspil i farven (se kortet).",
@@ -2050,20 +2359,12 @@
      "kortId": "udspilsdirigerende-dobling"
     },
     {
-     "id": "e",
+     "id": "d",
      "label": "Strafpas: fem trumf og tre af de fem tophonnører",
      "kort": "Strafpas: 5 trumf og 3 honnører",
      "dok": "En oplysningsdobling på 1-trinnet passes kun med mindst fem trumf og tre af de fem tophonnører (se kortet).",
      "type": "n",
      "kortId": "strafpas"
-    },
-    {
-     "id": "f",
-     "label": "Genåbning med dobling, når makker kan strafpasse",
-     "kort": "Genåbning med X (kravpas)",
-     "dok": "Er åbner kort i indmelderens farve, og passer makker, genåbner åbner med dobling, så makker kan strafpasse (se kortet).",
-     "type": "s",
-     "kortId": "ff-kravpas"
     }
    ]
   },
@@ -2639,8 +2940,8 @@
    "nr": 77,
    "sektion": 5,
    "sektionsnavn": "Indmeldinger og forsvar mod 1NT og spær",
-   "rubrik": "Øvrige konventioner i konkurrence",
-   "spoergsmaal": "Hvilke andre konventioner bruger I, når begge par melder?",
+   "rubrik": "Svar på makkers indmelding",
+   "spoergsmaal": "Hvordan svarer I på makkers indmelding?",
    "maal": "vigtige-oplysninger",
    "dokumentdel": "Del 4: Konkurrence og forsvar",
    "multi": true,
@@ -2661,40 +2962,6 @@
      "dok": "Fra overmeldingen i fjendens farve er svarene på makkers indmelding transfer til farven over (USP, se kortet).",
      "type": "s",
      "kortId": "usp"
-    },
-    {
-     "id": "c",
-     "label": "Ostot: transfer efter deres dobling",
-     "kort": "Ostot efter dobling",
-     "dok": "Efter modpartens oplysningsdobling er meldingerne fra 1NT transfer til farven over (Ostot, se kortet).",
-     "type": "s",
-     "kortId": "ostot",
-     "maal": "efter-od"
-    },
-    {
-     "id": "d",
-     "label": "Okuneff: overmelding spørger efter hold til 3NT",
-     "kort": "Okuneff: spørger efter hold",
-     "dok": "Den billigste overmelding i fjendens farve under 3NT er udgangskrav og spørger efter hold i farven (Okuneff, se kortet).",
-     "type": "s",
-     "kortId": "okuneff"
-    },
-    {
-     "id": "e",
-     "label": "Lebensohl efter dobling af svag 2♥ og 2♠",
-     "kort": "Lebensohl mod svag 2",
-     "dok": "Efter makkers oplysningsdobling af svag 2♥ eller 2♠ er 2NT relæ til 3♣ (Lebensohl, se kortet).",
-     "type": "s",
-     "kortId": "ff-lebensohl"
-    },
-    {
-     "id": "f",
-     "label": "Truscott mod stærk 1♣: indmeldinger viser to farver",
-     "kort": "Truscott mod stærk 1♣",
-     "dok": "Mod en stærk 1♣ viser hver indmelding to bestemte farver (Truscott, se kortet).",
-     "type": "s",
-     "kortId": "truscott-1klor",
-     "maal": "mod-kunstige"
     },
     {
      "id": "g",
@@ -2781,6 +3048,71 @@
      "dok": "En indmelding på 1-trinnet viser en god 5-farve og ca. 8–16 hp; i balancering kan den være lettere (se kortet).",
      "type": "n",
      "kortId": "indmelding-balancering"
+    },
+    {
+     "id": "b",
+     "label": "Ca. 8–17 hp og mindst en 5-farve",
+     "kort": "Ca. 8–17 hp, 5+ farve",
+     "dok": "En indmelding på 1-trinnet viser mindst en 5-farve og ca. 8–17 hp.",
+     "type": "n"
+    }
+   ]
+  },
+  {
+   "id": "v83",
+   "nr": 83,
+   "sektion": 5,
+   "sektionsnavn": "Indmeldinger og forsvar mod 1NT og spær",
+   "rubrik": "Svar på makkers dobling af svag 2",
+   "spoergsmaal": "Hvad bruger I, når makker dobler en svag 2-åbning?",
+   "maal": "mod-spaerreaabning",
+   "dokumentdel": "Del 4: Konkurrence og forsvar",
+   "multi": false,
+   "valgfri": true,
+   "valg": [
+    {
+     "id": "a",
+     "label": "Lebensohl: 2NT er relæ til 3♣",
+     "kort": "Lebensohl mod svag 2",
+     "dok": "Efter makkers oplysningsdobling af svag 2♥ eller 2♠ er 2NT relæ til 3♣ med en svag hånd, og en lavere farve direkte på 3-trinnet er en invit (Lebensohl, se kortet).",
+     "type": "s",
+     "kortId": "ff-lebensohl"
+    },
+    {
+     "id": "b",
+     "label": "Naturlige svar",
+     "kort": "Svar på X af svag 2: naturligt",
+     "dok": "Svarene på makkers oplysningsdobling af en svag 2-åbning er naturlige.",
+     "type": "n"
+    }
+   ]
+  },
+  {
+   "id": "v84",
+   "nr": 84,
+   "sektion": 5,
+   "sektionsnavn": "Indmeldinger og forsvar mod 1NT og spær",
+   "rubrik": "Forsvar mod stærk 1♣",
+   "spoergsmaal": "Hvad bruger I mod en stærk, kunstig 1♣?",
+   "maal": "mod-kunstige",
+   "dokumentdel": "Del 4: Konkurrence og forsvar",
+   "multi": false,
+   "valgfri": true,
+   "valg": [
+    {
+     "id": "a",
+     "label": "Truscott: hver indmelding viser to farver",
+     "kort": "Truscott mod stærk 1♣",
+     "dok": "Mod en stærk 1♣ viser hver indmelding to bestemte farver (Truscott, se kortet).",
+     "type": "s",
+     "kortId": "truscott-1klor"
+    },
+    {
+     "id": "b",
+     "label": "Naturlige indmeldinger",
+     "kort": "Mod stærk 1♣: naturligt",
+     "dok": "Indmeldingerne mod en stærk 1♣ er naturlige.",
+     "type": "n"
     }
    ]
   },

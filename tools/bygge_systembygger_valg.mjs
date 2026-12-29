@@ -5,7 +5,8 @@
 // (konventionen, som udfylder de andre felter med samme mærke) og aftale (metoden i data/modspilsaftaler.json).
 // Et felt kan have valgfri (tæller ikke som mangel) og naar: [felt, valg, linje, ord], så det kun vises efter bestemte
 // åbninger (eller når egen tekst i åbningens felt indeholder ordet), og svaret skrives på den linje.
-// Nye valg lægges sidst i et felt, så gemte valg-id'er ikke flyttes.
+// Nye valg lægges sidst i et felt, så gemte valg-id'er ikke flyttes. Et valg, der flyttes til et andet spørgsmål, erstattes af
+// UD (bogstavet genbruges ikke), og det nye sted skrives i FLYTTET; logik.js flytter svarene i gemte systemer og filer.
 // Typer: n naturlig/støtte, k krav/rundekrav, s specialaftale (alerteres), u sans/jævn, p spærrende/advarsel, d definition.
 // Kør fra repoets rod:  node tools/bygge_systembygger_valg.mjs
 import { writeFileSync } from 'node:fs';
@@ -21,11 +22,11 @@ const SPOERGSMAAL = {
   10: 'Hvor god er farven i en spærreåbning?', 11: 'Hvad viser 3NT?', 12: 'Hvad viser 4♣ og 4♦?',
   13: 'Hvad viser et spring til 2♥ eller 2♠ over 1♣ og 1♦?', 14: 'Er 1NT krav, når makker åbner 1♥ eller 1♠?', 15: 'Hvor mange trumf lover et løft til 2♥ eller 2♠?',
   16: 'Hvor langt er en ny farve på 2-trinnet krav?', 17: 'Hvad viser 2NT, når makker åbner 1♥ eller 1♠?', 18: 'Hvad viser 3♣ og 3♦ over 1♥ og 1♠?', 19: 'Hvad viser 3NT over 1♥ og 1♠?',
-  20: 'Hvilke svar bruger I på 1NT?', 21: 'Hvad viser svarene på den stærke 2♣?', 22: 'Hvilke svar bruger I på 2NT?', 23: 'Er løftet til 2♣ og 2♦ stærkt?',
+  20: 'Hvilke svar bruger I på 1NT?', 21: 'Hvad viser svarene på den stærke 2♣?', 22: 'Hvilke svar bruger I på 2NT?', 23: 'Hvad viser løft til 2 og 3 i makkers minor?',
   59: 'Hvad viser svarene på 1♣?', 60: 'Hvad viser svarene på 1♦?', 24: 'Hvad bruger svarer, når åbner genmelder 1NT?', 25: 'Er svarers nye farve krav?', 26: 'Er den 4. farve krav?',
   27: 'Hvordan spørger I om esser?', 28: 'Hvad viser 2♣, når makker åbner 1♥ eller 1♠ i 3. eller 4. hånd?', 29: 'Springer åbner med 4 trumf efter en overføring?',
-  30: 'Gælder Stayman og overføringer efter åbners 2NT-genmelding?', 31: 'Spiller I splinter?', 32: 'Er åbners revers krav?', 33: 'Spiller I Smolen?',
-  34: 'Hvad viser svarers dobling efter en indmelding?', 35: 'Hvad viser 2NT, når modstanderne dobler makkers åbning?', 36: 'Hvad bruger I, når modstanderne melder ind over jeres 1NT?',
+  30: 'Hvad gælder efter åbners 2NT-genmelding?', 31: 'Spiller I splinter?', 32: 'Er åbners revers krav?', 33: 'Spiller I Smolen?',
+  34: 'Hvad viser svarers dobling efter en indmelding?', 35: 'Hvad bruger I, når modstanderne dobler makkers åbning?', 36: 'Hvad bruger I, når modstanderne melder ind over jeres 1NT?',
   37: 'Hvad viser en redobling?', 38: 'Hvad gælder, når modstanderne melder 1NT ind?', 39: 'Er en ny farve på 2-trinnet krav efter en indmelding?', 40: 'Hvad bruger I, når modstanderne viser begge minor med 2NT?',
   41: 'Spiller I støttedobling?', 42: 'Hvordan viser I to farver?', 43: 'Spiller I Leaping Michaels?', 44: 'Hvad viser en dobling af modstandernes 1NT?', 45: 'Hvad viser 2♣ over modstandernes 1NT?',
   46: 'Hvad viser 2♦ over modstandernes 1NT?', 47: 'Hvor stærk er jeres 1NT-indmelding?', 48: 'Er spring i en ny farve svage?', 49: 'Hvad viser 2NT over en svag 2-åbning?', 50: 'Spiller I fit-spring?',
@@ -34,16 +35,25 @@ const SPOERGSMAAL = {
   55: 'Hvordan viser I antallet af kort?', 56: 'Viser I farvepræference?', 66: 'Hvad bruger I til farveskift?',
   67: 'Hvilket kort er udspillet fra to honnører i træk?', 68: 'Hvordan kalder I på makkers udspil?', 69: 'Hvad viser jeres kort i spilførers første farve?', 70: 'Hvad gælder for udspil senere i spillet?',
   71: 'Hvad viser 2NT efter makkers svage 2-åbning?', 72: 'Hvad viser svarene på Multi 2♦?', 73: 'Hvad viser svarene på Muiderberg?', 74: 'Hvilke andre slemkonventioner bruger I?',
-  75: 'Hvilke andre konventioner bruger I efter 1♣, 1♦, 1♥ og 1♠?', 76: 'Hvilke andre doblinger har I aftalt?', 77: 'Hvilke andre konventioner bruger I, når begge par melder?',
+  75: 'Hvilke andre konventioner bruger I efter 1♥ og 1♠?', 76: 'Hvilke andre doblinger bruger I efter jeres egen åbning?', 77: 'Hvordan svarer I på makkers indmelding?',
   78: 'Hvad viser 2♥, 2♠ og 2NT over modstandernes 1NT?', 79: 'Hvad viser åbners 2♥ efter 2♣ og 2♦?', 80: 'Hvad viser en indmelding på 1-trinnet?',
+  81: 'Hvad viser et spring til 3 i en ny farve over 1♣ og 1♦?', 82: 'Hvad viser et løft til 3♥ eller 3♠?', 83: 'Hvad bruger I, når makker dobler en svag 2-åbning?', 84: 'Hvad bruger I mod en stærk, kunstig 1♣?',
+  85: 'Hvilke svar bruger I efter en indmelding over makkers åbning?', 86: 'Hvad viser svarene på Flannery?', 87: 'Hvad viser svarene på Ekren?', 88: 'Hvad bruger svarer, når de tre første meldinger er på 1-trinnet?',
+  89: 'Hvilke andre doblinger bruger I, når modstanderne har åbnet?',
 };
+// Flyttede valg: det gamle id og stederne, hvor aftalen nu kan vælges.
+const FLYTTET = {
+  v59b: ['v23d'], v60b: ['v23d'], v24e: ['v88a'], v74f: ['v81a'], v75d: ['v30c'], v75e: ['v13c', 'v18e', 'v81b'], v75f: ['v23c', 'v82c'],
+  v76a: ['v89a'], v76c: ['v89b'], v76d: ['v89c'], v76e: ['v89d'], v77c: ['v35c'], v77d: ['v85c'], v77e: ['v83a'], v77f: ['v84a'],
+};
+const UD = null;
 const felter = [];
 let nr = 0;
 const F = (sek, titel, maal, del, valg, o = {}) => {
   nr++;
   felter.push({
     id: `v${String(nr).padStart(2, '0')}`, nr, sektion: sek, sektionsnavn: SEKTION[sek], rubrik: titel, spoergsmaal: SPOERGSMAAL[nr], maal, dokumentdel: DEL[del], multi: !!o.multi, ...(o.valgfri ? { valgfri: true } : {}), ...(o.naar ? { naar: o.naar } : {}),
-    valg: valg.map(([label, kort, dok, x = {}], i) => ({ id: String.fromCharCode(97 + i), label, kort, dok, type: x.t || 'n', ...(x.k ? { kortId: x.k } : {}), ...(x.x?.length ? { udelukker: x.x } : {}), ...(x.m ? { maal: x.m } : {}), ...(x.s ? { saet: x.s } : {}), ...(x.a ? { aftale: x.a } : {}) })),
+    valg: valg.map((o, i) => [o, String.fromCharCode(97 + i)]).filter(([o]) => o !== UD).map(([[label, kort, dok, x = {}], id]) => ({ id, label, kort, dok, type: x.t || 'n', ...(x.k ? { kortId: x.k } : {}), ...(x.x?.length ? { udelukker: x.x } : {}), ...(x.m ? { maal: x.m } : {}), ...(x.s ? { saet: x.s } : {}), ...(x.a ? { aftale: x.a } : {}) })),
   });
 };
 const JN = (ja, jak, jad, nej, nejk, nejd, x = {}) => [[ja, jak, jad, x.ja || {}], [nej, nejk, nejd, x.nej || {}]];
@@ -114,6 +124,7 @@ F(1, 'Namyats (4♣- og 4♦-åbning)', 'aab-4c-besk', 2, JN(
 F(2, 'Spring til 2♥/2♠ over 1♣/1♦', 'aab-1c-svar', 3, [
   ['Stærkt spring: 16+ hp, krav', 'Spring i ny farve: 16+ hp, krav', 'Et spring i en ny farve over 1♣/1♦ viser en stærk hånd (ca. 16+ hp) og er krav.', { t: 'k' }],
   ['Svagt spring: 6-korts farve, 5–7 hp', 'Spring i ny farve: svagt, 6-korts', 'Et spring i en ny farve over 1♣/1♦ er svagt og viser en 6-korts farve med 5–7 hp.', { t: 'p' }],
+  ['Svagt springskift: 6-korts farve, 0–5 hp', 'Spring til 2: seksfarve, 0–5 hp', 'Et spring til 2 i en ny farve viser en seksfarve og 0–5 hp (svagt springskift, se kortet).', { t: 's', k: 'svagt-springskift', s: 'springskift' }],
 ]);
 F(2, '1NT som svar på 1♥/1♠', 'aab-1h-svar', 3, [
   ['Halvkrav: åbner passer kun med minimum', '1NT: halvkrav', '1NT er halvkrav: åbner passer kun med en minimumshånd uden anden melding.', { t: 'k' }],
@@ -142,6 +153,7 @@ F(2, 'Spring til 3♣/3♦ over 1♥/1♠', 'aab-1s-svar', 3, [
   ['Omvendt Bergen: 3♦ = 7–10, 3♣ = 10–11', 'Omvendt Bergen: 3♦ 7–10, 3♣ 10–11', 'Med 4+ trumf viser 3♦ 7–10 støttepoint og 3♣ 10–11 støttepoint (Omvendt Bergen, se kortet).', { t: 's', k: 'omvendt-bergen' }],
   ['Naturlig: 6-korts farve, invit', '3♣/3♦: naturlig, 6-korts, invit', '3♣ og 3♦ er naturlige og inviterende med en 6-korts farve.', { t: 'n' }],
   ['Revideret omvendt Bergen: 3♣ = 3 trumf, 3♦ = 4+', 'Rev. omv. Bergen: 3♣ 3 tr., 3♦ 4+', '3♣ og 3♦ viser begge 10–12 støttepoint: 3♣ med præcis 3 trumf og 3♦ med 4+ (Revideret omvendt Bergen, se kortet).', { t: 's', k: 'ff-revideret-omvendt-bergen' }],
+  ['Svagt springskift: syvfarve, 0–5 hp', '3♣/3♦: syvfarve, 0–5 hp', '3♣ og 3♦ viser en syvfarve og 0–5 hp (svagt springskift, se kortet).', { t: 's', k: 'svagt-springskift', s: 'springskift' }],
 ]);
 F(2, '3NT som svar på 1♥/1♠', 'aab-1s-svar', 3, [
   ['13–15 hp, jævn, højst doubleton i makkers farve', '3NT: 13–15 hp, jævn', '3NT viser en jævn hånd med 13–15 hp og højst doubleton i makkers major.', { t: 'u' }],
@@ -151,19 +163,21 @@ F(2, 'Svar på 1NT-åbning', 'aab-1nt-svar', 3, [
   ['Stayman (2♣)', 'Stayman (2♣)', '2♣ er Stayman og spørger efter en 4-korts major.', { t: 's', k: 'stayman', x: ['b', 'h'] }],
   ['Amerikansk Stayman (2♣)', 'Amerikansk Stayman (2♣)', '2♣ er Amerikansk Stayman (ASS) og undersøger åbners hele majorfordeling.', { t: 's', k: 'ff-ass', x: ['a', 'h'] }],
   ['Jacoby-overføring (2♦/2♥)', 'Jacoby-overføring (2♦/2♥)', '2♦ og 2♥ er overføringer til henholdsvis ♥ og ♠.', { t: 's', k: 'transfer' }],
-  ['Overføring til minor (2♠/2NT)', 'Overføring til minor (2♠/2NT)', '2♠ er relæ til 3♣, og 2NT er relæ til 3♦ (overføring til minor).', { t: 's', x: ['e'] }],
-  ['Minor Stayman (2♠)', 'Minor Stayman (2♠)', '2♠ spørger efter en 4-korts minor (Minor Stayman).', { t: 's', x: ['d'] }],
+  ['Overføring til minor (2♠/2NT)', 'Overføring til minor (2♠/2NT)', '2♠ er relæ til 3♣, og 2NT er relæ til 3♦ (overføring til minor).', { t: 's', x: ['e', 'l'] }],
+  ['Minor Stayman (2♠)', 'Minor Stayman (2♠)', '2♠ spørger efter en 4-korts minor (Minor Stayman).', { t: 's', x: ['d', 'l'] }],
   ['Texas-overføring (4♦/4♥)', 'Texas-overføring (4♦/4♥)', '4♦ og 4♥ er overføringer til henholdsvis 4♥ og 4♠ (Texas).', { t: 's', k: 'texas' }],
   ['Gerber (4♣)', 'Gerber (4♣)', '4♣ er Gerber og spørger efter esser.', { t: 'd', k: 'ff-gerber' }],
   ['Marionet Stayman, dansk version (2♣)', 'Marionet Stayman (2♣)', '2♣ viser en eller to 4-farver i major og mindst 9 hp, og åbner svarer altid 2♦ (Marionet Stayman, dansk version, se kortet).', { t: 's', k: 'marionet-stayman-dk', x: ['a', 'b', 'j', 'k'] }],
-  ['Puppet Stayman (3♣)', 'Puppet Stayman (3♣)', '3♣ er udgangskrav og spørger efter åbners 5-korts major (Puppet Stayman, se kortet).', { t: 's', k: 'marionet-stayman' }],
+  ['Puppet Stayman (3♣)', 'Puppet Stayman (3♣)', '3♣ er udgangskrav og spørger efter åbners 5-korts major (Puppet Stayman, se kortet).', { t: 's', k: 'marionet-stayman', x: ['l'] }],
   ['Garbage Stayman: svag hånd med begge major', 'Garbage Stayman', 'Med en svag hånd med begge major og mindst fire ruder melder svarer 2♣ og passer åbners svar (se kortet).', { t: 's', k: 'garbage-stayman', x: ['h'] }],
   ['Invit med 5-farve efter Stayman', '2♣ og 2M: invit med 5-4', 'Med 5-4 i major og 8–9 hp melder svarer femfarven på 2-trinnet efter 2♣ og 2♦. Meldingen er en invit (se kortet).', { t: 'n', k: 'stayman-invit', x: ['h'] }],
+  ['Svage overføringer til minor (2♠ til klør, 3♣ til ruder)', 'Svagt til minor (2♠ = ♣, 3♣ = ♦)', '2♠ er overføring til klør og 3♣ til ruder, begge med en svag hånd og mindst seks kort (se kortet).', { t: 's', k: 'ff-overfoeringer', x: ['d', 'e', 'i'] }],
 ], { multi: true });
 F(2, 'Svar på stærk 2♣-åbning', 'aab-2c-svar', 3, [
   ['2♦ er afventende, andre svar viser en farve', '2♦ afventende (relæ)', '2♦ er afventende (relæ), og andre svar viser en naturlig farve.', { t: 'k', k: 'ff-2kl' }],
   ['Kontrolsvar: es = 2, konge = 1', '2♣: kontrolsvar (es 2, konge 1)', 'Svarer tæller kontroller (es = 2, konge = 1): 2♦ 0–1, 2♥ 2, 2♠ 3, 2NT 4, 3♣ 5+ (se kortet).', { t: 's', k: 'forslag-2kl-kontrolsvar' }],
   ['Pointsvar: 2♦ 0–3, 2♥ 4–6, 2♠ 7–9, 2NT 10+', '2♣: pointsvar i trin', 'Svarer viser styrken i trin: 2♦ 0–3 hp, 2♥ 4–6, 2♠ 7–9 og 2NT 10+ (sjælden variant, se kortet).', { t: 's', k: 'pointsvar-2kl' }],
+  ['Benjamin: 2♦ er negativt, 0–7 hp', '2♦: negativt, 0–7 hp', '2♦ er det negative svar på 2♣ og viser 0–7 hp (Benjamin, se kortet).', { t: 's', k: 'benjamin', s: 'benjamin' }],
 ]);
 F(2, 'Svar på 2NT-åbning', 'aab-2nt-svar', 3, [
   ['Stayman (3♣)', '2NT: Stayman (3♣)', '3♣ er Stayman og spørger efter en 4-korts major.', { t: 's', k: 'stayman', x: ['b', 'f'] }],
@@ -174,9 +188,11 @@ F(2, 'Svar på 2NT-åbning', 'aab-2nt-svar', 3, [
   // Sidst, så de gemte valg-id'er a–e ikke flyttes.
   ['Amerikansk Stayman (3♣)', '2NT: AM Stayman (3♣)', '3♣ er amerikansk Stayman (ASS) og undersøger åbners majorfarver.', { t: 's', x: ['a', 'b'] }],
 ], { multi: true });
-F(2, 'Omvendt minor (1♣–2♣ og 1♦–2♦)', 'aab-1d-svar', 3, [
-  ['Ja: 2 stærk, 3 spærrende', 'Omvendt minor: 2 stærk, 3 spær', '2 i åbningsfarven er stærk støtte (10+ støttepoint), og 3 i farven er spærrende (6–9 støttepoint). En 4-farve i major meldes først.', { t: 's', k: 'ff-omvendt-minor' }],
-  ['Nej: 2 viser 6–9, 3 er invit', 'Minor: 2 = 6–9, 3 = invit', 'Et løft til 2 i åbningsfarven viser 6–9 hp, og 3 i farven er inviterende.', { t: 'n' }],
+F(2, 'Løft i makkers minor', 'aab-1d-svar', 3, [
+  ['Omvendt minor: 2 er stærk, 3 er spærrende', 'Omvendt minor: 2 stærk, 3 spær', '2 i åbningsfarven er stærk støtte (10+ støttepoint), og 3 i farven er spærrende (6–9 støttepoint). En 4-farve i major meldes først.', { t: 's', k: 'ff-omvendt-minor' }],
+  ['Naturligt: 2 viser 6–9 hp, 3 er invit', 'Minor: 2 = 6–9, 3 = invit', 'Et løft til 2 i åbningsfarven viser 6–9 hp, og 3 i farven er inviterende.', { t: 'n' }],
+  ['Svag springstøtte: 3 viser 5 trumf og 0–5 hp', 'Minor: 3 = 5 trumf, 0–5 hp', '3 i makkers minor viser mindst fem trumf og 0–5 hp (svag springstøtte, se kortet).', { t: 's', k: 'svag-springstoette', s: 'springstoette' }],
+  ['Naturligt: 2 viser 6–10 hp', 'Minor: 2 = 6–10', 'Et løft til 2 i åbningsfarven viser støtte og 6–10 hp.', { t: 'n' }],
 ]);
 
 // ---------- Sektion 3: Genmeldinger, konventioner og slem ----------
@@ -185,7 +201,7 @@ F(3, 'Efter åbners 1NT-genmelding', 'aab-1d-videre', 3, [
   ['New Minor Forcing: umeldt minor', 'New Minor Forcing', 'Den umeldte minor er kunstig og krav (New Minor Forcing).', { t: 's' }],
   ['Checkback Stayman: 2♣ invit eller mere', 'Checkback Stayman (2♣)', '2♣ er Checkback Stayman og viser mindst invit.', { t: 's' }],
   ['Naturlige meldinger', 'Efter 1NT-genmelding: naturligt', 'Meldingerne efter åbners 1NT-genmelding er naturlige.', { t: 'n' }],
-  ['XYZ: 2♣ relæ, 2♦ udgangskrav', 'XYZ: 2♣ relæ, 2♦ krav', 'Efter tre meldinger på 1-trinnet er 2♣ relæ til 2♦, og 2♦ er kunstigt udgangskrav (XYZ, se kortet).', { t: 's', k: 'xyz' }],
+  UD,
 ]);
 F(3, 'Svarers nye farve efter åbners genmelding', 'aab-1h-videre', 3, [
   ['Rundekrav', 'Svarers nye farve: rundekrav', 'Svarers nye farve efter åbners genmelding er rundekrav.', { t: 'k' }],
@@ -205,12 +221,16 @@ F(3, 'Drury efter majoråbning i 3. og 4. hånd', 'aab-1h-forhaand', 3, [
 ]);
 F(3, 'Overtagelse af overføring efter 1NT', 'aab-1nt-videre', 3, JN(
   'Ja: med 4 trumf og maksimum', 'Overtagelse: 4 trumf og max', 'Med 4-korts støtte og maksimum springes der til 3-trinnet i den overførte major (overtagelse).', 'Nej: altid simpel gennemførsel', 'Altid simpel gennemførsel', 'Overføringen gennemføres altid med den simple melding.', { ja: { t: 's' }, nej: { t: 'n' } }));
-F(3, 'System på efter åbners 2NT-genmelding', 'aab-1c-videre', 3, JN(
-  'Ja: Stayman og overføringer gælder', '2NT-genmelding: system på', 'Efter åbners 2NT-genmelding (ca. 18–19 hp) gælder Stayman og overføringer som efter en 2NT-åbning.', 'Nej: naturlige meldinger', '2NT-genmelding: naturligt', 'Meldingerne efter åbners 2NT-genmelding er naturlige.', { ja: { t: 's' }, nej: { t: 'n' } }));
+F(3, 'Efter åbners 2NT-genmelding', 'aab-1c-videre', 3, [...JN(
+  'Ja: Stayman og overføringer gælder', '2NT-genmelding: system på', 'Efter åbners 2NT-genmelding (ca. 18–19 hp) gælder Stayman og overføringer som efter en 2NT-åbning.', 'Nej: naturlige meldinger', '2NT-genmelding: naturligt', 'Meldingerne efter åbners 2NT-genmelding er naturlige.', { ja: { t: 's' }, nej: { t: 'n' } }),
+  ['3♣ spørger efter major (checkback)', '3♣ checkback efter 2NT', 'Åbners spring viser styrken, og efter åbners 2NT spørger 3♣ efter majorfordelingen (se kortet).', { t: 's', k: 'ff-staerke-genmeldinger' }],
+]);
 F(3, 'Splinter', 'aab-1s-svar', 3, JN(
   'Ja: kortfarve og 4+ trumf, udgangskrav', 'Splinter: korthed og 4+ trumf', 'Et dobbeltspring i en ny farve viser korthed (singleton eller renonce) og 4+ trumf og er udgangskrav (se kortet).', 'Nej: naturligt spring', 'Spring er naturlige', 'Spring i en ny farve er naturlige.', { ja: { t: 's', k: 'splinter' }, nej: { t: 'n' } }));
-F(3, 'Revers', 'aab-1c-videre', 3, JN(
-  'Ja: 16+ hp og rundekrav', 'Revers: 16+ hp, rundekrav', 'Åbners nye højere farve på nyt niveau (revers) viser 16+ hp og er rundekrav (se kortet).', 'Nej: ikke krav', 'Revers: ikke krav', 'Åbners revers er naturlig og ikke krav.', { ja: { t: 'k', k: 'ff-revers' }, nej: { t: 'n' } }));
+F(3, 'Revers', 'aab-1c-videre', 3, [...JN(
+  'Ja: 16+ hp og rundekrav', 'Revers: 16+ hp, rundekrav', 'Åbners nye højere farve på nyt niveau (revers) viser 16+ hp og er rundekrav (se kortet).', 'Nej: ikke krav', 'Revers: ikke krav', 'Åbners revers er naturlig og ikke krav.', { ja: { t: 'k', k: 'ff-revers' }, nej: { t: 'n' } }),
+  ['Ja: 17+ hp og rundekrav', 'Revers: 17+ hp, rundekrav', 'Åbners revers viser 17+ hp og mindst 5-4 med åbningsfarven længst og er rundekrav (se kortet).', { t: 'k', k: 'revers' }],
+]);
 F(3, 'Smolen', 'aab-1nt-videre', 3, JN(
   'Ja: 5-4 i major efter Stayman', 'Smolen: 5-4 i major', 'Efter 1NT–2♣–2♦ viser 3♥ 5♠ og 4♥, og 3♠ viser 5♥ og 4♠. Udgangskrav (se kortet).', 'Nej: femfarven meldes på 3-trinnet', 'Ingen Smolen', 'Smolen spilles ikke; femfarven meldes på 3-trinnet.', { ja: { t: 's', k: 'smolen' }, nej: { t: 'n' } }));
 
@@ -219,10 +239,12 @@ F(4, 'Dobling af indmelding på 1-trinnet', 'specielle-doblinger', 4, [
   ['Negativ dobling: viser umeldte farver', 'Negativ dobling', 'Svarers dobling efter indmelding er negativ og viser de umeldte farver.', { t: 's', k: 'ff-doblinger' }],
   ['Strafdobling', 'Dobling: straf', 'Svarers dobling efter indmelding er til straf.', { t: 'p' }],
 ]);
-F(4, 'Truscott/Jordan efter oplysningsdobling', 'efter-od', 4, JN(
-  'Ja: 2NT = støtte, invit eller mere', 'Truscott/Jordan: 2NT = støtte', '2NT viser støtte og mindst invit, og 3 i åbningsfarven er spærrende (Truscott/Jordan, se kortet).', 'Nej: 2NT er naturlig', 'Efter dobling: 2NT naturlig', '2NT er naturlig efter makkers åbning og modstanderens dobling.', { ja: { t: 's', k: 'truscott' }, nej: { t: 'n' } }));
+F(4, 'Svar, når makkers åbning dobles', 'efter-od', 4, [...JN(
+  'Truscott/Jordan: 2NT viser støtte og mindst invit', 'Truscott/Jordan: 2NT = støtte', '2NT viser støtte og mindst invit, og 3 i åbningsfarven er spærrende (Truscott/Jordan, se kortet).', 'Naturlige meldinger: 2NT er naturlig', 'Efter dobling: 2NT naturlig', '2NT er naturlig efter makkers åbning og modstanderens dobling.', { ja: { t: 's', k: 'truscott' }, nej: { t: 'n' } }),
+  ['Ostot: transfer fra 1NT og op', 'Ostot efter dobling', 'Efter modpartens oplysningsdobling er meldingerne fra 1NT transfer til farven over (Ostot, se kortet).', { t: 's', k: 'ostot' }],
+]);
 F(4, 'Forsvar mod indmelding efter 1NT', 'aab-1nt-videre', 4, [
-  ['Lebensohl: 2NT er relæ til 3♣', 'Lebensohl (2NT relæ til 3♣)', 'Efter indmelding over 1NT er 2NT relæ til 3♣ (Lebensohl).', { t: 's', k: 'lebensohl' }],
+  ['Lebensohl: 2NT er relæ til 3♣', 'Lebensohl (2NT relæ til 3♣)', 'Efter indmelding over 1NT er 2NT relæ til 3♣ (Lebensohl).', { t: 's' }],
   ['Rubensohl: overføringer fra 2NT', 'Rubensohl (overføringer)', 'Fra 2NT og op er hver melding en overføring til næste farve (Rubensohl, se kortet).', { t: 's', k: 'rubensohl' }],
   ['Naturlige meldinger', 'Efter indmelding: naturligt', 'Meldingerne efter modstanderens indmelding over 1NT er naturlige.', { t: 'n' }],
   ['Naturligt: dobling er oplysende, spring er krav', 'Naturligt; X oplysende, spring krav', 'Ny farve billigst er for at spille, spring er krav med mindst 5 kort, dobling er oplysende, og fjendens farve er udgangskrav (se kortet).', { t: 'n', k: 'kamp-1ut-forsvar' }],
@@ -331,7 +353,7 @@ minor('1♦', 'aab-1d-besk', [
 ]);
 for (const [f, maal] of [['1♣', 'aab-1c-svar'], ['1♦', 'aab-1d-svar']]) F(2, `Svarene på ${f}`, maal, 3, [
   ['1NT 6–10, 2NT 11–12, 3NT 13–15', '1NT 6–10, 2NT 11–12, 3NT 13–15', `Sanssvarene på ${f}: 1NT 6–10 hp, 2NT 11–12 hp og 3NT 13–15 hp.`, { t: 'u' }],
-  ['Løft til 2 viser 6–10 hp', `2${f[1]}: løft, 6–10`, `Et løft af ${f} til 2-trinnet viser støtte og 6–10 hp.`],
+  UD,
   ['2 i ny minor er udgangskrav', f === '1♣' ? '2♦: udgangskrav' : '2♣: udgangskrav', 'Den anden minor på 2-trinnet er krav til udgang.', { t: 'k' }],
 ], { multi: true });
 F(5, 'Svarene på 1NT-indmeldingen', 'indmelding-1nt-svar', 4, [
@@ -406,34 +428,34 @@ F(3, 'Flere slemkonventioner', 'slemkonventioner', 5, [
   ['Exclusion Blackwood', 'Exclusion Blackwood', 'Et spring forbi 4 i trumf viser renonce og spørger om nøglekort uden esset i den farve (se kortet).', { t: 's', k: 'exclusion-blackwood' }],
   ['Josephine: 5NT spørger om trumfhonnører', 'Josephine 5NT', '5NT spørger efter trumffarvens tre øverste honnører (Josephine, se kortet).', { t: 's', k: 'josephine-5nt' }],
   ['Minorwood: 4 i minoren spørger om nøglekort', 'Minorwood', '4 i den aftalte minor spørger om nøglekort, og svarene følger 1430 (se kortet).', { t: 's', k: 'minorwood' }],
-  ['Minor Swiss: spring viser støtte og korthed', 'Minor Swiss', 'Et spring til 3 i en ny farve over 1♣/1♦ viser mindst fem trumf, 13+ hp og singleton eller renonce i farven (se kortet).', { t: 's', k: 'minor-swiss' }],
+  UD,
   ['Serious 3NT: slemforsøg, når spar er aftalt', 'Serious 3NT', 'Når spar er aftalt i et udgangskrav, er 3NT et slemforsøg med tillæg (se kortet).', { t: 's', k: 'serious-3nt' }],
   ['Trelde: Alfa, Beta og Gamma', 'Trelde (Alfa, Beta, Gamma)', 'Alfa, Beta og Gamma er spørgemeldinger om kontrol, esser og trumf, og svarene er trin (se kortet).', { t: 's', k: 'trelde' }],
   ['4NT er invit i sans og esspørgsmål med trumf', '4NT: invit i sans, ellers esser', 'Efter en naturlig sansmelding uden aftalt farve er 4NT en invit til 6NT. Når en trumffarve er støttet, spørger 4NT om nøglekort (se kortet).', { t: 'n', k: 'esser-eller-invit' }],
 ], { multi: true, valgfri: true });
-F(3, 'Øvrige konventioner efter 1-åbninger', 'vigtige-oplysninger', 3, [
+F(3, 'Øvrige konventioner efter 1♥/1♠', 'vigtige-oplysninger', 3, [
   ['Trial bids: ny farve efter løft beder om hjælp', 'Trial bids efter 1M–2M', 'En ny farve efter 1♥–2♥ og 1♠–2♠ er en invit og beder om hjælp i farven (se kortet).', { t: 's', k: 'ff-trial-bids' }],
   ['Gazzilli: åbners kunstige 2♣', 'Gazzilli (2♣)', 'Åbners 2♣ er kunstig og viser enten 11–15 hp med 6+ i åbningsfarven eller 16+ hp (Gazzilli, se kortet).', { t: 's', k: 'gazzilli' }],
   ['Hurtig ankomst: 4 i majoren viser minimum', 'Fast arrival', 'I et udgangskrav viser et direkte spring til udgang minimum, og en langsom vej viser tillæg (se kortet).', { t: 'n', k: 'ff-fast-arrival' }],
-  ['Åbners stærke genmeldinger og 3♣ checkback', '3♣ checkback efter 2NT', 'Åbners spring viser styrken, og efter åbners 2NT spørger 3♣ efter majorfordelingen (se kortet).', { t: 's', k: 'ff-staerke-genmeldinger' }],
-  ['Svagt springskift: 0–5 hp og en lang farve', 'Svagt springskift, 0–5 hp', 'Et spring til 2 i en ny farve viser en seksfarve og et spring til 3 en syvfarve, begge med 0–5 hp (se kortet).', { t: 's', k: 'svagt-springskift' }],
-  ['Svag springstøtte: mange trumf og 0–5 hp', 'Svag springstøtte, 0–5 hp', 'Et spring til 3 i makkers farve viser mange trumf og 0–5 hp (se kortet).', { t: 's', k: 'svag-springstoette' }],
+  UD,
+  UD,
+  UD,
 ], { multi: true, valgfri: true });
-F(4, 'Øvrige doblinger', 'specielle-doblinger', 4, [
-  ['Responsiv: de to umeldte farver', 'Responsiv dobling', 'Efter makkers indmelding eller dobling og modpartens støtte viser en dobling de to farver, ingen har meldt (se kortet).', { t: 's', k: 'responsiv-dobling' }],
+F(4, 'Øvrige doblinger efter egen åbning', 'specielle-doblinger', 4, [
+  UD,
   ['Maksimaldobling: invit, når pladsen er taget', 'Maksimaldobling', 'Melder modparten 3 i farven lige under parrets, er dobling invit til udgang (se kortet).', { t: 's', k: 'maksimaldobling' }],
-  ['Lightner: dobling af slem beder om et usædvanligt udspil', 'Lightner', 'Dobling af et frivilligt meldt slem beder om et usædvanligt udspil, oftest den farve, bordet meldte først (se kortet).', { t: 's', k: 'lightner-dobling' }],
-  ['Udspilsdirigerende: dobling af en kunstig melding', 'Udspilsdirigerende dobling', 'Dobling af en kunstig melding beder om udspil i farven (se kortet).', { t: 's', k: 'udspilsdirigerende-dobling' }],
-  ['Strafpas: fem trumf og tre af de fem tophonnører', 'Strafpas: 5 trumf og 3 honnører', 'En oplysningsdobling på 1-trinnet passes kun med mindst fem trumf og tre af de fem tophonnører (se kortet).', { t: 'n', k: 'strafpas' }],
+  UD,
+  UD,
+  UD,
   ['Genåbning med dobling, når makker kan strafpasse', 'Genåbning med X (kravpas)', 'Er åbner kort i indmelderens farve, og passer makker, genåbner åbner med dobling, så makker kan strafpasse (se kortet).', { t: 's', k: 'ff-kravpas' }],
 ], { multi: true, valgfri: true });
-F(5, 'Øvrige konventioner i konkurrence', 'vigtige-oplysninger', 4, [
+F(5, 'Svar på makkers indmelding', 'vigtige-oplysninger', 4, [
   ['Mixed raise: 4 trumf og 7–9 hp til indmeldingen', 'Mixed raise, 7–9 hp', 'Et spring til 3 i fjendens farve viser fire trumf og 7–9 hp til makkers indmelding (se kortet).', { t: 's', k: 'mixed-raise' }],
   ['USP: transfersvar til makkers indmelding', 'USP (transfersvar)', 'Fra overmeldingen i fjendens farve er svarene på makkers indmelding transfer til farven over (USP, se kortet).', { t: 's', k: 'usp' }],
-  ['Ostot: transfer efter deres dobling', 'Ostot efter dobling', 'Efter modpartens oplysningsdobling er meldingerne fra 1NT transfer til farven over (Ostot, se kortet).', { t: 's', k: 'ostot', m: 'efter-od' }],
-  ['Okuneff: overmelding spørger efter hold til 3NT', 'Okuneff: spørger efter hold', 'Den billigste overmelding i fjendens farve under 3NT er udgangskrav og spørger efter hold i farven (Okuneff, se kortet).', { t: 's', k: 'okuneff' }],
-  ['Lebensohl efter dobling af svag 2♥ og 2♠', 'Lebensohl mod svag 2', 'Efter makkers oplysningsdobling af svag 2♥ eller 2♠ er 2NT relæ til 3♣ (Lebensohl, se kortet).', { t: 's', k: 'ff-lebensohl' }],
-  ['Truscott mod stærk 1♣: indmeldinger viser to farver', 'Truscott mod stærk 1♣', 'Mod en stærk 1♣ viser hver indmelding to bestemte farver (Truscott, se kortet).', { t: 's', k: 'truscott-1klor', m: 'mod-kunstige' }],
+  UD,
+  UD,
+  UD,
+  UD,
   ['Støtte efter antal trumf: 3, 4 og 5 trumf', 'Støtte efter antal trumf, 6–9 hp', 'Når begge par melder, viser løft til 2 og 3 i major 3 og 4 trumf med 6–9 hp, og 4 i major er spærrende med 5 trumf; med 10+ hp og støtte meldes fjendens farve. I minor kræves én trumf mere (se kortet).', { t: 'n', k: 'kamp-stoette-def' }],
 ], { multi: true, valgfri: true });
 F(5, '2♥, 2♠ og 2NT mod modstanderens 1NT', 'mod-sans', 4, [
@@ -449,13 +471,59 @@ F(3, 'Åbners 2♥ efter 2♣–2♦', 'aab-2c-videre', 3, [
 ], { naar: [['v21', ['a'], 'aab-2c-videre']] });
 F(5, 'Indmelding i farve på 1-trinnet', 'indmeldinger', 4, [
   ['Ca. 8–16 hp og en god 5-farve', 'Ca. 8–16 hp, god 5-farve', 'En indmelding på 1-trinnet viser en god 5-farve og ca. 8–16 hp; i balancering kan den være lettere (se kortet).', { t: 'n', k: 'indmelding-balancering' }],
+  ['Ca. 8–17 hp og mindst en 5-farve', 'Ca. 8–17 hp, 5+ farve', 'En indmelding på 1-trinnet viser mindst en 5-farve og ca. 8–17 hp.', { t: 'n' }],
 ]);
+// ---------- Aftaler flyttet til deres eget spørgsmål 29. december 2026 (SPEC-systembygger-spoergsmaal.md, "Valg på rette sted") ----------
+F(2, 'Spring til 3 i ny farve over 1♣/1♦', 'aab-1c-svar', 3, [
+  ['Minor Swiss: 5+ trumf, 13+ hp og korthed i farven', 'Minor Swiss: 3 i ny farve', 'Et spring til 3 i en ny farve over 1♣/1♦ viser mindst fem trumf, 13+ hp og singleton eller renonce i farven (Minor Swiss, se kortet).', { t: 's', k: 'minor-swiss' }],
+  ['Svagt springskift: syvfarve, 0–5 hp', 'Spring til 3: syvfarve, 0–5 hp', 'Et spring til 3 i en ny farve viser en syvfarve og 0–5 hp; efter 1♦ viser 3♣ seks eller syv klør (svagt springskift, se kortet).', { t: 's', k: 'svagt-springskift', s: 'springskift' }],
+]);
+F(2, 'Støtte til makkers major på 3-trinnet', 'aab-1h-svar', 3, [
+  ['Invit: 10–12 hp og mindst 4 trumf', '3M: 10–12 hp, 4+ trumf', 'Et løft af makkers major til 3-trinnet er en invit med 10–12 hp og mindst 4 trumf.', { t: 'n' }],
+  ['Spærrende: svag hånd med mindst 4 trumf', '3M: spærrende, 4+ trumf', 'Et løft af makkers major til 3-trinnet er spærrende med mindst 4 trumf, som når Bergen spilles.', { t: 'p' }],
+  ['Svag springstøtte: 0–5 hp og mindst 4 trumf', '3M: 0–5 hp, 4+ trumf', 'Et løft af makkers major til 3-trinnet viser mindst fire trumf og 0–5 hp (svag springstøtte, se kortet).', { t: 's', k: 'svag-springstoette', s: 'springstoette' }],
+]);
+F(5, 'Svar på makkers dobling af svag 2', 'mod-spaerreaabning', 4, [
+  ['Lebensohl: 2NT er relæ til 3♣', 'Lebensohl mod svag 2', 'Efter makkers oplysningsdobling af svag 2♥ eller 2♠ er 2NT relæ til 3♣ med en svag hånd, og en lavere farve direkte på 3-trinnet er en invit (Lebensohl, se kortet).', { t: 's', k: 'ff-lebensohl' }],
+  ['Naturlige svar', 'Svar på X af svag 2: naturligt', 'Svarene på makkers oplysningsdobling af en svag 2-åbning er naturlige.', { t: 'n' }],
+], { valgfri: true });
+F(5, 'Forsvar mod stærk 1♣', 'mod-kunstige', 4, [
+  ['Truscott: hver indmelding viser to farver', 'Truscott mod stærk 1♣', 'Mod en stærk 1♣ viser hver indmelding to bestemte farver (Truscott, se kortet).', { t: 's', k: 'truscott-1klor' }],
+  ['Naturlige indmeldinger', 'Mod stærk 1♣: naturligt', 'Indmeldingerne mod en stærk 1♣ er naturlige.', { t: 'n' }],
+], { valgfri: true });
+F(4, 'Svar efter indmelding over makkers åbning', 'vigtige-oplysninger', 4, [
+  ['Støtte efter antal trumf: 2, 3 og 4 i major viser 3, 4 og 5', 'Efter indm.: støtte = antal trumf', 'Efter en indmelding over makkers åbning viser 2, 3 og 4 i major 3, 4 og 5 trumf med 6–9 hp; med 10+ hp og støtte meldes fjendens farve (se kortet).', { t: 'n', k: 'kamp-stoette-off' }],
+  ['Minorstøtte: 2 viser 4 trumf, 3 viser 5', 'Efter indm.: minor 4 og 5 trumf', 'Efter en indmelding over 1♣ eller 1♦ viser løft til 2 fire trumf og løft til 3 fem trumf, begge med 6–9 hp (se kortet).', { t: 'n', k: 'kamp-stoette-minor' }],
+  ['Okuneff: overmelding spørger efter hold til 3NT', 'Okuneff: spørger efter hold', 'Den billigste overmelding i fjendens farve under 3NT er udgangskrav og spørger efter hold i farven (Okuneff, se kortet).', { t: 's', k: 'okuneff' }],
+], { multi: true, valgfri: true });
+F(2, 'Svar på Flannery', 'aab-2d-svar', 3, [
+  ['2NT spørger, 2♥ og 2♠ er præference', '2NT spørger; 2♥/2♠ præference', '2NT er krav og spørger om åbners fordeling og styrke, og 2♥ og 2♠ er præference med en svag hånd (se kortet Flannery).', { t: 's', k: 'ff-flannery' }],
+  ['Naturlige svar', 'Naturlige svar', 'Svarene på Flannery er naturlige.', { t: 'n' }],
+], { naar: [['v06', ['d'], 'aab-2d-svar']] });
+F(2, 'Svar på Ekren', 'aab-2d-svar', 3, [
+  ['2NT er relæ med 11+ hp, 2♥ og 2♠ er afmelding', '2NT relæ 11+; 2♥/2♠ afmelding', '2NT er relæ med 11+ hp og spørger om styrke og længder, og 2♥ og 2♠ er afmelding (se kortet Ekren).', { t: 's', k: 'ekren-2ru' }],
+  ['Naturlige svar', 'Naturlige svar', 'Svarene på Ekren er naturlige.', { t: 'n' }],
+], { naar: [['v06', ['c'], 'aab-2d-svar']] });
+F(3, 'Efter tre meldinger på 1-trinnet', 'aab-1d-videre', 3, [
+  ['XYZ: 2♣ relæ, 2♦ udgangskrav', 'XYZ: 2♣ relæ, 2♦ krav', 'Efter tre meldinger på 1-trinnet, fx 1♦ – 1♥ – 1♠, er 2♣ relæ til 2♦, og 2♦ er kunstigt udgangskrav (XYZ, se kortet).', { t: 's', k: 'xyz' }],
+  ['Naturlige meldinger', 'Efter 1♦–1♥–1♠: naturligt', 'Svarers meldinger efter tre meldinger på 1-trinnet er naturlige.', { t: 'n' }],
+], { valgfri: true });
+F(4, 'Doblinger, når modstanderne har åbnet', 'specielle-doblinger', 4, [
+  ['Responsiv: de to umeldte farver', 'Responsiv dobling', 'Efter makkers indmelding eller dobling og modpartens støtte viser en dobling de to farver, ingen har meldt (se kortet).', { t: 's', k: 'responsiv-dobling' }],
+  ['Lightner: dobling af slem beder om et usædvanligt udspil', 'Lightner', 'Dobling af et frivilligt meldt slem beder om et usædvanligt udspil, oftest den farve, bordet meldte først (se kortet).', { t: 's', k: 'lightner-dobling' }],
+  ['Udspilsdirigerende: dobling af en kunstig melding', 'Udspilsdirigerende dobling', 'Dobling af en kunstig melding beder om udspil i farven (se kortet).', { t: 's', k: 'udspilsdirigerende-dobling' }],
+  ['Strafpas: fem trumf og tre af de fem tophonnører', 'Strafpas: 5 trumf og 3 honnører', 'En oplysningsdobling på 1-trinnet passes kun med mindst fem trumf og tre af de fem tophonnører (se kortet).', { t: 'n', k: 'strafpas' }],
+], { multi: true, valgfri: true });
 
 // Vises sektion for sektion; 1♣ og 1♦ står lige efter styrken for åbning.
 felter.sort((a, b) => a.sektion - b.sektion || (a.nr === 57 || a.nr === 58 ? 2.5 : a.nr) - (b.nr === 57 || b.nr === 58 ? 2.5 : b.nr));
 
-if (felter.length !== 80) throw new Error(`Forventede 80 felter, fik ${felter.length}`);
+if (felter.length !== 89) throw new Error(`Forventede 89 felter, fik ${felter.length}`);
 for (const f of felter) if (!f.spoergsmaal) throw new Error(`Felt ${f.nr} mangler et spørgsmål`);
+for (const [fra, til] of Object.entries(FLYTTET)) {
+  const findes = (id) => felter.some((f) => f.id === id.slice(0, 3) && f.valg.some((o) => o.id === id[3]));
+  if (findes(fra) || !til.every(findes)) throw new Error(`FLYTTET ${fra} passer ikke`);
+}
 const typer = { n: 'Naturlig, støtte', k: 'Krav, rundekrav', s: 'Specialaftale (alerteres)', u: 'Sans, jævn', p: 'Spærrende, advarsel', d: 'Definition' };
-writeFileSync(new URL('../systembygger/data/valg.json', import.meta.url), JSON.stringify({ format: 'systembygger-valg/1', typer, felter }, null, 1) + '\n');
+writeFileSync(new URL('../systembygger/data/valg.json', import.meta.url), JSON.stringify({ format: 'systembygger-valg/1', typer, flyttet: FLYTTET, felter }, null, 1) + '\n');
 console.log(felter.length, 'felter,', felter.reduce((s, f) => s + f.valg.length, 0), 'valg');
