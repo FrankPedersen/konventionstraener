@@ -4341,7 +4341,9 @@
      "label": "Fransk Smith: højt fra makker og lavt fra udspilleren er ja",
      "kort": "Fransk Smith",
      "dok": "Mod sans i spilførers første farve viser et højt kort fra udspillerens makker, at udspilsfarven er god. Fra udspilleren selv er det et lavt kort, der viser det.",
-     "type": "d"
+     "type": "d",
+     "kortId": "ms-forsinket",
+     "aftale": "forsinket/fransk-smith"
     }
    ]
   },
@@ -4394,10 +4396,12 @@
      "kort": "Som i andre farver",
      "dok": "I makkers farve vælges udspillet som i andre farver.",
      "type": "d",
+     "kortId": "ms-makkers-farve",
      "maal": [
       "udspil-farve-makker",
       "udspil-sans-makker"
-     ]
+     ],
+     "aftale": "makkers-farve/som-andre-farver"
     },
     {
      "id": "b",
@@ -4405,7 +4409,9 @@
      "kort": "Lavt fra honnør, højt fra småkort",
      "dok": "I makkers farve mod sans viser et lavt udspil en honnør og et højt udspil ingen (attitude).",
      "type": "d",
-     "maal": "udspil-sans-makker"
+     "kortId": "ms-makkers-farve",
+     "maal": "udspil-sans-makker",
+     "aftale": "makkers-farve/honnoer-mod-sans"
     },
     {
      "id": "c",
@@ -4417,6 +4423,19 @@
       "udspil-farve-makker",
       "udspil-sans-makker"
      ]
+    },
+    {
+     "id": "d",
+     "label": "Efter støtte: lavt fra honnør, højt uden",
+     "kort": "Støttet: lavt = honnør, højt = nej",
+     "dok": "Har udspilleren støttet makkers farve, viser et lavt udspil en honnør og et højt udspil ingen. Uden støtte er udspillet som i andre farver.",
+     "type": "d",
+     "kortId": "ms-makkers-farve",
+     "maal": [
+      "udspil-farve-makker",
+      "udspil-sans-makker"
+     ],
+     "aftale": "makkers-farve/efter-stoette"
     }
    ]
   },
@@ -4444,7 +4463,9 @@
      "label": "Konge mod sans beder om afblokering eller længde",
      "kort": "K mod sans: afblokering el. længde",
      "dok": "Kongen ud mod sans beder makker lægge en honnør, ellers viser makker længden.",
-     "type": "d"
+     "type": "d",
+     "kortId": "ms-honnoerudspil",
+     "aftale": "honnoerudspil/konge-for-afblokering"
     }
    ]
   }

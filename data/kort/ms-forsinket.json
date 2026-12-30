@@ -4,7 +4,7 @@
   "id": "ms-forsinket",
   "navn": "Forsinket kald og Smith",
   "undertitel": "Rækkefølgen i spilførers første farve",
-  "kilde": "Modspil i Fordelingstræneren (metoder.json) · Kompendium over modspilsaftaler · Larry Cohen, Smith Echo",
+  "kilde": "Modspil i Fordelingstræneren (metoder.json) · Kompendium over modspilsaftaler · Larry Cohen, Smith Echo · ibridge.fr, Appel de Smith · bridge-chailley.fr · BBO-forum, Hybrid reverse Smith",
   "kategori": "modspil",
   "noegle": "kald",
   "formaal": "At bruge rækkefølgen i spilførers første farve til at fortælle makker, hvordan modspillet skal fortsætte.",
@@ -12,7 +12,7 @@
     "tekst": "I den første farve, spilfører spiller, efter udspillet.",
     "gaelderFor": "Udspiller og tilspiller; Smith kun mod sans"
   },
-  "kortfortalt": "Fire varianter: intet forsinket kald, omvendt forsinket kald, Smith og omvendt Smith. Varianten vælges i indstillingen Modspilsaftaler, som deles med Modspil.",
+  "kortfortalt": "Fem varianter: intet forsinket kald, omvendt forsinket kald, Smith, omvendt Smith og fransk Smith. Varianten vælges i indstillingen Modspilsaftaler, som deles med Modspil.",
   "meldinger": [
     {
       "gruppe": "intet forsinket kald"
@@ -80,6 +80,34 @@
       "kort": "7, derefter 3 (høj-lav)",
       "noegle": "afvis",
       "viser": "Udspilsfarven er ikke god"
+    },
+    {
+      "gruppe": "fransk Smith"
+    },
+    {
+      "kort": "Aftalen",
+      "noegle": "gra",
+      "viser": "Mod sans, i den første farve, spilfører spiller, viser de to modspillere udspilsfarven modsat hinanden: fra udspilleren betyder lav-høj, at farven er god, og høj-lav, at den ikke er det; fra udspillerens makker betyder høj-lav, at farven er god, og lav-høj, at den ikke er det. Længdemarkering går forud, når makker skal kende antallet."
+    },
+    {
+      "kort": "Udspilleren: 3, derefter 7 (lav-høj)",
+      "noegle": "kald",
+      "viser": "Udspilsfarven er god"
+    },
+    {
+      "kort": "Udspilleren: 7, derefter 3 (høj-lav)",
+      "noegle": "afvis",
+      "viser": "Udspilsfarven er ikke god"
+    },
+    {
+      "kort": "Makker: 7, derefter 3 (høj-lav)",
+      "noegle": "kald",
+      "viser": "Udspilsfarven er god"
+    },
+    {
+      "kort": "Makker: 3, derefter 7 (lav-høj)",
+      "noegle": "afvis",
+      "viser": "Udspilsfarven er ikke god"
     }
   ],
   "fortsaettelser": [],
@@ -94,6 +122,7 @@
   "faldgruber": [
     "Lægger begge modspillere lav-høj, er modspillet passivt; lægger begge høj-lav, skal der angribes.",
     "Ved Smith går længdemarkeringen forud, når makker skal kende antallet, fx mod en lang farve på bordet uden indkomster.",
+    "Med fransk Smith betyder det samme kort det modsatte hos de to modspillere, så det er vigtigt at huske, hvem der spillede ud.",
     "Smith skal lægges uden tænkepause; en pause giver makker en ulovlig oplysning."
   ],
   "relaterede": [
