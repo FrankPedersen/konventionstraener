@@ -13,6 +13,29 @@
 .mb input.n{ width:3.4rem; text-align:center; padding:0; } .mb input.h{ width:3.8rem; text-align:center; padding:0; }
 .mb input.bred{ width:100%; }
 .mb select{ min-width:0; text-overflow:ellipsis; }
+/* Opgaveformularen: etiketten over feltet og lige brede spalter, så felterne flugter lodret og vandret. */
+.mb-gitter{ display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sg-space-md) var(--sg-space-xl); margin:var(--sg-space-lg) 0; align-items:end; }
+.mb-gitter.tre{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--sg-space-md) var(--sg-space-sm); }
+.mb .mb-felt{ display:flex; flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:var(--sg-space-xs); min-width:0; }
+.mb .mb-felt input,.mb .mb-felt select{ width:100%; }
+.mb-spiller{ display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sg-space-xs); margin:var(--sg-space-lg) 0; }
+.mb-haand{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--sg-space-sm); align-items:end; }
+.mb .mb-kulor{ text-align:center; }
+.mb-hp{ grid-column:span 3; }
+.mb .mb-hp > span:first-child{ text-align:center; }
+.mb-fratil{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:var(--sg-space-xs); align-items:center; }
+.mb .mb-jaevn{ min-height:44px; justify-content:center; flex-wrap:nowrap; }
+.mb-handling{ display:flex; justify-content:center; margin:var(--sg-space-lg) 0 var(--sg-space-sm); }
+.mb-handling .mb-knap{ width:100%; max-width:20rem; }
+@media (min-width:600px){
+  .mb-gitter{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .mb-gitter.en{ grid-template-columns:minmax(0,1fr); }
+  .mb-gitter.tre{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--sg-space-md) var(--sg-space-xl); }
+  .mb-spiller{ grid-template-columns:4rem minmax(0,1fr); align-items:end; }
+  .mb-spiller > b{ line-height:44px; }
+  .mb-haand{ grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,2.2fr) 6rem; gap:var(--sg-space-md); }
+  .mb-hp{ grid-column:auto; }
+}
 .mb-knap{ font:inherit; font-weight:600; min-height:44px; min-width:44px; padding:0 var(--sg-space-lg); border-radius:var(--sg-radius-pill); border:1px solid var(--sg-ink); background:#fff; color:var(--sg-ink); cursor:pointer; }
 .mb-knap:hover{ background:var(--sg-canvas-soft); }
 .mb-knap.pri{ background:var(--sg-primary); border-color:var(--sg-primary); color:var(--sg-on-primary); }
@@ -56,7 +79,7 @@
 .mb-opg{ border-left:4px solid #e0b34a; background:#fffaf0; padding:var(--sg-space-sm) var(--sg-space-lg); border-radius:0 var(--sg-radius-md) var(--sg-radius-md) 0; margin:var(--sg-space-md) 0; }
 .mb-facit{ list-style:none; padding:0; margin:var(--sg-space-sm) 0; }
 .mb-facit li{ padding:var(--sg-space-xs) 0; border-top:1px solid var(--sg-hairline); }
-@media (max-width:420px){ .mb-filt{ padding:var(--sg-space-sm); gap:var(--sg-space-xs); } .mb-plads{ font-size:.8125rem; padding:var(--sg-space-xs); } .mb-kasse button{ font-size:.875rem; } .mb input.n{ width:3rem; } }
+@media (max-width:420px){ .mb-filt{ padding:var(--sg-space-sm); gap:var(--sg-space-xs); } .mb-plads{ font-size:.8125rem; padding:var(--sg-space-xs); } .mb-kasse button{ font-size:.875rem; } }
 @media (max-width:360px){ .mb-boks{ padding:var(--sg-space-md); } }
 
 /* Bevægelse (docs/DESIGN.md, "Bevægelse"): kun nye meldinger og den netop åbnede gennemgang. */
