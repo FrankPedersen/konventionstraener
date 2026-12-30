@@ -155,3 +155,6 @@ dame) og kommer senere. De andre trænere har ingen regelfil og kan ikke give fa
   næste situation.
 - Accepttest: `node --test tools/sitets_konventioner.test.mjs` har fået et tjek af hvert slemmål med alle sammenligninger
   på 400 hænder mod regelmotoren; puljerne og de tilfældige hænder gælder også de tre nye.
+
+## Opgaven som PBN-fil (30. december 2026; Franks valg "PBN med egne felter")
+"Gem som fil" og "Hent fra fil" i lobbyen. Filen har `Board`, `Dealer` og `Vulnerable` i PBN's egne felter og resten i `Meldebord…`-felter (PBN 2.0 lader læsere springe ukendte felter over). Navn og kort gemmes ikke. Kun kendte værdier læses ind; ét ugyldigt felt afviser hele filen. PBN-filer uden `MeldebordIndstillinger` afvises; hænder fra andre PBN-filer indlæses ikke.
