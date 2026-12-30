@@ -66,6 +66,11 @@
 /* Spillerne: to ens spalter */
 .sb-jer{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sg-space-2xl); margin:var(--sg-space-lg) 0; }
 .sb-jer label, .sb-bluff > span{ display:block; font-size:.875rem; color:var(--sg-body); margin-bottom:var(--sg-space-md); }
+/* Felterne øverst på de to store kort */
+.sb-hoved{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:var(--sg-space-md) var(--sg-space-2xl); margin:var(--sg-space-md) 0 var(--sg-space-lg); }
+.sb-hoved label{ display:block; min-width:0; font-size:.875rem; color:var(--sg-body); }
+.sb select{ display:block; box-sizing:border-box; width:100%; min-height:44px; font:400 1rem/1.5rem var(--sg-sans); color:var(--sg-ink); background:none; border:0; border-bottom:2px solid var(--sg-mute); border-radius:0; padding:var(--sg-space-sm) 0; }
+.sb select:focus{ outline:0; border-color:var(--sg-primary); }
 .sb-bluff > span{ margin:0; }
 .sb-bluff > div{ display:flex; flex-wrap:wrap; gap:0 var(--sg-space-lg); }
 .sb-bluff button{ font:inherit; text-align:left; background:none; border:0; padding:0; cursor:pointer; min-height:44px; min-width:44px; color:var(--sg-body); }
