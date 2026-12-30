@@ -1,0 +1,56 @@
+Blackwood
+beskrivelse: Almindelig Blackwood med 4 esser. 4NT spørger efter esser, og 5NT bagefter spørger efter konger.
+
+# Kilder: Wikipedia: Blackwood convention; Carnegie Mellon/Cornell (Belk): Blackwood; Georgia Tech Bridge Club: Blackwood.
+# Kildetjek 30. december 2026. Kilderne er uenige om, hvordan 4 konger vises efter 5NT, så 4 konger står under uden_for.
+
+situationer:
+
+  - id: bw_es
+    forloeb: "1♦ - Pas - 1♠ - Pas - 3♠ - Pas - 4NT - Pas - ?"
+    forudsaetning: "spar >= 4 og ruder >= 4 og hp >= 16 og hp <= 18"
+    uden_for:
+      - "ruder >= 7"
+      - "spar >= 6"
+    regler:
+      - melding: "5♣"
+        betingelse: "esser == 0 eller esser == 4"
+        viser: "0 eller 4 esser"
+        viser_en: "0 or 4 aces"
+      - melding: "5♦"
+        betingelse: "esser == 1"
+        viser: "1 es"
+        viser_en: "1 ace"
+      - melding: "5♥"
+        betingelse: "esser == 2"
+        viser: "2 esser"
+        viser_en: "2 aces"
+      - melding: "5♠"
+        betingelse: "esser == 3"
+        viser: "3 esser"
+        viser_en: "3 aces"
+
+  - id: bw_konge
+    forloeb: "1♦ - Pas - 1♠ - Pas - 3♠ - Pas - 4NT - Pas - 5♥ - Pas - 5NT - Pas - ?"
+    forudsaetning: "spar >= 4 og ruder >= 4 og hp >= 16 og hp <= 18 og esser == 2"
+    uden_for:
+      - "ruder >= 7"
+      - "spar >= 6"
+      - "konger == 4"
+    regler:
+      - melding: "6♣"
+        betingelse: "konger == 0"
+        viser: "0 konger"
+        viser_en: "0 kings"
+      - melding: "6♦"
+        betingelse: "konger == 1"
+        viser: "1 konge"
+        viser_en: "1 king"
+      - melding: "6♥"
+        betingelse: "konger == 2"
+        viser: "2 konger"
+        viser_en: "2 kings"
+      - melding: "6♠"
+        betingelse: "konger == 3"
+        viser: "3 konger"
+        viser_en: "3 kings"

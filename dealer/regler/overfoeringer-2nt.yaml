@@ -1,0 +1,76 @@
+Overføringer efter 2NT-genmelding
+beskrivelse: Efter 1♣ – 1♥/1♠ – 2NT viser 3♦ fem hjerter, og 3♥ viser fem spar. Åbner viser støtten.
+
+# Kilder: Adventures in Bridge: Transfer Wolff over 2NT rebids; BBO-forum: Transfers over 2N rebid. Kildetjek 30. december 2026.
+# Træneren dækker kun den fælles kerne: overføring til svarers egen major i en udgangshånd og åbners visning af støtten.
+# 3NT med to kort: Adventures in Bridge (andre fuldfører altid; se kortet).
+
+situationer:
+
+  - id: on_hjerter
+    forloeb: "1♣ - Pas - 1♥ - Pas - 2NT - Pas - ?"
+    forudsaetning: "hjerter >= 4 og hp >= 8 og hp <= 11"
+    uden_for:
+      - "hjerter >= 6"
+      - "spar >= 4"
+      - "kloer >= 5"
+      - "ruder >= 5"
+    regler:
+      - melding: "3♦"
+        betingelse: "hjerter == 5"
+        viser: "femfarve i hjerter (overføring)"
+        viser_en: "a five-card heart suit (transfer)"
+      - melding: "3NT"
+        betingelse: "hjerter == 4"
+        viser: "kun fire hjerter: udgang i sans"
+        viser_en: "only four hearts: game in notrump"
+
+  - id: on_spar
+    forloeb: "1♣ - Pas - 1♠ - Pas - 2NT - Pas - ?"
+    forudsaetning: "spar >= 4 og hp >= 8 og hp <= 11"
+    uden_for:
+      - "spar >= 6"
+      - "hjerter >= 4"
+      - "kloer >= 5"
+      - "ruder >= 5"
+    regler:
+      - melding: "3♥"
+        betingelse: "spar == 5"
+        viser: "femfarve i spar (overføring)"
+        viser_en: "a five-card spade suit (transfer)"
+      - melding: "3NT"
+        betingelse: "spar == 4"
+        viser: "kun fire spar: udgang i sans"
+        viser_en: "only four spades: game in notrump"
+
+  - id: on_aabner_h
+    forloeb: "1♣ - Pas - 1♥ - Pas - 2NT - Pas - 3♦ - Pas - ?"
+    forudsaetning: "hp >= 18 og hp <= 19 og jævn og kloer >= 3 og hjerter <= 3 og spar <= 3"
+    uden_for:
+      - "hjerter <= 1"
+      - "ruder længere end kloer"
+    regler:
+      - melding: "3♥"
+        betingelse: "hjerter == 3"
+        viser: "tre hjerter: der er fit"
+        viser_en: "three hearts: a fit"
+      - melding: "3NT"
+        betingelse: "hjerter == 2"
+        viser: "kun to hjerter"
+        viser_en: "only two hearts"
+
+  - id: on_aabner_s
+    forloeb: "1♣ - Pas - 1♠ - Pas - 2NT - Pas - 3♥ - Pas - ?"
+    forudsaetning: "hp >= 18 og hp <= 19 og jævn og kloer >= 3 og spar <= 3 og hjerter <= 4"
+    uden_for:
+      - "spar <= 1"
+      - "ruder længere end kloer"
+    regler:
+      - melding: "3♠"
+        betingelse: "spar == 3"
+        viser: "tre spar: der er fit"
+        viser_en: "three spades: a fit"
+      - melding: "3NT"
+        betingelse: "spar == 2"
+        viser: "kun to spar"
+        viser_en: "only two spades"

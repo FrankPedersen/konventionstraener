@@ -229,7 +229,7 @@ F(3, '4. farve krav', 'aab-1s-videre', 3, JN(
 F(3, 'Esspørgsmål (Blackwood)', 'slemkonventioner', 5, [
   ['RKCB 1430 (5 nøglekort)', 'RKCB 1430', 'Esspørgsmål med 5 nøglekort efter RKCB 1430: 5♣ viser 1 eller 4, 5♦ viser 3 eller 0.', { t: 'd', k: '1430' }],
   ['RKCB 0314 (5 nøglekort)', 'RKCB 0314', 'Esspørgsmål med 5 nøglekort efter RKCB 0314: 5♣ viser 0 eller 3, 5♦ viser 1 eller 4.', { t: 'd' }],
-  ['Almindelig Blackwood (4 esser)', 'Blackwood (4 esser)', '4NT spørger efter de 4 esser.', { t: 'd' }],
+  ['Almindelig Blackwood (4 esser)', 'Blackwood (4 esser)', '4NT spørger efter de 4 esser.', { t: 'd', k: 'blackwood' }],
 ]);
 F(3, 'Drury efter majoråbning i 3. og 4. hånd', 'aab-1h-forhaand', 3, [
   ['Omvendt Drury (Omvendt Toronto): 2♣ = 3+ trumf', 'Omvendt Drury (2♣)', '2♣ viser 3+ trumf og en inviterende hånd (omvendt Drury, se kortet).', { t: 's', k: 'omvendt-drury' }],
@@ -242,7 +242,7 @@ F(3, 'Overtagelse af overføring efter 1NT', 'aab-1nt-videre', 3, JN(
 F(3, 'Efter åbners 2NT-genmelding', 'aab-1c-videre', 3, [...JN(
   'Ja: Stayman og overføringer gælder', '2NT-genmelding: system på', 'Efter åbners 2NT-genmelding (ca. 18–19 hp) gælder Stayman og overføringer som efter en 2NT-åbning.', 'Nej: naturlige meldinger', '2NT-genmelding: naturligt', 'Meldingerne efter åbners 2NT-genmelding er naturlige.', { ja: { t: 's' }, nej: { t: 'n' } }),
   ['3♣ spørger efter major (checkback)', '3♣ checkback efter 2NT', 'Åbners spring viser styrken, og efter åbners 2NT spørger 3♣ efter majorfordelingen (se kortet).', { t: 's', k: 'ff-staerke-genmeldinger' }],
-  ['Overføringer på 3-trinnet', '2NT-genmelding: overføringer', 'Efter åbners 2NT-genmelding er svarers meldinger på 3-trinnet overføringer.', { t: 's' }],
+  ['Overføringer på 3-trinnet', '2NT-genmelding: overføringer', 'Efter åbners 2NT-genmelding er svarers meldinger på 3-trinnet overføringer.', { t: 's', k: 'overfoeringer-2nt' }],
 ]);
 F(3, 'Splinter', 'aab-1s-svar', 3, [...JN(
   'Ja: kortfarve og 4+ trumf, udgangskrav', 'Splinter: korthed og 4+ trumf', 'Et dobbeltspring i en ny farve viser korthed (singleton eller renonce) og 4+ trumf og er udgangskrav (se kortet).', 'Nej: naturligt spring', 'Spring er naturlige', 'Spring i en ny farve er naturlige.', { ja: { t: 's', k: 'splinter' }, nej: { t: 'n' } }),
@@ -559,7 +559,7 @@ F(4, 'Doblinger, når modstanderne har åbnet', 'specielle-doblinger', 4, [
 F(2, 'Svaret 1♦ på 1♣', 'aab-1c-svar', 3, [
   ['Walsh: 1♦ nægter en 4-farve i major uden udgangskrav', 'Walsh: 1♦ nægter 4 i major', '1♦ over 1♣ nægter en firfarve i major, medmindre hånden er udgangskrav med mindst fem ruder (Walsh).', { t: 's', k: 'walsh' }],
   ['Firfarver meldes nedefra', '4-farver nedefra', 'Svarer melder sine firfarver nedefra, så 1♦ over 1♣ kan have en firfarve i major.', { t: 'n' }],
-  ['Overføringssvar: 1♦ viser hjerter, 1♥ viser spar', 'Overføringssvar: 1♦ = ♥, 1♥ = ♠', '1♦ viser mindst fire hjerter, og 1♥ viser mindst fire spar. 1♠ er kunstigt og viser en hånd uden 4-farve i major.', { t: 's' }],
+  ['Overføringssvar: 1♦ viser hjerter, 1♥ viser spar', 'Overføringssvar: 1♦ = ♥, 1♥ = ♠', '1♦ viser mindst fire hjerter, og 1♥ viser mindst fire spar. 1♠ er kunstigt og viser en hånd uden 4-farve i major.', { t: 's', k: 'transfer-walsh' }],
 ], { valgfri: true });
 F(3, 'Efter 1NT-svaret og åbners 2 i minor', 'aab-1h-videre', 3, [
   ['Modified Bart: farven under majoren er kunstig', 'Modified Bart efter 1M–1NT–2m', 'Efter 1♥ eller 1♠, 1NT og 2 i en minor er farven lige under åbners major kunstig: svag præference for majoren eller en god invit (Modified Bart).', { t: 's' }],
