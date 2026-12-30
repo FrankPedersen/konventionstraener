@@ -1,0 +1,5269 @@
+{
+ "situations": {
+  "b_svar": {
+   "rolle": "Svarer",
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ]
+   ],
+   "calls": [
+    "Pas",
+    "2♦",
+    "2♥",
+    "2♠",
+    "2NT",
+    "3♣",
+    "3♠"
+   ],
+   "bonus": {
+    "q": "Hvad siger 2♦ efter 1♠ – 1NT – 2♣?",
+    "correct": "Det er kunstigt: svarer har en hånd, der vil høre mere",
+    "options": [
+     "Det er kunstigt: svarer har en hånd, der vil høre mere",
+     "Naturlig: lang ruderfarve til at spille",
+     "Udgangskrav med spar"
+    ],
+    "why": "2♦ samler de hænder, der ikke kan meldes direkte, fx fem hjerter og to spar."
+   },
+   "en": {
+    "bonus": {
+     "q": "What does 2♦ say after 1♠ – 1NT – 2♣?",
+     "correct": "It is artificial: responder wants to hear more",
+     "options": [
+      "It is artificial: responder wants to hear more",
+      "Natural: a long diamond suit to play",
+      "Game forcing with spades"
+     ],
+     "why": "2♦ collects the hands that cannot be bid directly, such as five hearts and two spades."
+    }
+   }
+  },
+  "b_aabner": {
+   "rolle": "Åbner",
+   "auction": [
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ]
+   ],
+   "calls": [
+    "Pas",
+    "2♥",
+    "2♠",
+    "2NT",
+    "3♣",
+    "3♦",
+    "3♥"
+   ],
+   "bonus": {
+    "q": "Hvad viser åbners 2♠ efter 2♦?",
+    "correct": "Minimum uden hjertertolerance",
+    "options": [
+     "Minimum uden hjertertolerance",
+     "Seks spar og tillægsstyrke",
+     "Mindst to hjerter"
+    ],
+    "why": "Med mindst to hjerter melder åbner 2♥, så parret kan spille dér, hvis svarer har fem."
+   },
+   "en": {
+    "bonus": {
+     "q": "What does opener's 2♠ show after 2♦?",
+     "correct": "A minimum with no heart tolerance",
+     "options": [
+      "A minimum with no heart tolerance",
+      "Six spades and extra strength",
+      "At least two hearts"
+     ],
+     "why": "With at least two hearts opener bids 2♥, so the pair can play there if responder has five."
+    }
+   }
+  }
+ },
+ "hands": [
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     5
+    ],
+    "H": [
+     14,
+     12,
+     3
+    ],
+    "D": [
+     11,
+     9,
+     7,
+     2
+    ],
+    "C": [
+     13,
+     8,
+     4,
+     3,
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 13,
+   "correct": "2♦",
+   "why": "10 hp og fordelingen 1-3-4-5: 2♦. Meldingen viser: BART: god klørstøtte, som meldes 3♣ i næste runde.",
+   "en": {
+    "why": "10 HCP and the shape 1-3-4-5: 2♦. The call shows: BART: a good club raise, bid 3♣ next."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     11,
+     4
+    ],
+    "H": [
+     11,
+     6,
+     2
+    ],
+    "D": [
+     11,
+     9,
+     5,
+     4
+    ],
+    "C": [
+     14,
+     13,
+     10,
+     7
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "2♦",
+   "why": "10 hp og fordelingen 2-3-4-4: 2♦. Meldingen viser: BART: god præference til spar.",
+   "en": {
+    "why": "10 HCP and the shape 2-3-4-4: 2♦. The call shows: BART: a good preference for spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     10,
+     2
+    ],
+    "H": [
+     14,
+     9,
+     6,
+     5,
+     3
+    ],
+    "D": [
+     14,
+     12,
+     9,
+     8
+    ],
+    "C": [
+     9,
+     7
+    ]
+   },
+   "hp": 10,
+   "sp": 12,
+   "correct": "2♦",
+   "why": "10 hp og fordelingen 2-5-4-2: 2♦. Meldingen viser: BART: præcis fem hjerter og to spar.",
+   "en": {
+    "why": "10 HCP and the shape 2-5-4-2: 2♦. The call shows: BART: exactly five hearts and two spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     14,
+     7
+    ],
+    "H": [
+     12,
+     3,
+     2
+    ],
+    "D": [
+     12,
+     6,
+     5,
+     2
+    ],
+    "C": [
+     12,
+     10,
+     8,
+     4
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "2♦",
+   "why": "10 hp og fordelingen 2-3-4-4: 2♦. Meldingen viser: BART: god præference til spar.",
+   "en": {
+    "why": "10 HCP and the shape 2-3-4-4: 2♦. The call shows: BART: a good preference for spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     9,
+     8
+    ],
+    "H": [
+     9,
+     4,
+     2
+    ],
+    "D": [
+     14,
+     13,
+     2
+    ],
+    "C": [
+     12,
+     11,
+     10,
+     6,
+     3
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "2♦",
+   "why": "10 hp og fordelingen 2-3-3-5: 2♦. Meldingen viser: BART: god klørstøtte, som meldes 3♣ i næste runde.",
+   "en": {
+    "why": "10 HCP and the shape 2-3-3-5: 2♦. The call shows: BART: a good club raise, bid 3♣ next."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     10,
+     2
+    ],
+    "H": [
+     14,
+     8,
+     7,
+     5,
+     3
+    ],
+    "D": [
+     12,
+     10,
+     9,
+     7,
+     6
+    ],
+    "C": [
+     7
+    ]
+   },
+   "hp": 6,
+   "sp": 10,
+   "correct": "2♦",
+   "why": "6 hp og fordelingen 2-5-5-1: 2♦. Meldingen viser: BART: præcis fem hjerter og to spar.",
+   "en": {
+    "why": "6 HCP and the shape 2-5-5-1: 2♦. The call shows: BART: exactly five hearts and two spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     6,
+     3
+    ],
+    "H": [
+     14,
+     9,
+     8,
+     6,
+     2
+    ],
+    "D": [
+     13,
+     12,
+     8,
+     7
+    ],
+    "C": [
+     7,
+     4
+    ]
+   },
+   "hp": 9,
+   "sp": 11,
+   "correct": "2♦",
+   "why": "9 hp og fordelingen 2-5-4-2: 2♦. Meldingen viser: BART: præcis fem hjerter og to spar.",
+   "en": {
+    "why": "9 HCP and the shape 2-5-4-2: 2♦. The call shows: BART: exactly five hearts and two spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     14,
+     8
+    ],
+    "H": [
+     8,
+     6,
+     5,
+     3
+    ],
+    "D": [
+     14,
+     2
+    ],
+    "C": [
+     13,
+     10,
+     8,
+     5,
+     3
+    ]
+   },
+   "hp": 11,
+   "sp": 13,
+   "correct": "2♦",
+   "why": "11 hp og fordelingen 2-4-2-5: 2♦. Meldingen viser: BART: god klørstøtte, som meldes 3♣ i næste runde.",
+   "en": {
+    "why": "11 HCP and the shape 2-4-2-5: 2♦. The call shows: BART: a good club raise, bid 3♣ next."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     14,
+     6
+    ],
+    "H": [
+     14,
+     10,
+     5,
+     4,
+     2
+    ],
+    "D": [
+     12,
+     8,
+     2
+    ],
+    "C": [
+     8,
+     3,
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "2♦",
+   "why": "10 hp og fordelingen 2-5-3-3: 2♦. Meldingen viser: BART: præcis fem hjerter og to spar.",
+   "en": {
+    "why": "10 HCP and the shape 2-5-3-3: 2♦. The call shows: BART: exactly five hearts and two spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     12,
+     5
+    ],
+    "H": [
+     11,
+     10,
+     8,
+     7,
+     6
+    ],
+    "D": [
+     13,
+     10
+    ],
+    "C": [
+     13,
+     6,
+     5,
+     3
+    ]
+   },
+   "hp": 9,
+   "sp": 11,
+   "correct": "2♦",
+   "why": "9 hp og fordelingen 2-5-2-4: 2♦. Meldingen viser: BART: præcis fem hjerter og to spar.",
+   "en": {
+    "why": "9 HCP and the shape 2-5-2-4: 2♦. The call shows: BART: exactly five hearts and two spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     11,
+     6
+    ],
+    "H": [
+     14,
+     10,
+     9,
+     8,
+     2
+    ],
+    "D": [
+     11,
+     7,
+     5
+    ],
+    "C": [
+     13,
+     8,
+     6
+    ]
+   },
+   "hp": 9,
+   "sp": 10,
+   "correct": "2♦",
+   "why": "9 hp og fordelingen 2-5-3-3: 2♦. Meldingen viser: BART: præcis fem hjerter og to spar.",
+   "en": {
+    "why": "9 HCP and the shape 2-5-3-3: 2♦. The call shows: BART: exactly five hearts and two spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     4,
+     2
+    ],
+    "H": [
+     9,
+     7,
+     3,
+     2
+    ],
+    "D": [
+     14,
+     12,
+     7,
+     6
+    ],
+    "C": [
+     14,
+     5,
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "2♦",
+   "why": "10 hp og fordelingen 2-4-4-3: 2♦. Meldingen viser: BART: god præference til spar.",
+   "en": {
+    "why": "10 HCP and the shape 2-4-4-3: 2♦. The call shows: BART: a good preference for spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     9,
+     4
+    ],
+    "H": [
+     14,
+     12,
+     9,
+     3,
+     2
+    ],
+    "D": [
+     12,
+     10,
+     8,
+     7
+    ],
+    "C": [
+     8,
+     5
+    ]
+   },
+   "hp": 8,
+   "sp": 10,
+   "correct": "2♦",
+   "why": "8 hp og fordelingen 2-5-4-2: 2♦. Meldingen viser: BART: præcis fem hjerter og to spar.",
+   "en": {
+    "why": "8 HCP and the shape 2-5-4-2: 2♦. The call shows: BART: exactly five hearts and two spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     7,
+     3
+    ],
+    "H": [
+     14,
+     9,
+     7,
+     5,
+     3
+    ],
+    "D": [
+     13,
+     7,
+     5,
+     4
+    ],
+    "C": [
+     11,
+     7
+    ]
+   },
+   "hp": 8,
+   "sp": 10,
+   "correct": "2♦",
+   "why": "8 hp og fordelingen 2-5-4-2: 2♦. Meldingen viser: BART: præcis fem hjerter og to spar.",
+   "en": {
+    "why": "8 HCP and the shape 2-5-4-2: 2♦. The call shows: BART: exactly five hearts and two spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     11,
+     5
+    ],
+    "H": [
+     12,
+     11,
+     10,
+     6,
+     4
+    ],
+    "D": [
+     9,
+     6
+    ],
+    "C": [
+     12,
+     11,
+     6,
+     4
+    ]
+   },
+   "hp": 7,
+   "sp": 9,
+   "correct": "2♦",
+   "why": "7 hp og fordelingen 2-5-2-4: 2♦. Meldingen viser: BART: præcis fem hjerter og to spar.",
+   "en": {
+    "why": "7 HCP and the shape 2-5-2-4: 2♦. The call shows: BART: exactly five hearts and two spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     12,
+     7
+    ],
+    "H": [
+     12,
+     11,
+     5,
+     4,
+     3
+    ],
+    "D": [
+     12,
+     7,
+     4,
+     2
+    ],
+    "C": [
+     13,
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 12,
+   "correct": "2♦",
+   "why": "10 hp og fordelingen 2-5-4-2: 2♦. Meldingen viser: BART: præcis fem hjerter og to spar.",
+   "en": {
+    "why": "10 HCP and the shape 2-5-4-2: 2♦. The call shows: BART: exactly five hearts and two spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     11,
+     4
+    ],
+    "H": [
+     14,
+     7,
+     6,
+     3,
+     2
+    ],
+    "D": [
+     13,
+     12,
+     2
+    ],
+    "C": [
+     10,
+     8,
+     7
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "2♦",
+   "why": "10 hp og fordelingen 2-5-3-3: 2♦. Meldingen viser: BART: præcis fem hjerter og to spar.",
+   "en": {
+    "why": "10 HCP and the shape 2-5-3-3: 2♦. The call shows: BART: exactly five hearts and two spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     14,
+     8
+    ],
+    "H": [
+     12,
+     11,
+     9,
+     6,
+     5
+    ],
+    "D": [
+     11,
+     9,
+     5,
+     4,
+     2
+    ],
+    "C": [
+     10
+    ]
+   },
+   "hp": 8,
+   "sp": 12,
+   "correct": "2♦",
+   "why": "8 hp og fordelingen 2-5-5-1: 2♦. Meldingen viser: BART: præcis fem hjerter og to spar.",
+   "en": {
+    "why": "8 HCP and the shape 2-5-5-1: 2♦. The call shows: BART: exactly five hearts and two spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     9,
+     7
+    ],
+    "H": [
+     13,
+     11,
+     10,
+     5,
+     2
+    ],
+    "D": [
+     14,
+     8,
+     6,
+     5
+    ],
+    "C": [
+     9,
+     7
+    ]
+   },
+   "hp": 8,
+   "sp": 10,
+   "correct": "2♦",
+   "why": "8 hp og fordelingen 2-5-4-2: 2♦. Meldingen viser: BART: præcis fem hjerter og to spar.",
+   "en": {
+    "why": "8 HCP and the shape 2-5-4-2: 2♦. The call shows: BART: exactly five hearts and two spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     11,
+     7
+    ],
+    "H": [
+     7
+    ],
+    "D": [
+     13,
+     11,
+     6
+    ],
+    "C": [
+     14,
+     11,
+     8,
+     7,
+     6,
+     5,
+     3
+    ]
+   },
+   "hp": 10,
+   "sp": 14,
+   "correct": "2♦",
+   "why": "10 hp og fordelingen 2-1-3-7: 2♦. Meldingen viser: BART: god klørstøtte, som meldes 3♣ i næste runde.",
+   "en": {
+    "why": "10 HCP and the shape 2-1-3-7: 2♦. The call shows: BART: a good club raise, bid 3♣ next."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     8,
+     3
+    ],
+    "H": [
+     13,
+     4
+    ],
+    "D": [
+     11,
+     6,
+     5,
+     4,
+     3
+    ],
+    "C": [
+     13,
+     10,
+     6,
+     3
+    ]
+   },
+   "hp": 7,
+   "sp": 9,
+   "correct": "2♠",
+   "why": "7 hp og fordelingen 2-2-5-4: 2♠. Meldingen viser: Svag præference til spar.",
+   "en": {
+    "why": "7 HCP and the shape 2-2-5-4: 2♠. The call shows: A weak preference for spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     9,
+     3
+    ],
+    "H": [
+     12,
+     11,
+     5,
+     4
+    ],
+    "D": [
+     9,
+     4,
+     2
+    ],
+    "C": [
+     14,
+     9,
+     8,
+     3
+    ]
+   },
+   "hp": 7,
+   "sp": 8,
+   "correct": "2♠",
+   "why": "7 hp og fordelingen 2-4-3-4: 2♠. Meldingen viser: Svag præference til spar.",
+   "en": {
+    "why": "7 HCP and the shape 2-4-3-4: 2♠. The call shows: A weak preference for spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     5,
+     2
+    ],
+    "H": [
+     10,
+     7,
+     6
+    ],
+    "D": [
+     14,
+     12,
+     11,
+     5,
+     3
+    ],
+    "C": [
+     9,
+     8,
+     5
+    ]
+   },
+   "hp": 7,
+   "sp": 8,
+   "correct": "2♠",
+   "why": "7 hp og fordelingen 2-3-5-3: 2♠. Meldingen viser: Svag præference til spar.",
+   "en": {
+    "why": "7 HCP and the shape 2-3-5-3: 2♠. The call shows: A weak preference for spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     14,
+     7
+    ],
+    "H": [
+     8,
+     5
+    ],
+    "D": [
+     12,
+     9,
+     8,
+     7,
+     5
+    ],
+    "C": [
+     10,
+     8,
+     6,
+     4
+    ]
+   },
+   "hp": 6,
+   "sp": 8,
+   "correct": "2♠",
+   "why": "6 hp og fordelingen 2-2-5-4: 2♠. Meldingen viser: Svag præference til spar.",
+   "en": {
+    "why": "6 HCP and the shape 2-2-5-4: 2♠. The call shows: A weak preference for spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     11,
+     7
+    ],
+    "H": [
+     13,
+     10,
+     9,
+     5
+    ],
+    "D": [
+     11,
+     6,
+     4
+    ],
+    "C": [
+     11,
+     8,
+     7,
+     3
+    ]
+   },
+   "hp": 6,
+   "sp": 7,
+   "correct": "2♠",
+   "why": "6 hp og fordelingen 2-4-3-4: 2♠. Meldingen viser: Svag præference til spar.",
+   "en": {
+    "why": "6 HCP and the shape 2-4-3-4: 2♠. The call shows: A weak preference for spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     9,
+     4
+    ],
+    "H": [
+     12,
+     9,
+     8,
+     2
+    ],
+    "D": [
+     11,
+     8,
+     6,
+     5,
+     3
+    ],
+    "C": [
+     14,
+     3
+    ]
+   },
+   "hp": 7,
+   "sp": 9,
+   "correct": "2♠",
+   "why": "7 hp og fordelingen 2-4-5-2: 2♠. Meldingen viser: Svag præference til spar.",
+   "en": {
+    "why": "7 HCP and the shape 2-4-5-2: 2♠. The call shows: A weak preference for spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     12,
+     3
+    ],
+    "H": [
+     9,
+     7,
+     3
+    ],
+    "D": [
+     13,
+     11,
+     8,
+     7
+    ],
+    "C": [
+     10,
+     7,
+     5,
+     3
+    ]
+   },
+   "hp": 6,
+   "sp": 7,
+   "correct": "2♠",
+   "why": "6 hp og fordelingen 2-3-4-4: 2♠. Meldingen viser: Svag præference til spar.",
+   "en": {
+    "why": "6 HCP and the shape 2-3-4-4: 2♠. The call shows: A weak preference for spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     9,
+     6
+    ],
+    "H": [
+     13,
+     6,
+     5,
+     4
+    ],
+    "D": [
+     12,
+     11,
+     8,
+     6,
+     3
+    ],
+    "C": [
+     8,
+     5
+    ]
+   },
+   "hp": 6,
+   "sp": 8,
+   "correct": "2♠",
+   "why": "6 hp og fordelingen 2-4-5-2: 2♠. Meldingen viser: Svag præference til spar.",
+   "en": {
+    "why": "6 HCP and the shape 2-4-5-2: 2♠. The call shows: A weak preference for spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     9,
+     7
+    ],
+    "H": [
+     13,
+     12,
+     10,
+     4
+    ],
+    "D": [
+     11,
+     9,
+     7,
+     5,
+     3
+    ],
+    "C": [
+     5,
+     4
+    ]
+   },
+   "hp": 6,
+   "sp": 8,
+   "correct": "2♠",
+   "why": "6 hp og fordelingen 2-4-5-2: 2♠. Meldingen viser: Svag præference til spar.",
+   "en": {
+    "why": "6 HCP and the shape 2-4-5-2: 2♠. The call shows: A weak preference for spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     9,
+     6
+    ],
+    "H": [
+     12,
+     5,
+     4
+    ],
+    "D": [
+     13,
+     11,
+     9,
+     3
+    ],
+    "C": [
+     7,
+     5,
+     3,
+     2
+    ]
+   },
+   "hp": 6,
+   "sp": 7,
+   "correct": "2♠",
+   "why": "6 hp og fordelingen 2-3-4-4: 2♠. Meldingen viser: Svag præference til spar.",
+   "en": {
+    "why": "6 HCP and the shape 2-3-4-4: 2♠. The call shows: A weak preference for spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     5,
+     2
+    ],
+    "H": [
+     9,
+     5,
+     4,
+     2
+    ],
+    "D": [
+     12,
+     9,
+     4
+    ],
+    "C": [
+     13,
+     12,
+     10,
+     7
+    ]
+   },
+   "hp": 7,
+   "sp": 8,
+   "correct": "2♠",
+   "why": "7 hp og fordelingen 2-4-3-4: 2♠. Meldingen viser: Svag præference til spar.",
+   "en": {
+    "why": "7 HCP and the shape 2-4-3-4: 2♠. The call shows: A weak preference for spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     8,
+     5
+    ],
+    "H": [
+     12,
+     9,
+     8,
+     3
+    ],
+    "D": [
+     14,
+     10,
+     8,
+     7,
+     3
+    ],
+    "C": [
+     11,
+     6
+    ]
+   },
+   "hp": 7,
+   "sp": 9,
+   "correct": "2♠",
+   "why": "7 hp og fordelingen 2-4-5-2: 2♠. Meldingen viser: Svag præference til spar.",
+   "en": {
+    "why": "7 HCP and the shape 2-4-5-2: 2♠. The call shows: A weak preference for spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     11,
+     8
+    ],
+    "H": [
+     13,
+     9,
+     8
+    ],
+    "D": [
+     10,
+     8,
+     6,
+     3
+    ],
+    "C": [
+     12,
+     8,
+     7,
+     5
+    ]
+   },
+   "hp": 6,
+   "sp": 7,
+   "correct": "2♠",
+   "why": "6 hp og fordelingen 2-3-4-4: 2♠. Meldingen viser: Svag præference til spar.",
+   "en": {
+    "why": "6 HCP and the shape 2-3-4-4: 2♠. The call shows: A weak preference for spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     11,
+     3
+    ],
+    "H": [
+     10,
+     9
+    ],
+    "D": [
+     12,
+     9,
+     5,
+     4,
+     3
+    ],
+    "C": [
+     14,
+     9,
+     7,
+     3
+    ]
+   },
+   "hp": 7,
+   "sp": 9,
+   "correct": "2♠",
+   "why": "7 hp og fordelingen 2-2-5-4: 2♠. Meldingen viser: Svag præference til spar.",
+   "en": {
+    "why": "7 HCP and the shape 2-2-5-4: 2♠. The call shows: A weak preference for spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     4,
+     2
+    ],
+    "H": [
+     11,
+     10,
+     4
+    ],
+    "D": [
+     12,
+     11,
+     8,
+     2
+    ],
+    "C": [
+     12,
+     8,
+     5,
+     3
+    ]
+   },
+   "hp": 6,
+   "sp": 7,
+   "correct": "2♠",
+   "why": "6 hp og fordelingen 2-3-4-4: 2♠. Meldingen viser: Svag præference til spar.",
+   "en": {
+    "why": "6 HCP and the shape 2-3-4-4: 2♠. The call shows: A weak preference for spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     8,
+     4
+    ],
+    "H": [
+     12,
+     7,
+     6,
+     2
+    ],
+    "D": [
+     9,
+     5,
+     3
+    ],
+    "C": [
+     14,
+     9,
+     8,
+     5
+    ]
+   },
+   "hp": 6,
+   "sp": 7,
+   "correct": "2♠",
+   "why": "6 hp og fordelingen 2-4-3-4: 2♠. Meldingen viser: Svag præference til spar.",
+   "en": {
+    "why": "6 HCP and the shape 2-4-3-4: 2♠. The call shows: A weak preference for spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     11,
+     10
+    ],
+    "H": [
+     11,
+     9,
+     5
+    ],
+    "D": [
+     12,
+     11,
+     10,
+     3
+    ],
+    "C": [
+     11,
+     5,
+     3,
+     2
+    ]
+   },
+   "hp": 6,
+   "sp": 7,
+   "correct": "2♠",
+   "why": "6 hp og fordelingen 2-3-4-4: 2♠. Meldingen viser: Svag præference til spar.",
+   "en": {
+    "why": "6 HCP and the shape 2-3-4-4: 2♠. The call shows: A weak preference for spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     9,
+     4
+    ],
+    "H": [
+     12,
+     11,
+     10,
+     6
+    ],
+    "D": [
+     12,
+     11,
+     10,
+     2
+    ],
+    "C": [
+     10,
+     4,
+     2
+    ]
+   },
+   "hp": 6,
+   "sp": 7,
+   "correct": "2♠",
+   "why": "6 hp og fordelingen 2-4-4-3: 2♠. Meldingen viser: Svag præference til spar.",
+   "en": {
+    "why": "6 HCP and the shape 2-4-4-3: 2♠. The call shows: A weak preference for spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     11,
+     8
+    ],
+    "H": [
+     14,
+     7,
+     6,
+     5
+    ],
+    "D": [
+     12,
+     4,
+     3,
+     2
+    ],
+    "C": [
+     8,
+     6,
+     2
+    ]
+   },
+   "hp": 7,
+   "sp": 8,
+   "correct": "2♠",
+   "why": "7 hp og fordelingen 2-4-4-3: 2♠. Meldingen viser: Svag præference til spar.",
+   "en": {
+    "why": "7 HCP and the shape 2-4-4-3: 2♠. The call shows: A weak preference for spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     9,
+     2
+    ],
+    "H": [
+     12,
+     11,
+     3
+    ],
+    "D": [
+     10,
+     7,
+     6,
+     2
+    ],
+    "C": [
+     14,
+     10,
+     9,
+     8
+    ]
+   },
+   "hp": 7,
+   "sp": 8,
+   "correct": "2♠",
+   "why": "7 hp og fordelingen 2-3-4-4: 2♠. Meldingen viser: Svag præference til spar.",
+   "en": {
+    "why": "7 HCP and the shape 2-3-4-4: 2♠. The call shows: A weak preference for spades."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [],
+    "H": [
+     11,
+     10,
+     7,
+     4
+    ],
+    "D": [
+     14,
+     10,
+     7,
+     6
+    ],
+    "C": [
+     12,
+     11,
+     7,
+     5,
+     3
+    ]
+   },
+   "hp": 8,
+   "sp": 13,
+   "correct": "3♣",
+   "why": "8 hp og fordelingen 0-4-4-5: 3♣. Meldingen viser: Svag klørstøtte.",
+   "en": {
+    "why": "8 HCP and the shape 0-4-4-5: 3♣. The call shows: A weak club raise."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     10
+    ],
+    "H": [
+     13,
+     10,
+     9,
+     4
+    ],
+    "D": [
+     11,
+     8
+    ],
+    "C": [
+     14,
+     9,
+     8,
+     7,
+     3,
+     2
+    ]
+   },
+   "hp": 8,
+   "sp": 12,
+   "correct": "3♣",
+   "why": "8 hp og fordelingen 1-4-2-6: 3♣. Meldingen viser: Svag klørstøtte.",
+   "en": {
+    "why": "8 HCP and the shape 1-4-2-6: 3♣. The call shows: A weak club raise."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     7
+    ],
+    "H": [
+     13,
+     9,
+     4
+    ],
+    "D": [
+     4,
+     3
+    ],
+    "C": [
+     14,
+     9,
+     8,
+     7,
+     4,
+     3,
+     2
+    ]
+   },
+   "hp": 7,
+   "sp": 11,
+   "correct": "3♣",
+   "why": "7 hp og fordelingen 1-3-2-7: 3♣. Meldingen viser: Svag klørstøtte.",
+   "en": {
+    "why": "7 HCP and the shape 1-3-2-7: 3♣. The call shows: A weak club raise."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     9
+    ],
+    "H": [
+     13,
+     5,
+     2
+    ],
+    "D": [
+     12,
+     11,
+     10,
+     3
+    ],
+    "C": [
+     11,
+     10,
+     5,
+     4,
+     3
+    ]
+   },
+   "hp": 7,
+   "sp": 10,
+   "correct": "3♣",
+   "why": "7 hp og fordelingen 1-3-4-5: 3♣. Meldingen viser: Svag klørstøtte.",
+   "en": {
+    "why": "7 HCP and the shape 1-3-4-5: 3♣. The call shows: A weak club raise."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     5
+    ],
+    "H": [
+     12,
+     8,
+     6,
+     2
+    ],
+    "D": [
+     12,
+     11,
+     9
+    ],
+    "C": [
+     11,
+     10,
+     7,
+     5,
+     4
+    ]
+   },
+   "hp": 6,
+   "sp": 9,
+   "correct": "3♣",
+   "why": "6 hp og fordelingen 1-4-3-5: 3♣. Meldingen viser: Svag klørstøtte.",
+   "en": {
+    "why": "6 HCP and the shape 1-4-3-5: 3♣. The call shows: A weak club raise."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     9
+    ],
+    "H": [
+     8,
+     7
+    ],
+    "D": [
+     12,
+     10,
+     9,
+     8,
+     5
+    ],
+    "C": [
+     14,
+     9,
+     5,
+     4,
+     3
+    ]
+   },
+   "hp": 6,
+   "sp": 10,
+   "correct": "3♣",
+   "why": "6 hp og fordelingen 1-2-5-5: 3♣. Meldingen viser: Svag klørstøtte.",
+   "en": {
+    "why": "6 HCP and the shape 1-2-5-5: 3♣. The call shows: A weak club raise."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     9
+    ],
+    "H": [
+     12,
+     7,
+     3,
+     2
+    ],
+    "D": [
+     6,
+     5,
+     3
+    ],
+    "C": [
+     14,
+     12,
+     10,
+     4,
+     3
+    ]
+   },
+   "hp": 8,
+   "sp": 11,
+   "correct": "3♣",
+   "why": "8 hp og fordelingen 1-4-3-5: 3♣. Meldingen viser: Svag klørstøtte.",
+   "en": {
+    "why": "8 HCP and the shape 1-4-3-5: 3♣. The call shows: A weak club raise."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     2
+    ],
+    "H": [
+     9,
+     6,
+     3,
+     2
+    ],
+    "D": [
+     14,
+     11,
+     8
+    ],
+    "C": [
+     12,
+     11,
+     8,
+     7,
+     2
+    ]
+   },
+   "hp": 8,
+   "sp": 11,
+   "correct": "3♣",
+   "why": "8 hp og fordelingen 1-4-3-5: 3♣. Meldingen viser: Svag klørstøtte.",
+   "en": {
+    "why": "8 HCP and the shape 1-4-3-5: 3♣. The call shows: A weak club raise."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     4
+    ],
+    "H": [
+     8,
+     5,
+     3
+    ],
+    "D": [
+     13,
+     11,
+     6
+    ],
+    "C": [
+     12,
+     10,
+     8,
+     4,
+     3,
+     2
+    ]
+   },
+   "hp": 6,
+   "sp": 9,
+   "correct": "3♣",
+   "why": "6 hp og fordelingen 1-3-3-6: 3♣. Meldingen viser: Svag klørstøtte.",
+   "en": {
+    "why": "6 HCP and the shape 1-3-3-6: 3♣. The call shows: A weak club raise."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [],
+    "H": [
+     12,
+     10,
+     4,
+     2
+    ],
+    "D": [
+     13,
+     11,
+     7,
+     5
+    ],
+    "C": [
+     12,
+     10,
+     8,
+     6,
+     3
+    ]
+   },
+   "hp": 8,
+   "sp": 13,
+   "correct": "3♣",
+   "why": "8 hp og fordelingen 0-4-4-5: 3♣. Meldingen viser: Svag klørstøtte.",
+   "en": {
+    "why": "8 HCP and the shape 0-4-4-5: 3♣. The call shows: A weak club raise."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     14
+    ],
+    "H": [
+     11,
+     7,
+     2
+    ],
+    "D": [
+     13,
+     10,
+     9,
+     7
+    ],
+    "C": [
+     10,
+     9,
+     7,
+     6,
+     3
+    ]
+   },
+   "hp": 8,
+   "sp": 11,
+   "correct": "3♣",
+   "why": "8 hp og fordelingen 1-3-4-5: 3♣. Meldingen viser: Svag klørstøtte.",
+   "en": {
+    "why": "8 HCP and the shape 1-3-4-5: 3♣. The call shows: A weak club raise."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     4
+    ],
+    "H": [
+     12,
+     6
+    ],
+    "D": [
+     14,
+     11,
+     8,
+     2
+    ],
+    "C": [
+     11,
+     10,
+     7,
+     5,
+     4,
+     2
+    ]
+   },
+   "hp": 8,
+   "sp": 12,
+   "correct": "3♣",
+   "why": "8 hp og fordelingen 1-2-4-6: 3♣. Meldingen viser: Svag klørstøtte.",
+   "en": {
+    "why": "8 HCP and the shape 1-2-4-6: 3♣. The call shows: A weak club raise."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     9
+    ],
+    "H": [
+     10,
+     5
+    ],
+    "D": [
+     14,
+     12,
+     9,
+     5,
+     4
+    ],
+    "C": [
+     12,
+     10,
+     7,
+     5,
+     3
+    ]
+   },
+   "hp": 8,
+   "sp": 12,
+   "correct": "3♣",
+   "why": "8 hp og fordelingen 1-2-5-5: 3♣. Meldingen viser: Svag klørstøtte.",
+   "en": {
+    "why": "8 HCP and the shape 1-2-5-5: 3♣. The call shows: A weak club raise."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     10
+    ],
+    "H": [
+     4,
+     3,
+     2
+    ],
+    "D": [
+     14,
+     10,
+     2
+    ],
+    "C": [
+     12,
+     8,
+     6,
+     5,
+     4,
+     2
+    ]
+   },
+   "hp": 6,
+   "sp": 9,
+   "correct": "3♣",
+   "why": "6 hp og fordelingen 1-3-3-6: 3♣. Meldingen viser: Svag klørstøtte.",
+   "en": {
+    "why": "6 HCP and the shape 1-3-3-6: 3♣. The call shows: A weak club raise."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     6
+    ],
+    "H": [
+     13,
+     11,
+     6,
+     3
+    ],
+    "D": [
+     6,
+     5,
+     4
+    ],
+    "C": [
+     12,
+     7,
+     6,
+     5,
+     4
+    ]
+   },
+   "hp": 6,
+   "sp": 9,
+   "correct": "3♣",
+   "why": "6 hp og fordelingen 1-4-3-5: 3♣. Meldingen viser: Svag klørstøtte.",
+   "en": {
+    "why": "6 HCP and the shape 1-4-3-5: 3♣. The call shows: A weak club raise."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     7
+    ],
+    "H": [
+     13,
+     8,
+     4
+    ],
+    "D": [
+     10,
+     8,
+     7,
+     6
+    ],
+    "C": [
+     14,
+     9,
+     8,
+     7,
+     4
+    ]
+   },
+   "hp": 7,
+   "sp": 10,
+   "correct": "3♣",
+   "why": "7 hp og fordelingen 1-3-4-5: 3♣. Meldingen viser: Svag klørstøtte.",
+   "en": {
+    "why": "7 HCP and the shape 1-3-4-5: 3♣. The call shows: A weak club raise."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     11
+    ],
+    "H": [
+     11,
+     9,
+     8,
+     5
+    ],
+    "D": [
+     7,
+     3
+    ],
+    "C": [
+     14,
+     11,
+     9,
+     8,
+     7,
+     2
+    ]
+   },
+   "hp": 7,
+   "sp": 11,
+   "correct": "3♣",
+   "why": "7 hp og fordelingen 1-4-2-6: 3♣. Meldingen viser: Svag klørstøtte.",
+   "en": {
+    "why": "7 HCP and the shape 1-4-2-6: 3♣. The call shows: A weak club raise."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     6
+    ],
+    "H": [
+     10,
+     8,
+     4
+    ],
+    "D": [
+     12,
+     9,
+     6,
+     4
+    ],
+    "C": [
+     13,
+     11,
+     7,
+     6,
+     5
+    ]
+   },
+   "hp": 6,
+   "sp": 9,
+   "correct": "3♣",
+   "why": "6 hp og fordelingen 1-3-4-5: 3♣. Meldingen viser: Svag klørstøtte.",
+   "en": {
+    "why": "6 HCP and the shape 1-3-4-5: 3♣. The call shows: A weak club raise."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     5
+    ],
+    "H": [
+     13,
+     8,
+     3
+    ],
+    "D": [
+     13,
+     6,
+     5,
+     2
+    ],
+    "C": [
+     11,
+     10,
+     9,
+     3,
+     2
+    ]
+   },
+   "hp": 7,
+   "sp": 10,
+   "correct": "3♣",
+   "why": "7 hp og fordelingen 1-3-4-5: 3♣. Meldingen viser: Svag klørstøtte.",
+   "en": {
+    "why": "7 HCP and the shape 1-3-4-5: 3♣. The call shows: A weak club raise."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [],
+    "H": [
+     9,
+     8,
+     7,
+     2
+    ],
+    "D": [
+     12,
+     11,
+     9
+    ],
+    "C": [
+     13,
+     10,
+     9,
+     7,
+     6,
+     3
+    ]
+   },
+   "hp": 6,
+   "sp": 11,
+   "correct": "3♣",
+   "why": "6 hp og fordelingen 0-4-3-6: 3♣. Meldingen viser: Svag klørstøtte.",
+   "en": {
+    "why": "6 HCP and the shape 0-4-3-6: 3♣. The call shows: A weak club raise."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     13,
+     12
+    ],
+    "H": [
+     13,
+     9,
+     7,
+     5
+    ],
+    "D": [
+     12,
+     11,
+     7,
+     3
+    ],
+    "C": [
+     8,
+     5,
+     3
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-4-4-3: 2NT. Meldingen viser: Naturlig: jævn invit.",
+   "en": {
+    "why": "11 HCP and the shape 2-4-4-3: 2NT. The call shows: Natural: a balanced invitation."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     9,
+     7
+    ],
+    "H": [
+     14,
+     3,
+     2
+    ],
+    "D": [
+     14,
+     12,
+     10,
+     9,
+     2
+    ],
+    "C": [
+     11,
+     7,
+     5
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-3-5-3: 2NT. Meldingen viser: Naturlig: jævn invit.",
+   "en": {
+    "why": "11 HCP and the shape 2-3-5-3: 2NT. The call shows: Natural: a balanced invitation."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     14,
+     3
+    ],
+    "H": [
+     14,
+     10,
+     6,
+     3
+    ],
+    "D": [
+     10,
+     6,
+     5,
+     4
+    ],
+    "C": [
+     13,
+     9,
+     3
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-4-4-3: 2NT. Meldingen viser: Naturlig: jævn invit.",
+   "en": {
+    "why": "11 HCP and the shape 2-4-4-3: 2NT. The call shows: Natural: a balanced invitation."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     13,
+     3
+    ],
+    "H": [
+     14,
+     9,
+     6,
+     3
+    ],
+    "D": [
+     11,
+     6,
+     4,
+     3
+    ],
+    "C": [
+     13,
+     5,
+     3
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-4-4-3: 2NT. Meldingen viser: Naturlig: jævn invit.",
+   "en": {
+    "why": "11 HCP and the shape 2-4-4-3: 2NT. The call shows: Natural: a balanced invitation."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     7,
+     5
+    ],
+    "H": [
+     11,
+     4,
+     3
+    ],
+    "D": [
+     14,
+     12,
+     8,
+     7,
+     4
+    ],
+    "C": [
+     14,
+     10,
+     5
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-3-5-3: 2NT. Meldingen viser: Naturlig: jævn invit.",
+   "en": {
+    "why": "11 HCP and the shape 2-3-5-3: 2NT. The call shows: Natural: a balanced invitation."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     6,
+     2
+    ],
+    "H": [
+     13,
+     11,
+     4
+    ],
+    "D": [
+     13,
+     12,
+     9,
+     6,
+     5
+    ],
+    "C": [
+     12,
+     6,
+     4
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-3-5-3: 2NT. Meldingen viser: Naturlig: jævn invit.",
+   "en": {
+    "why": "11 HCP and the shape 2-3-5-3: 2NT. The call shows: Natural: a balanced invitation."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     4,
+     2
+    ],
+    "H": [
+     6,
+     5,
+     2
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     11,
+     2
+    ],
+    "C": [
+     11,
+     4,
+     3
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-3-5-3: 2NT. Meldingen viser: Naturlig: jævn invit.",
+   "en": {
+    "why": "11 HCP and the shape 2-3-5-3: 2NT. The call shows: Natural: a balanced invitation."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     9,
+     7
+    ],
+    "H": [
+     14,
+     7,
+     6,
+     3
+    ],
+    "D": [
+     12,
+     10,
+     9,
+     4
+    ],
+    "C": [
+     14,
+     11,
+     4
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-4-4-3: 2NT. Meldingen viser: Naturlig: jævn invit.",
+   "en": {
+    "why": "11 HCP and the shape 2-4-4-3: 2NT. The call shows: Natural: a balanced invitation."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     14,
+     8
+    ],
+    "H": [
+     11,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     14,
+     12,
+     9,
+     8
+    ],
+    "C": [
+     7,
+     3,
+     2
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-4-4-3: 2NT. Meldingen viser: Naturlig: jævn invit.",
+   "en": {
+    "why": "11 HCP and the shape 2-4-4-3: 2NT. The call shows: Natural: a balanced invitation."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     14,
+     2
+    ],
+    "H": [
+     12,
+     6,
+     5
+    ],
+    "D": [
+     14,
+     10,
+     8,
+     7,
+     5
+    ],
+    "C": [
+     11,
+     6,
+     5
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-3-5-3: 2NT. Meldingen viser: Naturlig: jævn invit.",
+   "en": {
+    "why": "11 HCP and the shape 2-3-5-3: 2NT. The call shows: Natural: a balanced invitation."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     11,
+     7
+    ],
+    "H": [
+     13,
+     9,
+     4,
+     2
+    ],
+    "D": [
+     14,
+     7,
+     6,
+     4
+    ],
+    "C": [
+     13,
+     5,
+     3
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-4-4-3: 2NT. Meldingen viser: Naturlig: jævn invit.",
+   "en": {
+    "why": "11 HCP and the shape 2-4-4-3: 2NT. The call shows: Natural: a balanced invitation."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     10,
+     2
+    ],
+    "H": [
+     12,
+     9,
+     7,
+     3
+    ],
+    "D": [
+     14,
+     10,
+     8,
+     7
+    ],
+    "C": [
+     14,
+     11,
+     8
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-4-4-3: 2NT. Meldingen viser: Naturlig: jævn invit.",
+   "en": {
+    "why": "11 HCP and the shape 2-4-4-3: 2NT. The call shows: Natural: a balanced invitation."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     6,
+     2
+    ],
+    "H": [
+     13,
+     8,
+     3
+    ],
+    "D": [
+     14,
+     7,
+     6,
+     5,
+     3
+    ],
+    "C": [
+     14,
+     10,
+     2
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-3-5-3: 2NT. Meldingen viser: Naturlig: jævn invit.",
+   "en": {
+    "why": "11 HCP and the shape 2-3-5-3: 2NT. The call shows: Natural: a balanced invitation."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     12,
+     4
+    ],
+    "H": [
+     12,
+     11,
+     2
+    ],
+    "D": [
+     12,
+     11,
+     10,
+     8,
+     6
+    ],
+    "C": [
+     13,
+     9,
+     7
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-3-5-3: 2NT. Meldingen viser: Naturlig: jævn invit.",
+   "en": {
+    "why": "11 HCP and the shape 2-3-5-3: 2NT. The call shows: Natural: a balanced invitation."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     12,
+     2
+    ],
+    "H": [
+     11,
+     9,
+     2
+    ],
+    "D": [
+     14,
+     12,
+     6,
+     4,
+     3
+    ],
+    "C": [
+     12,
+     10,
+     4
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-3-5-3: 2NT. Meldingen viser: Naturlig: jævn invit.",
+   "en": {
+    "why": "11 HCP and the shape 2-3-5-3: 2NT. The call shows: Natural: a balanced invitation."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     11,
+     7
+    ],
+    "H": [
+     11,
+     10,
+     7,
+     3
+    ],
+    "D": [
+     13,
+     11,
+     10,
+     2
+    ],
+    "C": [
+     13,
+     12,
+     7
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-4-4-3: 2NT. Meldingen viser: Naturlig: jævn invit.",
+   "en": {
+    "why": "11 HCP and the shape 2-4-4-3: 2NT. The call shows: Natural: a balanced invitation."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     10,
+     5
+    ],
+    "H": [
+     10,
+     9,
+     7,
+     6
+    ],
+    "D": [
+     14,
+     13,
+     5,
+     3
+    ],
+    "C": [
+     14,
+     5,
+     4
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-4-4-3: 2NT. Meldingen viser: Naturlig: jævn invit.",
+   "en": {
+    "why": "11 HCP and the shape 2-4-4-3: 2NT. The call shows: Natural: a balanced invitation."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     13,
+     8
+    ],
+    "H": [
+     14,
+     9,
+     7,
+     6
+    ],
+    "D": [
+     14,
+     6,
+     5,
+     2
+    ],
+    "C": [
+     7,
+     6,
+     5
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-4-4-3: 2NT. Meldingen viser: Naturlig: jævn invit.",
+   "en": {
+    "why": "11 HCP and the shape 2-4-4-3: 2NT. The call shows: Natural: a balanced invitation."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     12,
+     8
+    ],
+    "H": [
+     13,
+     11,
+     9
+    ],
+    "D": [
+     14,
+     11,
+     10,
+     9,
+     5
+    ],
+    "C": [
+     7,
+     6,
+     5
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-3-5-3: 2NT. Meldingen viser: Naturlig: jævn invit.",
+   "en": {
+    "why": "11 HCP and the shape 2-3-5-3: 2NT. The call shows: Natural: a balanced invitation."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     14,
+     6
+    ],
+    "H": [
+     14,
+     10,
+     3
+    ],
+    "D": [
+     13,
+     8,
+     6,
+     5,
+     2
+    ],
+    "C": [
+     8,
+     7,
+     2
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "2NT",
+   "why": "11 hp og fordelingen 2-3-5-3: 2NT. Meldingen viser: Naturlig: jævn invit.",
+   "en": {
+    "why": "11 HCP and the shape 2-3-5-3: 2NT. The call shows: Natural: a balanced invitation."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     9,
+     6,
+     4
+    ],
+    "H": [
+     7,
+     5,
+     4
+    ],
+    "D": [
+     14,
+     8,
+     5,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     2
+    ]
+   },
+   "hp": 11,
+   "sp": 11,
+   "correct": "3♠",
+   "why": "11 hp og fordelingen 3-3-4-3: 3♠. Meldingen viser: Invit med trekorts støtte.",
+   "en": {
+    "why": "11 HCP and the shape 3-3-4-3: 3♠. The call shows: A limit raise with three-card support."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     11,
+     6,
+     4
+    ],
+    "H": [
+     13,
+     10,
+     8
+    ],
+    "D": [
+     12,
+     8,
+     3
+    ],
+    "C": [
+     14,
+     11,
+     10,
+     4
+    ]
+   },
+   "hp": 11,
+   "sp": 11,
+   "correct": "3♠",
+   "why": "11 hp og fordelingen 3-3-3-4: 3♠. Meldingen viser: Invit med trekorts støtte.",
+   "en": {
+    "why": "11 HCP and the shape 3-3-3-4: 3♠. The call shows: A limit raise with three-card support."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     7,
+     6,
+     5
+    ],
+    "H": [
+     9,
+     5
+    ],
+    "D": [
+     14,
+     13,
+     7,
+     5
+    ],
+    "C": [
+     13,
+     10,
+     9,
+     6
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "3♠",
+   "why": "10 hp og fordelingen 3-2-4-4: 3♠. Meldingen viser: Invit med trekorts støtte.",
+   "en": {
+    "why": "10 HCP and the shape 3-2-4-4: 3♠. The call shows: A limit raise with three-card support."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     14,
+     11,
+     4
+    ],
+    "H": [
+     11,
+     9,
+     5
+    ],
+    "D": [
+     14,
+     10,
+     6
+    ],
+    "C": [
+     10,
+     9,
+     5,
+     3
+    ]
+   },
+   "hp": 10,
+   "sp": 10,
+   "correct": "3♠",
+   "why": "10 hp og fordelingen 3-3-3-4: 3♠. Meldingen viser: Invit med trekorts støtte.",
+   "en": {
+    "why": "10 HCP and the shape 3-3-3-4: 3♠. The call shows: A limit raise with three-card support."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     6,
+     5,
+     2
+    ],
+    "H": [
+     11,
+     6
+    ],
+    "D": [
+     13,
+     12,
+     8,
+     4
+    ],
+    "C": [
+     13,
+     12,
+     10,
+     4
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "3♠",
+   "why": "11 hp og fordelingen 3-2-4-4: 3♠. Meldingen viser: Invit med trekorts støtte.",
+   "en": {
+    "why": "11 HCP and the shape 3-2-4-4: 3♠. The call shows: A limit raise with three-card support."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     8,
+     7,
+     5
+    ],
+    "H": [
+     14,
+     11,
+     9,
+     8
+    ],
+    "D": [
+     13,
+     12,
+     8
+    ],
+    "C": [
+     9,
+     7,
+     5
+    ]
+   },
+   "hp": 10,
+   "sp": 10,
+   "correct": "3♠",
+   "why": "10 hp og fordelingen 3-4-3-3: 3♠. Meldingen viser: Invit med trekorts støtte.",
+   "en": {
+    "why": "10 HCP and the shape 3-4-3-3: 3♠. The call shows: A limit raise with three-card support."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     10,
+     7,
+     4
+    ],
+    "H": [
+     14,
+     13,
+     8
+    ],
+    "D": [
+     14,
+     10,
+     9,
+     2
+    ],
+    "C": [
+     10,
+     6,
+     3
+    ]
+   },
+   "hp": 11,
+   "sp": 11,
+   "correct": "3♠",
+   "why": "11 hp og fordelingen 3-3-4-3: 3♠. Meldingen viser: Invit med trekorts støtte.",
+   "en": {
+    "why": "11 HCP and the shape 3-3-4-3: 3♠. The call shows: A limit raise with three-card support."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     14,
+     10,
+     5
+    ],
+    "H": [
+     12,
+     9,
+     3
+    ],
+    "D": [
+     14,
+     10,
+     9
+    ],
+    "C": [
+     10,
+     9,
+     7,
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 10,
+   "correct": "3♠",
+   "why": "10 hp og fordelingen 3-3-3-4: 3♠. Meldingen viser: Invit med trekorts støtte.",
+   "en": {
+    "why": "10 HCP and the shape 3-3-3-4: 3♠. The call shows: A limit raise with three-card support."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     12,
+     11,
+     3
+    ],
+    "H": [
+     13,
+     12,
+     4,
+     2
+    ],
+    "D": [
+     12,
+     9,
+     4,
+     2
+    ],
+    "C": [
+     10,
+     5
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "3♠",
+   "why": "10 hp og fordelingen 3-4-4-2: 3♠. Meldingen viser: Invit med trekorts støtte.",
+   "en": {
+    "why": "10 HCP and the shape 3-4-4-2: 3♠. The call shows: A limit raise with three-card support."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     12,
+     10,
+     5
+    ],
+    "H": [
+     14,
+     13,
+     7,
+     4
+    ],
+    "D": [
+     12,
+     10,
+     8,
+     7
+    ],
+    "C": [
+     8,
+     2
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "3♠",
+   "why": "11 hp og fordelingen 3-4-4-2: 3♠. Meldingen viser: Invit med trekorts støtte.",
+   "en": {
+    "why": "11 HCP and the shape 3-4-4-2: 3♠. The call shows: A limit raise with three-card support."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     13,
+     10,
+     2
+    ],
+    "H": [
+     11,
+     8,
+     5,
+     4
+    ],
+    "D": [
+     11,
+     10
+    ],
+    "C": [
+     14,
+     11,
+     10,
+     8
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "3♠",
+   "why": "10 hp og fordelingen 3-4-2-4: 3♠. Meldingen viser: Invit med trekorts støtte.",
+   "en": {
+    "why": "10 HCP and the shape 3-4-2-4: 3♠. The call shows: A limit raise with three-card support."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     14,
+     13,
+     10
+    ],
+    "H": [
+     9,
+     2
+    ],
+    "D": [
+     8,
+     7,
+     4,
+     3
+    ],
+    "C": [
+     13,
+     9,
+     8,
+     5
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "3♠",
+   "why": "10 hp og fordelingen 3-2-4-4: 3♠. Meldingen viser: Invit med trekorts støtte.",
+   "en": {
+    "why": "10 HCP and the shape 3-2-4-4: 3♠. The call shows: A limit raise with three-card support."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     11,
+     8,
+     7
+    ],
+    "H": [
+     13,
+     12,
+     9
+    ],
+    "D": [
+     13,
+     6,
+     4
+    ],
+    "C": [
+     12,
+     8,
+     7,
+     5
+    ]
+   },
+   "hp": 11,
+   "sp": 11,
+   "correct": "3♠",
+   "why": "11 hp og fordelingen 3-3-3-4: 3♠. Meldingen viser: Invit med trekorts støtte.",
+   "en": {
+    "why": "11 HCP and the shape 3-3-3-4: 3♠. The call shows: A limit raise with three-card support."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     11,
+     7,
+     5
+    ],
+    "H": [
+     14,
+     11,
+     9,
+     8
+    ],
+    "D": [
+     12,
+     11,
+     4,
+     3
+    ],
+    "C": [
+     12,
+     10
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "3♠",
+   "why": "11 hp og fordelingen 3-4-4-2: 3♠. Meldingen viser: Invit med trekorts støtte.",
+   "en": {
+    "why": "11 HCP and the shape 3-4-4-2: 3♠. The call shows: A limit raise with three-card support."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     13,
+     12,
+     10
+    ],
+    "H": [
+     12,
+     9,
+     8,
+     6
+    ],
+    "D": [
+     14,
+     7,
+     4
+    ],
+    "C": [
+     10,
+     6,
+     5
+    ]
+   },
+   "hp": 11,
+   "sp": 11,
+   "correct": "3♠",
+   "why": "11 hp og fordelingen 3-4-3-3: 3♠. Meldingen viser: Invit med trekorts støtte.",
+   "en": {
+    "why": "11 HCP and the shape 3-4-3-3: 3♠. The call shows: A limit raise with three-card support."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     13,
+     12,
+     9
+    ],
+    "H": [
+     11,
+     10,
+     9,
+     8
+    ],
+    "D": [
+     14,
+     4,
+     2
+    ],
+    "C": [
+     8,
+     7,
+     5
+    ]
+   },
+   "hp": 10,
+   "sp": 10,
+   "correct": "3♠",
+   "why": "10 hp og fordelingen 3-4-3-3: 3♠. Meldingen viser: Invit med trekorts støtte.",
+   "en": {
+    "why": "10 HCP and the shape 3-4-3-3: 3♠. The call shows: A limit raise with three-card support."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     13,
+     10,
+     8
+    ],
+    "H": [
+     12,
+     9,
+     8
+    ],
+    "D": [
+     12,
+     11,
+     7,
+     5
+    ],
+    "C": [
+     13,
+     10,
+     4
+    ]
+   },
+   "hp": 11,
+   "sp": 11,
+   "correct": "3♠",
+   "why": "11 hp og fordelingen 3-3-4-3: 3♠. Meldingen viser: Invit med trekorts støtte.",
+   "en": {
+    "why": "11 HCP and the shape 3-3-4-3: 3♠. The call shows: A limit raise with three-card support."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     14,
+     8,
+     7
+    ],
+    "H": [
+     13,
+     11,
+     10,
+     9
+    ],
+    "D": [
+     5,
+     2
+    ],
+    "C": [
+     13,
+     10,
+     8,
+     3
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "3♠",
+   "why": "11 hp og fordelingen 3-4-2-4: 3♠. Meldingen viser: Invit med trekorts støtte.",
+   "en": {
+    "why": "11 HCP and the shape 3-4-2-4: 3♠. The call shows: A limit raise with three-card support."
+   }
+  },
+  {
+   "situation": "b_svar",
+   "hand": {
+    "S": [
+     12,
+     11,
+     9
+    ],
+    "H": [
+     10,
+     9,
+     3
+    ],
+    "D": [
+     12,
+     10,
+     4,
+     3,
+     2
+    ],
+    "C": [
+     14,
+     11
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "3♠",
+   "why": "10 hp og fordelingen 3-3-5-2: 3♠. Meldingen viser: Invit med trekorts støtte.",
+   "en": {
+    "why": "10 HCP and the shape 3-3-5-2: 3♠. The call shows: A limit raise with three-card support."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     13,
+     12,
+     8,
+     5,
+     4
+    ],
+    "H": [],
+    "D": [
+     14,
+     13,
+     9
+    ],
+    "C": [
+     10,
+     8,
+     5,
+     3,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 17,
+   "correct": "3♣",
+   "why": "12 hp og fordelingen 5-0-3-5: 3♣. Meldingen viser: Mindst 5-5 i sort.",
+   "en": {
+    "why": "12 HCP and the shape 5-0-3-5: 3♣. The call shows: At least 5-5 in the black suits."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     13,
+     5,
+     4,
+     2
+    ],
+    "H": [
+     3
+    ],
+    "D": [
+     7,
+     3
+    ],
+    "C": [
+     14,
+     13,
+     11,
+     9,
+     7
+    ]
+   },
+   "hp": 15,
+   "sp": 19,
+   "correct": "3♣",
+   "why": "15 hp og fordelingen 5-1-2-5: 3♣. Meldingen viser: Mindst 5-5 i sort.",
+   "en": {
+    "why": "15 HCP and the shape 5-1-2-5: 3♣. The call shows: At least 5-5 in the black suits."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     13,
+     11,
+     10,
+     7,
+     2
+    ],
+    "H": [
+     11
+    ],
+    "D": [
+     12,
+     9
+    ],
+    "C": [
+     14,
+     13,
+     8,
+     5,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 18,
+   "correct": "3♣",
+   "why": "14 hp og fordelingen 5-1-2-5: 3♣. Meldingen viser: Mindst 5-5 i sort.",
+   "en": {
+    "why": "14 HCP and the shape 5-1-2-5: 3♣. The call shows: At least 5-5 in the black suits."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     7,
+     5
+    ],
+    "H": [
+     9
+    ],
+    "D": [
+     13,
+     5
+    ],
+    "C": [
+     14,
+     12,
+     5,
+     4,
+     2
+    ]
+   },
+   "hp": 15,
+   "sp": 19,
+   "correct": "3♣",
+   "why": "15 hp og fordelingen 5-1-2-5: 3♣. Meldingen viser: Mindst 5-5 i sort.",
+   "en": {
+    "why": "15 HCP and the shape 5-1-2-5: 3♣. The call shows: At least 5-5 in the black suits."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     13,
+     9,
+     6,
+     4
+    ],
+    "H": [
+     7
+    ],
+    "D": [
+     14,
+     6
+    ],
+    "C": [
+     14,
+     8,
+     7,
+     6,
+     5
+    ]
+   },
+   "hp": 15,
+   "sp": 19,
+   "correct": "3♣",
+   "why": "15 hp og fordelingen 5-1-2-5: 3♣. Meldingen viser: Mindst 5-5 i sort.",
+   "en": {
+    "why": "15 HCP and the shape 5-1-2-5: 3♣. The call shows: At least 5-5 in the black suits."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     13,
+     10,
+     7,
+     4
+    ],
+    "H": [],
+    "D": [
+     12,
+     4,
+     3
+    ],
+    "C": [
+     12,
+     11,
+     10,
+     7,
+     6
+    ]
+   },
+   "hp": 12,
+   "sp": 17,
+   "correct": "3♣",
+   "why": "12 hp og fordelingen 5-0-3-5: 3♣. Meldingen viser: Mindst 5-5 i sort.",
+   "en": {
+    "why": "12 HCP and the shape 5-0-3-5: 3♣. The call shows: At least 5-5 in the black suits."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     10,
+     8,
+     7,
+     5
+    ],
+    "H": [],
+    "D": [
+     9,
+     7,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     11,
+     9,
+     6
+    ]
+   },
+   "hp": 12,
+   "sp": 17,
+   "correct": "3♣",
+   "why": "12 hp og fordelingen 5-0-3-5: 3♣. Meldingen viser: Mindst 5-5 i sort.",
+   "en": {
+    "why": "12 HCP and the shape 5-0-3-5: 3♣. The call shows: At least 5-5 in the black suits."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     13,
+     10,
+     9,
+     6,
+     5
+    ],
+    "H": [
+     12
+    ],
+    "D": [
+     11,
+     2
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     6,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 16,
+   "correct": "3♣",
+   "why": "12 hp og fordelingen 5-1-2-5: 3♣. Meldingen viser: Mindst 5-5 i sort.",
+   "en": {
+    "why": "12 HCP and the shape 5-1-2-5: 3♣. The call shows: At least 5-5 in the black suits."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     8,
+     6
+    ],
+    "H": [],
+    "D": [
+     14,
+     7,
+     5
+    ],
+    "C": [
+     11,
+     10,
+     9,
+     5,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 18,
+   "correct": "3♣",
+   "why": "13 hp og fordelingen 5-0-3-5: 3♣. Meldingen viser: Mindst 5-5 i sort.",
+   "en": {
+    "why": "13 HCP and the shape 5-0-3-5: 3♣. The call shows: At least 5-5 in the black suits."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     13,
+     11,
+     10,
+     9,
+     2
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     8,
+     7
+    ],
+    "C": [
+     14,
+     11,
+     6,
+     5,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 17,
+   "correct": "3♣",
+   "why": "13 hp og fordelingen 5-1-2-5: 3♣. Meldingen viser: Mindst 5-5 i sort.",
+   "en": {
+    "why": "13 HCP and the shape 5-1-2-5: 3♣. The call shows: At least 5-5 in the black suits."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     10,
+     4
+    ],
+    "H": [
+     9
+    ],
+    "D": [
+     11,
+     3
+    ],
+    "C": [
+     14,
+     11,
+     10,
+     5,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 18,
+   "correct": "3♣",
+   "why": "14 hp og fordelingen 5-1-2-5: 3♣. Meldingen viser: Mindst 5-5 i sort.",
+   "en": {
+    "why": "14 HCP and the shape 5-1-2-5: 3♣. The call shows: At least 5-5 in the black suits."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     12,
+     7,
+     3,
+     2
+    ],
+    "H": [],
+    "D": [
+     14,
+     8,
+     4
+    ],
+    "C": [
+     13,
+     8,
+     6,
+     4,
+     3
+    ]
+   },
+   "hp": 13,
+   "sp": 18,
+   "correct": "3♣",
+   "why": "13 hp og fordelingen 5-0-3-5: 3♣. Meldingen viser: Mindst 5-5 i sort.",
+   "en": {
+    "why": "13 HCP and the shape 5-0-3-5: 3♣. The call shows: At least 5-5 in the black suits."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     12,
+     11,
+     10,
+     9,
+     6
+    ],
+    "H": [],
+    "D": [
+     11,
+     7,
+     3
+    ],
+    "C": [
+     14,
+     13,
+     11,
+     9,
+     5
+    ]
+   },
+   "hp": 12,
+   "sp": 17,
+   "correct": "3♣",
+   "why": "12 hp og fordelingen 5-0-3-5: 3♣. Meldingen viser: Mindst 5-5 i sort.",
+   "en": {
+    "why": "12 HCP and the shape 5-0-3-5: 3♣. The call shows: At least 5-5 in the black suits."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10,
+     8,
+     2
+    ],
+    "H": [],
+    "D": [
+     7,
+     6,
+     3
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     6,
+     5
+    ]
+   },
+   "hp": 12,
+   "sp": 17,
+   "correct": "3♣",
+   "why": "12 hp og fordelingen 5-0-3-5: 3♣. Meldingen viser: Mindst 5-5 i sort.",
+   "en": {
+    "why": "12 HCP and the shape 5-0-3-5: 3♣. The call shows: At least 5-5 in the black suits."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     9,
+     5,
+     3,
+     2
+    ],
+    "H": [],
+    "D": [
+     13,
+     12,
+     11
+    ],
+    "C": [
+     12,
+     11,
+     10,
+     9,
+     3
+    ]
+   },
+   "hp": 13,
+   "sp": 18,
+   "correct": "3♣",
+   "why": "13 hp og fordelingen 5-0-3-5: 3♣. Meldingen viser: Mindst 5-5 i sort.",
+   "en": {
+    "why": "13 HCP and the shape 5-0-3-5: 3♣. The call shows: At least 5-5 in the black suits."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     13,
+     10,
+     8,
+     7,
+     3
+    ],
+    "H": [
+     12
+    ],
+    "D": [
+     14,
+     8
+    ],
+    "C": [
+     13,
+     12,
+     9,
+     6,
+     5
+    ]
+   },
+   "hp": 14,
+   "sp": 18,
+   "correct": "3♣",
+   "why": "14 hp og fordelingen 5-1-2-5: 3♣. Meldingen viser: Mindst 5-5 i sort.",
+   "en": {
+    "why": "14 HCP and the shape 5-1-2-5: 3♣. The call shows: At least 5-5 in the black suits."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     12,
+     9,
+     7,
+     6,
+     5
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     3,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     11,
+     10,
+     9
+    ]
+   },
+   "hp": 14,
+   "sp": 18,
+   "correct": "3♣",
+   "why": "14 hp og fordelingen 5-1-2-5: 3♣. Meldingen viser: Mindst 5-5 i sort.",
+   "en": {
+    "why": "14 HCP and the shape 5-1-2-5: 3♣. The call shows: At least 5-5 in the black suits."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     12,
+     11,
+     8,
+     3,
+     2
+    ],
+    "H": [
+     4
+    ],
+    "D": [
+     14,
+     11
+    ],
+    "C": [
+     14,
+     10,
+     9,
+     5,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 16,
+   "correct": "3♣",
+   "why": "12 hp og fordelingen 5-1-2-5: 3♣. Meldingen viser: Mindst 5-5 i sort.",
+   "en": {
+    "why": "12 HCP and the shape 5-1-2-5: 3♣. The call shows: At least 5-5 in the black suits."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     13,
+     9,
+     8,
+     3
+    ],
+    "H": [
+     9
+    ],
+    "D": [
+     13,
+     8
+    ],
+    "C": [
+     13,
+     9,
+     7,
+     6,
+     4
+    ]
+   },
+   "hp": 13,
+   "sp": 17,
+   "correct": "3♣",
+   "why": "13 hp og fordelingen 5-1-2-5: 3♣. Meldingen viser: Mindst 5-5 i sort.",
+   "en": {
+    "why": "13 HCP and the shape 5-1-2-5: 3♣. The call shows: At least 5-5 in the black suits."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     11,
+     7,
+     4,
+     3
+    ],
+    "H": [
+     13,
+     2
+    ],
+    "D": [
+     14,
+     8
+    ],
+    "C": [
+     12,
+     6,
+     4,
+     3
+    ]
+   },
+   "hp": 14,
+   "sp": 16,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 5-2-2-4: 2♥. Meldingen viser: Minimum med mindst to hjerter: hjerter kan spilles, hvis makker har fem.",
+   "en": {
+    "why": "14 HCP and the shape 5-2-2-4: 2♥. The call shows: Minimum with at least two hearts: hearts can be played if partner has five."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     13,
+     10,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     12,
+     10
+    ],
+    "D": [
+     13,
+     3
+    ],
+    "C": [
+     14,
+     9,
+     6,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 14,
+   "correct": "2♥",
+   "why": "12 hp og fordelingen 5-2-2-4: 2♥. Meldingen viser: Minimum med mindst to hjerter: hjerter kan spilles, hvis makker har fem.",
+   "en": {
+    "why": "12 HCP and the shape 5-2-2-4: 2♥. The call shows: Minimum with at least two hearts: hearts can be played if partner has five."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     8,
+     5
+    ],
+    "H": [
+     8,
+     6
+    ],
+    "D": [
+     7,
+     5
+    ],
+    "C": [
+     14,
+     13,
+     8,
+     5
+    ]
+   },
+   "hp": 13,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "13 hp og fordelingen 5-2-2-4: 2♥. Meldingen viser: Minimum med mindst to hjerter: hjerter kan spilles, hvis makker har fem.",
+   "en": {
+    "why": "13 HCP and the shape 5-2-2-4: 2♥. The call shows: Minimum with at least two hearts: hearts can be played if partner has five."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     7,
+     4
+    ],
+    "H": [
+     14,
+     3
+    ],
+    "D": [
+     11,
+     9
+    ],
+    "C": [
+     11,
+     10,
+     6,
+     3
+    ]
+   },
+   "hp": 15,
+   "sp": 17,
+   "correct": "2♥",
+   "why": "15 hp og fordelingen 5-2-2-4: 2♥. Meldingen viser: Minimum med mindst to hjerter: hjerter kan spilles, hvis makker har fem.",
+   "en": {
+    "why": "15 HCP and the shape 5-2-2-4: 2♥. The call shows: Minimum with at least two hearts: hearts can be played if partner has five."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     8,
+     7,
+     4,
+     3
+    ],
+    "H": [
+     14,
+     12,
+     8
+    ],
+    "D": [
+     9
+    ],
+    "C": [
+     14,
+     11,
+     8,
+     6
+    ]
+   },
+   "hp": 15,
+   "sp": 18,
+   "correct": "2♥",
+   "why": "15 hp og fordelingen 5-3-1-4: 2♥. Meldingen viser: Minimum med mindst to hjerter: hjerter kan spilles, hvis makker har fem.",
+   "en": {
+    "why": "15 HCP and the shape 5-3-1-4: 2♥. The call shows: Minimum with at least two hearts: hearts can be played if partner has five."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     6,
+     3
+    ],
+    "H": [
+     11,
+     9
+    ],
+    "D": [
+     11,
+     10
+    ],
+    "C": [
+     11,
+     8,
+     6,
+     5
+    ]
+   },
+   "hp": 12,
+   "sp": 14,
+   "correct": "2♥",
+   "why": "12 hp og fordelingen 5-2-2-4: 2♥. Meldingen viser: Minimum med mindst to hjerter: hjerter kan spilles, hvis makker har fem.",
+   "en": {
+    "why": "12 HCP and the shape 5-2-2-4: 2♥. The call shows: Minimum with at least two hearts: hearts can be played if partner has five."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     12,
+     7,
+     6,
+     3
+    ],
+    "H": [
+     11,
+     4
+    ],
+    "D": [
+     14,
+     4
+    ],
+    "C": [
+     14,
+     10,
+     8,
+     6
+    ]
+   },
+   "hp": 15,
+   "sp": 17,
+   "correct": "2♥",
+   "why": "15 hp og fordelingen 5-2-2-4: 2♥. Meldingen viser: Minimum med mindst to hjerter: hjerter kan spilles, hvis makker har fem.",
+   "en": {
+    "why": "15 HCP and the shape 5-2-2-4: 2♥. The call shows: Minimum with at least two hearts: hearts can be played if partner has five."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     7,
+     6
+    ],
+    "H": [
+     10,
+     4
+    ],
+    "D": [
+     14,
+     6
+    ],
+    "C": [
+     10,
+     7,
+     4,
+     3
+    ]
+   },
+   "hp": 13,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "13 hp og fordelingen 5-2-2-4: 2♥. Meldingen viser: Minimum med mindst to hjerter: hjerter kan spilles, hvis makker har fem.",
+   "en": {
+    "why": "13 HCP and the shape 5-2-2-4: 2♥. The call shows: Minimum with at least two hearts: hearts can be played if partner has five."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     13,
+     12,
+     10,
+     8,
+     5
+    ],
+    "H": [
+     11,
+     2
+    ],
+    "D": [
+     11,
+     8
+    ],
+    "C": [
+     14,
+     11,
+     10,
+     5
+    ]
+   },
+   "hp": 12,
+   "sp": 14,
+   "correct": "2♥",
+   "why": "12 hp og fordelingen 5-2-2-4: 2♥. Meldingen viser: Minimum med mindst to hjerter: hjerter kan spilles, hvis makker har fem.",
+   "en": {
+    "why": "12 HCP and the shape 5-2-2-4: 2♥. The call shows: Minimum with at least two hearts: hearts can be played if partner has five."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     11,
+     10,
+     6,
+     4
+    ],
+    "H": [
+     3,
+     2
+    ],
+    "D": [
+     14,
+     7
+    ],
+    "C": [
+     13,
+     10,
+     8,
+     5
+    ]
+   },
+   "hp": 12,
+   "sp": 14,
+   "correct": "2♥",
+   "why": "12 hp og fordelingen 5-2-2-4: 2♥. Meldingen viser: Minimum med mindst to hjerter: hjerter kan spilles, hvis makker har fem.",
+   "en": {
+    "why": "12 HCP and the shape 5-2-2-4: 2♥. The call shows: Minimum with at least two hearts: hearts can be played if partner has five."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     11,
+     9,
+     7,
+     6,
+     5
+    ],
+    "H": [
+     14,
+     13,
+     3
+    ],
+    "D": [
+     9
+    ],
+    "C": [
+     14,
+     10,
+     3,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "12 hp og fordelingen 5-3-1-4: 2♥. Meldingen viser: Minimum med mindst to hjerter: hjerter kan spilles, hvis makker har fem.",
+   "en": {
+    "why": "12 HCP and the shape 5-3-1-4: 2♥. The call shows: Minimum with at least two hearts: hearts can be played if partner has five."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10,
+     7,
+     4
+    ],
+    "H": [
+     13,
+     8,
+     5
+    ],
+    "D": [
+     5
+    ],
+    "C": [
+     13,
+     8,
+     7,
+     5
+    ]
+   },
+   "hp": 12,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "12 hp og fordelingen 5-3-1-4: 2♥. Meldingen viser: Minimum med mindst to hjerter: hjerter kan spilles, hvis makker har fem.",
+   "en": {
+    "why": "12 HCP and the shape 5-3-1-4: 2♥. The call shows: Minimum with at least two hearts: hearts can be played if partner has five."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     12,
+     6,
+     4,
+     2
+    ],
+    "H": [
+     12,
+     7,
+     2
+    ],
+    "D": [
+     9
+    ],
+    "C": [
+     14,
+     9,
+     3,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "12 hp og fordelingen 5-3-1-4: 2♥. Meldingen viser: Minimum med mindst to hjerter: hjerter kan spilles, hvis makker har fem.",
+   "en": {
+    "why": "12 HCP and the shape 5-3-1-4: 2♥. The call shows: Minimum with at least two hearts: hearts can be played if partner has five."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     8,
+     6
+    ],
+    "H": [
+     13,
+     11,
+     2
+    ],
+    "D": [
+     10
+    ],
+    "C": [
+     7,
+     6,
+     5,
+     4
+    ]
+   },
+   "hp": 13,
+   "sp": 16,
+   "correct": "2♥",
+   "why": "13 hp og fordelingen 5-3-1-4: 2♥. Meldingen viser: Minimum med mindst to hjerter: hjerter kan spilles, hvis makker har fem.",
+   "en": {
+    "why": "13 HCP and the shape 5-3-1-4: 2♥. The call shows: Minimum with at least two hearts: hearts can be played if partner has five."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     9,
+     5,
+     4,
+     3
+    ],
+    "H": [
+     14,
+     11
+    ],
+    "D": [
+     11,
+     2
+    ],
+    "C": [
+     13,
+     10,
+     9,
+     7
+    ]
+   },
+   "hp": 13,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "13 hp og fordelingen 5-2-2-4: 2♥. Meldingen viser: Minimum med mindst to hjerter: hjerter kan spilles, hvis makker har fem.",
+   "en": {
+    "why": "13 HCP and the shape 5-2-2-4: 2♥. The call shows: Minimum with at least two hearts: hearts can be played if partner has five."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     9,
+     8,
+     7,
+     3
+    ],
+    "H": [
+     14,
+     9
+    ],
+    "D": [
+     11,
+     9
+    ],
+    "C": [
+     14,
+     12,
+     9,
+     5
+    ]
+   },
+   "hp": 15,
+   "sp": 17,
+   "correct": "2♥",
+   "why": "15 hp og fordelingen 5-2-2-4: 2♥. Meldingen viser: Minimum med mindst to hjerter: hjerter kan spilles, hvis makker har fem.",
+   "en": {
+    "why": "15 HCP and the shape 5-2-2-4: 2♥. The call shows: Minimum with at least two hearts: hearts can be played if partner has five."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     13,
+     11,
+     10,
+     9,
+     8
+    ],
+    "H": [
+     13,
+     4
+    ],
+    "D": [
+     4,
+     2
+    ],
+    "C": [
+     13,
+     12,
+     7,
+     4
+    ]
+   },
+   "hp": 12,
+   "sp": 14,
+   "correct": "2♥",
+   "why": "12 hp og fordelingen 5-2-2-4: 2♥. Meldingen viser: Minimum med mindst to hjerter: hjerter kan spilles, hvis makker har fem.",
+   "en": {
+    "why": "12 HCP and the shape 5-2-2-4: 2♥. The call shows: Minimum with at least two hearts: hearts can be played if partner has five."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     12,
+     11,
+     9,
+     8,
+     7
+    ],
+    "H": [
+     14,
+     9,
+     2
+    ],
+    "D": [
+     12
+    ],
+    "C": [
+     14,
+     11,
+     9,
+     8
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 5-3-1-4: 2♥. Meldingen viser: Minimum med mindst to hjerter: hjerter kan spilles, hvis makker har fem.",
+   "en": {
+    "why": "14 HCP and the shape 5-3-1-4: 2♥. The call shows: Minimum with at least two hearts: hearts can be played if partner has five."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     13,
+     9,
+     4,
+     2
+    ],
+    "H": [
+     7,
+     3
+    ],
+    "D": [
+     13,
+     4
+    ],
+    "C": [
+     12,
+     11,
+     9,
+     7
+    ]
+   },
+   "hp": 13,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "13 hp og fordelingen 5-2-2-4: 2♥. Meldingen viser: Minimum med mindst to hjerter: hjerter kan spilles, hvis makker har fem.",
+   "en": {
+    "why": "13 HCP and the shape 5-2-2-4: 2♥. The call shows: Minimum with at least two hearts: hearts can be played if partner has five."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     7,
+     6,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     9
+    ],
+    "D": [
+     14,
+     5
+    ],
+    "C": [
+     13,
+     12,
+     4,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 17,
+   "correct": "2♠",
+   "why": "13 hp og fordelingen 6-1-2-4: 2♠. Meldingen viser: Minimum uden hjertertolerance.",
+   "en": {
+    "why": "13 HCP and the shape 6-1-2-4: 2♠. The call shows: Minimum with no heart tolerance."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     9,
+     8,
+     7,
+     5
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     13,
+     11,
+     8
+    ],
+    "C": [
+     13,
+     7,
+     6,
+     3
+    ]
+   },
+   "hp": 15,
+   "sp": 18,
+   "correct": "2♠",
+   "why": "15 hp og fordelingen 5-1-3-4: 2♠. Meldingen viser: Minimum uden hjertertolerance.",
+   "en": {
+    "why": "15 HCP and the shape 5-1-3-4: 2♠. The call shows: Minimum with no heart tolerance."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     12,
+     11,
+     10,
+     9,
+     6,
+     4
+    ],
+    "H": [
+     11
+    ],
+    "D": [
+     14,
+     10
+    ],
+    "C": [
+     14,
+     8,
+     7,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 16,
+   "correct": "2♠",
+   "why": "12 hp og fordelingen 6-1-2-4: 2♠. Meldingen viser: Minimum uden hjertertolerance.",
+   "en": {
+    "why": "12 HCP and the shape 6-1-2-4: 2♠. The call shows: Minimum with no heart tolerance."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     7,
+     3
+    ],
+    "H": [
+     5
+    ],
+    "D": [
+     11,
+     7,
+     3
+    ],
+    "C": [
+     13,
+     12,
+     7,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 15,
+   "correct": "2♠",
+   "why": "12 hp og fordelingen 5-1-3-4: 2♠. Meldingen viser: Minimum uden hjertertolerance.",
+   "en": {
+    "why": "12 HCP and the shape 5-1-3-4: 2♠. The call shows: Minimum with no heart tolerance."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     11,
+     9,
+     8,
+     3
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     13,
+     4,
+     3
+    ],
+    "C": [
+     13,
+     5,
+     4,
+     3
+    ]
+   },
+   "hp": 15,
+   "sp": 18,
+   "correct": "2♠",
+   "why": "15 hp og fordelingen 5-1-3-4: 2♠. Meldingen viser: Minimum uden hjertertolerance.",
+   "en": {
+    "why": "15 HCP and the shape 5-1-3-4: 2♠. The call shows: Minimum with no heart tolerance."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     13,
+     12,
+     8,
+     6,
+     5
+    ],
+    "H": [
+     9
+    ],
+    "D": [
+     14,
+     12,
+     10
+    ],
+    "C": [
+     12,
+     10,
+     8,
+     7
+    ]
+   },
+   "hp": 13,
+   "sp": 16,
+   "correct": "2♠",
+   "why": "13 hp og fordelingen 5-1-3-4: 2♠. Meldingen viser: Minimum uden hjertertolerance.",
+   "en": {
+    "why": "13 HCP and the shape 5-1-3-4: 2♠. The call shows: Minimum with no heart tolerance."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     13,
+     7,
+     5,
+     3
+    ],
+    "H": [
+     12
+    ],
+    "D": [
+     14,
+     9,
+     6
+    ],
+    "C": [
+     10,
+     7,
+     6,
+     5
+    ]
+   },
+   "hp": 13,
+   "sp": 16,
+   "correct": "2♠",
+   "why": "13 hp og fordelingen 5-1-3-4: 2♠. Meldingen viser: Minimum uden hjertertolerance.",
+   "en": {
+    "why": "13 HCP and the shape 5-1-3-4: 2♠. The call shows: Minimum with no heart tolerance."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     6,
+     3
+    ],
+    "H": [
+     12
+    ],
+    "D": [
+     10,
+     5,
+     3
+    ],
+    "C": [
+     13,
+     12,
+     8,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "2♠",
+   "why": "14 hp og fordelingen 5-1-3-4: 2♠. Meldingen viser: Minimum uden hjertertolerance.",
+   "en": {
+    "why": "14 HCP and the shape 5-1-3-4: 2♠. The call shows: Minimum with no heart tolerance."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     12,
+     11,
+     10,
+     7,
+     5
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     13,
+     7,
+     5
+    ],
+    "C": [
+     13,
+     10,
+     7,
+     6
+    ]
+   },
+   "hp": 13,
+   "sp": 16,
+   "correct": "2♠",
+   "why": "13 hp og fordelingen 5-1-3-4: 2♠. Meldingen viser: Minimum uden hjertertolerance.",
+   "en": {
+    "why": "13 HCP and the shape 5-1-3-4: 2♠. The call shows: Minimum with no heart tolerance."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     2
+    ],
+    "D": [
+     13,
+     8
+    ],
+    "C": [
+     9,
+     6,
+     5,
+     4
+    ]
+   },
+   "hp": 12,
+   "sp": 16,
+   "correct": "2♠",
+   "why": "12 hp og fordelingen 6-1-2-4: 2♠. Meldingen viser: Minimum uden hjertertolerance.",
+   "en": {
+    "why": "12 HCP and the shape 6-1-2-4: 2♠. The call shows: Minimum with no heart tolerance."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     12,
+     10,
+     9,
+     4,
+     3
+    ],
+    "H": [
+     6
+    ],
+    "D": [
+     14,
+     8,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     11,
+     3
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "2♠",
+   "why": "14 hp og fordelingen 5-1-3-4: 2♠. Meldingen viser: Minimum uden hjertertolerance.",
+   "en": {
+    "why": "14 HCP and the shape 5-1-3-4: 2♠. The call shows: Minimum with no heart tolerance."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     11,
+     10,
+     6,
+     2
+    ],
+    "H": [
+     6
+    ],
+    "D": [
+     14,
+     12,
+     5
+    ],
+    "C": [
+     14,
+     10,
+     9,
+     4
+    ]
+   },
+   "hp": 15,
+   "sp": 18,
+   "correct": "2♠",
+   "why": "15 hp og fordelingen 5-1-3-4: 2♠. Meldingen viser: Minimum uden hjertertolerance.",
+   "en": {
+    "why": "15 HCP and the shape 5-1-3-4: 2♠. The call shows: Minimum with no heart tolerance."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     12,
+     11,
+     10,
+     6,
+     4,
+     2
+    ],
+    "H": [
+     3
+    ],
+    "D": [
+     12,
+     7
+    ],
+    "C": [
+     14,
+     13,
+     8,
+     7
+    ]
+   },
+   "hp": 12,
+   "sp": 16,
+   "correct": "2♠",
+   "why": "12 hp og fordelingen 6-1-2-4: 2♠. Meldingen viser: Minimum uden hjertertolerance.",
+   "en": {
+    "why": "12 HCP and the shape 6-1-2-4: 2♠. The call shows: Minimum with no heart tolerance."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     9,
+     8,
+     5,
+     3,
+     2
+    ],
+    "H": [
+     11
+    ],
+    "D": [
+     14,
+     5
+    ],
+    "C": [
+     12,
+     11,
+     10,
+     4
+    ]
+   },
+   "hp": 12,
+   "sp": 16,
+   "correct": "2♠",
+   "why": "12 hp og fordelingen 6-1-2-4: 2♠. Meldingen viser: Minimum uden hjertertolerance.",
+   "en": {
+    "why": "12 HCP and the shape 6-1-2-4: 2♠. The call shows: Minimum with no heart tolerance."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10,
+     9,
+     8,
+     6,
+     3
+    ],
+    "H": [],
+    "D": [
+     11,
+     5
+    ],
+    "C": [
+     14,
+     11,
+     10,
+     4
+    ]
+   },
+   "hp": 12,
+   "sp": 18,
+   "correct": "2♠",
+   "why": "12 hp og fordelingen 7-0-2-4: 2♠. Meldingen viser: Minimum uden hjertertolerance.",
+   "en": {
+    "why": "12 HCP and the shape 7-0-2-4: 2♠. The call shows: Minimum with no heart tolerance."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     7,
+     5
+    ],
+    "H": [
+     9
+    ],
+    "D": [
+     11,
+     10,
+     9
+    ],
+    "C": [
+     14,
+     12,
+     10,
+     6
+    ]
+   },
+   "hp": 13,
+   "sp": 16,
+   "correct": "2♠",
+   "why": "13 hp og fordelingen 5-1-3-4: 2♠. Meldingen viser: Minimum uden hjertertolerance.",
+   "en": {
+    "why": "13 HCP and the shape 5-1-3-4: 2♠. The call shows: Minimum with no heart tolerance."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     13,
+     12,
+     10,
+     8,
+     4
+    ],
+    "H": [
+     13
+    ],
+    "D": [
+     11,
+     8,
+     7
+    ],
+    "C": [
+     13,
+     8,
+     6,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 15,
+   "correct": "2♠",
+   "why": "12 hp og fordelingen 5-1-3-4: 2♠. Meldingen viser: Minimum uden hjertertolerance.",
+   "en": {
+    "why": "12 HCP and the shape 5-1-3-4: 2♠. The call shows: Minimum with no heart tolerance."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     12,
+     9,
+     7,
+     5,
+     2
+    ],
+    "H": [],
+    "D": [
+     13,
+     8,
+     2
+    ],
+    "C": [
+     13,
+     11,
+     10,
+     9
+    ]
+   },
+   "hp": 13,
+   "sp": 18,
+   "correct": "2♠",
+   "why": "13 hp og fordelingen 6-0-3-4: 2♠. Meldingen viser: Minimum uden hjertertolerance.",
+   "en": {
+    "why": "13 HCP and the shape 6-0-3-4: 2♠. The call shows: Minimum with no heart tolerance."
+   }
+  },
+  {
+   "situation": "b_aabner",
+   "hand": {
+    "S": [
+     14,
+     10,
+     6,
+     5,
+     3
+    ],
+    "H": [
+     6
+    ],
+    "D": [
+     14,
+     13,
+     5
+    ],
+    "C": [
+     12,
+     10,
+     9,
+     4
+    ]
+   },
+   "hp": 13,
+   "sp": 16,
+   "correct": "2♠",
+   "why": "13 hp og fordelingen 5-1-3-4: 2♠. Meldingen viser: Minimum uden hjertertolerance.",
+   "en": {
+    "why": "13 HCP and the shape 5-1-3-4: 2♠. The call shows: Minimum with no heart tolerance."
+   }
+  }
+ ]
+}

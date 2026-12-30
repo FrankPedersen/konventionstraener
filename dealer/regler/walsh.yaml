@@ -1,0 +1,65 @@
+Walsh (svar på 1♣)
+beskrivelse: Makker åbner 1♣. Uden udgangskrav meldes firefarven i major før ruder, også når ruderfarven er længere.
+
+# Kilder: Larry Cohen (Walsh Style), Wikipedia (Walsh convention), Rhoda Walshs noter om 1♣ – 1♦. Kildetjek 30. december 2026.
+# Grænsen 5+ ruder ved udgangskrav følger Franks forlæg. 6+ hp (svar) og 13+ hp (udgangskrav) er træningsskøn.
+# Træneren dækker kun den fælles kerne: hænder, hvor kilderne er uenige eller tavse, står under uden_for.
+
+situationer:
+
+  - id: w_svar
+    forloeb: "1♣ - Pas - ?"
+    forudsaetning: "hp >= 6"
+    uden_for:
+      - "hp >= 19"
+      - "hp <= 8 og (spar >= 6 eller hjerter >= 6)"
+      - "hp == 12 og (spar >= 4 eller hjerter >= 4) og ruder >= 5"
+      - "hp >= 13 og (spar >= 4 eller hjerter >= 4) og ruder == 4"
+      - "hp >= 13 og (spar >= 5 eller hjerter >= 5) og ruder >= 5"
+      - "spar <= 3 og hjerter <= 3 og ruder <= 3"
+      - "spar <= 3 og hjerter <= 3 og kloer >= 5"
+      - "spar <= 3 og hjerter <= 3 og jævn og hp >= 11"
+    regler:
+      - melding: "1♦"
+        betingelse: "hp >= 13 og ruder >= 5 og (spar == 4 eller hjerter == 4)"
+        viser: "Walsh: udgangskrav med mindst fem ruder, så ruderfarven meldes før majoren"
+        viser_en: "Walsh: game forcing with at least five diamonds, so the diamonds are bid before the major"
+      - melding: "1♠"
+        betingelse: "spar >= 4 og (spar længere end hjerter eller (spar >= 5 og ikke (hjerter længere end spar))) og ikke (hp >= 13 og ruder >= 5 og (spar == 4 eller hjerter == 4))"
+        viser: "Walsh: majoren meldes med det samme, også med længere ruder"
+        viser_en: "Walsh: the major is bid at once, even with longer diamonds"
+      - melding: "1♥"
+        betingelse: "hjerter >= 4 og ikke (spar længere end hjerter) og ikke (hp >= 13 og ruder >= 5 og (spar == 4 eller hjerter == 4)) og ikke (spar >= 5 og ikke (hjerter længere end spar))"
+        viser: "Walsh: majoren meldes med det samme, også med længere ruder. Med 4-4 i major meldes hjerter først"
+        viser_en: "Walsh: the major is bid at once, even with longer diamonds. With 4-4 in the majors hearts come first"
+      - melding: "1♦"
+        betingelse: "ruder >= 4 og spar <= 3 og hjerter <= 3"
+        viser: "Mindst fire ruder og ingen firefarve i major"
+        viser_en: "At least four diamonds and no four-card major"
+
+  - id: w_aabner
+    forloeb: "1♣ - Pas - 1♦ - Pas - ?"
+    forudsaetning: "hp >= 12 og kloer >= 3 og ikke (ruder længere end kloer)"
+    uden_for:
+      - "spar >= 5 eller hjerter >= 5"
+      - "kloer >= 6"
+      - "ruder >= 4"
+      - "jævn og ((hp >= 15 og hp <= 17) eller hp >= 20)"
+      - "ikke jævn og (hp >= 18 eller kloer <= 3 eller (spar <= 3 og hjerter <= 3))"
+    regler:
+      - melding: "1NT"
+        betingelse: "jævn og hp >= 12 og hp <= 14"
+        viser: "Walsh: jævn 12–14 hp, også med firefarve i major"
+        viser_en: "Walsh: balanced 12–14 HCP, even with a four-card major"
+      - melding: "2NT"
+        betingelse: "jævn og hp >= 18 og hp <= 19"
+        viser: "Jævn 18–19 hp"
+        viser_en: "Balanced 18–19 HCP"
+      - melding: "1♥"
+        betingelse: "ikke jævn og kloer >= 4 og hjerter == 4"
+        viser: "Walsh: ujævn hånd med klør og firefarve i hjerter"
+        viser_en: "Walsh: unbalanced with clubs and four hearts"
+      - melding: "1♠"
+        betingelse: "ikke jævn og kloer >= 4 og spar == 4 og hjerter <= 3"
+        viser: "Walsh: ujævn hånd med klør og firefarve i spar"
+        viser_en: "Walsh: unbalanced with clubs and four spades"
