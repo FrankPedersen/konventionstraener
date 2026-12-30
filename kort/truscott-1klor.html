@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IdeRS/4OEowdIGPP8JWXriHEv4tRKIfE+QG9QpoUyvA=' 'sha256-Zx9dILltFmgYEdrHdmSSMcgDPh3ysKcU6kGPRgJC0bM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IdeRS/4OEowdIGPP8JWXriHEv4tRKIfE+QG9QpoUyvA=' 'sha256-vH2+WRWufIYUjwYz/U+YRRRIo6MXNpJ9ck8yOlm23xg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Truscott-forsvar mod 1♣ – konventionskort | Kontraktbridge</title>
@@ -55,7 +55,7 @@
     <p class="sub">Tofarvede indmeldinger mod stærk klør</p>
     <div class="chips"><span class="chip alert">Alerteres</span></div>
   </div>
-    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="truscott" href="../kort/truscott.html">Truscott 2NT</a></div>
+    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="truscott" href="../kort/truscott.html"><span>Truscott 2NT</span></a></div>
     <div class="sit"><div class="seq"><div class="call op"><b>(1<span class="bk">♣</span>)</b><small>Modst.</small></div><div class="call q"><b>?</b><small>Dig</small></div></div><p>Modparten åbner med en kunstig stærk 1<span class="bk">♣</span>. Alle indmeldinger alerteres.</p><p><b class="lbl">Gælder for</b> Kunstig stærk 1<span class="bk">♣</span> og efter det negative 1<span class="rd">♦</span>-svar</p></div>
     <div class="intro"><p><b class="lbl">Formål</b> At forstyrre modpartens stærke kløråbning med tofarvede hænder på lavt trin.</p><p class="lead">Hver indmelding viser to bestemte farver. Makker passer eller retter til den anden farve.</p></div>
     
@@ -430,7 +430,7 @@ function links(liste, label, cls=''){
   return `<div class="rel ${cls}"><b class="lbl">${label}</b>${liste.map(r => {
     const [, id, tekst] = /^#([^|]+)(?:\|(.+))?$/.exec(r) || [];
     const m = id && ALLE.find(x => x.id === id);
-    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(tekst || m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
+    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html"><span>${kort(tekst || m.navn)}</span></a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
 }
 
 /* Tabellerne på kortene ms-* får klassen ms. */

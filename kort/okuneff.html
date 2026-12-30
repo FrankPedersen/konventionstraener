@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-o+gncAxogzt2VX4VIcqdlmeeAAbUxO37srNnCyOgdP4=' 'sha256-Zx9dILltFmgYEdrHdmSSMcgDPh3ysKcU6kGPRgJC0bM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-o+gncAxogzt2VX4VIcqdlmeeAAbUxO37srNnCyOgdP4=' 'sha256-vH2+WRWufIYUjwYz/U+YRRRIo6MXNpJ9ck8yOlm23xg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Okuneff – konventionskort | Kontraktbridge</title>
@@ -55,7 +55,7 @@
     <p class="sub">Holdspørgsmål i fjendens farve under 3NT</p>
     
   </div>
-    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="cuebids" href="../kort/cuebids.html">Cuebids (kontrolvisning) og støttemeldingen efter åbning i major (Unassuming Cuebid)</a></div>
+    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="cuebids" href="../kort/cuebids.html"><span>Cuebids (kontrolvisning) og støttemeldingen efter åbning i major (Unassuming Cuebid)</span></a></div>
     <div class="sit"><div class="seq"><div class="call os"><b>1<span class="rd">♦</span></b><small>Dig</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call os"><b>1<span class="rd">♥</span></b><small>Makker</small></div><div class="call op"><b>(1<span class="bk">♠</span>)</b><small>Modst.</small></div><div class="call q"><b>?</b><small>Dig</small></div></div><p>Parret har mindst udgangsstyrke (25+ hp samlet) og endnu ingen 8-korts majorfit. Overmeldingen er ikke optaget som støttemelding (Unassuming Cuebid efter åbning i major).</p><p><b class="lbl">Gælder for</b> Billigste overmelding i fjendens farve under 3NT</p></div>
     <div class="intro"><p><b class="lbl">Formål</b> Overmelding i fjendens farve under 3NT for at undersøge sikkert hold eller medhold.</p><p class="lead">Billigste overmelding i fjendens farve under 3NT er udgangskrav og spørger, om makker har sikkert hold eller medhold i farven.</p></div>
     
@@ -430,7 +430,7 @@ function links(liste, label, cls=''){
   return `<div class="rel ${cls}"><b class="lbl">${label}</b>${liste.map(r => {
     const [, id, tekst] = /^#([^|]+)(?:\|(.+))?$/.exec(r) || [];
     const m = id && ALLE.find(x => x.id === id);
-    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(tekst || m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
+    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html"><span>${kort(tekst || m.navn)}</span></a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
 }
 
 /* Tabellerne på kortene ms-* får klassen ms. */

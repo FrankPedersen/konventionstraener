@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yNPRND6OPJZtMGiR1Z+diiaab038dj4m9/yOtH8ixgk=' 'sha256-Zx9dILltFmgYEdrHdmSSMcgDPh3ysKcU6kGPRgJC0bM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yNPRND6OPJZtMGiR1Z+diiaab038dj4m9/yOtH8ixgk=' 'sha256-vH2+WRWufIYUjwYz/U+YRRRIo6MXNpJ9ck8yOlm23xg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lebensohl mod svag 2 – konventionskort | Kontraktbridge</title>
@@ -55,7 +55,7 @@
     <p class="sub">Svar på makkers oplysningsdobling af svag 2<span class="rd">♥</span>/2<span class="bk">♠</span></p>
     <div class="chips"><span class="chip alert">Alerteres</span></div>
   </div>
-    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="lebensohl" href="../kort/lebensohl.html">Lebensohl</a></div>
+    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="lebensohl" href="../kort/lebensohl.html"><span>Lebensohl</span></a></div>
     <div class="sit"><div class="seq"><div class="call op"><b>(2<span class="rd">♥</span>)</b><small>Modst.</small></div><div class="call os"><b>X</b><small>Makker</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call q"><b>?</b><small>Dig</small></div></div><p>Modparten åbner svag 2<span class="rd">♥</span> eller 2<span class="bk">♠</span>, makker dobler for udtag, og den anden modstander passer. 2NT alerteres.</p><p><b class="lbl">Gælder for</b> Kun mod svag 2<span class="rd">♥</span>/2<span class="bk">♠</span> – mod svag 3 er der ikke plads til relæet</p></div>
     <div class="intro"><p><b class="lbl">Formål</b> At skaffe plads til både svage hænder og invitationshænder, når makker har doblet en svag 2-åbning.</p><p class="lead">Højere farve end deres er naturlig og svag; 2NT er relæ til 3<span class="bk">♣</span> med en svag lavere farve (over 2<span class="rd">♥</span> også invit med 5+ spar). Lavere farve direkte på 3-trinnet er invit, 3<span class="bk">♠</span> direkte over 2<span class="rd">♥</span> udgangskrav, og 3NT er naturligt.</p></div>
     
@@ -430,7 +430,7 @@ function links(liste, label, cls=''){
   return `<div class="rel ${cls}"><b class="lbl">${label}</b>${liste.map(r => {
     const [, id, tekst] = /^#([^|]+)(?:\|(.+))?$/.exec(r) || [];
     const m = id && ALLE.find(x => x.id === id);
-    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(tekst || m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
+    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html"><span>${kort(tekst || m.navn)}</span></a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
 }
 
 /* Tabellerne på kortene ms-* får klassen ms. */

@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lXuhrI1V+OmjNLmA42gD28yxaUwZwRJLzZwOirtxnJM=' 'sha256-Zx9dILltFmgYEdrHdmSSMcgDPh3ysKcU6kGPRgJC0bM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lXuhrI1V+OmjNLmA42gD28yxaUwZwRJLzZwOirtxnJM=' 'sha256-vH2+WRWufIYUjwYz/U+YRRRIo6MXNpJ9ck8yOlm23xg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lebensohl – konventionskort | Kontraktbridge</title>
@@ -55,7 +55,7 @@
     <p class="sub">Svar på makkers oplysningsdobling af en svag 2-åbning</p>
     <div class="chips"><span class="chip alert">Alerteres</span></div>
   </div>
-    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="ff-lebensohl" href="../kort/ff-lebensohl.html">Lebensohl mod svag 2</a><a class="chip lnk" data-k="kamp-1ut-forsvar" href="../kort/kamp-1ut-forsvar.html">Lebensohl over vores egen 1NT</a></div>
+    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="ff-lebensohl" href="../kort/ff-lebensohl.html"><span>Lebensohl mod svag 2</span></a><a class="chip lnk" data-k="kamp-1ut-forsvar" href="../kort/kamp-1ut-forsvar.html"><span>Lebensohl over vores egen 1NT</span></a></div>
     <div class="sit"><div class="seq"><div class="call op"><b>(2<span class="rd">♥</span>)</b><small>Modst.</small></div><div class="call os"><b>X</b><small>Makker</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call q"><b>?</b><small>Dig</small></div></div><p>Modparten åbner svag 2 (2<span class="rd">♦</span>, 2<span class="rd">♥</span> eller 2<span class="bk">♠</span>), makker oplysningsdobler, og den anden modstander passer. 2NT alerteres.</p><p><b class="lbl">Gælder for</b> Svar på makkers dobling af en svag 2-åbning. Brugen over vores egen 1NT er en anden aftale.</p></div>
     <div class="intro"><p><b class="lbl">Formål</b> At skelne mellem svage hænder og invitationshænder, når makker har doblet en svag 2-åbning.</p><p class="lead">2-trinnet er naturligt og svagt; 2NT er relæ med en svag hånd og en farve lavere end deres. Samme farve direkte på 3-trinnet er invit, 3NT er naturligt med hold, og cuebid er udgangskrav.</p></div>
     
@@ -430,7 +430,7 @@ function links(liste, label, cls=''){
   return `<div class="rel ${cls}"><b class="lbl">${label}</b>${liste.map(r => {
     const [, id, tekst] = /^#([^|]+)(?:\|(.+))?$/.exec(r) || [];
     const m = id && ALLE.find(x => x.id === id);
-    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(tekst || m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
+    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html"><span>${kort(tekst || m.navn)}</span></a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
 }
 
 /* Tabellerne på kortene ms-* får klassen ms. */

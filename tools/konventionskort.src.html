@@ -383,7 +383,7 @@ function links(liste, label, cls=''){
   return `<div class="rel ${cls}"><b class="lbl">${label}</b>${liste.map(r => {
     const [, id, tekst] = /^#([^|]+)(?:\|(.+))?$/.exec(r) || [];
     const m = id && ALLE.find(x => x.id === id);
-    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(tekst || m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
+    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html"><span>${kort(tekst || m.navn)}</span></a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
 }
 
 /* Tabellerne på kortene ms-* får klassen ms. */
