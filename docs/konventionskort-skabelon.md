@@ -75,6 +75,8 @@ Rækkefølgen er fast. De fem nummererede afsnit vises altid, også når de er t
 
 Kortene har intet afsnit med åbne spørgsmål (Franks valg 23. december 2026). Uafklarede punkter afklares, før kortet udgives, eller skrives i projektets plan over åbne opgaver.
 
+Kortene nævner ikke Frank eller datoen for et valg (Franks valg 30. december 2026). Står en aftale ikke i kilden, skriver kortet "Aftale, står ikke i kilden"; hvem og hvornår skrives i specen.
+
 ## Regler for ensretning
 
 1. Tabellerne bærer beskrivelsen. Tekst bruges kun til det, en tabel ikke kan vise, og gentager aldrig tabellen.
