@@ -26,7 +26,8 @@ for byte til `data/modspilsaftaler.json`. Systembyggeren havde dem i forvejen so
 - **Udspil i makkers farve:** kilderne giver kun lavt fra honnør og højt uden, når udspilleren har støttet. Varianten, der
   gælder mod sans uanset støtte, findes i de markeringsindstillinger og det system, Frank sendte 30. december, og er derfor
   sin egen metode. Profilerne har "som i andre farver".
-- **Ingen øvelse i makkers farve:** Modspils meldeforløb har ingen melding fra Øst. Quizzen og kortet dækker aftalen.
+- **Makkers farve i øvelserne:** Find udspillet i Modspil følger aftalen, når makker har åbnet med 1♥ og kontrakten er 3NT.
+  Støtte forekommer ikke dér, så "honnør vises efter støtte" trænes kun i quizzen og på kortet.
 - Gemte data fra før har ikke den nye kategori og får "som i andre farver" uden fejlbesked i begge apper.
 
 ## Kilder (læst 30. december 2026)
