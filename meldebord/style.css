@@ -27,6 +27,8 @@
 .mb .mb-jaevn{ min-height:44px; justify-content:center; flex-wrap:nowrap; }
 .mb-handling{ display:flex; justify-content:center; margin:var(--sg-space-lg) 0 var(--sg-space-sm); }
 .mb-handling .mb-knap{ width:100%; max-width:20rem; }
+.mb-filer{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sg-space-sm); max-width:20rem; margin:var(--sg-space-sm) auto var(--sg-space-lg); }
+.mb-filer .mb-knap{ padding:0 var(--sg-space-sm); }
 @media (min-width:600px){
   .mb-gitter{ grid-template-columns:repeat(2,minmax(0,1fr)); }
   .mb-gitter.en{ grid-template-columns:minmax(0,1fr); }

@@ -4,7 +4,7 @@
 // Reglerne står i logik.js.
 import {
   PLADSER, PLADS_NAVN, MAAL, lavBord, lovlige, slut, paaTur, medAutoPas, kontrakt, kontraktTekst, naaetMaal, pbn, lavLink, laesLink,
-  facit, alertForslag, hpAf, moensterAf, giverForNr, zoneForNr, partner, fingeraftryk, konventionerIForloeb, haenderFraKort, anvendBud,
+  indstillingerTilPbn, indstillingerFraPbn, facit, alertForslag, hpAf, moensterAf, giverForNr, zoneForNr, partner, fingeraftryk, konventionerIForloeb, haenderFraKort, anvendBud,
 } from './logik.js';
 import { Vaert, Gaest, lavRumkode, gyldigKode, renKode, renNavn, gaestTilstand } from './forbindelse.js';
 import { dom, kunPas, andreFordelinger, ddsPbn, FORDELINGER } from './dom.js';
@@ -41,7 +41,7 @@ const tomRamme = () => ({ laengder: { S: '', H: '', D: '', C: '' }, hpFra: '', h
 const S = {
   vis: 'lobby', mode: 'live', besked: null, navn: hentNavn(), live: null, navne: {}, joinKode: '', venterSvar: false,
   form: { maal: 'fri', syd: tomRamme(), nord: tomRamme(), oest: tomRamme(), vest: tomRamme(), oevMaade: 'pas', nr: 1, giver: 'N', zone: 'None', system: hentValg(), start: '' },
-  t: null, dom: null, me: 'S', alene: false, valgt: null, alertAaben: false, alertTekst: '', kopieret: false,
+  filBesked: null, t: null, dom: null, me: 'S', alene: false, valgt: null, alertAaben: false, alertTekst: '', kopieret: false,
 };
 S.form.giver = giverForNr(1);
 S.form.zone = zoneForNr(1);
@@ -329,7 +329,10 @@ function lobbyHtml() {
   ${felt(T('Zone', 'Vulnerability'), `<select data-f="zone">${Object.entries(ZONE_TEKST).map(([k, v]) => `<option value="${k}"${k === f.zone ? ' selected' : ''}>${T(v[0], v[1])}</option>`).join('')}</select>`)}</div>
   <div class="mb-gitter en">${felt(T('Systemet til facit', 'The system for the key'), `<select data-f="system">${sysValg}</select>`)}</div>
   <p class="small">${T('Sitets konventioner virker uden opsætning og er de samme for begge makkere. Et system fra', "The site's conventions work without setup and are the same for both partners. A system from")} <a href="../mine-konventioner.html">${T('Konventionsbygger', 'Convention builder')}</a> ${T('hentes fra denne browser. Systemet bruges kun til facit og forslag til Alert.', 'is taken from this browser. The system is used only for the key and for Alert suggestions.')}</p>
-  <div class="mb-handling"><button type="button" class="mb-knap pri" data-h="start">${S.mode === 'live' && !S.live?.forbindelse?.forbundet ? T('Opret rum', 'Create a room') : T('Start spillet', 'Start the game')}</button></div></section>
+  <div class="mb-handling"><button type="button" class="mb-knap pri" data-h="start">${S.mode === 'live' && !S.live?.forbindelse?.forbundet ? T('Opret rum', 'Create a room') : T('Start spillet', 'Start the game')}</button></div>
+  <div class="mb-filer"><button type="button" class="mb-knap" data-h="gemFil">${T('Gem som fil', 'Save as file')}</button><button type="button" class="mb-knap" data-h="hentFil">${T('Hent fra fil', 'Load from file')}</button></div>
+  ${S.filBesked ? `<p class="mb-besked${S.filBesked.fejl ? ' fejl' : ''}" role="status">${esc(S.filBesked.tekst)}</p>` : ''}
+  <p class="small">${T('Opgaven gemmes som en PBN-fil uden navn og kort. Rammer, mål og system står i Meldebordets egne felter, som andre bridgeprogrammer springer over.', 'The task is saved as a PBN file without name and cards. Frames, goal and system are stored in the bidding table’s own fields, which other bridge programs skip.')}</p></section>
   ${S.live?.rolle === 'vaert' && S.live.forbindelse?.forbundet ? `<p class="small mb-ok">${T('Makker er stadig ved bordet; næste spil sendes, når det startes.', 'Your partner is still at the table; the next board is sent when it starts.')}</p>` : ''}
   <section class="mb-boks"><h2>${T('Har du fået en rumkode?', 'Have you been given a room code?')}</h2>
   <div class="mb-gitter">${navnHtml()}${felt(T('Rumkode', 'Room code'), `<input data-f="joinKode" value="${esc(S.joinKode)}" size="10" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false">`)}
@@ -586,7 +589,9 @@ function forloebTekst(t) {
 function handling(h, el) {
   const t = S.t;
   switch (h) {
-    case 'start': start(); return;
+    case 'start': S.filBesked = null; start(); return;
+    case 'gemFil': gemSomFil(indstillingerTilPbn(S.form, S.mode), 'meldebord-opgave.pbn'); return;
+    case 'hentFil': vaelgFil(); return;
     case 'meld': meld(); return;
     case 'alert': S.alertAaben = !S.alertAaben; render(); return;
     case 'forslag': S.alertTekst = el.dataset.tekst; render(); return;
@@ -613,15 +618,52 @@ function handling(h, el) {
     case 'kopierForloeb': kopier(forloebTekst(t)); return;
     case 'pbn': {
       const tekst = pbn({ nr: t.nr, giver: t.giver, zone: t.zone, haender: haenderFraKort(t.kort), calls: t.calls, alerts: t.alerts, dato: new Date().toISOString().slice(0, 10).replace(/-/g, '.') });
-      const a = G.document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([tekst], { type: 'text/plain;charset=utf-8' }));
-      a.download = `meldebord-${t.nr}.pbn`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      gemSomFil(tekst, `meldebord-${t.nr}.pbn`);
       return;
     }
     default:
   }
+}
+
+function gemSomFil(tekst, navn) {
+  const a = G.document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([tekst], { type: 'text/plain;charset=utf-8' }));
+  a.download = navn;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function brugFil(tekst) {
+  const r = indstillingerFraPbn(tekst);
+  if (r.fejl) {
+    S.filBesked = { fejl: true, tekst: r.fejl === 'ingen' ? T('Filen har ingen indstillinger fra Meldebordet.', 'The file has no settings from the bidding table.') : T('Filen har en ugyldig værdi, så intet er ændret.', 'The file has an invalid value, so nothing has changed.') };
+    return;
+  }
+  const f = r.form;
+  const kendt = !f.system || (f.system.startsWith(SITE) ? !SITETS.length || siteKonv(f.system.slice(SITE.length)).length > 0 : lager().systemer.some((s) => s.id === f.system));
+  Object.assign(S.form, f, kendt ? {} : { system: '' });
+  S.mode = r.tilstand;
+  S.besked = null;
+  gemValg(S.form.system);
+  S.filBesked = { fejl: !kendt, tekst: kendt ? T('Indstillingerne er hentet fra filen.', 'The settings have been loaded from the file.')
+    : T('Indstillingerne er hentet, men systemet findes ikke i denne browser. Et system vælges under "Systemet til facit".', 'The settings have been loaded, but the system is not in this browser. A system is chosen under "The system for the key".') };
+}
+
+function vaelgFil() {
+  G.document.getElementById('mb-fil')?.remove();
+  const ind = G.document.createElement('input');
+  ind.type = 'file';
+  ind.id = 'mb-fil';
+  ind.hidden = true;
+  ind.addEventListener('change', async () => {
+    const fil = ind.files?.[0];
+    ind.remove();
+    if (!fil) return;
+    brugFil(fil.size > 100000 ? '' : await fil.text());
+    render();
+  });
+  G.document.body.appendChild(ind);
+  ind.click();
 }
 
 /** Udfylder rammerne, giveren og systemet fra en af sitets konventioner (feltet start i data/sitets-konventioner.json). */
