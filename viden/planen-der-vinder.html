@@ -47,10 +47,11 @@
     line-height:1.62;
   }
 .bog .side{
-    max-width:52rem;
+    max-width:var(--sg-side-laese);
     margin:0 auto;
     padding:0 1.6rem;
   }
+@media (min-width:1000px){ .bog .side{padding:0 var(--sg-space-xl)} }
 .bog p, .bog ul, .bog ol{max-width:var(--maks)}
 .bog p{margin:0 0 1.05em}
 .bog h1, .bog h2, .bog h3, .bog h4{line-height:1.15;margin:0}

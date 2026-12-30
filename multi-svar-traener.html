@@ -228,13 +228,14 @@
      og sidefoden står under træneren */
   body{ flex-direction:column; justify-content:flex-start; align-items:center; padding:0 0 calc(var(--sg-space-3xl) + env(safe-area-inset-bottom, 0px)); }
   #topbjaelke, #lokalraekke, #sidefod{ align-self:stretch; }
+  #sidefod{ width:100%; }
   .wrap{ box-sizing:border-box; padding:var(--sg-space-xl) var(--sg-space-lg) 0; }
 
-  /* Bredt layout fra 1000 px (SPEC-bred-layout.md, bud A · Bordet til venstre, opgaven til højre): højst 1120 px med
+  /* Bredt layout fra 1000 px (SPEC-bred-layout.md, bud A · Bordet til venstre, opgaven til højre): højst 1200 px med
      samme sidemargen som Fordelingstræneren; hånden står i en venstre spalte på 420 px, der står fast, og meldingerne,
      svarknapperne og forklaringen i højre spalte. Rækkefølgen i HTML er uændret, og under 1000 px er siden som før. */
   @media (min-width: 1000px) {
-    .wrap{ max-width:calc(1120px + 64px); padding-left:var(--sg-space-2xl); padding-right:var(--sg-space-2xl); }
+    .wrap{ max-width:var(--sg-side-bred); padding-left:var(--sg-space-xl); padding-right:var(--sg-space-xl); }
     .table{ display:grid; grid-template-columns:420px minmax(400px, 1fr); column-gap:var(--sg-space-xl); align-items:start; }
     .table > *, .toprow > *{ grid-column:2; min-width:0; }
     .toprow{ display:contents; }
