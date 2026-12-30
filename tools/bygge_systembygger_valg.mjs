@@ -43,6 +43,7 @@ const SPOERGSMAAL = {
   89: 'Hvilke andre doblinger bruger I, når modstanderne har åbnet?', 90: 'Hvad viser 1♦, når makker åbner 1♣?', 91: 'Hvad bruger svarer efter 1♥ eller 1♠, 1NT og 2 i en minor?',
   92: 'Hvad bruger I, når modstanderne viser to farver med 2 i jeres major?', 93: 'Hvad bruger I, når modstanderne dobler makkers svage 2-åbning?', 94: 'Hvad bruger I, når modstanderne dobler jeres 1NT?',
   95: 'Hvilke andre tofarvede indmeldinger og overmeldinger bruger I?', 96: 'Hvor stærk er jeres oplysningsdobling?', 97: 'Hvor højt er jeres dobling negativ?',
+  98: 'Hvad er jeres udspil i makkers farve?', 99: 'Hvilke særlige udspil bruger I?',
 };
 // Flyttede valg: det gamle id og stederne, hvor aftalen nu kan vælges.
 const FLYTTET = {
@@ -132,6 +133,7 @@ F(2, 'Spring til 2♥/2♠ over 1♣/1♦', 'aab-1c-svar', 3, [
   ['Stærkt spring: 16+ hp, krav', 'Spring i ny farve: 16+ hp, krav', 'Et spring i en ny farve over 1♣/1♦ viser en stærk hånd (ca. 16+ hp) og er krav.', { t: 'k' }],
   ['Svagt spring: 6-korts farve, 5–7 hp', 'Spring i ny farve: svagt, 6-korts', 'Et spring i en ny farve over 1♣/1♦ er svagt og viser en 6-korts farve med 5–7 hp.', { t: 'p' }],
   ['Svagt springskift: 6-korts farve, 0–5 hp', 'Spring til 2: seksfarve, 0–5 hp', 'Et spring til 2 i en ny farve viser en seksfarve og 0–5 hp (svagt springskift, se kortet).', { t: 's', k: 'svagt-springskift', s: 'springskift' }],
+  ['Invit: 6-korts farve', 'Spring i ny farve: invit, 6-korts', 'Et spring i en ny farve over 1♣/1♦ er en invit med en 6-korts farve.', { t: 'n' }],
 ]);
 F(2, '1NT som svar på 1♥/1♠', 'aab-1h-svar', 3, [
   ['Halvkrav: åbner passer kun med minimum', '1NT: halvkrav', '1NT er halvkrav: åbner passer kun med en minimumshånd uden anden melding.', { t: 'k' }],
@@ -266,7 +268,7 @@ F(4, 'Forsvar mod indmelding efter 1NT', 'aab-1nt-videre', 4, [
   ['Lebensohl: 2NT er relæ til 3♣', 'Lebensohl (2NT relæ til 3♣)', 'Efter indmelding over 1NT er 2NT relæ til 3♣ (Lebensohl).', { t: 's' }],
   ['Rubensohl (transfer Lebensohl): overføringer fra 2NT', 'Rubensohl (overføringer)', 'Fra 2NT og op er hver melding en overføring til næste farve (Rubensohl, se kortet).', { t: 's', k: 'rubensohl' }],
   ['Naturlige meldinger', 'Efter indmelding: naturligt', 'Meldingerne efter modstanderens indmelding over 1NT er naturlige.', { t: 'n' }],
-  ['Naturligt: dobling er oplysende, spring er krav', 'Naturligt; X oplysende, spring krav', 'Ny farve billigst er for at spille, spring er krav med mindst 5 kort, dobling er oplysende, og fjendens farve er udgangskrav (se kortet).', { t: 'n', k: 'kamp-1ut-forsvar' }],
+  ['Naturligt: dobling er oplysende, spring er krav', 'Naturligt, X opl., spring krav', 'Ny farve billigst er for at spille, spring er krav med mindst 5 kort, dobling er oplysende, og fjendens farve er udgangskrav (se kortet).', { t: 'n', k: 'kamp-1ut-forsvar' }],
 ]);
 F(4, 'Efter modstanderens oplysningsdobling', 'efter-od', 4, [
   ['Redobling: 10+ hp', 'Redobling: 10+ hp', 'Redobling viser 10+ hp.', { t: 'k', k: 'kamp-efter-od' }],
@@ -427,6 +429,7 @@ F(6, 'Signal i spilførers første farve', 'sig-beskrivelse', 5, [
   ['Omvendt forsinket kald: høj-lav beder om skift', 'Omvendt forsinket kald', 'I spilførers første farve betyder lav-høj, at farven kan fortsættes, og høj-lav, at et skift ønskes.', { t: 'd', k: 'ms-forsinket', a: 'forsinket/omvendt-forsinket' }],
   ['Smith: høj-lav viser, at udspilsfarven er god', 'Smith: høj-lav = god farve', 'Mod sans betyder høj-lav i spilførers første farve, at udspilsfarven er god, og lav-høj, at den ikke er det.', { t: 'd', k: 'ms-forsinket', a: 'forsinket/smith' }],
   ['Omvendt Smith: lav-høj viser, at udspilsfarven er god', 'Omvendt Smith: lav-høj = god', 'Mod sans betyder lav-høj i spilførers første farve, at udspilsfarven er god, og høj-lav, at den ikke er det.', { t: 'd', k: 'ms-forsinket', a: 'forsinket/omvendt-smith' }],
+  ['Fransk Smith: højt fra makker og lavt fra udspilleren er ja', 'Fransk Smith', 'Mod sans i spilførers første farve viser et højt kort fra udspillerens makker, at udspilsfarven er god. Fra udspilleren selv er det et lavt kort, der viser det.', { t: 'd' }],
 ], { valgfri: true });
 F(6, 'Senere udspil', 'udspil-senere', 5, [
   ['Som det første udspil', 'Som 1. udspil', 'Senere i spillet vælges kortet efter de samme aftaler som i første udspil.', { t: 'd', k: 'ms-senere-udspil', a: 'senere-udspil/som-foerste-udspil' }],
@@ -437,6 +440,7 @@ F(2, '2NT som svar på svag 2-åbning', 'aab-2h-svar', 3, [
   ['Feature: åbner viser et es eller en konge', '2NT: feature-spørgsmål', '2NT er rundekrav; med tillæg viser åbner en farve med es eller konge, ellers 3 i sin farve (feature-spørgsmål, se kortet).', { t: 's', k: 'feature-ask' }],
   ['Naturlig invit', '2NT: naturlig invit', '2NT er naturligt og inviterende efter en svag 2-åbning.', { t: 'u' }],
   ['Overføringer fra 2NT og op', '2NT og op: overføringer', 'Fra 2NT og op er svarene overføringer til farven over.', { t: 's' }],
+  ['2NT spørger efter korthed', '2NT: spørger efter korthed', '2NT spørger, om åbner har en korthed.', { t: 's' }],
 ], { naar: [['v07', ['a', 'd'], 'aab-2h-svar', 'svag'], ['v08', ['a', 'd'], 'aab-2s-svar', 'svag'], ['v06', ['b'], 'aab-2d-svar', 'svag']] });
 F(2, 'Svar på Multi 2♦', 'aab-2d-svar', 3, [
   ['2NT spørger om styrken, 2♥ er pas eller ret', '2NT spørger; 2♥ pas eller ret', '2NT spørger om åbners styrke, og 2♥ er pas eller ret (se kortet Multi 2♦).', { t: 's', k: 'multi-2ru' }],
@@ -466,6 +470,7 @@ F(3, 'Øvrige konventioner efter 1♥/1♠', 'vigtige-oplysninger', 3, [
   UD,
   UD,
   UD,
+  ['Korthedsprøver: ny farve efter løft viser korthed', 'Korthedsprøver efter 1M–2M', 'En ny farve efter 1♥–2♥ og 1♠–2♠ er en invit og viser korthed i farven.', { t: 's', x: ['a'] }],
 ], { multi: true, valgfri: true });
 F(4, 'Øvrige doblinger efter egen åbning', 'specielle-doblinger', 4, [
   UD,
@@ -547,6 +552,7 @@ F(4, 'Doblinger, når modstanderne har åbnet', 'specielle-doblinger', 4, [
   ['Lightner: dobling af slem beder om et usædvanligt udspil', 'Lightner', 'Dobling af et frivilligt meldt slem beder om et usædvanligt udspil, oftest den farve, bordet meldte først (se kortet).', { t: 's', k: 'lightner-dobling' }],
   ['Udspilsdirigerende: dobling af en kunstig melding', 'Udspilsdirigerende dobling', 'Dobling af en kunstig melding beder om udspil i farven (se kortet).', { t: 's', k: 'udspilsdirigerende-dobling' }],
   ['Strafpas: fem trumf og tre af de fem tophonnører', 'Strafpas: 5 trumf og 3 honnører', 'En oplysningsdobling på 1-trinnet passes kun med mindst fem trumf og tre af de fem tophonnører (se kortet).', { t: 'n', k: 'strafpas' }],
+  ['Scrambling 2NT efter genåbningsdobling', 'Scrambling 2NT', 'Når makker genåbner med en dobling, viser 2NT to farver, som makker kan vælge imellem (scrambling 2NT).', { t: 's' }],
 ], { multi: true, valgfri: true });
 
 // ---------- Aftaler fra et udfyldt WBF-kort, 30. december 2026 (SPEC-systembygger-wbf.md) ----------
@@ -578,6 +584,8 @@ F(5, 'Flere tofarvede indmeldinger og overmeldinger', 'cuebid', 4, [
   ['2NT over 1♠ og 2♠: 5 hjerter og en minor', '(1♠)–(2♠)–2NT: 5♥ og 5 minor', 'Har modstanderne meldt 1♠ og 2♠, viser 2NT 5 hjerter og 5 kort i en minor.', { t: 's' }],
   ['3 i fjendens major over svag 2: den anden major og en minor', '(2M)–3M: 5 major og 5 minor', 'Over en svag 2-åbning i major viser 3 i samme farve 5 kort i den anden major og 5 i en minor.', { t: 's', m: 'mod-spaerreaabning' }],
   ['Landy efter 1 i minor og 1NT', '(1m)–(1NT)–2♣: Landy', 'Har modstanderne meldt 1 i en minor og 1NT, viser 2♣ begge majorfarver.', { t: 's', m: 'mod-sans' }],
+  ['Sandwich 1NT: de to andre farver', '(1x)–(1y)–1NT: de andre farver', 'Har modstanderne meldt hver sin farve på 1-trinnet, viser 1NT de to andre farver (sandwich 1NT).', { t: 's' }],
+  ['2♦ over 1♣ og 1♦: begge major', '(1m)–2♦: begge major', 'Over 1♣ og 1♦ viser 2♦ begge majorfarver.', { t: 's' }],
 ], { multi: true, valgfri: true });
 F(5, 'Oplysningsdobling', 'oplysningsdobling', 4, [
   ['12+ hp, i genåbning fra 10 hp', '12+ hp, genåbning 10+', 'En oplysningsdobling viser 12+ hp og i genåbning 10+ hp.', { t: 'n' }],
@@ -585,6 +593,15 @@ F(5, 'Oplysningsdobling', 'oplysningsdobling', 4, [
 ]);
 const negativ = (h) => [`Til og med ${h}`, h, `Svarers dobling efter en indmelding er negativ til og med ${h}.`, { t: 's' }];
 F(4, 'Negativ dobling til og med', 'aab-1c-negdbl', 4, ['2♠', '3♠', '4♠'].map(negativ), { valgfri: true, naar: ['1c', '1d', '1h', '1s'].map((a) => ['v34', ['a'], `aab-${a}-negdbl`, 'negativ']) });
+F(6, 'Udspil i makkers farve', 'udspil-farve-makker', 5, [
+  ['Som i andre farver', 'Som i andre farver', 'I makkers farve vælges udspillet som i andre farver.', { t: 'd', m: ['udspil-farve-makker', 'udspil-sans-makker'] }],
+  ['Mod sans: lavt fra honnør, højt uden', 'Lavt fra honnør, højt fra småkort', 'I makkers farve mod sans viser et lavt udspil en honnør og et højt udspil ingen (attitude).', { t: 'd', m: 'udspil-sans-makker' }],
+  ['3. og 5. højeste', '3. og 5. højeste', 'I makkers farve er udspillet 3. højeste fra tre eller fire kort og 5. højeste fra fem.', { t: 'd', m: ['udspil-farve-makker', 'udspil-sans-makker'] }],
+], { valgfri: true });
+F(6, 'Særlige udspil', 'udspil-oevrigt', 5, [
+  ['K fra E K mod kontrakter på 5-trinnet og højere', 'K fra EK mod 5-trinnet og højere', 'Mod kontrakter på 5-trinnet og højere er udspillet kongen fra E K.', { t: 'd' }],
+  ['Konge mod sans beder om afblokering eller længde', 'K mod sans: afblokering el. længde', 'Kongen ud mod sans beder makker lægge en honnør, ellers viser makker længden.', { t: 'd' }],
+], { multi: true, valgfri: true });
 
 // Kolonnerne "kunstig" og "mindste antal kort" på det store kort og WBF-kortet følger af svarene, når parret ikke selv har skrevet dem.
 const min = (a, n) => ({ [`aab-${a}-min`]: n }), kunstig = (...a) => Object.fromEntries(a.map((x) => [`aab-${x}-kunstig`, 'Ja']));
@@ -597,10 +614,16 @@ const EKSTRA = {
 };
 for (const [id, ekstra] of Object.entries(EKSTRA)) felter.find((f) => f.id === id.slice(0, 3)).valg.find((o) => o.id === id[3]).ekstra = ekstra;
 
+// Udelukkelse gælder begge veje, så siden aldrig lader to valg stå, som valideringen afviser.
+for (const f of felter) for (const o of f.valg) for (const u of o.udelukker || []) {
+  const p = f.valg.find((x) => x.id === u);
+  if (p && !(p.udelukker ||= []).includes(o.id)) p.udelukker.push(o.id);
+}
+
 // Vises sektion for sektion; 1♣ og 1♦ står lige efter styrken for åbning.
 felter.sort((a, b) => a.sektion - b.sektion || (a.nr === 57 || a.nr === 58 ? 2.5 : a.nr) - (b.nr === 57 || b.nr === 58 ? 2.5 : b.nr));
 
-if (felter.length !== 97) throw new Error(`Forventede 97 felter, fik ${felter.length}`);
+if (felter.length !== 99) throw new Error(`Forventede 99 felter, fik ${felter.length}`);
 for (const f of felter) if (!f.spoergsmaal) throw new Error(`Felt ${f.nr} mangler et spørgsmål`);
 for (const [fra, til] of Object.entries(FLYTTET)) {
   const findes = (id) => felter.some((f) => f.id === id.slice(0, 3) && f.valg.some((o) => o.id === id[3]));

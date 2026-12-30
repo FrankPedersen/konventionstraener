@@ -207,16 +207,12 @@ const HYPPIGHED = { aldrig: 'never', sjældent: 'rarely', ofte: 'often' };
 export function tilEngelsk(t, rubrik, ordbog, uoversat = new Set()) {
   if (/^udkort-/.test(rubrik) && /^[EKDB109xX, ]+$/.test(t)) return t.replace(/[EDB]/g, (k) => KORT[k]);
   if (rubrik === 'bluff-hyppighed' && /^[ab] (aldrig|sjældent|ofte)(, b (aldrig|sjældent|ofte))?$/.test(t)) return t.replace(/aldrig|sjældent|ofte/g, (k) => HYPPIGHED[k]);
-  if (Object.hasOwn(ordbog, t)) return ordbog[t];
+  // Nogle tekster betyder noget bestemt i én rubrik ("11–14 hp" i 4. hånd er en genåbning); de står i ordbogen med rubrikken foran.
+  for (const n of [`${rubrik}: ${t}`, t]) if (Object.hasOwn(ordbog, n)) return ordbog[n];
   if (/\p{L}{2}/u.test(t.replace(/NT|\bhp\b/g, ''))) uoversat.add(t);
   return t.replace(/\bhp\b/g, ordbog.hp || 'hp');
 }
-const TEGN = { c: '♣', d: '♦', h: '♥', s: '♠', nt: 'NT' };
-/** "Multi: …" får åbningen foran: "2♦ Multi: …"; står den der allerede, ændres intet. */
-function aabningFoerst(maal, kort, oversat) {
-  const m = maal.match(/^aab-(\d)(c|d|h|s|nt)-/), t = oversat(kort, maal), aab = m ? m[1] + TEGN[m[2]] : '';
-  return !aab || t.startsWith(aab) || /^\d[♣♦♥♠]/.test(t) ? t : `${aab} ${t}`;
-}
+const TEGN = { h: '♥', s: '♠' };
 
 export const sider = (en) => [side1(en), side2(en)];
 
@@ -226,14 +222,18 @@ export function storeTekster(system, valgData, rubrikker, ordbog) {
   const brugt = new Set();
   const uoversat = new Set();
   const oversat = ordbog ? (t, r) => tilEngelsk(t, r, ordbog, uoversat) : (t) => t;
-  // Kunstige og tofarvede åbninger er de meldinger, som modstanderne kan få brug for et forsvar mod; den stærke 2♣ er det ikke.
-  const kunstig = (o) => o.type === 's' || Object.keys(o.ekstra || {}).some((k) => k.endsWith('-kunstig'));
-  if (ordbog && !svar['aabent-forsvar']) svar['aabent-forsvar'] = valgLinjer(system, valgData).filter((l) => /^aab-(?!2c)/.test(l.felt.maal) && l.felt.maal.endsWith('-besk')).flatMap((l) => l.valgte.filter(kunstig).map((o) => aabningFoerst(l.felt.maal, o.kort, oversat))).join('; ');
+  const linjer = ordbog ? valgLinjer(system, valgData) : [];
   // Spærreåbningerne besvares samlet ved 3♣ og 4♣; på WBF-kortet står svaret ved hver åbning.
-  if (ordbog) for (const [felt, fra, til] of [['v10', '3c', ['3d', '3h', '3s']], ['v12', '4c', ['4d']]]) {
-    const valgt = system.valg?.[felt]?.v || [];
-    if (valgt.length) for (const a of til) if (!(a === '3s' && valgt.includes('d'))) svar[`aab-${a}-besk`] ||= svar[`aab-${fra}-besk`] || '';
+  for (const [felt, til] of [['v10', ['3d', '3h', '3s']], ['v12', ['4d']]]) {
+    const x = linjer.find((y) => y.felt.id === felt);
+    if (!x) continue;
+    const tekst = [...x.valgte.map((o) => o.kort), x.eget].filter(Boolean).join('; ');
+    for (const a of til) if (!(a === '3s' && x.valgte.some((o) => o.ekstra?.['aab-3c-kunstig']))) svar[`aab-${a}-besk`] ||= tekst;
   }
+  // Kunstige og tofarvede åbninger er de meldinger, som modstanderne kan få brug for et forsvar mod; den stærke 2♣ er det ikke.
+  if (ordbog && !svar['aabent-forsvar']) svar['aabent-forsvar'] = AABN.filter(([, id]) => id !== '2c' && (svar[`aab-${id}-kunstig`]
+    || linjer.some((x) => x.felt.maal === `aab-${id}-besk` && x.valgte.some((o) => o.type === 's'))) && svar[`aab-${id}-besk`])
+    .map(([m, id]) => `${ENGELSK[m] || m} ${svar[`aab-${id}-besk`].split(/\n|; /).map((t) => t.trim()).filter(Boolean).map((t) => oversat(t, `aab-${id}-besk`)).join(', ')}`).join('; ');
   // Egen tekst i et felt over to åbninger får åbningen foran, når den kun står ved den ene.
   const egne = (r) => (system.svar?.[r] || '').split(/\n|; /).map((x) => x.trim());
   const medAabning = (t, r, c) => {

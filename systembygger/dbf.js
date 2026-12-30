@@ -69,7 +69,7 @@ export function kortTekster(system, valgData, rubrikker) {
     const dele = c.rubrikker.flatMap((r) => (svar[r] || '').split(/\n|; /)).map((t) => t.trim()).map((t) => (eget && t.startsWith(eget + ': ') ? t.slice(eget.length + 2) : c.navn === 'Mod 1UT' ? t.replace(' mod 1NT:', ':') : c.navn === '1UT' ? t.replace(/^1NT-indmelding: /, '') : t)).filter(Boolean);
     return { ...c, dele: [...new Set(dele)], tekst: [...new Set(dele)].join('; ') };
   });
-  // Længde, kunstig og negativ dobling er det store korts kolonner; på det lille kort står de i beskrivelsen.
-  const udenPlads = rubrikker.filter((r) => svar[r.id] && !brugt.has(r.id) && !/-(min|kunstig|negdbl)$/.test(r.id)).map((r) => r.dbf);
+  // Længde, kunstig og negativ dobling er det store korts kolonner; på det lille kort står de i beskrivelsen. Udspillene står i kortets udspilstabel.
+  const udenPlads = rubrikker.filter((r) => svar[r.id] && !brugt.has(r.id) && !/-(min|kunstig|negdbl)$/.test(r.id) && !(r.id.startsWith('udkort-') && !system.svar?.[r.id])).map((r) => r.dbf);
   return { celler, udenPlads };
 }

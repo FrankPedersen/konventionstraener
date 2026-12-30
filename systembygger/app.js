@@ -472,7 +472,8 @@ async function dokumentFil(type) {
 
 async function udskriv(hvad) {
   await indlaesKort();
-  const kortArk = KORTNAVN[hvad] ? (await tegnArk(hvad)).ark : null;
+  let kortArk = null;
+  try { if (KORTNAVN[hvad]) kortArk = (await tegnArk(hvad)).ark; } catch { besked = 'Kortet kunne ikke hentes. Det kan prøves igen senere.'; return tegn(); }
   let p = document.getElementById('sb-print');
   if (!p) { p = el('div', { id: 'sb-print' }); rod.append(p); }
   p.replaceChildren(...(kortArk || [hvad === 'ovs' ? oversigtDOM(farver) : dokumentDOM(farver)]));

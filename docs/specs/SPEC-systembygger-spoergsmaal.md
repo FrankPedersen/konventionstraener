@@ -11,7 +11,7 @@ Frank godkendte prøveudgaven og hele byggelisten 29. december 2026. Afløser fo
 - **Det store kort** står for sig nederst i menuen: Moduler og Alle rubrikker (før "Guide").
 
 ## Valgene (`tools/bygge_systembygger_valg.mjs`)
-- 97 felter (90–97 kom med SPEC-systembygger-wbf.md 30. december 2026). De gamle felter og valg har samme id, så gemte systemer virker. Flyttede valg står i "Valg på rette sted".
+- 99 felter (90–99 kom med SPEC-systembygger-wbf.md 30. december 2026). De gamle felter og valg har samme id, så gemte systemer virker. Flyttede valg står i "Valg på rette sted".
 - Nye felter: 67 honnørudspil, 68 kald, 69 signal i spilførers første farve, 70 senere udspil, 71 2NT på svag 2♥/2♠, 72 svar på Multi, 73 svar på Muiderberg, 74 flere slemkonventioner, 75 øvrige konventioner efter 1♥ og 1♠, 76 doblinger efter egen åbning, 77 svar på makkers indmelding, 78 2♥/2♠/2NT mod 1NT, 79 Kokish, 80 indmelding på 1-trinnet, 81–89 under "Valg på rette sted".
 - `naar` styrer, hvornår et felt spørges: felt 71 kun, når 2♦, 2♥ eller 2♠ er en svag toer (ikke ved Muiderberg eller Multi), 72 og 73 kun ved Multi og Muiderberg.
 - `saet` udfylder søskendefelter, når en konvention fylder flere linjer (Brozel mod 1NT); siden siger, hvad der fulgte med.

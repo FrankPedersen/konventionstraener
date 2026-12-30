@@ -110,11 +110,11 @@ test('Bilag A samles af de valgte modulers kort', () => {
 import { valgLinjer, effektiveSvar, valgStatus, oversigt, tommeRubrikker, bluffTekst } from '../systembygger/logik.js';
 const valgData = laes('data/valg.json');
 
-test('der er 97 felter med unikke id, nummer 1–97, et spørgsmål og linjer, der findes', () => {
+test('der er 99 felter med unikke id, nummer 1–99, et spørgsmål og linjer, der findes', () => {
   const ids = new Set(rubrikker.map((r) => r.id));
-  assert.equal(valgData.felter.length, 97);
-  assert.deepEqual(valgData.felter.map((f) => f.nr).sort((a, b) => a - b), Array.from({ length: 97 }, (_, i) => i + 1));
-  assert.equal(new Set(valgData.felter.map((f) => f.id)).size, 97);
+  assert.equal(valgData.felter.length, 99);
+  assert.deepEqual(valgData.felter.map((f) => f.nr).sort((a, b) => a - b), Array.from({ length: 99 }, (_, i) => i + 1));
+  assert.equal(new Set(valgData.felter.map((f) => f.id)).size, 99);
   for (const f of valgData.felter) {
     for (const m of [f.maal, ...(f.naar || []).map((n) => n[2]), ...f.valg.flatMap((o) => o.maal || [])]) assert.ok(ids.has(m), `${f.id}: mål ${m}`);
     assert.ok(f.valg.length > 1, `${f.id}: mindst to svar at vælge mellem`);
@@ -188,7 +188,7 @@ test('Markdown og oversigt indeholder valgene; typen giver farven; rå HTML undg
   assert.match(md, /Namyats/);
   assert.doesNotMatch(md, /<b>/);
   const o = oversigt(s, valgData);
-  assert.equal(o.reduce((n, g) => n + g.rader.length, 0), 97);
+  assert.equal(o.reduce((n, g) => n + g.rader.length, 0), 99);
   const r = o.flatMap((g) => g.rader).find((x) => x.nr === 12);
   assert.equal(r.type, 's');
   assert.equal(o.flatMap((g) => g.rader).find((x) => x.nr === 1).tekst, '');
@@ -452,18 +452,38 @@ const dele = (t) => t.split(/\n|; /).map((x) => x.trim()).filter(Boolean);
 const danskOrd = /[æøåÆØÅ]|\b(hp|og|eller|krav|farve|jævn|svag|stærk|trumf|spar|klør|ruder|hjerter|naturlig\w*|kort)\b/;
 
 test('hver aftale i valgene, skabelonerne og modulerne har en engelsk tekst', () => {
-  const brug = new Set(alleValg.felter.flatMap((f) => f.valg.flatMap((o) => dele(o.kort))));
-  for (const m of moduler) for (const t of Object.values(m.tekst || {})) dele(t).forEach((x) => brug.add(x));
+  const brug = new Set(), uden = new Set();
+  const med = (tekst, r) => dele(tekst).forEach((x) => { brug.add(x).add(`${r}: ${x}`); tilEngelsk(x, r, ordbog, uden); });
+  for (const f of alleValg.felter) for (const o of f.valg) for (const r of f.naar ? f.naar.map((n) => n[2]) : [o.maal || f.maal].flat()) med(o.kort, r);
+  for (const m of moduler) for (const [r, t] of Object.entries(m.tekst || {})) med(t, r);
   for (const f of readdirSync(new URL('../systembygger/data/skabeloner/', import.meta.url))) {
-    const s = laes('data/skabeloner/' + f), uoversat = new Set();
-    for (const [r, t] of [...Object.entries(s.svar), ...Object.values(s.valg || {}).map((v) => ['', v.eget || ''])]) dele(t).forEach((x) => { brug.add(x); tilEngelsk(x, r, ordbog, uoversat); });
-    assert.deepEqual([...uoversat], [], f);
+    const s = laes('data/skabeloner/' + f);
+    for (const [r, t] of Object.entries(s.svar)) med(t, r);
+    for (const [id, v] of Object.entries(s.valg || {})) med(v.eget || '', alleValg.felter.find((x) => x.id === id).maal);
     assert.deepEqual(engelskeTekster(s, alleValg, rubrikker, ordbog).uoversat, [], f);
   }
-  const uden = new Set();
-  for (const t of brug) tilEngelsk(t, '', ordbog, uden);
   assert.deepEqual([...uden], []);
   for (const [k, v] of Object.entries(ordbog)) { assert.ok(k === 'hp' || brug.has(k), `bruges ikke: ${k}`); assert.doesNotMatch(v, danskOrd, k); }
+});
+
+test('en tekst med betydning i én rubrik får den ikke i andre', () => {
+  assert.equal(tilEngelsk('11–14 hp', 'indmelding-4haand', ordbog), 'Reopening: 11–14 HCP');
+  assert.equal(tilEngelsk('11–14 hp', 'indmelding-1nt', ordbog), '11–14 HCP');
+});
+
+test('udelukkede valg udelukker hinanden begge veje', () => {
+  for (const f of alleValg.felter) for (const o of f.valg) for (const u of o.udelukker || []) {
+    const p = f.valg.find((x) => x.id === u);
+    if (p) assert.ok(p.udelukker?.includes(o.id), `${f.id}${o.id} og ${u}`);
+  }
+});
+
+test('markerede udspil giver ingen advarsel på det lille kort, men egen tekst gør', () => {
+  const s = tomtSystem();
+  s.udspil = { farve: { '0-0': 0 }, sans: {} };
+  assert.deepEqual(kortTekster(s, alleValg, rubrikker).udenPlads, []);
+  s.svar['udkort-es-farve'] = 'EK';
+  assert.equal(kortTekster(s, alleValg, rubrikker).udenPlads.length, 1);
 });
 
 test('WBF-kortets overskrifter er på engelsk, og cellerne ligger på arket uden at dække hinanden', () => {
@@ -508,13 +528,15 @@ test('WBF-kortet viser navne, land og kategori og lister kunstige åbninger', ()
   assert.equal(c.kategori, 'Green'); assert.equal(c.land, 'Denmark'); assert.equal(c.navn1, 'A');
   assert.match(c['Åbent forsvar'], /2♦ Multi/); assert.match(c['Åbent forsvar'], /1♣ Strong/);
   assert.equal(c['Åbning 2♦ kunstig'], 'x');
+  const polsk = engelskeTekster(laes('data/skabeloner/polsk-klor.json'), alleValg, rubrikker, ordbog).sider.flatMap((x) => x.celler).find((x) => x.navn === 'Åbent forsvar').tekst;
+  assert.match(polsk, /^1♣ .*2♦ Multi.*2NT Weak/);
 });
 
 test('WBF-kortet samler svarene på 1♥ og 1♠ og gentager spærreåbningerne', () => {
   const s = tomtSystem();
   s.valg = { v14: { v: ['a'], eget: '' }, v31: { v: ['a'], eget: '' }, v10: { v: ['d'], eget: '' } };
-  s.svar = { 'aab-1s-svar': 'own', 'aab-3d-besk': '22+ hp' };
+  s.svar = { 'aab-1s-svar': 'own', 'aab-3d-besk': '22+ hp', 'aab-3c-besk': 'kun 3♣' };
   const c = Object.fromEntries(engelskeTekster(s, alleValg, rubrikker, ordbog).sider.flatMap((x) => x.celler).map((x) => [x.navn, x.tekst]));
   assert.match(c['Åbning 1♥ og 1♠ svar'], /semi-forcing.*Splinters.*1♠: own/);
-  assert.match(c['Åbning 3♥ besk'], /next suit/); assert.equal(c['Åbning 3♠ besk'], ''); assert.equal(c['Åbning 3♦ besk'], '22+ HCP');
+  assert.match(c['Åbning 3♥ besk'], /next suit/); assert.doesNotMatch(c['Åbning 3♥ besk'], /kun/); assert.equal(c['Åbning 3♠ besk'], ''); assert.equal(c['Åbning 3♦ besk'], '22+ HCP');
 });

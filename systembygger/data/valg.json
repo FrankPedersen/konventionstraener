@@ -757,6 +757,13 @@
      "type": "s",
      "kortId": "svagt-springskift",
      "saet": "springskift"
+    },
+    {
+     "id": "d",
+     "label": "Invit: 6-korts farve",
+     "kort": "Spring i ny farve: invit, 6-korts",
+     "dok": "Et spring i en ny farve over 1♣/1♦ er en invit med en 6-korts farve.",
+     "type": "n"
     }
    ]
   },
@@ -1075,7 +1082,10 @@
      "kort": "Texas-overføring (4♦/4♥)",
      "dok": "4♦ og 4♥ er overføringer til henholdsvis 4♥ og 4♠ (Texas).",
      "type": "s",
-     "kortId": "texas"
+     "kortId": "texas",
+     "udelukker": [
+      "p"
+     ]
     },
     {
      "id": "g",
@@ -1083,7 +1093,10 @@
      "kort": "Gerber (4♣)",
      "dok": "4♣ er Gerber og spørger efter esser.",
      "type": "d",
-     "kortId": "ff-gerber"
+     "kortId": "ff-gerber",
+     "udelukker": [
+      "p"
+     ]
     },
     {
      "id": "h",
@@ -1515,6 +1528,13 @@
      "label": "Overføringer fra 2NT og op",
      "kort": "2NT og op: overføringer",
      "dok": "Fra 2NT og op er svarene overføringer til farven over.",
+     "type": "s"
+    },
+    {
+     "id": "e",
+     "label": "2NT spørger efter korthed",
+     "kort": "2NT: spørger efter korthed",
+     "dok": "2NT spørger, om åbner har en korthed.",
      "type": "s"
     }
    ]
@@ -2174,7 +2194,10 @@
      "kort": "Minorwood",
      "dok": "4 i den aftalte minor spørger om nøglekort, og svarene følger 1430 (se kortet).",
      "type": "s",
-     "kortId": "minorwood"
+     "kortId": "minorwood",
+     "udelukker": [
+      "j"
+     ]
     },
     {
      "id": "g",
@@ -2237,7 +2260,10 @@
      "kort": "Trial bids efter 1M–2M",
      "dok": "En ny farve efter 1♥–2♥ og 1♠–2♠ er en invit og beder om hjælp i farven (se kortet).",
      "type": "s",
-     "kortId": "ff-trial-bids"
+     "kortId": "ff-trial-bids",
+     "udelukker": [
+      "g"
+     ]
     },
     {
      "id": "b",
@@ -2254,6 +2280,16 @@
      "dok": "I et udgangskrav viser et direkte spring til udgang minimum, og en langsom vej viser tillæg (se kortet).",
      "type": "n",
      "kortId": "ff-fast-arrival"
+    },
+    {
+     "id": "g",
+     "label": "Korthedsprøver: ny farve efter løft viser korthed",
+     "kort": "Korthedsprøver efter 1M–2M",
+     "dok": "En ny farve efter 1♥–2♥ og 1♠–2♠ er en invit og viser korthed i farven.",
+     "type": "s",
+     "udelukker": [
+      "a"
+     ]
     }
    ]
   },
@@ -2458,7 +2494,7 @@
     {
      "id": "d",
      "label": "Naturligt: dobling er oplysende, spring er krav",
-     "kort": "Naturligt; X oplysende, spring krav",
+     "kort": "Naturligt, X opl., spring krav",
      "dok": "Ny farve billigst er for at spille, spring er krav med mindst 5 kort, dobling er oplysende, og fjendens farve er udgangskrav (se kortet).",
      "type": "n",
      "kortId": "kamp-1ut-forsvar"
@@ -2721,6 +2757,13 @@
      "dok": "En oplysningsdobling på 1-trinnet passes kun med mindst fem trumf og tre af de fem tophonnører (se kortet).",
      "type": "n",
      "kortId": "strafpas"
+    },
+    {
+     "id": "e",
+     "label": "Scrambling 2NT efter genåbningsdobling",
+     "kort": "Scrambling 2NT",
+     "dok": "Når makker genåbner med en dobling, viser 2NT to farver, som makker kan vælge imellem (scrambling 2NT).",
+     "type": "s"
     }
    ]
   },
@@ -3527,7 +3570,10 @@
      "kort": "Støtte efter antal trumf, 6–9 hp",
      "dok": "Når begge par melder, viser løft til 2 og 3 i major 3 og 4 trumf med 6–9 hp, og 4 i major er spærrende med 5 trumf; med 10+ hp og støtte meldes fjendens farve. I minor kræves én trumf mere (se kortet).",
      "type": "n",
-     "kortId": "kamp-stoette-def"
+     "kortId": "kamp-stoette-def",
+     "udelukker": [
+      "h"
+     ]
     },
     {
      "id": "h",
@@ -3773,6 +3819,20 @@
      "dok": "Har modstanderne meldt 1 i en minor og 1NT, viser 2♣ begge majorfarver.",
      "type": "s",
      "maal": "mod-sans"
+    },
+    {
+     "id": "e",
+     "label": "Sandwich 1NT: de to andre farver",
+     "kort": "(1x)–(1y)–1NT: de andre farver",
+     "dok": "Har modstanderne meldt hver sin farve på 1-trinnet, viser 1NT de to andre farver (sandwich 1NT).",
+     "type": "s"
+    },
+    {
+     "id": "f",
+     "label": "2♦ over 1♣ og 1♦: begge major",
+     "kort": "(1m)–2♦: begge major",
+     "dok": "Over 1♣ og 1♦ viser 2♦ begge majorfarver.",
+     "type": "s"
     }
    ]
   },
@@ -4270,6 +4330,13 @@
      "type": "d",
      "kortId": "ms-forsinket",
      "aftale": "forsinket/omvendt-smith"
+    },
+    {
+     "id": "e",
+     "label": "Fransk Smith: højt fra makker og lavt fra udspilleren er ja",
+     "kort": "Fransk Smith",
+     "dok": "Mod sans i spilførers første farve viser et højt kort fra udspillerens makker, at udspilsfarven er god. Fra udspilleren selv er det et lavt kort, der viser det.",
+     "type": "d"
     }
    ]
   },
@@ -4301,6 +4368,78 @@
      "type": "d",
      "kortId": "ms-senere-udspil",
      "aftale": "senere-udspil/lavt-fra-honnoer"
+    }
+   ]
+  },
+  {
+   "id": "v98",
+   "nr": 98,
+   "sektion": 6,
+   "sektionsnavn": "Udspil og markeringer",
+   "rubrik": "Udspil i makkers farve",
+   "spoergsmaal": "Hvad er jeres udspil i makkers farve?",
+   "maal": "udspil-farve-makker",
+   "dokumentdel": "Del 5: Slem og modspil",
+   "multi": false,
+   "valgfri": true,
+   "valg": [
+    {
+     "id": "a",
+     "label": "Som i andre farver",
+     "kort": "Som i andre farver",
+     "dok": "I makkers farve vælges udspillet som i andre farver.",
+     "type": "d",
+     "maal": [
+      "udspil-farve-makker",
+      "udspil-sans-makker"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Mod sans: lavt fra honnør, højt uden",
+     "kort": "Lavt fra honnør, højt fra småkort",
+     "dok": "I makkers farve mod sans viser et lavt udspil en honnør og et højt udspil ingen (attitude).",
+     "type": "d",
+     "maal": "udspil-sans-makker"
+    },
+    {
+     "id": "c",
+     "label": "3. og 5. højeste",
+     "kort": "3. og 5. højeste",
+     "dok": "I makkers farve er udspillet 3. højeste fra tre eller fire kort og 5. højeste fra fem.",
+     "type": "d",
+     "maal": [
+      "udspil-farve-makker",
+      "udspil-sans-makker"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "v99",
+   "nr": 99,
+   "sektion": 6,
+   "sektionsnavn": "Udspil og markeringer",
+   "rubrik": "Særlige udspil",
+   "spoergsmaal": "Hvilke særlige udspil bruger I?",
+   "maal": "udspil-oevrigt",
+   "dokumentdel": "Del 5: Slem og modspil",
+   "multi": true,
+   "valgfri": true,
+   "valg": [
+    {
+     "id": "a",
+     "label": "K fra E K mod kontrakter på 5-trinnet og højere",
+     "kort": "K fra EK mod 5-trinnet og højere",
+     "dok": "Mod kontrakter på 5-trinnet og højere er udspillet kongen fra E K.",
+     "type": "d"
+    },
+    {
+     "id": "b",
+     "label": "Konge mod sans beder om afblokering eller længde",
+     "kort": "K mod sans: afblokering el. længde",
+     "dok": "Kongen ud mod sans beder makker lægge en honnør, ellers viser makker længden.",
+     "type": "d"
     }
    ]
   }
