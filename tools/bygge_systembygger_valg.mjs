@@ -429,7 +429,7 @@ F(6, 'Signal i spilførers første farve', 'sig-beskrivelse', 5, [
   ['Omvendt forsinket kald: høj-lav beder om skift', 'Omvendt forsinket kald', 'I spilførers første farve betyder lav-høj, at farven kan fortsættes, og høj-lav, at et skift ønskes.', { t: 'd', k: 'ms-forsinket', a: 'forsinket/omvendt-forsinket' }],
   ['Smith: høj-lav viser, at udspilsfarven er god', 'Smith: høj-lav = god farve', 'Mod sans betyder høj-lav i spilførers første farve, at udspilsfarven er god, og lav-høj, at den ikke er det.', { t: 'd', k: 'ms-forsinket', a: 'forsinket/smith' }],
   ['Omvendt Smith: lav-høj viser, at udspilsfarven er god', 'Omvendt Smith: lav-høj = god', 'Mod sans betyder lav-høj i spilførers første farve, at udspilsfarven er god, og høj-lav, at den ikke er det.', { t: 'd', k: 'ms-forsinket', a: 'forsinket/omvendt-smith' }],
-  ['Fransk Smith: højt fra makker og lavt fra udspilleren er ja', 'Fransk Smith', 'Mod sans i spilførers første farve viser et højt kort fra udspillerens makker, at udspilsfarven er god. Fra udspilleren selv er det et lavt kort, der viser det.', { t: 'd' }],
+  ['Fransk Smith: højt fra makker og lavt fra udspilleren er ja', 'Fransk Smith', 'Mod sans i spilførers første farve viser et højt kort fra udspillerens makker, at udspilsfarven er god. Fra udspilleren selv er det et lavt kort, der viser det.', { t: 'd', k: 'ms-forsinket', a: 'forsinket/fransk-smith' }],
 ], { valgfri: true });
 F(6, 'Senere udspil', 'udspil-senere', 5, [
   ['Som det første udspil', 'Som 1. udspil', 'Senere i spillet vælges kortet efter de samme aftaler som i første udspil.', { t: 'd', k: 'ms-senere-udspil', a: 'senere-udspil/som-foerste-udspil' }],
@@ -594,13 +594,14 @@ F(5, 'Oplysningsdobling', 'oplysningsdobling', 4, [
 const negativ = (h) => [`Til og med ${h}`, h, `Svarers dobling efter en indmelding er negativ til og med ${h}.`, { t: 's' }];
 F(4, 'Negativ dobling til og med', 'aab-1c-negdbl', 4, ['2♠', '3♠', '4♠'].map(negativ), { valgfri: true, naar: ['1c', '1d', '1h', '1s'].map((a) => ['v34', ['a'], `aab-${a}-negdbl`, 'negativ']) });
 F(6, 'Udspil i makkers farve', 'udspil-farve-makker', 5, [
-  ['Som i andre farver', 'Som i andre farver', 'I makkers farve vælges udspillet som i andre farver.', { t: 'd', m: ['udspil-farve-makker', 'udspil-sans-makker'] }],
-  ['Mod sans: lavt fra honnør, højt uden', 'Lavt fra honnør, højt fra småkort', 'I makkers farve mod sans viser et lavt udspil en honnør og et højt udspil ingen (attitude).', { t: 'd', m: 'udspil-sans-makker' }],
+  ['Som i andre farver', 'Som i andre farver', 'I makkers farve vælges udspillet som i andre farver.', { t: 'd', k: 'ms-makkers-farve', m: ['udspil-farve-makker', 'udspil-sans-makker'], a: 'makkers-farve/som-andre-farver' }],
+  ['Mod sans: lavt fra honnør, højt uden', 'Lavt fra honnør, højt fra småkort', 'I makkers farve mod sans viser et lavt udspil en honnør og et højt udspil ingen (attitude).', { t: 'd', k: 'ms-makkers-farve', m: 'udspil-sans-makker', a: 'makkers-farve/honnoer-mod-sans' }],
   ['3. og 5. højeste', '3. og 5. højeste', 'I makkers farve er udspillet 3. højeste fra tre eller fire kort og 5. højeste fra fem.', { t: 'd', m: ['udspil-farve-makker', 'udspil-sans-makker'] }],
+  ['Efter støtte: lavt fra honnør, højt uden', 'Støttet: lavt = honnør, højt = nej', 'Har udspilleren støttet makkers farve, viser et lavt udspil en honnør og et højt udspil ingen. Uden støtte er udspillet som i andre farver.', { t: 'd', k: 'ms-makkers-farve', m: ['udspil-farve-makker', 'udspil-sans-makker'], a: 'makkers-farve/efter-stoette' }],
 ], { valgfri: true });
 F(6, 'Særlige udspil', 'udspil-oevrigt', 5, [
   ['K fra E K mod kontrakter på 5-trinnet og højere', 'K fra EK mod 5-trinnet og højere', 'Mod kontrakter på 5-trinnet og højere er udspillet kongen fra E K.', { t: 'd' }],
-  ['Konge mod sans beder om afblokering eller længde', 'K mod sans: afblokering el. længde', 'Kongen ud mod sans beder makker lægge en honnør, ellers viser makker længden.', { t: 'd' }],
+  ['Konge mod sans beder om afblokering eller længde', 'K mod sans: afblokering el. længde', 'Kongen ud mod sans beder makker lægge en honnør, ellers viser makker længden.', { t: 'd', k: 'ms-honnoerudspil', a: 'honnoerudspil/konge-for-afblokering' }],
 ], { multi: true, valgfri: true });
 
 // Kolonnerne "kunstig" og "mindste antal kort" på det store kort og WBF-kortet følger af svarene, når parret ikke selv har skrevet dem.

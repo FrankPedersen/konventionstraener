@@ -29,8 +29,8 @@
     });
   }
 
-  /* Senere udspil kom til 28. december 2026. Data fra før har ikke kategorien og får Standards valg. */
-  var NYE = ['senere-udspil'];
+  /* Senere udspil og Udspil i makkers farve kom til 28. og 30. december 2026. Data fra før får Standards valg. */
+  var NYE = ['senere-udspil', 'makkers-farve'];
   function udfyld(data, m) {
     if (!isObj(m)) return m;
     var u = kopi(m), s = standard(data);

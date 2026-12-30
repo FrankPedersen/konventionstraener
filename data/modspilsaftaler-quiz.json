@@ -606,8 +606,8 @@
         "Roman signals",
         "Lavinthal"
       ],
-      "why": "Kategorien har to varianter: intet forsinket kald og omvendt forsinket kald.",
-      "whyEn": "The category has two variants: no delayed signal and reverse delayed signal."
+      "why": "Omvendt forsinket kald er en anden aftale om det samme: dér betyder rækkefølgen passivt eller aktivt.",
+      "whyEn": "The reverse delayed signal is another agreement about the same thing: there the order means passive or active."
     },
     {
       "id": "forsinket/omvendt-forsinket/1",
@@ -950,6 +950,196 @@
       ],
       "why": "Fra doubleton spilles den højeste.",
       "whyEn": "From a doubleton the higher card is led."
+    },
+    {
+      "id": "forsinket/fransk-smith/1",
+      "kategori": "forsinket",
+      "metode": "fransk-smith",
+      "q": "Hvordan viser udspilleren ved fransk Smith, at udspilsfarven er god?",
+      "qEn": "How does the opening leader show with French Smith that the suit led is good?",
+      "correct": "Lav-høj",
+      "correctEn": "Low-high",
+      "wrong": [
+        "Høj-lav",
+        "Ved det første afkast"
+      ],
+      "wrongEn": [
+        "High-low",
+        "By the first discard"
+      ],
+      "why": "Udspilleren viser en god farve med lav-høj; hans makker viser den med høj-lav.",
+      "whyEn": "The opening leader shows a good suit with low-high; his partner shows it with high-low."
+    },
+    {
+      "id": "forsinket/fransk-smith/2",
+      "kategori": "forsinket",
+      "metode": "fransk-smith",
+      "q": "Hvordan viser udspillerens makker ved fransk Smith, at udspilsfarven er god?",
+      "qEn": "How does the leader's partner show with French Smith that the suit led is good?",
+      "correct": "Høj-lav",
+      "correctEn": "High-low",
+      "wrong": [
+        "Lav-høj",
+        "Med et højt kort i udspilsfarven"
+      ],
+      "wrongEn": [
+        "Low-high",
+        "With a high card in the suit led"
+      ],
+      "why": "Udspillerens makker bruger høj-lav som i Smith; kun udspilleren signalerer omvendt.",
+      "whyEn": "The leader's partner uses high-low as in Smith; only the opening leader signals the other way round."
+    },
+    {
+      "id": "honnoerudspil/konge-for-afblokering/1",
+      "kategori": "honnoerudspil",
+      "metode": "konge-for-afblokering",
+      "q": "Makker spiller kongen ud mod sans og beder om afblokering. Hvilket kort lægges fra B 6 2?",
+      "qEn": "Partner leads the king against notrump, asking for an unblock. Which card is played from J 6 2?",
+      "correct": "Knægten",
+      "correctEn": "The jack",
+      "wrong": [
+        "Toeren",
+        "Sekseren"
+      ],
+      "wrongEn": [
+        "The two",
+        "The six"
+      ],
+      "why": "Kongen beder om makkers honnør, så knægten lægges.",
+      "whyEn": "The king asks for partner's honour, so the jack is played."
+    },
+    {
+      "id": "honnoerudspil/konge-for-afblokering/2",
+      "kategori": "honnoerudspil",
+      "metode": "konge-for-afblokering",
+      "q": "Hvad viser makkers kort på kongen for afblokering, når makker ingen honnør har?",
+      "qEn": "What does partner's card on the king for unblock show when partner has no honour?",
+      "correct": "Længden",
+      "correctEn": "Count",
+      "wrong": [
+        "Kald eller afvisning",
+        "Ønske om en anden farve"
+      ],
+      "wrongEn": [
+        "Attitude",
+        "A wish for another suit"
+      ],
+      "why": "Uden es, dame eller knægt viser makker længden. Es og dame i udspil beder om kald eller afvisning.",
+      "whyEn": "Without the ace, queen or jack partner gives count. The ace and queen as leads ask for attitude."
+    },
+    {
+      "id": "makkers-farve/som-andre-farver/1",
+      "kategori": "makkers-farve",
+      "metode": "som-andre-farver",
+      "q": "Hvordan vælges udspillet i makkers farve, når det er som i andre farver?",
+      "qEn": "How is the lead in partner's suit chosen when it is as in other suits?",
+      "correct": "Efter parrets almindelige udspilsaftaler",
+      "correctEn": "By the pair's usual lead agreements",
+      "wrong": [
+        "Altid det højeste kort",
+        "Altid det laveste kort"
+      ],
+      "wrongEn": [
+        "Always the highest card",
+        "Always the lowest card"
+      ],
+      "why": "Makkers melding ændrer ikke valget af kort.",
+      "whyEn": "Partner's bid does not change the choice of card."
+    },
+    {
+      "id": "makkers-farve/som-andre-farver/2",
+      "kategori": "makkers-farve",
+      "metode": "som-andre-farver",
+      "q": "Parret spiller 3. og 5. højeste. Hvilket kort spilles ud fra 9 7 5 i makkers farve, når det er som i andre farver?",
+      "qEn": "The pair plays third and fifth. Which card is led from 9 7 5 in partner's suit when it is as in other suits?",
+      "correct": "5'eren",
+      "correctEn": "The five",
+      "wrong": [
+        "9'eren",
+        "7'eren"
+      ],
+      "wrongEn": [
+        "The nine",
+        "The seven"
+      ],
+      "why": "Med 3. og 5. højeste spilles det tredjehøjeste kort ud fra tre kort, også i makkers farve.",
+      "whyEn": "With third and fifth the third highest card is led from three cards, also in partner's suit."
+    },
+    {
+      "id": "makkers-farve/efter-stoette/1",
+      "kategori": "makkers-farve",
+      "metode": "efter-stoette",
+      "q": "Udspilleren har støttet makkers farve og har 9 7 5. Hvilket kort spilles ud, når honnør vises efter støtte?",
+      "qEn": "The opening leader has raised partner's suit and holds 9 7 5. Which card is led with attitude after a raise?",
+      "correct": "9'eren",
+      "correctEn": "The nine",
+      "wrong": [
+        "5'eren",
+        "7'eren"
+      ],
+      "wrongEn": [
+        "The five",
+        "The seven"
+      ],
+      "why": "Makker kender længden fra støtten, så et højt kort viser, at der ingen honnør er.",
+      "whyEn": "Partner knows the length from the raise, so a high card shows that there is no honour."
+    },
+    {
+      "id": "makkers-farve/efter-stoette/2",
+      "kategori": "makkers-farve",
+      "metode": "efter-stoette",
+      "q": "Hvad følger udspillet i makkers farve, når udspilleren ikke har støttet, og honnør vises efter støtte?",
+      "qEn": "What does the lead in partner's suit follow without a raise when attitude is shown after a raise?",
+      "correct": "De samme aftaler som i andre farver",
+      "correctEn": "The same agreements as in other suits",
+      "wrong": [
+        "Lavt fra honnør, højt uden",
+        "Altid det højeste kort"
+      ],
+      "wrongEn": [
+        "Low from an honour, high without",
+        "Always the highest card"
+      ],
+      "why": "Uden støtte kender makker ikke længden, så udspillet følger de almindelige aftaler.",
+      "whyEn": "Without a raise partner does not know the length, so the lead follows the usual agreements."
+    },
+    {
+      "id": "makkers-farve/honnoer-mod-sans/1",
+      "kategori": "makkers-farve",
+      "metode": "honnoer-mod-sans",
+      "q": "Hvad viser et lavt kort i makkers farve mod sans, når honnør vises mod sans?",
+      "qEn": "What does a low card in partner's suit show against notrump with attitude against notrump?",
+      "correct": "En honnør i farven",
+      "correctEn": "An honour in the suit",
+      "wrong": [
+        "Et ulige antal kort",
+        "Ingen honnør"
+      ],
+      "wrongEn": [
+        "An odd number of cards",
+        "No honour"
+      ],
+      "why": "Mod sans spilles lavt fra tre kort eller flere med honnør og højt uden.",
+      "whyEn": "Against notrump a low card is led from three or more cards with an honour and a high card without one."
+    },
+    {
+      "id": "makkers-farve/honnoer-mod-sans/2",
+      "kategori": "makkers-farve",
+      "metode": "honnoer-mod-sans",
+      "q": "Hvilket kort spilles ud mod sans fra D 9 i makkers farve, når honnør vises mod sans?",
+      "qEn": "Which card is led against notrump from Q 9 in partner's suit with attitude against notrump?",
+      "correct": "Damen",
+      "correctEn": "The queen",
+      "wrong": [
+        "9'eren",
+        "Et kort i en anden farve"
+      ],
+      "wrongEn": [
+        "The nine",
+        "A card in another suit"
+      ],
+      "why": "Fra doubleton spilles det højeste, også når det er en honnør, så farven ikke blokeres.",
+      "whyEn": "From a doubleton the higher card is led, also when it is an honour, so that the suit is not blocked."
     }
   ]
 }
