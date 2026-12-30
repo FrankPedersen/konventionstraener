@@ -229,7 +229,7 @@ F(3, '4. farve krav', 'aab-1s-videre', 3, JN(
 F(3, 'Esspørgsmål (Blackwood)', 'slemkonventioner', 5, [
   ['RKCB 1430 (5 nøglekort)', 'RKCB 1430', 'Esspørgsmål med 5 nøglekort efter RKCB 1430: 5♣ viser 1 eller 4, 5♦ viser 3 eller 0.', { t: 'd', k: '1430' }],
   ['RKCB 0314 (5 nøglekort)', 'RKCB 0314', 'Esspørgsmål med 5 nøglekort efter RKCB 0314: 5♣ viser 0 eller 3, 5♦ viser 1 eller 4.', { t: 'd' }],
-  ['Almindelig Blackwood (4 esser)', 'Blackwood (4 esser)', '4NT spørger efter de 4 esser.', { t: 'd' }],
+  ['Almindelig Blackwood (4 esser)', 'Blackwood (4 esser)', '4NT spørger efter de 4 esser.', { t: 'd', k: 'blackwood' }],
 ]);
 F(3, 'Drury efter majoråbning i 3. og 4. hånd', 'aab-1h-forhaand', 3, [
   ['Omvendt Drury (Omvendt Toronto): 2♣ = 3+ trumf', 'Omvendt Drury (2♣)', '2♣ viser 3+ trumf og en inviterende hånd (omvendt Drury, se kortet).', { t: 's', k: 'omvendt-drury' }],
