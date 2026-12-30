@@ -559,7 +559,7 @@ F(4, 'Doblinger, når modstanderne har åbnet', 'specielle-doblinger', 4, [
 F(2, 'Svaret 1♦ på 1♣', 'aab-1c-svar', 3, [
   ['Walsh: 1♦ nægter en 4-farve i major uden udgangskrav', 'Walsh: 1♦ nægter 4 i major', '1♦ over 1♣ nægter en firfarve i major, medmindre hånden er udgangskrav med mindst fem ruder (Walsh).', { t: 's', k: 'walsh' }],
   ['Firfarver meldes nedefra', '4-farver nedefra', 'Svarer melder sine firfarver nedefra, så 1♦ over 1♣ kan have en firfarve i major.', { t: 'n' }],
-  ['Overføringssvar: 1♦ viser hjerter, 1♥ viser spar', 'Overføringssvar: 1♦ = ♥, 1♥ = ♠', '1♦ viser mindst fire hjerter, og 1♥ viser mindst fire spar. 1♠ er kunstigt og viser en hånd uden 4-farve i major.', { t: 's' }],
+  ['Overføringssvar: 1♦ viser hjerter, 1♥ viser spar', 'Overføringssvar: 1♦ = ♥, 1♥ = ♠', '1♦ viser mindst fire hjerter, og 1♥ viser mindst fire spar. 1♠ er kunstigt og viser en hånd uden 4-farve i major.', { t: 's', k: 'transfer-walsh' }],
 ], { valgfri: true });
 F(3, 'Efter 1NT-svaret og åbners 2 i minor', 'aab-1h-videre', 3, [
   ['Modified Bart: farven under majoren er kunstig', 'Modified Bart efter 1M–1NT–2m', 'Efter 1♥ eller 1♠, 1NT og 2 i en minor er farven lige under åbners major kunstig: svag præference for majoren eller en god invit (Modified Bart).', { t: 's' }],
