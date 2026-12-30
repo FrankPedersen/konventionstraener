@@ -15,6 +15,7 @@ import re
 
 from .core import SUITS, SUIT_SYM, build_pool, tx
 from . import regelmotor as R
+from .regeltekst import saetning
 
 REGELFIL = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'regler', 'brozel.yaml')
 PER_CALL = 7
@@ -34,18 +35,6 @@ def rang(c):
     return int(m.group(1)) * 5 + BENAEVNELSER.index(m.group(2)) if m else 0
 
 
-ENGELSK = [(r'\bog\b', 'and'), (r'\beller\b', 'or'), (r'\bikke\b', 'not'), (r'\benten\b', 'either'),
-           (r'\bjævn\b', 'balanced'), (r'længere end', 'longer than'), (r'\bspar\b', 'spades'),
-           (r'\bhjerter\b', 'hearts'), (r'\bruder\b', 'diamonds'), (r'\bkloer\b', 'clubs'),
-           (r'\btoppe\b', 'top honours'), (r'\bstop\b', 'stopper')]
-
-
-def engelsk_betingelse(t):
-    for da, en in ENGELSK:
-        t = re.sub(da, en, t)
-    return t
-
-
 def haand_streng(h):
     return '-'.join(str(len(h[s])) for s in SUITS)
 
@@ -60,8 +49,9 @@ def forklaring(sid, regel, hand, hp):
         da += f" Meldingen viser: {viser}."
         en += f" The bid shows: {viser_en or viser}."
     else:
-        da += f" Reglen: «{regel['betingelse']}»."
-        en += f" The rule: «{engelsk_betingelse(regel['betingelse'])}»."
+        krav_da, krav_en = saetning(c, regel['betingelse'])
+        da += f" {krav_da}"
+        en += f" {krav_en}"
     return tx(da, en)
 
 

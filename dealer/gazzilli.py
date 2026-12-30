@@ -13,7 +13,8 @@ import random
 
 from .core import SUITS, build_pool, tx
 from . import regelmotor as R
-from .brozel import rang, engelsk_betingelse, haand_streng, BENAEVNELSER
+from .regeltekst import saetning
+from .brozel import rang, haand_streng, BENAEVNELSER
 
 REGELFIL = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'regler', 'gazzilli.yaml')
 PER_CALL = 7
@@ -41,8 +42,9 @@ def forklaring(regel, hand, hp):
         da += f" Meldingen viser: {viser}."
         en += f" The bid shows: {viser_en or viser}."
     else:
-        da += f" Reglen: «{regel['betingelse']}»."
-        en += f" The rule: «{engelsk_betingelse(regel['betingelse'])}»."
+        krav_da, krav_en = saetning(c, regel['betingelse'])
+        da += f" {krav_da}"
+        en += f" {krav_en}"
     return tx(da, en)
 
 
