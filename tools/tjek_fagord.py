@@ -36,6 +36,8 @@ IKKE_ORD = [
     # Et fit, som passer med fittet (Franks valg 22. oktober 2026): en fit, en major-fit, en 8+ major-fit …
     (re.compile(r'\ben\s+(?:\S+\s+)?(?:[0-9a-zæøå+]+-)*fit\b', re.I), 'et fit'),
 ]
+# Regelfilernes betingelser hører til i dealer/regler/; dealer/regeltekst.py skriver dem som sætninger til puljerne
+REGELKODE = re.compile(r'\b(?:hp|spar|hjerter|ruder|kloer)\s*[<>=]=\s*\d+')
 I_SNIT = re.compile(r'\bi\s+$', re.I)
 
 
@@ -151,6 +153,8 @@ def main():
         for linje_nr, linje in enumerate(tekst.splitlines(), 1):
             for ord_, husets in fund(linje):
                 fejl.append(f'{f}: "{ord_}" – husets ord er {husets}: {linje.strip()[:100]}')
+            if f.endswith('.json') and REGELKODE.search(linje):
+                fejl.append(f'{f}: regelkode – husets ord er en almindelig sætning: {linje.strip()[:100]}')
     if fejl:
         print('\n'.join(fejl))
         print(f'{len(fejl)} steder bruger ikke husets fagord.')
