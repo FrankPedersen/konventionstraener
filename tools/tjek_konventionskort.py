@@ -91,6 +91,11 @@ for k in _kort:
         if re.search(r"\bDobl\b", tekst) or (sti.endswith(("/bud", "/svar")) and tekst == "Dobling"):
             fejl.append(f"{k['id']}.json: {sti}: dobling skrives X i tabeller og 'dobling' i tekst")
 
+# Systemteksterne nævner heller ikke, hvem der har valgt hvad (samme regel som på kortene).
+for p in sorted((ROD.parent.parent / "viden").glob("*.html")):
+    if re.search(r"Franks\s", p.read_text(encoding="utf-8")):
+        fejl.append(f"viden/{p.name}: Franks valg hører til i specen, ikke på siden")
+
 for navn in index:
     if not (ROD / navn).exists():
         fejl.append(f"index.json: {navn} findes ikke")

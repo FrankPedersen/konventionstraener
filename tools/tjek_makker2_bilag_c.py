@@ -169,7 +169,7 @@ for h in pulje('forslag-2kl-kontrolsvar')['hands']:
 notat = (ROD / 'viden' / 'forslag-2klor-kontrolsvar.html').read_text(encoding='utf-8')
 krav('Forslag' not in tekst(notat[:notat.index('</title>')]) and 'Notat · Forslag' not in notat, 'notatet om kontrolsvar: står stadig som forslag')
 krav('diskussionsoplæg' not in notat and 'andet negative' not in notat, 'notatet om kontrolsvar: afsnit 7 skal sige, at kontrolsvar er aftalt')
-krav('20+ hp' in notat and '3. november 2026' in notat, 'notatet om kontrolsvar: aftalen og åbningskravet skal stå i afsnit 7')
+krav('20+ hp' in notat and 'Kontrolsvar er aftalt i systemet' in notat, 'notatet om kontrolsvar: aftalen og åbningskravet skal stå i afsnit 7')
 
 # Flannery er Makker 2's aftale.
 k = konv['ff-flannery']
