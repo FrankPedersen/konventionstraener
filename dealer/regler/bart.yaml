@@ -1,0 +1,76 @@
+BART (svarers 2♦ efter 1♠ – 1NT – 2♣)
+beskrivelse: Efter 1♠ – 1NT – 2♣ er 2♦ kunstig. De øvrige meldinger er naturlige.
+
+# Kilder: Larry Cohen (BART); Bridge Winners: BART (modified). Forslaget følger Cohen, hvor de er uenige. Kildetjek 30. december 2026.
+# hp-grænser, der ikke står i en kilde, er træningsskøn. Hænder, hvor kilderne er uenige eller tavse, står under uden_for.
+
+situationer:
+
+  - id: b_svar
+    forloeb: "1♠ - Pas - 1NT - Pas - 2♣ - Pas - ?"
+    forudsaetning: "hp >= 6 og hp <= 12 og spar <= 3"
+    uden_for:
+      - "ruder >= 6"
+      - "spar == 3 og (hp <= 9 eller hp >= 12 eller hjerter >= 5 eller kloer >= 5)"
+      - "hjerter >= 5 og (spar <= 1 eller spar == 3 eller hp >= 12)"
+      - "spar == 2 og hjerter == 5 og kloer >= 5"
+      - "spar == 2 og hjerter <= 4 og kloer <= 4 og (hp == 8 eller hp == 9 eller hp == 12)"
+      - "spar == 2 og hjerter <= 4 og kloer >= 5 og (hp == 9 eller hp == 12)"
+      - "spar == 2 og kloer >= 5 og hp <= 8"
+      - "spar <= 1 og kloer <= 4"
+      - "spar == 2 og hjerter <= 4 og kloer <= 4 og hp == 11 og ikke (jævn og kloer <= 3)"
+      - "spar <= 1 og kloer >= 5 og (hp == 9 eller hp == 12)"
+      - "hjerter >= 6"
+    regler:
+      - melding: "2♦"
+        betingelse: "spar == 2 og hjerter == 5 og hp <= 11"
+        viser: "BART: præcis fem hjerter og to spar"
+        viser_en: "BART: exactly five hearts and two spades"
+      - melding: "2♦"
+        betingelse: "spar <= 2 og hjerter <= 4 og kloer >= 5 og hp >= 10 og hp <= 11"
+        viser: "BART: god klørstøtte, som meldes 3♣ i næste runde"
+        viser_en: "BART: a good club raise, bid 3♣ next"
+      - melding: "2♦"
+        betingelse: "spar == 2 og hjerter <= 4 og kloer <= 4 og hp == 10"
+        viser: "BART: god præference til spar"
+        viser_en: "BART: a good preference for spades"
+      - melding: "2♠"
+        betingelse: "spar == 2 og hjerter <= 4 og kloer <= 4 og hp <= 7"
+        viser: "Svag præference til spar"
+        viser_en: "A weak preference for spades"
+      - melding: "3♣"
+        betingelse: "spar <= 1 og hjerter <= 4 og kloer >= 5 og hp <= 8"
+        viser: "Svag klørstøtte"
+        viser_en: "A weak club raise"
+      - melding: "2NT"
+        betingelse: "spar == 2 og hjerter <= 4 og kloer <= 3 og jævn og hp == 11"
+        viser: "Naturlig: jævn invit"
+        viser_en: "Natural: a balanced invitation"
+      - melding: "3♠"
+        betingelse: "spar == 3 og hp >= 10 og hp <= 11"
+        viser: "Invit med trekorts støtte"
+        viser_en: "A limit raise with three-card support"
+
+  - id: b_aabner
+    forloeb: "1♠ - Pas - 1NT - Pas - 2♣ - Pas - 2♦ - Pas - ?"
+    forudsaetning: "hp >= 12 og spar >= 5 og kloer >= 4"
+    uden_for:
+      - "hp >= 16"
+      - "hjerter >= 4"
+      - "spar >= 6 og hjerter >= 2"
+      - "kloer >= 5 og spar >= 5 og hjerter >= 2"
+      - "kloer >= 6"
+      - "spar >= 6 og kloer >= 5"
+    regler:
+      - melding: "3♣"
+        betingelse: "spar == 5 og kloer == 5"
+        viser: "Mindst 5-5 i sort"
+        viser_en: "At least 5-5 in the black suits"
+      - melding: "2♥"
+        betingelse: "hjerter >= 2 og spar == 5 og kloer == 4"
+        viser: "Minimum med mindst to hjerter: hjerter kan spilles, hvis makker har fem"
+        viser_en: "Minimum with at least two hearts: hearts can be played if partner has five"
+      - melding: "2♠"
+        betingelse: "hjerter <= 1 og kloer <= 4"
+        viser: "Minimum uden hjertertolerance"
+        viser_en: "Minimum with no heart tolerance"

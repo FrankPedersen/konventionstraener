@@ -1,0 +1,497 @@
+{
+ "skabelon": "konvention/3",
+ "type": "melding",
+ "id": "bart",
+ "navn": "BART",
+ "undertitel": "Svarers kunstige 2♦ efter 1♠ – 1NT – 2♣",
+ "kilde": "Larry Cohen: BART; Bridge Winners: BART (modified); kildetjek 30. december 2026 · træneren pools/bart.json",
+ "kategori": "genmelding",
+ "noegle": "gul",
+ "alert": "2♦ alerteres",
+ "formaal": "At skelne mellem svage præferencer og hænder, der har mere at byde på, når 1NT-svareren har spar, hjerter eller klør.",
+ "forveksles": [
+  "Modificerede udgaver, hvor et andet bud er det kunstige"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Makker",
+    "1♠"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "1NT"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Makker",
+    "2♣"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Makker åbner 1♠, du svarer 1NT, og makker genmelder 2♣.",
+  "gaelderFor": "Kun efter 1♠ – 1NT – 2♣"
+ },
+ "kortfortalt": "2♦ er kunstig og samler de hænder, der vil høre mere. De øvrige meldinger er naturlige og svage eller præcise.",
+ "meldinger": [
+  {
+   "bud": "2♦",
+   "noegle": "gul",
+   "viser": "Kunstig: præcis fem hjerter og to spar, god klørstøtte, god præference til spar, ruder eller en anden hånd, der vil høre mere"
+  },
+  {
+   "bud": "2♥",
+   "noegle": "gron",
+   "viser": "Naturlig og svag"
+  },
+  {
+   "bud": "2♠",
+   "noegle": "gron",
+   "styrke": "6–9 hp",
+   "viser": "Præference til spar, ofte to spar"
+  },
+  {
+   "bud": "2NT",
+   "noegle": "brun",
+   "viser": "Naturlig invit"
+  },
+  {
+   "bud": "3♣",
+   "noegle": "gron",
+   "viser": "Svag klørstøtte"
+  },
+  {
+   "bud": "3♦",
+   "noegle": "rosa",
+   "viser": "Lang ruderfarve til at spille"
+  },
+  {
+   "bud": "3♠",
+   "noegle": "gron",
+   "viser": "Invit med trekorts støtte"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Åbner svarer på 2♦",
+   "auction": [
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "2♥",
+     "noegle": "gron",
+     "viser": "Mindst to hjerter: hjerter kan spilles, hvis makker har fem"
+    },
+    {
+     "bud": "2♠",
+     "noegle": "gron",
+     "viser": "Uden hjertertolerance"
+    },
+    {
+     "bud": "2NT",
+     "noegle": "brun",
+     "viser": "Tillægsstyrke"
+    },
+    {
+     "bud": "3♣",
+     "noegle": "gron",
+     "viser": "5-5 i spar og klør"
+    }
+   ],
+   "note": "Pas er ikke en mulighed, for 2♦ er kunstig."
+  },
+  {
+   "titel": "Svarers næste melding",
+   "meldinger": [
+    {
+     "bud": "2♠",
+     "noegle": "gron",
+     "viser": "God præference til spar"
+    },
+    {
+     "bud": "3♣",
+     "noegle": "gron",
+     "viser": "God klørstøtte"
+    },
+    {
+     "bud": "3♦",
+     "noegle": "gron",
+     "viser": "God hånd med ruder"
+    }
+   ]
+  }
+ ],
+ "indmelding": [
+  {
+   "situation": "Modparten melder ind",
+   "noegle": "gra",
+   "regel": "BART bruges ikke efter indgreb."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     10,
+     2
+    ],
+    "H": [
+     14,
+     9,
+     6,
+     5,
+     3
+    ],
+    "D": [
+     14,
+     12,
+     9,
+     8
+    ],
+    "C": [
+     9,
+     7
+    ]
+   },
+   "svar": "2♦",
+   "forklaring": "10 hp og fordelingen 2-5-4-2: 2♦. Meldingen viser: BART: præcis fem hjerter og to spar."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     8,
+     3
+    ],
+    "H": [
+     13,
+     4
+    ],
+    "D": [
+     11,
+     6,
+     5,
+     4,
+     3
+    ],
+    "C": [
+     13,
+     10,
+     6,
+     3
+    ]
+   },
+   "svar": "2♠",
+   "forklaring": "7 hp og fordelingen 2-2-5-4: 2♠. Meldingen viser: Svag præference til spar."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     10
+    ],
+    "H": [
+     13,
+     10,
+     9,
+     4
+    ],
+    "D": [
+     11,
+     8
+    ],
+    "C": [
+     14,
+     9,
+     8,
+     7,
+     3,
+     2
+    ]
+   },
+   "svar": "3♣",
+   "forklaring": "8 hp og fordelingen 1-4-2-6: 3♣. Meldingen viser: Svag klørstøtte."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     11,
+     7,
+     4,
+     3
+    ],
+    "H": [
+     13,
+     2
+    ],
+    "D": [
+     14,
+     8
+    ],
+    "C": [
+     12,
+     6,
+     4,
+     3
+    ]
+   },
+   "svar": "2♥",
+   "forklaring": "14 hp og fordelingen 5-2-2-4: 2♥. Meldingen viser: Minimum med mindst to hjerter: hjerter kan spilles, hvis makker har fem."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     7,
+     6,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     9
+    ],
+    "D": [
+     14,
+     5
+    ],
+    "C": [
+     13,
+     12,
+     4,
+     2
+    ]
+   },
+   "svar": "2♠",
+   "forklaring": "13 hp og fordelingen 6-1-2-4: 2♠. Meldingen viser: Minimum uden hjertertolerance."
+  }
+ ],
+ "faldgruber": [
+  "2♦ viser ikke ruderfarven.",
+  "Åbner må ikke passe til 2♦.",
+  "BART bruges ikke efter 1♥ – 1NT – 2♣."
+ ],
+ "relaterede": [
+  "XY sans",
+  "XYZ"
+ ],
+ "traener": {
+  "url": "traener.html?k=bart",
+  "pool": "pools/bart.json"
+ }
+}
