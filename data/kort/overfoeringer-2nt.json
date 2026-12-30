@@ -1,0 +1,505 @@
+{
+ "skabelon": "konvention/3",
+ "type": "melding",
+ "id": "overfoeringer-2nt",
+ "navn": "Overføringer efter 2NT-genmelding",
+ "undertitel": "3♦ viser hjerter, og 3♥ viser spar efter åbners spring til 2NT",
+ "kilde": "Adventures in Bridge: Transfer Wolff over 2NT rebids; BBO-forum: Transfers over 2N rebid; kildetjek 30. december 2026 · træneren pools/overfoeringer-2nt.json",
+ "kategori": "svar",
+ "noegle": "bla",
+ "alert": "3♦ og 3♥ alerteres",
+ "formaal": "At finde 5-3-fittet i major, når åbner har vist 18–19 hp jævn, og lade den stærke hånd blive spilfører.",
+ "forveksles": [
+  "Overføringer efter 2NT-åbningen",
+  "Checkback med 3♣ efter 2NT"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Makker",
+    "1♣"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "1♥"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Makker",
+    "2NT"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Makker har genmeldt 2NT med 18–19 hp.",
+  "gaelderFor": "1♣ eller 1♦, svar i major og åbners 2NT"
+ },
+ "kortfortalt": "Efter 1♣ – 1♥ – 2NT viser 3♦ fem hjerter, og efter 1♣ – 1♠ – 2NT viser 3♥ fem spar. Åbner fuldfører med tre kort og melder 3NT med to.",
+ "meldinger": [
+  {
+   "bud": "3♦",
+   "noegle": "bla",
+   "viser": "Fem hjerter (overføring)",
+   "styrke": "8–11 hp"
+  },
+  {
+   "bud": "3♥",
+   "noegle": "bla",
+   "viser": "Fem spar (overføring)",
+   "styrke": "8–11 hp"
+  },
+  {
+   "bud": "3NT",
+   "noegle": "bla",
+   "viser": "Kun fire kort i egen major: udgang i sans",
+   "styrke": "8–11 hp"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Åbner efter 3♦",
+   "auction": [
+    [
+     "Dig",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "3♥",
+     "noegle": "bla",
+     "viser": "Tre hjerter: der er fit"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "bla",
+     "viser": "Kun to hjerter"
+    }
+   ],
+   "note": "Variant: Overføringen er tvungen, så åbner altid melder 3♥, og svarer vælger udgangen."
+  },
+  {
+   "titel": "Åbner efter 3♥",
+   "auction": [
+    [
+     "Dig",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "3♠",
+     "noegle": "bla",
+     "viser": "Tre spar: der er fit"
+    },
+    {
+     "bud": "3NT",
+     "noegle": "bla",
+     "viser": "Kun to spar"
+    }
+   ],
+   "note": "Nogle melder 4♠ med tre kort og minimum. Det aftales med makker."
+  }
+ ],
+ "indmelding": [
+  {
+   "situation": "Modparten melder ind eller dobler",
+   "noegle": "gra",
+   "regel": "Kortet dækker kun meldeforløbet uden indgreb."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     5
+    ],
+    "H": [
+     13,
+     11,
+     6,
+     5,
+     4
+    ],
+    "D": [
+     13,
+     9,
+     5
+    ],
+    "C": [
+     12,
+     11,
+     6,
+     4
+    ]
+   },
+   "svar": "3♦",
+   "forklaring": "10 hp og fordelingen 1-5-3-4: 3♦. Meldingen viser: femfarve i hjerter (overføring)."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     9,
+     5,
+     4
+    ],
+    "H": [
+     9,
+     8
+    ],
+    "D": [
+     10,
+     7,
+     4,
+     2
+    ],
+    "C": [
+     14,
+     9
+    ]
+   },
+   "svar": "3♥",
+   "forklaring": "11 hp og fordelingen 5-2-4-2: 3♥. Meldingen viser: femfarve i spar (overføring)."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     6,
+     5,
+     4,
+     3
+    ],
+    "H": [
+     14,
+     13,
+     9
+    ],
+    "D": [
+     11,
+     7,
+     3,
+     2
+    ],
+    "C": [
+     11,
+     3
+    ]
+   },
+   "svar": "3NT",
+   "forklaring": "9 hp og fordelingen 4-3-4-2: 3NT. Meldingen viser: kun fire spar: udgang i sans."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     12,
+     9
+    ],
+    "H": [
+     14,
+     11,
+     3
+    ],
+    "D": [
+     13,
+     9,
+     2
+    ],
+    "C": [
+     14,
+     10,
+     9,
+     6
+    ]
+   },
+   "svar": "3♥",
+   "forklaring": "18 hp og fordelingen 3-3-3-4: 3♥. Meldingen viser: tre hjerter: der er fit."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "2NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "3♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     8,
+     2
+    ],
+    "H": [
+     14,
+     12,
+     3
+    ],
+    "D": [
+     14,
+     11,
+     7,
+     5
+    ],
+    "C": [
+     14,
+     13,
+     9,
+     5
+    ]
+   },
+   "svar": "3NT",
+   "forklaring": "18 hp og fordelingen 2-3-4-4: 3NT. Meldingen viser: kun to spar."
+  }
+ ],
+ "faldgruber": [
+  "3♦ viser hjerter og ikke ruder.",
+  "3♣ indgår i nogle systemer i Wolff-konventionen og har sin egen aftale.",
+  "Med seks kort eller en anden farve gælder andre meldinger, som aftales med makker.",
+  "Overføringerne gælder efter åbners genmelding, ikke efter indmeldinger."
+ ],
+ "relaterede": [
+  "Stærke genmeldinger",
+  "XY sans"
+ ],
+ "traener": {
+  "url": "traener.html?k=overfoeringer-2nt",
+  "pool": "pools/overfoeringer-2nt.json"
+ }
+}

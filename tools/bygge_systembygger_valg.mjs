@@ -242,7 +242,7 @@ F(3, 'Overtagelse af overføring efter 1NT', 'aab-1nt-videre', 3, JN(
 F(3, 'Efter åbners 2NT-genmelding', 'aab-1c-videre', 3, [...JN(
   'Ja: Stayman og overføringer gælder', '2NT-genmelding: system på', 'Efter åbners 2NT-genmelding (ca. 18–19 hp) gælder Stayman og overføringer som efter en 2NT-åbning.', 'Nej: naturlige meldinger', '2NT-genmelding: naturligt', 'Meldingerne efter åbners 2NT-genmelding er naturlige.', { ja: { t: 's' }, nej: { t: 'n' } }),
   ['3♣ spørger efter major (checkback)', '3♣ checkback efter 2NT', 'Åbners spring viser styrken, og efter åbners 2NT spørger 3♣ efter majorfordelingen (se kortet).', { t: 's', k: 'ff-staerke-genmeldinger' }],
-  ['Overføringer på 3-trinnet', '2NT-genmelding: overføringer', 'Efter åbners 2NT-genmelding er svarers meldinger på 3-trinnet overføringer.', { t: 's' }],
+  ['Overføringer på 3-trinnet', '2NT-genmelding: overføringer', 'Efter åbners 2NT-genmelding er svarers meldinger på 3-trinnet overføringer.', { t: 's', k: 'overfoeringer-2nt' }],
 ]);
 F(3, 'Splinter', 'aab-1s-svar', 3, [...JN(
   'Ja: kortfarve og 4+ trumf, udgangskrav', 'Splinter: korthed og 4+ trumf', 'Et dobbeltspring i en ny farve viser korthed (singleton eller renonce) og 4+ trumf og er udgangskrav (se kortet).', 'Nej: naturligt spring', 'Spring er naturlige', 'Spring i en ny farve er naturlige.', { ja: { t: 's', k: 'splinter' }, nej: { t: 'n' } }),
