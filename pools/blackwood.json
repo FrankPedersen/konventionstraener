@@ -1,0 +1,5294 @@
+{
+ "situations": {
+  "bw_es": {
+   "rolle": "Åbner",
+   "auction": [
+    [
+     "Dig",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "4NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ]
+   ],
+   "calls": [
+    "Pas",
+    "5♣",
+    "5♦",
+    "5♥",
+    "5♠"
+   ],
+   "bonus": {
+    "q": "Hvad viser 5NT efter svaret på 4NT?",
+    "correct": "At parret har alle fire esser",
+    "options": [
+     "At parret har alle fire esser",
+     "At spørgeren vil spille 5NT",
+     "At der mangler et es"
+    ],
+    "why": "5NT spørger efter konger og siger samtidig, at parret har alle esser."
+   },
+   "en": {
+    "bonus": {
+     "q": "What does 5NT show after the reply to 4NT?",
+     "correct": "That the partnership holds all four aces",
+     "options": [
+      "That the partnership holds all four aces",
+      "That the asker wants to play 5NT",
+      "That an ace is missing"
+     ],
+     "why": "5NT asks for kings and also says that the partnership holds all the aces."
+    }
+   }
+  },
+  "bw_konge": {
+   "rolle": "Åbner",
+   "auction": [
+    [
+     "Dig",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "3♠"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "4NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "5♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "5NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ]
+   ],
+   "calls": [
+    "Pas",
+    "6♣",
+    "6♦",
+    "6♥",
+    "6♠"
+   ],
+   "bonus": {
+    "q": "Hvad viser 5NT efter svaret på 4NT?",
+    "correct": "At parret har alle fire esser",
+    "options": [
+     "At parret har alle fire esser",
+     "At spørgeren vil spille 5NT",
+     "At der mangler et es"
+    ],
+    "why": "5NT spørger efter konger og siger samtidig, at parret har alle esser."
+   },
+   "en": {
+    "bonus": {
+     "q": "What does 5NT show after the reply to 4NT?",
+     "correct": "That the partnership holds all four aces",
+     "options": [
+      "That the partnership holds all four aces",
+      "That the asker wants to play 5NT",
+      "That an ace is missing"
+     ],
+     "why": "5NT asks for kings and also says that the partnership holds all the aces."
+    }
+   }
+  }
+ },
+ "hands": [
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     8,
+     5,
+     3,
+     2
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     14,
+     12,
+     5,
+     3
+    ],
+    "C": [
+     14,
+     9,
+     4
+    ]
+   },
+   "hp": 18,
+   "sp": 21,
+   "correct": "5♣",
+   "why": "18 hp og fordelingen 5-1-4-3: 5♣. Meldingen viser: 0 eller 4 esser.",
+   "en": {
+    "why": "18 HCP and the shape 5-1-4-3: 5♣. The call shows: 0 or 4 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     10,
+     7,
+     4
+    ],
+    "H": [
+     14,
+     6
+    ],
+    "D": [
+     14,
+     9,
+     5,
+     4
+    ],
+    "C": [
+     14,
+     9,
+     5
+    ]
+   },
+   "hp": 16,
+   "sp": 17,
+   "correct": "5♣",
+   "why": "16 hp og fordelingen 4-2-4-3: 5♣. Meldingen viser: 0 eller 4 esser.",
+   "en": {
+    "why": "16 HCP and the shape 4-2-4-3: 5♣. The call shows: 0 or 4 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     10,
+     8,
+     5
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     14,
+     12,
+     9,
+     8,
+     6
+    ],
+    "C": [
+     14,
+     10,
+     8
+    ]
+   },
+   "hp": 18,
+   "sp": 21,
+   "correct": "5♣",
+   "why": "18 hp og fordelingen 4-1-5-3: 5♣. Meldingen viser: 0 eller 4 esser.",
+   "en": {
+    "why": "18 HCP and the shape 4-1-5-3: 5♣. The call shows: 0 or 4 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     12,
+     8,
+     4,
+     2
+    ],
+    "H": [
+     13,
+     11
+    ],
+    "D": [
+     13,
+     12,
+     8,
+     4,
+     2
+    ],
+    "C": [
+     12
+    ]
+   },
+   "hp": 16,
+   "sp": 20,
+   "correct": "5♣",
+   "why": "16 hp og fordelingen 5-2-5-1: 5♣. Meldingen viser: 0 eller 4 esser.",
+   "en": {
+    "why": "16 HCP and the shape 5-2-5-1: 5♣. The call shows: 0 or 4 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     9,
+     8,
+     4
+    ],
+    "H": [
+     14,
+     5
+    ],
+    "D": [
+     14,
+     12,
+     5,
+     3
+    ],
+    "C": [
+     14,
+     8,
+     2
+    ]
+   },
+   "hp": 18,
+   "sp": 19,
+   "correct": "5♣",
+   "why": "18 hp og fordelingen 4-2-4-3: 5♣. Meldingen viser: 0 eller 4 esser.",
+   "en": {
+    "why": "18 HCP and the shape 4-2-4-3: 5♣. The call shows: 0 or 4 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     12,
+     7,
+     6
+    ],
+    "H": [
+     3
+    ],
+    "D": [
+     13,
+     12,
+     11,
+     9,
+     7,
+     5
+    ],
+    "C": [
+     13,
+     12
+    ]
+   },
+   "hp": 16,
+   "sp": 20,
+   "correct": "5♣",
+   "why": "16 hp og fordelingen 4-1-6-2: 5♣. Meldingen viser: 0 eller 4 esser.",
+   "en": {
+    "why": "16 HCP and the shape 4-1-6-2: 5♣. The call shows: 0 or 4 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     12,
+     8,
+     5
+    ],
+    "H": [
+     13,
+     8,
+     6
+    ],
+    "D": [
+     13,
+     12,
+     11,
+     10,
+     8
+    ],
+    "C": [
+     12
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "5♣",
+   "why": "16 hp og fordelingen 4-3-5-1: 5♣. Meldingen viser: 0 eller 4 esser.",
+   "en": {
+    "why": "16 HCP and the shape 4-3-5-1: 5♣. The call shows: 0 or 4 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     9,
+     8,
+     7
+    ],
+    "H": [
+     14,
+     12,
+     7
+    ],
+    "D": [
+     14,
+     10,
+     7,
+     3
+    ],
+    "C": [
+     14,
+     3
+    ]
+   },
+   "hp": 18,
+   "sp": 19,
+   "correct": "5♣",
+   "why": "18 hp og fordelingen 4-3-4-2: 5♣. Meldingen viser: 0 eller 4 esser.",
+   "en": {
+    "why": "18 HCP and the shape 4-3-4-2: 5♣. The call shows: 0 or 4 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     12,
+     10,
+     9,
+     6
+    ],
+    "H": [
+     13
+    ],
+    "D": [
+     13,
+     12,
+     5,
+     3
+    ],
+    "C": [
+     13,
+     9,
+     3
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "5♣",
+   "why": "16 hp og fordelingen 5-1-4-3: 5♣. Meldingen viser: 0 eller 4 esser.",
+   "en": {
+    "why": "16 HCP and the shape 5-1-4-3: 5♣. The call shows: 0 or 4 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     12,
+     8,
+     5
+    ],
+    "H": [
+     13,
+     8
+    ],
+    "D": [
+     13,
+     12,
+     6,
+     2
+    ],
+    "C": [
+     13,
+     11,
+     3
+    ]
+   },
+   "hp": 17,
+   "sp": 18,
+   "correct": "5♣",
+   "why": "17 hp og fordelingen 4-2-4-3: 5♣. Meldingen viser: 0 eller 4 esser.",
+   "en": {
+    "why": "17 HCP and the shape 4-2-4-3: 5♣. The call shows: 0 or 4 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     8,
+     7,
+     4,
+     3
+    ],
+    "H": [
+     14,
+     10,
+     4
+    ],
+    "D": [
+     14,
+     9,
+     4,
+     3
+    ],
+    "C": [
+     14
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "5♣",
+   "why": "16 hp og fordelingen 5-3-4-1: 5♣. Meldingen viser: 0 eller 4 esser.",
+   "en": {
+    "why": "16 HCP and the shape 5-3-4-1: 5♣. The call shows: 0 or 4 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     12,
+     6,
+     2
+    ],
+    "H": [
+     8
+    ],
+    "D": [
+     13,
+     12,
+     7,
+     6
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     2
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "5♣",
+   "why": "16 hp og fordelingen 4-1-4-4: 5♣. Meldingen viser: 0 eller 4 esser.",
+   "en": {
+    "why": "16 HCP and the shape 4-1-4-4: 5♣. The call shows: 0 or 4 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     12,
+     8,
+     7
+    ],
+    "H": [
+     12
+    ],
+    "D": [
+     13,
+     12,
+     10,
+     7,
+     2
+    ],
+    "C": [
+     13,
+     12,
+     10
+    ]
+   },
+   "hp": 17,
+   "sp": 20,
+   "correct": "5♣",
+   "why": "17 hp og fordelingen 4-1-5-3: 5♣. Meldingen viser: 0 eller 4 esser.",
+   "en": {
+    "why": "17 HCP and the shape 4-1-5-3: 5♣. The call shows: 0 or 4 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     9
+    ],
+    "H": [
+     13,
+     12,
+     10,
+     3
+    ],
+    "D": [
+     12,
+     11,
+     6,
+     5
+    ],
+    "C": [
+     12
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "5♣",
+   "why": "16 hp og fordelingen 4-4-4-1: 5♣. Meldingen viser: 0 eller 4 esser.",
+   "en": {
+    "why": "16 HCP and the shape 4-4-4-1: 5♣. The call shows: 0 or 4 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     11,
+     7,
+     6,
+     4
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     14,
+     4,
+     3,
+     2
+    ],
+    "C": [
+     14,
+     7,
+     6
+    ]
+   },
+   "hp": 17,
+   "sp": 20,
+   "correct": "5♣",
+   "why": "17 hp og fordelingen 5-1-4-3: 5♣. Meldingen viser: 0 eller 4 esser.",
+   "en": {
+    "why": "17 HCP and the shape 5-1-4-3: 5♣. The call shows: 0 or 4 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     4
+    ],
+    "H": [
+     6
+    ],
+    "D": [
+     13,
+     12,
+     11,
+     10,
+     7,
+     4
+    ],
+    "C": [
+     13,
+     12
+    ]
+   },
+   "hp": 17,
+   "sp": 21,
+   "correct": "5♣",
+   "why": "17 hp og fordelingen 4-1-6-2: 5♣. Meldingen viser: 0 eller 4 esser.",
+   "en": {
+    "why": "17 HCP and the shape 4-1-6-2: 5♣. The call shows: 0 or 4 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     12,
+     5,
+     2
+    ],
+    "H": [
+     13,
+     12,
+     3
+    ],
+    "D": [
+     13,
+     11,
+     9,
+     5
+    ],
+    "C": [
+     12,
+     11
+    ]
+   },
+   "hp": 17,
+   "sp": 18,
+   "correct": "5♣",
+   "why": "17 hp og fordelingen 4-3-4-2: 5♣. Meldingen viser: 0 eller 4 esser.",
+   "en": {
+    "why": "17 HCP and the shape 4-3-4-2: 5♣. The call shows: 0 or 4 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     12,
+     6,
+     2
+    ],
+    "H": [
+     14,
+     5
+    ],
+    "D": [
+     14,
+     10,
+     9,
+     8,
+     7
+    ],
+    "C": [
+     14,
+     8
+    ]
+   },
+   "hp": 18,
+   "sp": 20,
+   "correct": "5♣",
+   "why": "18 hp og fordelingen 4-2-5-2: 5♣. Meldingen viser: 0 eller 4 esser.",
+   "en": {
+    "why": "18 HCP and the shape 4-2-5-2: 5♣. The call shows: 0 or 4 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     12,
+     11,
+     10,
+     9
+    ],
+    "H": [
+     13,
+     12
+    ],
+    "D": [
+     13,
+     12,
+     9,
+     8,
+     4
+    ],
+    "C": [
+     13,
+     5
+    ]
+   },
+   "hp": 16,
+   "sp": 18,
+   "correct": "5♣",
+   "why": "16 hp og fordelingen 4-2-5-2: 5♣. Meldingen viser: 0 eller 4 esser.",
+   "en": {
+    "why": "16 HCP and the shape 4-2-5-2: 5♣. The call shows: 0 or 4 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     12,
+     11,
+     10,
+     6
+    ],
+    "H": [
+     13,
+     3,
+     2
+    ],
+    "D": [
+     13,
+     12,
+     9,
+     6
+    ],
+    "C": [
+     13,
+     12
+    ]
+   },
+   "hp": 16,
+   "sp": 17,
+   "correct": "5♣",
+   "why": "16 hp og fordelingen 4-3-4-2: 5♣. Meldingen viser: 0 eller 4 esser.",
+   "en": {
+    "why": "16 HCP and the shape 4-3-4-2: 5♣. The call shows: 0 or 4 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     11,
+     4,
+     2
+    ],
+    "H": [
+     4
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     8,
+     5
+    ],
+    "C": [
+     12,
+     11,
+     8
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "5♦",
+   "why": "16 hp og fordelingen 4-1-5-3: 5♦. Meldingen viser: 1 es.",
+   "en": {
+    "why": "16 HCP and the shape 4-1-5-3: 5♦. The call shows: 1 ace."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     10,
+     9,
+     5,
+     3
+    ],
+    "H": [
+     13,
+     5
+    ],
+    "D": [
+     14,
+     13,
+     6,
+     2
+    ],
+    "C": [
+     13,
+     9
+    ]
+   },
+   "hp": 16,
+   "sp": 18,
+   "correct": "5♦",
+   "why": "16 hp og fordelingen 5-2-4-2: 5♦. Meldingen viser: 1 es.",
+   "en": {
+    "why": "16 HCP and the shape 5-2-4-2: 5♦. The call shows: 1 ace."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     11,
+     8,
+     7,
+     6
+    ],
+    "H": [
+     13
+    ],
+    "D": [
+     13,
+     12,
+     8,
+     7,
+     4
+    ],
+    "C": [
+     14,
+     8
+    ]
+   },
+   "hp": 16,
+   "sp": 20,
+   "correct": "5♦",
+   "why": "16 hp og fordelingen 5-1-5-2: 5♦. Meldingen viser: 1 es.",
+   "en": {
+    "why": "16 HCP and the shape 5-1-5-2: 5♦. The call shows: 1 ace."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     2
+    ],
+    "H": [
+     13,
+     12,
+     5
+    ],
+    "D": [
+     13,
+     10,
+     9,
+     8
+    ],
+    "C": [
+     9,
+     4
+    ]
+   },
+   "hp": 17,
+   "sp": 18,
+   "correct": "5♦",
+   "why": "17 hp og fordelingen 4-3-4-2: 5♦. Meldingen viser: 1 es.",
+   "en": {
+    "why": "17 HCP and the shape 4-3-4-2: 5♦. The call shows: 1 ace."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     9,
+     4
+    ],
+    "H": [
+     14,
+     13,
+     4
+    ],
+    "D": [
+     13,
+     11,
+     8,
+     3
+    ],
+    "C": [
+     8
+    ]
+   },
+   "hp": 17,
+   "sp": 20,
+   "correct": "5♦",
+   "why": "17 hp og fordelingen 5-3-4-1: 5♦. Meldingen viser: 1 es.",
+   "en": {
+    "why": "17 HCP and the shape 5-3-4-1: 5♦. The call shows: 1 ace."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     8,
+     4,
+     3
+    ],
+    "H": [
+     13,
+     11,
+     10
+    ],
+    "D": [
+     14,
+     12,
+     11,
+     8,
+     7
+    ],
+    "C": [
+     13
+    ]
+   },
+   "hp": 17,
+   "sp": 20,
+   "correct": "5♦",
+   "why": "17 hp og fordelingen 4-3-5-1: 5♦. Meldingen viser: 1 es.",
+   "en": {
+    "why": "17 HCP and the shape 4-3-5-1: 5♦. The call shows: 1 ace."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     11,
+     8,
+     6
+    ],
+    "H": [
+     13,
+     12,
+     3,
+     2
+    ],
+    "D": [
+     13,
+     9,
+     6,
+     5
+    ],
+    "C": [
+     14
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "5♦",
+   "why": "16 hp og fordelingen 4-4-4-1: 5♦. Meldingen viser: 1 es.",
+   "en": {
+    "why": "16 HCP and the shape 4-4-4-1: 5♦. The call shows: 1 ace."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     12,
+     11,
+     6,
+     3,
+     2
+    ],
+    "H": [
+     12
+    ],
+    "D": [
+     14,
+     13,
+     11,
+     9
+    ],
+    "C": [
+     13,
+     8,
+     5
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "5♦",
+   "why": "16 hp og fordelingen 5-1-4-3: 5♦. Meldingen viser: 1 es.",
+   "en": {
+    "why": "16 HCP and the shape 5-1-4-3: 5♦. The call shows: 1 ace."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     13,
+     6,
+     2
+    ],
+    "H": [
+     13,
+     12,
+     3
+    ],
+    "D": [
+     13,
+     9,
+     3,
+     2
+    ],
+    "C": [
+     13,
+     5
+    ]
+   },
+   "hp": 18,
+   "sp": 19,
+   "correct": "5♦",
+   "why": "18 hp og fordelingen 4-3-4-2: 5♦. Meldingen viser: 1 es.",
+   "en": {
+    "why": "18 HCP and the shape 4-3-4-2: 5♦. The call shows: 1 ace."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     10,
+     6
+    ],
+    "H": [
+     10
+    ],
+    "D": [
+     13,
+     12,
+     4,
+     2
+    ],
+    "C": [
+     12,
+     8,
+     5
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "5♦",
+   "why": "16 hp og fordelingen 5-1-4-3: 5♦. Meldingen viser: 1 es.",
+   "en": {
+    "why": "16 HCP and the shape 5-1-4-3: 5♦. The call shows: 1 ace."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     12,
+     6,
+     5,
+     3
+    ],
+    "H": [
+     12,
+     2
+    ],
+    "D": [
+     13,
+     11,
+     6,
+     2
+    ],
+    "C": [
+     14,
+     12
+    ]
+   },
+   "hp": 17,
+   "sp": 19,
+   "correct": "5♦",
+   "why": "17 hp og fordelingen 5-2-4-2: 5♦. Meldingen viser: 1 es.",
+   "en": {
+    "why": "17 HCP and the shape 5-2-4-2: 5♦. The call shows: 1 ace."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     11,
+     7,
+     5,
+     3
+    ],
+    "H": [],
+    "D": [
+     14,
+     13,
+     9,
+     8,
+     2
+    ],
+    "C": [
+     13,
+     12,
+     9
+    ]
+   },
+   "hp": 16,
+   "sp": 21,
+   "correct": "5♦",
+   "why": "16 hp og fordelingen 5-0-5-3: 5♦. Meldingen viser: 1 es.",
+   "en": {
+    "why": "16 HCP and the shape 5-0-5-3: 5♦. The call shows: 1 ace."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     12,
+     10,
+     7,
+     5
+    ],
+    "H": [
+     14,
+     12,
+     11,
+     3
+    ],
+    "D": [
+     13,
+     12,
+     4,
+     3
+    ],
+    "C": []
+   },
+   "hp": 17,
+   "sp": 22,
+   "correct": "5♦",
+   "why": "17 hp og fordelingen 5-4-4-0: 5♦. Meldingen viser: 1 es.",
+   "en": {
+    "why": "17 HCP and the shape 5-4-4-0: 5♦. The call shows: 1 ace."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     9,
+     6,
+     5,
+     2
+    ],
+    "H": [
+     11
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     7
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     2
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "5♦",
+   "why": "16 hp og fordelingen 4-1-4-4: 5♦. Meldingen viser: 1 es.",
+   "en": {
+    "why": "16 HCP and the shape 4-1-4-4: 5♦. The call shows: 1 ace."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     3
+    ],
+    "H": [
+     14,
+     13,
+     5
+    ],
+    "D": [
+     11,
+     4,
+     3,
+     2
+    ],
+    "C": [
+     12,
+     4
+    ]
+   },
+   "hp": 16,
+   "sp": 17,
+   "correct": "5♦",
+   "why": "16 hp og fordelingen 4-3-4-2: 5♦. Meldingen viser: 1 es.",
+   "en": {
+    "why": "16 HCP and the shape 4-3-4-2: 5♦. The call shows: 1 ace."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     11,
+     8,
+     2
+    ],
+    "H": [
+     13,
+     6
+    ],
+    "D": [
+     13,
+     12,
+     8,
+     3
+    ],
+    "C": [
+     13,
+     4,
+     2
+    ]
+   },
+   "hp": 16,
+   "sp": 17,
+   "correct": "5♦",
+   "why": "16 hp og fordelingen 4-2-4-3: 5♦. Meldingen viser: 1 es.",
+   "en": {
+    "why": "16 HCP and the shape 4-2-4-3: 5♦. The call shows: 1 ace."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     7
+    ],
+    "H": [
+     13,
+     11,
+     5
+    ],
+    "D": [
+     12,
+     11,
+     4,
+     2
+    ],
+    "C": [
+     12,
+     4
+    ]
+   },
+   "hp": 16,
+   "sp": 17,
+   "correct": "5♦",
+   "why": "16 hp og fordelingen 4-3-4-2: 5♦. Meldingen viser: 1 es.",
+   "en": {
+    "why": "16 HCP and the shape 4-3-4-2: 5♦. The call shows: 1 ace."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     6,
+     5,
+     2
+    ],
+    "H": [
+     13
+    ],
+    "D": [
+     14,
+     13,
+     11,
+     9,
+     2
+    ],
+    "C": [
+     13,
+     7,
+     6
+    ]
+   },
+   "hp": 17,
+   "sp": 20,
+   "correct": "5♦",
+   "why": "17 hp og fordelingen 4-1-5-3: 5♦. Meldingen viser: 1 es.",
+   "en": {
+    "why": "17 HCP and the shape 4-1-5-3: 5♦. The call shows: 1 ace."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     7,
+     6,
+     4
+    ],
+    "H": [
+     13
+    ],
+    "D": [
+     14,
+     13,
+     11,
+     6,
+     5,
+     2
+    ],
+    "C": [
+     12,
+     5
+    ]
+   },
+   "hp": 16,
+   "sp": 20,
+   "correct": "5♦",
+   "why": "16 hp og fordelingen 4-1-6-2: 5♦. Meldingen viser: 1 es.",
+   "en": {
+    "why": "16 HCP and the shape 4-1-6-2: 5♦. The call shows: 1 ace."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     12,
+     11,
+     9,
+     4
+    ],
+    "H": [
+     12,
+     10
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     9
+    ],
+    "C": [
+     13,
+     10,
+     5
+    ]
+   },
+   "hp": 17,
+   "sp": 18,
+   "correct": "5♦",
+   "why": "17 hp og fordelingen 4-2-4-3: 5♦. Meldingen viser: 1 es.",
+   "en": {
+    "why": "17 HCP and the shape 4-2-4-3: 5♦. The call shows: 1 ace."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     11,
+     5,
+     3,
+     2
+    ],
+    "H": [
+     13,
+     12
+    ],
+    "D": [
+     14,
+     13,
+     6,
+     5
+    ],
+    "C": [
+     14,
+     10,
+     5
+    ]
+   },
+   "hp": 17,
+   "sp": 18,
+   "correct": "5♥",
+   "why": "17 hp og fordelingen 4-2-4-3: 5♥. Meldingen viser: 2 esser.",
+   "en": {
+    "why": "17 HCP and the shape 4-2-4-3: 5♥. The call shows: 2 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     9
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     13,
+     10,
+     8,
+     6,
+     5,
+     3
+    ],
+    "C": [
+     14,
+     9
+    ]
+   },
+   "hp": 17,
+   "sp": 21,
+   "correct": "5♥",
+   "why": "17 hp og fordelingen 4-1-6-2: 5♥. Meldingen viser: 2 esser.",
+   "en": {
+    "why": "17 HCP and the shape 4-1-6-2: 5♥. The call shows: 2 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     11,
+     8,
+     4,
+     2
+    ],
+    "H": [
+     13,
+     6,
+     2
+    ],
+    "D": [
+     14,
+     13,
+     10,
+     3
+    ],
+    "C": [
+     14,
+     13
+    ]
+   },
+   "hp": 18,
+   "sp": 19,
+   "correct": "5♥",
+   "why": "18 hp og fordelingen 4-3-4-2: 5♥. Meldingen viser: 2 esser.",
+   "en": {
+    "why": "18 HCP and the shape 4-3-4-2: 5♥. The call shows: 2 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     13,
+     6,
+     2
+    ],
+    "H": [
+     10,
+     9,
+     3
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     4,
+     2
+    ],
+    "C": [
+     4
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "5♥",
+   "why": "16 hp og fordelingen 4-3-5-1: 5♥. Meldingen viser: 2 esser.",
+   "en": {
+    "why": "16 HCP and the shape 4-3-5-1: 5♥. The call shows: 2 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     13,
+     10,
+     8,
+     4
+    ],
+    "H": [
+     14,
+     8,
+     3
+    ],
+    "D": [
+     13,
+     12,
+     4,
+     3
+    ],
+    "C": [
+     8
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "5♥",
+   "why": "16 hp og fordelingen 5-3-4-1: 5♥. Meldingen viser: 2 esser.",
+   "en": {
+    "why": "16 HCP and the shape 5-3-4-1: 5♥. The call shows: 2 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     4
+    ],
+    "H": [
+     2
+    ],
+    "D": [
+     13,
+     11,
+     10,
+     7,
+     4
+    ],
+    "C": [
+     14,
+     10,
+     6
+    ]
+   },
+   "hp": 17,
+   "sp": 20,
+   "correct": "5♥",
+   "why": "17 hp og fordelingen 4-1-5-3: 5♥. Meldingen viser: 2 esser.",
+   "en": {
+    "why": "17 HCP and the shape 4-1-5-3: 5♥. The call shows: 2 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     8,
+     5
+    ],
+    "H": [
+     9,
+     7
+    ],
+    "D": [
+     14,
+     12,
+     11,
+     4,
+     2
+    ],
+    "C": [
+     10
+    ]
+   },
+   "hp": 16,
+   "sp": 20,
+   "correct": "5♥",
+   "why": "16 hp og fordelingen 5-2-5-1: 5♥. Meldingen viser: 2 esser.",
+   "en": {
+    "why": "16 HCP and the shape 5-2-5-1: 5♥. The call shows: 2 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     13,
+     6,
+     2
+    ],
+    "H": [
+     14,
+     2
+    ],
+    "D": [
+     13,
+     11,
+     9,
+     2
+    ],
+    "C": [
+     12,
+     8,
+     2
+    ]
+   },
+   "hp": 17,
+   "sp": 18,
+   "correct": "5♥",
+   "why": "17 hp og fordelingen 4-2-4-3: 5♥. Meldingen viser: 2 esser.",
+   "en": {
+    "why": "17 HCP and the shape 4-2-4-3: 5♥. The call shows: 2 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     7,
+     5,
+     4
+    ],
+    "H": [
+     13,
+     2
+    ],
+    "D": [
+     13,
+     9,
+     5,
+     4
+    ],
+    "C": [
+     14,
+     12,
+     4
+    ]
+   },
+   "hp": 16,
+   "sp": 17,
+   "correct": "5♥",
+   "why": "16 hp og fordelingen 4-2-4-3: 5♥. Meldingen viser: 2 esser.",
+   "en": {
+    "why": "16 HCP and the shape 4-2-4-3: 5♥. The call shows: 2 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     4
+    ],
+    "H": [
+     11,
+     7,
+     3
+    ],
+    "D": [
+     14,
+     13,
+     5,
+     4,
+     2
+    ],
+    "C": [
+     4
+    ]
+   },
+   "hp": 17,
+   "sp": 20,
+   "correct": "5♥",
+   "why": "17 hp og fordelingen 4-3-5-1: 5♥. Meldingen viser: 2 esser.",
+   "en": {
+    "why": "17 HCP and the shape 4-3-5-1: 5♥. The call shows: 2 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     8
+    ],
+    "H": [
+     9
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     9,
+     2
+    ],
+    "C": [
+     9,
+     4,
+     3
+    ]
+   },
+   "hp": 18,
+   "sp": 21,
+   "correct": "5♥",
+   "why": "18 hp og fordelingen 4-1-5-3: 5♥. Meldingen viser: 2 esser.",
+   "en": {
+    "why": "18 HCP and the shape 4-1-5-3: 5♥. The call shows: 2 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     10
+    ],
+    "H": [
+     2
+    ],
+    "D": [
+     14,
+     12,
+     11,
+     8,
+     7,
+     6
+    ],
+    "C": [
+     13,
+     5
+    ]
+   },
+   "hp": 18,
+   "sp": 22,
+   "correct": "5♥",
+   "why": "18 hp og fordelingen 4-1-6-2: 5♥. Meldingen viser: 2 esser.",
+   "en": {
+    "why": "18 HCP and the shape 4-1-6-2: 5♥. The call shows: 2 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     12,
+     11,
+     10,
+     8,
+     3
+    ],
+    "H": [
+     14,
+     12
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     10,
+     9
+    ],
+    "C": [
+     9
+    ]
+   },
+   "hp": 18,
+   "sp": 22,
+   "correct": "5♥",
+   "why": "18 hp og fordelingen 5-2-5-1: 5♥. Meldingen viser: 2 esser.",
+   "en": {
+    "why": "18 HCP and the shape 5-2-5-1: 5♥. The call shows: 2 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     10
+    ],
+    "H": [
+     14,
+     9,
+     6
+    ],
+    "D": [
+     13,
+     12,
+     10,
+     8
+    ],
+    "C": [
+     8,
+     5
+    ]
+   },
+   "hp": 17,
+   "sp": 18,
+   "correct": "5♥",
+   "why": "17 hp og fordelingen 4-3-4-2: 5♥. Meldingen viser: 2 esser.",
+   "en": {
+    "why": "17 HCP and the shape 4-3-4-2: 5♥. The call shows: 2 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     11,
+     10,
+     9
+    ],
+    "H": [
+     9,
+     3
+    ],
+    "D": [
+     14,
+     10,
+     5,
+     3
+    ],
+    "C": [
+     14,
+     13,
+     11
+    ]
+   },
+   "hp": 16,
+   "sp": 17,
+   "correct": "5♥",
+   "why": "16 hp og fordelingen 4-2-4-3: 5♥. Meldingen viser: 2 esser.",
+   "en": {
+    "why": "16 HCP and the shape 4-2-4-3: 5♥. The call shows: 2 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     12,
+     3,
+     2
+    ],
+    "H": [
+     11,
+     9
+    ],
+    "D": [
+     14,
+     13,
+     8,
+     2
+    ],
+    "C": [
+     14,
+     9,
+     8
+    ]
+   },
+   "hp": 17,
+   "sp": 18,
+   "correct": "5♥",
+   "why": "17 hp og fordelingen 4-2-4-3: 5♥. Meldingen viser: 2 esser.",
+   "en": {
+    "why": "17 HCP and the shape 4-2-4-3: 5♥. The call shows: 2 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     7
+    ],
+    "H": [
+     13,
+     4
+    ],
+    "D": [
+     10,
+     9,
+     8,
+     4
+    ],
+    "C": [
+     14,
+     12,
+     5
+    ]
+   },
+   "hp": 17,
+   "sp": 18,
+   "correct": "5♥",
+   "why": "17 hp og fordelingen 4-2-4-3: 5♥. Meldingen viser: 2 esser.",
+   "en": {
+    "why": "17 HCP and the shape 4-2-4-3: 5♥. The call shows: 2 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     12,
+     11,
+     4,
+     3
+    ],
+    "H": [
+     12,
+     8,
+     3
+    ],
+    "D": [
+     14,
+     8,
+     7,
+     6
+    ],
+    "C": [
+     14,
+     13
+    ]
+   },
+   "hp": 16,
+   "sp": 17,
+   "correct": "5♥",
+   "why": "16 hp og fordelingen 4-3-4-2: 5♥. Meldingen viser: 2 esser.",
+   "en": {
+    "why": "16 HCP and the shape 4-3-4-2: 5♥. The call shows: 2 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     13,
+     10,
+     8,
+     3
+    ],
+    "H": [
+     14,
+     11,
+     3
+    ],
+    "D": [
+     14,
+     13,
+     11,
+     10
+    ],
+    "C": [
+     10,
+     5
+    ]
+   },
+   "hp": 16,
+   "sp": 17,
+   "correct": "5♥",
+   "why": "16 hp og fordelingen 4-3-4-2: 5♥. Meldingen viser: 2 esser.",
+   "en": {
+    "why": "16 HCP and the shape 4-3-4-2: 5♥. The call shows: 2 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     12,
+     11,
+     7,
+     3
+    ],
+    "H": [
+     14,
+     4,
+     2
+    ],
+    "D": [
+     14,
+     12,
+     7,
+     3
+    ],
+    "C": [
+     13,
+     5
+    ]
+   },
+   "hp": 16,
+   "sp": 17,
+   "correct": "5♥",
+   "why": "16 hp og fordelingen 4-3-4-2: 5♥. Meldingen viser: 2 esser.",
+   "en": {
+    "why": "16 HCP and the shape 4-3-4-2: 5♥. The call shows: 2 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10,
+     9,
+     7
+    ],
+    "H": [
+     14,
+     8,
+     4
+    ],
+    "D": [
+     14,
+     13,
+     10,
+     9
+    ],
+    "C": [
+     8
+    ]
+   },
+   "hp": 17,
+   "sp": 20,
+   "correct": "5♠",
+   "why": "17 hp og fordelingen 5-3-4-1: 5♠. Meldingen viser: 3 esser.",
+   "en": {
+    "why": "17 HCP and the shape 5-3-4-1: 5♠. The call shows: 3 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     9,
+     5,
+     2
+    ],
+    "H": [
+     11
+    ],
+    "D": [
+     14,
+     13,
+     11,
+     7,
+     3
+    ],
+    "C": [
+     14,
+     7,
+     5
+    ]
+   },
+   "hp": 17,
+   "sp": 20,
+   "correct": "5♠",
+   "why": "17 hp og fordelingen 4-1-5-3: 5♠. Meldingen viser: 3 esser.",
+   "en": {
+    "why": "17 HCP and the shape 4-1-5-3: 5♠. The call shows: 3 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     10,
+     2
+    ],
+    "H": [
+     14,
+     2
+    ],
+    "D": [
+     14,
+     11,
+     10,
+     9,
+     5
+    ],
+    "C": [
+     4
+    ]
+   },
+   "hp": 18,
+   "sp": 22,
+   "correct": "5♠",
+   "why": "18 hp og fordelingen 5-2-5-1: 5♠. Meldingen viser: 3 esser.",
+   "en": {
+    "why": "18 HCP and the shape 5-2-5-1: 5♠. The call shows: 3 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     12,
+     9,
+     8
+    ],
+    "H": [
+     9
+    ],
+    "D": [
+     14,
+     12,
+     10,
+     9,
+     8,
+     5
+    ],
+    "C": [
+     14,
+     9
+    ]
+   },
+   "hp": 16,
+   "sp": 20,
+   "correct": "5♠",
+   "why": "16 hp og fordelingen 4-1-6-2: 5♠. Meldingen viser: 3 esser.",
+   "en": {
+    "why": "16 HCP and the shape 4-1-6-2: 5♠. The call shows: 3 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     9,
+     5,
+     3,
+     2
+    ],
+    "H": [
+     14,
+     11
+    ],
+    "D": [
+     14,
+     10,
+     8,
+     2
+    ],
+    "C": [
+     12,
+     11
+    ]
+   },
+   "hp": 16,
+   "sp": 18,
+   "correct": "5♠",
+   "why": "16 hp og fordelingen 5-2-4-2: 5♠. Meldingen viser: 3 esser.",
+   "en": {
+    "why": "16 HCP and the shape 5-2-4-2: 5♠. The call shows: 3 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     7,
+     6,
+     2
+    ],
+    "H": [
+     14,
+     12
+    ],
+    "D": [
+     14,
+     12,
+     9,
+     7,
+     2
+    ],
+    "C": [
+     10,
+     6
+    ]
+   },
+   "hp": 16,
+   "sp": 18,
+   "correct": "5♠",
+   "why": "16 hp og fordelingen 4-2-5-2: 5♠. Meldingen viser: 3 esser.",
+   "en": {
+    "why": "16 HCP and the shape 4-2-5-2: 5♠. The call shows: 3 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     11,
+     8,
+     6,
+     3
+    ],
+    "H": [],
+    "D": [
+     14,
+     5,
+     4,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     9,
+     5
+    ]
+   },
+   "hp": 16,
+   "sp": 21,
+   "correct": "5♠",
+   "why": "16 hp og fordelingen 5-0-4-4: 5♠. Meldingen viser: 3 esser.",
+   "en": {
+    "why": "16 HCP and the shape 5-0-4-4: 5♠. The call shows: 3 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     13,
+     8,
+     5,
+     2
+    ],
+    "H": [
+     14,
+     12,
+     8,
+     7
+    ],
+    "D": [
+     14,
+     8,
+     5,
+     3
+    ],
+    "C": []
+   },
+   "hp": 17,
+   "sp": 22,
+   "correct": "5♠",
+   "why": "17 hp og fordelingen 5-4-4-0: 5♠. Meldingen viser: 3 esser.",
+   "en": {
+    "why": "17 HCP and the shape 5-4-4-0: 5♠. The call shows: 3 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     10,
+     8,
+     4,
+     2
+    ],
+    "H": [
+     14,
+     2
+    ],
+    "D": [
+     14,
+     13,
+     6,
+     4
+    ],
+    "C": [
+     13,
+     10
+    ]
+   },
+   "hp": 18,
+   "sp": 20,
+   "correct": "5♠",
+   "why": "18 hp og fordelingen 5-2-4-2: 5♠. Meldingen viser: 3 esser.",
+   "en": {
+    "why": "18 HCP and the shape 5-2-4-2: 5♠. The call shows: 3 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     11,
+     8,
+     3
+    ],
+    "H": [
+     14,
+     12,
+     8
+    ],
+    "D": [
+     14,
+     8,
+     7,
+     6
+    ],
+    "C": [
+     12,
+     5
+    ]
+   },
+   "hp": 17,
+   "sp": 18,
+   "correct": "5♠",
+   "why": "17 hp og fordelingen 4-3-4-2: 5♠. Meldingen viser: 3 esser.",
+   "en": {
+    "why": "17 HCP and the shape 4-3-4-2: 5♠. The call shows: 3 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     9,
+     6,
+     5
+    ],
+    "H": [
+     14,
+     12
+    ],
+    "D": [
+     11,
+     10,
+     6,
+     5
+    ],
+    "C": [
+     14,
+     12,
+     6
+    ]
+   },
+   "hp": 17,
+   "sp": 18,
+   "correct": "5♠",
+   "why": "17 hp og fordelingen 4-2-4-3: 5♠. Meldingen viser: 3 esser.",
+   "en": {
+    "why": "17 HCP and the shape 4-2-4-3: 5♠. The call shows: 3 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     13,
+     8,
+     6
+    ],
+    "H": [
+     14,
+     13,
+     3
+    ],
+    "D": [
+     7,
+     6,
+     4,
+     3
+    ],
+    "C": [
+     14,
+     4
+    ]
+   },
+   "hp": 18,
+   "sp": 19,
+   "correct": "5♠",
+   "why": "18 hp og fordelingen 4-3-4-2: 5♠. Meldingen viser: 3 esser.",
+   "en": {
+    "why": "18 HCP and the shape 4-3-4-2: 5♠. The call shows: 3 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     8
+    ],
+    "H": [
+     13,
+     9
+    ],
+    "D": [
+     14,
+     5,
+     4,
+     2
+    ],
+    "C": [
+     14,
+     10,
+     2
+    ]
+   },
+   "hp": 18,
+   "sp": 19,
+   "correct": "5♠",
+   "why": "18 hp og fordelingen 4-2-4-3: 5♠. Meldingen viser: 3 esser.",
+   "en": {
+    "why": "18 HCP and the shape 4-2-4-3: 5♠. The call shows: 3 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     12,
+     7,
+     4
+    ],
+    "H": [
+     14,
+     10,
+     9,
+     5
+    ],
+    "D": [
+     14,
+     12,
+     11,
+     9
+    ],
+    "C": [
+     10
+    ]
+   },
+   "hp": 17,
+   "sp": 20,
+   "correct": "5♠",
+   "why": "17 hp og fordelingen 4-4-4-1: 5♠. Meldingen viser: 3 esser.",
+   "en": {
+    "why": "17 HCP and the shape 4-4-4-1: 5♠. The call shows: 3 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     9,
+     7,
+     3
+    ],
+    "H": [
+     14,
+     10
+    ],
+    "D": [
+     14,
+     12,
+     10,
+     8,
+     6
+    ],
+    "C": [
+     12,
+     2
+    ]
+   },
+   "hp": 16,
+   "sp": 18,
+   "correct": "5♠",
+   "why": "16 hp og fordelingen 4-2-5-2: 5♠. Meldingen viser: 3 esser.",
+   "en": {
+    "why": "16 HCP and the shape 4-2-5-2: 5♠. The call shows: 3 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     8,
+     5,
+     3,
+     2
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     14,
+     12,
+     10,
+     5
+    ],
+    "C": [
+     14,
+     12,
+     6,
+     3
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "5♠",
+   "why": "16 hp og fordelingen 4-1-4-4: 5♠. Meldingen viser: 3 esser.",
+   "en": {
+    "why": "16 HCP and the shape 4-1-4-4: 5♠. The call shows: 3 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     12,
+     6,
+     2
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     13,
+     10,
+     8,
+     5,
+     2
+    ],
+    "C": [
+     14,
+     11,
+     8
+    ]
+   },
+   "hp": 18,
+   "sp": 21,
+   "correct": "5♠",
+   "why": "18 hp og fordelingen 4-1-5-3: 5♠. Meldingen viser: 3 esser.",
+   "en": {
+    "why": "18 HCP and the shape 4-1-5-3: 5♠. The call shows: 3 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10,
+     4,
+     3
+    ],
+    "H": [
+     12
+    ],
+    "D": [
+     14,
+     10,
+     8,
+     4,
+     2
+    ],
+    "C": [
+     14,
+     7
+    ]
+   },
+   "hp": 16,
+   "sp": 20,
+   "correct": "5♠",
+   "why": "16 hp og fordelingen 5-1-5-2: 5♠. Meldingen viser: 3 esser.",
+   "en": {
+    "why": "16 HCP and the shape 5-1-5-2: 5♠. The call shows: 3 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     2
+    ],
+    "H": [
+     8,
+     3
+    ],
+    "D": [
+     14,
+     12,
+     3,
+     2
+    ],
+    "C": [
+     14,
+     6,
+     4
+    ]
+   },
+   "hp": 18,
+   "sp": 19,
+   "correct": "5♠",
+   "why": "18 hp og fordelingen 4-2-4-3: 5♠. Meldingen viser: 3 esser.",
+   "en": {
+    "why": "18 HCP and the shape 4-2-4-3: 5♠. The call shows: 3 aces."
+   }
+  },
+  {
+   "situation": "bw_es",
+   "hand": {
+    "S": [
+     14,
+     11,
+     10,
+     4
+    ],
+    "H": [
+     14,
+     5
+    ],
+    "D": [
+     14,
+     13,
+     6,
+     5
+    ],
+    "C": [
+     10,
+     5,
+     4
+    ]
+   },
+   "hp": 16,
+   "sp": 17,
+   "correct": "5♠",
+   "why": "16 hp og fordelingen 4-2-4-3: 5♠. Meldingen viser: 3 esser.",
+   "en": {
+    "why": "16 HCP and the shape 4-2-4-3: 5♠. The call shows: 3 aces."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     12,
+     9,
+     8
+    ],
+    "H": [
+     12,
+     11,
+     7
+    ],
+    "D": [
+     14,
+     12,
+     6,
+     5,
+     2
+    ],
+    "C": [
+     12
+    ]
+   },
+   "hp": 17,
+   "sp": 20,
+   "correct": "6♣",
+   "why": "17 hp og fordelingen 4-3-5-1: 6♣. Meldingen viser: 0 konger.",
+   "en": {
+    "why": "17 HCP and the shape 4-3-5-1: 6♣. The call shows: 0 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     12,
+     6,
+     5
+    ],
+    "H": [
+     12,
+     11
+    ],
+    "D": [
+     14,
+     12,
+     10,
+     4
+    ],
+    "C": [
+     11,
+     4,
+     2
+    ]
+   },
+   "hp": 16,
+   "sp": 17,
+   "correct": "6♣",
+   "why": "16 hp og fordelingen 4-2-4-3: 6♣. Meldingen viser: 0 konger.",
+   "en": {
+    "why": "16 HCP and the shape 4-2-4-3: 6♣. The call shows: 0 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10,
+     7
+    ],
+    "H": [
+     12,
+     8
+    ],
+    "D": [
+     14,
+     12,
+     6,
+     5,
+     3
+    ],
+    "C": [
+     12,
+     9
+    ]
+   },
+   "hp": 16,
+   "sp": 18,
+   "correct": "6♣",
+   "why": "16 hp og fordelingen 4-2-5-2: 6♣. Meldingen viser: 0 konger.",
+   "en": {
+    "why": "16 HCP and the shape 4-2-5-2: 6♣. The call shows: 0 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     12,
+     10,
+     6,
+     2
+    ],
+    "H": [
+     14,
+     12,
+     11
+    ],
+    "D": [
+     14,
+     12,
+     11,
+     10,
+     8
+    ],
+    "C": [
+     8
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "6♣",
+   "why": "16 hp og fordelingen 4-3-5-1: 6♣. Meldingen viser: 0 konger.",
+   "en": {
+    "why": "16 HCP and the shape 4-3-5-1: 6♣. The call shows: 0 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     12,
+     11,
+     7,
+     2
+    ],
+    "H": [
+     14,
+     7,
+     2
+    ],
+    "D": [
+     14,
+     12,
+     6,
+     2
+    ],
+    "C": [
+     12,
+     11
+    ]
+   },
+   "hp": 16,
+   "sp": 17,
+   "correct": "6♣",
+   "why": "16 hp og fordelingen 4-3-4-2: 6♣. Meldingen viser: 0 konger.",
+   "en": {
+    "why": "16 HCP and the shape 4-3-4-2: 6♣. The call shows: 0 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10,
+     8
+    ],
+    "H": [
+     14,
+     12
+    ],
+    "D": [
+     12,
+     11,
+     5,
+     2
+    ],
+    "C": [
+     12,
+     7,
+     6
+    ]
+   },
+   "hp": 17,
+   "sp": 18,
+   "correct": "6♣",
+   "why": "17 hp og fordelingen 4-2-4-3: 6♣. Meldingen viser: 0 konger.",
+   "en": {
+    "why": "17 HCP and the shape 4-2-4-3: 6♣. The call shows: 0 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     12,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     11,
+     7,
+     3
+    ],
+    "D": [
+     14,
+     12,
+     11,
+     6
+    ],
+    "C": [
+     12
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "6♣",
+   "why": "16 hp og fordelingen 5-3-4-1: 6♣. Meldingen viser: 0 konger.",
+   "en": {
+    "why": "16 HCP and the shape 5-3-4-1: 6♣. The call shows: 0 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     6,
+     4
+    ],
+    "H": [
+     12
+    ],
+    "D": [
+     14,
+     12,
+     10,
+     5
+    ],
+    "C": [
+     11,
+     9,
+     5
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "6♣",
+   "why": "16 hp og fordelingen 5-1-4-3: 6♣. Meldingen viser: 0 konger.",
+   "en": {
+    "why": "16 HCP and the shape 5-1-4-3: 6♣. The call shows: 0 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     12,
+     11,
+     8,
+     5
+    ],
+    "H": [
+     14,
+     12,
+     10
+    ],
+    "D": [
+     11,
+     10,
+     8,
+     3
+    ],
+    "C": [
+     14,
+     12
+    ]
+   },
+   "hp": 16,
+   "sp": 17,
+   "correct": "6♣",
+   "why": "16 hp og fordelingen 4-3-4-2: 6♣. Meldingen viser: 0 konger.",
+   "en": {
+    "why": "16 HCP and the shape 4-3-4-2: 6♣. The call shows: 0 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     12,
+     11,
+     7,
+     6,
+     2
+    ],
+    "H": [
+     14,
+     12,
+     6
+    ],
+    "D": [
+     14,
+     11,
+     5,
+     2
+    ],
+    "C": [
+     12
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "6♣",
+   "why": "16 hp og fordelingen 5-3-4-1: 6♣. Meldingen viser: 0 konger.",
+   "en": {
+    "why": "16 HCP and the shape 5-3-4-1: 6♣. The call shows: 0 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     11,
+     9,
+     7
+    ],
+    "H": [
+     12,
+     11,
+     2
+    ],
+    "D": [
+     14,
+     12,
+     9,
+     3
+    ],
+    "C": [
+     12,
+     7
+    ]
+   },
+   "hp": 16,
+   "sp": 17,
+   "correct": "6♣",
+   "why": "16 hp og fordelingen 4-3-4-2: 6♣. Meldingen viser: 0 konger.",
+   "en": {
+    "why": "16 HCP and the shape 4-3-4-2: 6♣. The call shows: 0 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     12,
+     8,
+     6
+    ],
+    "H": [
+     12,
+     10
+    ],
+    "D": [
+     12,
+     11,
+     10,
+     9,
+     8
+    ],
+    "C": [
+     14,
+     11
+    ]
+   },
+   "hp": 16,
+   "sp": 18,
+   "correct": "6♣",
+   "why": "16 hp og fordelingen 4-2-5-2: 6♣. Meldingen viser: 0 konger.",
+   "en": {
+    "why": "16 HCP and the shape 4-2-5-2: 6♣. The call shows: 0 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     7,
+     5
+    ],
+    "H": [
+     9
+    ],
+    "D": [
+     12,
+     11,
+     10,
+     8
+    ],
+    "C": [
+     14,
+     12,
+     5
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "6♣",
+   "why": "16 hp og fordelingen 5-1-4-3: 6♣. Meldingen viser: 0 konger.",
+   "en": {
+    "why": "16 HCP and the shape 5-1-4-3: 6♣. The call shows: 0 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10,
+     9
+    ],
+    "H": [
+     12,
+     4
+    ],
+    "D": [
+     14,
+     12,
+     11,
+     3
+    ],
+    "C": [
+     12,
+     9,
+     3
+    ]
+   },
+   "hp": 17,
+   "sp": 18,
+   "correct": "6♣",
+   "why": "17 hp og fordelingen 4-2-4-3: 6♣. Meldingen viser: 0 konger.",
+   "en": {
+    "why": "17 HCP and the shape 4-2-4-3: 6♣. The call shows: 0 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10,
+     8,
+     7
+    ],
+    "H": [
+     12,
+     6,
+     4
+    ],
+    "D": [
+     14,
+     12,
+     11,
+     3
+    ],
+    "C": [
+     11
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "6♣",
+   "why": "16 hp og fordelingen 5-3-4-1: 6♣. Meldingen viser: 0 konger.",
+   "en": {
+    "why": "16 HCP and the shape 5-3-4-1: 6♣. The call shows: 0 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     12,
+     11,
+     8,
+     5
+    ],
+    "H": [
+     14,
+     12,
+     11,
+     4
+    ],
+    "D": [
+     14,
+     8,
+     5,
+     4
+    ],
+    "C": [
+     12
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "6♣",
+   "why": "16 hp og fordelingen 4-4-4-1: 6♣. Meldingen viser: 0 konger.",
+   "en": {
+    "why": "16 HCP and the shape 4-4-4-1: 6♣. The call shows: 0 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     12,
+     7,
+     4,
+     3
+    ],
+    "H": [
+     12,
+     5
+    ],
+    "D": [
+     14,
+     12,
+     11,
+     7
+    ],
+    "C": [
+     14,
+     12,
+     4
+    ]
+   },
+   "hp": 17,
+   "sp": 18,
+   "correct": "6♣",
+   "why": "17 hp og fordelingen 4-2-4-3: 6♣. Meldingen viser: 0 konger.",
+   "en": {
+    "why": "17 HCP and the shape 4-2-4-3: 6♣. The call shows: 0 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     12,
+     7,
+     6,
+     4
+    ],
+    "H": [
+     12,
+     10,
+     9
+    ],
+    "D": [
+     14,
+     12,
+     7,
+     5
+    ],
+    "C": [
+     12
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "6♣",
+   "why": "16 hp og fordelingen 5-3-4-1: 6♣. Meldingen viser: 0 konger.",
+   "en": {
+    "why": "16 HCP and the shape 5-3-4-1: 6♣. The call shows: 0 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     12,
+     7,
+     3
+    ],
+    "H": [
+     12,
+     6
+    ],
+    "D": [
+     14,
+     12,
+     9,
+     7,
+     6
+    ],
+    "C": [
+     12,
+     7
+    ]
+   },
+   "hp": 16,
+   "sp": 18,
+   "correct": "6♣",
+   "why": "16 hp og fordelingen 4-2-5-2: 6♣. Meldingen viser: 0 konger.",
+   "en": {
+    "why": "16 HCP and the shape 4-2-5-2: 6♣. The call shows: 0 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     11,
+     7,
+     5,
+     3
+    ],
+    "H": [
+     14,
+     12,
+     11,
+     4
+    ],
+    "D": [
+     14,
+     13,
+     10,
+     6
+    ],
+    "C": [
+     12
+    ]
+   },
+   "hp": 17,
+   "sp": 20,
+   "correct": "6♦",
+   "why": "17 hp og fordelingen 4-4-4-1: 6♦. Meldingen viser: 1 konge.",
+   "en": {
+    "why": "17 HCP and the shape 4-4-4-1: 6♦. The call shows: 1 king."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     8,
+     5,
+     4
+    ],
+    "H": [
+     12,
+     4
+    ],
+    "D": [
+     13,
+     12,
+     11,
+     7,
+     3
+    ],
+    "C": [
+     14,
+     9
+    ]
+   },
+   "hp": 16,
+   "sp": 18,
+   "correct": "6♦",
+   "why": "16 hp og fordelingen 4-2-5-2: 6♦. Meldingen viser: 1 konge.",
+   "en": {
+    "why": "16 HCP and the shape 4-2-5-2: 6♦. The call shows: 1 king."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     6
+    ],
+    "H": [
+     10,
+     5
+    ],
+    "D": [
+     14,
+     13,
+     10,
+     9
+    ],
+    "C": [
+     12,
+     6,
+     2
+    ]
+   },
+   "hp": 16,
+   "sp": 17,
+   "correct": "6♦",
+   "why": "16 hp og fordelingen 4-2-4-3: 6♦. Meldingen viser: 1 konge.",
+   "en": {
+    "why": "16 HCP and the shape 4-2-4-3: 6♦. The call shows: 1 king."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10,
+     9
+    ],
+    "H": [
+     11,
+     7,
+     6,
+     5
+    ],
+    "D": [
+     14,
+     13,
+     11,
+     4
+    ],
+    "C": [
+     11
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "6♦",
+   "why": "16 hp og fordelingen 4-4-4-1: 6♦. Meldingen viser: 1 konge.",
+   "en": {
+    "why": "16 HCP and the shape 4-4-4-1: 6♦. The call shows: 1 king."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     10,
+     8,
+     7
+    ],
+    "H": [
+     12,
+     5
+    ],
+    "D": [
+     13,
+     12,
+     9,
+     5
+    ],
+    "C": [
+     14,
+     12,
+     4
+    ]
+   },
+   "hp": 17,
+   "sp": 18,
+   "correct": "6♦",
+   "why": "17 hp og fordelingen 4-2-4-3: 6♦. Meldingen viser: 1 konge.",
+   "en": {
+    "why": "17 HCP and the shape 4-2-4-3: 6♦. The call shows: 1 king."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     6,
+     5,
+     4
+    ],
+    "H": [
+     13,
+     12,
+     11
+    ],
+    "D": [
+     14,
+     12,
+     6,
+     4
+    ],
+    "C": [
+     12,
+     7
+    ]
+   },
+   "hp": 18,
+   "sp": 19,
+   "correct": "6♦",
+   "why": "18 hp og fordelingen 4-3-4-2: 6♦. Meldingen viser: 1 konge.",
+   "en": {
+    "why": "18 HCP and the shape 4-3-4-2: 6♦. The call shows: 1 king."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     13,
+     11,
+     10,
+     2
+    ],
+    "H": [
+     12
+    ],
+    "D": [
+     14,
+     11,
+     8,
+     4
+    ],
+    "C": [
+     14,
+     12,
+     10,
+     8
+    ]
+   },
+   "hp": 17,
+   "sp": 20,
+   "correct": "6♦",
+   "why": "17 hp og fordelingen 4-1-4-4: 6♦. Meldingen viser: 1 konge.",
+   "en": {
+    "why": "17 HCP and the shape 4-1-4-4: 6♦. The call shows: 1 king."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10,
+     7
+    ],
+    "H": [
+     6
+    ],
+    "D": [
+     12,
+     10,
+     5,
+     3,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     12
+    ]
+   },
+   "hp": 17,
+   "sp": 20,
+   "correct": "6♦",
+   "why": "17 hp og fordelingen 4-1-5-3: 6♦. Meldingen viser: 1 konge.",
+   "en": {
+    "why": "17 HCP and the shape 4-1-5-3: 6♦. The call shows: 1 king."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10,
+     9,
+     8
+    ],
+    "H": [
+     11,
+     10,
+     4
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     11
+    ],
+    "C": [
+     9
+    ]
+   },
+   "hp": 17,
+   "sp": 20,
+   "correct": "6♦",
+   "why": "17 hp og fordelingen 5-3-4-1: 6♦. Meldingen viser: 1 konge.",
+   "en": {
+    "why": "17 HCP and the shape 5-3-4-1: 6♦. The call shows: 1 king."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     9
+    ],
+    "H": [
+     14,
+     10
+    ],
+    "D": [
+     12,
+     10,
+     6,
+     4,
+     3
+    ],
+    "C": [
+     12,
+     8
+    ]
+   },
+   "hp": 16,
+   "sp": 18,
+   "correct": "6♦",
+   "why": "16 hp og fordelingen 4-2-5-2: 6♦. Meldingen viser: 1 konge.",
+   "en": {
+    "why": "16 HCP and the shape 4-2-5-2: 6♦. The call shows: 1 king."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     12,
+     7,
+     2
+    ],
+    "H": [
+     9,
+     2
+    ],
+    "D": [
+     13,
+     11,
+     8,
+     5
+    ],
+    "C": [
+     14,
+     12,
+     5
+    ]
+   },
+   "hp": 16,
+   "sp": 17,
+   "correct": "6♦",
+   "why": "16 hp og fordelingen 4-2-4-3: 6♦. Meldingen viser: 1 konge.",
+   "en": {
+    "why": "16 HCP and the shape 4-2-4-3: 6♦. The call shows: 1 king."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     13,
+     11,
+     6,
+     2
+    ],
+    "H": [
+     11,
+     6
+    ],
+    "D": [
+     14,
+     12,
+     9,
+     2
+    ],
+    "C": [
+     14,
+     12,
+     4
+    ]
+   },
+   "hp": 17,
+   "sp": 18,
+   "correct": "6♦",
+   "why": "17 hp og fordelingen 4-2-4-3: 6♦. Meldingen viser: 1 konge.",
+   "en": {
+    "why": "17 HCP and the shape 4-2-4-3: 6♦. The call shows: 1 king."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     9
+    ],
+    "H": [
+     14,
+     10,
+     7
+    ],
+    "D": [
+     12,
+     10,
+     8,
+     6
+    ],
+    "C": [
+     13,
+     7
+    ]
+   },
+   "hp": 16,
+   "sp": 17,
+   "correct": "6♦",
+   "why": "16 hp og fordelingen 4-3-4-2: 6♦. Meldingen viser: 1 konge.",
+   "en": {
+    "why": "16 HCP and the shape 4-3-4-2: 6♦. The call shows: 1 king."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     11,
+     10,
+     7,
+     4
+    ],
+    "H": [
+     11
+    ],
+    "D": [
+     14,
+     13,
+     11,
+     2
+    ],
+    "C": [
+     12,
+     6,
+     4
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "6♦",
+   "why": "16 hp og fordelingen 5-1-4-3: 6♦. Meldingen viser: 1 konge.",
+   "en": {
+    "why": "16 HCP and the shape 5-1-4-3: 6♦. The call shows: 1 king."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     9,
+     5,
+     2
+    ],
+    "H": [
+     12,
+     7,
+     6
+    ],
+    "D": [
+     14,
+     12,
+     11,
+     5,
+     2
+    ],
+    "C": [
+     13
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "6♦",
+   "why": "16 hp og fordelingen 4-3-5-1: 6♦. Meldingen viser: 1 konge.",
+   "en": {
+    "why": "16 HCP and the shape 4-3-5-1: 6♦. The call shows: 1 king."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     12,
+     10,
+     9,
+     6
+    ],
+    "H": [
+     7
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     11,
+     4
+    ],
+    "C": [
+     14,
+     7,
+     4
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "6♦",
+   "why": "16 hp og fordelingen 4-1-5-3: 6♦. Meldingen viser: 1 konge.",
+   "en": {
+    "why": "16 HCP and the shape 4-1-5-3: 6♦. The call shows: 1 king."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     2
+    ],
+    "H": [
+     9
+    ],
+    "D": [
+     12,
+     10,
+     9,
+     3,
+     2
+    ],
+    "C": [
+     14,
+     12,
+     8
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "6♦",
+   "why": "16 hp og fordelingen 4-1-5-3: 6♦. Meldingen viser: 1 konge.",
+   "en": {
+    "why": "16 HCP and the shape 4-1-5-3: 6♦. The call shows: 1 king."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     11,
+     6,
+     4,
+     3
+    ],
+    "H": [
+     14,
+     11
+    ],
+    "D": [
+     13,
+     12,
+     11,
+     9
+    ],
+    "C": [
+     9,
+     4
+    ]
+   },
+   "hp": 16,
+   "sp": 18,
+   "correct": "6♦",
+   "why": "16 hp og fordelingen 5-2-4-2: 6♦. Meldingen viser: 1 konge.",
+   "en": {
+    "why": "16 HCP and the shape 5-2-4-2: 6♦. The call shows: 1 king."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     10
+    ],
+    "H": [
+     12,
+     10,
+     9
+    ],
+    "D": [
+     14,
+     7,
+     6,
+     4
+    ],
+    "C": [
+     11,
+     8
+    ]
+   },
+   "hp": 16,
+   "sp": 17,
+   "correct": "6♦",
+   "why": "16 hp og fordelingen 4-3-4-2: 6♦. Meldingen viser: 1 konge.",
+   "en": {
+    "why": "16 HCP and the shape 4-3-4-2: 6♦. The call shows: 1 king."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     12,
+     9,
+     4
+    ],
+    "H": [
+     13,
+     10,
+     5,
+     3,
+     2
+    ],
+    "D": [
+     14,
+     13,
+     10,
+     7
+    ],
+    "C": []
+   },
+   "hp": 16,
+   "sp": 21,
+   "correct": "6♥",
+   "why": "16 hp og fordelingen 4-5-4-0: 6♥. Meldingen viser: 2 konger.",
+   "en": {
+    "why": "16 HCP and the shape 4-5-4-0: 6♥. The call shows: 2 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     11,
+     10,
+     5,
+     4
+    ],
+    "H": [
+     14,
+     13,
+     2
+    ],
+    "D": [
+     14,
+     12,
+     8,
+     3
+    ],
+    "C": [
+     13,
+     2
+    ]
+   },
+   "hp": 17,
+   "sp": 18,
+   "correct": "6♥",
+   "why": "17 hp og fordelingen 4-3-4-2: 6♥. Meldingen viser: 2 konger.",
+   "en": {
+    "why": "17 HCP and the shape 4-3-4-2: 6♥. The call shows: 2 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     13,
+     9,
+     3,
+     2
+    ],
+    "H": [
+     3
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     9,
+     8
+    ],
+    "C": [
+     14,
+     9,
+     8
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "6♥",
+   "why": "16 hp og fordelingen 4-1-5-3: 6♥. Meldingen viser: 2 konger.",
+   "en": {
+    "why": "16 HCP and the shape 4-1-5-3: 6♥. The call shows: 2 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     13,
+     12,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     13,
+     12,
+     4,
+     3
+    ],
+    "C": [
+     14,
+     9,
+     5
+    ]
+   },
+   "hp": 18,
+   "sp": 21,
+   "correct": "6♥",
+   "why": "18 hp og fordelingen 5-1-4-3: 6♥. Meldingen viser: 2 konger.",
+   "en": {
+    "why": "18 HCP and the shape 5-1-4-3: 6♥. The call shows: 2 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     13,
+     9,
+     4,
+     2
+    ],
+    "H": [
+     14,
+     7,
+     5
+    ],
+    "D": [
+     13,
+     12,
+     10,
+     6,
+     2
+    ],
+    "C": [
+     14
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "6♥",
+   "why": "16 hp og fordelingen 4-3-5-1: 6♥. Meldingen viser: 2 konger.",
+   "en": {
+    "why": "16 HCP and the shape 4-3-5-1: 6♥. The call shows: 2 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     3,
+     2
+    ],
+    "H": [
+     10,
+     3
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     11,
+     7,
+     3
+    ],
+    "C": [
+     10
+    ]
+   },
+   "hp": 17,
+   "sp": 21,
+   "correct": "6♥",
+   "why": "17 hp og fordelingen 4-2-6-1: 6♥. Meldingen viser: 2 konger.",
+   "en": {
+    "why": "17 HCP and the shape 4-2-6-1: 6♥. The call shows: 2 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     10,
+     8,
+     7
+    ],
+    "H": [
+     14,
+     3
+    ],
+    "D": [
+     13,
+     12,
+     9,
+     4,
+     3,
+     2
+    ],
+    "C": [
+     13
+    ]
+   },
+   "hp": 16,
+   "sp": 20,
+   "correct": "6♥",
+   "why": "16 hp og fordelingen 4-2-6-1: 6♥. Meldingen viser: 2 konger.",
+   "en": {
+    "why": "16 HCP and the shape 4-2-6-1: 6♥. The call shows: 2 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     11,
+     9,
+     8,
+     7
+    ],
+    "H": [
+     13,
+     4
+    ],
+    "D": [
+     14,
+     13,
+     6,
+     3
+    ],
+    "C": [
+     11,
+     4
+    ]
+   },
+   "hp": 16,
+   "sp": 18,
+   "correct": "6♥",
+   "why": "16 hp og fordelingen 5-2-4-2: 6♥. Meldingen viser: 2 konger.",
+   "en": {
+    "why": "16 HCP and the shape 5-2-4-2: 6♥. The call shows: 2 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     4,
+     2
+    ],
+    "H": [],
+    "D": [
+     14,
+     11,
+     10,
+     4
+    ],
+    "C": [
+     13,
+     6,
+     5,
+     2
+    ]
+   },
+   "hp": 16,
+   "sp": 21,
+   "correct": "6♥",
+   "why": "16 hp og fordelingen 5-0-4-4: 6♥. Meldingen viser: 2 konger.",
+   "en": {
+    "why": "16 HCP and the shape 5-0-4-4: 6♥. The call shows: 2 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     5,
+     4
+    ],
+    "H": [
+     8
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     10
+    ],
+    "C": [
+     7,
+     6,
+     3
+    ]
+   },
+   "hp": 18,
+   "sp": 21,
+   "correct": "6♥",
+   "why": "18 hp og fordelingen 5-1-4-3: 6♥. Meldingen viser: 2 konger.",
+   "en": {
+    "why": "18 HCP and the shape 5-1-4-3: 6♥. The call shows: 2 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     5,
+     4
+    ],
+    "H": [
+     12,
+     9,
+     6,
+     2
+    ],
+    "D": [
+     14,
+     13,
+     12,
+     2
+    ],
+    "C": [
+     5
+    ]
+   },
+   "hp": 18,
+   "sp": 21,
+   "correct": "6♥",
+   "why": "18 hp og fordelingen 4-4-4-1: 6♥. Meldingen viser: 2 konger.",
+   "en": {
+    "why": "18 HCP and the shape 4-4-4-1: 6♥. The call shows: 2 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     13,
+     11,
+     7,
+     3
+    ],
+    "H": [
+     10
+    ],
+    "D": [
+     14,
+     9,
+     7,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     11,
+     7
+    ]
+   },
+   "hp": 16,
+   "sp": 19,
+   "correct": "6♥",
+   "why": "16 hp og fordelingen 4-1-4-4: 6♥. Meldingen viser: 2 konger.",
+   "en": {
+    "why": "16 HCP and the shape 4-1-4-4: 6♥. The call shows: 2 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     13,
+     12,
+     9,
+     8
+    ],
+    "H": [
+     14,
+     10,
+     7
+    ],
+    "D": [
+     14,
+     11,
+     9,
+     6
+    ],
+    "C": [
+     13,
+     5
+    ]
+   },
+   "hp": 17,
+   "sp": 18,
+   "correct": "6♥",
+   "why": "17 hp og fordelingen 4-3-4-2: 6♥. Meldingen viser: 2 konger.",
+   "en": {
+    "why": "17 HCP and the shape 4-3-4-2: 6♥. The call shows: 2 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     9,
+     7,
+     4
+    ],
+    "H": [
+     13,
+     11,
+     8
+    ],
+    "D": [
+     14,
+     13,
+     4,
+     3
+    ],
+    "C": [
+     12,
+     7
+    ]
+   },
+   "hp": 17,
+   "sp": 18,
+   "correct": "6♥",
+   "why": "17 hp og fordelingen 4-3-4-2: 6♥. Meldingen viser: 2 konger.",
+   "en": {
+    "why": "17 HCP and the shape 4-3-4-2: 6♥. The call shows: 2 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     11,
+     9,
+     5,
+     3
+    ],
+    "H": [
+     13,
+     12,
+     10,
+     6
+    ],
+    "D": [
+     14,
+     13,
+     6,
+     2
+    ],
+    "C": []
+   },
+   "hp": 17,
+   "sp": 22,
+   "correct": "6♥",
+   "why": "17 hp og fordelingen 5-4-4-0: 6♥. Meldingen viser: 2 konger.",
+   "en": {
+    "why": "17 HCP and the shape 5-4-4-0: 6♥. The call shows: 2 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     9,
+     7
+    ],
+    "H": [
+     14,
+     12,
+     8
+    ],
+    "D": [
+     13,
+     11,
+     10,
+     7,
+     2
+    ],
+    "C": [
+     5
+    ]
+   },
+   "hp": 17,
+   "sp": 20,
+   "correct": "6♥",
+   "why": "17 hp og fordelingen 4-3-5-1: 6♥. Meldingen viser: 2 konger.",
+   "en": {
+    "why": "17 HCP and the shape 4-3-5-1: 6♥. The call shows: 2 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     10,
+     8,
+     5,
+     4
+    ],
+    "H": [
+     13,
+     12,
+     11
+    ],
+    "D": [
+     14,
+     13,
+     8,
+     5
+    ],
+    "C": [
+     14,
+     5
+    ]
+   },
+   "hp": 17,
+   "sp": 18,
+   "correct": "6♥",
+   "why": "17 hp og fordelingen 4-3-4-2: 6♥. Meldingen viser: 2 konger.",
+   "en": {
+    "why": "17 HCP and the shape 4-3-4-2: 6♥. The call shows: 2 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     10,
+     5,
+     4
+    ],
+    "H": [
+     9,
+     8
+    ],
+    "D": [
+     14,
+     13,
+     11,
+     4
+    ],
+    "C": [
+     11,
+     9
+    ]
+   },
+   "hp": 16,
+   "sp": 18,
+   "correct": "6♥",
+   "why": "16 hp og fordelingen 5-2-4-2: 6♥. Meldingen viser: 2 konger.",
+   "en": {
+    "why": "16 HCP and the shape 5-2-4-2: 6♥. The call shows: 2 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     9,
+     2
+    ],
+    "H": [
+     14,
+     7
+    ],
+    "D": [
+     14,
+     9,
+     4,
+     3
+    ],
+    "C": [
+     13,
+     11
+    ]
+   },
+   "hp": 18,
+   "sp": 20,
+   "correct": "6♥",
+   "why": "18 hp og fordelingen 5-2-4-2: 6♥. Meldingen viser: 2 konger.",
+   "en": {
+    "why": "18 HCP and the shape 5-2-4-2: 6♥. The call shows: 2 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     9,
+     3
+    ],
+    "H": [
+     13,
+     11,
+     8
+    ],
+    "D": [
+     14,
+     13,
+     10,
+     6
+    ],
+    "C": [
+     10,
+     5
+    ]
+   },
+   "hp": 18,
+   "sp": 19,
+   "correct": "6♠",
+   "why": "18 hp og fordelingen 4-3-4-2: 6♠. Meldingen viser: 3 konger.",
+   "en": {
+    "why": "18 HCP and the shape 4-3-4-2: 6♠. The call shows: 3 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     13,
+     10,
+     5,
+     4,
+     3
+    ],
+    "H": [
+     14,
+     3
+    ],
+    "D": [
+     14,
+     13,
+     7,
+     4
+    ],
+    "C": [
+     13,
+     4
+    ]
+   },
+   "hp": 17,
+   "sp": 19,
+   "correct": "6♠",
+   "why": "17 hp og fordelingen 5-2-4-2: 6♠. Meldingen viser: 3 konger.",
+   "en": {
+    "why": "17 HCP and the shape 5-2-4-2: 6♠. The call shows: 3 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     8,
+     4
+    ],
+    "H": [
+     3
+    ],
+    "D": [
+     14,
+     13,
+     9,
+     7,
+     6
+    ],
+    "C": [
+     13,
+     9,
+     5
+    ]
+   },
+   "hp": 17,
+   "sp": 20,
+   "correct": "6♠",
+   "why": "17 hp og fordelingen 4-1-5-3: 6♠. Meldingen viser: 3 konger.",
+   "en": {
+    "why": "17 HCP and the shape 4-1-5-3: 6♠. The call shows: 3 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     6,
+     5
+    ],
+    "H": [
+     14,
+     11,
+     3
+    ],
+    "D": [
+     13,
+     6,
+     5,
+     2
+    ],
+    "C": [
+     13,
+     3
+    ]
+   },
+   "hp": 18,
+   "sp": 19,
+   "correct": "6♠",
+   "why": "18 hp og fordelingen 4-3-4-2: 6♠. Meldingen viser: 3 konger.",
+   "en": {
+    "why": "18 HCP and the shape 4-3-4-2: 6♠. The call shows: 3 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     7,
+     5
+    ],
+    "H": [
+     13,
+     8
+    ],
+    "D": [
+     13,
+     11,
+     10,
+     6
+    ],
+    "C": [
+     14,
+     6,
+     5
+    ]
+   },
+   "hp": 18,
+   "sp": 19,
+   "correct": "6♠",
+   "why": "18 hp og fordelingen 4-2-4-3: 6♠. Meldingen viser: 3 konger.",
+   "en": {
+    "why": "18 HCP and the shape 4-2-4-3: 6♠. The call shows: 3 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     7,
+     5
+    ],
+    "H": [
+     10
+    ],
+    "D": [
+     14,
+     13,
+     9,
+     6,
+     4
+    ],
+    "C": [
+     13,
+     8,
+     2
+    ]
+   },
+   "hp": 17,
+   "sp": 20,
+   "correct": "6♠",
+   "why": "17 hp og fordelingen 4-1-5-3: 6♠. Meldingen viser: 3 konger.",
+   "en": {
+    "why": "17 HCP and the shape 4-1-5-3: 6♠. The call shows: 3 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     13,
+     11,
+     5,
+     3
+    ],
+    "H": [
+     13,
+     5,
+     4
+    ],
+    "D": [
+     14,
+     13,
+     8,
+     5
+    ],
+    "C": [
+     14,
+     4
+    ]
+   },
+   "hp": 18,
+   "sp": 19,
+   "correct": "6♠",
+   "why": "18 hp og fordelingen 4-3-4-2: 6♠. Meldingen viser: 3 konger.",
+   "en": {
+    "why": "18 HCP and the shape 4-3-4-2: 6♠. The call shows: 3 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     8,
+     5
+    ],
+    "H": [
+     13
+    ],
+    "D": [
+     13,
+     11,
+     9,
+     5,
+     4
+    ],
+    "C": [
+     14,
+     8,
+     7
+    ]
+   },
+   "hp": 18,
+   "sp": 21,
+   "correct": "6♠",
+   "why": "18 hp og fordelingen 4-1-5-3: 6♠. Meldingen viser: 3 konger.",
+   "en": {
+    "why": "18 HCP and the shape 4-1-5-3: 6♠. The call shows: 3 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     3
+    ],
+    "H": [
+     13,
+     8,
+     5,
+     4
+    ],
+    "D": [
+     14,
+     13,
+     8,
+     5
+    ],
+    "C": [
+     6
+    ]
+   },
+   "hp": 18,
+   "sp": 21,
+   "correct": "6♠",
+   "why": "18 hp og fordelingen 4-4-4-1: 6♠. Meldingen viser: 3 konger.",
+   "en": {
+    "why": "18 HCP and the shape 4-4-4-1: 6♠. The call shows: 3 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     9,
+     8
+    ],
+    "H": [
+     9
+    ],
+    "D": [
+     14,
+     13,
+     7,
+     6,
+     4
+    ],
+    "C": [
+     13,
+     9,
+     7
+    ]
+   },
+   "hp": 17,
+   "sp": 20,
+   "correct": "6♠",
+   "why": "17 hp og fordelingen 4-1-5-3: 6♠. Meldingen viser: 3 konger.",
+   "en": {
+    "why": "17 HCP and the shape 4-1-5-3: 6♠. The call shows: 3 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     13,
+     10,
+     7,
+     5
+    ],
+    "H": [
+     13,
+     9,
+     8
+    ],
+    "D": [
+     14,
+     13,
+     11,
+     2
+    ],
+    "C": [
+     14,
+     6
+    ]
+   },
+   "hp": 18,
+   "sp": 19,
+   "correct": "6♠",
+   "why": "18 hp og fordelingen 4-3-4-2: 6♠. Meldingen viser: 3 konger.",
+   "en": {
+    "why": "18 HCP and the shape 4-3-4-2: 6♠. The call shows: 3 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     6
+    ],
+    "H": [
+     14,
+     8,
+     2
+    ],
+    "D": [
+     13,
+     10,
+     4,
+     3
+    ],
+    "C": [
+     13,
+     6
+    ]
+   },
+   "hp": 18,
+   "sp": 19,
+   "correct": "6♠",
+   "why": "18 hp og fordelingen 4-3-4-2: 6♠. Meldingen viser: 3 konger.",
+   "en": {
+    "why": "18 HCP and the shape 4-3-4-2: 6♠. The call shows: 3 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     10,
+     4
+    ],
+    "H": [],
+    "D": [
+     14,
+     13,
+     11,
+     10,
+     9
+    ],
+    "C": [
+     13,
+     9,
+     8,
+     2
+    ]
+   },
+   "hp": 18,
+   "sp": 23,
+   "correct": "6♠",
+   "why": "18 hp og fordelingen 4-0-5-4: 6♠. Meldingen viser: 3 konger.",
+   "en": {
+    "why": "18 HCP and the shape 4-0-5-4: 6♠. The call shows: 3 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     10,
+     9,
+     5
+    ],
+    "H": [
+     6
+    ],
+    "D": [
+     13,
+     10,
+     6,
+     3
+    ],
+    "C": [
+     14,
+     13,
+     7
+    ]
+   },
+   "hp": 17,
+   "sp": 20,
+   "correct": "6♠",
+   "why": "17 hp og fordelingen 5-1-4-3: 6♠. Meldingen viser: 3 konger.",
+   "en": {
+    "why": "17 HCP and the shape 5-1-4-3: 6♠. The call shows: 3 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     3,
+     2
+    ],
+    "H": [
+     13,
+     4
+    ],
+    "D": [
+     14,
+     13,
+     11,
+     9
+    ],
+    "C": [
+     9,
+     5,
+     4
+    ]
+   },
+   "hp": 18,
+   "sp": 19,
+   "correct": "6♠",
+   "why": "18 hp og fordelingen 4-2-4-3: 6♠. Meldingen viser: 3 konger.",
+   "en": {
+    "why": "18 HCP and the shape 4-2-4-3: 6♠. The call shows: 3 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     3
+    ],
+    "H": [
+     13,
+     6,
+     4
+    ],
+    "D": [
+     13,
+     9,
+     5,
+     4
+    ],
+    "C": [
+     14,
+     6
+    ]
+   },
+   "hp": 18,
+   "sp": 19,
+   "correct": "6♠",
+   "why": "18 hp og fordelingen 4-3-4-2: 6♠. Meldingen viser: 3 konger.",
+   "en": {
+    "why": "18 HCP and the shape 4-3-4-2: 6♠. The call shows: 3 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     4,
+     3
+    ],
+    "H": [
+     13,
+     4
+    ],
+    "D": [
+     14,
+     8,
+     5,
+     3
+    ],
+    "C": [
+     13,
+     7,
+     6
+    ]
+   },
+   "hp": 17,
+   "sp": 18,
+   "correct": "6♠",
+   "why": "17 hp og fordelingen 4-2-4-3: 6♠. Meldingen viser: 3 konger.",
+   "en": {
+    "why": "17 HCP and the shape 4-2-4-3: 6♠. The call shows: 3 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     13,
+     9,
+     3
+    ],
+    "H": [
+     14,
+     10,
+     8,
+     6
+    ],
+    "D": [
+     13,
+     9,
+     8,
+     3
+    ],
+    "C": [
+     13
+    ]
+   },
+   "hp": 17,
+   "sp": 20,
+   "correct": "6♠",
+   "why": "17 hp og fordelingen 4-4-4-1: 6♠. Meldingen viser: 3 konger.",
+   "en": {
+    "why": "17 HCP and the shape 4-4-4-1: 6♠. The call shows: 3 kings."
+   }
+  },
+  {
+   "situation": "bw_konge",
+   "hand": {
+    "S": [
+     14,
+     10,
+     8,
+     2
+    ],
+    "H": [
+     13
+    ],
+    "D": [
+     13,
+     10,
+     9,
+     4,
+     3,
+     2
+    ],
+    "C": [
+     14,
+     13
+    ]
+   },
+   "hp": 17,
+   "sp": 21,
+   "correct": "6♠",
+   "why": "17 hp og fordelingen 4-1-6-2: 6♠. Meldingen viser: 3 konger.",
+   "en": {
+    "why": "17 HCP and the shape 4-1-6-2: 6♠. The call shows: 3 kings."
+   }
+  }
+ ]
+}

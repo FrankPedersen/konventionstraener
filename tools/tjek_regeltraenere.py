@@ -19,7 +19,8 @@ TRAENERE = {'ostot': 'ostot', 'usp': 'usp', 'minor-swiss': 'minor_swiss',
             'koebenhavn': 'koebenhavn', 'garbage-stayman': 'garbage_stayman', 'kelsey': 'kelsey', 'pointsvar-2kl': 'pointsvar_2kl',
             'maksimaldobling': 'maksimaldobling', 'strafpas': 'strafpas', 'udspilsdirigerende-dobling': 'udspilsdirigerende_dobling',
             'svar-2nt': 'svar_2nt', 'dopi-ropi': 'dopi_ropi', 'stayman-invit': 'stayman_invit',
-            'minorwood': 'minorwood', 'mixed-raise': 'mixed_raise', 'walsh': 'walsh', 'bart': 'bart'}
+            'minorwood': 'minorwood', 'mixed-raise': 'mixed_raise', 'walsh': 'walsh', 'bart': 'bart', 'blackwood': 'blackwood',
+            'transfer-walsh': 'transfer_walsh', 'overfoeringer-2nt': 'overfoeringer_2nt'}
 fejl = []
 liste = {k['id']: k for k in json.load(open(os.path.join(ROD, 'data', 'konventioner.json'), encoding='utf-8'))}
 
