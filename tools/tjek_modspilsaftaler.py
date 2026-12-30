@@ -40,9 +40,9 @@ SRC = ROD / 'tools' / 'konventionskort.src.html'
 SPEC = next((p for p in [ROD / 'SPEC-modspilsaftaler.md', ROD / 'docs' / 'specs' / 'SPEC-modspilsaftaler.md'] if p.exists()), None)
 
 RELATEREDE = {
-    'udspil-sans': ['Udspil'], 'udspil-farve': ['Udspil'], 'honnoerudspil': ['Udspil'],
-    'kald': ['Markeringer'], 'laengde': ['Markeringer'], 'afkast': ['Markeringer', 'Lavinthal'], 'forsinket': ['Markeringer'],
-    'senere-udspil': ['Udspil'], 'makkers-farve': ['Udspil'],
+    'udspil-sans': ['#udspil'], 'udspil-farve': ['#udspil'], 'honnoerudspil': ['#udspil'],
+    'kald': ['#markeringer'], 'laengde': ['#markeringer'], 'afkast': ['#markeringer', '#lavinthal'], 'forsinket': ['#markeringer'],
+    'senere-udspil': ['#udspil'], 'makkers-farve': ['#udspil'],
 }
 UDSPIL_ART = {'udspil-sans': 'sans', 'udspil-farve': 'farve'}
 VAERDI = {'E': 14, 'K': 13, 'D': 12, 'B': 11}

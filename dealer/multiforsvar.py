@@ -158,16 +158,16 @@ def rebid_plauken(hand, hp):
         return "3♣", tx(f"{hp} hp er god multi (8–10): 3♣. Makker kan spørge efter farven med 3♦.",
                         f"{hp} HCP is a good multi (8–10): 3♣. Partner can ask for the suit with 3♦.")
     call = "3♦" if M == 'H' else "3♥"
-    return call, tx(f"{hp} hp er dårlig multi (6–7): {call} er transfer til {SUIT_NAME[M]} – "
+    return call, tx(f"{hp} hp er dårlig multi (6–7): {call} er en overføring til {SUIT_NAME[M]} – "
                     f"3♦ viser hjerter, 3♥ viser spar.",
                     f"{hp} HCP is a poor multi (6–7): {call} is a transfer to {SUIT_NAME_EN[M]} – "
                     f"3♦ shows hearts, 3♥ shows spades.")
 
 def rebid_plauken_relay(hand, hp):
-    """1NT – 2♦ – pas – 2NT – pas – 3♣ – pas – 3♦ – pas – ? : transfer."""
+    """1NT – 2♦ – pas – 2NT – pas – 3♣ – pas – 3♦ – pas – ? : overføring."""
     M = multi_major(lengths_of(hand))
     call = "3♠" if M == 'H' else "3♥"
-    return call, tx(f"3♦ beder om farven. Svaret er transfer: 3♠ = hjerter, 3♥ = spar. Din farve er {SUIT_NAME[M]}: {call}.",
+    return call, tx(f"3♦ beder om farven. Svaret er en overføring: 3♠ = hjerter, 3♥ = spar. Din farve er {SUIT_NAME[M]}: {call}.",
                     f"3♦ asks for the suit. The answer is a transfer: 3♠ = hearts, 3♥ = spades. Your suit is {SUIT_NAME_EN[M]}: {call}.")
 
 # --- Svarer --------------------------------------------------------------------------
@@ -299,7 +299,7 @@ BONUS = {
                       "2♦ is multi: a six-card suit in an unknown major, weaker than the other overcalls, about 6–10 HCP.")},
     "plauken": {"q": tx("Hvad er 2NT efter makkers 2♦ (Plauken)?", "What is 2NT after partner's 2♦ (Plauken)?"), "correct": RELAE,
                 "options": [RELAE, tx("Naturligt, 11–12 hp", "Natural, 11–12 HCP"), tx("Spørger efter minoren", "Asks for the minor")],
-                "why": tx("2NT er stærkt relæ: udgangsinteresse, uanset hvilken major multi-melderen har. 3♣ viser god multi, 3♦/3♥ dårlig multi som transfer.",
+                "why": tx("2NT er stærkt relæ: udgangsinteresse, uanset hvilken major multi-melderen har. 3♣ viser god multi, 3♦/3♥ dårlig multi som overføring.",
                           "2NT is a strong relay: game interest whichever major the multi bidder holds. "
                           "3♣ shows a good multi, 3♦/3♥ a poor multi as a transfer.")},
     "2hj": {"q": tx("Hvad viser 2♥ i Multiforsvar?", "What does 2♥ show in the Multi defence?"), "correct": HJ,

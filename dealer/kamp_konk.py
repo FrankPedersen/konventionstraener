@@ -230,7 +230,7 @@ B_UT9 = {"q": tx("Gælder Stayman og overføringer, når modparten melder ind ov
                  "Do Stayman and transfers apply when the opponents overcall partner's 1NT?"),
          "correct": C_UT9,
          "options": [C_UT9, tx("Ja, uændret", "Yes, unchanged"), tx("Kun Stayman", "Only Stayman")],
-         "why": tx("Stayman og transfers bortfalder efter en indmelding. Ny farve billigst er ønske om at spille, spring er krav, og overmelding i fjendens farve søger hold.",
+         "why": tx("Stayman og overføringer bortfalder efter en indmelding. Ny farve billigst er ønske om at spille, spring er krav, og overmelding i fjendens farve søger hold.",
                    "Stayman and transfers are off after an overcall. A new suit at the cheapest level is to play, a jump is forcing, "
                    "and a cue-bid in the opponents' suit asks for a stopper.")}
 

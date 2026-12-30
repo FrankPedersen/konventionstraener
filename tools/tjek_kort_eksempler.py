@@ -12,6 +12,8 @@ import sys
 
 ROD = pathlib.Path(__file__).resolve().parent.parent
 HP = {14: 4, 13: 3, 12: 2, 11: 1}
+# Nogle puljer skriver doblingen "Dobl"; kortene skriver "X".
+x_for_dobl = lambda forloeb: [['X' if m == 'Dobl' else m for m in x] for x in forloeb]
 norm = lambda h: {f: sorted(h.get(f, []), reverse=True) for f in 'SHDC'}
 
 index = json.loads((ROD / 'data/kort/index.json').read_text(encoding='utf-8'))
@@ -34,11 +36,11 @@ for kid in ids:
             if int(n) != hp:
                 fejl.append(f'{navn}: forklaringen siger {n} hp, hånden har {hp} hp')
         forloeb = [list(x) for x in e['auction'][:-1]]
-        sit = [s for s, v in pool['situations'].items() if [list(x) for x in v['auction']] == forloeb]
+        sit = [s for s, v in pool['situations'].items() if x_for_dobl(v['auction']) == x_for_dobl(forloeb)]
         match = [h for h in pool['hands'] if h.get('situation') in sit and norm(h['hand']) == norm(e['haand'])]
         if not match:
             advarsler.append(f'{navn}: hånden findes ikke i {pool_sti}')
-        elif match[0].get('correct') != e['svar']:
+        elif {'Dobl': 'X'}.get(match[0].get('correct'), match[0].get('correct')) != e['svar']:
             fejl.append(f"{navn}: kortet siger {e['svar']}, puljen siger {match[0].get('correct')}")
 
 for a in advarsler:

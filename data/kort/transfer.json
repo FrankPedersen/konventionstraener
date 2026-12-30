@@ -26,27 +26,27 @@
     "tekst": "Makker åbner 1NT, og modparten passer.",
     "gaelderFor": "Uforstyrret 1NT-åbning"
   },
-  "kortfortalt": "2♦ og 2♥ beder åbner melde farven lige over; 2♠ og 3♣ er minortransfer til klør og ruder. Med 4-korts støtte og 17 hp springer åbner i majoren (superaccept).",
+  "kortfortalt": "2♦ og 2♥ beder åbner melde farven lige over; 2♠ og 3♣ er en minoroverføring til klør og ruder. Med 4-korts støtte og 17 hp springer åbner i majoren (superaccept).",
   "meldinger": [
     {
       "bud": "2♦",
       "noegle": "gul",
-      "viser": "Transfer til hjerter: 5+ hjerter"
+      "viser": "Overføring til hjerter: 5+ hjerter"
     },
     {
       "bud": "2♥",
       "noegle": "gul",
-      "viser": "Transfer til spar: 5+ spar"
+      "viser": "Overføring til spar: 5+ spar"
     },
     {
       "bud": "2♠",
       "noegle": "gul",
-      "viser": "Minortransfer til klør: 6+ klør"
+      "viser": "Minoroverføring til klør: 6+ klør"
     },
     {
       "bud": "3♣",
       "noegle": "gul",
-      "viser": "Minortransfer til ruder: 6+ ruder"
+      "viser": "Minoroverføring til ruder: 6+ ruder"
     }
   ],
   "fortsaettelser": [
@@ -117,7 +117,7 @@
         {
           "bud": "3♣ / 3♦",
           "noegle": "gron",
-          "viser": "Fuldfører altid minortransferen"
+          "viser": "Fuldfører altid minoroverføringen"
         }
       ]
     }
@@ -126,12 +126,12 @@
     {
       "situation": "Modparten dobler 1NT",
       "noegle": "gul",
-      "regel": "Transfer gælder fortsat."
+      "regel": "Overføring gælder fortsat."
     },
     {
       "situation": "Modparten melder ind i farve",
       "noegle": "gra",
-      "regel": "Transfer bortfalder. Med 10+ hp uden hold i deres farve dobler svarer; åbner melder 3NT med hold, ellers melder begge de fire farver nedefra, til der er fundet fit."
+      "regel": "Overføring bortfalder. Med 10+ hp uden hold i deres farve dobler svarer; åbner melder 3NT med hold, ellers melder begge de fire farver nedefra, til der er fundet fit."
     }
   ],
   "eksempler": [
@@ -174,7 +174,7 @@
         ]
       },
       "svar": "2♦",
-      "forklaring": "6 hjerter: 2♦ er transfer, og makker melder 2♥."
+      "forklaring": "6 hjerter: 2♦ er en overføring, og makker melder 2♥."
     },
     {
       "auction": [
@@ -215,7 +215,7 @@
         ]
       },
       "svar": "2♠",
-      "forklaring": "6 klør og ingen 4-farve i major: 2♠ er minortransfer til klør."
+      "forklaring": "6 klør og ingen 4-farve i major: 2♠ er en minoroverføring til klør."
     },
     {
       "auction": [
@@ -318,13 +318,13 @@
   ],
   "faldgruber": [
     "Superaccept kræver både 4-korts støtte og maksimum (17 hp). Med 16 hp melder åbner bare farven.",
-    "Minortransferen fuldføres altid. Der er ingen superaccept i minor.",
-    "2♠ er ikke naturlig: den er transfer til klør.",
-    "Med Texas Transfer (se kortet Texas Transfer) er 4♦/4♥ transfer med 6+ i major og 10–14 hp; så er 2♦/2♥ ikke længere transfer for enhver styrke."
+    "Minoroverføringen fuldføres altid. Der er ingen superaccept i minor.",
+    "2♠ er ikke naturlig: den er en overføring til klør.",
+    "Med Texas Transfer (se kortet Texas Transfer) er 4♦/4♥ overføring med 6+ i major og 10–14 hp; så er 2♦/2♥ ikke længere overføring for enhver styrke."
   ],
   "relaterede": [
-    "Stayman",
-    "Texas Transfer"
+    "#stayman",
+    "#texas"
   ],
   "traener": {
     "url": "traener.html?k=transfer",
