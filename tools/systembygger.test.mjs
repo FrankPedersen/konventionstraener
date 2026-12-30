@@ -110,11 +110,11 @@ test('Bilag A samles af de valgte modulers kort', () => {
 import { valgLinjer, effektiveSvar, valgStatus, oversigt, tommeRubrikker, bluffTekst } from '../systembygger/logik.js';
 const valgData = laes('data/valg.json');
 
-test('der er 89 felter med unikke id, nummer 1–89, et spørgsmål og linjer, der findes', () => {
+test('der er 97 felter med unikke id, nummer 1–97, et spørgsmål og linjer, der findes', () => {
   const ids = new Set(rubrikker.map((r) => r.id));
-  assert.equal(valgData.felter.length, 89);
-  assert.deepEqual(valgData.felter.map((f) => f.nr).sort((a, b) => a - b), Array.from({ length: 89 }, (_, i) => i + 1));
-  assert.equal(new Set(valgData.felter.map((f) => f.id)).size, 89);
+  assert.equal(valgData.felter.length, 97);
+  assert.deepEqual(valgData.felter.map((f) => f.nr).sort((a, b) => a - b), Array.from({ length: 97 }, (_, i) => i + 1));
+  assert.equal(new Set(valgData.felter.map((f) => f.id)).size, 97);
   for (const f of valgData.felter) {
     for (const m of [f.maal, ...(f.naar || []).map((n) => n[2]), ...f.valg.flatMap((o) => o.maal || [])]) assert.ok(ids.has(m), `${f.id}: mål ${m}`);
     assert.ok(f.valg.length > 1, `${f.id}: mindst to svar at vælge mellem`);
@@ -188,7 +188,7 @@ test('Markdown og oversigt indeholder valgene; typen giver farven; rå HTML undg
   assert.match(md, /Namyats/);
   assert.doesNotMatch(md, /<b>/);
   const o = oversigt(s, valgData);
-  assert.equal(o.reduce((n, g) => n + g.rader.length, 0), 89);
+  assert.equal(o.reduce((n, g) => n + g.rader.length, 0), 97);
   const r = o.flatMap((g) => g.rader).find((x) => x.nr === 12);
   assert.equal(r.type, 's');
   assert.equal(o.flatMap((g) => g.rader).find((x) => x.nr === 1).tekst, '');
@@ -442,4 +442,79 @@ test('gemte systemer med flyttede valg virker, og ingen aftale går tabt', () =>
     for (const t of til) assert.deepEqual(x.valg[t.slice(0, 3)]?.v, [t.slice(3)], fra);
   }
   for (const y of [null, {}, { valg: [] }, { valg: { v74: null } }, { valg: { v74: { v: 'f' } } }]) assert.doesNotThrow(() => flytValg(y, valgData));
+});
+
+// ---------- WBF-kortet på engelsk (docs/specs/SPEC-systembygger-wbf.md) ----------
+const { sider: storeSider, storeTekster: engelskeTekster, tilEngelsk, overskrifter } = await import('../systembygger/dbf-stort.js');
+const { effektiveSvar: effektive, udspilsKort } = await import('../systembygger/logik.js');
+const ordbog = laes('data/engelsk.json').en, alleValg = laes('data/valg.json');
+const dele = (t) => t.split(/\n|; /).map((x) => x.trim()).filter(Boolean);
+const danskOrd = /[æøåÆØÅ]|\b(hp|og|eller|krav|farve|jævn|svag|stærk|trumf|spar|klør|ruder|hjerter|naturlig\w*|kort)\b/;
+
+test('hver aftale i valgene, skabelonerne og modulerne har en engelsk tekst', () => {
+  const brug = new Set(alleValg.felter.flatMap((f) => f.valg.flatMap((o) => dele(o.kort))));
+  for (const m of moduler) for (const t of Object.values(m.tekst || {})) dele(t).forEach((x) => brug.add(x));
+  for (const f of readdirSync(new URL('../systembygger/data/skabeloner/', import.meta.url))) {
+    const s = laes('data/skabeloner/' + f), uoversat = new Set();
+    for (const [r, t] of [...Object.entries(s.svar), ...Object.values(s.valg || {}).map((v) => ['', v.eget || ''])]) dele(t).forEach((x) => { brug.add(x); tilEngelsk(x, r, ordbog, uoversat); });
+    assert.deepEqual([...uoversat], [], f);
+    assert.deepEqual(engelskeTekster(s, alleValg, rubrikker, ordbog).uoversat, [], f);
+  }
+  const uden = new Set();
+  for (const t of brug) tilEngelsk(t, '', ordbog, uden);
+  assert.deepEqual([...uden], []);
+  for (const [k, v] of Object.entries(ordbog)) { assert.ok(k === 'hp' || brug.has(k), `bruges ikke: ${k}`); assert.doesNotMatch(v, danskOrd, k); }
+});
+
+test('WBF-kortets overskrifter er på engelsk, og cellerne ligger på arket uden at dække hinanden', () => {
+  for (const s of storeSider(true)) {
+    for (const t of s.tekster) assert.doesNotMatch(t.tekst, danskOrd, t.tekst);
+    for (const [i, a] of s.celler.entries()) {
+      assert.ok(a.x >= 0 && a.y >= 0 && a.x + a.b <= 842 && a.y + a.h <= 595, a.navn);
+      for (const b of s.celler.slice(i + 1)) assert.ok(a.x + a.b <= b.x + 0.01 || b.x + b.b <= a.x + 0.01 || a.y + a.h <= b.y + 0.01 || b.y + b.h <= a.y + 0.01, `${a.navn} og ${b.navn}`);
+    }
+  }
+  const danske = new Set(storeSider().flatMap((s) => s.tekster.map((t) => t.tekst)));
+  for (const k of Object.keys(overskrifter)) assert.ok(danske.has(k), `overskriften findes ikke: ${k}`);
+  const rubrikkerPaa = (en) => new Set(storeSider(en).flatMap((s) => s.celler.flatMap((c) => c.rubrikker)));
+  assert.deepEqual([...rubrikkerPaa(true)].sort(), [...rubrikkerPaa()].sort());
+});
+
+test('mindste antal kort, kunstig og udspilskortene følger af svarene, men ikke over parrets egen tekst', () => {
+  const s = tomtSystem();
+  s.valg = { v01: { v: ['a'], eget: '' }, v06: { v: ['a'], eget: '' }, v57: { v: ['a'], eget: '' } };
+  s.udspil = { farve: { '0-0': 0 }, sans: {} };
+  let e = effektive(s, alleValg, rubrikker);
+  assert.equal(e['aab-1h-min'], '5'); assert.equal(e['aab-1c-min'], '3'); assert.equal(e['aab-2d-kunstig'], 'Ja');
+  assert.ok(Object.keys(udspilsKort(s)).length === 1 && Object.keys(udspilsKort(s))[0].startsWith('udkort-'));
+  s.svar['aab-1h-min'] = '4'; e = effektive(s, alleValg, rubrikker);
+  assert.equal(e['aab-1h-min'], '4');
+});
+
+test('udspillet lille kort står med stort X, og honnørerne oversættes', () => {
+  assert.equal(tilEngelsk('EK, Dxx, B10, xXx', 'udkort-es-farve', {}), 'AK, Qxx, J10, xXx');
+  assert.equal(tilEngelsk('a sjældent, b ofte', 'bluff-hyppighed', {}), 'a rarely, b often');
+  const uden = new Set();
+  assert.equal(tilEngelsk('Vores egen aftale', 'cuebid', {}, uden), 'Vores egen aftale');
+  assert.deepEqual([...uden], ['Vores egen aftale']);
+});
+
+test('WBF-kortet viser navne, land og kategori og lister kunstige åbninger', () => {
+  const s = tomtSystem();
+  Object.assign(s.navne, { land: 'Denmark', kategori: 'Green', navn1: 'A', navn2: 'B' });
+  s.valg = { v06: { v: ['a'], eget: '' }, v57: { v: ['c'], eget: '' } };
+  assert.deepEqual(validerSystem(s, rubrikker, moduler, alleValg), []);
+  const c = Object.fromEntries(engelskeTekster(s, alleValg, rubrikker, ordbog).sider.flatMap((x) => x.celler).map((x) => [x.navn, x.tekst]));
+  assert.equal(c.kategori, 'Green'); assert.equal(c.land, 'Denmark'); assert.equal(c.navn1, 'A');
+  assert.match(c['Åbent forsvar'], /2♦ Multi/); assert.match(c['Åbent forsvar'], /1♣ Strong/);
+  assert.equal(c['Åbning 2♦ kunstig'], 'x');
+});
+
+test('WBF-kortet samler svarene på 1♥ og 1♠ og gentager spærreåbningerne', () => {
+  const s = tomtSystem();
+  s.valg = { v14: { v: ['a'], eget: '' }, v31: { v: ['a'], eget: '' }, v10: { v: ['d'], eget: '' } };
+  s.svar = { 'aab-1s-svar': 'own', 'aab-3d-besk': '22+ hp' };
+  const c = Object.fromEntries(engelskeTekster(s, alleValg, rubrikker, ordbog).sider.flatMap((x) => x.celler).map((x) => [x.navn, x.tekst]));
+  assert.match(c['Åbning 1♥ og 1♠ svar'], /semi-forcing.*Splinters.*1♠: own/);
+  assert.match(c['Åbning 3♥ besk'], /next suit/); assert.equal(c['Åbning 3♠ besk'], ''); assert.equal(c['Åbning 3♦ besk'], '22+ HCP');
 });

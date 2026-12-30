@@ -11,6 +11,7 @@
     {"navn": "Systembyggeren, udspilstabellen", "sti": "systembygger/?skabelon=acol", "klik": [{"klik": ".sb-skift", "valgfri": true}, "[data-kap=udspil]", ".sb-linje[data-id=u-farve]", {"klik": ".sb-aaben button", "tekst": "Udfyld standardudspil", "valgfri": true}], "vent": ".sb-komb"},
     {"navn": "Systembyggeren, kortet stort", "sti": "systembygger/?skabelon=sayc", "klik": [{"klik": ".sb-bund button", "valgfri": true}, {"klik": ".sb-kortet .sb-link", "valgfri": true}], "vent": "dialog .sb-kortramme"},
     {"navn": "Systembyggeren, Tjek kortet", "sti": "systembygger/?skabelon=sayc", "klik": [{"klik": ".sb-skift", "valgfri": true}, "[data-kap=tjek]"], "vent": ".sb-stort .sb-kortramme"},
+    {"navn": "Systembyggeren, WBF-kortet på engelsk", "sti": "systembygger/?skabelon=sayc", "klik": [{"klik": ".sb-skift", "valgfri": true}, "[data-kap=tjek]", {"klik": ".sb-raekke label", "tekst": "WBF-kort"}], "vent": ".sb-liggende"},
     {"navn": "Systembyggeren, Gem og print", "sti": "systembygger/?skabelon=sayc", "klik": [{"klik": ".sb-skift", "valgfri": true}, "[data-kap=gem]"], "vent": ".sb-streg"},
     {"navn": "Systembyggeren, Alle rubrikker", "sti": "systembygger/?skabelon=sayc", "klik": [{"klik": ".sb-skift", "valgfri": true}, "[data-kap=rubrikker]"], "vent": ".sb-del textarea"},
     {"navn": "konventionskort, Kompakt", "sti": "kort/bergen.html", "klik": ["[role=tab][data-v=kompakt]"], "vent": "#v-kompakt"},

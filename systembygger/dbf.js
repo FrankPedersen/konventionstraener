@@ -1,6 +1,7 @@
 // Det lille systemkort: egen tegning med samme rubrikker og mål som DBf's lille kort (SPEC-systembygger-dbf-lille.md).
 // Alle mål er i punkt på et A4-ark (595 × 842). Ren data og ren tekstsamling; tegningen sker i app.js.
 import { effektiveSvar, dbfNummer, tilLilleKort } from './logik.js';
+import { UDSPIL } from './udspilstabel.js';
 
 export const ARK = { b: 595, h: 842 };
 export const KORT_AFSTAND = 400; // kort nr. 2 står så meget lavere
@@ -21,7 +22,7 @@ const HOEJRE = [['1UT', 1, 1, 320, ['indmelding-1nt']], ['svar', 2, 1, 320, ['in
   ['Mod svag 3/4-åbn.', 12, 1, 371, ['mod-spaer-34']], ['Øvr. konv.', 13, 1, 340.5, ['efter-od', 'mod-kunstige']], ['1. udspil mod farve', 14, 1, 372.5, ['udspil-farve', 'udspil-farve-makker']], ['1. udspil mod UT', 15, 1, 365, ['udspil-sans', 'udspil-sans-makker']],
   ['Senere udspil', 16, 1, 353.5, ['udspil-senere', 'udspil-senere-makker']], ['Kald', 17, 1, 321, ['sig-farve-1-makker', 'sig-sans-1-makker']], ['Markering', 18, 1, 340.5, ['sig-beskrivelse']],
   ['1. afkast', 19, 1, 335, ['sig-farve-1-afkast', 'sig-sans-1-afkast']], ['Farveskift', 20, 1, 339.5, ['farveskift']]];
-export const UDSPIL = [['E K', 'B 10 x', 'D x'], ['E K x', '10 9 x', '10 x'], ['K D B', 'K B 10', 'x x'], ['K D x', 'K 10 9', 'x x x'], ['D B 10', 'D x x', 'x x x x'], ['D B x', '10 x x', 'D x x x'], ['B 10 9', 'D B', 'D x x x x']];
+export { UDSPIL };
 
 const boks = (x0, x1, række, antal) => ({ x: x0, y: Y[række], b: x1 - x0, h: Y[række + antal] - Y[række] });
 

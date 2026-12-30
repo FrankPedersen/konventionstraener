@@ -1,9 +1,11 @@
 // Systembygger: status, niveau, konflikter, validering og eksport (SPEC-systembygger.md).
 // ES-modul, der også kører i Node (tools/systembygger.test.mjs). Ingen adgang til siden eller lageret.
 
+import { UDSPIL } from './udspilstabel.js';
+
 export const FORMAT = 'systembygger/1';
 export const MAX_SVAR = 2000;
-const NAVNEFELTER = ['spiller1', 'spiller2', 'navn1', 'navn2', 'turnering', 'division', 'holdnr'];
+const NAVNEFELTER = ['spiller1', 'spiller2', 'navn1', 'navn2', 'turnering', 'division', 'holdnr', 'land', 'kategori'];
 
 export const BLUFF = ['aldrig', 'sjældent', 'ofte'];
 /** "a sjældent, b aldrig" ud fra afkrydsningen på Start; tom, når intet er krydset af. */
@@ -193,7 +195,23 @@ export function effektiveSvar(system, valgData, rubrikker) {
   }
   // Systemets navn står først i linjen Grundsystem; ellers kommer valgene før parrets egen tekst.
   for (const [k, t] of Object.entries(fraValg)) ud[k] = (k === 'grundsystem' ? [ud[k], t.join('; ')] : [t.join('; '), ud[k]]).filter(Boolean).join('\n');
+  // Rubrikker, der følger af svarene, når parret ikke selv har skrevet dem.
+  for (const l of valgLinjer(system, valgData)) for (const o of l.valgte) for (const [k, v] of Object.entries(o.ekstra || {})) if (ids.has(k)) ud[k] ||= v;
+  for (const [k, v] of Object.entries(udspilsKort(system))) if (ids.has(k)) ud[k] ||= v;
   return ud;
+}
+
+const HONNOER = { E: 'es', K: 'konge', D: 'dame', B: 'bonde', 10: 'tier', 9: 'ni' };
+/** Hvad hvert udspil er fra, efter markeringerne i udspilstabellen: {'udkort-es-farve': 'EK, EKx'}. Et lille udspillet kort skrives X: xXxx er det næsthøjeste. */
+export function udspilsKort(system) {
+  const ud = {};
+  for (const hvor of ['farve', 'sans']) for (const [k, i] of Object.entries(system.udspil?.[hvor] || {})) {
+    const [r, s] = k.split('-').map(Number), kort = UDSPIL[r]?.[s]?.split(' ');
+    if (!kort?.[i]) continue;
+    const navn = HONNOER[kort[i]] || (i === kort.length - 1 ? 'lavt' : 'hojt');
+    (ud[`udkort-${navn}-${hvor}`] ||= []).push(kort.map((x, n) => (n === i && x === 'x' ? 'X' : x)).join(''));
+  }
+  return Object.fromEntries(Object.entries(ud).map(([k, l]) => [k, l.join(', ')]));
 }
 
 /** Felt 1–3 (grundsystem, mindste styrke og 1NT) udfyldes altid; alle andre kan markeres som tomme. */

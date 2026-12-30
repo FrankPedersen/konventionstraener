@@ -19,6 +19,10 @@ let rubrikker, moduler, valgData, skabeloner, sys;
 let kap = 'start', aaben = '', egen = '', menu = false, besked = null, oplyst = null;
 let vis = 5, farver = false, rubrikNr = 0, tjekVis = 'kort', kortValg = 'lille', valgtSystem = '';
 const kortCache = {};
+let engelsk;
+/** Ordbogen til WBF-kortet; hentes først, når det vises. En fejl huskes ikke. */
+const hentEngelsk = () => (engelsk ||= hent('data/engelsk.json').then((d) => d.en).catch((e) => { engelsk = null; throw e; }));
+const tegnArk = async (hvilket) => lavArk(hvilket, sys, valgData, rubrikker, hvilket === 'wbf' ? await hentEngelsk() : null);
 const side = () => SIDER.find((s) => s.id === kap);
 
 function gem() { try { localStorage.setItem(NOEGLE, JSON.stringify({ system: sys, vis, farver, kap, valgtSystem })); } catch { /* lageret er slået fra */ } }
@@ -245,22 +249,49 @@ function udfyld() {
     el('div', { class: 'sb-videre' }, knap(sidste ? 'Tjek kortet' : `Næste: ${SIDER[i + 1].kort}`, () => gaaTil(sidste ? 'tjek' : SIDER[i + 1].id), 'sb-knap' + (n ? '' : ' pri')), knap('← Tilbage', () => gaaTil(i ? SIDER[i - 1].id : 'start'), 'sb-link'))];
 }
 
+// Felterne øverst på de to store kort. Kategorien er WBF's farve for systemet.
+const KATEGORIER = [['', 'Vælg'], ['Green', 'Green: naturligt system'], ['Blue', 'Blue: stærk klør eller ruder'], ['Red', 'Red: andet kunstigt system'], ['Yellow', 'Yellow: meget usædvanligt system']];
+const HOVED = { stort: [['turnering', 'Turnering'], ['division', 'Division eller række'], ['holdnr', 'Holdnummer']], wbf: [['kategori', 'Kategori'], ['land', 'Land'], ['turnering', 'Turnering']] };
+const KORTNAVN = { lille: 'lille', stort: 'store', wbf: 'engelske' };
+function hovedFelter(nyt) {
+  const skriv = (k) => (e) => { (sys.navne ||= {})[k] = e.target.value; gem(); };
+  return el('div', { class: 'sb-hoved' }, HOVED[kortValg].map(([k, navn]) => el('label', {}, navn, k === 'kategori'
+    ? el('select', { onchange: (e) => { skriv(k)(e); nyt(); } }, KATEGORIER.map(([v, t]) => el('option', { value: v, selected: (sys.navne?.[k] || '') === v }, t)))
+    : el('input', { type: 'text', autocomplete: 'off', maxlength: 60, value: sys.navne?.[k] || '', oninput: skriv(k), onchange: nyt }))));
+}
+const KORTNOTE = {
+  lille: 'Et tryk på en linje på kortet åbner spørgsmålet.',
+  stort: 'Det store kort bruges til holdturnering. Resten af dets rubrikker står under Alle rubrikker.',
+  wbf: 'Kortet har samme rubrikker som WBF’s systemkort og kan bruges ved turneringer i udlandet. WBF’s egne mesterskaber kræver WBF’s skabelon, som svarene kan skrives over i. Spillernes navne skrives på den første side.',
+};
+
 function kortVisning() {
   const boks = el('div', {});
   const valgt = (v, t) => el('label', {}, el('input', { type: 'radio', name: 'kort', checked: kortValg === v, onchange: () => { kortValg = v; tegn(); } }), t);
   const advar = (forLange, udenPlads) => [
     forLange.length ? el('p', { class: 'sb-besked advar' }, `Teksten er for lang til kortet i: ${forLange.slice(0, 8).join(', ')}. Et svar kan skjules på det lille kort eller skrives kortere.`) : null,
-    udenPlads.length ? el('p', { class: 'sb-besked advar' }, `Uden plads på det ${kortValg === 'stort' ? 'store' : 'lille'} kort: ${udenPlads.slice(0, 6).join('; ')}${udenPlads.length > 6 ? ` og ${udenPlads.length - 6} flere.` : '.'}`) : null].filter(Boolean);
-  if (kortValg === 'stort') lavArk('stort', sys, valgData, rubrikker).then(({ ark, forLange, udenPlads }) => { if (boks.isConnected) { boks.append(...advar(forLange, udenPlads)); for (const a of ark) visArk(boks, a); } });
+    udenPlads.length ? el('p', { class: 'sb-besked advar' }, `Uden plads på det ${KORTNAVN[kortValg]} kort: ${udenPlads.slice(0, 6).join('; ')}${udenPlads.length > 6 ? ` og ${udenPlads.length - 6} flere.` : '.'}`) : null].filter(Boolean);
+  let nr = 0;
+  const tegnStort = async () => {
+    const n = ++nr;
+    try {
+      const { ark, forLange, udenPlads, uoversat } = await tegnArk(kortValg);
+      if (n !== nr || !boks.isConnected) return;
+      boks.replaceChildren(...(uoversat.length ? [el('p', { class: 'sb-besked' }, `Egne tekster oversættes ikke og står på dansk: ${uoversat.slice(0, 5).join('; ')}${uoversat.length > 5 ? ` og ${uoversat.length - 5} flere.` : '.'}`)] : []), ...advar(forLange, udenPlads));
+      for (const a of ark) visArk(boks, a);
+    } catch { boks.replaceChildren(el('p', { class: 'sb-besked fejl' }, 'Kortet kunne ikke hentes. Det kan prøves igen senere.')); }
+  };
+  if (kortValg !== 'lille') tegnStort();
   else {
     const kort = el('div', { class: 'sb-stort' }), note = el('div', {});
     boks.append(note, kort);
     tegnKort(kort, []).then((d) => d && note.append(...advar(d.forLange, d.udenPlads)));
   }
-  return [el('div', { class: 'sb-raekke' }, valgt('lille', ' Lille kort'), valgt('stort', ' Stort kort (to liggende A4-sider)')),
-    el('p', { class: 'sb-note' }, kortValg === 'lille' ? 'Et tryk på en linje på kortet åbner spørgsmålet.' : 'Det store kort bruges til holdturnering. Resten af dets rubrikker står under Alle rubrikker.'),
+  return [el('div', { class: 'sb-raekke' }, valgt('lille', ' Lille kort'), valgt('stort', ' Stort kort (to liggende A4-sider)'), valgt('wbf', ' WBF-kort på engelsk (to liggende A4-sider)')),
+    el('p', { class: 'sb-note' }, KORTNOTE[kortValg]),
+    kortValg === 'lille' ? null : hovedFelter(tegnStort),
     boks,
-    el('p', { class: 'sb-note' }, 'Kortene er tegnet efter DBf’s systemkort med samme rubrikker, men det er ikke DBf’s egne blanketter.')];
+    el('p', { class: 'sb-note' }, kortValg === 'wbf' ? 'Kortet er tegnet med samme rubrikker som WBF’s systemkort, men det er ikke WBF’s egen blanket.' : 'Kortene er tegnet efter DBf’s systemkort med samme rubrikker, men det er ikke DBf’s egne blanketter.')];
 }
 
 const farveValg = (tekst, efter) => el('label', { class: 'sb-kryds' }, el('input', { type: 'checkbox', checked: farver, onchange: (e) => { farver = e.target.checked; gem(); efter?.(); } }), tekst);
@@ -295,8 +326,8 @@ function gemOgPrint() {
   return [overskrift('Gem og print'),
     el('p', { class: 'sb-intro' }, 'Svarene gemmes automatisk i denne browser. En fil giver en kopi eller flytter systemet til en anden enhed.'),
     el('div', { class: 'sb-del' }, el('h2', {}, 'Systemkortet'),
-      el('div', { class: 'sb-raekke' }, knap('Udskriv det lille kort', () => udskriv('lille'), 'sb-knap pri'), knap('Udskriv det store kort', () => udskriv('stort'))),
-      el('p', { class: 'sb-note' }, 'Udskrives i 100 % (faktisk størrelse). Det lille kort klippes ved de stiplede linjer. Det store kort er to liggende A4-sider til holdturnering.')),
+      el('div', { class: 'sb-raekke' }, knap('Udskriv det lille kort', () => udskriv('lille'), 'sb-knap pri'), knap('Udskriv det store kort', () => udskriv('stort')), knap('Udskriv WBF-kortet på engelsk', () => udskriv('wbf'))),
+      el('p', { class: 'sb-note' }, 'Udskrives i 100 % (faktisk størrelse). Det lille kort klippes ved de stiplede linjer. Det store kort er to liggende A4-sider til holdturnering, og WBF-kortet er to liggende A4-sider på engelsk.')),
     el('div', { class: 'sb-del' }, el('h2', {}, 'Fil til senere'),
       el('div', { class: 'sb-raekke' }, knap('Hent som systemfil', () => hentFil('Systemaftale.json', JSON.stringify(sys, null, 1), 'application/json'))),
       el('p', { class: 'sb-note' }, 'Filen hentes ind igen på Start.')),
@@ -441,12 +472,12 @@ async function dokumentFil(type) {
 
 async function udskriv(hvad) {
   await indlaesKort();
-  const kortArk = hvad === 'lille' || hvad === 'stort' ? (await lavArk(hvad, sys, valgData, rubrikker)).ark : null;
+  const kortArk = KORTNAVN[hvad] ? (await tegnArk(hvad)).ark : null;
   let p = document.getElementById('sb-print');
   if (!p) { p = el('div', { id: 'sb-print' }); rod.append(p); }
   p.replaceChildren(...(kortArk || [hvad === 'ovs' ? oversigtDOM(farver) : dokumentDOM(farver)]));
   // Kortet skal stå i rigtig størrelse: ingen margin på papiret.
-  const side = kortArk ? el('style', {}, `@page{size:A4${hvad === 'stort' ? ' landscape' : ''};margin:0}`) : null;
+  const side = kortArk ? el('style', {}, `@page{size:A4${hvad === 'lille' ? '' : ' landscape'};margin:0}`) : null;
   if (side) document.head.append(side);
   document.body.dataset.print = kortArk ? 'kort' : hvad;
   const ryd = () => { delete document.body.dataset.print; side?.remove(); window.removeEventListener('afterprint', ryd); };

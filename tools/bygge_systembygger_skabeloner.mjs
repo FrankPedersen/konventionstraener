@@ -116,7 +116,7 @@ skabelon('acol', {
   udenLille: [18, 25, 26, 31],
   valg: {
     // Fra EBU, Bridge for All Acol, Level 2 System File (2014), læst 29. december 2026.
-    11: 'a', 13: 'a', 18: EGET('Stærkt spring: 16+ hp'), 21: EGET('2♦: negativt, svag hånd'), 22: {valg: ['a', 'c'], eget: '3♠: Baron'}, 71: 'b', 24: 'd', 25: 'a', 26: 'a', 27: 'c', 29: 'a', 31: 'a', 33: 'b', 34: 'a', 35: 'a', 36: 'd', 37: 'a', 42: 'a', 44: 'a', 45: 'a', 46: 'd', 47: 'b', 48: EGET('Springindmelding: 12–16, 6-farve'), 51: 'a', 52: 'a', 53: 'c', 54: 'c', 55: 'a', 56: 'a', 61: 'a', 62: 'a', 63: 'b', 65: 'a', 67: 'a', 68: 'a', 74: ['a'], 75: ['a'], 76: ['f'], 78: 'e', 80: 'a', 84: EGET('Mod stærk 1♣: X major, 1NT minor'), 89: ['a', 'b'],
+    11: 'a', 13: 'a', 18: EGET('Stærkt spring: 16+ hp'), 21: EGET('2♦: negativt, svag hånd'), 22: {valg: ['a', 'c'], eget: '3♠: Baron'}, 71: 'b', 24: 'd', 25: 'a', 26: 'a', 27: 'c', 29: 'a', 31: 'a', 33: 'b', 34: 'a', 35: 'a', 36: 'd', 37: 'a', 42: 'a', 44: 'a', 45: 'a', 46: 'd', 47: 'b', 48: EGET('Springindmelding: 12–16, 6-farve'), 51: 'a', 52: 'a', 53: 'c', 54: 'c', 55: 'a', 56: 'a', 61: 'a', 62: 'a', 63: 'b', 65: 'a', 67: 'a', 68: 'a', 74: ['a'], 75: ['a'], 76: ['f'], 78: 'e', 80: 'a', 84: 'c', 89: ['a', 'b'],
     1: 'c', 2: 'a', 57: EGET('4+ klør, 12–19 hp'), 58: EGET('4+ ruder, 12–19 hp'), 3: 'b', 4: 'b', 5: EGET('2♣: kunstig, 23+ hp'),
     6: EGET('2♦: svag to, 6 kort, 6–9 hp'), 7: EGET('2♥: svag to, 6 kort, 6–9 hp'), 8: EGET('2♠: svag to, 6 kort, 6–9 hp'), 9: EGET('2NT: 20–22 hp, jævn'),
     14: 'c', 15: 'b', 16: 'b', 17: 'b', 19: EGET('3NT: 13–15 hp, jævn med hold'), 20: ['a', 'c'], 23: 'b',
