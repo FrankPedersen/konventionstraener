@@ -53,6 +53,8 @@ Et kort har samme `id` som konventionen i `data/konventioner.json`, når der fin
 
 - **CSP og referrer** (docs/specs/SPEC-sikkerhed-csp.md): hver side har en Content-Security-Policy som meta-tag med hash for inline scripts. Efter at siderne er bygget (kortsider, ordbog, Scoring), køres `node tools/csp.mjs --skriv`; CI fejler, hvis politikken mangler eller er forældet. Nye eksterne adresser (connect-src) lægges i `CONNECT` i scriptet.
 
+- **Dagens blanding** (`fordelingstraeneren-repoets docs/specs/SPEC-dagens-blanding.md`): `traener.html?k=fejl&blanding=1` er konventionsstoppet. Antallet kommer fra `blanding:v1`, og slutkortet fører til næste stop.
+
 ## Brug af skills
 
 * Følg altid kontraktbridge-husregler.

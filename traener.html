@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9gGfb0wLRvlO7jvkAkjsSN8HxOu9vRMaxIg/GUQ4B+U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://kontraktbridge-tal.azurewebsites.net; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GmVumXcN9acAqpKcmXQhzv1D4Ww/oWuUO77SoUptMgY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://kontraktbridge-tal.azurewebsites.net; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Træning — Konventionstræner</title>
@@ -708,6 +708,7 @@ function renderDone(){
   const n = forkerte.length;
   [...boardEl.children].forEach(el => { el.hidden = true; });
   boardEl.style.display = 'block';
+  if (BLANDING){ blandingSlut(); return; }
   const slut = document.createElement('div');
   slut.className = 'done';
   slut.innerHTML = `
@@ -772,8 +773,46 @@ function startMix(list, ids){
     });
 }
 
+// Dagens blanding (?k=fejl&blanding=1): forsidens plan i 'blanding:v1' siger, hvor mange gentagelser stoppet har
+// (docs/specs/SPEC-dagens-blanding.md i Fordelingstræneren)
+let BLANDING = null;
+const APP_BLANDING = '/fordelingstraeneren/#blanding';
+function blandingPlan(){
+  try {
+    const p = JSON.parse(lager().getItem('blanding:v1'));
+    const i = p && p.v === 1 && p.dag === Fejl.dag(Date.now()) ? p.stop.findIndex(s => typeof s.total !== 'number') : -1;
+    return i >= 0 && p.stop[i].id === 'konv' ? { p, i } : null;
+  } catch (e) { return null; }
+}
+function blandingGem(ok, total){
+  const nu = blandingPlan();
+  if (!nu) return;
+  nu.p.stop[nu.i].ok = ok;
+  nu.p.stop[nu.i].total = total;
+  try { lager().setItem('blanding:v1', JSON.stringify(nu.p)); } catch (e) {}
+}
+const BL_NAVN = { modspil: ['Modspil','Defence'], spilplan: ['Spilplan','Game plan'], haand: ['Håndevaluering','Hand evaluation'], point: ['Pointregnskab','Point count'] };
+function blandingSlut(){
+  const { p, i } = BLANDING, naeste = p.stop[i + 1];
+  blandingGem(score, Q.length);
+  const navn = naeste && T(...BL_NAVN[naeste.id]);
+  const slut = document.createElement('div');
+  slut.className = 'done';
+  const linje = (tekst, cls) => { const e = document.createElement('p'); if (cls) e.className = cls; e.textContent = tekst; slut.appendChild(e); };
+  linje(naeste ? T(`Du har klaret stop ${i + 1} af ${p.stop.length}`, `Stop ${i + 1} of ${p.stop.length} is done`) : T('Blandingen er klaret', 'The mix is done'), 'qtext');
+  const tal = document.createElement('div'); tal.className = 'score'; tal.textContent = `${score} / ${Q.length}`; slut.appendChild(tal);
+  if (naeste) linje(T(`Næste stop er ${navn} med ${naeste.n} ${naeste.n === 1 ? 'opgave' : 'opgaver'}.`, `The next stop is ${navn} with ${naeste.n} ${naeste.n === 1 ? 'task' : 'tasks'}.`));
+  const actions = document.createElement('div'); actions.className = 'actions';
+  const knap = (href, tekst, primaer) => { const a = document.createElement('a'); a.className = 'btn' + (primaer ? ' primary' : ''); a.href = href; a.textContent = tekst; actions.appendChild(a); };
+  knap(naeste ? APP_BLANDING : '/', naeste ? T(`Videre til ${navn}\u00a0→`, `On to ${navn}\u00a0→`) : T('Videre til forsiden\u00a0→', 'On to the front page\u00a0→'), true);
+  if (naeste) knap('/', T('Afbryd', 'Stop'));
+  slut.appendChild(actions);
+  boardEl.appendChild(slut);
+}
+
 // "Dine fejl" (?k=fejl): de forfaldne typer på tværs af trænere, ældste først
 function startFejl(list){
+  BLANDING = new URLSearchParams(location.search).has('blanding') ? blandingPlan() : null;
   const titel = T('Dine fejl', 'Your mistakes');
   document.title = `${titel} — Konventionstræner`;
   $('group').textContent = T('Gentagelse', 'Review');
@@ -793,8 +832,10 @@ function startFejl(list){
         if (k.profiler) hands = hands.map(h => resolveForProfile(h, PROFILE)).filter(Boolean);
         sources.push({ k, pool, alle: pool.hands, hands });
       });
-      const tasks = gentagelser(sources, ROUND_SIZE, new Set());
+      const tasks = gentagelser(sources, BLANDING ? BLANDING.p.stop[BLANDING.i].n : ROUND_SIZE, new Set());
       if (!tasks.length){
+        // Fejlene kan være væk siden forsiden lagde planen; stoppet er så klaret.
+        if (BLANDING){ blandingGem(0, 0); location.replace(BLANDING.p.stop[BLANDING.i + 1] ? APP_BLANDING : '/'); return; }
         $('progress').style.display = 'none';
         fail(T('Ingen fejl er klar til gentagelse.', 'No mistakes are due for review.'));
         return;
@@ -802,6 +843,7 @@ function startFejl(list){
       MIX = trainers;
       $('omfang').textContent = tasks.length === 1 ? T('1 gentagelse i denne runde', '1 review in this round')
         : T(`${tasks.length} gentagelser i denne runde`, `${tasks.length} reviews in this round`);
+      if (BLANDING) $('group').textContent = T(`Dagens blanding · stop ${BLANDING.i + 1} af ${BLANDING.p.stop.length}`, `Today's mix · stop ${BLANDING.i + 1} of ${BLANDING.p.stop.length}`);
       Q = shuffle(tasks);
       render();
     });
