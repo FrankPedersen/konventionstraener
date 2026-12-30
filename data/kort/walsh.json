@@ -1,0 +1,375 @@
+{
+ "skabelon": "konvention/3",
+ "type": "melding",
+ "id": "walsh",
+ "navn": "Walsh",
+ "undertitel": "Svar på 1♣: firefarven i major før ruderfarven",
+ "kilde": "Larry Cohen: Walsh Style; Wikipedia: Walsh convention; Rhoda Walsh: noter om 1♣ – 1♦; kildetjek 30. december 2026 · træneren pools/walsh.json",
+ "kategori": "svar",
+ "noegle": "gron",
+ "formaal": "At finde majorfittet, også når åbner genmelder 1NT med en jævn hånd.",
+ "forveksles": [
+  "Transfer Walsh (transfersvar på 1♣)"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Makker",
+    "1♣"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Makker åbner 1♣, og modparten passer.",
+  "gaelderFor": "Åbningen 1♣"
+ },
+ "kortfortalt": "Uden udgangskrav meldes firefarven i major før ruder, også når ruderfarven er længere. Åbner genmelder 1NT med alle jævne 12–14-hænder, også med firefarve i major.",
+ "meldinger": [
+  {
+   "bud": "1♥ / 1♠",
+   "noegle": "gron",
+   "viser": "Mindst fire kort i farven. Ruderfarven kan være længere. Med 4-4 i major meldes 1♥, med 5-5 meldes 1♠"
+  },
+  {
+   "bud": "1♦",
+   "noegle": "gron",
+   "viser": "Mindst fire ruder og ingen firefarve i major, eller udgangskrav med mindst fem ruder og en majorfarve"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Åbner efter 1♣ – 1♦",
+   "auction": [
+    [
+     "Dig",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "1NT",
+     "noegle": "brun",
+     "styrke": "12–14 hp",
+     "viser": "Jævn, også med en eller to firefarver i major"
+    },
+    {
+     "bud": "1♥ / 1♠",
+     "noegle": "gron",
+     "viser": "Ujævn hånd med klør og firefarve i major"
+    },
+    {
+     "bud": "2NT",
+     "noegle": "brun",
+     "styrke": "18–19 hp",
+     "viser": "Jævn"
+    }
+   ]
+  },
+  {
+   "titel": "Svarer efter 1♣ – 1♦ – 1NT",
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1NT"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "2♥ / 2♠",
+     "noegle": "bla",
+     "viser": "Udgangskrav med lang ruder og firefarve i major"
+    }
+   ],
+   "note": "Uden udgangskrav har svarer ingen firefarve i major, for den var meldt over 1♣."
+  }
+ ],
+ "indmelding": [
+  {
+   "situation": "Modparten melder ind eller dobler",
+   "noegle": "gra",
+   "regel": "Kortet dækker kun meldeforløbet uden indgreb."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     11,
+     2
+    ],
+    "H": [
+     12,
+     11,
+     9,
+     8
+    ],
+    "D": [
+     12,
+     10,
+     8,
+     6,
+     4
+    ],
+    "C": [
+     10,
+     3
+    ]
+   },
+   "svar": "1♥",
+   "forklaring": "6 hp og fordelingen 2-4-5-2: 1♥. Meldingen viser: Walsh: majoren meldes med det samme, også med længere ruder. Med 4-4 i major meldes hjerter først."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     13,
+     10,
+     7,
+     6
+    ],
+    "H": [
+     7,
+     2
+    ],
+    "D": [
+     14,
+     11,
+     7,
+     2
+    ],
+    "C": [
+     11,
+     4,
+     2
+    ]
+   },
+   "svar": "1♠",
+   "forklaring": "9 hp og fordelingen 4-2-4-3: 1♠. Meldingen viser: Walsh: majoren meldes med det samme, også med længere ruder."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     9,
+     8
+    ],
+    "H": [
+     13,
+     3,
+     2
+    ],
+    "D": [
+     13,
+     11,
+     10,
+     4,
+     2
+    ],
+    "C": [
+     11
+    ]
+   },
+   "svar": "1♦",
+   "forklaring": "15 hp og fordelingen 4-3-5-1: 1♦. Meldingen viser: Walsh: udgangskrav med mindst fem ruder, så ruderfarven meldes før majoren."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     8,
+     6,
+     4
+    ],
+    "H": [
+     6,
+     3
+    ],
+    "D": [
+     14,
+     8,
+     7
+    ],
+    "C": [
+     14,
+     11,
+     4,
+     3
+    ]
+   },
+   "svar": "1NT",
+   "forklaring": "13 hp og fordelingen 4-2-3-4: 1NT. Meldingen viser: Walsh: jævn 12–14 hp, også med firefarve i major."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     11,
+     6
+    ],
+    "H": [
+     5
+    ],
+    "D": [
+     11,
+     9,
+     6
+    ],
+    "C": [
+     12,
+     11,
+     8,
+     6,
+     5
+    ]
+   },
+   "svar": "1♠",
+   "forklaring": "12 hp og fordelingen 4-1-3-5: 1♠. Meldingen viser: Walsh: ujævn hånd med klør og firefarve i spar."
+  }
+ ],
+ "faldgruber": [
+  "1♥ eller 1♠ siger intet om ruderfarven.",
+  "Åbners 1NT udelukker ikke en firefarve i major.",
+  "Åbners 1♥ eller 1♠ efter 1♦ viser en ujævn hånd med klør."
+ ],
+ "relaterede": [
+  "XY sans",
+  "XYZ"
+ ],
+ "traener": {
+  "url": "traener.html?k=walsh",
+  "pool": "pools/walsh.json"
+ }
+}
