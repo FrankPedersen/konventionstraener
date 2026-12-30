@@ -262,7 +262,7 @@ F(4, 'Dobling af indmelding på 1-trinnet', 'specielle-doblinger', 4, [
 ]);
 F(4, 'Svar, når makkers åbning dobles', 'efter-od', 4, [...JN(
   'Truscott/Jordan: 2NT viser støtte og mindst invit', 'Truscott/Jordan: 2NT = støtte', '2NT viser støtte og mindst invit, og 3 i åbningsfarven er spærrende (Truscott/Jordan, se kortet).', 'Naturlige meldinger: 2NT er naturlig', 'Efter dobling: 2NT naturlig', '2NT er naturlig efter makkers åbning og modstanderens dobling.', { ja: { t: 's', k: 'truscott' }, nej: { t: 'n' } }),
-  ['Ostot: transfer fra 1NT og op', 'Ostot efter dobling', 'Efter modpartens oplysningsdobling er meldingerne fra 1NT transfer til farven over (Ostot, se kortet).', { t: 's', k: 'ostot' }],
+  ['Ostot: overføringer fra 1NT og op', 'Ostot efter dobling', 'Efter modpartens oplysningsdobling er meldingerne fra 1NT overføringer til farven over (Ostot, se kortet).', { t: 's', k: 'ostot' }],
 ]);
 F(4, 'Forsvar mod indmelding efter 1NT', 'aab-1nt-videre', 4, [
   ['Lebensohl: 2NT er relæ til 3♣', 'Lebensohl (2NT relæ til 3♣)', 'Efter indmelding over 1NT er 2NT relæ til 3♣ (Lebensohl).', { t: 's' }],
@@ -482,7 +482,7 @@ F(4, 'Øvrige doblinger efter egen åbning', 'specielle-doblinger', 4, [
 ], { multi: true, valgfri: true });
 F(5, 'Svar på makkers indmelding', 'vigtige-oplysninger', 4, [
   ['Mixed raise: 4 trumf og 7–9 hp til indmeldingen', 'Mixed raise, 7–9 hp', 'Et spring til 3 i fjendens farve viser fire trumf og 7–9 hp til makkers indmelding (se kortet).', { t: 's', k: 'mixed-raise' }],
-  ['USP: transfersvar til makkers indmelding', 'USP (transfersvar)', 'Fra overmeldingen i fjendens farve er svarene på makkers indmelding transfer til farven over (USP, se kortet).', { t: 's', k: 'usp' }],
+  ['USP: overføringssvar til makkers indmelding', 'USP (transfersvar)', 'Fra overmeldingen i fjendens farve er svarene på makkers indmelding overføringer til farven over (USP, se kortet).', { t: 's', k: 'usp' }],
   UD,
   UD,
   UD,

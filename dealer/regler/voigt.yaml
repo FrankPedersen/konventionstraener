@@ -1,5 +1,5 @@
 Voigt (forsvar mod Multi 2♦)
-beskrivelse: Når modstanderne åbner Multi 2♦ og du melder direkte i 2. hånd: dobling viser mindst 4 hjerter, 2♥ mindst 4 spar, 2♠ 5-5 i minorfarverne, 2NT 16–18 hp med hold i begge majors, og 3♣/3♦ mindst 16 hp med en 6-farve. 3NT er naturligt, ofte med en god minor.
+beskrivelse: Når modstanderne åbner Multi 2♦ og du melder direkte i 2. hånd: dobling viser mindst 4 hjerter, 2♥ mindst 4 spar, 2♠ 5-5 i minorfarverne, 2NT 16–18 hp med hold i begge majorer, og 3♣/3♦ mindst 16 hp med en 6-farve. 3NT er naturligt, ofte med en god minor.
 
 # Regelfilen er bygget af den danske tekst, Frank sendte 15. december 2026 (Axel Voigt, "Forsvar mod Multi"; ingen anden kilde fundet). Symbolerne var tabt i teksten og er læst ' = ♥, " = ♠, § = ♣, ¤ = ♦, UT = NT, og meldingerne taget i tekstens rækkefølge (Frank bekræftede læsningen):
 #  - dobling = mindst 4 hjerter (åbningshånd, kan have en længere minor); 2♥ = mindst 4 spar; 2♠ = mindst 5-5 i minorfarverne; 2NT = 16–18 hp med hold i begge majors; 3♣/3♦ = mindst 16 hp med en 6-farve, ingen major 4-farve, rundekrav; 3NT = naturlig, ofte baseret på en god minor; 3♥/3♠ og 4♣/4♦ er spærremeldinger (ikke med);
@@ -19,7 +19,7 @@ situationer:
     regler:
       - melding: "2NT"
         betingelse: "jævn og hp >= 16 og hp <= 18 og stop(hjerter) og stop(spar)"
-        viser: "Naturligt: 16–18 hp, jævn og hold i begge majors"
+        viser: "Naturligt: 16–18 hp, jævn og hold i begge majorer"
         viser_en: "Natural: 16–18 HCP, balanced with stoppers in both majors"
       - melding: "Dobl"
         betingelse: "hp >= 12 og hp <= 18 og hjerter >= 4 og ikke (spar længere end hjerter) og ikke (jævn og hp >= 16 og hp <= 18 og stop(hjerter) og stop(spar))"
@@ -144,11 +144,11 @@ situationer:
         viser_en: "A good five-card spade suit, forcing for a round"
       - melding: "2NT"
         betingelse: "hp >= 10 og hp <= 11 og stop(hjerter) og stop(spar) og ikke (hjerter >= 5 og toppe(hjerter) >= 2) og ikke (spar >= 5 og toppe(spar) >= 2)"
-        viser: "10–11 hp og hold i begge majors"
+        viser: "10–11 hp og hold i begge majorer"
         viser_en: "10–11 HCP and stoppers in both majors"
       - melding: "3NT"
         betingelse: "hp >= 12 og hp <= 16 og stop(hjerter) og stop(spar) og ikke (hjerter >= 5 og toppe(hjerter) >= 2) og ikke (spar >= 5 og toppe(spar) >= 2)"
-        viser: "12–16 hp og hold i begge majors"
+        viser: "12–16 hp og hold i begge majorer"
         viser_en: "12–16 HCP and stoppers in both majors"
       - melding: "3♣"
         betingelse: "hp <= 9 og ikke (ruder længere end kloer)"
@@ -167,15 +167,15 @@ situationer:
     regler:
       - melding: "4♣"
         betingelse: "kloer >= 3 og hp <= 9"
-        viser: "Støtte til 4. trin er svaghed: 3+ kloer"
+        viser: "Støtte til 4. trin er svaghed: 3+ klør"
         viser_en: "Support at the four level is weak"
       - melding: "5♣"
         betingelse: "kloer >= 3 og hp >= 10 og hp <= 12"
-        viser: "Støtte til 5. trin viser 10–12 hp: 3+ kloer"
+        viser: "Støtte til 5. trin viser 10–12 hp: 3+ klør"
         viser_en: "Support at the five level shows 10–12 HCP"
       - melding: "3NT"
         betingelse: "kloer <= 2 og hp >= 10 og hp <= 12 og stop(hjerter) og stop(spar)"
-        viser: "10–12 hp og hold i begge majors"
+        viser: "10–12 hp og hold i begge majorer"
         viser_en: "10–12 HCP and stoppers in both majors"
 
   # Makkers svar efter 3♦ (16+ hp og 6 ruder)
@@ -194,6 +194,6 @@ situationer:
         viser_en: "Support at the five level shows 10–12 HCP"
       - melding: "3NT"
         betingelse: "ruder <= 2 og hp >= 10 og hp <= 12 og stop(hjerter) og stop(spar)"
-        viser: "10–12 hp og hold i begge majors"
+        viser: "10–12 hp og hold i begge majorer"
         viser_en: "10–12 HCP and stoppers in both majors"
 

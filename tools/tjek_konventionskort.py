@@ -5,6 +5,7 @@ Kræver pakken jsonschema (pip install jsonschema).
 """
 import json
 import pathlib
+import re
 import sys
 
 from jsonschema import Draft202012Validator
@@ -48,6 +49,45 @@ for p in filer:
             f, v = ex["svar"][0], int(ex["svar"][1:])
             if v not in ex["haand"].get(f, []):
                 fejl.append(f"{p.name}: eksempel {i}: svaret {ex['svar']} er ikke på hånden")
+
+# Henvisninger: "#id" eller "#id|tekst" er et link til kortet; andet er tekst uden link (docs/konventionskort-skabelon.md).
+# Fri tekst, der begynder med et korts navn, skal være et link, så læseren ikke ender uden vej til kortet.
+_kort = [json.loads(p.read_text(encoding="utf-8")) for p in filer]
+_kortnavn = {re.sub(r"^Grundsystem: |\s*\(.*?\)", "", k["navn"]).strip().lower(): k["id"] for k in _kort}
+for k in _kort:
+    for felt in ("relaterede", "forveksles"):
+        for r in k.get(felt) or []:
+            if r.startswith("#"):
+                maal = r[1:].split("|")[0]
+                if maal not in ids:
+                    fejl.append(f"{k['id']}.json: {felt}: '{r}' peger på et kort, der ikke findes")
+                elif maal == k["id"]:
+                    fejl.append(f"{k['id']}.json: {felt}: '{r}' peger på kortet selv")
+                continue
+            ens = [i for n, i in _kortnavn.items() if i != k["id"] and re.match(re.escape(n) + r"(?![\w-])", r.lower().replace("xy sans", "xy-sans"))]
+            if ens:
+                fejl.append(f"{k['id']}.json: {felt}: '{r}' har et kort; skriv '#{ens[0]}' eller '#{ens[0]}|{r}'")
+
+
+def _tekster(o, sti=""):
+    if isinstance(o, dict):
+        for n, v in o.items():
+            yield from _tekster(v, f"{sti}/{n}")
+    elif isinstance(o, list):
+        for i, v in enumerate(o):
+            yield from _tekster(v, f"{sti}/{i}")
+    elif isinstance(o, str):
+        yield sti, o
+
+
+# Regelfilernes kode må ikke stå på et kort, og dobling skrives X i tabeller og "dobling" i tekst.
+KODE = re.compile(r"[<>=]=|\bkloer\b|\bhtp? *[<>]")
+for k in _kort:
+    for sti, tekst in _tekster(k):
+        if KODE.search(tekst):
+            fejl.append(f"{k['id']}.json: {sti}: regelkode i teksten: {tekst[:80]}")
+        if re.search(r"\bDobl\b", tekst) or (sti.endswith(("/bud", "/svar")) and tekst == "Dobling"):
+            fejl.append(f"{k['id']}.json: {sti}: dobling skrives X i tabeller og 'dobling' i tekst")
 
 for navn in index:
     if not (ROD / navn).exists():

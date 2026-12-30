@@ -11,7 +11,7 @@ BONUS = {
     'svarer_over_1nt_smolen': S(
         ("Hvorfor melder du Stayman med 5-4 i major og 10+ hp?", "Why do you bid Stayman with 5-4 in the majors and 10+ HCP?"),
         ("For at finde et major-fit og forberede Smolen, hvis åbner ikke har en 4-farve", "To find a major-suit fit and prepare Smolen if opener has no four-card major"),
-        [("Fordi 2♣ er transfer til klør", "Because 2♣ is a transfer to clubs"), ("For at vise en svag hånd", "To show a weak hand")],
+        [("Fordi 2♣ er en overføring til klør", "Because 2♣ is a transfer to clubs"), ("For at vise en svag hånd", "To show a weak hand")],
         ("Med 5-4 i major og udgangsværdier starter svarer med 2♣: finder åbner en major, er fittet fundet; svarer åbner 2♦, springer svarer i den korte major (Smolen).",
          "With 5-4 in the majors and game values, responder starts with 2♣: if opener shows a major the fit is found; if opener answers 2♦, responder jumps in the shorter major (Smolen).")),
     'aabner_efter_stayman_smolen': S(

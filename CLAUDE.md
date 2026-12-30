@@ -24,7 +24,7 @@ Et kort har samme `id` som konventionen i `data/konventioner.json`, når der fin
 
 ### Nye kort – arbejdsgang
 
-- Ét emne ad gangen på en gren `kort-<emne>`. Frank godkender kortene, før de flettes ind (`docs/specs/SPEC-konventionskort.md`, Afklaret 14–16).
+- Ét emne ad gangen på en gren `kort-<emne>`. Claude fletter selv, når alle tjek er grønne (Franks valg 15. og 19. december 2026; afløser godkendelsen i `docs/specs/SPEC-konventionskort.md`, Afklaret 14–16). Er kilderne uenige, vælger Frank, før kortet bygges.
 - Kilder: systemdokumentet i trænerens felt `viden` og trænerens pulje i `pools/`. Eksempler er hænder fra puljen med samme meldeforløb og svar.
 - Tilføj filen i `data/kort/index.json`, kør `python3 tools/tjek_konventionskort.py` og `python3 tools/tjek_kort_eksempler.py <id>`, og byg siden. Træneren får sin ⓘ af sig selv.
 

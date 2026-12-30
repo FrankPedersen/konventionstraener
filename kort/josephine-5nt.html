@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w71s5p/Q2BlR+M+wh4q7UtswpQxWi6kBPo5ZetbhMHg=' 'sha256-DrZDAaV31BYPWYTZC69wBrlfmi8UkyJicWOoVT2T7Ag='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w71s5p/Q2BlR+M+wh4q7UtswpQxWi6kBPo5ZetbhMHg=' 'sha256-Zx9dILltFmgYEdrHdmSSMcgDPh3ysKcU6kGPRgJC0bM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Josephine / Grand Slam Force (5NT) – konventionskort | Kontraktbridge</title>
@@ -55,7 +55,7 @@
     <p class="sub">Slemmelding: et frit 5NT efter 1<span class="rd">♥</span>/1<span class="bk">♠</span> – 3 i trumf spørger efter trumfens tre øverste honnører</p>
     <div class="chips"><span class="chip alert">Alerteres</span></div>
   </div>
-    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><span class="chip">4NT (RKCB)</span><span class="chip">5NT som svar på 4NT</span><a class="chip lnk" data-k="exclusion-blackwood" href="../kort/exclusion-blackwood.html">Exclusion Blackwood</a><span class="chip">Pick-a-slam 5NT</span></div>
+    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="1430" href="../kort/1430.html">4NT (RKCB)</a><span class="chip">5NT som svar på 4NT</span><a class="chip lnk" data-k="exclusion-blackwood" href="../kort/exclusion-blackwood.html">Exclusion Blackwood</a><span class="chip">Pick-a-slam 5NT</span></div>
     <div class="sit"><div class="seq"><div class="call os"><b>1<span class="bk">♠</span></b><small>Dig</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call os"><b>3<span class="bk">♠</span></b><small>Makker</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call os"><b>5NT</b><small>Dig</small></div></div><p>Efter 1<span class="rd">♥</span>/1<span class="bk">♠</span> – 3 i trumf (invit, 10–12 hp, 4+ trumf) er trumf aftalt. Et 5NT, som ikke er et svar på 4NT, er frit: det er kunstigt og krav om slem, og det spørger efter trumfens tre øverste honnører (E, K, D). Josephine: 5NT spørger efter de tre øverste trumfhonnører.</p><p><b class="lbl">Gælder for</b> 1<span class="rd">♥</span> – 3<span class="rd">♥</span> – 5NT og 1<span class="bk">♠</span> – 3<span class="bk">♠</span> – 5NT i uforstyrret meldeforløb</p></div>
     <div class="intro"><p><b class="lbl">Formål</b> Afgøre storeslem, når alle esser er på plads: spørgeren melder 5NT og lader makker vælge mellem 7 og 6 i trumf efter, hvor mange af de tre øverste trumfhonnører (E, K, D) makker har.</p><p class="lead">Spørgeren har alle 4 esser (ingen nøglekort mangler), 16–19 hp og 5+ trumf og melder 5NT. Svarer melder 7 i trumf med to af de tre øverste trumfhonnører (E, K, D) og 6 i trumf med 0–1. Mangler spørgeren et es, melder han 4NT (RKCB) i stedet.</p></div>
     
@@ -424,11 +424,13 @@ function hoved(k, compact){
   </div>`;
 }
 
+/* "#id" er et link til kortet med dets navn, "#id|tekst" et link med egen tekst; alt andet er tekst uden link. */
 function links(liste, label, cls=''){
   if (!liste?.length) return '';
   return `<div class="rel ${cls}"><b class="lbl">${label}</b>${liste.map(r => {
-    const m = ALLE.find(x => x.navn.toLowerCase().startsWith(r.toLowerCase()));
-    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
+    const [, id, tekst] = /^#([^|]+)(?:\|(.+))?$/.exec(r) || [];
+    const m = id && ALLE.find(x => x.id === id);
+    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(tekst || m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
 }
 
 /* Tabellerne på kortene ms-* får klassen ms. */

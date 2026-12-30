@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9MK9rWVuvq5ruWUXmFS2StnmUY7OnD4sK34YymRPiHA=' 'sha256-DrZDAaV31BYPWYTZC69wBrlfmi8UkyJicWOoVT2T7Ag='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9MK9rWVuvq5ruWUXmFS2StnmUY7OnD4sK34YymRPiHA=' 'sha256-Zx9dILltFmgYEdrHdmSSMcgDPh3ysKcU6kGPRgJC0bM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Omvendt Bergen – konventionskort | Kontraktbridge</title>
@@ -424,11 +424,13 @@ function hoved(k, compact){
   </div>`;
 }
 
+/* "#id" er et link til kortet med dets navn, "#id|tekst" et link med egen tekst; alt andet er tekst uden link. */
 function links(liste, label, cls=''){
   if (!liste?.length) return '';
   return `<div class="rel ${cls}"><b class="lbl">${label}</b>${liste.map(r => {
-    const m = ALLE.find(x => x.navn.toLowerCase().startsWith(r.toLowerCase()));
-    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
+    const [, id, tekst] = /^#([^|]+)(?:\|(.+))?$/.exec(r) || [];
+    const m = id && ALLE.find(x => x.id === id);
+    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(tekst || m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
 }
 
 /* Tabellerne på kortene ms-* får klassen ms. */

@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2y/ZzW5omSLcarWx8QioAR5iq/Dn5vI0U+mM7ohG3Rs=' 'sha256-DrZDAaV31BYPWYTZC69wBrlfmi8UkyJicWOoVT2T7Ag='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2y/ZzW5omSLcarWx8QioAR5iq/Dn5vI0U+mM7ohG3Rs=' 'sha256-Zx9dILltFmgYEdrHdmSSMcgDPh3ysKcU6kGPRgJC0bM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Blackwood – konventionskort | Kontraktbridge</title>
@@ -55,7 +55,7 @@
     <p class="sub">4NT spørger efter de fire esser, og 5NT spørger efter konger</p>
     
   </div>
-    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><span class="chip">1430 og RKC 0314 (5 nøglekort)</span><span class="chip">4NT som kvantitativ invit over sans</span><span class="chip">Gerber (4<span class="bk">♣</span>)</span></div>
+    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="1430" href="../kort/1430.html">1430 og RKC 0314 (5 nøglekort)</a><a class="chip lnk" data-k="esser-eller-invit" href="../kort/esser-eller-invit.html">4NT som kvantitativ invit over sans</a><a class="chip lnk" data-k="ff-gerber" href="../kort/ff-gerber.html">Gerber og sansstigen</a></div>
     <div class="sit"><div class="seq"><div class="call os"><b>1<span class="rd">♦</span></b><small>Dig</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call os"><b>1<span class="bk">♠</span></b><small>Makker</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call os"><b>3<span class="bk">♠</span></b><small>Dig</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call os"><b>4NT</b><small>Makker</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call q"><b>?</b><small>Dig</small></div></div><p>Sparen er aftalt, og makker melder 4NT.</p><p><b class="lbl">Gælder for</b> Aftalt trumffarve uden indmelding</p></div>
     <div class="intro"><p><b class="lbl">Formål</b> At undgå en slem, hvor modparten har to esser at tage.</p><p class="lead">4NT spørger efter de fire esser: 5<span class="bk">♣</span> viser 0 eller 4, 5<span class="rd">♦</span> 1, 5<span class="rd">♥</span> 2 og 5<span class="bk">♠</span> 3. 5NT bagefter spørger efter konger og siger, at parret har alle esser.</p></div>
     
@@ -424,11 +424,13 @@ function hoved(k, compact){
   </div>`;
 }
 
+/* "#id" er et link til kortet med dets navn, "#id|tekst" et link med egen tekst; alt andet er tekst uden link. */
 function links(liste, label, cls=''){
   if (!liste?.length) return '';
   return `<div class="rel ${cls}"><b class="lbl">${label}</b>${liste.map(r => {
-    const m = ALLE.find(x => x.navn.toLowerCase().startsWith(r.toLowerCase()));
-    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
+    const [, id, tekst] = /^#([^|]+)(?:\|(.+))?$/.exec(r) || [];
+    const m = id && ALLE.find(x => x.id === id);
+    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(tekst || m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
 }
 
 /* Tabellerne på kortene ms-* får klassen ms. */

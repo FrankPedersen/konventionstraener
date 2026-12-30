@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-83au5BLCbxZmOkCXdsYAaIJ126k50rnu77t/gan3ZWY=' 'sha256-DrZDAaV31BYPWYTZC69wBrlfmi8UkyJicWOoVT2T7Ag='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-83au5BLCbxZmOkCXdsYAaIJ126k50rnu77t/gan3ZWY=' 'sha256-Zx9dILltFmgYEdrHdmSSMcgDPh3ysKcU6kGPRgJC0bM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ekren 2♦ – konventionskort | Kontraktbridge</title>
@@ -55,7 +55,7 @@
     <p class="sub">Spærrende 2<span class="rd">♦</span>-åbning med begge majorfarver i skandinavisk stil: 6–10 hp og mindst 4-4</p>
     <div class="chips"><span class="chip alert">Alerteres</span></div>
   </div>
-    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="multi-2ru" href="../kort/multi-2ru.html">Multi 2<span class="rd">♦</span></a><span class="chip">Flannery 2<span class="rd">♦</span></span><span class="chip">Muiderberg 2<span class="rd">♥</span>/2<span class="bk">♠</span></span></div>
+    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="multi-2ru" href="../kort/multi-2ru.html">Multi 2<span class="rd">♦</span></a><a class="chip lnk" data-k="ff-flannery" href="../kort/ff-flannery.html">Flannery</a><a class="chip lnk" data-k="muiderberg" href="../kort/muiderberg.html">Muiderberg (Bikini) 2<span class="rd">♥</span>/2<span class="bk">♠</span></a></div>
     <div class="sit"><div class="seq"><div class="call os"><b>2<span class="rd">♦</span></b><small>Dig</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call q"><b>?</b><small>Makker</small></div></div><p>2<span class="rd">♦</span> er kunstigt og siger intet om ruder: åbner har mindst 4-4 i hjerter og spar og 6–10 hp. Ekren: begge major, mindst 4-4, 6–10 hp.</p><p><b class="lbl">Gælder for</b> 2<span class="rd">♦</span> i åbningen og svarene i uforstyrret meldeforløb</p></div>
     <div class="intro"><p><b class="lbl">Formål</b> Spærre med begge majorfarver og lade svarer finde den bedste farve og højden med det samme.</p><p class="lead">2<span class="rd">♦</span> viser 6–10 hp og mindst 4-4 i major. 2<span class="rd">♥</span>/2<span class="bk">♠</span> er afmelding eller ret, 3<span class="rd">♥</span>/3<span class="bk">♠</span> spærrende løft, 4<span class="rd">♥</span>/4<span class="bk">♠</span> udgang med 13–15 hp, og 2NT er relæ med 11+ hp.</p></div>
     
@@ -424,11 +424,13 @@ function hoved(k, compact){
   </div>`;
 }
 
+/* "#id" er et link til kortet med dets navn, "#id|tekst" et link med egen tekst; alt andet er tekst uden link. */
 function links(liste, label, cls=''){
   if (!liste?.length) return '';
   return `<div class="rel ${cls}"><b class="lbl">${label}</b>${liste.map(r => {
-    const m = ALLE.find(x => x.navn.toLowerCase().startsWith(r.toLowerCase()));
-    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
+    const [, id, tekst] = /^#([^|]+)(?:\|(.+))?$/.exec(r) || [];
+    const m = id && ALLE.find(x => x.id === id);
+    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(tekst || m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
 }
 
 /* Tabellerne på kortene ms-* får klassen ms. */

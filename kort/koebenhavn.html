@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-c3aojFdWBE330dQTi+knq4EMapW6WM+yI30i3Y6NOns=' 'sha256-DrZDAaV31BYPWYTZC69wBrlfmi8UkyJicWOoVT2T7Ag='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-c3aojFdWBE330dQTi+knq4EMapW6WM+yI30i3Y6NOns=' 'sha256-Zx9dILltFmgYEdrHdmSSMcgDPh3ysKcU6kGPRgJC0bM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>København-konventionen – konventionskort | Kontraktbridge</title>
@@ -55,7 +55,7 @@
     <p class="sub">2NT, 3<span class="bk">♣</span> og 3<span class="rd">♦</span> viser to femfarver, når modparten har åbnet</p>
     <div class="chips"><span class="chip alert">Alerteres</span></div>
   </div>
-    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><span class="chip">Usædvanlig 2NT (kun de to laveste farver)</span><span class="chip">Michaels cuebid (overmelding i fjendens farve)</span><span class="chip">Ghestem (3<span class="bk">♣</span> viser de to højeste farver)</span></div>
+    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="usaedvanlig-2nt" href="../kort/usaedvanlig-2nt.html">Usædvanlig 2NT (kun de to laveste farver)</a><a class="chip lnk" data-k="michaels" href="../kort/michaels.html">Michaels cuebid (overmelding i fjendens farve)</a><span class="chip">Ghestem (3<span class="bk">♣</span> viser de to højeste farver)</span></div>
     <div class="sit"><div class="seq"><div class="call op"><b>(1<span class="bk">♣</span>)</b><small>Modst.</small></div><div class="call q"><b>?</b><small>Dig</small></div></div><p>Modparten åbner 1 i farve, og du melder direkte. Alle tre meldinger alerteres.</p><p><b class="lbl">Gælder for</b> Indmeldinger efter en 1-åbning</p></div>
     <div class="intro"><p><b class="lbl">Formål</b> At vise to lange farver med ét spring og tage meldeplads.</p><p class="lead">2NT viser de to laveste umeldte farver, 3<span class="bk">♣</span> den laveste og den højeste, 3<span class="rd">♦</span> de to højeste, alle med mindst 5-5.</p></div>
     
@@ -424,11 +424,13 @@ function hoved(k, compact){
   </div>`;
 }
 
+/* "#id" er et link til kortet med dets navn, "#id|tekst" et link med egen tekst; alt andet er tekst uden link. */
 function links(liste, label, cls=''){
   if (!liste?.length) return '';
   return `<div class="rel ${cls}"><b class="lbl">${label}</b>${liste.map(r => {
-    const m = ALLE.find(x => x.navn.toLowerCase().startsWith(r.toLowerCase()));
-    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
+    const [, id, tekst] = /^#([^|]+)(?:\|(.+))?$/.exec(r) || [];
+    const m = id && ALLE.find(x => x.id === id);
+    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(tekst || m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
 }
 
 /* Tabellerne på kortene ms-* får klassen ms. */

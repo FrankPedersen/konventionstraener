@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QlUnVlL1t4FBcbFTBFwcnbGWHFbQqni9Aq434jrec0w=' 'sha256-DrZDAaV31BYPWYTZC69wBrlfmi8UkyJicWOoVT2T7Ag='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QlUnVlL1t4FBcbFTBFwcnbGWHFbQqni9Aq434jrec0w=' 'sha256-Zx9dILltFmgYEdrHdmSSMcgDPh3ysKcU6kGPRgJC0bM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Invit med 5-farve efter Stayman – konventionskort | Kontraktbridge</title>
@@ -55,7 +55,7 @@
     <p class="sub">2<span class="rd">♥</span>/2<span class="bk">♠</span> efter 1NT – 2<span class="bk">♣</span> – 2<span class="rd">♦</span> med 5-4 i major</p>
     
   </div>
-    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="smolen" href="../kort/smolen.html">Smolen</a><span class="chip">Stayman (mindst invit)</span><span class="chip">Transfer og 2NT</span></div>
+    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="smolen" href="../kort/smolen.html">Smolen</a><a class="chip lnk" data-k="stayman" href="../kort/stayman.html">Stayman (mindst invit)</a><a class="chip lnk" data-k="transfer" href="../kort/transfer.html">Overføring og 2NT</a></div>
     <div class="sit"><div class="seq"><div class="call os"><b>1NT</b><small>Makker</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call os"><b>2<span class="bk">♣</span></b><small>Dig</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call os"><b>2<span class="rd">♦</span></b><small>Makker</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call q"><b>?</b><small>Dig</small></div></div><p>Du har spurgt med Stayman, og åbner har ingen 4-farve i major.</p><p><b class="lbl">Gælder for</b> 1NT – 2<span class="bk">♣</span> – 2<span class="rd">♦</span> uden indmelding</p></div>
     <div class="intro"><p><b class="lbl">Formål</b> At finde en 5-3-tilpasning i major med en invithånd, efter at åbner har benægtet 4-farve.</p><p class="lead">Med 5-4 i major og 8–9 hp melder svarer femfarven på 2-trinnet. Det er en invit, og åbner må passe.</p></div>
     
@@ -424,11 +424,13 @@ function hoved(k, compact){
   </div>`;
 }
 
+/* "#id" er et link til kortet med dets navn, "#id|tekst" et link med egen tekst; alt andet er tekst uden link. */
 function links(liste, label, cls=''){
   if (!liste?.length) return '';
   return `<div class="rel ${cls}"><b class="lbl">${label}</b>${liste.map(r => {
-    const m = ALLE.find(x => x.navn.toLowerCase().startsWith(r.toLowerCase()));
-    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
+    const [, id, tekst] = /^#([^|]+)(?:\|(.+))?$/.exec(r) || [];
+    const m = id && ALLE.find(x => x.id === id);
+    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(tekst || m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
 }
 
 /* Tabellerne på kortene ms-* får klassen ms. */

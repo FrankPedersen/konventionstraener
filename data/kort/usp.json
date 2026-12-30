@@ -3,15 +3,16 @@
  "type": "melding",
  "id": "usp",
  "navn": "USP (transfersvar i defensiven)",
- "undertitel": "Transfersvar til makkers indmelding",
+ "undertitel": "Overføringssvar til makkers indmelding",
  "kilde": "Dagens Bridge: Transfersvar i defensiven (artikel og PDF); kildetjek 28. december 2026 · træneren pools/usp.json",
  "kategori": "konkurrence",
  "noegle": "gul",
- "alert": "Alle transfermeldinger alerteres",
+ "alert": "Alle overføringsmeldinger alerteres",
  "formaal": "At give indmelderens makker flere meldinger til at skelne mellem egen farve, invit og svag støtte.",
  "forveksles": [
-  "Rubensohl og Lebensohl (svar på makkers dobling)",
-  "Overføringer efter 1NT"
+  "#rubensohl|Rubensohl (svar på makkers dobling)",
+  "#lebensohl|Lebensohl (svar på makkers dobling)",
+  "#ff-overfoeringer|Overføringer efter 1NT"
  ],
  "situation": {
   "auction": [
@@ -35,18 +36,18 @@
   "tekst": "Modparten åbner, makker melder en farve ind på 1-trinnet, og næste hånd passer, dobler eller melder 1NT.",
   "gaelderFor": "Simple indmeldinger på 1-trinnet"
  },
- "kortfortalt": "Fra overmeldingen i fjendens farve til farven under makkers farve er en melding transfer til farven over. Transfer til makkers farve er mindst invit.",
+ "kortfortalt": "Fra overmeldingen i fjendens farve til farven under makkers farve er en melding en overføring til farven over. Overføring til makkers farve er mindst invit.",
  "meldinger": [
   {
    "bud": "Overmelding og opefter",
    "noegle": "gul",
-   "viser": "Transfer til farven over: mindst fem kort, svag eller stærk"
+   "viser": "Overføring til farven over: mindst fem kort, svag eller stærk"
   },
   {
-   "bud": "Øverste transfer",
+   "bud": "Øverste overføring",
    "noegle": "gul",
    "styrke": "10+ hp",
-   "viser": "Transfer til makkers farve: mindst trekorts støtte"
+   "viser": "Overføring til makkers farve: mindst trekorts støtte"
   },
   {
    "bud": "2 i makkers farve",
@@ -72,7 +73,7 @@
  ],
  "fortsaettelser": [
   {
-   "titel": "Indmelder efter en transfer til ny farve",
+   "titel": "Indmelder efter en overføring til ny farve",
    "auction": [
     [
      "Modstander",
@@ -118,21 +119,21 @@
     {
      "bud": "Spring i ny farve",
      "noegle": "bla",
-     "viser": "Splinter med god støtte til transferfarven; ikke udgangskrav"
+     "viser": "Splinter med god støtte til den viste farve; ikke udgangskrav"
     }
    ]
   }
  ],
  "indmelding": [
   {
-   "situation": "X på transfer",
+   "situation": "X på overføring",
    "noegle": "gra",
    "regel": "XX viser stærk hånd uden tilpasning; accept viser tre kort eller to med honnør."
   },
   {
    "situation": "Støtte bag dig",
    "noegle": "gra",
-   "regel": "Kræver aftalen om udvidet USP, hvor dobling er første transfer."
+   "regel": "Kræver aftalen om udvidet USP, hvor dobling er første overføring."
   }
  ],
  "eksempler": [
@@ -179,7 +180,7 @@
     ]
    },
    "svar": "2♦",
-   "forklaring": "10 hp og fordelingen 2-5-3-3: 2♦. Meldingen viser: Transfer til hjerter: mindst fem hjerter. Hånden kan være svag eller stærk."
+   "forklaring": "10 hp og fordelingen 2-5-3-3: 2♦. Meldingen viser: Overføring til hjerter: mindst fem hjerter. Hånden kan være svag eller stærk."
   },
   {
    "auction": [
@@ -224,7 +225,7 @@
     ]
    },
    "svar": "2♥",
-   "forklaring": "11 hp og fordelingen 3-3-3-4: 2♥. Meldingen viser: Transfer til makkers farve: mindst trekorts støtte og mindst invit (10+ hp)."
+   "forklaring": "11 hp og fordelingen 3-3-3-4: 2♥. Meldingen viser: Overføring til makkers farve: mindst trekorts støtte og mindst invit (10+ hp)."
   },
   {
    "auction": [
@@ -319,12 +320,12 @@
  ],
  "faldgruber": [
   "2 i fjendens farve er ikke naturlig: den viser farven over.",
-  "Transfer til ny farve kan være helt svag; indmelder må ikke gå ud fra styrke.",
+  "Overføring til ny farve kan være helt svag; indmelder må ikke gå ud fra styrke.",
   "Efter indmelding på 2-trinnet eller uden aftale om udvidelser er meldingerne naturlige."
  ],
  "relaterede": [
-  "Michaels cuebid",
-  "Responsiv dobling"
+  "#michaels",
+  "#responsiv-dobling"
  ],
  "traener": {
   "url": "traener.html?k=usp",

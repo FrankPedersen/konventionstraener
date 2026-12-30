@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OKnNiUU2N2o6XRLMaxOF9rJdFhipNC0CBsyHfb/6flU=' 'sha256-DrZDAaV31BYPWYTZC69wBrlfmi8UkyJicWOoVT2T7Ag='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OKnNiUU2N2o6XRLMaxOF9rJdFhipNC0CBsyHfb/6flU=' 'sha256-Zx9dILltFmgYEdrHdmSSMcgDPh3ysKcU6kGPRgJC0bM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Omvendt Drury (2♣ af passet hånd) – konventionskort | Kontraktbridge</title>
@@ -55,7 +55,7 @@
     <p class="sub">Også kaldt Omvendt Toronto. Svar: 2<span class="bk">♣</span> af passet hånd viser 10–11 hp og 3+ trumf; åbner melder 2M med let åbning og 2<span class="rd">♦</span> med fuld åbning</p>
     <div class="chips"><span class="chip alert">Alerteres</span></div>
   </div>
-    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><span class="chip">Klassisk Drury (2<span class="rd">♦</span> = let åbning, 2M = fuld åbning)</span><span class="chip">2-vejs Drury (2<span class="bk">♣</span> = 3 trumf, 2<span class="rd">♦</span> = 4+ trumf)</span><span class="chip">Truscott 2NT (efter modpartens dobling)</span><span class="chip">Jacoby 2NT (upasset hånd, 13+ hp)</span></div>
+    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><span class="chip">Klassisk Drury (2<span class="rd">♦</span> = let åbning, 2M = fuld åbning)</span><span class="chip">2-vejs Drury (2<span class="bk">♣</span> = 3 trumf, 2<span class="rd">♦</span> = 4+ trumf)</span><a class="chip lnk" data-k="truscott" href="../kort/truscott.html">Truscott 2NT (efter modpartens dobling)</a><a class="chip lnk" data-k="jacoby-2nt" href="../kort/jacoby-2nt.html">Jacoby 2NT (upasset hånd, 13+ hp)</a></div>
     <div class="sit"><div class="seq"><div class="call os"><b>Pas</b><small>Dig</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call os"><b>1<span class="bk">♠</span></b><small>Makker</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call q"><b>?</b><small>Dig</small></div></div><p>Du har passet i 1. eller 2. hånd, og makker åbner 1<span class="rd">♥</span> eller 1<span class="bk">♠</span> i 3. eller 4. hånd. Modstanderne passer. Omvendt Drury: 2<span class="bk">♣</span> af passet hånd, 10–11 hp og 3+ trumf; åbners 2<span class="rd">♦</span> er fuld åbning.</p><p><b class="lbl">Gælder for</b> 1<span class="rd">♥</span> og 1<span class="bk">♠</span> i 3. og 4. hånd i uforstyrret meldeforløb</p></div>
     <div class="intro"><p><b class="lbl">Formål</b> Skelne en inviterende støtte (10–11 hp) fra en almindelig 2M-støtte (6–9 hp), så åbner kan stoppe på 2-trinnet med en let åbning.</p><p class="lead">2<span class="bk">♣</span> viser 10–11 hp og mindst 3 kort i åbners major. Omvendt Drury: åbners 2M er en let åbning, som svarer passer, og åbners 2<span class="rd">♦</span> er fuld åbning, som parret fortsætter mod udgang med.</p></div>
     
@@ -424,11 +424,13 @@ function hoved(k, compact){
   </div>`;
 }
 
+/* "#id" er et link til kortet med dets navn, "#id|tekst" et link med egen tekst; alt andet er tekst uden link. */
 function links(liste, label, cls=''){
   if (!liste?.length) return '';
   return `<div class="rel ${cls}"><b class="lbl">${label}</b>${liste.map(r => {
-    const m = ALLE.find(x => x.navn.toLowerCase().startsWith(r.toLowerCase()));
-    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
+    const [, id, tekst] = /^#([^|]+)(?:\|(.+))?$/.exec(r) || [];
+    const m = id && ALLE.find(x => x.id === id);
+    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(tekst || m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
 }
 
 /* Tabellerne på kortene ms-* får klassen ms. */

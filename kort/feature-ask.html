@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ovcVFz/VludNjZNuw3c/mcy4PBnbwO0uPDRO4aCURuQ=' 'sha256-DrZDAaV31BYPWYTZC69wBrlfmi8UkyJicWOoVT2T7Ag='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ovcVFz/VludNjZNuw3c/mcy4PBnbwO0uPDRO4aCURuQ=' 'sha256-Zx9dILltFmgYEdrHdmSSMcgDPh3ysKcU6kGPRgJC0bM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2NT-feature-spørgsmål efter svag 2 – konventionskort | Kontraktbridge</title>
@@ -55,7 +55,7 @@
     <p class="sub">2NT spørger, om åbner kan lide sin hånd: 3 i farven er minimum, en ny farve er en feature, 3NT en solid farve</p>
     <div class="chips"><span class="chip alert">Alerteres</span></div>
   </div>
-    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><span class="chip">Ogust 2NT (spørger om styrke og tophonnører i trumf)</span><span class="chip">Naturlig 2NT</span><span class="chip">Spærmelding efter Loven</span></div>
+    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="ff-ogust" href="../kort/ff-ogust.html">Ogust 2NT (spørger om styrke og tophonnører i trumf)</a><span class="chip">Naturlig 2NT</span><span class="chip">Spærmelding efter Loven</span></div>
     <div class="sit"><div class="seq"><div class="call os"><b>2<span class="bk">♠</span></b><small>Makker</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call q"><b>?</b><small>Dig</small></div></div><p>Makker åbner svag 2 (2<span class="rd">♦</span>, 2<span class="rd">♥</span> eller 2<span class="bk">♠</span>): 6-farve og 5–11 hp. Modparten passer. 2NT og åbners svar alerteres.</p><p><b class="lbl">Gælder for</b> Svar på 2<span class="rd">♦</span>, 2<span class="rd">♥</span> og 2<span class="bk">♠</span> i uforstyrret meldeforløb</p></div>
     <div class="intro"><p><b class="lbl">Formål</b> At finde ud af, om en svag 2-åbning er et minimum eller bedre, og hvor åbners es eller konge står, så svarer kan vælge udgang, sans eller afmelding.</p><p class="lead">2NT viser udgangsinteresse og spørger, om åbner kan lide sin hånd. Åbner melder 3 i sin farve med et minimum, en ny farve på 3-trinnet med et ikke-minimum og en feature (es eller konge, aldrig singleton eller renonce) i farven, og 3NT med et ikke-minimum og en solid farve uden feature. En ny farve er krav.</p></div>
     
@@ -424,11 +424,13 @@ function hoved(k, compact){
   </div>`;
 }
 
+/* "#id" er et link til kortet med dets navn, "#id|tekst" et link med egen tekst; alt andet er tekst uden link. */
 function links(liste, label, cls=''){
   if (!liste?.length) return '';
   return `<div class="rel ${cls}"><b class="lbl">${label}</b>${liste.map(r => {
-    const m = ALLE.find(x => x.navn.toLowerCase().startsWith(r.toLowerCase()));
-    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
+    const [, id, tekst] = /^#([^|]+)(?:\|(.+))?$/.exec(r) || [];
+    const m = id && ALLE.find(x => x.id === id);
+    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(tekst || m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
 }
 
 /* Tabellerne på kortene ms-* får klassen ms. */

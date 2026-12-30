@@ -220,10 +220,6 @@ function meld() {
 
 // ---------- tegning ----------
 
-function brodkrumme() {
-  return `<p class="eyebrow"><a href="../index.html">${T('Konventionstræner', 'Convention trainer')}</a> › <a href="../mine-konventioner.html">${T('Konventionsbygger', 'Convention builder')}</a> › ${T('Meldebordet', 'The bidding table')}</p>`;
-}
-
 function felterHtml(navn, r) {
   const l = (f, sy) => `<label>${sym(sy)}<input class="n" data-f="${navn}.${f}" value="${esc(r.laengder[f])}" aria-label="${esc(SYM[f])} ${T('antal', 'count')}" inputmode="numeric" autocomplete="off"></label>`;
   return `${l('S', '♠')}${l('H', '♥')}${l('D', '♦')}${l('C', '♣')}
@@ -271,7 +267,7 @@ function rumHtml() {
   const link = rumLink(l.kode);
   const status = l.status === 'fejl' ? `<p class="mb-besked fejl" role="status">${fejlTekst(l.detalje)}</p>`
     : `<p class="mb-besked" role="status">${l.status === 'venter' ? T('Rummet er åbent. Venter på makker …', 'The room is open. Waiting for your partner …') : T('Rummet åbnes …', 'Opening the room …')}</p>`;
-  return `${brodkrumme()}<h1>${T('Rummet', 'The room')}</h1>${status}
+  return `<h1>${T('Rummet', 'The room')}</h1>${status}
   <section class="mb-boks"><h2>${T('Rumkode', 'Room code')}: <span class="mb-kode" id="rumkode">${esc(l.kode)}</span></h2>
   <input class="bred mb-link" id="rumfelt" readonly value="${esc(link)}" aria-label="Link">
   <div class="mb-raekke"><button type="button" class="mb-knap pri" data-h="kopierRum">${S.kopieret ? T('Kopieret', 'Copied') : T('Kopiér link', 'Copy link')}</button>${G.navigator.share ? `<button type="button" class="mb-knap" data-h="delRum">${T('Del …', 'Share …')}</button>` : ''}</div>
@@ -287,7 +283,7 @@ function deltagHtml() {
   else if (l?.status === 'fuldt') status = `<p class="mb-besked fejl" role="status">${T('Bordet har allerede to spillere.', 'The table already has two players.')}</p>`;
   else if (l?.status === 'afbrudt') status = `<p class="mb-besked fejl" role="status">${T('Forbindelsen blev afbrudt.', 'The connection was lost.')}</p>`;
   else if (l?.status === 'fejl') status = `<p class="mb-besked fejl" role="status">${fejlTekst(l.detalje)}</p>`;
-  return `${brodkrumme()}<h1>${T('Meldebordet', 'The bidding table')}</h1>
+  return `<h1>${T('Meldebordet', 'The bidding table')}</h1>
   <p class="deck">${T('Din makker har inviteret dig til et bord. Du sidder Nord og ser kun din egen hånd.', 'Your partner has invited you to a table. You sit North and see only your own hand.')}</p>${status}
   <section class="mb-boks"><div class="mb-raekke">${navnHtml()}<label>${T('Rumkode', 'Room code')} <input data-f="joinKode" value="${esc(S.joinKode)}" size="10" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"></label></div>
   <div class="mb-raekke"><button type="button" class="mb-knap pri" data-h="deltag"${l?.status === 'forbinder' ? ' disabled' : ''}>${l && l.status !== 'forbinder' ? T('Prøv igen', 'Try again') : T('Gå til bordet', 'Go to the table')}</button></div>
@@ -309,7 +305,7 @@ function lobbyHtml() {
     uddeling: T('Linket kan ikke læses som et bord. Det er afkortet eller ændret.', 'The link cannot be read as a board. It is cut off or changed.'),
     felt: T('Linket mangler en oplysning eller har en ugyldig værdi.', 'The link lacks a detail or has an invalid value.'),
     melding: T('Meldingerne i linket er ikke lovlige.', 'The calls in the link are not legal.') }[S.besked];
-  return `${brodkrumme()}<h1>${T('Meldebordet', 'The bidding table')}</h1>
+  return `<h1>${T('Meldebordet', 'The bidding table')}</h1>
   <p class="deck">${T('Melding med makker ved et bord uden login. Den ene makker designer opgaven, og meldingerne sammenlignes bagefter med systemet.', 'Bidding with your partner at a table without a login. One partner designs the task, and the calls are compared with the system afterwards.')}</p>
   ${fejl ? `<p class="mb-besked fejl" role="status">${fejl}</p>` : ''}
   <section class="mb-boks"><h2>${T('Design opgaven', 'Design the task')}</h2>
@@ -424,7 +420,7 @@ function bordHtml() {
   const tur_ = minTur
     ? `<div><h2>${T('Din melding', 'Your call')}${S.alene ? ` (${NAVN(tur)})` : ''}</h2>${boksHtml(t)}${alertHtml()}<div class="mb-raekke"><button type="button" class="mb-knap pri" data-h="meld"${kanMelde ? '' : ' disabled'}>${T('Meld', 'Bid')}</button>${S.venterSvar ? `<span class="small">${T('Sendt …', 'Sent …')}</span>` : ''}</div></div>`
     : `<div><h2>${T('Venter på makker', 'Waiting for your partner')}</h2><p>${T('Det er', 'It is')} ${NAVN(tur)}${T('s tur.', "'s turn.")}</p></div>`;
-  return `${brodkrumme()}<h1>${T('Meldebordet', 'The bidding table')}</h1>
+  return `<h1>${T('Meldebordet', 'The bidding table')}</h1>
   <div class="mb-filt" aria-label="${T('Bordet', 'The table')}">${PLADSER.map((p) => (p === 'E' || p === 'W') ? `<div class="mb-plads mb-${p}"><b>${NAVN(p)}${p === t.giver ? ` · ${T('giver', 'dealer')}` : ''}</b><span class="mb-tegn">${T('modstander', 'opponent')}</span></div>` : pladsHtml(p, t, visning)).join('')}<div class="mb-midte">${midte}</div></div>
   ${liveHtml()}
   <div class="mb-sider"><div><h2>${T('Meldeforløb', 'Auction')}</h2>${forloebHtml(t, false)}</div>${tur_}</div>${sendDel}
@@ -548,7 +544,7 @@ function gennemHtml() {
     }).join('')}</ul>${t.hash?.startsWith(SITE) ? `<p class="small">${T('Facit bygger på de samme regler som sitets trænere og er det samme for begge makkere.', "The key uses the same rules as the site's trainers and is the same for both partners.")}</p>` : t.hash ? `<p class="small">${t.hash === nu.hash ? T('I bruger samme system (fingeraftryk', 'You use the same system (fingerprint') : T('Makker brugte et andet system, eller det er ændret siden (fingeraftryk', 'Your partner used another system, or it has changed since (fingerprint')} ${esc(nu.hash)}).</p>` : ''}`
     : `<p class="small">${T('Et system vælges i opgaven, så meldingerne kan sammenlignes med det.', 'A system is chosen in the task, so the calls can be compared with it.')} <a href="../mine-konventioner.html">${T('Konventionsbygger', 'Convention builder')}</a>.</p>`;
   const alertListe = Object.entries(t.alerts).map(([i, tekst]) => `<li>${NAVN(PLADSER[(PLADSER.indexOf(t.giver) + Number(i)) % 4])} ${budHtml(t.calls[i])}: ${esc(tekst)}</li>`).join('');
-  return `${brodkrumme()}<h1>${T('Gennemgang', 'Review')}</h1>
+  return `<h1>${T('Gennemgang', 'Review')}</h1>
   ${maalLinje || `<div class="mb-opg">${T('I endte i', 'You ended in')} <b>${kt}</b>.</div>`}
   <section class="mb-boks"><h2>${T('Dom over kontrakten', 'Verdict on the contract')}</h2><div id="mb-dom">${domIndhold(t)}</div></section>
   <div class="mb-filt">${['N', 'W', 'E', 'S'].map((p) => `<div class="mb-plads mb-${p}${p === 'S' ? ' mig' : ''}"><b>${NAVN(p)}</b>${haandHtml(haender[p])}<span class="mb-tegn">${hpAf(haender[p])} hp · ${moensterAf(haender[p])}</span></div>`).join('')}<div class="mb-midte">${T('Bord', 'Board')} ${t.nr}</div></div>

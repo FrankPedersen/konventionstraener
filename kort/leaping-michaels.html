@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2WwcJZogbcQ+f31yU6UH8qAr2NG7x/0kLWpslpzLwpg=' 'sha256-DrZDAaV31BYPWYTZC69wBrlfmi8UkyJicWOoVT2T7Ag='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2WwcJZogbcQ+f31yU6UH8qAr2NG7x/0kLWpslpzLwpg=' 'sha256-Zx9dILltFmgYEdrHdmSSMcgDPh3ysKcU6kGPRgJC0bM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Leaping Michaels (4♣ / 4♦) – konventionskort | Kontraktbridge</title>
@@ -55,7 +55,7 @@
     <p class="sub">Spring til 4<span class="bk">♣</span> eller 4<span class="rd">♦</span> over modstandernes spærreåbning i major: minor og den anden major, mindst 5-5</p>
     <div class="chips"><span class="chip alert">Alerteres</span></div>
   </div>
-    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="michaels" href="../kort/michaels.html">Michaels cuebid</a><span class="chip">Naturligt spring til 4<span class="bk">♣</span>/4<span class="rd">♦</span></span><a class="chip lnk" data-k="usaedvanlig-2nt" href="../kort/usaedvanlig-2nt.html">Usædvanlig 2NT</a><span class="chip">Crowhurst mod Multi 2<span class="rd">♦</span></span></div>
+    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="michaels" href="../kort/michaels.html">Michaels cuebid</a><span class="chip">Naturligt spring til 4<span class="bk">♣</span>/4<span class="rd">♦</span></span><a class="chip lnk" data-k="usaedvanlig-2nt" href="../kort/usaedvanlig-2nt.html">Usædvanlig 2NT</a><a class="chip lnk" data-k="crowhurst" href="../kort/crowhurst.html">Forsvar mod Multi 2<span class="rd">♦</span> (Crowhurst)</a></div>
     <div class="sit"><div class="seq"><div class="call op"><b>(2<span class="rd">♥</span>)</b><small>Modst.</small></div><div class="call os"><b>4<span class="bk">♣</span></b><small>Makker</small></div></div><p>Efter modstandernes 2<span class="rd">♥</span> viser 4<span class="bk">♣</span> klør og spar, og 4<span class="rd">♦</span> viser ruder og spar: mindst 5-5 og krav til udgang. Over 2<span class="bk">♠</span> er det hjerter, som er den anden major. Leaping Michaels: 4<span class="bk">♣</span>/4<span class="rd">♦</span> er to-farvet, krav til udgang.</p><p><b class="lbl">Gælder for</b> 2<span class="rd">♥</span>, 2<span class="bk">♠</span>, 3<span class="rd">♥</span> og 3<span class="bk">♠</span> som modstandernes åbning, i uforstyrret meldeforløb</p></div>
     <div class="intro"><p><b class="lbl">Formål</b> Vise en stærk to-farvet hånd med minor og major over en spærreåbning, så makker kan vælge udgangen i den bedste farve.</p><p class="lead">Over en spærreåbning i major viser 4<span class="bk">♣</span> klør og den anden major, og 4<span class="rd">♦</span> ruder og den anden major, mindst 5-5 og krav til udgang. Makker må ikke passe og vælger udgangen i majoren (med 3+ kort eller højst 2 i minoren) eller i minoren.</p></div>
     
@@ -424,11 +424,13 @@ function hoved(k, compact){
   </div>`;
 }
 
+/* "#id" er et link til kortet med dets navn, "#id|tekst" et link med egen tekst; alt andet er tekst uden link. */
 function links(liste, label, cls=''){
   if (!liste?.length) return '';
   return `<div class="rel ${cls}"><b class="lbl">${label}</b>${liste.map(r => {
-    const m = ALLE.find(x => x.navn.toLowerCase().startsWith(r.toLowerCase()));
-    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
+    const [, id, tekst] = /^#([^|]+)(?:\|(.+))?$/.exec(r) || [];
+    const m = id && ALLE.find(x => x.id === id);
+    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(tekst || m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
 }
 
 /* Tabellerne på kortene ms-* får klassen ms. */

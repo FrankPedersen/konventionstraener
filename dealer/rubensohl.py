@@ -141,20 +141,20 @@ def bonus(sid):
     if sid.startswith('svar_'):
         return _spoergsmaal(
             (f"Hvad viser 2NT efter 1NT – 2{O}?", f"What does 2NT show after 1NT – 2{O}?"),
-            ("Transfer til klør", "A transfer to clubs"),
+            ("Overføring til klør", "A transfer to clubs"),
             [("Naturligt og invit i sans", "Natural and invitational in notrump"),
              ("Relæ med en svag hånd i en vilkårlig farve", "A relay with a weak hand in any suit")],
-            ("Fra 2NT og op er meldingerne transfers: 2NT til klør, 3♣ til ruder, 3♦ til hjerter og 3♥ til spar.",
+            ("Fra 2NT og op er meldingerne overføringer: 2NT til klør, 3♣ til ruder, 3♦ til hjerter og 3♥ til spar.",
              "From 2NT upwards the bids are transfers: 2NT to clubs, 3♣ to diamonds, 3♦ to hearts and 3♥ to spades."))
     if sid.endswith(('_2nt', '_3kl')):
         bud, navn, navne = ('2NT', 'klør', 'clubs') if sid.endswith('_2nt') else ('3♣', 'ruder', 'diamonds')
         if sid.startswith('aab'):
             return _spoergsmaal(
-                ("Hvornår melder åbner 3NT i stedet for at fuldføre transferen?",
+                ("Hvornår melder åbner 3NT i stedet for at fuldføre overføringen?",
                  "When does opener bid 3NT instead of completing the transfer?"),
                 (f"Med 17 hp, 3+ {navn} og hold i {O}", f"With 17 HCP, 3+ {navne} and a stopper in {O}"),
                 [("Altid med hold i modstanderens farve", "Always with a stopper in their suit"),
-                 ("Aldrig; transferen skal fuldføres", "Never; the transfer must be completed")],
+                 ("Aldrig; overføringen skal fuldføres", "Never; the transfer must be completed")],
                 ("Svarer kan have en invit, og efter en almindelig fuldførelse kan den ikke tages imod.",
                  "Responder may be inviting, and after a plain completion the invitation cannot be accepted."))
         return _spoergsmaal(
@@ -162,7 +162,7 @@ def bonus(sid):
             (f"Svag, invit eller udgangskrav med {navn}", f"A weak, invitational or game-forcing hand with {navne}"),
             [(f"Altid en svag hånd med {navn}", f"Always a weak hand with {navne}"),
              (f"Stayman efter 4-farve i {OTHER}", f"Stayman for four {OTHER_EN}")],
-            ("Her er facit, at transferen også bruges med invit. Det afhænger af parrets aftale.",
+            ("Her er facit, at overføringen også bruges med invit. Det afhænger af parrets aftale.",
              "The answer here is that the transfer is also used with an invitation. This depends on the partnership agreement."))
     if sid.endswith('_maj'):
         if sid.startswith('aab'):
@@ -171,7 +171,7 @@ def bonus(sid):
                 (f"Mindst 5 {OTHER}", f"At least five {OTHER_EN}"),
                 [("Naturlige kort i den meldte farve", "Length in the suit bid"),
                  (f"Hold i {O}", f"A stopper in {O}")],
-                (f"{maj_tr} er en transfer til {OTHER}.", f"{maj_tr} is a transfer to {OTHER_EN}."))
+                (f"{maj_tr} er en overføring til {OTHER}.", f"{maj_tr} is a transfer to {OTHER_EN}."))
         return _spoergsmaal(
             (f"Hvornår springer åbner til udgang efter {maj_tr}?", f"When does opener jump to game after {maj_tr}?"),
             ("Med 17 hp og 4-korts støtte", "With 17 HCP and four-card support"),
@@ -185,7 +185,7 @@ def bonus(sid):
             (f"Udgangskrav med 4 {OTHER} uden hold i {O}", f"Game forcing with four {OTHER_EN} and no stopper in {O}"),
             [(f"Udgangskrav med 4 {OTHER} og hold i {O}", f"Game forcing with four {OTHER_EN} and a stopper in {O}"),
              (f"En farve af 5+ i {O}", f"A five-card or longer suit in {O}")],
-            ("En transfer til modstanderens farve er Stayman. Med hold meldes 3♠.",
+            ("En overføring til modstanderens farve er Stayman. Med hold meldes 3♠.",
              "A transfer into their suit is Stayman. With a stopper the bid is 3♠."))
     return _spoergsmaal(
         (f"Hvad viser 3♠ efter 1NT – 2{O}?", f"What does 3♠ show after 1NT – 2{O}?"),

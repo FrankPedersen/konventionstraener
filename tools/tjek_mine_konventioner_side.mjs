@@ -276,8 +276,8 @@ try {
   // 1. Info-boksen ved første besøg.
   await åbn(SIDE);
   tjek(await tekst('h1') === 'Konventionsbygger', 'Siden hedder Konventionsbygger', await tekst('h1'));
-  tjek(await kør(`!!document.querySelector('.eyebrow a[href="index.html"]') && document.querySelector('.eyebrow').textContent.includes('Konventionstræner') && document.querySelector('.eyebrow').textContent.includes('Konventionsbygger')`),
-    'Brødkrummen er Konventionstræner › Konventionsbygger', await tekst('.eyebrow'));
+  tjek(await kør(`!document.querySelector('#visning .eyebrow') && document.querySelector('#topbjaelke .tb-krumme').textContent.includes('Konventionsbygger')`),
+    'Brødkrummen står kun i topbjælken', await tekst('#topbjaelke .tb-krumme'));
   tjek(await kør(`document.querySelector('details#info')?.open === true`), 'Info-boksen er åben ved første besøg');
   tjek(await kør(`document.querySelector('details#info li') !== null && document.querySelectorAll('details#info ol > li').length === 5`), 'Info-boksen har fem punkter');
   await klik('details#info > summary');

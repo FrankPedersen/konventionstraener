@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QTS1BUK1JvJSmK/6UQ8czXKNb4UNtryW9GPZuvoUisk=' 'sha256-DrZDAaV31BYPWYTZC69wBrlfmi8UkyJicWOoVT2T7Ag='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QTS1BUK1JvJSmK/6UQ8czXKNb4UNtryW9GPZuvoUisk=' 'sha256-Zx9dILltFmgYEdrHdmSSMcgDPh3ysKcU6kGPRgJC0bM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Svagt springskift – konventionskort | Kontraktbridge</title>
@@ -55,7 +55,7 @@
     <p class="sub">Et spring i en ny farve viser en lang farve og en meget svag hånd</p>
     <div class="chips"><span class="chip alert">Alerteres</span></div>
   </div>
-    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><span class="chip">Stærkt springskift</span><a class="chip lnk" data-k="minor-swiss" href="../kort/minor-swiss.html">Minor Swiss</a><span class="chip">Bergen og splinter</span></div>
+    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><span class="chip">Stærkt springskift</span><a class="chip lnk" data-k="minor-swiss" href="../kort/minor-swiss.html">Minor Swiss</a><a class="chip lnk" data-k="bergen" href="../kort/bergen.html">Bergen-hævninger (3<span class="bk">♣</span> / 3<span class="rd">♦</span>)</a><a class="chip lnk" data-k="splinter" href="../kort/splinter.html">Splinter</a></div>
     <div class="sit"><div class="seq"><div class="call os"><b>1<span class="bk">♣</span></b><small>Makker</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call q"><b>?</b><small>Dig</small></div></div><p>Makker åbner 1 i farve, og højre modstander passer. Springskiftet alerteres.</p><p><b class="lbl">Gælder for</b> Alle 1-åbninger i farve</p></div>
     <div class="intro"><p><b class="lbl">Formål</b> At spærre med en svag hånd og lang farve, når modparten ikke har meldt.</p><p class="lead">Spring til 2 viser en seksfarve, spring til 3 en syvfarve, begge med 0–5 hp.</p></div>
     
@@ -424,11 +424,13 @@ function hoved(k, compact){
   </div>`;
 }
 
+/* "#id" er et link til kortet med dets navn, "#id|tekst" et link med egen tekst; alt andet er tekst uden link. */
 function links(liste, label, cls=''){
   if (!liste?.length) return '';
   return `<div class="rel ${cls}"><b class="lbl">${label}</b>${liste.map(r => {
-    const m = ALLE.find(x => x.navn.toLowerCase().startsWith(r.toLowerCase()));
-    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
+    const [, id, tekst] = /^#([^|]+)(?:\|(.+))?$/.exec(r) || [];
+    const m = id && ALLE.find(x => x.id === id);
+    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(tekst || m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
 }
 
 /* Tabellerne på kortene ms-* får klassen ms. */

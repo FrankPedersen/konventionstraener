@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Hwb1MyG1ed2DpEc8S1fw3ADa/NQ16qnsfAqZDvqa+WI=' 'sha256-DrZDAaV31BYPWYTZC69wBrlfmi8UkyJicWOoVT2T7Ag='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Hwb1MyG1ed2DpEc8S1fw3ADa/NQ16qnsfAqZDvqa+WI=' 'sha256-Zx9dILltFmgYEdrHdmSSMcgDPh3ysKcU6kGPRgJC0bM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Two over One udgangskrav – konventionskort | Kontraktbridge</title>
@@ -55,7 +55,7 @@
     <p class="sub">Ny farve på 2-trinnet over 1<span class="rd">♥</span>/1<span class="bk">♠</span>: 13+ hp og udgangskrav</p>
     <div class="chips"><span class="chip alert">Alerteres</span></div>
   </div>
-    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><span class="chip">2 over 1 som rundekrav (10+ hp)</span></div>
+    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><span class="chip">Ny farve på 2-trinnet som rundekrav (10+ hp)</span></div>
     <div class="sit"><div class="seq"><div class="call os"><b>1<span class="rd">♥</span></b><small>Makker</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call q"><b>?</b><small>Dig</small></div></div><p>Makker åbner 1<span class="rd">♥</span> eller 1<span class="bk">♠</span>, modparten passer, og du har ikke passet i forvejen. Two over One alerteres.</p><p><b class="lbl">Gælder for</b> Svar på 1<span class="rd">♥</span>/1<span class="bk">♠</span> fra en uforhåndspasset svarer, når modparten tier</p></div>
     <div class="intro"><p><b class="lbl">Formål</b> At skabe et udgangskrav tidligt, så begge kan beskrive hånden roligt og lede efter slem.</p><p class="lead">Ny farve på 2-trinnet viser 13+ hp og 5+ kort (4+ klør) og er udgangskrav. Åbner beskriver fordelingen, og trumf fastlægges senest i 3. melding, derefter cuebid og 1430.</p></div>
     
@@ -424,11 +424,13 @@ function hoved(k, compact){
   </div>`;
 }
 
+/* "#id" er et link til kortet med dets navn, "#id|tekst" et link med egen tekst; alt andet er tekst uden link. */
 function links(liste, label, cls=''){
   if (!liste?.length) return '';
   return `<div class="rel ${cls}"><b class="lbl">${label}</b>${liste.map(r => {
-    const m = ALLE.find(x => x.navn.toLowerCase().startsWith(r.toLowerCase()));
-    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
+    const [, id, tekst] = /^#([^|]+)(?:\|(.+))?$/.exec(r) || [];
+    const m = id && ALLE.find(x => x.id === id);
+    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(tekst || m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
 }
 
 /* Tabellerne på kortene ms-* får klassen ms. */

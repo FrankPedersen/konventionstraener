@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-T7/jvESZLM4KmGyM4PkVPpql1/uTparWQFlRa+H7D/A=' 'sha256-DrZDAaV31BYPWYTZC69wBrlfmi8UkyJicWOoVT2T7Ag='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-T7/jvESZLM4KmGyM4PkVPpql1/uTparWQFlRa+H7D/A=' 'sha256-Zx9dILltFmgYEdrHdmSSMcgDPh3ysKcU6kGPRgJC0bM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Exclusion Blackwood – konventionskort | Kontraktbridge</title>
@@ -55,7 +55,7 @@
     <p class="sub">Voidwood: nøglekortsspørgsmål, der ser bort fra esset i spørgerens renoncefarve</p>
     <div class="chips"><span class="chip alert">Alerteres</span></div>
   </div>
-    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><span class="chip">RKCB 1430</span><a class="chip lnk" data-k="splinter" href="../kort/splinter.html">Splinter</a></div>
+    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="1430" href="../kort/1430.html">1430 og trumfdame</a><a class="chip lnk" data-k="splinter" href="../kort/splinter.html">Splinter</a></div>
     <div class="sit"><div class="seq"><div class="call os"><b>1<span class="rd">♥</span></b><small>Dig</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call os"><b>3<span class="rd">♥</span></b><small>Makker</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call q"><b>?</b><small>Dig</small></div></div><p>Efter en invit i trumf springer åbner til en ny farve over udgang. Springet viser renonce i farven. Exclusion Blackwood: renonce, nøglekort uden den farves es.</p><p><b class="lbl">Gælder for</b> 1<span class="rd">♥</span> – 3<span class="rd">♥</span>: 4<span class="bk">♠</span>, 5<span class="bk">♣</span>, 5<span class="rd">♦</span> og 1<span class="bk">♠</span> – 3<span class="bk">♠</span>: 5<span class="bk">♣</span>, 5<span class="rd">♦</span>, 5<span class="rd">♥</span> i uforstyrret meldeforløb</p></div>
     <div class="intro"><p><b class="lbl">Formål</b> Spørge om nøglekort med en renonce, uden at makker tæller et es, der ikke er noget værd.</p><p class="lead">Åbner viser renonce og spørger om nøglekort uden esset i den farve (3 esser og trumfkonge). Makker svarer i trin over meldingen (0314).</p></div>
     
@@ -424,11 +424,13 @@ function hoved(k, compact){
   </div>`;
 }
 
+/* "#id" er et link til kortet med dets navn, "#id|tekst" et link med egen tekst; alt andet er tekst uden link. */
 function links(liste, label, cls=''){
   if (!liste?.length) return '';
   return `<div class="rel ${cls}"><b class="lbl">${label}</b>${liste.map(r => {
-    const m = ALLE.find(x => x.navn.toLowerCase().startsWith(r.toLowerCase()));
-    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
+    const [, id, tekst] = /^#([^|]+)(?:\|(.+))?$/.exec(r) || [];
+    const m = id && ALLE.find(x => x.id === id);
+    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(tekst || m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
 }
 
 /* Tabellerne på kortene ms-* får klassen ms. */

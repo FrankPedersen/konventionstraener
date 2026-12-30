@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dDaG4w1jyAFUjmlOeU2LFjqeeH3TSlUoFQ1AYCAQEa8=' 'sha256-DrZDAaV31BYPWYTZC69wBrlfmi8UkyJicWOoVT2T7Ag='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dDaG4w1jyAFUjmlOeU2LFjqeeH3TSlUoFQ1AYCAQEa8=' 'sha256-Zx9dILltFmgYEdrHdmSSMcgDPh3ysKcU6kGPRgJC0bM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Splinter – konventionskort | Kontraktbridge</title>
@@ -55,7 +55,7 @@
     <p class="sub">Korthedsspring med majorstøtte: udgangskrav og en korthed, så åbner kan vurdere slem</p>
     <div class="chips"><span class="chip alert">Alerteres</span></div>
   </div>
-    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><span class="chip">Jacoby 2NT / Stenberg</span><a class="chip lnk" data-k="bergen" href="../kort/bergen.html">Bergen-hævninger (3<span class="bk">♣</span> / 3<span class="rd">♦</span>)</a></div>
+    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="jacoby-2nt" href="../kort/jacoby-2nt.html">Jacoby 2NT</a><a class="chip lnk" data-k="stenberg-2nt" href="../kort/stenberg-2nt.html">Stenberg 2NT</a><a class="chip lnk" data-k="bergen" href="../kort/bergen.html">Bergen-hævninger (3<span class="bk">♣</span> / 3<span class="rd">♦</span>)</a></div>
     <div class="sit"><div class="seq"><div class="call os"><b>1<span class="rd">♥</span></b><small>Makker</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call os"><b>3<span class="bk">♠</span></b><small>Dig</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call q"><b>?</b><small>Makker</small></div></div><p>Svarer springer to trin over det laveste bud i en ny farve efter 1<span class="rd">♥</span> eller 1<span class="bk">♠</span>. Springet viser en korthed, ikke en naturlig farve. Splinter: korthed og 4+ støtte, udgangskrav.</p><p><b class="lbl">Gælder for</b> 1<span class="rd">♥</span> – 3<span class="bk">♠</span>, 4<span class="bk">♣</span>, 4<span class="rd">♦</span> og 1<span class="bk">♠</span> – 4<span class="bk">♣</span>, 4<span class="rd">♦</span>, 4<span class="rd">♥</span> i uforstyrret meldeforløb, og åbners genmelding</p></div>
     <div class="intro"><p><b class="lbl">Formål</b> Vise udgangsstyrke, 4+ støtte til makkers major og en korthed i den sprungne farve, så åbner kan afgøre, om parrets honnører passer til slem.</p><p class="lead">Svarer har 11–14 hp (14+ støttepoint), 4+ støtte og renonce eller singleton i den sprungne farve. Åbner afmelder i udgang med minimum eller spildte honnører i den korte farve og forsøger slem med cuebid eller 4NT (RKCB), når der er kontrol og intet spild.</p></div>
     
@@ -424,11 +424,13 @@ function hoved(k, compact){
   </div>`;
 }
 
+/* "#id" er et link til kortet med dets navn, "#id|tekst" et link med egen tekst; alt andet er tekst uden link. */
 function links(liste, label, cls=''){
   if (!liste?.length) return '';
   return `<div class="rel ${cls}"><b class="lbl">${label}</b>${liste.map(r => {
-    const m = ALLE.find(x => x.navn.toLowerCase().startsWith(r.toLowerCase()));
-    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
+    const [, id, tekst] = /^#([^|]+)(?:\|(.+))?$/.exec(r) || [];
+    const m = id && ALLE.find(x => x.id === id);
+    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(tekst || m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
 }
 
 /* Tabellerne på kortene ms-* får klassen ms. */

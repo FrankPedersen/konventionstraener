@@ -255,12 +255,12 @@ def _kraever_laengde(g, farve):
     return False
 
 
-KUNSTIG_ORD = re.compile(r'transfer|stayman|relæ|kunstig|gazzilli|ekren|smolen', re.I)
+KUNSTIG_ORD = re.compile(r'transfer|overføring|stayman|relæ|kunstig|gazzilli|ekren|smolen', re.I)
 
 
 def kunstig(bud, hvis, viser, auction):
-    """Om meldingen er kunstig (forslaget til Alert på Meldebordet). Et ord som transfer eller relæ i viser afgør det;
-    en fuldført transfer er naturlig; ellers er en farve, egen side har meldt før, naturlig, og en ny farve kunstig, når reglen ikke kræver 4+ kort i den."""
+    """Om meldingen er kunstig (forslaget til Alert på Meldebordet). Et ord som overføring eller relæ i viser afgør det;
+    en fuldført overføring er naturlig; ellers er en farve, egen side har meldt før, naturlig, og en ny farve kunstig, når reglen ikke kræver 4+ kort i den."""
     farve = {'♠': 'S', '♥': 'H', '♦': 'D', '♣': 'C'}.get(bud[-1:]) if bud[:1].isdigit() else None
     if not farve:
         return False

@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HHgeuYYNerypnP8aNnFYxDvIZ1ob5jI99upDvXzz6vY=' 'sha256-DrZDAaV31BYPWYTZC69wBrlfmi8UkyJicWOoVT2T7Ag='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HHgeuYYNerypnP8aNnFYxDvIZ1ob5jI99upDvXzz6vY=' 'sha256-Zx9dILltFmgYEdrHdmSSMcgDPh3ysKcU6kGPRgJC0bM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DOPI og ROPI – konventionskort | Kontraktbridge</title>
@@ -55,7 +55,7 @@
     <p class="sub">Svar på 4NT, når modparten melder ind eller dobler</p>
     <div class="chips"><span class="chip alert">Alerteres</span></div>
   </div>
-    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><span class="chip">1430 uden indmelding</span><span class="chip">DEPO</span><a class="chip lnk" data-k="exclusion-blackwood" href="../kort/exclusion-blackwood.html">Exclusion Blackwood</a></div>
+    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="1430" href="../kort/1430.html">1430 uden indmelding</a><span class="chip">DEPO</span><a class="chip lnk" data-k="exclusion-blackwood" href="../kort/exclusion-blackwood.html">Exclusion Blackwood</a></div>
     <div class="sit"><div class="seq"><div class="call os"><b>3<span class="bk">♠</span></b><small>Dig</small></div><div class="call op"><b>Pas</b><small>Modst.</small></div><div class="call os"><b>4NT</b><small>Makker</small></div><div class="call op"><b>(5<span class="bk">♣</span>)</b><small>Modst.</small></div><div class="call q"><b>?</b><small>Dig</small></div></div><p>Spar er trumf. Makker spørger med 4NT, og modparten melder ind. Meldingerne alerteres ikke i meldeforløbet; de forklares før udspillet.</p><p><b class="lbl">Gælder for</b> Indmelding (DOPI) og dobling (ROPI) over 4NT</p></div>
     <div class="intro"><p><b class="lbl">Formål</b> At vise nøglekort, selv om modparten forstyrrer spørgsmålet.</p><p class="lead">Dobling viser 0 eller 3 nøglekort og pas 1 eller 4. De to næste meldinger viser 2 uden og 2 med trumfdamen. Efter en dobling af 4NT bruges redobling i stedet for dobling.</p></div>
     
@@ -424,11 +424,13 @@ function hoved(k, compact){
   </div>`;
 }
 
+/* "#id" er et link til kortet med dets navn, "#id|tekst" et link med egen tekst; alt andet er tekst uden link. */
 function links(liste, label, cls=''){
   if (!liste?.length) return '';
   return `<div class="rel ${cls}"><b class="lbl">${label}</b>${liste.map(r => {
-    const m = ALLE.find(x => x.navn.toLowerCase().startsWith(r.toLowerCase()));
-    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
+    const [, id, tekst] = /^#([^|]+)(?:\|(.+))?$/.exec(r) || [];
+    const m = id && ALLE.find(x => x.id === id);
+    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(tekst || m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
 }
 
 /* Tabellerne på kortene ms-* får klassen ms. */

@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lib5JN66QFWQpZGKU/gr9cdV5FGhD+meJivFLSOf5p4=' 'sha256-DrZDAaV31BYPWYTZC69wBrlfmi8UkyJicWOoVT2T7Ag='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lib5JN66QFWQpZGKU/gr9cdV5FGhD+meJivFLSOf5p4=' 'sha256-Zx9dILltFmgYEdrHdmSSMcgDPh3ysKcU6kGPRgJC0bM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Indmelding og balancering – konventionskort | Kontraktbridge</title>
@@ -55,7 +55,7 @@
     <p class="sub">Simpel indmelding, overmelding med stærk hånd og genåbning efter to passer</p>
     <div class="chips"><span class="chip alert">Alerteres</span></div>
   </div>
-    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><span class="chip">Michaels cuebid (overmelding med to farver)</span><span class="chip">Oplysningsdobling</span></div>
+    <div class="rel forv"><b class="lbl">Ikke at forveksle med</b><a class="chip lnk" data-k="michaels" href="../kort/michaels.html">Michaels cuebid (overmelding med to farver)</a><span class="chip">Oplysningsdobling</span></div>
     <div class="sit"><div class="seq"><div class="call op"><b>(1<span class="rd">♦</span>)</b><small>Modst.</small></div><div class="call q"><b>?</b><small>Dig</small></div></div><p>Modparten åbner, og du sidder enten direkte efter åbneren eller i balanceringspladsen efter to passer. Overmelding med stærk hånd alerteres.</p><p><b class="lbl">Gælder for</b> Indmeldinger efter en 1-åbning</p></div>
     <div class="intro"><p><b class="lbl">Formål</b> At melde sig ind med en god farve og at genåbne, når modparten stopper lavt.</p><p class="lead">En simpel indmelding viser en god femfarve og ca. 8–16 hp. I balanceringspladsen kan man melde lettere, fordi modparten er stoppet lavt, og makker ofte har point, der ikke kunne meldes.</p></div>
     
@@ -424,11 +424,13 @@ function hoved(k, compact){
   </div>`;
 }
 
+/* "#id" er et link til kortet med dets navn, "#id|tekst" et link med egen tekst; alt andet er tekst uden link. */
 function links(liste, label, cls=''){
   if (!liste?.length) return '';
   return `<div class="rel ${cls}"><b class="lbl">${label}</b>${liste.map(r => {
-    const m = ALLE.find(x => x.navn.toLowerCase().startsWith(r.toLowerCase()));
-    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
+    const [, id, tekst] = /^#([^|]+)(?:\|(.+))?$/.exec(r) || [];
+    const m = id && ALLE.find(x => x.id === id);
+    return m ? `<a class="chip lnk" data-k="${esc(m.id)}" href="${KORTSTI}${encodeURIComponent(m.id)}.html">${kort(tekst || m.navn)}</a>` : `<span class="chip">${kort(r)}</span>`; }).join('')}</div>`;
 }
 
 /* Tabellerne på kortene ms-* får klassen ms. */
