@@ -41,7 +41,7 @@ UNDTAGELSER = [
     'Træn 8 →', 'Læs reglerne bag →', 'Sælg ikke ud for billigt (20-20)',
     # Knapper og links
     'Udskriv det lille kort',
-    'Udskriv det store kort',
+    'Udskriv det store kort', 'Udskriv WBF-kortet på engelsk',
     re.compile(r'^Fortsæt:?$'),
     'Skift',
     'Træn Jacoby 2NT →', 'Vælg system', 'Vælg grundsystem', 'Byg aftale med systemet',
@@ -96,7 +96,7 @@ UNDTAGELSER = [
 # Sætninger, der begynder med et af ordene, men ikke er bydeform: "spring" og "hold" som navneord.
 FALSKE_TRÆF = [
     # Navne på valg og felter i systembyggeren og trænerne (navneord, ikke instruktioner).
-    re.compile(r'^Spring (er naturlige|i (en )?ny farve|til \d)', re.I),
+    re.compile(r'^Spring (er naturlige|i (en )?ny farve|i fjendens farve|til \d)', re.I),
     re.compile(r'^Svar og (genmeldinger|fortsættelse beskrives)'),
     re.compile(r'^Svar på (1NT|2NT|stærk 2♣|Multi 2♦|Muiderberg|Flannery|Ekren|makkers (indmelding|dobling)|X af svag 2)'),
     re.compile(r'^Svar(, når makkers åbning dobles| efter indmelding over makkers åbning)'),
@@ -104,6 +104,7 @@ FALSKE_TRÆF = [
     re.compile(r'^spring viser\b'),
     re.compile(r'^Spring i ny farve er\b', re.I),
     re.compile(r'^Hold i farven\b'),
+    re.compile(r'^hold\?$'),
 ]
 
 PREFIX = re.compile(r'^[\s"\'“„«(\[▶→←↓↑✓✗·•–—#*>-]*')
