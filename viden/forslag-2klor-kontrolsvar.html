@@ -181,8 +181,9 @@ html, body{ background:var(--sg-canvas-soft); }
 body{ font:16px/1.6 var(--sg-sans); }
 a{ color:var(--sg-ink); text-underline-offset:.18em; }
 .suit, .r, .k{ font-family:var(--sg-sym); }
-main{ max-width:56rem; margin:var(--sg-space-lg) auto var(--sg-space-3xl); background:var(--sg-canvas); border-radius:var(--sg-radius-xl);
+main{ max-width:var(--sg-side-laese); margin:var(--sg-space-lg) auto var(--sg-space-3xl); background:var(--sg-canvas); border-radius:var(--sg-radius-xl);
       padding:var(--sg-space-3xl) clamp(var(--sg-space-lg),4vw,var(--sg-space-3xl)); }
+@media (min-width:1000px){ main{ padding-left:var(--sg-space-xl); padding-right:var(--sg-space-xl); } }
 @media (max-width:60rem){ main{ margin:var(--sg-space-lg) var(--sg-space-lg) var(--sg-space-3xl); } }
 @media (max-width:600px){ main{ padding:var(--sg-space-2xl) var(--sg-space-lg); } }
 .title{ border-bottom:0; padding-bottom:var(--sg-space-lg); }
