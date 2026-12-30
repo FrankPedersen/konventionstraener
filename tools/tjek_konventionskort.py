@@ -86,6 +86,8 @@ for k in _kort:
     for sti, tekst in _tekster(k):
         if KODE.search(tekst):
             fejl.append(f"{k['id']}.json: {sti}: regelkode i teksten: {tekst[:80]}")
+        if "Frank" in tekst:
+            fejl.append(f"{k['id']}.json: {sti}: Franks navn hører til i specen, ikke på kortet: {tekst[:80]}")
         if re.search(r"\bDobl\b", tekst) or (sti.endswith(("/bud", "/svar")) and tekst == "Dobling"):
             fejl.append(f"{k['id']}.json: {sti}: dobling skrives X i tabeller og 'dobling' i tekst")
 

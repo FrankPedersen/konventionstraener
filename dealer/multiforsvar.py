@@ -82,7 +82,7 @@ def classify_overcall(hand, hp):
     L = lengths_of(hand)
     S, H, D, C = L['S'], L['H'], L['D'], L['C']
     if shape(L) in BALANCED and DOUBLE_HP[0] <= hp <= DOUBLE_HP[1]:
-        return "X", tx(f"{hp} hp og jævn hånd: D er forslag til straf – mindst samme styrke som sansåbneren.",
+        return "X", tx(f"{hp} hp og jævn hånd: X er forslag til straf – mindst samme styrke som sansåbneren.",
                        f"{hp} HCP and a balanced hand: X suggests penalty – at least the same strength as the notrump opener.")
     if hp > OVERCALL_HP[1]:
         return None
