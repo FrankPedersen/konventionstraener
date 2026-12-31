@@ -153,7 +153,7 @@ BONUS = {
                       [("Melder altid 4♠", "Always bids 4♠"), ("Passer altid", "Always passes")],
                       "Åbner svarer på invitationen efter styrken.", "Opener answers the invitation according to strength."),
     'aabner_efter_2sans': _sp("Hvad viser svarers 2NT efter relæet?", "What does responder's 2NT show after the relay?",
-                      "Begge majors (4-4) og 9 hp", "Both majors (4-4) and 9 HCP",
+                      "Begge majorer (4-4) og 9 hp", "Both majors (4-4) and 9 HCP",
                       [("En jævn hånd uden major", "A balanced hand without a major"), ("20–21 hp", "20–21 HCP")],
                       "Svarer kan ikke melde den major, han ikke har, når han har begge. Derfor 2NT med 9 hp og 3NT med 10–14 hp.",
                       "With both majors responder cannot bid the major he lacks, so 2NT with 9 HCP and 3NT with 10–14 HCP."),

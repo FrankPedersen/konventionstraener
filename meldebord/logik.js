@@ -261,6 +261,66 @@ export function pbn({ nr = 1, giver, zone, haender, calls, alerts = {}, dato = '
   return `${linjer.join('\n')}\n`;
 }
 
+// ---------- indstillingerne som PBN-fil ----------
+
+// Opgaven (lobbyens valg) i en PBN-fil: spilnummer, giver og zone i PBN's egne felter og resten i Meldebordets egne
+// (andre programmer springer felter over, de ikke kender). PBN er ISO 8859-1, så kulørerne skrives S, H, D og C.
+// Navnet gemmes ikke. Kortene gemmes ikke; de trækkes først, når spillet starter.
+const ASCII = (b) => String(b ?? '').replace(/[♠♥♦♣]/g, (c) => KODE[c]);
+const SYMBOL = (b) => String(b ?? '').replace(/^([1-7])([CDHS])$/, (_, n, f) => `${n}${KODE_TILBAGE[f]}`);
+const TILSTANDE = ['live', 'link', 'alene'];
+const OEV = ['pas', 'instruks', 'auto'];
+const HAENDER = [['Syd', 'syd'], ['Nord', 'nord'], ['Oest', 'oest'], ['Vest', 'vest']];
+const LAENGDE = /^(\d{1,2}[+-]?|-\d{1,2})?$/;
+
+// Det, der gemmes, skal kunne hentes igen: felterne skrives i den form, indlæseren kræver (ulæselige bliver tomme).
+const hpUd = (v) => (tal(v) == null ? '' : Math.min(40, Math.max(0, tal(v))));
+const laengdeUd = (f, v) => { const t = String(v).trim(); const l = laengdeFelt(f, t); return !l || l.fejl ? '' : t.replace(/\d+/, (n) => Math.min(13, Number(n))); };
+const nrUd = (v) => (tal(v) >= 1 && tal(v) <= 999 ? tal(v) : 1);
+const rammeTekst = (r) => `${FARVER.map((f) => `${f}=${laengdeUd(f, r.laengder[f])}`).join(' ')} hp=${hpUd(r.hpFra)}..${hpUd(r.hpTil)} jaevn=${r.jaevn ? 1 : 0} bud=${ASCII(r.bud)} gang=${r.gang === '2' ? 2 : 1}`;
+
+export function indstillingerTilPbn(form, tilstand) {
+  const linje = (navn, v) => `[${navn} "${String(v ?? '').replace(/["\\\r\n]/g, '')}"]`;
+  return `${[
+    '% PBN 2.0', linje('Event', 'Meldebord'), linje('Board', nrUd(form.nr)), linje('Dealer', form.giver), linje('Vulnerable', ZONE_PBN[form.zone] ?? 'None'),
+    linje('MeldebordIndstillinger', 1), linje('MeldebordTilstand', tilstand), linje('MeldebordMaal', ASCII(form.maal)), linje('MeldebordStart', form.start),
+    linje('MeldebordSystem', form.system), linje('MeldebordOestVest', form.oevMaade),
+    ...HAENDER.map(([navn, k]) => linje(`Meldebord${navn}`, rammeTekst(form[k]))),
+  ].join('\n')}\n`;
+}
+
+/** → { form, tilstand } eller { fejl: 'ingen' | 'felt' }; kun kendte værdier slipper igennem. */
+export function indstillingerFraPbn(tekst) {
+  const felter = new Map();
+  for (const m of String(tekst).matchAll(/^\s*\[(\w+)\s+"([^"\r\n]*)"\]/gm)) if (!felter.has(m[1])) felter.set(m[1], m[2]);
+  if (felter.get('MeldebordIndstillinger') !== '1') return { fejl: 'ingen' };
+  let fejl = false;
+  const en = (v, lovlig) => { if (!lovlig.includes(v)) fejl = true; return v; };
+  const passer = (v, re) => { if (!re.test(v)) fejl = true; return v; };
+  const nr = Number(passer(felter.get('Board') ?? '', /^[1-9]\d{0,2}$/));
+  const form = {
+    nr,
+    giver: en(felter.get('Dealer'), PLADSER),
+    zone: en(Object.keys(ZONE_PBN).find((k) => ZONE_PBN[k] === felter.get('Vulnerable')), ZONER),
+    maal: en(SYMBOL(felter.get('MeldebordMaal')), MAAL),
+    start: passer(felter.get('MeldebordStart') ?? '', /^[\w-]{0,60}$/),
+    system: passer(felter.get('MeldebordSystem') ?? '', /^[\w:.-]{0,80}$/),
+    oevMaade: en(felter.get('MeldebordOestVest'), OEV),
+  };
+  for (const [navn, k] of HAENDER) {
+    const del = Object.fromEntries(String(felter.get(`Meldebord${navn}`) ?? '').split(' ').map((d) => d.split('=')));
+    const [hpFra = '', hpTil = ''] = String(del.hp ?? '..').split('..');
+    const bud = SYMBOL(del.bud ?? '');
+    form[k] = {
+      laengder: Object.fromEntries(FARVER.map((f) => [f, passer(del[f] ?? '', LAENGDE)])),
+      hpFra: passer(hpFra, /^\d{0,2}$/), hpTil: passer(hpTil, /^\d{0,2}$/), jaevn: del.jaevn === '1',
+      bud: bud === 'X' || bud === '' || BUD.includes(bud) ? bud : ((fejl = true), ''), gang: del.gang === '2' ? '2' : '1',
+    };
+  }
+  const tilstand = en(felter.get('MeldebordTilstand'), TILSTANDE);
+  return fejl ? { fejl: 'felt' } : { form, tilstand };
+}
+
 // ---------- linket på skift ----------
 
 const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';

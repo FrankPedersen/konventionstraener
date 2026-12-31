@@ -5,7 +5,7 @@ Kør fra repoets rod:  python3 tools/tjek_modspilsaftaler.py
 
 Testen tjekker specens ni punkter og skriver for hvert, om det er i orden eller rødt:
 1. data/modspilsaftaler.json er indholdsmæssigt lig ../Fordelingstræneren/src/modspil/content/metoder.json.
-2. Der er 7 kort ms-<kategori>, ét pr. kategori, og hvert kort har en gruppe pr. metode med metodens navn og en
+2. Der er 9 kort ms-<kategori>, ét pr. kategori, og hvert kort har en gruppe pr. metode med metodens navn og en
    række "Aftalen", hvis tekst er metodens aftale ordret (kortene er på dansk som de andre kort; den engelske aftale
    bruges i indstillingen og quizzen).
 3. Kortsiden har linket "Træn i Modspil" til /fordelingstraeneren/#modspil for ms-kortene, og hvert kort henviser til
@@ -40,9 +40,9 @@ SRC = ROD / 'tools' / 'konventionskort.src.html'
 SPEC = next((p for p in [ROD / 'SPEC-modspilsaftaler.md', ROD / 'docs' / 'specs' / 'SPEC-modspilsaftaler.md'] if p.exists()), None)
 
 RELATEREDE = {
-    'udspil-sans': ['Udspil'], 'udspil-farve': ['Udspil'], 'honnoerudspil': ['Udspil'],
-    'kald': ['Markeringer'], 'laengde': ['Markeringer'], 'afkast': ['Markeringer', 'Lavinthal'], 'forsinket': ['Markeringer'],
-    'senere-udspil': ['Udspil'],
+    'udspil-sans': ['#udspil'], 'udspil-farve': ['#udspil'], 'honnoerudspil': ['#udspil'],
+    'kald': ['#markeringer'], 'laengde': ['#markeringer'], 'afkast': ['#markeringer', '#lavinthal'], 'forsinket': ['#markeringer'],
+    'senere-udspil': ['#udspil'], 'makkers-farve': ['#udspil'],
 }
 UDSPIL_ART = {'udspil-sans': 'sans', 'udspil-farve': 'farve'}
 VAERDI = {'E': 14, 'K': 13, 'D': 12, 'B': 11}
@@ -123,8 +123,8 @@ def punkt2():
             if len(regel) != 1 or regel[0].get('viser') != x['aftale']:
                 fejl.append(f"{kid}: rækken Aftalen for {x['tekst']} er ikke metodens aftale ordret")
     ekstra = sorted(p.stem for p in KORT.glob('ms-*.json')) 
-    if len(ekstra) != 8:
-        fejl.append(f'{len(ekstra)} kort ms-*, ikke 8')
+    if len(ekstra) != 9:
+        fejl.append(f'{len(ekstra)} kort ms-*, ikke 9')
     return fejl
 
 

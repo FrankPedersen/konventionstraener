@@ -26,8 +26,8 @@ BOGSTAV = {'♣': 'C', '♦': 'D', '♥': 'H', '♠': 'S'}
 def forklaring(regel, hand, hp):
     fordeling = haand_streng(hand)
     c = regel['melding']
-    return tx(f"{hp} hp og fordelingen {fordeling}: {c}. Meldingen viser: {regel['viser']}.",
-              f"{hp} HCP and the shape {fordeling}: {c}. The call shows: {regel['viser_en']}.")
+    return tx(f"{hp} hp og fordelingen {fordeling}: {'dobling' if c == 'Dobl' else c}. Meldingen viser: {regel['viser']}.",
+              f"{hp} HCP and the shape {fordeling}: {'double' if c == 'Dobl' else c}. The call shows: {regel['viser_en']}.")
 
 
 def classify_for(sid):

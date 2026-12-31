@@ -24,7 +24,7 @@ Et kort har samme `id` som konventionen i `data/konventioner.json`, når der fin
 
 ### Nye kort – arbejdsgang
 
-- Ét emne ad gangen på en gren `kort-<emne>`. Frank godkender kortene, før de flettes ind (`docs/specs/SPEC-konventionskort.md`, Afklaret 14–16).
+- Ét emne ad gangen på en gren `kort-<emne>`. Claude fletter selv, når alle tjek er grønne (Franks valg 15. og 19. december 2026; afløser godkendelsen i `docs/specs/SPEC-konventionskort.md`, Afklaret 14–16). Er kilderne uenige, vælger Frank, før kortet bygges.
 - Kilder: systemdokumentet i trænerens felt `viden` og trænerens pulje i `pools/`. Eksempler er hænder fra puljen med samme meldeforløb og svar.
 - Tilføj filen i `data/kort/index.json`, kør `python3 tools/tjek_konventionskort.py` og `python3 tools/tjek_kort_eksempler.py <id>`, og byg siden. Træneren får sin ⓘ af sig selv.
 
@@ -53,12 +53,19 @@ Et kort har samme `id` som konventionen i `data/konventioner.json`, når der fin
 
 - **CSP og referrer** (docs/specs/SPEC-sikkerhed-csp.md): hver side har en Content-Security-Policy som meta-tag med hash for inline scripts. Efter at siderne er bygget (kortsider, ordbog, Scoring), køres `node tools/csp.mjs --skriv`; CI fejler, hvis politikken mangler eller er forældet. Nye eksterne adresser (connect-src) lægges i `CONNECT` i scriptet.
 
+- **Dagens blanding** (`fordelingstraeneren-repoets docs/specs/SPEC-dagens-blanding.md`): `traener.html?k=fejl&blanding=1` er konventionsstoppet. Antallet kommer fra `blanding:v1`, og slutkortet fører til næste stop.
+
 ## Brug af skills
 
 * Følg altid kontraktbridge-husregler.
 * Foreslå en skill i én linje, når den passer til opgaven, og sig hvorfor. Det gælder også dem, jeg selv skal starte, fx /grill-me.
 * Foreslå højst én ad gangen, og ingen ved små rettelser.
 * Ved uenighed mellem en skill og husreglerne gælder husreglerne.
+
+## Tjek før fletning
+
+- **Telefontest:** Er noget synligt eller trykbart ændret, testes siden med Playwright som iPhone, før den går live: 320, 375 og 390 px med `hasTouch` og rigtige tryk (`tap`, ikke `click`), og hvert tryk skal ramme det element, fingeren står på. Skyen har kun Chromium, så Safari og en rigtig iPhone er ikke dækket; det skrives i afslutningen.
+- **/code-review:** Køres før fletning af større kodeændringer, ikke ved små tekstrettelser.
 
 ## Designskabelon
 

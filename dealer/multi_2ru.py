@@ -214,7 +214,7 @@ BETYDNING = {
              "3♥ is pass or correct: opener passes with hearts and bids 3♠ with spades."),
     '3♠': tx("3♠ er pas eller ret: åbner passer med spar og melder 4♥ med hjerter.",
              "3♠ is pass or correct: opener passes with spades and bids 4♥ with hearts."),
-    '4♣': tx("4♣ er transfer: åbner melder farven under sin egen, 4♦ med hjerter og 4♥ med spar.",
+    '4♣': tx("4♣ er en overføring: åbner melder farven under sin egen, 4♦ med hjerter og 4♥ med spar.",
              "4♣ is a transfer: opener bids the suit below his own, 4♦ with hearts and 4♥ with spades."),
     '4♦': tx("Efter 4♦ melder åbner sin farve: 4♥ med hjerter og 4♠ med spar.",
              "After 4♦ opener bids his suit: 4♥ with hearts and 4♠ with spades."),
@@ -416,14 +416,14 @@ B_RET = {
                    "The suit below his own: 4♦ with hearts and 4♥ with spades"),
                 [tx("Sin egen farve: 4♥ eller 4♠", "His own suit: 4♥ or 4♠"),
                  tx("4♦ uanset farven", "4♦ whatever the suit")],
-                tx("4♣ er transfer: åbner melder farven under sin egen, 4♦ med hjerter og 4♥ med spar. Efter 4♦ melder "
+                tx("4♣ er en overføring: åbner melder farven under sin egen, 4♦ med hjerter og 4♥ med spar. Efter 4♦ melder "
                    "åbner sin egen farve.",
                    "4♣ is a transfer: opener bids the suit below his own, 4♦ with hearts and 4♥ with spades. After 4♦ "
                    "opener bids his own suit.")),
     '4♦': bonus(tx("Hvad melder åbner efter 4♦?", "What does opener bid after 4♦?"),
                 tx("Sin egen farve: 4♥ eller 4♠", "His own suit: 4♥ or 4♠"),
                 [tx("Farven under sin egen", "The suit below his own"), tx("Pas", "Pass")],
-                tx("Efter 4♦ melder åbner sin egen farve. Efter 4♣ (transfer) melder han farven under sin egen.",
+                tx("Efter 4♦ melder åbner sin egen farve. Efter 4♣ (overføring) melder han farven under sin egen.",
                    "After 4♦ opener bids his own suit. After 4♣ (a transfer) he bids the suit below his own.")),
 }
 B_SPM = bonus(

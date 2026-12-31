@@ -27,6 +27,7 @@ Konventionstrænerens specer. De ligger på GitHub, men ikke på www.kontraktbri
 - [SPEC-muiderberg.md](SPEC-muiderberg.md) – træneren Muiderberg (2♥/2♠ med minor, pas eller ret, 2NT-relæet) efter Franks tekst og Makker 2's B4, med konventionskort, knap på kortsiden og status klar i stedet for ff-muiderberg (udgivet 24. november 2026).
 - [SPEC-modspilsaftaler.md](SPEC-modspilsaftaler.md) – Modspilsaftalerne som konventionskort uden makker: 7 kort `ms-*` med alle 17 varianter fra Modspils `metoder.json`, indstillingen fælles med Modspil (`modspil:v1`) og quizzen med 34 spørgsmål på egen side `modspilsaftaler.html` (udgivet 26. november 2026).
 - [SPEC-modspil-aftaler-2.md](SPEC-modspil-aftaler-2.md) – 2./4., længdemarkering som første afkast, Smith og senere udspil: kildetjek, valg og det nye kort `ms-senere-udspil` (28. december 2026). Øvelser for Smith og længde i afkast mangler.
+- [SPEC-modspil-aftaler-3.md](SPEC-modspil-aftaler-3.md) – fransk Smith, konge for afblokering og udspil i makkers farve: kildetjek, valg og det nye kort `ms-makkers-farve` (30. december 2026).
 - [SPEC-mine-konventioner.md](SPEC-mine-konventioner.md) – siden Mine konventioner: egne konventioner beskrevet som regler (`minekonv/1`) og systemer (`minsystem/1`), huljægeren på 50.000 hænder, skabelonerne Stayman og Multi 2♦ og lageret i browseren; Gap finder er det engelske navn for huljægeren (udgivet 2. december 2026).
 - SPEC-navigation-og-layout.md, del 2b (opgave Ø; specen gælder alle fire repoer og ligger i `Kontraktbridge\` uden for repoet, til alle dele er udgivet) – den fælles topbjælke på alle sider i stedet for `assets/topbar.js`, Træn, Viden og Mine makkeraftaler i en lokal række under den (`assets/lokalraekke.js`), den fælles liste i sidefoden og sidelisten `tools/topbjaelke-sider.json` (godkendt og flettet 5. december 2026).
 - [SPEC-navigation-og-layout.md](SPEC-navigation-og-layout.md) – opgave Ø, navigation og layout på hele www.kontraktbridge.dk i fire repoer: del 2b er bygget her (linjen ovenfor), og del 4's tjek af ⓘ-reglen gav 0 fund her; kopien er specen, som den stod, da alle dele var flettet, og originalen ligger i `Kontraktbridge` (opgave Ø færdig 8. december 2026).
@@ -82,6 +83,7 @@ Konventionstrænerens specer. De ligger på GitHub, men ikke på www.kontraktbri
 - [SPEC-systembygger-forloeb.md](SPEC-systembygger-forloeb.md) – Systembygger: fanerne samlet i fire trin med niveauvalg; Frank 23. dec 2026.
 - [SPEC-systembygger-sider.md](SPEC-systembygger-sider.md) – Systembygger: udfyldning på 8 sider i kortets rækkefølge; Frank 28. dec 2026.
 - [SPEC-systembygger-spoergsmaal.md](SPEC-systembygger-spoergsmaal.md) – Systembygger: ét spørgsmål ad gangen, alle konventioner og modspilsaftaler som valg, standardudspil, ACOL og SAYC; Frank 29. dec 2026.
+- [SPEC-systembygger-wbf.md](SPEC-systembygger-wbf.md) – Systembygger: WBF-kortet på engelsk, oversættelsen og felterne 90–99; Frank 30. dec 2026.
 - [SPEC-vaelg-flere.md](SPEC-vaelg-flere.md) – Vælg flere: blandede doblinger (også Lightner) fra Træn; Franks valg 23. dec 2026.
 - [SPEC-gentag-fejl.md](SPEC-gentag-fejl.md) – Gentag dine fejl: forkerte opgavetyper kommer igen med nye hænder efter 1, 3 og 7 dage; Frank 23. dec 2026.
 - [SPEC-ass-over-2nt.md](SPEC-ass-over-2nt.md) – Amerikansk Stayman over 2NT i træneren ff-ass; 4-4 efter 3♦ meldes 3♥ (23. december 2026).
@@ -90,3 +92,4 @@ Konventionstrænerens specer. De ligger på GitHub, men ikke på www.kontraktbri
 - [SPEC-turneringsvaerktoej.md](SPEC-turneringsvaerktoej.md): Hvilket skifte?, turneringsformer med huskekort og sæsonforslag; Frank 28. dec 2026.
 - [SPEC-grundsystem-acol.md](SPEC-grundsystem-acol.md) – Grundsystem ACOL: åbning, svar, åbners og svarers 2. melding; Frank 28. dec 2026.
 - [SPEC-grundsystem-sayc.md](SPEC-grundsystem-sayc.md) – Grundsystem SAYC: åbning, svar, åbners og svarers 2. melding; Frank 28. dec 2026.
+- [SPEC-walsh-bart.md](SPEC-walsh-bart.md) – Walsh og BART, trænere og kort.

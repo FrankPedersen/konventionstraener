@@ -4,7 +4,7 @@
   "id": "ms-honnoerudspil",
   "navn": "Honnørudspil",
   "undertitel": "Hvilken honnør der spilles ud fra en sekvens",
-  "kilde": "Modspil i Fordelingstræneren (metoder.json) · Kompendium over modspilsaftaler · Wikipedia, Rusinow leads · bridgebum.com",
+  "kilde": "Modspil i Fordelingstræneren (metoder.json) · Kompendium over modspilsaftaler · Wikipedia, Rusinow leads · bridgebum.com · kwbridge.com, Lead conventions · lajollabridge.com, Defense Handbook",
   "kategori": "modspil",
   "noegle": "udspil",
   "formaal": "At vise makker sekvensen og bede om den markering, der hjælper mest.",
@@ -12,7 +12,7 @@
     "tekst": "Første udspil fra en farve med en honnørsekvens.",
     "gaelderFor": "Honnørudspil mod sans og farve"
   },
-  "kortfortalt": "Tre varianter: top af sekvens, ALA mod sans og Rusinow. Varianten vælges i indstillingen Modspilsaftaler, som deles med Modspil.",
+  "kortfortalt": "Fire varianter: top af sekvens, ALA mod sans, Rusinow og konge for afblokering. Varianten vælges i indstillingen Modspilsaftaler, som deles med Modspil.",
   "meldinger": [
     {
       "gruppe": "top af sekvens"
@@ -87,6 +87,39 @@
       "kort": "Mod sans: K D B 4",
       "noegle": "udspil",
       "viser": "K"
+    },
+    {
+      "gruppe": "konge for afblokering"
+    },
+    {
+      "kort": "Aftalen",
+      "noegle": "gra",
+      "viser": "Mod sans beder kongen makker om at lægge sin honnør (E, D eller B) og uden honnør at vise længden. Kongen spilles ud fra E K D 10(x), E K B 10(x), K D B og K D 10. Fra andre farver med E K spilles esset og fra K D x(x) damen, og de beder om kald eller afvisning; E K med fem kort eller flere afgøres af \"table feeling\". Ellers spilles toppen af sekvensen. Mod farve spilles toppen af sekvensen."
+    },
+    {
+      "kort": "Mod sans: E K B 10",
+      "noegle": "udspil",
+      "viser": "K"
+    },
+    {
+      "kort": "Mod sans: K D 10 5",
+      "noegle": "udspil",
+      "viser": "K"
+    },
+    {
+      "kort": "Mod sans: E K 7 5",
+      "noegle": "udspil",
+      "viser": "E"
+    },
+    {
+      "kort": "Mod sans: K D 7 5",
+      "noegle": "udspil",
+      "viser": "D"
+    },
+    {
+      "kort": "Mod farve: E K B 10",
+      "noegle": "udspil",
+      "viser": "E"
     }
   ],
   "fortsaettelser": [
@@ -102,6 +135,26 @@
           "kort": "Konge",
           "noegle": "antal",
           "viser": "Længdemarkering"
+        }
+      ]
+    },
+    {
+      "titel": "Makker efter konge for afblokering mod sans",
+      "meldinger": [
+        {
+          "kort": "Konge; du har B 6 2",
+          "noegle": "antal",
+          "viser": "Knægten: honnøren lægges"
+        },
+        {
+          "kort": "Konge; du har 9 6 2",
+          "noegle": "antal",
+          "viser": "Længdemarkering, da der ingen honnør er"
+        },
+        {
+          "kort": "Es eller dame",
+          "noegle": "kald",
+          "viser": "Kald eller afvisning"
         }
       ]
     }
@@ -123,11 +176,12 @@
     "Med ALA beder kongen om længdemarkering og ikke om kald: E K x x x(+) spilles ud med kongen.",
     "Rusinow gælder kun første udspil og ikke i en farve, makker har meldt; dér og senere i spillet spilles den højeste.",
     "Med Rusinow benægter et udspillet es kongen, undtagen fra E K doubleton.",
-    "Nogle par spiller også Rusinow mod sans; det aftales særskilt."
+    "Nogle par spiller også Rusinow mod sans; det aftales særskilt.",
+    "Har bordet knægt tredje, kan afblokeringen med esset eller damen give et stik væk; så beholdes honnøren."
   ],
   "relaterede": [
-    "Udspil",
-    "Udspil mod sans, lavt kort",
-    "Længdemarkering"
+    "#udspil",
+    "#ms-udspil-sans",
+    "#ms-laengde"
   ]
 }

@@ -2,7 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0TbX1D8lWm66MEgIRFZg6EQSRcR+UgBWzRnEX0uCnAc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0TbX1D8lWm66MEgIRFZg6EQSRcR+UgBWzRnEX0uCnAc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://kontraktbridge-tal.azurewebsites.net; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Modspilsaftaler — Konventionstræner</title>
@@ -27,7 +27,7 @@
 <style>
   /* Modspilsaftalerne (SPEC-modspilsaftaler.md, session 2): indstillingen, fælles med Modspil, og quizzen om aftalernes
      indhold. Samme opbygning og klasser som markering.html. */
-  .trainer{ max-width:64rem; padding-bottom:var(--sg-space-3xl); }
+  .trainer{ padding-bottom:var(--sg-space-3xl); }
   .hero{ padding:var(--sg-space-2xl) 0 var(--sg-space-lg); margin-bottom:0; }
   .hero .eyebrow{ margin:0 0 var(--sg-space-xs); }
   .hero h1{ font-size:var(--sg-h1-size); line-height:var(--sg-h1-line); margin:0 0 var(--sg-space-sm); }

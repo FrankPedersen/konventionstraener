@@ -24,12 +24,12 @@ def responder(hand, hp):
         if len(majors) > 1 or L['H'] >= 4 and L['S'] >= 4:
             return None
         s = majors[0]
-        return TRANSFER[s], tx(f"{L[s]} {SUIT_NAME[s]}: {TRANSFER[s]} er transfer – makker melder {COMPLETE[TRANSFER[s]]}.",
+        return TRANSFER[s], tx(f"{L[s]} {SUIT_NAME[s]}: {TRANSFER[s]} er en overføring – makker melder {COMPLETE[TRANSFER[s]]}.",
                                f"{L[s]} {SUIT_NAME_EN[s]}: {TRANSFER[s]} is a transfer – partner bids {COMPLETE[TRANSFER[s]]}.")
     minors = [s for s in ('C', 'D') if L[s] >= 6]
     if len(minors) == 1 and L['H'] < 4 and L['S'] < 4:
         s = minors[0]
-        return TRANSFER[s], tx(f"{L[s]} {SUIT_NAME[s]} og ingen 4-farve i major: {TRANSFER[s]} er minortransfer til {SUIT_NAME[s]}.",
+        return TRANSFER[s], tx(f"{L[s]} {SUIT_NAME[s]} og ingen 4-farve i major: {TRANSFER[s]} er en minoroverføring til {SUIT_NAME[s]}.",
                                f"{L[s]} {SUIT_NAME_EN[s]} and no four-card major: {TRANSFER[s]} is a minor-suit transfer to {SUIT_NAME_EN[s]}.")
     return None
 
@@ -46,24 +46,24 @@ def opener(call):
         if T in ('H', 'S') and L[T] == 4:
             return done, tx(f"4 {SUIT_NAME[T]}, men ikke maksimum ({hp} hp): ingen superaccept – du melder {done}.",
                             f"4 {SUIT_NAME_EN[T]}, but not a maximum ({hp} HCP): no super-accept – you bid {done}.")
-        return done, tx(f"Makkers {call} er transfer til {SUIT_NAME[TARGET[call]]}: du melder {done}.",
+        return done, tx(f"Makkers {call} er en overføring til {SUIT_NAME[TARGET[call]]}: du melder {done}.",
                         f"Partner's {call} is a transfer to {SUIT_NAME_EN[TARGET[call]]}: you bid {done}.")
     return classify
 
-C_SVAR = tx("Minortransfer til klør", "Minor-suit transfer to clubs")
+C_SVAR = tx("Minoroverføring til klør", "Minor-suit transfer to clubs")
 C_AAB = tx("Melde farven – med 4-korts støtte og 17 hp springe (superaccept)",
            "Bid the suit – with four-card support and 17 HCP, jump (super-accept)")
 BONUS = {
     "svar": {"q": tx("Hvad viser 2♠ over makkers 1NT?", "What does 2♠ over partner's 1NT show?"),
              "correct": C_SVAR,
              "options": [C_SVAR, tx("Naturlig spar", "Natural spades"), "Stayman"],
-             "why": tx("2♠ er minortransfer til klør og 3♣ minortransfer til ruder. 2♦/2♥ er transfer til hjerter/spar.",
+             "why": tx("2♠ er en minoroverføring til klør og 3♣ en minoroverføring til ruder. 2♦/2♥ er overføringer til hjerter/spar.",
                        "2♠ is a minor-suit transfer to clubs and 3♣ a minor-suit transfer to diamonds. 2♦/2♥ are transfers to hearts/spades.")},
-    "aabner": {"q": tx("Hvad skal du gøre efter makkers transfer?", "What should you do after partner's transfer?"),
+    "aabner": {"q": tx("Hvad skal du gøre efter makkers overføring?", "What should you do after partner's transfer?"),
                "correct": C_AAB,
                "options": [C_AAB, tx("Passe", "Pass"), tx("Melde din egen længste farve", "Bid your own longest suit")],
-               "why": tx("Transferen beder åbner melde den viste farve. Kun med 4-korts støtte og maksimum må åbner springe et trin – "
-                         "superaccept. Minortransfer fuldføres altid.",
+               "why": tx("Overføringen beder åbner melde den viste farve. Kun med 4-korts støtte og maksimum må åbner springe et trin – "
+                         "superaccept. Minoroverføring fuldføres altid.",
                          "The transfer asks opener to bid the suit shown. Only with four-card support and a maximum may opener jump a level – "
                          "a super-accept. A minor-suit transfer is always completed.")},
 }

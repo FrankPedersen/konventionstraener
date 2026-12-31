@@ -430,11 +430,11 @@ function infoHtml() {
     '<strong>A convention is rules.</strong> Each situation is an auction, e.g. 1NT – Pass – ?, and a list of rules: a call and the hands it shows (HCP, lengths, balanced, honours …).')}</li>
       <li>${T('<strong>Rækkefølgen afgør.</strong> Reglerne prøves oppefra, og den første, der passer, gælder. Pas er en regel som alle andre.',
     '<strong>The order decides.</strong> The rules are tried from the top, and the first one that fits applies. Pass is a rule like any other.')}</li>
-      <li>${T('<strong>Uden for</strong> er hænder, der meldes med en anden konvention, fx 5+ i major med transfer. De tæller ikke som huller.',
+      <li>${T('<strong>Uden for</strong> er hænder, der meldes med en anden konvention, fx 5+ i major med overføring. De tæller ikke som huller.',
     '<strong>Outside</strong> are hands that are bid with another convention, e.g. a 5+ card major with a transfer. They do not count as holes.')}</li>
       <li>${T('<strong>Gem og afprøv</strong> deler 50.000 tilfældige hænder og viser huller (hænder uden melding), overlap (hænder, der passer til flere regler) og døde regler.',
     '<strong>Save and test</strong> deals 50,000 random hands and shows holes (hands without a call), overlaps (hands that fit more than one rule) and dead rules.')}</li>
-      <li>${T('<strong>Et system</strong> samler flere konventioner, fx Stayman og transfer, og viser, hvor de støder sammen.',
+      <li>${T('<strong>Et system</strong> samler flere konventioner, fx Stayman og overføring, og viser, hvor de støder sammen.',
     '<strong>A system</strong> combines several conventions, e.g. Stayman and transfers, and shows where they collide.')}</li>
     </ol>
     <p>${T('<strong>Kopiér skabelon</strong> er et godt sted at starte. Alt gemmes kun i denne browser og sendes ingen steder hen; <strong>Gem som fil</strong> tager det med til en anden computer eller til makker.',
@@ -517,7 +517,6 @@ function oversigtHtml() {
     </div>` : '';
   return `<div class="oversigt">
     <div class="mk-hoved"><div class="mk-titel">
-      <p class="eyebrow"><a href="index.html">Konventionstræner</a> › ${T('Konventionsbygger', 'Convention builder')}</p>
       <h1>${T('Konventionsbygger', 'Convention builder')}</h1>
       <p class="deck">${T('Konventionen beskrives som regler, og huljægeren afprøver dem på 50.000 hænder. Alt gemmes i denne browser og kan gemmes som fil.',
     'The convention is described as rules, and the Gap finder tests them on 50,000 hands. Everything is stored in this browser and can be saved as a file.')}</p>
@@ -924,7 +923,7 @@ function editorHtml(k, i) {
   const s = k.situationer[i];
   return `<div class="editor">
     <div class="mk-hoved"><div class="mk-titel">
-      <p class="eyebrow"><a href="index.html">Konventionstræner</a> › <a href="#">${T('Konventionsbygger', 'Convention builder')}</a></p>
+      <p class="eyebrow"><a href="#">${T('← Tilbage til Konventionsbygger', '← Back to the Convention builder')}</a></p>
       <h1 id="konvNavn">${suits(k.navn || k.id)}</h1>
       <p class="under">${kilde} · ${n} ${n === 1 ? T('situation', 'situation') : T('situationer', 'situations')} · ${lagerStatus === 'ok' ? T('gemt i denne browser', 'stored in this browser') : T('ikke gemt i browseren', 'not stored in the browser')}</p>
     </div>
@@ -1052,7 +1051,7 @@ function systemHtml(sys) {
   if (!rest.some((k) => k.id === ui.sysValgt)) ui.sysValgt = rest[0]?.id ?? null;
   return `<div class="editor">
     <div class="mk-hoved"><div class="mk-titel">
-      <p class="eyebrow"><a href="index.html">Konventionstræner</a> › <a href="#">${T('Konventionsbygger', 'Convention builder')}</a> › ${T('System', 'System')}</p>
+      <p class="eyebrow"><a href="#">${T('← Tilbage til Konventionsbygger', '← Back to the Convention builder')}</a></p>
       <h1 id="sysNavn">${suits(sys.navn || sys.id)}</h1>
       <p class="under">${T('Et system lægger situationer med samme meldeforløb sammen. Den øverste konvention vinder.', 'A system combines situations with the same auction. The convention at the top wins.')}</p>
     </div>
@@ -1109,7 +1108,7 @@ function tegn() {
 }
 
 function ikkeFundet(tekst) {
-  return `<div class="mk-hoved"><div class="mk-titel"><p class="eyebrow"><a href="index.html">Konventionstræner</a> › <a href="#">${T('Konventionsbygger', 'Convention builder')}</a></p>
+  return `<div class="mk-hoved"><div class="mk-titel"><p class="eyebrow"><a href="#">${T('← Tilbage til Konventionsbygger', '← Back to the Convention builder')}</a></p>
     <h1>${T('Konventionsbygger', 'Convention builder')}</h1><p class="deck">${tekst}</p></div></div>`;
 }
 

@@ -156,10 +156,11 @@ function tilpas(ark) {
   const grupper = new Map();
   for (const c of ark.querySelectorAll('.sb-celle[data-gruppe]')) grupper.set(c.dataset.gruppe, [...(grupper.get(c.dataset.gruppe) || []), c]);
   for (const linjer of grupper.values()) fordel(linjer);
+  const luft = ark.classList.contains('sb-liggende') ? 0 : 1;
   for (const c of ark.querySelectorAll('.sb-celle:not([data-gruppe])')) {
     let s = 7.5;
     // Teksten står midt i cellen, så dens egen højde måles; scrollHeight ser ikke det, der stikker ud foroven.
-    const over = () => c.firstChild.offsetHeight > c.clientHeight + 1 || c.scrollWidth > c.clientWidth + 1;
+    const over = () => c.firstChild.offsetHeight > c.clientHeight + luft || c.scrollWidth > c.clientWidth + 1;
     c.style.fontSize = s + 'pt';
     while (over() && s > 4.5) c.style.fontSize = (s -= 0.25) + 'pt';
     if (over()) forLange.add(c.dataset.navn);
@@ -167,10 +168,10 @@ function tilpas(ark) {
   return [...forLange];
 }
 
-/** Kortets ark ('lille': ét A4-ark, 'stort': to liggende) tegnet uden for skærmen og tilpasset til visning eller udskrift. */
-export async function lavArk(hvilket, sys, valgData, rubrikker) {
+/** Kortets ark ('lille': ét A4-ark, 'stort' og 'wbf': to liggende) tegnet uden for skærmen og tilpasset til visning eller udskrift. Kun 'wbf' bruger ordbogen (data/engelsk.json). */
+export async function lavArk(hvilket, sys, valgData, rubrikker, ordbog) {
   await document.fonts.ready;
-  const stort = hvilket === 'stort' ? storeTekster(sys, valgData, rubrikker) : null;
+  const stort = hvilket === 'lille' ? null : storeTekster(sys, valgData, rubrikker, hvilket === 'wbf' ? ordbog : null);
   const tekster = stort || kortTekster(sys, valgData, rubrikker);
   const ark = stort ? stort.sider.map(storSide) : [arket(tekster, sys)];
   const forLange = new Set();
@@ -180,7 +181,7 @@ export async function lavArk(hvilket, sys, valgData, rubrikker) {
     for (const n of tilpas(a)) forLange.add(n);
     skjult.remove();
   }
-  return { ark, forLange: [...forLange], udenPlads: tekster.udenPlads };
+  return { ark, forLange: [...forLange], udenPlads: tekster.udenPlads, uoversat: tekster.uoversat || [] };
 }
 
 /** Viser arket skaleret til sidens bredde. */

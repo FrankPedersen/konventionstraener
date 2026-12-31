@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   lavBord, lovlige, slut, medAutoPas, kontrakt, naaetMaal, pbn, lavLink, laesLink, kodUddeling, afkodUddeling,
-  facit, alertForslag, hpAf, giverForNr, zoneForNr, fingeraftryk, PLADSER, laengdeFelt,
+  facit, alertForslag, hpAf, giverForNr, zoneForNr, fingeraftryk, PLADSER, laengdeFelt, indstillingerTilPbn, indstillingerFraPbn,
 } from '../meldebord/logik.js';
 import { maal } from '../assets/mine/regler.js';
 
@@ -146,4 +146,21 @@ test('Øst og Vest efter instruks: rammer, meldingen den rigtige gang og pas, n�
   assert.deepEqual(medAutoPas(['1♦', 'Pas', '1♥'], 'N', { W: { bud: 'X', gang: 2 } }), ['1♦', 'Pas', '1♥', 'Pas']);
   assert.deepEqual(medAutoPas(['1♦', 'Pas', '1♥', 'Pas', '2♦', 'Pas', '2♥'], 'N', { W: { bud: 'X', gang: 2 } }), ['1♦', 'Pas', '1♥', 'Pas', '2♦', 'Pas', '2♥', 'X']);
   assert.equal(laesLink('#' + lavLink({ kort: b.kort, giver: 'N', nr: 1, zone: 'None', maal: 'fri', designer: 'S', calls: [], alerts: {}, hash: '' }).concat('&o=E.Q.1')).fejl, 'felt');
+});
+
+test('indstillingerne som PBN-fil kan hentes ind igen', () => {
+  const ramme = (o = {}) => ({ laengder: { S: '', H: '', D: '', C: '' }, hpFra: '', hpTil: '', jaevn: false, bud: '', gang: '1', ...o });
+  const form = {
+    nr: 7, giver: 'S', zone: 'All', maal: '4♥', start: 'stayman', system: 'site:stayman', oevMaade: 'instruks',
+    syd: ramme({ laengder: { S: '4', H: '5+', D: '-3', C: '2-' }, hpFra: '12', jaevn: true }), nord: ramme({ hpTil: '9' }),
+    oest: ramme({ bud: '2♦', gang: '2' }), vest: ramme({ bud: 'X' }),
+  };
+  const tekst = indstillingerTilPbn(form, 'link');
+  assert.match(tekst, /^[\x20-\x7e\n]+$/);
+  assert.deepEqual(indstillingerFraPbn(tekst.replaceAll('\n', '\r\n')), { form, tilstand: 'link' });
+  const skaev = indstillingerFraPbn(indstillingerTilPbn({ ...form, nr: '1000', syd: ramme({ laengder: { S: '013', H: 'x', D: '', C: '' }, hpFra: '12.5', hpTil: '100' }) }, 'link'));
+  assert.deepEqual([skaev.form.nr, skaev.form.syd.laengder.S, skaev.form.syd.laengder.H, skaev.form.syd.hpFra, skaev.form.syd.hpTil], [1, '13', '', '13', '40']);
+  assert.equal(indstillingerFraPbn('[Event "x"]\n[Board "1"]\n').fejl, 'ingen');
+  assert.equal(indstillingerFraPbn(tekst.replace('S=4 ', 'S=<b> ')).fejl, 'felt');
+  assert.equal(indstillingerFraPbn(tekst.replace('"All"', '"Alle"')).fejl, 'felt');
 });

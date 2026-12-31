@@ -1,0 +1,5064 @@
+{
+ "situations": {
+  "tw_svar": {
+   "rolle": "Svarer",
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ]
+   ],
+   "calls": [
+    "Pas",
+    "1♦",
+    "1♥",
+    "1♠",
+    "1NT",
+    "2♣",
+    "2♦"
+   ],
+   "bonus": {
+    "q": "Hvad viser svaret 1♦ på 1♣?",
+    "correct": "Mindst fire hjerter",
+    "options": [
+     "Mindst fire hjerter",
+     "Mindst fire ruder",
+     "Ingen firefarve i major"
+    ],
+    "why": "Svaret er en overføring: ét trin under den farve, svarer har."
+   },
+   "en": {
+    "bonus": {
+     "q": "What does the 1♦ response to 1♣ show?",
+     "correct": "At least four hearts",
+     "options": [
+      "At least four hearts",
+      "At least four diamonds",
+      "No four-card major"
+     ],
+     "why": "The response is a transfer: one step below responder's suit."
+    }
+   }
+  },
+  "tw_hjerter": {
+   "rolle": "Åbner",
+   "auction": [
+    [
+     "Dig",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ]
+   ],
+   "calls": [
+    "Pas",
+    "1♥",
+    "1♠",
+    "1NT",
+    "2♣",
+    "2♦",
+    "2♥"
+   ],
+   "bonus": {
+    "q": "Hvad viser det, at åbner fuldfører overføringen på 1-trinnet?",
+    "correct": "Tre kort i farven",
+    "options": [
+     "Tre kort i farven",
+     "Ingen støtte til farven",
+     "En stærk hånd med 18-19 hp"
+    ],
+    "why": "Med præcis tre kort fuldføres overføringen på 1-trinnet."
+   },
+   "en": {
+    "bonus": {
+     "q": "What does completing the transfer at the one level show?",
+     "correct": "Three cards in the suit",
+     "options": [
+      "Three cards in the suit",
+      "No support for the suit",
+      "A strong hand with 18-19 HCP"
+     ],
+     "why": "With exactly three cards the transfer is completed at the one level."
+    }
+   }
+  },
+  "tw_spar": {
+   "rolle": "Åbner",
+   "auction": [
+    [
+     "Dig",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ]
+   ],
+   "calls": [
+    "Pas",
+    "1♠",
+    "1NT",
+    "2♣",
+    "2♦",
+    "2♥",
+    "2♠"
+   ],
+   "bonus": {
+    "q": "Hvad viser det, at åbner fuldfører overføringen på 1-trinnet?",
+    "correct": "Tre kort i farven",
+    "options": [
+     "Tre kort i farven",
+     "Ingen støtte til farven",
+     "En stærk hånd med 18-19 hp"
+    ],
+    "why": "Med præcis tre kort fuldføres overføringen på 1-trinnet."
+   },
+   "en": {
+    "bonus": {
+     "q": "What does completing the transfer at the one level show?",
+     "correct": "Three cards in the suit",
+     "options": [
+      "Three cards in the suit",
+      "No support for the suit",
+      "A strong hand with 18-19 HCP"
+     ],
+     "why": "With exactly three cards the transfer is completed at the one level."
+    }
+   }
+  }
+ },
+ "hands": [
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12
+    ],
+    "H": [
+     13,
+     11,
+     8,
+     7
+    ],
+    "D": [
+     8,
+     6,
+     2
+    ],
+    "C": [
+     7,
+     6,
+     3
+    ]
+   },
+   "hp": 13,
+   "sp": 13,
+   "correct": "1♦",
+   "why": "13 hp og fordelingen 3-4-3-3: 1♦. Meldingen viser: mindst fire hjerter.",
+   "en": {
+    "why": "13 HCP and the shape 3-4-3-3: 1♦. The call shows: at least four hearts."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     14,
+     11,
+     7
+    ],
+    "H": [
+     14,
+     8,
+     7,
+     6
+    ],
+    "D": [
+     11,
+     5,
+     2
+    ],
+    "C": [
+     13,
+     11,
+     9
+    ]
+   },
+   "hp": 14,
+   "sp": 14,
+   "correct": "1♦",
+   "why": "14 hp og fordelingen 3-4-3-3: 1♦. Meldingen viser: mindst fire hjerter.",
+   "en": {
+    "why": "14 HCP and the shape 3-4-3-3: 1♦. The call shows: at least four hearts."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     12,
+     7,
+     6
+    ],
+    "H": [
+     11,
+     7,
+     5,
+     3
+    ],
+    "D": [
+     13,
+     12,
+     11,
+     7,
+     2
+    ],
+    "C": [
+     5
+    ]
+   },
+   "hp": 9,
+   "sp": 12,
+   "correct": "1♦",
+   "why": "9 hp og fordelingen 3-4-5-1: 1♦. Meldingen viser: mindst fire hjerter.",
+   "en": {
+    "why": "9 HCP and the shape 3-4-5-1: 1♦. The call shows: at least four hearts."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     5,
+     2
+    ],
+    "H": [
+     13,
+     11,
+     10,
+     4
+    ],
+    "D": [
+     13,
+     10,
+     7,
+     6,
+     5
+    ],
+    "C": [
+     10,
+     2
+    ]
+   },
+   "hp": 7,
+   "sp": 9,
+   "correct": "1♦",
+   "why": "7 hp og fordelingen 2-4-5-2: 1♦. Meldingen viser: mindst fire hjerter.",
+   "en": {
+    "why": "7 HCP and the shape 2-4-5-2: 1♦. The call shows: at least four hearts."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     12,
+     8
+    ],
+    "H": [
+     14,
+     12,
+     8,
+     5,
+     3
+    ],
+    "D": [
+     6,
+     3
+    ],
+    "C": [
+     14,
+     13,
+     7,
+     6
+    ]
+   },
+   "hp": 15,
+   "sp": 17,
+   "correct": "1♦",
+   "why": "15 hp og fordelingen 2-5-2-4: 1♦. Meldingen viser: mindst fire hjerter.",
+   "en": {
+    "why": "15 HCP and the shape 2-5-2-4: 1♦. The call shows: at least four hearts."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     9,
+     7,
+     3
+    ],
+    "H": [
+     14,
+     10,
+     9,
+     3
+    ],
+    "D": [
+     13,
+     11,
+     6
+    ],
+    "C": [
+     13,
+     12,
+     10
+    ]
+   },
+   "hp": 13,
+   "sp": 13,
+   "correct": "1♦",
+   "why": "13 hp og fordelingen 3-4-3-3: 1♦. Meldingen viser: mindst fire hjerter.",
+   "en": {
+    "why": "13 HCP and the shape 3-4-3-3: 1♦. The call shows: at least four hearts."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     10,
+     6,
+     4,
+     2
+    ],
+    "H": [
+     13,
+     11,
+     7,
+     4
+    ],
+    "D": [
+     13,
+     10
+    ],
+    "C": [
+     10,
+     6,
+     2
+    ]
+   },
+   "hp": 7,
+   "sp": 8,
+   "correct": "1♦",
+   "why": "7 hp og fordelingen 4-4-2-3: 1♦. Meldingen viser: mindst fire hjerter.",
+   "en": {
+    "why": "7 HCP and the shape 4-4-2-3: 1♦. The call shows: at least four hearts."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     10,
+     6,
+     2
+    ],
+    "H": [
+     14,
+     8,
+     5,
+     3,
+     2
+    ],
+    "D": [
+     13,
+     9,
+     8,
+     3
+    ],
+    "C": [
+     12
+    ]
+   },
+   "hp": 9,
+   "sp": 12,
+   "correct": "1♦",
+   "why": "9 hp og fordelingen 3-5-4-1: 1♦. Meldingen viser: mindst fire hjerter.",
+   "en": {
+    "why": "9 HCP and the shape 3-5-4-1: 1♦. The call shows: at least four hearts."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     13,
+     9,
+     2
+    ],
+    "H": [
+     13,
+     11,
+     10,
+     8,
+     2
+    ],
+    "D": [
+     11,
+     9,
+     6,
+     4
+    ],
+    "C": [
+     14
+    ]
+   },
+   "hp": 12,
+   "sp": 15,
+   "correct": "1♦",
+   "why": "12 hp og fordelingen 3-5-4-1: 1♦. Meldingen viser: mindst fire hjerter.",
+   "en": {
+    "why": "12 HCP and the shape 3-5-4-1: 1♦. The call shows: at least four hearts."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     13,
+     11
+    ],
+    "H": [
+     12,
+     11,
+     10,
+     6,
+     3
+    ],
+    "D": [
+     12,
+     10,
+     7,
+     3
+    ],
+    "C": [
+     9,
+     4
+    ]
+   },
+   "hp": 9,
+   "sp": 11,
+   "correct": "1♦",
+   "why": "9 hp og fordelingen 2-5-4-2: 1♦. Meldingen viser: mindst fire hjerter.",
+   "en": {
+    "why": "9 HCP and the shape 2-5-4-2: 1♦. The call shows: at least four hearts."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     13,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     9,
+     3
+    ],
+    "D": [
+     12,
+     8,
+     7
+    ],
+    "C": [
+     14,
+     11,
+     7,
+     5
+    ]
+   },
+   "hp": 17,
+   "sp": 18,
+   "correct": "1♦",
+   "why": "17 hp og fordelingen 2-4-3-4: 1♦. Meldingen viser: mindst fire hjerter.",
+   "en": {
+    "why": "17 HCP and the shape 2-4-3-4: 1♦. The call shows: at least four hearts."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     11,
+     7
+    ],
+    "H": [
+     10,
+     6,
+     4,
+     2
+    ],
+    "D": [
+     14,
+     11,
+     10,
+     5,
+     3,
+     2
+    ],
+    "C": [
+     6
+    ]
+   },
+   "hp": 6,
+   "sp": 10,
+   "correct": "1♦",
+   "why": "6 hp og fordelingen 2-4-6-1: 1♦. Meldingen viser: mindst fire hjerter.",
+   "en": {
+    "why": "6 HCP and the shape 2-4-6-1: 1♦. The call shows: at least four hearts."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     8,
+     2
+    ],
+    "H": [
+     13,
+     11,
+     9,
+     7
+    ],
+    "D": [
+     12,
+     4
+    ],
+    "C": [
+     12,
+     8,
+     4,
+     3,
+     2
+    ]
+   },
+   "hp": 8,
+   "sp": 10,
+   "correct": "1♦",
+   "why": "8 hp og fordelingen 2-4-2-5: 1♦. Meldingen viser: mindst fire hjerter.",
+   "en": {
+    "why": "8 HCP and the shape 2-4-2-5: 1♦. The call shows: at least four hearts."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     12,
+     9,
+     8
+    ],
+    "H": [
+     13,
+     12,
+     11,
+     10,
+     7,
+     3
+    ],
+    "D": [
+     14,
+     6,
+     3
+    ],
+    "C": [
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 15,
+   "correct": "1♦",
+   "why": "12 hp og fordelingen 3-6-3-1: 1♦. Meldingen viser: mindst fire hjerter.",
+   "en": {
+    "why": "12 HCP and the shape 3-6-3-1: 1♦. The call shows: at least four hearts."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     6,
+     4,
+     3
+    ],
+    "H": [
+     11,
+     5,
+     3,
+     2
+    ],
+    "D": [
+     14,
+     13
+    ],
+    "C": [
+     7,
+     6,
+     5,
+     3
+    ]
+   },
+   "hp": 8,
+   "sp": 9,
+   "correct": "1♦",
+   "why": "8 hp og fordelingen 3-4-2-4: 1♦. Meldingen viser: mindst fire hjerter.",
+   "en": {
+    "why": "8 HCP and the shape 3-4-2-4: 1♦. The call shows: at least four hearts."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     13,
+     11
+    ],
+    "H": [
+     14,
+     13,
+     3,
+     2
+    ],
+    "D": [
+     6,
+     2
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     9,
+     2
+    ]
+   },
+   "hp": 17,
+   "sp": 19,
+   "correct": "1♦",
+   "why": "17 hp og fordelingen 2-4-2-5: 1♦. Meldingen viser: mindst fire hjerter.",
+   "en": {
+    "why": "17 HCP and the shape 2-4-2-5: 1♦. The call shows: at least four hearts."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     12
+    ],
+    "H": [
+     13,
+     12,
+     7,
+     6
+    ],
+    "D": [
+     14,
+     11,
+     5
+    ],
+    "C": [
+     6,
+     5,
+     4,
+     3,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 15,
+   "correct": "1♦",
+   "why": "12 hp og fordelingen 1-4-3-5: 1♦. Meldingen viser: mindst fire hjerter.",
+   "en": {
+    "why": "12 HCP and the shape 1-4-3-5: 1♦. The call shows: at least four hearts."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     10
+    ],
+    "H": [
+     11,
+     6,
+     5,
+     4,
+     3
+    ],
+    "D": [
+     12,
+     11,
+     7,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     8
+    ]
+   },
+   "hp": 11,
+   "sp": 14,
+   "correct": "1♦",
+   "why": "11 hp og fordelingen 1-5-4-3: 1♦. Meldingen viser: mindst fire hjerter.",
+   "en": {
+    "why": "11 HCP and the shape 1-5-4-3: 1♦. The call shows: at least four hearts."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     14,
+     12,
+     8
+    ],
+    "H": [
+     13,
+     11,
+     9,
+     5,
+     2
+    ],
+    "D": [],
+    "C": [
+     13,
+     12,
+     9,
+     8,
+     4
+    ]
+   },
+   "hp": 15,
+   "sp": 20,
+   "correct": "1♦",
+   "why": "15 hp og fordelingen 3-5-0-5: 1♦. Meldingen viser: mindst fire hjerter.",
+   "en": {
+    "why": "15 HCP and the shape 3-5-0-5: 1♦. The call shows: at least four hearts."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     9,
+     2
+    ],
+    "H": [
+     13,
+     10,
+     6,
+     5
+    ],
+    "D": [
+     14,
+     12,
+     6,
+     3
+    ],
+    "C": [
+     12,
+     7,
+     3
+    ]
+   },
+   "hp": 11,
+   "sp": 12,
+   "correct": "1♦",
+   "why": "11 hp og fordelingen 2-4-4-3: 1♦. Meldingen viser: mindst fire hjerter.",
+   "en": {
+    "why": "11 HCP and the shape 2-4-4-3: 1♦. The call shows: at least four hearts."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     14,
+     12,
+     4
+    ],
+    "H": [
+     14,
+     11,
+     4,
+     2
+    ],
+    "D": [
+     13,
+     11,
+     10,
+     7
+    ],
+    "C": [
+     8,
+     2
+    ]
+   },
+   "hp": 15,
+   "sp": 16,
+   "correct": "1♦",
+   "why": "15 hp og fordelingen 3-4-4-2: 1♦. Meldingen viser: mindst fire hjerter.",
+   "en": {
+    "why": "15 HCP and the shape 3-4-4-2: 1♦. The call shows: at least four hearts."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     4
+    ],
+    "H": [
+     13,
+     11,
+     6,
+     2
+    ],
+    "D": [
+     8,
+     5,
+     3
+    ],
+    "C": [
+     14,
+     13,
+     12,
+     5,
+     4
+    ]
+   },
+   "hp": 13,
+   "sp": 16,
+   "correct": "1♦",
+   "why": "13 hp og fordelingen 1-4-3-5: 1♦. Meldingen viser: mindst fire hjerter.",
+   "en": {
+    "why": "13 HCP and the shape 1-4-3-5: 1♦. The call shows: at least four hearts."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     12,
+     9,
+     7,
+     3
+    ],
+    "H": [
+     14,
+     10,
+     4
+    ],
+    "D": [
+     11,
+     2
+    ],
+    "C": [
+     14,
+     12,
+     6,
+     5
+    ]
+   },
+   "hp": 13,
+   "sp": 14,
+   "correct": "1♥",
+   "why": "13 hp og fordelingen 4-3-2-4: 1♥. Meldingen viser: mindst fire spar.",
+   "en": {
+    "why": "13 HCP and the shape 4-3-2-4: 1♥. The call shows: at least four spades."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     13,
+     10,
+     6,
+     2
+    ],
+    "H": [],
+    "D": [
+     13,
+     11,
+     7,
+     6,
+     4,
+     3
+    ],
+    "C": [
+     13,
+     10,
+     4
+    ]
+   },
+   "hp": 10,
+   "sp": 15,
+   "correct": "1♥",
+   "why": "10 hp og fordelingen 4-0-6-3: 1♥. Meldingen viser: mindst fire spar.",
+   "en": {
+    "why": "10 HCP and the shape 4-0-6-3: 1♥. The call shows: at least four spades."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     14,
+     8,
+     4,
+     3
+    ],
+    "H": [
+     14,
+     5,
+     4
+    ],
+    "D": [
+     12,
+     4,
+     2
+    ],
+    "C": [
+     13,
+     9,
+     6
+    ]
+   },
+   "hp": 13,
+   "sp": 13,
+   "correct": "1♥",
+   "why": "13 hp og fordelingen 4-3-3-3: 1♥. Meldingen viser: mindst fire spar.",
+   "en": {
+    "why": "13 HCP and the shape 4-3-3-3: 1♥. The call shows: at least four spades."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     12,
+     11,
+     4,
+     3
+    ],
+    "H": [
+     4,
+     3
+    ],
+    "D": [
+     4
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     10,
+     6,
+     3
+    ]
+   },
+   "hp": 9,
+   "sp": 13,
+   "correct": "1♥",
+   "why": "9 hp og fordelingen 4-2-1-6: 1♥. Meldingen viser: mindst fire spar.",
+   "en": {
+    "why": "9 HCP and the shape 4-2-1-6: 1♥. The call shows: at least four spades."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     10,
+     6,
+     4
+    ],
+    "H": [
+     12,
+     3,
+     2
+    ],
+    "D": [
+     9,
+     8,
+     4,
+     3
+    ],
+    "C": []
+   },
+   "hp": 11,
+   "sp": 16,
+   "correct": "1♥",
+   "why": "11 hp og fordelingen 6-3-4-0: 1♥. Meldingen viser: mindst fire spar.",
+   "en": {
+    "why": "11 HCP and the shape 6-3-4-0: 1♥. The call shows: at least four spades."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     11,
+     9,
+     7,
+     4,
+     3
+    ],
+    "H": [
+     4
+    ],
+    "D": [
+     10,
+     3,
+     2
+    ],
+    "C": [
+     14,
+     12,
+     9,
+     3
+    ]
+   },
+   "hp": 7,
+   "sp": 10,
+   "correct": "1♥",
+   "why": "7 hp og fordelingen 5-1-3-4: 1♥. Meldingen viser: mindst fire spar.",
+   "en": {
+    "why": "7 HCP and the shape 5-1-3-4: 1♥. The call shows: at least four spades."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     9,
+     8,
+     7,
+     2
+    ],
+    "H": [
+     12,
+     9,
+     8
+    ],
+    "D": [
+     14,
+     11,
+     6
+    ],
+    "C": [
+     14,
+     6,
+     3
+    ]
+   },
+   "hp": 11,
+   "sp": 11,
+   "correct": "1♥",
+   "why": "11 hp og fordelingen 4-3-3-3: 1♥. Meldingen viser: mindst fire spar.",
+   "en": {
+    "why": "11 HCP and the shape 4-3-3-3: 1♥. The call shows: at least four spades."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     13,
+     9,
+     6,
+     5,
+     3
+    ],
+    "H": [
+     12,
+     8,
+     7
+    ],
+    "D": [
+     11,
+     2
+    ],
+    "C": [
+     14,
+     9,
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "1♥",
+   "why": "10 hp og fordelingen 5-3-2-3: 1♥. Meldingen viser: mindst fire spar.",
+   "en": {
+    "why": "10 HCP and the shape 5-3-2-3: 1♥. The call shows: at least four spades."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     14,
+     12,
+     9,
+     4
+    ],
+    "H": [],
+    "D": [
+     11,
+     8,
+     3
+    ],
+    "C": [
+     14,
+     13,
+     12,
+     6,
+     4,
+     3
+    ]
+   },
+   "hp": 16,
+   "sp": 21,
+   "correct": "1♥",
+   "why": "16 hp og fordelingen 4-0-3-6: 1♥. Meldingen viser: mindst fire spar.",
+   "en": {
+    "why": "16 HCP and the shape 4-0-3-6: 1♥. The call shows: at least four spades."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     14,
+     7,
+     6,
+     2
+    ],
+    "H": [
+     9,
+     7,
+     4
+    ],
+    "D": [
+     14,
+     11,
+     3
+    ],
+    "C": [
+     7,
+     6,
+     3
+    ]
+   },
+   "hp": 9,
+   "sp": 9,
+   "correct": "1♥",
+   "why": "9 hp og fordelingen 4-3-3-3: 1♥. Meldingen viser: mindst fire spar.",
+   "en": {
+    "why": "9 HCP and the shape 4-3-3-3: 1♥. The call shows: at least four spades."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     9,
+     7,
+     6,
+     2
+    ],
+    "H": [
+     14,
+     7,
+     4
+    ],
+    "D": [
+     14,
+     12,
+     5
+    ],
+    "C": [
+     14,
+     13,
+     10
+    ]
+   },
+   "hp": 17,
+   "sp": 17,
+   "correct": "1♥",
+   "why": "17 hp og fordelingen 4-3-3-3: 1♥. Meldingen viser: mindst fire spar.",
+   "en": {
+    "why": "17 HCP and the shape 4-3-3-3: 1♥. The call shows: at least four spades."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     14,
+     10,
+     6,
+     3
+    ],
+    "H": [
+     14,
+     11,
+     6
+    ],
+    "D": [
+     13,
+     6
+    ],
+    "C": [
+     11,
+     10,
+     9,
+     4
+    ]
+   },
+   "hp": 13,
+   "sp": 14,
+   "correct": "1♥",
+   "why": "13 hp og fordelingen 4-3-2-4: 1♥. Meldingen viser: mindst fire spar.",
+   "en": {
+    "why": "13 HCP and the shape 4-3-2-4: 1♥. The call shows: at least four spades."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     12,
+     11,
+     10,
+     9
+    ],
+    "H": [
+     14,
+     10,
+     8
+    ],
+    "D": [
+     12,
+     5,
+     2
+    ],
+    "C": [
+     14,
+     10,
+     3
+    ]
+   },
+   "hp": 13,
+   "sp": 13,
+   "correct": "1♥",
+   "why": "13 hp og fordelingen 4-3-3-3: 1♥. Meldingen viser: mindst fire spar.",
+   "en": {
+    "why": "13 HCP and the shape 4-3-3-3: 1♥. The call shows: at least four spades."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     12,
+     10,
+     4,
+     3
+    ],
+    "H": [
+     2
+    ],
+    "D": [
+     13,
+     11,
+     8,
+     5,
+     2
+    ],
+    "C": [
+     8,
+     6,
+     4
+    ]
+   },
+   "hp": 6,
+   "sp": 9,
+   "correct": "1♥",
+   "why": "6 hp og fordelingen 4-1-5-3: 1♥. Meldingen viser: mindst fire spar.",
+   "en": {
+    "why": "6 HCP and the shape 4-1-5-3: 1♥. The call shows: at least four spades."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     9,
+     7,
+     4
+    ],
+    "H": [
+     6,
+     2
+    ],
+    "D": [
+     13,
+     5
+    ],
+    "C": [
+     13,
+     5,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 16,
+   "correct": "1♥",
+   "why": "14 hp og fordelingen 6-2-2-3: 1♥. Meldingen viser: mindst fire spar.",
+   "en": {
+    "why": "14 HCP and the shape 6-2-2-3: 1♥. The call shows: at least four spades."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     13,
+     12,
+     10,
+     6
+    ],
+    "H": [
+     7,
+     3
+    ],
+    "D": [
+     14,
+     11,
+     5
+    ],
+    "C": [
+     8,
+     7,
+     6,
+     5
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "1♥",
+   "why": "10 hp og fordelingen 4-2-3-4: 1♥. Meldingen viser: mindst fire spar.",
+   "en": {
+    "why": "10 HCP and the shape 4-2-3-4: 1♥. The call shows: at least four spades."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     14,
+     6,
+     5,
+     4
+    ],
+    "H": [
+     12,
+     7
+    ],
+    "D": [
+     10
+    ],
+    "C": [
+     13,
+     11,
+     8,
+     7,
+     6,
+     4
+    ]
+   },
+   "hp": 10,
+   "sp": 14,
+   "correct": "1♥",
+   "why": "10 hp og fordelingen 4-2-1-6: 1♥. Meldingen viser: mindst fire spar.",
+   "en": {
+    "why": "10 HCP and the shape 4-2-1-6: 1♥. The call shows: at least four spades."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     13,
+     10,
+     7,
+     5
+    ],
+    "H": [
+     11,
+     9,
+     6
+    ],
+    "D": [
+     9,
+     6,
+     3
+    ],
+    "C": [
+     13,
+     10,
+     3
+    ]
+   },
+   "hp": 7,
+   "sp": 7,
+   "correct": "1♥",
+   "why": "7 hp og fordelingen 4-3-3-3: 1♥. Meldingen viser: mindst fire spar.",
+   "en": {
+    "why": "7 HCP and the shape 4-3-3-3: 1♥. The call shows: at least four spades."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     11,
+     8,
+     4,
+     2
+    ],
+    "H": [
+     14,
+     10
+    ],
+    "D": [
+     7,
+     6
+    ],
+    "C": [
+     14,
+     6,
+     5,
+     4,
+     3
+    ]
+   },
+   "hp": 9,
+   "sp": 11,
+   "correct": "1♥",
+   "why": "9 hp og fordelingen 4-2-2-5: 1♥. Meldingen viser: mindst fire spar.",
+   "en": {
+    "why": "9 HCP and the shape 4-2-2-5: 1♥. The call shows: at least four spades."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     11,
+     9,
+     8,
+     7
+    ],
+    "H": [
+     13,
+     5,
+     3
+    ],
+    "D": [
+     13,
+     5
+    ],
+    "C": [
+     3
+    ]
+   },
+   "hp": 16,
+   "sp": 20,
+   "correct": "1♥",
+   "why": "16 hp og fordelingen 7-3-2-1: 1♥. Meldingen viser: mindst fire spar.",
+   "en": {
+    "why": "16 HCP and the shape 7-3-2-1: 1♥. The call shows: at least four spades."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     13,
+     10,
+     6,
+     3
+    ],
+    "H": [
+     12,
+     9
+    ],
+    "D": [
+     12,
+     7,
+     5
+    ],
+    "C": [
+     13,
+     12,
+     10,
+     4
+    ]
+   },
+   "hp": 12,
+   "sp": 13,
+   "correct": "1♥",
+   "why": "12 hp og fordelingen 4-2-3-4: 1♥. Meldingen viser: mindst fire spar.",
+   "en": {
+    "why": "12 HCP and the shape 4-2-3-4: 1♥. The call shows: at least four spades."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     13,
+     12,
+     4,
+     3,
+     2
+    ],
+    "H": [
+     10,
+     4,
+     2
+    ],
+    "D": [
+     12,
+     11,
+     4
+    ],
+    "C": [
+     7,
+     3
+    ]
+   },
+   "hp": 8,
+   "sp": 9,
+   "correct": "1♥",
+   "why": "8 hp og fordelingen 5-3-3-2: 1♥. Meldingen viser: mindst fire spar.",
+   "en": {
+    "why": "8 HCP and the shape 5-3-3-2: 1♥. The call shows: at least four spades."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     8,
+     5
+    ],
+    "H": [
+     9,
+     3
+    ],
+    "D": [
+     13,
+     10,
+     7,
+     3,
+     2
+    ],
+    "C": [
+     12,
+     11,
+     5,
+     2
+    ]
+   },
+   "hp": 6,
+   "sp": 8,
+   "correct": "1♠",
+   "why": "6 hp og fordelingen 2-2-5-4: 1♠. Meldingen viser: ingen firefarve i major.",
+   "en": {
+    "why": "6 HCP and the shape 2-2-5-4: 1♠. The call shows: no four-card major."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     12,
+     8,
+     4
+    ],
+    "H": [
+     10,
+     4
+    ],
+    "D": [
+     12,
+     9,
+     7,
+     2
+    ],
+    "C": [
+     13,
+     7,
+     5,
+     2
+    ]
+   },
+   "hp": 7,
+   "sp": 8,
+   "correct": "1♠",
+   "why": "7 hp og fordelingen 3-2-4-4: 1♠. Meldingen viser: ingen firefarve i major.",
+   "en": {
+    "why": "7 HCP and the shape 3-2-4-4: 1♠. The call shows: no four-card major."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     13,
+     10,
+     7
+    ],
+    "H": [
+     6,
+     5,
+     4
+    ],
+    "D": [
+     13,
+     10,
+     7,
+     6,
+     5
+    ],
+    "C": [
+     7,
+     6
+    ]
+   },
+   "hp": 6,
+   "sp": 7,
+   "correct": "1♠",
+   "why": "6 hp og fordelingen 3-3-5-2: 1♠. Meldingen viser: ingen firefarve i major.",
+   "en": {
+    "why": "6 HCP and the shape 3-3-5-2: 1♠. The call shows: no four-card major."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     6,
+     4,
+     3
+    ],
+    "H": [
+     11,
+     7,
+     6
+    ],
+    "D": [
+     12,
+     7,
+     4,
+     3
+    ],
+    "C": [
+     14,
+     13,
+     7
+    ]
+   },
+   "hp": 10,
+   "sp": 10,
+   "correct": "1♠",
+   "why": "10 hp og fordelingen 3-3-4-3: 1♠. Meldingen viser: ingen firefarve i major.",
+   "en": {
+    "why": "10 HCP and the shape 3-3-4-3: 1♠. The call shows: no four-card major."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     9,
+     8
+    ],
+    "H": [
+     14,
+     10,
+     9
+    ],
+    "D": [
+     11,
+     7,
+     4,
+     2
+    ],
+    "C": [
+     13,
+     11,
+     8,
+     7
+    ]
+   },
+   "hp": 9,
+   "sp": 10,
+   "correct": "1♠",
+   "why": "9 hp og fordelingen 2-3-4-4: 1♠. Meldingen viser: ingen firefarve i major.",
+   "en": {
+    "why": "9 HCP and the shape 2-3-4-4: 1♠. The call shows: no four-card major."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     13,
+     5
+    ],
+    "H": [
+     12,
+     11,
+     10
+    ],
+    "D": [
+     12,
+     8,
+     7,
+     6,
+     2
+    ],
+    "C": [
+     10,
+     5,
+     2
+    ]
+   },
+   "hp": 8,
+   "sp": 9,
+   "correct": "1♠",
+   "why": "8 hp og fordelingen 2-3-5-3: 1♠. Meldingen viser: ingen firefarve i major.",
+   "en": {
+    "why": "8 HCP and the shape 2-3-5-3: 1♠. The call shows: no four-card major."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     12,
+     11,
+     6
+    ],
+    "H": [
+     11,
+     8,
+     3
+    ],
+    "D": [
+     14,
+     10,
+     7,
+     4,
+     3
+    ],
+    "C": [
+     9,
+     3
+    ]
+   },
+   "hp": 8,
+   "sp": 9,
+   "correct": "1♠",
+   "why": "8 hp og fordelingen 3-3-5-2: 1♠. Meldingen viser: ingen firefarve i major.",
+   "en": {
+    "why": "8 HCP and the shape 3-3-5-2: 1♠. The call shows: no four-card major."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     13,
+     7,
+     5
+    ],
+    "H": [
+     14,
+     9,
+     6
+    ],
+    "D": [
+     10,
+     9,
+     8,
+     6
+    ],
+    "C": [
+     13,
+     6,
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 10,
+   "correct": "1♠",
+   "why": "10 hp og fordelingen 3-3-4-3: 1♠. Meldingen viser: ingen firefarve i major.",
+   "en": {
+    "why": "10 HCP and the shape 3-3-4-3: 1♠. The call shows: no four-card major."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     10,
+     3
+    ],
+    "H": [
+     12,
+     2
+    ],
+    "D": [
+     8,
+     6,
+     4,
+     3,
+     2
+    ],
+    "C": [
+     13,
+     12,
+     10,
+     2
+    ]
+   },
+   "hp": 7,
+   "sp": 9,
+   "correct": "1♠",
+   "why": "7 hp og fordelingen 2-2-5-4: 1♠. Meldingen viser: ingen firefarve i major.",
+   "en": {
+    "why": "7 HCP and the shape 2-2-5-4: 1♠. The call shows: no four-card major."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     8,
+     7
+    ],
+    "H": [
+     9,
+     8,
+     7
+    ],
+    "D": [
+     8,
+     6,
+     4,
+     3,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     10
+    ]
+   },
+   "hp": 7,
+   "sp": 8,
+   "correct": "1♠",
+   "why": "7 hp og fordelingen 2-3-5-3: 1♠. Meldingen viser: ingen firefarve i major.",
+   "en": {
+    "why": "7 HCP and the shape 2-3-5-3: 1♠. The call shows: no four-card major."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     5,
+     4
+    ],
+    "H": [
+     14,
+     9,
+     8
+    ],
+    "D": [
+     14,
+     12,
+     5,
+     2
+    ],
+    "C": [
+     10,
+     9,
+     8,
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "1♠",
+   "why": "10 hp og fordelingen 2-3-4-4: 1♠. Meldingen viser: ingen firefarve i major.",
+   "en": {
+    "why": "10 HCP and the shape 2-3-4-4: 1♠. The call shows: no four-card major."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     12,
+     7,
+     5
+    ],
+    "H": [
+     12,
+     6,
+     5
+    ],
+    "D": [
+     14,
+     11,
+     9,
+     7
+    ],
+    "C": [
+     10,
+     9,
+     5
+    ]
+   },
+   "hp": 9,
+   "sp": 9,
+   "correct": "1♠",
+   "why": "9 hp og fordelingen 3-3-4-3: 1♠. Meldingen viser: ingen firefarve i major.",
+   "en": {
+    "why": "9 HCP and the shape 3-3-4-3: 1♠. The call shows: no four-card major."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     8,
+     6,
+     3
+    ],
+    "H": [
+     10,
+     2
+    ],
+    "D": [
+     12,
+     10,
+     6
+    ],
+    "C": [
+     14,
+     13,
+     11,
+     9,
+     3
+    ]
+   },
+   "hp": 10,
+   "sp": 11,
+   "correct": "1♠",
+   "why": "10 hp og fordelingen 3-2-3-5: 1♠. Meldingen viser: ingen firefarve i major.",
+   "en": {
+    "why": "10 HCP and the shape 3-2-3-5: 1♠. The call shows: no four-card major."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     13,
+     10
+    ],
+    "H": [
+     13,
+     8,
+     2
+    ],
+    "D": [
+     10,
+     7,
+     6,
+     4
+    ],
+    "C": [
+     11,
+     10,
+     9,
+     7
+    ]
+   },
+   "hp": 7,
+   "sp": 8,
+   "correct": "1♠",
+   "why": "7 hp og fordelingen 2-3-4-4: 1♠. Meldingen viser: ingen firefarve i major.",
+   "en": {
+    "why": "7 HCP and the shape 2-3-4-4: 1♠. The call shows: no four-card major."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     13,
+     4,
+     2
+    ],
+    "H": [
+     9,
+     6,
+     2
+    ],
+    "D": [
+     14,
+     8,
+     6,
+     5
+    ],
+    "C": [
+     11,
+     6,
+     2
+    ]
+   },
+   "hp": 8,
+   "sp": 8,
+   "correct": "1♠",
+   "why": "8 hp og fordelingen 3-3-4-3: 1♠. Meldingen viser: ingen firefarve i major.",
+   "en": {
+    "why": "8 HCP and the shape 3-3-4-3: 1♠. The call shows: no four-card major."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     13,
+     10,
+     8
+    ],
+    "H": [
+     9,
+     8,
+     4
+    ],
+    "D": [
+     12,
+     9,
+     3
+    ],
+    "C": [
+     13,
+     12,
+     9,
+     8
+    ]
+   },
+   "hp": 10,
+   "sp": 10,
+   "correct": "1♠",
+   "why": "10 hp og fordelingen 3-3-3-4: 1♠. Meldingen viser: ingen firefarve i major.",
+   "en": {
+    "why": "10 HCP and the shape 3-3-3-4: 1♠. The call shows: no four-card major."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     10,
+     9,
+     7
+    ],
+    "H": [
+     12,
+     7
+    ],
+    "D": [
+     14,
+     8,
+     6,
+     2
+    ],
+    "C": [
+     11,
+     10,
+     6,
+     5
+    ]
+   },
+   "hp": 7,
+   "sp": 8,
+   "correct": "1♠",
+   "why": "7 hp og fordelingen 3-2-4-4: 1♠. Meldingen viser: ingen firefarve i major.",
+   "en": {
+    "why": "7 HCP and the shape 3-2-4-4: 1♠. The call shows: no four-card major."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     5,
+     4
+    ],
+    "H": [
+     7,
+     3,
+     2
+    ],
+    "D": [
+     14,
+     8,
+     6
+    ],
+    "C": [
+     13,
+     8,
+     6,
+     4,
+     2
+    ]
+   },
+   "hp": 7,
+   "sp": 8,
+   "correct": "1♠",
+   "why": "7 hp og fordelingen 2-3-3-5: 1♠. Meldingen viser: ingen firefarve i major.",
+   "en": {
+    "why": "7 HCP and the shape 2-3-3-5: 1♠. The call shows: no four-card major."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     13,
+     3,
+     2
+    ],
+    "H": [
+     12,
+     11,
+     4
+    ],
+    "D": [
+     14,
+     9,
+     5
+    ],
+    "C": [
+     9,
+     4,
+     3,
+     2
+    ]
+   },
+   "hp": 10,
+   "sp": 10,
+   "correct": "1♠",
+   "why": "10 hp og fordelingen 3-3-3-4: 1♠. Meldingen viser: ingen firefarve i major.",
+   "en": {
+    "why": "10 HCP and the shape 3-3-3-4: 1♠. The call shows: no four-card major."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     10,
+     7
+    ],
+    "H": [
+     13,
+     5,
+     3
+    ],
+    "D": [
+     12,
+     11,
+     9,
+     3,
+     2
+    ],
+    "C": [
+     11,
+     7,
+     4
+    ]
+   },
+   "hp": 7,
+   "sp": 8,
+   "correct": "1♠",
+   "why": "7 hp og fordelingen 2-3-5-3: 1♠. Meldingen viser: ingen firefarve i major.",
+   "en": {
+    "why": "7 HCP and the shape 2-3-5-3: 1♠. The call shows: no four-card major."
+   }
+  },
+  {
+   "situation": "tw_svar",
+   "hand": {
+    "S": [
+     4,
+     3,
+     2
+    ],
+    "H": [
+     12,
+     9,
+     2
+    ],
+    "D": [
+     12,
+     8,
+     7,
+     3,
+     2
+    ],
+    "C": [
+     14,
+     3
+    ]
+   },
+   "hp": 8,
+   "sp": 9,
+   "correct": "1♠",
+   "why": "8 hp og fordelingen 3-3-5-2: 1♠. Meldingen viser: ingen firefarve i major.",
+   "en": {
+    "why": "8 HCP and the shape 3-3-5-2: 1♠. The call shows: no four-card major."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     6
+    ],
+    "H": [
+     11,
+     10,
+     2
+    ],
+    "D": [
+     11,
+     10,
+     2
+    ],
+    "C": [
+     13,
+     9,
+     5
+    ]
+   },
+   "hp": 14,
+   "sp": 14,
+   "correct": "1♥",
+   "why": "14 hp og fordelingen 4-3-3-3: 1♥. Meldingen viser: præcis tre hjerter.",
+   "en": {
+    "why": "14 HCP and the shape 4-3-3-3: 1♥. The call shows: exactly three hearts."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     14,
+     12,
+     6
+    ],
+    "H": [
+     13,
+     11,
+     9
+    ],
+    "D": [
+     10,
+     4,
+     3
+    ],
+    "C": [
+     14,
+     9,
+     8,
+     7
+    ]
+   },
+   "hp": 14,
+   "sp": 14,
+   "correct": "1♥",
+   "why": "14 hp og fordelingen 3-3-3-4: 1♥. Meldingen viser: præcis tre hjerter.",
+   "en": {
+    "why": "14 HCP and the shape 3-3-3-4: 1♥. The call shows: exactly three hearts."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     14,
+     13,
+     9
+    ],
+    "H": [
+     11,
+     7,
+     6
+    ],
+    "D": [
+     8,
+     6,
+     3
+    ],
+    "C": [
+     14,
+     6,
+     4,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 12,
+   "correct": "1♥",
+   "why": "12 hp og fordelingen 3-3-3-4: 1♥. Meldingen viser: præcis tre hjerter.",
+   "en": {
+    "why": "12 HCP and the shape 3-3-3-4: 1♥. The call shows: exactly three hearts."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     14,
+     6
+    ],
+    "H": [
+     13,
+     5,
+     2
+    ],
+    "D": [
+     13,
+     10,
+     7,
+     3
+    ],
+    "C": [
+     13,
+     9,
+     8,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 14,
+   "correct": "1♥",
+   "why": "13 hp og fordelingen 2-3-4-4: 1♥. Meldingen viser: præcis tre hjerter.",
+   "en": {
+    "why": "13 HCP and the shape 2-3-4-4: 1♥. The call shows: exactly three hearts."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     14,
+     8
+    ],
+    "H": [
+     6,
+     5,
+     2
+    ],
+    "D": [
+     14,
+     13,
+     11,
+     8
+    ],
+    "C": [
+     11,
+     7,
+     6,
+     4
+    ]
+   },
+   "hp": 13,
+   "sp": 14,
+   "correct": "1♥",
+   "why": "13 hp og fordelingen 2-3-4-4: 1♥. Meldingen viser: præcis tre hjerter.",
+   "en": {
+    "why": "13 HCP and the shape 2-3-4-4: 1♥. The call shows: exactly three hearts."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     9,
+     7,
+     6,
+     5
+    ],
+    "H": [
+     14,
+     11,
+     10
+    ],
+    "D": [
+     13,
+     12,
+     10
+    ],
+    "C": [
+     14,
+     9,
+     7
+    ]
+   },
+   "hp": 14,
+   "sp": 14,
+   "correct": "1♥",
+   "why": "14 hp og fordelingen 4-3-3-3: 1♥. Meldingen viser: præcis tre hjerter.",
+   "en": {
+    "why": "14 HCP and the shape 4-3-3-3: 1♥. The call shows: exactly three hearts."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     14,
+     10,
+     9,
+     7
+    ],
+    "H": [
+     11,
+     9,
+     8
+    ],
+    "D": [
+     14,
+     6
+    ],
+    "C": [
+     14,
+     10,
+     4,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 14,
+   "correct": "1♥",
+   "why": "13 hp og fordelingen 4-3-2-4: 1♥. Meldingen viser: præcis tre hjerter.",
+   "en": {
+    "why": "13 HCP and the shape 4-3-2-4: 1♥. The call shows: exactly three hearts."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     11,
+     10,
+     3
+    ],
+    "H": [
+     14,
+     10,
+     5
+    ],
+    "D": [
+     8,
+     7
+    ],
+    "C": [
+     14,
+     13,
+     11,
+     8,
+     5
+    ]
+   },
+   "hp": 13,
+   "sp": 14,
+   "correct": "1♥",
+   "why": "13 hp og fordelingen 3-3-2-5: 1♥. Meldingen viser: præcis tre hjerter.",
+   "en": {
+    "why": "13 HCP and the shape 3-3-2-5: 1♥. The call shows: exactly three hearts."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     14,
+     5
+    ],
+    "H": [
+     9,
+     5,
+     3
+    ],
+    "D": [
+     13,
+     9,
+     5
+    ],
+    "C": [
+     14,
+     12,
+     11,
+     10,
+     9
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "1♥",
+   "why": "14 hp og fordelingen 2-3-3-5: 1♥. Meldingen viser: præcis tre hjerter.",
+   "en": {
+    "why": "14 HCP and the shape 2-3-3-5: 1♥. The call shows: exactly three hearts."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     14,
+     13,
+     12,
+     4
+    ],
+    "H": [
+     12,
+     8,
+     4
+    ],
+    "D": [
+     9,
+     8,
+     7
+    ],
+    "C": [
+     13,
+     9,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 14,
+   "correct": "1♥",
+   "why": "14 hp og fordelingen 4-3-3-3: 1♥. Meldingen viser: præcis tre hjerter.",
+   "en": {
+    "why": "14 HCP and the shape 4-3-3-3: 1♥. The call shows: exactly three hearts."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     14,
+     3
+    ],
+    "H": [
+     8,
+     6,
+     5
+    ],
+    "D": [
+     12,
+     9,
+     4,
+     3
+    ],
+    "C": [
+     14,
+     13,
+     11,
+     6
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "1♥",
+   "why": "14 hp og fordelingen 2-3-4-4: 1♥. Meldingen viser: præcis tre hjerter.",
+   "en": {
+    "why": "14 HCP and the shape 2-3-4-4: 1♥. The call shows: exactly three hearts."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     11,
+     10,
+     9,
+     2
+    ],
+    "H": [
+     14,
+     12,
+     2
+    ],
+    "D": [
+     6,
+     5,
+     3
+    ],
+    "C": [
+     14,
+     12,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 13,
+   "correct": "1♥",
+   "why": "13 hp og fordelingen 4-3-3-3: 1♥. Meldingen viser: præcis tre hjerter.",
+   "en": {
+    "why": "13 HCP and the shape 4-3-3-3: 1♥. The call shows: exactly three hearts."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     13,
+     11,
+     7,
+     6
+    ],
+    "H": [
+     12,
+     11,
+     6
+    ],
+    "D": [
+     13,
+     12,
+     5
+    ],
+    "C": [
+     9,
+     8,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 12,
+   "correct": "1♥",
+   "why": "12 hp og fordelingen 4-3-3-3: 1♥. Meldingen viser: præcis tre hjerter.",
+   "en": {
+    "why": "12 HCP and the shape 4-3-3-3: 1♥. The call shows: exactly three hearts."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     11,
+     8,
+     5
+    ],
+    "H": [
+     11,
+     10,
+     7
+    ],
+    "D": [
+     14,
+     3,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     9,
+     3
+    ]
+   },
+   "hp": 13,
+   "sp": 13,
+   "correct": "1♥",
+   "why": "13 hp og fordelingen 3-3-3-4: 1♥. Meldingen viser: præcis tre hjerter.",
+   "en": {
+    "why": "13 HCP and the shape 3-3-3-4: 1♥. The call shows: exactly three hearts."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     11,
+     7,
+     5
+    ],
+    "H": [
+     13,
+     12,
+     11
+    ],
+    "D": [
+     12,
+     11,
+     2
+    ],
+    "C": [
+     12,
+     8,
+     7,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 12,
+   "correct": "1♥",
+   "why": "12 hp og fordelingen 3-3-3-4: 1♥. Meldingen viser: præcis tre hjerter.",
+   "en": {
+    "why": "12 HCP and the shape 3-3-3-4: 1♥. The call shows: exactly three hearts."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     8,
+     4,
+     2
+    ],
+    "H": [
+     13,
+     12,
+     11
+    ],
+    "D": [
+     8,
+     7
+    ],
+    "C": [
+     14,
+     13,
+     8,
+     6,
+     4
+    ]
+   },
+   "hp": 13,
+   "sp": 14,
+   "correct": "1♥",
+   "why": "13 hp og fordelingen 3-3-2-5: 1♥. Meldingen viser: præcis tre hjerter.",
+   "en": {
+    "why": "13 HCP and the shape 3-3-2-5: 1♥. The call shows: exactly three hearts."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     12,
+     6,
+     4
+    ],
+    "H": [
+     13,
+     4,
+     2
+    ],
+    "D": [
+     12,
+     5,
+     3
+    ],
+    "C": [
+     13,
+     12,
+     10,
+     8
+    ]
+   },
+   "hp": 12,
+   "sp": 12,
+   "correct": "1♥",
+   "why": "12 hp og fordelingen 3-3-3-4: 1♥. Meldingen viser: præcis tre hjerter.",
+   "en": {
+    "why": "12 HCP and the shape 3-3-3-4: 1♥. The call shows: exactly three hearts."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     12,
+     7,
+     2
+    ],
+    "H": [
+     13,
+     12,
+     8
+    ],
+    "D": [
+     13,
+     3
+    ],
+    "C": [
+     14,
+     7,
+     4,
+     3,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "1♥",
+   "why": "14 hp og fordelingen 3-3-2-5: 1♥. Meldingen viser: præcis tre hjerter.",
+   "en": {
+    "why": "14 HCP and the shape 3-3-2-5: 1♥. The call shows: exactly three hearts."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     10,
+     9,
+     8
+    ],
+    "H": [
+     10,
+     9,
+     6
+    ],
+    "D": [
+     14,
+     12,
+     4
+    ],
+    "C": [
+     14,
+     13,
+     8,
+     5
+    ]
+   },
+   "hp": 13,
+   "sp": 13,
+   "correct": "1♥",
+   "why": "13 hp og fordelingen 3-3-3-4: 1♥. Meldingen viser: præcis tre hjerter.",
+   "en": {
+    "why": "13 HCP and the shape 3-3-3-4: 1♥. The call shows: exactly three hearts."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     14,
+     12,
+     8,
+     7
+    ],
+    "H": [
+     13,
+     9,
+     6
+    ],
+    "D": [
+     12
+    ],
+    "C": [
+     12,
+     11,
+     9,
+     8,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "1♥",
+   "why": "14 hp og fordelingen 4-3-1-5: 1♥. Meldingen viser: præcis tre hjerter.",
+   "en": {
+    "why": "14 HCP and the shape 4-3-1-5: 1♥. The call shows: exactly three hearts."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     9,
+     8
+    ],
+    "H": [
+     14,
+     9,
+     7
+    ],
+    "D": [
+     14,
+     13,
+     9
+    ],
+    "C": [
+     11,
+     10,
+     9,
+     7,
+     5
+    ]
+   },
+   "hp": 12,
+   "sp": 13,
+   "correct": "1♥",
+   "why": "12 hp og fordelingen 2-3-3-5: 1♥. Meldingen viser: præcis tre hjerter.",
+   "en": {
+    "why": "12 HCP and the shape 2-3-3-5: 1♥. The call shows: exactly three hearts."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     11,
+     8,
+     4
+    ],
+    "H": [
+     13,
+     8,
+     7,
+     6
+    ],
+    "D": [
+     13,
+     6,
+     5
+    ],
+    "C": [
+     14,
+     13,
+     3
+    ]
+   },
+   "hp": 14,
+   "sp": 14,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 3-4-3-3: 2♥. Meldingen viser: fire hjerter og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 3-4-3-3: 2♥. The call shows: four hearts and a maximum."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     10,
+     5,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     9,
+     6
+    ],
+    "D": [
+     12
+    ],
+    "C": [
+     13,
+     12,
+     10,
+     6,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 3-4-1-5: 2♥. Meldingen viser: fire hjerter og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 3-4-1-5: 2♥. The call shows: four hearts and a maximum."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     14,
+     13,
+     9
+    ],
+    "H": [
+     12,
+     9,
+     8,
+     3
+    ],
+    "D": [
+     12,
+     8,
+     3
+    ],
+    "C": [
+     12,
+     11,
+     8
+    ]
+   },
+   "hp": 14,
+   "sp": 14,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 3-4-3-3: 2♥. Meldingen viser: fire hjerter og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 3-4-3-3: 2♥. The call shows: four hearts and a maximum."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     3
+    ],
+    "H": [
+     14,
+     12,
+     10,
+     8
+    ],
+    "D": [
+     13,
+     12,
+     2
+    ],
+    "C": [
+     13,
+     7,
+     6,
+     5,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 1-4-3-5: 2♥. Meldingen viser: fire hjerter og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 1-4-3-5: 2♥. The call shows: four hearts and a maximum."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     12,
+     4
+    ],
+    "H": [
+     14,
+     12,
+     9,
+     3
+    ],
+    "D": [
+     14,
+     11,
+     9
+    ],
+    "C": [
+     11,
+     9,
+     8,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 2-4-3-4: 2♥. Meldingen viser: fire hjerter og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 2-4-3-4: 2♥. The call shows: four hearts and a maximum."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     13,
+     10,
+     6,
+     3
+    ],
+    "H": [
+     14,
+     13,
+     6,
+     5
+    ],
+    "D": [
+     14,
+     2
+    ],
+    "C": [
+     10,
+     6,
+     5
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 4-4-2-3: 2♥. Meldingen viser: fire hjerter og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 4-4-2-3: 2♥. The call shows: four hearts and a maximum."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     2
+    ],
+    "H": [
+     14,
+     12,
+     8,
+     7
+    ],
+    "D": [
+     12,
+     10
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     9,
+     6,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 18,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 1-4-2-6: 2♥. Meldingen viser: fire hjerter og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 1-4-2-6: 2♥. The call shows: four hearts and a maximum."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     14
+    ],
+    "H": [
+     11,
+     10,
+     7,
+     6
+    ],
+    "D": [
+     13,
+     12,
+     6,
+     4
+    ],
+    "C": [
+     14,
+     7,
+     4,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 1-4-4-4: 2♥. Meldingen viser: fire hjerter og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 1-4-4-4: 2♥. The call shows: four hearts and a maximum."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     14,
+     6,
+     5
+    ],
+    "H": [
+     13,
+     9,
+     8,
+     3
+    ],
+    "D": [
+     14
+    ],
+    "C": [
+     13,
+     10,
+     9,
+     5,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 3-4-1-5: 2♥. Meldingen viser: fire hjerter og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 3-4-1-5: 2♥. The call shows: four hearts and a maximum."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     9
+    ],
+    "H": [
+     14,
+     12,
+     11,
+     10
+    ],
+    "D": [
+     14,
+     6,
+     3,
+     2
+    ],
+    "C": [
+     12,
+     11,
+     5,
+     3
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 1-4-4-4: 2♥. Meldingen viser: fire hjerter og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 1-4-4-4: 2♥. The call shows: four hearts and a maximum."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     8,
+     4
+    ],
+    "H": [
+     13,
+     7,
+     4,
+     3
+    ],
+    "D": [
+     14,
+     7,
+     2
+    ],
+    "C": [
+     14,
+     13,
+     10,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 2-4-3-4: 2♥. Meldingen viser: fire hjerter og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 2-4-3-4: 2♥. The call shows: four hearts and a maximum."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     12,
+     4
+    ],
+    "H": [
+     12,
+     8,
+     7,
+     6
+    ],
+    "D": [
+     13,
+     6
+    ],
+    "C": [
+     14,
+     12,
+     11,
+     5,
+     3
+    ]
+   },
+   "hp": 14,
+   "sp": 16,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 2-4-2-5: 2♥. Meldingen viser: fire hjerter og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 2-4-2-5: 2♥. The call shows: four hearts and a maximum."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [],
+    "H": [
+     13,
+     12,
+     11,
+     7
+    ],
+    "D": [
+     12,
+     11,
+     9
+    ],
+    "C": [
+     14,
+     11,
+     6,
+     5,
+     4,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 19,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 0-4-3-6: 2♥. Meldingen viser: fire hjerter og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 0-4-3-6: 2♥. The call shows: four hearts and a maximum."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     14
+    ],
+    "H": [
+     14,
+     7,
+     5,
+     2
+    ],
+    "D": [
+     6,
+     5,
+     2
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     10,
+     7
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 1-4-3-5: 2♥. Meldingen viser: fire hjerter og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 1-4-3-5: 2♥. The call shows: four hearts and a maximum."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     11,
+     9
+    ],
+    "H": [
+     14,
+     10,
+     7,
+     6
+    ],
+    "D": [
+     12,
+     6,
+     3
+    ],
+    "C": [
+     14,
+     13,
+     3,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 2-4-3-4: 2♥. Meldingen viser: fire hjerter og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 2-4-3-4: 2♥. The call shows: four hearts and a maximum."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     12,
+     3
+    ],
+    "H": [
+     13,
+     12,
+     10,
+     5
+    ],
+    "D": [
+     14,
+     5
+    ],
+    "C": [
+     13,
+     10,
+     6,
+     3,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 16,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 2-4-2-5: 2♥. Meldingen viser: fire hjerter og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 2-4-2-5: 2♥. The call shows: four hearts and a maximum."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     12,
+     2
+    ],
+    "H": [
+     13,
+     12,
+     8,
+     6
+    ],
+    "D": [
+     11,
+     9,
+     6
+    ],
+    "C": [
+     14,
+     12,
+     10,
+     5
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 2-4-3-4: 2♥. Meldingen viser: fire hjerter og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 2-4-3-4: 2♥. The call shows: four hearts and a maximum."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     11,
+     8,
+     7
+    ],
+    "H": [
+     13,
+     12,
+     10,
+     5
+    ],
+    "D": [
+     12,
+     11
+    ],
+    "C": [
+     14,
+     11,
+     10,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 3-4-2-4: 2♥. Meldingen viser: fire hjerter og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 3-4-2-4: 2♥. The call shows: four hearts and a maximum."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     11,
+     6,
+     5
+    ],
+    "H": [
+     6,
+     4,
+     3,
+     2
+    ],
+    "D": [
+     14
+    ],
+    "C": [
+     14,
+     13,
+     12,
+     10,
+     5
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 3-4-1-5: 2♥. Meldingen viser: fire hjerter og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 3-4-1-5: 2♥. The call shows: four hearts and a maximum."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     14,
+     13,
+     9
+    ],
+    "H": [
+     13,
+     11,
+     10,
+     6
+    ],
+    "D": [
+     12,
+     11,
+     8
+    ],
+    "C": [
+     10,
+     8,
+     5
+    ]
+   },
+   "hp": 14,
+   "sp": 14,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 3-4-3-3: 2♥. Meldingen viser: fire hjerter og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 3-4-3-3: 2♥. The call shows: four hearts and a maximum."
+   }
+  },
+  {
+   "situation": "tw_hjerter",
+   "hand": {
+    "S": [
+     6,
+     4,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     12,
+     8
+    ],
+    "D": [
+     14,
+     11,
+     5
+    ],
+    "C": [
+     8,
+     7,
+     6
+    ]
+   },
+   "hp": 14,
+   "sp": 14,
+   "correct": "2♥",
+   "why": "14 hp og fordelingen 3-4-3-3: 2♥. Meldingen viser: fire hjerter og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 3-4-3-3: 2♥. The call shows: four hearts and a maximum."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     14,
+     13,
+     2
+    ],
+    "H": [
+     4,
+     2
+    ],
+    "D": [
+     12,
+     10,
+     6,
+     4
+    ],
+    "C": [
+     12,
+     11,
+     5,
+     4
+    ]
+   },
+   "hp": 12,
+   "sp": 13,
+   "correct": "1♠",
+   "why": "12 hp og fordelingen 3-2-4-4: 1♠. Meldingen viser: præcis tre spar.",
+   "en": {
+    "why": "12 HCP and the shape 3-2-4-4: 1♠. The call shows: exactly three spades."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     7,
+     6,
+     2
+    ],
+    "H": [
+     14,
+     9,
+     5,
+     4
+    ],
+    "D": [
+     14,
+     13,
+     8
+    ],
+    "C": [
+     11,
+     10,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 12,
+   "correct": "1♠",
+   "why": "12 hp og fordelingen 3-4-3-3: 1♠. Meldingen viser: præcis tre spar.",
+   "en": {
+    "why": "12 HCP and the shape 3-4-3-3: 1♠. The call shows: exactly three spades."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     11,
+     9,
+     7
+    ],
+    "H": [
+     13,
+     3
+    ],
+    "D": [
+     14,
+     2
+    ],
+    "C": [
+     14,
+     12,
+     10,
+     9,
+     8,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 16,
+   "correct": "1♠",
+   "why": "14 hp og fordelingen 3-2-2-6: 1♠. Meldingen viser: præcis tre spar.",
+   "en": {
+    "why": "14 HCP and the shape 3-2-2-6: 1♠. The call shows: exactly three spades."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     14,
+     13,
+     3
+    ],
+    "H": [
+     13,
+     8
+    ],
+    "D": [
+     12,
+     10
+    ],
+    "C": [
+     11,
+     7,
+     6,
+     5,
+     4,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 15,
+   "correct": "1♠",
+   "why": "13 hp og fordelingen 3-2-2-6: 1♠. Meldingen viser: præcis tre spar.",
+   "en": {
+    "why": "13 HCP and the shape 3-2-2-6: 1♠. The call shows: exactly three spades."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     14,
+     7,
+     2
+    ],
+    "H": [
+     12,
+     10,
+     7,
+     2
+    ],
+    "D": [
+     11
+    ],
+    "C": [
+     14,
+     11,
+     7,
+     6,
+     5
+    ]
+   },
+   "hp": 12,
+   "sp": 15,
+   "correct": "1♠",
+   "why": "12 hp og fordelingen 3-4-1-5: 1♠. Meldingen viser: præcis tre spar.",
+   "en": {
+    "why": "12 HCP and the shape 3-4-1-5: 1♠. The call shows: exactly three spades."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     13,
+     7,
+     3
+    ],
+    "H": [
+     14,
+     9,
+     4,
+     2
+    ],
+    "D": [
+     12,
+     5
+    ],
+    "C": [
+     14,
+     11,
+     7,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "1♠",
+   "why": "14 hp og fordelingen 3-4-2-4: 1♠. Meldingen viser: præcis tre spar.",
+   "en": {
+    "why": "14 HCP and the shape 3-4-2-4: 1♠. The call shows: exactly three spades."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     14,
+     10,
+     5
+    ],
+    "H": [
+     13,
+     11,
+     7,
+     6
+    ],
+    "D": [
+     5,
+     4
+    ],
+    "C": [
+     13,
+     12,
+     11,
+     8
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "1♠",
+   "why": "14 hp og fordelingen 3-4-2-4: 1♠. Meldingen viser: præcis tre spar.",
+   "en": {
+    "why": "14 HCP and the shape 3-4-2-4: 1♠. The call shows: exactly three spades."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     14,
+     12,
+     2
+    ],
+    "H": [
+     14,
+     6,
+     5
+    ],
+    "D": [
+     6,
+     3,
+     2
+    ],
+    "C": [
+     14,
+     8,
+     7,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 14,
+   "correct": "1♠",
+   "why": "14 hp og fordelingen 3-3-3-4: 1♠. Meldingen viser: præcis tre spar.",
+   "en": {
+    "why": "14 HCP and the shape 3-3-3-4: 1♠. The call shows: exactly three spades."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     13,
+     12,
+     4
+    ],
+    "H": [
+     5,
+     4
+    ],
+    "D": [
+     11,
+     8,
+     7,
+     2
+    ],
+    "C": [
+     14,
+     12,
+     7,
+     4
+    ]
+   },
+   "hp": 12,
+   "sp": 13,
+   "correct": "1♠",
+   "why": "12 hp og fordelingen 3-2-4-4: 1♠. Meldingen viser: præcis tre spar.",
+   "en": {
+    "why": "12 HCP and the shape 3-2-4-4: 1♠. The call shows: exactly three spades."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     14,
+     13,
+     8
+    ],
+    "H": [
+     12,
+     10
+    ],
+    "D": [
+     9,
+     5,
+     4
+    ],
+    "C": [
+     13,
+     9,
+     6,
+     5,
+     4
+    ]
+   },
+   "hp": 12,
+   "sp": 13,
+   "correct": "1♠",
+   "why": "12 hp og fordelingen 3-2-3-5: 1♠. Meldingen viser: præcis tre spar.",
+   "en": {
+    "why": "12 HCP and the shape 3-2-3-5: 1♠. The call shows: exactly three spades."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     14,
+     6,
+     3
+    ],
+    "H": [
+     13,
+     7,
+     3
+    ],
+    "D": [
+     14,
+     10,
+     6
+    ],
+    "C": [
+     12,
+     11,
+     8,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 14,
+   "correct": "1♠",
+   "why": "14 hp og fordelingen 3-3-3-4: 1♠. Meldingen viser: præcis tre spar.",
+   "en": {
+    "why": "14 HCP and the shape 3-3-3-4: 1♠. The call shows: exactly three spades."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     13,
+     12,
+     9
+    ],
+    "H": [
+     9,
+     7,
+     5,
+     2
+    ],
+    "D": [
+     14,
+     11,
+     7
+    ],
+    "C": [
+     12,
+     10,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 12,
+   "correct": "1♠",
+   "why": "12 hp og fordelingen 3-4-3-3: 1♠. Meldingen viser: præcis tre spar.",
+   "en": {
+    "why": "12 HCP and the shape 3-4-3-3: 1♠. The call shows: exactly three spades."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     11,
+     7,
+     2
+    ],
+    "H": [
+     14,
+     13,
+     9,
+     4
+    ],
+    "D": [
+     13,
+     8,
+     7
+    ],
+    "C": [
+     12,
+     10,
+     6
+    ]
+   },
+   "hp": 13,
+   "sp": 13,
+   "correct": "1♠",
+   "why": "13 hp og fordelingen 3-4-3-3: 1♠. Meldingen viser: præcis tre spar.",
+   "en": {
+    "why": "13 HCP and the shape 3-4-3-3: 1♠. The call shows: exactly three spades."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     14,
+     12,
+     10
+    ],
+    "H": [
+     8,
+     6
+    ],
+    "D": [
+     12,
+     8,
+     5,
+     2
+    ],
+    "C": [
+     13,
+     12,
+     7,
+     2
+    ]
+   },
+   "hp": 13,
+   "sp": 14,
+   "correct": "1♠",
+   "why": "13 hp og fordelingen 3-2-4-4: 1♠. Meldingen viser: præcis tre spar.",
+   "en": {
+    "why": "13 HCP and the shape 3-2-4-4: 1♠. The call shows: exactly three spades."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     14,
+     7,
+     2
+    ],
+    "H": [
+     13,
+     12,
+     5,
+     4
+    ],
+    "D": [
+     13,
+     8,
+     3
+    ],
+    "C": [
+     4,
+     3,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 12,
+   "correct": "1♠",
+   "why": "12 hp og fordelingen 3-4-3-3: 1♠. Meldingen viser: præcis tre spar.",
+   "en": {
+    "why": "12 HCP and the shape 3-4-3-3: 1♠. The call shows: exactly three spades."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     12,
+     5,
+     2
+    ],
+    "H": [
+     13,
+     8,
+     5
+    ],
+    "D": [
+     12,
+     11,
+     9
+    ],
+    "C": [
+     13,
+     12,
+     7,
+     5
+    ]
+   },
+   "hp": 13,
+   "sp": 13,
+   "correct": "1♠",
+   "why": "13 hp og fordelingen 3-3-3-4: 1♠. Meldingen viser: præcis tre spar.",
+   "en": {
+    "why": "13 HCP and the shape 3-3-3-4: 1♠. The call shows: exactly three spades."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     14,
+     6,
+     3
+    ],
+    "H": [
+     3
+    ],
+    "D": [
+     14,
+     11,
+     10,
+     4
+    ],
+    "C": [
+     12,
+     11,
+     7,
+     4,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 15,
+   "correct": "1♠",
+   "why": "12 hp og fordelingen 3-1-4-5: 1♠. Meldingen viser: præcis tre spar.",
+   "en": {
+    "why": "12 HCP and the shape 3-1-4-5: 1♠. The call shows: exactly three spades."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     12,
+     8,
+     3
+    ],
+    "H": [
+     12,
+     8,
+     5
+    ],
+    "D": [
+     14,
+     9,
+     8
+    ],
+    "C": [
+     14,
+     9,
+     6,
+     3
+    ]
+   },
+   "hp": 12,
+   "sp": 12,
+   "correct": "1♠",
+   "why": "12 hp og fordelingen 3-3-3-4: 1♠. Meldingen viser: præcis tre spar.",
+   "en": {
+    "why": "12 HCP and the shape 3-3-3-4: 1♠. The call shows: exactly three spades."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     11,
+     10,
+     8
+    ],
+    "H": [
+     4
+    ],
+    "D": [
+     14,
+     13,
+     6
+    ],
+    "C": [
+     14,
+     12,
+     9,
+     6,
+     3,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "1♠",
+   "why": "14 hp og fordelingen 3-1-3-6: 1♠. Meldingen viser: præcis tre spar.",
+   "en": {
+    "why": "14 HCP and the shape 3-1-3-6: 1♠. The call shows: exactly three spades."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     12,
+     10,
+     7
+    ],
+    "H": [
+     8,
+     6,
+     3
+    ],
+    "D": [
+     13,
+     12,
+     8
+    ],
+    "C": [
+     14,
+     11,
+     10,
+     2
+    ]
+   },
+   "hp": 12,
+   "sp": 12,
+   "correct": "1♠",
+   "why": "12 hp og fordelingen 3-3-3-4: 1♠. Meldingen viser: præcis tre spar.",
+   "en": {
+    "why": "12 HCP and the shape 3-3-3-4: 1♠. The call shows: exactly three spades."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     13,
+     6,
+     3
+    ],
+    "H": [
+     8
+    ],
+    "D": [
+     12,
+     7,
+     5,
+     4
+    ],
+    "C": [
+     14,
+     13,
+     11,
+     7,
+     5
+    ]
+   },
+   "hp": 13,
+   "sp": 16,
+   "correct": "1♠",
+   "why": "13 hp og fordelingen 3-1-4-5: 1♠. Meldingen viser: præcis tre spar.",
+   "en": {
+    "why": "13 HCP and the shape 3-1-4-5: 1♠. The call shows: exactly three spades."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     14,
+     13,
+     9,
+     5
+    ],
+    "H": [
+     13,
+     9,
+     6,
+     4
+    ],
+    "D": [
+     14,
+     2
+    ],
+    "C": [
+     10,
+     6,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2♠",
+   "why": "14 hp og fordelingen 4-4-2-3: 2♠. Meldingen viser: fire spar og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 4-4-2-3: 2♠. The call shows: four spades and a maximum."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     12,
+     11,
+     9,
+     6
+    ],
+    "H": [
+     5,
+     3
+    ],
+    "D": [
+     14,
+     6,
+     3
+    ],
+    "C": [
+     14,
+     13,
+     8,
+     5
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2♠",
+   "why": "14 hp og fordelingen 4-2-3-4: 2♠. Meldingen viser: fire spar og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 4-2-3-4: 2♠. The call shows: four spades and a maximum."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     14,
+     10,
+     5,
+     3
+    ],
+    "H": [
+     6,
+     5
+    ],
+    "D": [
+     13,
+     6,
+     5
+    ],
+    "C": [
+     14,
+     13,
+     8,
+     7
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2♠",
+   "why": "14 hp og fordelingen 4-2-3-4: 2♠. Meldingen viser: fire spar og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 4-2-3-4: 2♠. The call shows: four spades and a maximum."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     13,
+     11,
+     9,
+     6
+    ],
+    "H": [
+     14,
+     9,
+     5
+    ],
+    "D": [
+     14,
+     11,
+     8
+    ],
+    "C": [
+     11,
+     9,
+     3
+    ]
+   },
+   "hp": 14,
+   "sp": 14,
+   "correct": "2♠",
+   "why": "14 hp og fordelingen 4-3-3-3: 2♠. Meldingen viser: fire spar og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 4-3-3-3: 2♠. The call shows: four spades and a maximum."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     14,
+     11,
+     10,
+     4
+    ],
+    "H": [
+     14
+    ],
+    "D": [
+     11,
+     4,
+     2
+    ],
+    "C": [
+     13,
+     11,
+     9,
+     3,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "2♠",
+   "why": "14 hp og fordelingen 4-1-3-5: 2♠. Meldingen viser: fire spar og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 4-1-3-5: 2♠. The call shows: four spades and a maximum."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     13,
+     12,
+     11,
+     6
+    ],
+    "H": [],
+    "D": [
+     12,
+     9,
+     7,
+     6
+    ],
+    "C": [
+     14,
+     12,
+     10,
+     9,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 19,
+   "correct": "2♠",
+   "why": "14 hp og fordelingen 4-0-4-5: 2♠. Meldingen viser: fire spar og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 4-0-4-5: 2♠. The call shows: four spades and a maximum."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     14,
+     10,
+     5,
+     4
+    ],
+    "H": [
+     14,
+     9,
+     6,
+     4
+    ],
+    "D": [
+     11,
+     5
+    ],
+    "C": [
+     13,
+     12,
+     7
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2♠",
+   "why": "14 hp og fordelingen 4-4-2-3: 2♠. Meldingen viser: fire spar og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 4-4-2-3: 2♠. The call shows: four spades and a maximum."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     14,
+     13,
+     10,
+     9
+    ],
+    "H": [
+     12,
+     10,
+     8,
+     7
+    ],
+    "D": [
+     11,
+     6
+    ],
+    "C": [
+     14,
+     9,
+     7
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2♠",
+   "why": "14 hp og fordelingen 4-4-2-3: 2♠. Meldingen viser: fire spar og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 4-4-2-3: 2♠. The call shows: four spades and a maximum."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     14,
+     13,
+     11,
+     6
+    ],
+    "H": [
+     5,
+     3,
+     2
+    ],
+    "D": [
+     13,
+     7,
+     4
+    ],
+    "C": [
+     12,
+     11,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 14,
+   "correct": "2♠",
+   "why": "14 hp og fordelingen 4-3-3-3: 2♠. Meldingen viser: fire spar og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 4-3-3-3: 2♠. The call shows: four spades and a maximum."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     14,
+     10,
+     9,
+     6
+    ],
+    "H": [
+     14,
+     13,
+     9,
+     8
+    ],
+    "D": [
+     2
+    ],
+    "C": [
+     13,
+     9,
+     6,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "2♠",
+   "why": "14 hp og fordelingen 4-4-1-4: 2♠. Meldingen viser: fire spar og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 4-4-1-4: 2♠. The call shows: four spades and a maximum."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     14,
+     9,
+     6,
+     3
+    ],
+    "H": [
+     14,
+     11,
+     6
+    ],
+    "D": [
+     9,
+     5
+    ],
+    "C": [
+     13,
+     12,
+     7,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2♠",
+   "why": "14 hp og fordelingen 4-3-2-4: 2♠. Meldingen viser: fire spar og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 4-3-2-4: 2♠. The call shows: four spades and a maximum."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     13,
+     11,
+     4,
+     3
+    ],
+    "H": [
+     14,
+     12,
+     4,
+     2
+    ],
+    "D": [
+     11,
+     8
+    ],
+    "C": [
+     13,
+     9,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2♠",
+   "why": "14 hp og fordelingen 4-4-2-3: 2♠. Meldingen viser: fire spar og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 4-4-2-3: 2♠. The call shows: four spades and a maximum."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     8
+    ],
+    "H": [
+     11,
+     9,
+     7
+    ],
+    "D": [
+     12,
+     5
+    ],
+    "C": [
+     14,
+     7,
+     5,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2♠",
+   "why": "14 hp og fordelingen 4-3-2-4: 2♠. Meldingen viser: fire spar og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 4-3-2-4: 2♠. The call shows: four spades and a maximum."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     14,
+     13,
+     4,
+     3
+    ],
+    "H": [
+     12,
+     11,
+     6,
+     3
+    ],
+    "D": [
+     12,
+     11
+    ],
+    "C": [
+     11,
+     7,
+     3
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2♠",
+   "why": "14 hp og fordelingen 4-4-2-3: 2♠. Meldingen viser: fire spar og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 4-4-2-3: 2♠. The call shows: four spades and a maximum."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     13,
+     8,
+     6,
+     5
+    ],
+    "H": [
+     14,
+     10,
+     5
+    ],
+    "D": [
+     14,
+     9,
+     6
+    ],
+    "C": [
+     13,
+     8,
+     7
+    ]
+   },
+   "hp": 14,
+   "sp": 14,
+   "correct": "2♠",
+   "why": "14 hp og fordelingen 4-3-3-3: 2♠. Meldingen viser: fire spar og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 4-3-3-3: 2♠. The call shows: four spades and a maximum."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     13,
+     12,
+     6,
+     3
+    ],
+    "H": [
+     13,
+     12,
+     11,
+     9
+    ],
+    "D": [
+     12,
+     5
+    ],
+    "C": [
+     11,
+     9,
+     4
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2♠",
+   "why": "14 hp og fordelingen 4-4-2-3: 2♠. Meldingen viser: fire spar og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 4-4-2-3: 2♠. The call shows: four spades and a maximum."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     13,
+     11,
+     9,
+     4
+    ],
+    "H": [
+     13,
+     10,
+     6,
+     5
+    ],
+    "D": [
+     7,
+     5
+    ],
+    "C": [
+     14,
+     13,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 15,
+   "correct": "2♠",
+   "why": "14 hp og fordelingen 4-4-2-3: 2♠. Meldingen viser: fire spar og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 4-4-2-3: 2♠. The call shows: four spades and a maximum."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     12,
+     11,
+     6,
+     4
+    ],
+    "H": [
+     14,
+     3
+    ],
+    "D": [
+     3
+    ],
+    "C": [
+     14,
+     13,
+     10,
+     7,
+     5,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 18,
+   "correct": "2♠",
+   "why": "14 hp og fordelingen 4-2-1-6: 2♠. Meldingen viser: fire spar og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 4-2-1-6: 2♠. The call shows: four spades and a maximum."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     14,
+     11,
+     9,
+     8
+    ],
+    "H": [
+     13,
+     9
+    ],
+    "D": [
+     11,
+     6
+    ],
+    "C": [
+     13,
+     12,
+     8,
+     3,
+     2
+    ]
+   },
+   "hp": 14,
+   "sp": 16,
+   "correct": "2♠",
+   "why": "14 hp og fordelingen 4-2-2-5: 2♠. Meldingen viser: fire spar og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 4-2-2-5: 2♠. The call shows: four spades and a maximum."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     14,
+     12,
+     11,
+     9
+    ],
+    "H": [
+     8
+    ],
+    "D": [
+     10,
+     9,
+     6,
+     3
+    ],
+    "C": [
+     14,
+     13,
+     9,
+     5
+    ]
+   },
+   "hp": 14,
+   "sp": 17,
+   "correct": "2♠",
+   "why": "14 hp og fordelingen 4-1-4-4: 2♠. Meldingen viser: fire spar og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 4-1-4-4: 2♠. The call shows: four spades and a maximum."
+   }
+  },
+  {
+   "situation": "tw_spar",
+   "hand": {
+    "S": [
+     12,
+     9,
+     8,
+     6
+    ],
+    "H": [],
+    "D": [
+     13,
+     7,
+     3
+    ],
+    "C": [
+     14,
+     13,
+     12,
+     10,
+     6,
+     5
+    ]
+   },
+   "hp": 14,
+   "sp": 19,
+   "correct": "2♠",
+   "why": "14 hp og fordelingen 4-0-3-6: 2♠. Meldingen viser: fire spar og maksimum.",
+   "en": {
+    "why": "14 HCP and the shape 4-0-3-6: 2♠. The call shows: four spades and a maximum."
+   }
+  }
+ ]
+}

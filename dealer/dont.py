@@ -51,9 +51,9 @@ def classify_overcall(hand, hp):
                 return None
             return "2♠", tx(f"{L['S']} spar alene: 2♠ – naturlig slutmelding.", f"{L['S']} spades alone: 2♠ – natural, to play.")
         if hp >= 10:
-            return "X", tx(f"Én lang farve ({L[s]} {SUIT_NAME[s]}) og {hp} hp: D viser én ukendt farve, mindst 6 kort.",
+            return "X", tx(f"Én lang farve ({L[s]} {SUIT_NAME[s]}) og {hp} hp: X viser én ukendt farve, mindst 6 kort.",
                            f"One long suit ({L[s]} {SUIT_NAME_EN[s]}) and {hp} HCP: X shows one unknown suit, at least 6 cards.")
-        return "Pas", tx(f"{L[s]} {SUIT_NAME[s]}, men kun {hp} hp – D kræver 10–16 hp.", f"{L[s]} {SUIT_NAME_EN[s]}, but only {hp} HCP – X needs 10–16 HCP.")
+        return "Pas", tx(f"{L[s]} {SUIT_NAME[s]}, men kun {hp} hp – X kræver 10–16 hp.", f"{L[s]} {SUIT_NAME_EN[s]}, but only {hp} HCP – X needs 10–16 HCP.")
     return "Pas", tx(f"{hp} hp, men ingen DONT-fordeling (én 6-farve eller to farver 5-4).",
                      f"{hp} HCP, but no DONT shape (one six-card suit or two suits 5-4).")
 

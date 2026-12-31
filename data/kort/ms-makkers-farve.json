@@ -1,0 +1,100 @@
+{
+  "skabelon": "konvention/3",
+  "type": "modspil",
+  "id": "ms-makkers-farve",
+  "navn": "Udspil i makkers farve",
+  "undertitel": "Hvilket kort der spilles ud, når makker har meldt farven",
+  "kilde": "Modspil i Fordelingstræneren (metoder.json) · advinbridge.com, nr. 396 · kwbridge.com, Lead conventions · lajollabridge.com, Defense Handbook",
+  "kategori": "modspil",
+  "noegle": "udspil",
+  "formaal": "At vise makker det, meldingerne ikke allerede har vist om farven: længden eller en honnør.",
+  "situation": {
+    "tekst": "Første udspil i en farve, som makker har meldt.",
+    "gaelderFor": "Farve- og sanskontrakter"
+  },
+  "kortfortalt": "Tre varianter: som i andre farver, honnør vises efter støtte og honnør vises mod sans. Varianten vælges i indstillingen Modspilsaftaler, som deles med Modspil.",
+  "meldinger": [
+    {
+      "gruppe": "som i andre farver"
+    },
+    {
+      "kort": "Aftalen",
+      "noegle": "gra",
+      "viser": "Har makker meldt en farve, vælges udspillet i den efter de samme aftaler som i andre farver."
+    },
+    {
+      "kort": "Med 3. og 5. højeste: 9 7 5",
+      "noegle": "udspil",
+      "viser": "5"
+    },
+    {
+      "gruppe": "honnør vises efter støtte"
+    },
+    {
+      "kort": "Aftalen",
+      "noegle": "gra",
+      "viser": "Har udspilleren støttet makkers farve, kender makker længden, og udspillet viser honnør: lavt fra tre kort eller flere med honnør, højt fra tre kort eller flere uden. Har udspilleren ikke støttet, følger udspillet de samme aftaler som i andre farver. Fra doubleton spilles det højeste, og fra to honnører i træk toppen."
+    },
+    {
+      "kort": "Med støtte: D 9 5",
+      "noegle": "udspil",
+      "viser": "5"
+    },
+    {
+      "kort": "Med støtte: 9 7 5",
+      "noegle": "udspil",
+      "viser": "9"
+    },
+    {
+      "kort": "Uden støtte, med 3. og 5. højeste: 9 7 5",
+      "noegle": "udspil",
+      "viser": "5"
+    },
+    {
+      "gruppe": "honnør vises mod sans"
+    },
+    {
+      "kort": "Aftalen",
+      "noegle": "gra",
+      "viser": "Mod sans viser udspillet i makkers farve honnør, også når udspilleren ikke har støttet: lavt fra tre kort eller flere med honnør, højt fra tre kort eller flere uden. Fra doubleton spilles det højeste, og fra to honnører i træk toppen. Mod farve følger udspillet de samme aftaler som i andre farver."
+    },
+    {
+      "kort": "Mod sans: D 9 5",
+      "noegle": "udspil",
+      "viser": "5"
+    },
+    {
+      "kort": "Mod sans: 9 7 5",
+      "noegle": "udspil",
+      "viser": "9"
+    },
+    {
+      "kort": "Mod sans: D 9",
+      "noegle": "udspil",
+      "viser": "D"
+    }
+  ],
+  "fortsaettelser": [],
+  "indmelding": [
+    {
+      "situation": "To honnører i træk",
+      "noegle": "gra",
+      "regel": "Fra fx K D 5 eller D B 5 spilles toppen, også når kortet ellers skulle vise honnør med et lavt kort."
+    },
+    {
+      "situation": "D 9 2 mod sans",
+      "noegle": "gra",
+      "regel": "9'eren kan spilles i stedet for det laveste, så farven ikke blokeres, og makker kan vinde den sidste runde."
+    }
+  ],
+  "eksempler": [],
+  "faldgruber": [
+    "Fra honnør doubleton spilles honnøren. Et lavt kort ville blokere farven.",
+    "Viser udspillet honnør, uden at udspilleren har støttet, kan makker ikke se på kortet, om udspilleren har to eller tre små."
+  ],
+  "relaterede": [
+    "#udspil",
+    "#ms-honnoerudspil",
+    "#ms-senere-udspil"
+  ]
+}

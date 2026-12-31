@@ -33,7 +33,7 @@ Rækkefølgen er fast. De fem nummererede afsnit vises altid, også når de er t
 | Del | Felt | Indhold |
 |---|---|---|
 | Hoved | `navn`, `undertitel`, `kategori`, `alert` | Navn, én linje om brugen, kategori og evt. alertering |
-| Ikke at forveksle med | `forveksles` | Konventioner med samme eller lignende navn |
+| Ikke at forveksle med | `forveksles` | Konventioner med samme eller lignende navn. Har konventionen et kort, skrives `#id` (kortets navn vises) eller `#id\|egen tekst`; ellers fri tekst uden link |
 | Situation | `situation.auction`, `situation.tekst`, `situation.gaelderFor` | Meldeforløbet frem til konventionen, én sætning, og hvilke åbninger eller trin den dækker |
 | Formål | `formaal` | Hvorfor konventionen findes. Én sætning |
 | Kort fortalt | `kortfortalt` | Princippet. Højst to sætninger. Vises også i kompaktvisningen |
@@ -42,7 +42,7 @@ Rækkefølgen er fast. De fem nummererede afsnit vises altid, også når de er t
 | 3 Indmelding / Forrang og undtagelser | `indmelding` | Rækker med situation og regel. Beskrives efter bedste praksis |
 | 4 Eksempler | `eksempler` | Se formater nedenfor |
 | 5 Faldgruber | `faldgruber` | Korte sætninger om typiske fejl |
-| Fod | `relaterede`, `kilde`, `traener` | Spiller sammen med, kilde og tilhørende træner |
+| Fod | `relaterede`, `kilde`, `traener` | Spiller sammen med (skrives som `forveksles`), kilde og tilhørende træner |
 
 ## Formater
 
@@ -74,6 +74,8 @@ Rækkefølgen er fast. De fem nummererede afsnit vises altid, også når de er t
 | `gra` | Definition / regel | grå |
 
 Kortene har intet afsnit med åbne spørgsmål (Franks valg 23. december 2026). Uafklarede punkter afklares, før kortet udgives, eller skrives i projektets plan over åbne opgaver.
+
+Kortene nævner ikke Frank eller datoen for et valg (Franks valg 30. december 2026). Står en aftale ikke i kilden, skriver kortet "Aftale, står ikke i kilden"; hvem og hvornår skrives i specen.
 
 ## Regler for ensretning
 

@@ -1,0 +1,70 @@
+Transfer Walsh
+beskrivelse: Overføringssvar på 1♣. 1♦ viser hjerter, 1♥ viser spar, og 1♠ benægter en firefarve i major.
+
+# Kilder: Wikipedia: Transfer Walsh; bridge-tips.co.il: Transfer Walsh; Bruce Watson: Standard with transfer responses to 1♣.
+# Kildetjek 30. december 2026. Træneren dækker kun den fælles kerne; det, kilderne er uenige om, står under uden_for.
+# 1♠ = ingen firefarve i major (koordinatorens valg 30. december 2026); Wikipedias udgave med 1♠ = ruder står som variant på kortet.
+
+situationer:
+
+  - id: tw_svar
+    forloeb: "1♣ - Pas - ?"
+    forudsaetning: "hp >= 6 og hp <= 18"
+    uden_for:
+      - "spar >= 5 og hjerter >= 4"
+      - "hjerter >= 5 og spar >= 4"
+      - "spar >= 4 og hjerter >= 4 og hp >= 11"
+      - "spar >= 6 og hp <= 8"
+      - "hjerter >= 6 og hp <= 8"
+      - "hp >= 12 og ruder længere end hjerter og ruder længere end spar"
+      - "spar <= 3 og hjerter <= 3 og hp >= 11"
+      - "spar <= 3 og hjerter <= 3 og ruder >= 6"
+      - "spar <= 3 og hjerter <= 3 og kloer >= 6"
+      - "spar <= 3 og hjerter <= 3 og ruder >= 5 og kloer >= 5"
+    regler:
+      - melding: "1♦"
+        betingelse: "hjerter >= 4"
+        viser: "mindst fire hjerter"
+        viser_en: "at least four hearts"
+      - melding: "1♥"
+        betingelse: "spar >= 4 og hjerter <= 3"
+        viser: "mindst fire spar"
+        viser_en: "at least four spades"
+      - melding: "1♠"
+        betingelse: "spar <= 3 og hjerter <= 3"
+        viser: "ingen firefarve i major"
+        viser_en: "no four-card major"
+
+  - id: tw_hjerter
+    forloeb: "1♣ - Pas - 1♦ - Pas - ?"
+    forudsaetning: "hp >= 12 og hp <= 14 og kloer >= 3 og spar <= 4 og hjerter <= 4"
+    uden_for:
+      - "hjerter <= 2"
+      - "hjerter >= 4 og hp <= 13"
+      - "ruder længere end kloer"
+    regler:
+      - melding: "1♥"
+        betingelse: "hjerter == 3"
+        viser: "præcis tre hjerter"
+        viser_en: "exactly three hearts"
+      - melding: "2♥"
+        betingelse: "hjerter == 4 og hp == 14"
+        viser: "fire hjerter og maksimum"
+        viser_en: "four hearts and a maximum"
+
+  - id: tw_spar
+    forloeb: "1♣ - Pas - 1♥ - Pas - ?"
+    forudsaetning: "hp >= 12 og hp <= 14 og kloer >= 3 og spar <= 4 og hjerter <= 4"
+    uden_for:
+      - "spar <= 2"
+      - "spar >= 4 og hp <= 13"
+      - "ruder længere end kloer"
+    regler:
+      - melding: "1♠"
+        betingelse: "spar == 3"
+        viser: "præcis tre spar"
+        viser_en: "exactly three spades"
+      - melding: "2♠"
+        betingelse: "spar == 4 og hp == 14"
+        viser: "fire spar og maksimum"
+        viser_en: "four spades and a maximum"

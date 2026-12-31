@@ -4,7 +4,7 @@
 // Reglerne står i logik.js.
 import {
   PLADSER, PLADS_NAVN, MAAL, lavBord, lovlige, slut, paaTur, medAutoPas, kontrakt, kontraktTekst, naaetMaal, pbn, lavLink, laesLink,
-  facit, alertForslag, hpAf, moensterAf, giverForNr, zoneForNr, partner, fingeraftryk, konventionerIForloeb, haenderFraKort, anvendBud,
+  indstillingerTilPbn, indstillingerFraPbn, facit, alertForslag, hpAf, moensterAf, giverForNr, zoneForNr, partner, fingeraftryk, konventionerIForloeb, haenderFraKort, anvendBud,
 } from './logik.js';
 import { Vaert, Gaest, lavRumkode, gyldigKode, renKode, renNavn, gaestTilstand } from './forbindelse.js';
 import { dom, kunPas, andreFordelinger, ddsPbn, FORDELINGER } from './dom.js';
@@ -41,7 +41,7 @@ const tomRamme = () => ({ laengder: { S: '', H: '', D: '', C: '' }, hpFra: '', h
 const S = {
   vis: 'lobby', mode: 'live', besked: null, navn: hentNavn(), live: null, navne: {}, joinKode: '', venterSvar: false,
   form: { maal: 'fri', syd: tomRamme(), nord: tomRamme(), oest: tomRamme(), vest: tomRamme(), oevMaade: 'pas', nr: 1, giver: 'N', zone: 'None', system: hentValg(), start: '' },
-  t: null, dom: null, me: 'S', alene: false, valgt: null, alertAaben: false, alertTekst: '', kopieret: false,
+  filBesked: null, t: null, dom: null, me: 'S', alene: false, valgt: null, alertAaben: false, alertTekst: '', kopieret: false,
 };
 S.form.giver = giverForNr(1);
 S.form.zone = zoneForNr(1);
@@ -220,39 +220,40 @@ function meld() {
 
 // ---------- tegning ----------
 
-function brodkrumme() {
-  return `<p class="eyebrow"><a href="../index.html">${T('Konventionstræner', 'Convention trainer')}</a> › <a href="../mine-konventioner.html">${T('Konventionsbygger', 'Convention builder')}</a> › ${T('Meldebordet', 'The bidding table')}</p>`;
-}
+// Et felt med etiketten over, så felterne får samme bredde og flugter i gitteret (.mb-gitter).
+const felt = (tekst, indhold) => `<label class="mb-felt"><span>${tekst}</span>${indhold}</label>`;
 
 function felterHtml(navn, r) {
-  const l = (f, sy) => `<label>${sym(sy)}<input class="n" data-f="${navn}.${f}" value="${esc(r.laengder[f])}" aria-label="${esc(SYM[f])} ${T('antal', 'count')}" inputmode="numeric" autocomplete="off"></label>`;
-  return `${l('S', '♠')}${l('H', '♥')}${l('D', '♦')}${l('C', '♣')}
-    <label>hp <input class="h" data-f="${navn}.hpFra" value="${esc(r.hpFra)}" inputmode="numeric" aria-label="hp ${T('fra', 'from')}"> – <input class="h" data-f="${navn}.hpTil" value="${esc(r.hpTil)}" inputmode="numeric" aria-label="hp ${T('til', 'to')}"></label>
-    <label class="mb-jaevn"><input type="checkbox" data-f="${navn}.jaevn"${r.jaevn ? ' checked' : ''}> ${T('jævn', 'balanced')}</label>`;
+  const l = (f, sy) => `<label class="mb-felt mb-kulor"><span>${sym(sy)}</span><input class="n" data-f="${navn}.${f}" value="${esc(r.laengder[f])}" aria-label="${esc(SYM[f])} ${T('antal', 'count')}" inputmode="numeric" autocomplete="off"></label>`;
+  return `<div class="mb-haand">${l('S', '♠')}${l('H', '♥')}${l('D', '♦')}${l('C', '♣')}
+    <div class="mb-felt mb-hp"><span>hp</span><span class="mb-fratil"><input class="h" data-f="${navn}.hpFra" value="${esc(r.hpFra)}" inputmode="numeric" aria-label="hp ${T('fra', 'from')}"><span>–</span><input class="h" data-f="${navn}.hpTil" value="${esc(r.hpTil)}" inputmode="numeric" aria-label="hp ${T('til', 'to')}"></span></div>
+    <label class="mb-jaevn"><input type="checkbox" data-f="${navn}.jaevn"${r.jaevn ? ' checked' : ''}> ${T('jævn', 'balanced')}</label></div>`;
 }
+
+const spillerHtml = (p, navn, r) => `<div class="mb-spiller"><b>${NAVN(p)}</b>${felterHtml(navn, r)}</div>`;
 
 const INSTRUKS_BUD = ['X', ...[1, 2, 3, 4, 5, 6, 7].flatMap((n) => ['♣', '♦', '♥', '♠', 'NT'].map((f) => `${n}${f}`))];
 
 function oevHtml() {
   const f = S.form;
-  const valg = `<div class="mb-raekke"><label>${T('Øst og Vest', 'East and West')} <select data-f="oevMaade"><option value="pas"${f.oevMaade === 'pas' ? ' selected' : ''}>${T('Passer altid', 'Always pass')}</option><option value="instruks"${f.oevMaade === 'instruks' ? ' selected' : ''}>${T('Melder efter instruks', 'Bid by instruction')}</option><option value="auto"${f.oevMaade === 'auto' ? ' selected' : ''}>${T('Melder selv (naturligt)', 'Bid by themselves (natural)')}</option></select></label></div>`;
+  const valg = `<div class="mb-gitter"><label class="mb-felt"><span>${T('Øst og Vest', 'East and West')}</span><select data-f="oevMaade"><option value="pas"${f.oevMaade === 'pas' ? ' selected' : ''}>${T('Passer altid', 'Always pass')}</option><option value="instruks"${f.oevMaade === 'instruks' ? ' selected' : ''}>${T('Melder efter instruks', 'Bid by instruction')}</option><option value="auto"${f.oevMaade === 'auto' ? ' selected' : ''}>${T('Melder selv (naturligt)', 'Bid by themselves (natural)')}</option></select></label></div>`;
   if (f.oevMaade === 'auto') {
-    return `${valg}<div class="mb-raekke"><b>${NAVN('E')}</b> ${felterHtml('oest', f.oest)}</div><div class="mb-raekke"><b>${NAVN('W')}</b> ${felterHtml('vest', f.vest)}</div>
+    return `${valg}${spillerHtml('E', 'oest', f.oest)}${spillerHtml('W', 'vest', f.vest)}
   <p class="small">${T('Øst og Vest åbner, melder ind og støtter efter et lille naturligt regelsæt: 1NT er 15–17 hp, åbning i major og indmeldinger lover en 5-farve, og dobling er oplysning. Hver af dem melder højst én gang; ellers passer de. Rammerne kan stå tomme.', 'East and West open, overcall and raise by a small natural rule set: 1NT is 15–17 hp, major openings and overcalls promise a five-card suit, and a double is for takeout. Each of them bids at most once; otherwise they pass. The frames can be left empty.')}</p>`;
   }
   if (f.oevMaade !== 'instruks') return `${valg}<p class="small">${T('Øst og Vest får tilfældige kort og passer.', 'East and West get random cards and pass.')}</p>`;
   const raekke = (navn, p) => {
     const r = f[navn];
-    return `<div class="mb-raekke"><b>${NAVN(p)}</b> ${felterHtml(navn, r)}</div>
-    <div class="mb-raekke"><label>${NAVN(p)} ${T('melder', 'bids')} <select data-f="${navn}.bud"><option value="">–</option>${INSTRUKS_BUD.map((b) => `<option value="${esc(b)}"${b === r.bud ? ' selected' : ''}>${b === 'X' ? T('Dobl', 'X') : esc(b)}</option>`).join('')}</select></label>
-    <label><select data-f="${navn}.gang"><option value="1"${r.gang !== '2' ? ' selected' : ''}>${T('første gang', 'the first time')}</option><option value="2"${r.gang === '2' ? ' selected' : ''}>${T('anden gang', 'the second time')}</option></select> ${T('på tur', 'to bid')}</label></div>`;
+    return `${spillerHtml(p, navn, r)}
+    <div class="mb-gitter">${felt(`${NAVN(p)} ${T('melder', 'bids')}`, `<select data-f="${navn}.bud"><option value="">–</option>${INSTRUKS_BUD.map((b) => `<option value="${esc(b)}"${b === r.bud ? ' selected' : ''}>${b === 'X' ? T('Dobl', 'X') : esc(b)}</option>`).join('')}</select>`)}
+    ${felt(T('På tur', 'To bid'), `<select data-f="${navn}.gang"><option value="1"${r.gang !== '2' ? ' selected' : ''}>${T('første gang', 'the first time')}</option><option value="2"${r.gang === '2' ? ' selected' : ''}>${T('anden gang', 'the second time')}</option></select>`)}</div>`;
   };
   return `${valg}${raekke('oest', 'E')}${raekke('vest', 'W')}
   <p class="small">${T('Meldingen kommer, når pladsen er på tur for første eller anden gang, hvis den er lovlig; ellers og resten af tiden passer pladsen. Makker ser kun meldingerne.', 'The call comes when the seat is to bid for the first or second time, if it is legal; otherwise, and the rest of the time, the seat passes. Your partner sees only the calls.')}</p>`;
 }
 
 function navnHtml() {
-  return `<label>${T('Dit navn', 'Your name')} <input data-f="navn" value="${esc(S.navn)}" size="12" maxlength="20" autocomplete="given-name"></label>`;
+  return felt(T('Dit navn', 'Your name'), `<input data-f="navn" value="${esc(S.navn)}" size="12" maxlength="20" autocomplete="given-name">`);
 }
 
 const FEJL_TEKST = {
@@ -271,7 +272,7 @@ function rumHtml() {
   const link = rumLink(l.kode);
   const status = l.status === 'fejl' ? `<p class="mb-besked fejl" role="status">${fejlTekst(l.detalje)}</p>`
     : `<p class="mb-besked" role="status">${l.status === 'venter' ? T('Rummet er åbent. Venter på makker …', 'The room is open. Waiting for your partner …') : T('Rummet åbnes …', 'Opening the room …')}</p>`;
-  return `${brodkrumme()}<h1>${T('Rummet', 'The room')}</h1>${status}
+  return `<h1>${T('Rummet', 'The room')}</h1>${status}
   <section class="mb-boks"><h2>${T('Rumkode', 'Room code')}: <span class="mb-kode" id="rumkode">${esc(l.kode)}</span></h2>
   <input class="bred mb-link" id="rumfelt" readonly value="${esc(link)}" aria-label="Link">
   <div class="mb-raekke"><button type="button" class="mb-knap pri" data-h="kopierRum">${S.kopieret ? T('Kopieret', 'Copied') : T('Kopiér link', 'Copy link')}</button>${G.navigator.share ? `<button type="button" class="mb-knap" data-h="delRum">${T('Del …', 'Share …')}</button>` : ''}</div>
@@ -287,10 +288,10 @@ function deltagHtml() {
   else if (l?.status === 'fuldt') status = `<p class="mb-besked fejl" role="status">${T('Bordet har allerede to spillere.', 'The table already has two players.')}</p>`;
   else if (l?.status === 'afbrudt') status = `<p class="mb-besked fejl" role="status">${T('Forbindelsen blev afbrudt.', 'The connection was lost.')}</p>`;
   else if (l?.status === 'fejl') status = `<p class="mb-besked fejl" role="status">${fejlTekst(l.detalje)}</p>`;
-  return `${brodkrumme()}<h1>${T('Meldebordet', 'The bidding table')}</h1>
+  return `<h1>${T('Meldebordet', 'The bidding table')}</h1>
   <p class="deck">${T('Din makker har inviteret dig til et bord. Du sidder Nord og ser kun din egen hånd.', 'Your partner has invited you to a table. You sit North and see only your own hand.')}</p>${status}
-  <section class="mb-boks"><div class="mb-raekke">${navnHtml()}<label>${T('Rumkode', 'Room code')} <input data-f="joinKode" value="${esc(S.joinKode)}" size="10" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"></label></div>
-  <div class="mb-raekke"><button type="button" class="mb-knap pri" data-h="deltag"${l?.status === 'forbinder' ? ' disabled' : ''}>${l && l.status !== 'forbinder' ? T('Prøv igen', 'Try again') : T('Gå til bordet', 'Go to the table')}</button></div>
+  <section class="mb-boks"><div class="mb-gitter">${navnHtml()}${felt(T('Rumkode', 'Room code'), `<input data-f="joinKode" value="${esc(S.joinKode)}" size="10" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false">`)}</div>
+  <div class="mb-handling"><button type="button" class="mb-knap pri" data-h="deltag"${l?.status === 'forbinder' ? ' disabled' : ''}>${l && l.status !== 'forbinder' ? T('Prøv igen', 'Try again') : T('Gå til bordet', 'Go to the table')}</button></div>
   <p class="small">${PRIVAT()}</p></section>`;
 }
 
@@ -302,36 +303,40 @@ function lobbyHtml() {
     SITETS.length ? `<optgroup label="${T('Sitets konventioner', "The site's conventions")}">${SITETS.map((k) => `<option value="${SITE}${esc(k.id)}"${valgt(SITE + k.id)}>${esc(siteNavn(k))}</option>`).join('')}<option value="${SITE}alle"${valgt(`${SITE}alle`)}>${T('Alle på én gang', 'All at once')}</option></optgroup>` : '',
     alle.systemer.length ? `<optgroup label="${T('Konventionsbygger (denne browser)', 'Convention builder (this browser)')}">${alle.systemer.map((s) => `<option value="${esc(s.id)}"${valgt(s.id)}>${esc(s.navn || s.id)}</option>`).join('')}</optgroup>` : ''].join('');
   const startK = SITETS.find((k) => k.id === f.start);
-  const startValg = SITETS.length ? `<div class="mb-raekke"><label>${T('Konventionen som udgangspunkt', 'A convention as the starting point')} <select data-f="start"><option value="">${T('Ingen (egne rammer)', 'None (own frames)')}</option>${SITETS.map((k) => `<option value="${esc(k.id)}"${k.id === f.start ? ' selected' : ''}>${esc(siteNavn(k))}</option>`).join('')}</select></label></div>
-  <p class="small">${startK ? `${esc(T(startK.start.tekst[0], startK.start.tekst[1]))} ${T('Rammerne, giveren og systemet er udfyldt og kan rettes.', 'The frames, the dealer and the system are filled in and can be changed.')}` : T('En konvention udfylder rammerne, giveren og systemet, så hænderne passer til konventionens start.', "A convention fills in the frames, the dealer and the system, so the hands fit the start of the convention.")}</p>` : '';
+  const startFelt = SITETS.length ? felt(T('Konventionen som udgangspunkt', 'A convention as the starting point'), `<select data-f="start"><option value="">${T('Ingen (egne rammer)', 'None (own frames)')}</option>${SITETS.map((k) => `<option value="${esc(k.id)}"${k.id === f.start ? ' selected' : ''}>${esc(siteNavn(k))}</option>`).join('')}</select>`) : '';
+  const startTekst = SITETS.length ? `<p class="small">${startK ? `${esc(T(startK.start.tekst[0], startK.start.tekst[1]))} ${T('Rammerne, giveren og systemet er udfyldt og kan rettes.', 'The frames, the dealer and the system are filled in and can be changed.')}` : T('En konvention udfylder rammerne, giveren og systemet, så hænderne passer til konventionens start.', "A convention fills in the frames, the dealer and the system, so the hands fit the start of the convention.")}</p>` : '';
   const fejl = { ramme: T('Rammerne kan ikke læses. Længder skrives som 3 (præcis), 3+ (mindst) eller 3- (højst), og de må højst give 13 kort.', 'The frames cannot be read. Write lengths as 3 (exactly), 3+ (at least) or 3- (at most), and they must not add up to more than 13 cards.'),
     snaever: T('Der blev ikke fundet hænder inden for rammerne. Rammerne er for snævre; udvid hp eller længderne.', 'No hands were found within the frames. The frames are too narrow; widen the hp or the lengths.'),
     uddeling: T('Linket kan ikke læses som et bord. Det er afkortet eller ændret.', 'The link cannot be read as a board. It is cut off or changed.'),
     felt: T('Linket mangler en oplysning eller har en ugyldig værdi.', 'The link lacks a detail or has an invalid value.'),
     melding: T('Meldingerne i linket er ikke lovlige.', 'The calls in the link are not legal.') }[S.besked];
-  return `${brodkrumme()}<h1>${T('Meldebordet', 'The bidding table')}</h1>
+  return `<h1>${T('Meldebordet', 'The bidding table')}</h1>
   <p class="deck">${T('Melding med makker ved et bord uden login. Den ene makker designer opgaven, og meldingerne sammenlignes bagefter med systemet.', 'Bidding with your partner at a table without a login. One partner designs the task, and the calls are compared with the system afterwards.')}</p>
   ${fejl ? `<p class="mb-besked fejl" role="status">${fejl}</p>` : ''}
   <section class="mb-boks"><h2>${T('Design opgaven', 'Design the task')}</h2>
-  <div class="mb-raekke"><label>${T('Spiltilstand', 'Mode')} <select data-f="mode"><option value="live"${S.mode === 'live' ? ' selected' : ''}>${T('Makkerpar, live (rumkode)', 'Partners, live (room code)')}</option><option value="link"${S.mode === 'link' ? ' selected' : ''}>${T('Makkerpar, link på skift', 'Partners, link by turns')}</option><option value="alene"${S.mode === 'alene' ? ' selected' : ''}>${T('Øv alene (begge pladser)', 'Practise alone (both seats)')}</option></select></label></div>
+  <div class="mb-gitter">${felt(T('Spiltilstand', 'Mode'), `<select data-f="mode"><option value="live"${S.mode === 'live' ? ' selected' : ''}>${T('Makkerpar, live (rumkode)', 'Partners, live (room code)')}</option><option value="link"${S.mode === 'link' ? ' selected' : ''}>${T('Makkerpar, link på skift', 'Partners, link by turns')}</option><option value="alene"${S.mode === 'alene' ? ' selected' : ''}>${T('Øv alene (begge pladser)', 'Practise alone (both seats)')}</option></select>`)}
   ${S.mode === 'live' ? navnHtml() : ''}
-  ${startValg}
+  ${startFelt}
+  ${felt(T('Målet', 'The goal'), `<select data-f="maal">${MAAL.map((m) => `<option value="${esc(m)}"${m === f.maal ? ' selected' : ''}>${m === 'fri' ? T('Intet mål (fri)', 'No goal (free)') : m === 'delkontrakt' ? T('Delkontrakt (ingen udgang)', 'Part score (no game)') : esc(m)}</option>`).join('')}</select>`)}</div>
+  ${startTekst}
   <p class="small">${T('Du designer og sidder Syd, spiller med og kender ikke hænderne: de trækkes tilfældigt inden for rammerne, og du ser kun din egen hånd. Makker sidder Nord og kender hverken rammer eller mål. Rammerne bør være brede.', 'You design and sit South, you play and do not know the hands: they are drawn at random within the frames, and you see only your own hand. Your partner sits North and knows neither frames nor goal. The frames should be wide.')}</p>
-  <div class="mb-raekke"><label>${T('Målet', 'The goal')} <select data-f="maal">${MAAL.map((m) => `<option value="${esc(m)}"${m === f.maal ? ' selected' : ''}>${m === 'fri' ? T('Intet mål (fri)', 'No goal (free)') : m === 'delkontrakt' ? T('Delkontrakt (ingen udgang)', 'Part score (no game)') : esc(m)}</option>`).join('')}</select></label></div>
   <p class="small">${T('Længder: tal (3), mindst (3+) eller højst (3-); tomt felt er vilkårligt. hp er samlet for hånden.', 'Lengths: a number (3), at least (3+) or at most (3-); an empty field is any. hp is the total for the hand.')}</p>
-  <div class="mb-raekke"><b>${NAVN('S')}</b> ${felterHtml('syd', f.syd)}</div>
-  <div class="mb-raekke"><b>${NAVN('N')}</b> ${felterHtml('nord', f.nord)}</div>
+  ${spillerHtml('S', 'syd', f.syd)}
+  ${spillerHtml('N', 'nord', f.nord)}
   ${oevHtml()}
-  <div class="mb-raekke"><label>${T('Bord nr.', 'Board')} <input class="n" data-f="nr" value="${esc(f.nr)}" inputmode="numeric"></label>
-  <label>${T('Giver', 'Dealer')} <select data-f="giver">${PLADSER.map((p) => `<option value="${p}"${p === f.giver ? ' selected' : ''}>${NAVN(p)}</option>`).join('')}</select></label>
-  <label>${T('Zone', 'Vulnerability')} <select data-f="zone">${Object.entries(ZONE_TEKST).map(([k, v]) => `<option value="${k}"${k === f.zone ? ' selected' : ''}>${T(v[0], v[1])}</option>`).join('')}</select></label></div>
-  <div class="mb-raekke"><label>${T('Systemet til facit', 'The system for the key')} <select data-f="system">${sysValg}</select></label></div>
+  <div class="mb-gitter tre">${felt(T('Bord nr.', 'Board'), `<input class="n" data-f="nr" value="${esc(f.nr)}" inputmode="numeric">`)}
+  ${felt(T('Giver', 'Dealer'), `<select data-f="giver">${PLADSER.map((p) => `<option value="${p}"${p === f.giver ? ' selected' : ''}>${NAVN(p)}</option>`).join('')}</select>`)}
+  ${felt(T('Zone', 'Vulnerability'), `<select data-f="zone">${Object.entries(ZONE_TEKST).map(([k, v]) => `<option value="${k}"${k === f.zone ? ' selected' : ''}>${T(v[0], v[1])}</option>`).join('')}</select>`)}</div>
+  <div class="mb-gitter en">${felt(T('Systemet til facit', 'The system for the key'), `<select data-f="system">${sysValg}</select>`)}</div>
   <p class="small">${T('Sitets konventioner virker uden opsætning og er de samme for begge makkere. Et system fra', "The site's conventions work without setup and are the same for both partners. A system from")} <a href="../mine-konventioner.html">${T('Konventionsbygger', 'Convention builder')}</a> ${T('hentes fra denne browser. Systemet bruges kun til facit og forslag til Alert.', 'is taken from this browser. The system is used only for the key and for Alert suggestions.')}</p>
-  <div class="mb-raekke"><button type="button" class="mb-knap pri" data-h="start">${S.mode === 'live' && !S.live?.forbindelse?.forbundet ? T('Opret rum', 'Create a room') : T('Start spillet', 'Start the game')}</button></div></section>
+  <div class="mb-handling"><button type="button" class="mb-knap pri" data-h="start">${S.mode === 'live' && !S.live?.forbindelse?.forbundet ? T('Opret rum', 'Create a room') : T('Start spillet', 'Start the game')}</button></div>
+  <div class="mb-filer"><button type="button" class="mb-knap" data-h="gemFil">${T('Gem som fil', 'Save as file')}</button><button type="button" class="mb-knap" data-h="hentFil">${T('Hent fra fil', 'Load from file')}</button></div>
+  ${S.filBesked ? `<p class="mb-besked${S.filBesked.fejl ? ' fejl' : ''}" role="status">${esc(S.filBesked.tekst)}</p>` : ''}
+  <p class="small">${T('Opgaven gemmes som en PBN-fil uden navn og kort. Rammer, mål og system står i Meldebordets egne felter, som andre bridgeprogrammer springer over.', 'The task is saved as a PBN file without name and cards. Frames, goal and system are stored in the bidding table’s own fields, which other bridge programs skip.')}</p></section>
   ${S.live?.rolle === 'vaert' && S.live.forbindelse?.forbundet ? `<p class="small mb-ok">${T('Makker er stadig ved bordet; næste spil sendes, når det startes.', 'Your partner is still at the table; the next board is sent when it starts.')}</p>` : ''}
   <section class="mb-boks"><h2>${T('Har du fået en rumkode?', 'Have you been given a room code?')}</h2>
-  <div class="mb-raekke">${navnHtml()}<label>${T('Rumkode', 'Room code')} <input data-f="joinKode" value="${esc(S.joinKode)}" size="10" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
-  <button type="button" class="mb-knap" data-h="deltag">${T('Gå til bordet', 'Go to the table')}</button></div></section>`;
+  <div class="mb-gitter">${navnHtml()}${felt(T('Rumkode', 'Room code'), `<input data-f="joinKode" value="${esc(S.joinKode)}" size="10" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false">`)}
+  </div><div class="mb-handling"><button type="button" class="mb-knap" data-h="deltag">${T('Gå til bordet', 'Go to the table')}</button></div></section>`;
 }
 
 function pladsHtml(p, t, visning) {
@@ -424,7 +429,7 @@ function bordHtml() {
   const tur_ = minTur
     ? `<div><h2>${T('Din melding', 'Your call')}${S.alene ? ` (${NAVN(tur)})` : ''}</h2>${boksHtml(t)}${alertHtml()}<div class="mb-raekke"><button type="button" class="mb-knap pri" data-h="meld"${kanMelde ? '' : ' disabled'}>${T('Meld', 'Bid')}</button>${S.venterSvar ? `<span class="small">${T('Sendt …', 'Sent …')}</span>` : ''}</div></div>`
     : `<div><h2>${T('Venter på makker', 'Waiting for your partner')}</h2><p>${T('Det er', 'It is')} ${NAVN(tur)}${T('s tur.', "'s turn.")}</p></div>`;
-  return `${brodkrumme()}<h1>${T('Meldebordet', 'The bidding table')}</h1>
+  return `<h1>${T('Meldebordet', 'The bidding table')}</h1>
   <div class="mb-filt" aria-label="${T('Bordet', 'The table')}">${PLADSER.map((p) => (p === 'E' || p === 'W') ? `<div class="mb-plads mb-${p}"><b>${NAVN(p)}${p === t.giver ? ` · ${T('giver', 'dealer')}` : ''}</b><span class="mb-tegn">${T('modstander', 'opponent')}</span></div>` : pladsHtml(p, t, visning)).join('')}<div class="mb-midte">${midte}</div></div>
   ${liveHtml()}
   <div class="mb-sider"><div><h2>${T('Meldeforløb', 'Auction')}</h2>${forloebHtml(t, false)}</div>${tur_}</div>${sendDel}
@@ -548,7 +553,7 @@ function gennemHtml() {
     }).join('')}</ul>${t.hash?.startsWith(SITE) ? `<p class="small">${T('Facit bygger på de samme regler som sitets trænere og er det samme for begge makkere.', "The key uses the same rules as the site's trainers and is the same for both partners.")}</p>` : t.hash ? `<p class="small">${t.hash === nu.hash ? T('I bruger samme system (fingeraftryk', 'You use the same system (fingerprint') : T('Makker brugte et andet system, eller det er ændret siden (fingeraftryk', 'Your partner used another system, or it has changed since (fingerprint')} ${esc(nu.hash)}).</p>` : ''}`
     : `<p class="small">${T('Et system vælges i opgaven, så meldingerne kan sammenlignes med det.', 'A system is chosen in the task, so the calls can be compared with it.')} <a href="../mine-konventioner.html">${T('Konventionsbygger', 'Convention builder')}</a>.</p>`;
   const alertListe = Object.entries(t.alerts).map(([i, tekst]) => `<li>${NAVN(PLADSER[(PLADSER.indexOf(t.giver) + Number(i)) % 4])} ${budHtml(t.calls[i])}: ${esc(tekst)}</li>`).join('');
-  return `${brodkrumme()}<h1>${T('Gennemgang', 'Review')}</h1>
+  return `<h1>${T('Gennemgang', 'Review')}</h1>
   ${maalLinje || `<div class="mb-opg">${T('I endte i', 'You ended in')} <b>${kt}</b>.</div>`}
   <section class="mb-boks"><h2>${T('Dom over kontrakten', 'Verdict on the contract')}</h2><div id="mb-dom">${domIndhold(t)}</div></section>
   <div class="mb-filt">${['N', 'W', 'E', 'S'].map((p) => `<div class="mb-plads mb-${p}${p === 'S' ? ' mig' : ''}"><b>${NAVN(p)}</b>${haandHtml(haender[p])}<span class="mb-tegn">${hpAf(haender[p])} hp · ${moensterAf(haender[p])}</span></div>`).join('')}<div class="mb-midte">${T('Bord', 'Board')} ${t.nr}</div></div>
@@ -584,7 +589,9 @@ function forloebTekst(t) {
 function handling(h, el) {
   const t = S.t;
   switch (h) {
-    case 'start': start(); return;
+    case 'start': S.filBesked = null; start(); return;
+    case 'gemFil': gemSomFil(indstillingerTilPbn(S.form, S.mode), 'meldebord-opgave.pbn'); return;
+    case 'hentFil': vaelgFil(); return;
     case 'meld': meld(); return;
     case 'alert': S.alertAaben = !S.alertAaben; render(); return;
     case 'forslag': S.alertTekst = el.dataset.tekst; render(); return;
@@ -611,15 +618,52 @@ function handling(h, el) {
     case 'kopierForloeb': kopier(forloebTekst(t)); return;
     case 'pbn': {
       const tekst = pbn({ nr: t.nr, giver: t.giver, zone: t.zone, haender: haenderFraKort(t.kort), calls: t.calls, alerts: t.alerts, dato: new Date().toISOString().slice(0, 10).replace(/-/g, '.') });
-      const a = G.document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([tekst], { type: 'text/plain;charset=utf-8' }));
-      a.download = `meldebord-${t.nr}.pbn`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      gemSomFil(tekst, `meldebord-${t.nr}.pbn`);
       return;
     }
     default:
   }
+}
+
+function gemSomFil(tekst, navn) {
+  const a = G.document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([tekst], { type: 'text/plain;charset=utf-8' }));
+  a.download = navn;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function brugFil(tekst) {
+  const r = indstillingerFraPbn(tekst);
+  if (r.fejl) {
+    S.filBesked = { fejl: true, tekst: r.fejl === 'ingen' ? T('Filen har ingen indstillinger fra Meldebordet.', 'The file has no settings from the bidding table.') : T('Filen har en ugyldig værdi, så intet er ændret.', 'The file has an invalid value, so nothing has changed.') };
+    return;
+  }
+  const f = r.form;
+  const kendt = !f.system || (f.system.startsWith(SITE) ? !SITETS.length || siteKonv(f.system.slice(SITE.length)).length > 0 : lager().systemer.some((s) => s.id === f.system));
+  Object.assign(S.form, f, kendt ? {} : { system: '' });
+  S.mode = r.tilstand;
+  S.besked = null;
+  gemValg(S.form.system);
+  S.filBesked = { fejl: !kendt, tekst: kendt ? T('Indstillingerne er hentet fra filen.', 'The settings have been loaded from the file.')
+    : T('Indstillingerne er hentet, men systemet findes ikke i denne browser. Et system vælges under "Systemet til facit".', 'The settings have been loaded, but the system is not in this browser. A system is chosen under "The system for the key".') };
+}
+
+function vaelgFil() {
+  G.document.getElementById('mb-fil')?.remove();
+  const ind = G.document.createElement('input');
+  ind.type = 'file';
+  ind.id = 'mb-fil';
+  ind.hidden = true;
+  ind.addEventListener('change', async () => {
+    const fil = ind.files?.[0];
+    ind.remove();
+    if (!fil) return;
+    brugFil(fil.size > 100000 ? '' : await fil.text());
+    render();
+  });
+  G.document.body.appendChild(ind);
+  ind.click();
 }
 
 /** Udfylder rammerne, giveren og systemet fra en af sitets konventioner (feltet start i data/sitets-konventioner.json). */

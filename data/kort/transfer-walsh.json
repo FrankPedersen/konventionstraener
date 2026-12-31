@@ -1,0 +1,381 @@
+{
+ "skabelon": "konvention/3",
+ "type": "melding",
+ "id": "transfer-walsh",
+ "navn": "Overføringssvar på 1♣",
+ "undertitel": "Transfer Walsh: 1♦ viser hjerter, og 1♥ viser spar",
+ "kilde": "Wikipedia: Transfer Walsh; bridge-tips.co.il: Transfer Walsh; Bruce Watson: Standard with transfer responses to 1♣; kildetjek 30. december 2026 · træneren pools/transfer-walsh.json",
+ "kategori": "svar",
+ "noegle": "bla",
+ "alert": "1♦, 1♥ og 1♠ alerteres",
+ "formaal": "At lade åbner blive spilfører i majorkontrakten og vise præcis tre kort i svarers farve allerede på 1-trinnet.",
+ "forveksles": [
+  "#walsh",
+  "#ff-overfoeringer|Overføringer over 1NT (Jacoby)"
+ ],
+ "situation": {
+  "auction": [
+   [
+    "Makker",
+    "1♣"
+   ],
+   [
+    "Modstander",
+    "Pas"
+   ],
+   [
+    "Dig",
+    "?"
+   ]
+  ],
+  "tekst": "Makker åbner 1♣, og modparten passer.",
+  "gaelderFor": "Åbningen 1♣"
+ },
+ "kortfortalt": "Svar på 1-trinnet er overføringer: 1♦ viser mindst fire hjerter, og 1♥ viser mindst fire spar. 1♠ viser ingen firefarve i major. Åbner fuldfører overføringen på 1-trinnet med præcis tre kort.",
+ "meldinger": [
+  {
+   "bud": "1♦",
+   "noegle": "bla",
+   "viser": "Mindst fire hjerter. Med 4-4 i major meldes 1♦",
+   "styrke": "6+ hp"
+  },
+  {
+   "bud": "1♥",
+   "noegle": "bla",
+   "viser": "Mindst fire spar",
+   "styrke": "6+ hp"
+  },
+  {
+   "bud": "1♠",
+   "noegle": "bla",
+   "viser": "Ingen firefarve i major",
+   "styrke": "6–10 hp"
+  }
+ ],
+ "fortsaettelser": [
+  {
+   "titel": "Åbner efter 1♣ – 1♦",
+   "auction": [
+    [
+     "Dig",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "1♥",
+     "noegle": "bla",
+     "viser": "Præcis tre hjerter",
+     "styrke": "12–14 hp"
+    },
+    {
+     "bud": "2♥",
+     "noegle": "bla",
+     "viser": "Fire hjerter",
+     "styrke": "14 hp"
+    }
+   ],
+   "note": "Med to hjerter eller med fire hjerter og minimum er kilderne uenige. Det aftales med makker."
+  },
+  {
+   "titel": "Åbner efter 1♣ – 1♥",
+   "auction": [
+    [
+     "Dig",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "meldinger": [
+    {
+     "bud": "1♠",
+     "noegle": "bla",
+     "viser": "Præcis tre spar",
+     "styrke": "12–14 hp"
+    },
+    {
+     "bud": "2♠",
+     "noegle": "bla",
+     "viser": "Fire spar",
+     "styrke": "14 hp"
+    }
+   ],
+   "note": "Variant: Nogle spiller 1♠ som ruder. Så viser 1NT 6–9 hp, jævn uden firefarve i major."
+  }
+ ],
+ "indmelding": [
+  {
+   "situation": "Modparten melder ind eller dobler",
+   "noegle": "gra",
+   "regel": "Kortet dækker kun meldeforløbet uden indgreb."
+  }
+ ],
+ "eksempler": [
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     12
+    ],
+    "H": [
+     13,
+     11,
+     8,
+     7
+    ],
+    "D": [
+     8,
+     6,
+     2
+    ],
+    "C": [
+     7,
+     6,
+     3
+    ]
+   },
+   "svar": "1♦",
+   "forklaring": "13 hp og fordelingen 3-4-3-3: 1♦. Meldingen viser: mindst fire hjerter."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12,
+     9,
+     7,
+     3
+    ],
+    "H": [
+     14,
+     10,
+     4
+    ],
+    "D": [
+     11,
+     2
+    ],
+    "C": [
+     14,
+     12,
+     6,
+     5
+    ]
+   },
+   "svar": "1♥",
+   "forklaring": "13 hp og fordelingen 4-3-2-4: 1♥. Meldingen viser: mindst fire spar."
+  },
+  {
+   "auction": [
+    [
+     "Makker",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     12,
+     8,
+     4
+    ],
+    "H": [
+     10,
+     4
+    ],
+    "D": [
+     12,
+     9,
+     7,
+     2
+    ],
+    "C": [
+     13,
+     7,
+     5,
+     2
+    ]
+   },
+   "svar": "1♠",
+   "forklaring": "7 hp og fordelingen 3-2-4-4: 1♠. Meldingen viser: ingen firefarve i major."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♦"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     12,
+     6
+    ],
+    "H": [
+     11,
+     10,
+     2
+    ],
+    "D": [
+     11,
+     10,
+     2
+    ],
+    "C": [
+     13,
+     9,
+     5
+    ]
+   },
+   "svar": "1♥",
+   "forklaring": "14 hp og fordelingen 4-3-3-3: 1♥. Meldingen viser: præcis tre hjerter."
+  },
+  {
+   "auction": [
+    [
+     "Dig",
+     "1♣"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Makker",
+     "1♥"
+    ],
+    [
+     "Modstander",
+     "Pas"
+    ],
+    [
+     "Dig",
+     "?"
+    ]
+   ],
+   "haand": {
+    "S": [
+     14,
+     13,
+     9,
+     5
+    ],
+    "H": [
+     13,
+     9,
+     6,
+     4
+    ],
+    "D": [
+     14,
+     2
+    ],
+    "C": [
+     10,
+     6,
+     4
+    ]
+   },
+   "svar": "2♠",
+   "forklaring": "14 hp og fordelingen 4-4-2-3: 2♠. Meldingen viser: fire spar og maksimum."
+  }
+ ],
+ "faldgruber": [
+  "1♦ viser hjerter og ikke ruder.",
+  "1♠ siger intet om spar.",
+  "Svar med 5-4 eller 5-5 i major har hvert system sin egen løsning, så de aftales med makker.",
+  "Parret skal have aftalt, om fuldførelsen kan ske med to kort."
+ ],
+ "relaterede": [
+  "#walsh",
+  "#xy-sans"
+ ],
+ "traener": {
+  "url": "traener.html?k=transfer-walsh",
+  "pool": "pools/transfer-walsh.json"
+ }
+}

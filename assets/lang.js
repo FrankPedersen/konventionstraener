@@ -45,7 +45,8 @@
       document.querySelectorAll('[data-en-title]').forEach(function (el) { el.title = el.getAttribute('data-en-title'); });
     }
     var btn = document.getElementById('langBtn');
-    if (btn) {
+    // Topbjælkens sprogknap (tb-lang) tegner og styrer topbjaelke.js selv, med flag og tekst.
+    if (btn && !btn.classList.contains('tb-lang')) {
       btn.textContent = EN ? 'Dansk' : 'English';
       btn.setAttribute('lang', EN ? 'da' : 'en');
       btn.addEventListener('click', function () {

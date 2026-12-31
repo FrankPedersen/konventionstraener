@@ -24,8 +24,8 @@ HP_INDM, HP_SVAR = (0, 20), (0, 16)
 def forklaring(regel, hand, hp):
     fordeling = haand_streng(hand)
     c = regel['melding']
-    return tx(f"{hp} hp og fordelingen {fordeling}: {c}. Meldingen viser: {regel['viser']}.",
-              f"{hp} HCP and the shape {fordeling}: {c}. The call shows: {regel['viser_en']}.")
+    return tx(f"{hp} hp og fordelingen {fordeling}: {'dobling' if c == 'Dobl' else c}. Meldingen viser: {regel['viser']}.",
+              f"{hp} HCP and the shape {fordeling}: {'double' if c == 'Dobl' else c}. The call shows: {regel['viser_en']}.")
 
 
 def classify_for(sid):
@@ -108,7 +108,7 @@ BONUS = {
     'vg_indm': _sp("Hvad viser dobling af Multi 2♦ i Voigt?", "What does a double of Multi 2♦ show in Voigt?",
                    "Åbningshånd med mindst 4 hjerter", "An opening hand with at least four hearts",
                    [("Oplysning med de umeldte farver", "Takeout of the unbid suits"), ("En stærk hånd uden major", "A strong hand without a major")],
-                   "I Voigt viser dobling hjerter og 2♥ viser spar. 2♠ viser 5-5 i minorfarverne, og 2NT 16–18 hp med hold i begge majors.",
+                   "I Voigt viser dobling hjerter og 2♥ viser spar. 2♠ viser 5-5 i minorfarverne, og 2NT 16–18 hp med hold i begge majorer.",
                    "In Voigt a double shows hearts and 2♥ shows spades. 2♠ shows 5-5 in the minors and 2NT 16–18 HCP with both majors stopped."),
     'vg_svar_dobl': _sp("Hvad viser 2♠ efter makkers dobling?", "What does 2♠ show after partner's double?",
                    "Udgangskrav; lover ikke sparhold", "Game forcing; does not promise a spade stopper",
