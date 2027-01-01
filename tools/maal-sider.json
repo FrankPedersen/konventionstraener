@@ -2,6 +2,8 @@
   "godkendtRoed": ["#ff6b6b"],
   "ekstra": ["kort/bergen.html", "kort/crowhurst.html", "kort/ff-flannery.html", "kort/ms-kald.html", "traener.html?k=bergen"],
   "tilstande": [
+    {"navn": "Konventionsbygger, meldetræet med en valgt melding", "sti": "mine-konventioner.html", "klik": ["#kopierSkabelon", "#skabelonKopier", {"klik": ".skift a", "tekst": "Meldetræ"}, {"klik": ".node-knap", "tekst": "2♣"}], "vent": "#detalje"},
+    {"navn": "Konventionsbygger, træning af en gren efter et svar", "sti": "mine-konventioner.html", "klik": ["#kopierSkabelon", "#skabelonKopier", {"klik": ".skift a", "tekst": "Meldetræ"}, {"klik": ".t-top a.knap"}, ".svarknap"], "vent": ".svarknap.rigtig"},
     {"navn": "træneren efter et svar", "sti": "traener.html?k=bergen", "klik": ["button.bopt"], "vent": "button.bopt.correct"},
     {"navn": "kortet bag ⓘ åbent", "sti": "traener.html?k=bergen", "klik": ["button.kk-i"]},
     {"navn": "Multi-svar efter et svar", "sti": "multi-svar-traener.html", "klik": ["button.bopt"], "vent": "button.bopt.correct"},

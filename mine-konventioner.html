@@ -279,6 +279,52 @@
   .svarknap.forkert{ background:#fdecea; border-color:#a02020; }
   .traen-score{ font-size:1.125rem; }
   .traen-huller{ display:flex; flex-direction:column; gap:var(--sg-space-sm); }
+  /* Meldetræet og træningen af en gren (SPEC-meldetrae.md) */
+  .skift{ display:inline-flex; align-self:flex-start; gap:var(--sg-space-xs); padding:var(--sg-space-xs); background:var(--sg-canvas); border-radius:var(--sg-radius-pill); }
+  .skift a{ display:inline-flex; align-items:center; min-height:44px; padding:0 var(--sg-space-xl); border-radius:var(--sg-radius-pill); color:var(--sg-ink); font-weight:600; text-decoration:none; }
+  .skift a[aria-current="page"]{ background:var(--sg-ink); color:var(--sg-canvas); }
+  .t-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sg-space-xl); align-items:start; }
+  .t-top{ display:flex; flex-wrap:wrap; gap:var(--sg-space-sm); align-items:center; }
+  .mine .t-top input{ flex:1 1 12rem; min-height:44px; }
+  .mine a.knap{ text-decoration:none; }
+  .mine a.knap:not(.sekundaer):not(.tertiaer):hover{ color:var(--sg-ink); }
+  .t-sti{ display:flex; flex-wrap:wrap; gap:var(--sg-space-sm); align-items:center; font-size:.875rem; }
+  .t-sti .linkknap{ min-height:44px; min-width:44px; }
+  ul.trae{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--sg-space-xs); }
+  ul.trae ul.trae{ margin:var(--sg-space-xs) 0 0 var(--sg-space-md); padding-left:var(--sg-space-sm); border-left:2px solid var(--sg-hairline); }
+  .node{ display:flex; align-items:stretch; gap:var(--sg-space-xs); border-radius:var(--sg-radius-md); }
+  .node.valgt{ background:var(--sg-primary-pale); box-shadow:inset 0 0 0 2px var(--sg-ink); }
+  .fold, .fold-tom{ flex:none; width:44px; }
+  .fold{ min-height:52px; border:0; background:none; color:var(--sg-ink); font-size:1rem; cursor:pointer; }
+  .node-knap{ flex:1; display:flex; align-items:center; gap:var(--sg-space-sm); min-width:0; min-height:52px; padding:var(--sg-space-xs) var(--sg-space-sm) var(--sg-space-xs) 0;
+              font:inherit; text-align:left; color:var(--sg-ink); background:none; border:0; cursor:pointer; scroll-margin-top:var(--sg-space-lg); }
+  .node-knap .bc{ flex:none; min-width:2.8em; font-size:1rem; padding:.35em .4em; }
+  .node-txt{ display:flex; flex-direction:column; min-width:0; font-size:.9375rem; line-height:1.3; overflow-wrap:anywhere; }
+  .node-txt .ingen{ color:var(--sg-body); font-style:italic; }
+  .node-sub{ font-size:.75rem; color:var(--sg-body); }
+  .node-maerke{ display:inline-block; font-weight:600; color:var(--sg-ink); background:var(--sg-canvas-soft); border-radius:var(--sg-radius-pill); padding:0 var(--sg-space-sm); }
+  .t-side{ gap:var(--sg-space-md); }
+  .t-hoved{ display:flex; gap:var(--sg-space-sm); align-items:flex-start; justify-content:space-between; }
+  .t-side .rund{ flex:none; width:44px; height:44px; font-size:1.25rem; }
+  .t-krav{ display:flex; flex-wrap:wrap; gap:var(--sg-space-sm); }
+  .t-krav span{ font-size:.875rem; }
+  .t-krav > span{ padding:var(--sg-space-xs) var(--sg-space-md); border-radius:var(--sg-radius-pill); box-shadow:inset 0 0 0 1px var(--sg-hairline); }
+  @media (min-width:1000px){
+    .t-grid{ grid-template-columns:minmax(0,1fr) 360px; }
+    .t-side{ position:sticky; top:var(--sg-space-lg); }
+    .t-side .rund{ display:none; }
+  }
+  @media (max-width:999px){
+    .tom-side{ display:none; }
+    /* Skuffen nedefra: træet flytter sig ikke, når en melding vælges. */
+    .t-side{ position:fixed; left:0; right:0; bottom:0; z-index:20; max-height:55vh; overflow-y:auto; overscroll-behavior:contain;
+             border-radius:var(--sg-radius-xl) var(--sg-radius-xl) 0 0; box-shadow:var(--sg-shadow-float); }
+    .t-grid.har-valg{ padding-bottom:55vh; }
+  }
+  .traen-vis{ width:100%; max-width:var(--sg-side-laese); }
+  .traen-vis .oplysning a{ display:inline-flex; align-items:center; min-height:44px; color:var(--sg-ink); font-weight:600; }
+  .t-resultat{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--sg-space-sm); }
+  .t-resultat li{ display:flex; flex-wrap:wrap; gap:var(--sg-space-xs) var(--sg-space-lg); justify-content:space-between; }
   /* Trykflader mindst 44 px (husregel). */
   .knap.lille{ min-height:44px; }
   .stiplet, .meldeboks .mb-raekke button, .knap-kant, .navn-noter summary, details.res-sit > summary{ min-height:44px; }
