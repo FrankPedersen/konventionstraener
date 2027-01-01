@@ -76,6 +76,25 @@ test('samme krav vises én gang, og den snævreste grænse gælder', () => {
   assert.equal(kendteGrupper(k, k.situationer[1])[0].arvet, false);
 });
 
+test('en sjælden melding fryser ikke delingen', () => {
+  const k = { id: 'x', situationer: [{ id: 'a', auction: [['Dig', '?']], regler: [{ bud: '2♣', hvis: {} }, { bud: '2♦', hvis: { hp: [0, 3] } }] }] };
+  const dele = byggTrae([k]).noder.get('').dele;
+  const start = performance.now();
+  assert.equal(lavGrenOpgaver(Array(8).fill(dele), { froe: 1 }).length, 8);
+  assert.ok(performance.now() - start < 1500);
+});
+
+test('en konvention uden forudsætning giver stadig advarslen, og ens konventioner intet mærke', () => {
+  const a = stayman();
+  const b = stayman();
+  b.id = 'b';
+  b.situationer[1].forudsaetning = null;
+  assert.equal(ukendtHaand([{ konvention: a, situation: a.situationer[1] }, { konvention: b, situation: b.situationer[1] }]), '1NT');
+  for (const k of [a, b]) k.situationer[0].regler.splice(2, 0, { bud: '2♣', viser: 'y', hvis: {} });
+  b.id = 'b';
+  assert.deepEqual(overstyringer(byggTrae([a, b]).noder.get('vi:1NT.vi:2♣')), []);
+});
+
 test('to konventioner med samme melding og forskellig tekst giver et mærke, og den øverste vinder', () => {
   const a = stayman();
   const b = stayman();

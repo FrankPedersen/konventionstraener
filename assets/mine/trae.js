@@ -105,8 +105,10 @@ export function kendteGrupper(konvention, situation, besoegt = new Set()) {
 export function ukendtHaand(dele) {
   const a = dele[0]?.situation.auction;
   if (!a || a.length < 5) return null;
-  const kendt = dele.some((d) => arvetForudsaetning(d.konvention, d.situation.id) != null);
-  return kendt ? null : a[a.length - 5][1];
+  // Én konvention uden forudsætning er nok: dens regler får enhver hånd, de andre ikke tager.
+  const med = dele.filter((d) => udfyldte(d).length);
+  const ukendt = (med.length ? med : dele).some((d) => arvetForudsaetning(d.konvention, d.situation.id) == null);
+  return ukendt ? a[a.length - 5][1] : null;
 }
 
 /** Lægger grupperne sammen til ét sæt betingelser: den snævreste grænse gælder, så samme krav kun står én gang.
@@ -148,12 +150,9 @@ export function samletKrav(grupper) {
 export function overstyringer(node) {
   const [foerste, ...resten] = node.regler;
   if (!foerste) return [];
-  const ud = [];
-  for (const x of resten) {
-    if (x.konvention === foerste.konvention || ud.some((u) => u.taber === x.konvention)) continue;
-    if ((x.regel.viser ?? '') !== (foerste.regel.viser ?? '') || S(x.regel.hvis ?? null) !== S(foerste.regel.hvis ?? null)) {
-      ud.push({ taber: x.konvention, vinder: foerste.konvention });
-    }
-  }
-  return ud;
+  // Hver konventions samlede tekster og betingelser for meldingen sammenlignes med vinderens.
+  const saet = (k) => S(node.regler.filter((x) => x.konvention === k).map((x) => S([x.regel.viser ?? '', x.regel.hvis ?? null])).sort());
+  const vinder = foerste.konvention;
+  return [...new Set(resten.map((x) => x.konvention))].filter((k) => k !== vinder && saet(k) !== saet(vinder))
+    .map((taber) => ({ taber, vinder }));
 }

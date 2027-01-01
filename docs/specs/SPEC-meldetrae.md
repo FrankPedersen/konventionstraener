@@ -14,7 +14,7 @@ Brugeren kan se sine egne regler som ét træ og træne en valgt gren af det.
 - **Noder:** én melding pr. node. Modpartens pas skjules; modpartens andre meldinger er egne noder, mærket "modparten". Hver node viser melding, "Viser"-teksten og hvem der melder (Åbner, Svarer, modparten).
 - **Sammenkobling:** efter side (vi/de) og ikke efter "Dig"/"Makker", fordi konventionskortene skriver "?" fra forskellige pladser.
 - **Manglende led:** findes der en situation, men ingen regel for en melding på vejen, vises noden som "ikke beskrevet".
-- **System:** samme forløb i flere konventioner bliver én node. Øverste konvention vinder, som i huljægeren, og konventionens navn står på noden. Har flere konventioner samme melding med forskellig tekst eller forskellige betingelser, mærkes noden "overstyrer <navn>", også på noderne nedenunder, der kommer fra den overstyrede.
+- **System:** samme forløb i flere konventioner bliver én node. Øverste konvention vinder, som i huljægeren, og konventionens navn står på noden. Har flere konventioner samme melding med forskellig tekst eller forskellige betingelser, mærkes noden "<navn> overstyres af <navn>", og noderne nedenunder, der kommer fra den overstyrede, mærkes "fra <navn>, som overstyres af <navn>".
 - **Mærker:** "uden betingelser" (kan ikke trænes); "kunstig uden svar" (kunstig melding uden fortsættelse). Slutmeldinger får intet mærke.
 - **Betjening:** grene foldes ud og ind (to niveauer er åbne fra start), "Vis kun denne gren" med sti tilbage, og søgning i melding og tekst. Ingen zoom: træet er en indrykket liste, ikke en tegning.
 - **Betingelser i detaljerne:** det, der faktisk gælder. Arvet og lokal grænse for det samme vises som ét mærke (15–17 hp og 16–17 hp bliver 16–17 hp). Kan de ikke begge holde, vises det som en fejl.
@@ -29,6 +29,7 @@ Brugeren kan se sine egne regler som ét træ og træne en valgt gren af det.
 - **Facit:** den øverste regel, der passer, som i huljægeren. I et system bruges systemets rækkefølge.
 - **Kan ikke trænes:** en situation kræver mindst to regler med betingelser og forskellig melding. En regel, der gælder alle hænder (tomme betingelser), tæller med; en regel, hvor betingelserne ikke er udfyldt, tæller ikke. Situationer, der ikke kan trænes, springes over og tælles ("3 situationer i grenen kan ikke trænes endnu").
 - **Intet at træne:** har grenen ingen trænbare situationer, står der i stedet for knappen linket "Tilføj betingelser i editoren for at træne denne gren".
+- **Kun én mulig melding:** er alle betingelser udfyldt, men har ingen situation to forskellige meldinger, står det i stedet for linket.
 - **Halvt udfyldt situation:** har den regler uden betingelser, kan facit blive forkert, fordi de springes over. Så står der "2 regler uden betingelser er ikke med".
 - **Ukendt hånd:** har hånden meldt tidligere i forløbet, uden at en forudsætning er skrevet eller arvet, står der "Din tidligere melding (1NT) har ingen betingelser i træet, så hånden er delt tilfældigt" med knappen "Skriv en forudsætning". Arven er den samme som i dag (`naeste`).
 - **Resultat:** antal rigtige pr. situation. Intet gemmes.

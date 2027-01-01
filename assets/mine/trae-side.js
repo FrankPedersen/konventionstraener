@@ -42,8 +42,9 @@ function rolle(node) {
 function viser(node) {
   const r = node.regler[0];
   if (r) return r.regel.viser ? suits(r.regel.viser) : `<span class="ingen">${T('(ingen tekst)', '(no text)')}</span>`;
-  for (const b of node.born.values()) {
-    const d = b.dele.find((x) => x.situation.forudsaetning);
+  // Kun hos os: under en modpartsmelding melder makker, ikke samme hånd.
+  for (const b of node.side === 'vi' ? node.born.values() : []) {
+    const d = b.side === 'vi' && b.dele.find((x) => x.situation.forudsaetning);
     if (d) return `${suits(gruppeTekst(d.situation.forudsaetning))} ${T('(forudsætning)', '(prerequisite)')}`;
   }
   return `<span class="ingen">${node.side === 'de' ? T('Modpartens melding', 'Call by the opponents') : T('ikke beskrevet', 'not described')}</span>`;
@@ -97,7 +98,7 @@ function nodeHtml(node, dybde, vis) {
   const valgt = t.valgt === node.noegle;
   const m = maerker(node);
   const kunstig = node.regler[0]?.regel.kunstig;
-  const fold = born.length ? `<button type="button" class="fold" data-handling="trae-fold" data-node="${esc(node.noegle)}" aria-expanded="${aaben}" aria-label="${T('Fold grenen ud eller ind', 'Expand or collapse the branch')}">${aaben ? '▾' : '▸'}</button>` : '<span class="fold-tom"></span>';
+  const fold = born.length ? `<button type="button" class="fold" data-handling="trae-fold" data-node="${esc(node.noegle)}" aria-expanded="${aaben}"${vis ? ' disabled' : ''} aria-label="${T('Fold grenen ud eller ind', 'Expand or collapse the branch')}">${aaben ? '▾' : '▸'}</button>` : '<span class="fold-tom"></span>';
   return `<li><div class="node${valgt ? ' valgt' : ''}">${fold}<button type="button" class="node-knap" data-handling="trae-vaelg" data-node="${esc(node.noegle)}" aria-pressed="${valgt}">${meldingHtml(node.bud, node.side === 'de' ? ' them' : kunstig ? ' alert' : '')}<span class="node-txt"><span>${viser(node)}</span><span class="node-sub">${esc(rolle(node))}${kunstig ? ` · ${T('alerteres', 'alerted')}` : ''}${m.map((x) => ` <span class="node-maerke">${suits(x)}</span>`).join('')}</span></span></button></div>${aaben ? `<ul class="trae">${born.map((b) => nodeHtml(b, dybde + 1, vis)).join('')}</ul>` : ''}</li>`;
 }
 
@@ -135,7 +136,9 @@ function ikkeMedHtml(ikke, uden) {
 function traenValg(ejer, node, { tekst, klasse }) {
   const { trae, ikke } = grenSituationer(node);
   if (trae.length) return `<a class="knap lille${klasse}" href="${traeLink(ejer, node.noegle)}" data-traen="${esc(node.noegle)}">${tekst}</a>`;
-  if (ikke.length) return `<a class="knap lille sekundaer" href="${editorLink(ikke[0].dele[0])}" data-tilfoej-betingelser>${T('Tilføj betingelser i editoren for at træne denne gren', 'Add conditions in the editor to practise this branch')}</a>`;
+  const mangler = ikke.flatMap((n) => n.dele).find((d) => (d.situation.regler || []).some((r) => r.hvis == null));
+  if (mangler) return `<a class="knap lille sekundaer" href="${editorLink(mangler)}" data-tilfoej-betingelser>${T('Tilføj betingelser i editoren for at træne denne gren', 'Add conditions in the editor to practise this branch')}</a>`;
+  if (ikke.length) return `<p class="res-note">${T('Grenen har ingen situation med to forskellige meldinger at vælge imellem.', 'No situation in the branch has two different calls to choose between.')}</p>`;
   return '';
 }
 
@@ -144,8 +147,7 @@ function detaljeHtml(ejer, node) {
   const efter = vej(node).slice(0, -1);
   const { trae, ikke } = grenSituationer(node);
   const uden = trae.reduce((n, x) => n + traenbar(x).udenBetingelser, 0);
-  const [foerste, ...resten] = node.regler;
-  const andre = resten.filter((x) => x.konvention !== foerste.konvention);
+  const [foerste, ...andre] = node.regler;
   return `<aside class="panel t-side" id="detalje" role="region" aria-label="${T('Den valgte melding', 'The selected call')}" tabindex="-1">
     <div class="t-hoved"><p>${meldingHtml(node.bud)} <strong>${esc(rolle(node))}</strong>${efter.length ? ` ${T('efter', 'after')} ${forloebKort(efter)}` : ''}</p>
       <button type="button" class="rund" data-handling="trae-luk" aria-label="${T('Luk', 'Close')}">×</button></div>
@@ -188,12 +190,12 @@ export function traeSoeg(tekst, konventioner) {
 
 // ---------- træningen ----------
 
-function startGren(noder, noegle) {
+function startGren(noder, noegle, hash) {
   const node = noder.get(noegle);
   const grupper = node ? grenSituationer(node).trae : [];
   const froe = (Date.now() ^ Math.floor(Math.random() * 2 ** 31)) >>> 0;
   const opgaver = lavGrenOpgaver(grupper.map((n) => n.dele), { froe });
-  t.gren = { noegle, grupper: grupper.map((n) => n.noegle), opgaver, nr: 0, svar: null, rigtige: [] };
+  t.gren = { noegle, hash, grupper: grupper.map((n) => n.noegle), opgaver, nr: 0, svar: null, rigtige: [] };
 }
 
 function gruppeNavn(node) {
@@ -204,7 +206,9 @@ function gruppeNavn(node) {
 export function grenHtml(ejer, konventioner, noegle) {
   nulstil(ejer);
   const { noder } = byggTrae(konventioner);
-  if (!t.gren || t.gren.noegle !== noegle) startGren(noder, noegle);
+  // Nye opgaver, når reglerne er rettet, siden de sidste blev delt.
+  const hash = JSON.stringify(konventioner);
+  if (!t.gren || t.gren.noegle !== noegle || t.gren.hash !== hash) startGren(noder, noegle, hash);
   const g = t.gren;
   const node = noder.get(noegle);
   const navn = suits(konventioner.length === 1 && !ejer.system ? konvNavn(konventioner[0]) : ejer.navn);

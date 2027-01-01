@@ -59,7 +59,7 @@ export function lavOpgaver(konvention, situationId, valg) {
 /** Som lavOpgaver, men for samme meldeforløb i flere konventioner, [{ konvention, situation }] i systemets rækkefølge.
  *  Som i huljægeren: en konvention er med for hånden, når dens forudsætning holder, og hånden ikke er uden for; den
  *  første regel, der passer, gælder. Hver opgave har konventionen og situationen, reglen kommer fra. */
-export function lavOpgaverDele(dele, { froe = Date.now() >>> 0, antal = OPGAVER, maksForsoeg = 300000 } = {}) {
+export function lavOpgaverDele(dele, { froe = Date.now() >>> 0, antal = OPGAVER, maksForsoeg = 300000, nokEfter = Infinity } = {}) {
   const kd = dele.map((d) => ({ ...d, k: kompilerSituation(d.situation, { forudsaetning: arvetForudsaetning(d.konvention, d.situation.id) }) }));
   const muligheder = [];
   for (const d of kd) {
@@ -75,6 +75,8 @@ export function lavOpgaverDele(dele, { froe = Date.now() >>> 0, antal = OPGAVER,
   let hul = 0;
   let set = 0;
   for (let f = 0; f < maksForsoeg && opgaver.length < antal; f++) {
+    // Med nokEfter stopper delingen, når der er opgaver nok, også selv om en sjælden melding ikke er fundet.
+    if (f >= nokEfter && opgaver.length + ekstra.length >= antal) break;
     const kort = giv();
     const x = maalFraKort(kort);
     let u = null;
@@ -121,7 +123,7 @@ export function lavGrenOpgaver(grupper, { froe = Date.now() >>> 0, antal = OPGAV
   const puljer = [];
   for (const i of raekke) {
     if (puljer.length >= antal) break;
-    const r = lavOpgaverDele(grupper[i], { froe: rng.uint32(), antal: OPGAVER });
+    const r = lavOpgaverDele(grupper[i], { froe: rng.uint32(), antal: OPGAVER, maksForsoeg: 100000, nokEfter: 5000 });
     if (r.opgaver.length) puljer.push({ gruppe: i, muligheder: r.muligheder, opgaver: r.opgaver });
   }
   const opgaver = [];
