@@ -50,14 +50,21 @@ export function hulFraHaand(haand) {
  *  først. Meldingerne fordeles nogenlunde jævnt, så de sjældne ikke drukner. Hænder uden regel (huller) er ikke
  *  opgaver, men samles i huller (op til 3) med en lille tæller. Giver fejl: 'faa-regler' (under to udfyldte regler) eller
  *  'ingen' (ingen hænder fundet). */
-export function lavOpgaver(konvention, situationId, { froe = Date.now() >>> 0, antal = OPGAVER, maksForsoeg = 300000 } = {}) {
-  const sit = (konvention.situationer || []).find((s) => s.id === situationId);
-  if (!sit) return { fejl: 'ingen', opgaver: [], huller: [], muligheder: [] };
-  const k = kompilerSituation(sit, { forudsaetning: arvetForudsaetning(konvention, sit.id) });
-  const regler = sit.regler || [];
-  const udfyldt = regler.map((r, i) => (k.regler[i] ? i : -1)).filter((i) => i >= 0);
+export function lavOpgaver(konvention, situationId, valg) {
+  const situation = (konvention.situationer || []).find((s) => s.id === situationId);
+  if (!situation) return { fejl: 'ingen', opgaver: [], huller: [], muligheder: [] };
+  return lavOpgaverDele([{ konvention, situation }], valg);
+}
+
+/** Som lavOpgaver, men for samme meldeforløb i flere konventioner, [{ konvention, situation }] i systemets rækkefølge.
+ *  Som i huljægeren: en konvention er med for hånden, når dens forudsætning holder, og hånden ikke er uden for; den
+ *  første regel, der passer, gælder. Hver opgave har konventionen og situationen, reglen kommer fra. */
+export function lavOpgaverDele(dele, { froe = Date.now() >>> 0, antal = OPGAVER, maksForsoeg = 300000, nokEfter = Infinity } = {}) {
+  const kd = dele.map((d) => ({ ...d, k: kompilerSituation(d.situation, { forudsaetning: arvetForudsaetning(d.konvention, d.situation.id) }) }));
   const muligheder = [];
-  for (const i of udfyldt) if (!muligheder.includes(regler[i].bud)) muligheder.push(regler[i].bud);
+  for (const d of kd) {
+    (d.situation.regler || []).forEach((r, i) => { if (d.k.regler[i] && !muligheder.includes(r.bud)) muligheder.push(r.bud); });
+  }
   if (muligheder.length < 2) return { fejl: 'faa-regler', opgaver: [], huller: [], muligheder };
   const giv = kortgiver(froe);
   const loft = Math.ceil(antal / muligheder.length) + 1;
@@ -68,26 +75,62 @@ export function lavOpgaver(konvention, situationId, { froe = Date.now() >>> 0, a
   let hul = 0;
   let set = 0;
   for (let f = 0; f < maksForsoeg && opgaver.length < antal; f++) {
+    // Med nokEfter stopper delingen, når der er opgaver nok, også selv om en sjælden melding ikke er fundet.
+    if (f >= nokEfter && opgaver.length + ekstra.length >= antal) break;
     const kort = giv();
-    const u = udfald(k, maalFraKort(kort));
-    if (u.udfald === 'hul') {
+    const x = maalFraKort(kort);
+    let u = null;
+    let d = null;
+    let iHul = false;
+    for (const del of kd) {
+      const ud = udfald(del.k, x);
+      if (ud.udfald === 'hul') iHul = true;
+      if (ud.udfald === 'melding') { u = ud; d = del; break; }
+    }
+    if (!u) {
+      if (!iHul) continue;
       set++;
       hul++;
       if (huller.length < 3) huller.push(haandFraKort(kort));
       continue;
     }
-    if (u.udfald !== 'melding') continue;
     set++;
-    const r = regler[u.regel];
-    const o = { haand: haandFraKort(kort), svar: u.bud, regel: u.regel, viser: r.viser ?? '', kunstig: !!r.kunstig, hvis: r.hvis };
+    const r = d.situation.regler[u.regel];
+    const o = { haand: haandFraKort(kort), svar: u.bud, regel: u.regel, viser: r.viser ?? '', kunstig: !!r.kunstig, hvis: r.hvis,
+      konvention: d.konvention, situation: d.situation };
     if ((optalt[u.bud] || 0) < loft) { optalt[u.bud] = (optalt[u.bud] || 0) + 1; opgaver.push(o); } else if (ekstra.length < antal) ekstra.push(o);
   }
   while (opgaver.length < antal && ekstra.length) opgaver.push(ekstra.shift());
   // Blandet med frøet (Fisher–Yates), så de sjældne meldinger ikke altid kommer til sidst.
-  const rng = mulberry32((froe ^ 0x9e3779b9) >>> 0);
-  for (let i = opgaver.length - 1; i > 0; i--) {
-    const j = rng.int(i + 1);
-    [opgaver[i], opgaver[j]] = [opgaver[j], opgaver[i]];
-  }
+  bland(opgaver, mulberry32((froe ^ 0x9e3779b9) >>> 0));
   return { fejl: opgaver.length ? null : 'ingen', opgaver, huller, muligheder, hulAndel: set ? hul / set : 0 };
+}
+
+function bland(liste, rng) {
+  for (let i = liste.length - 1; i > 0; i--) {
+    const j = rng.int(i + 1);
+    [liste[i], liste[j]] = [liste[j], liste[i]];
+  }
+  return liste;
+}
+
+/** Træningen af en gren (SPEC-meldetrae.md): grupper er én liste af dele pr. situation. Der gives antal opgaver i alt,
+ *  med mindst én pr. situation; er der flere situationer end antal, vælges de tilfældigt. Hver opgave har desuden
+ *  gruppe (nummeret i grupper) og muligheder (situationens meldinger). */
+export function lavGrenOpgaver(grupper, { froe = Date.now() >>> 0, antal = OPGAVER } = {}) {
+  const rng = mulberry32(froe);
+  const raekke = bland(grupper.map((_, i) => i), rng);
+  const puljer = [];
+  for (const i of raekke) {
+    if (puljer.length >= antal) break;
+    const r = lavOpgaverDele(grupper[i], { froe: rng.uint32(), antal: OPGAVER, maksForsoeg: 100000, nokEfter: 5000 });
+    if (r.opgaver.length) puljer.push({ gruppe: i, muligheder: r.muligheder, opgaver: r.opgaver });
+  }
+  const opgaver = [];
+  for (let n = 0; opgaver.length < antal && puljer.some((p) => p.opgaver.length > n); n++) {
+    for (const p of puljer) {
+      if (opgaver.length < antal && p.opgaver[n]) opgaver.push({ ...p.opgaver[n], gruppe: p.gruppe, muligheder: p.muligheder });
+    }
+  }
+  return bland(opgaver, rng);
 }

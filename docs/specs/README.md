@@ -93,3 +93,4 @@ Konventionstrænerens specer. De ligger på GitHub, men ikke på www.kontraktbri
 - [SPEC-grundsystem-acol.md](SPEC-grundsystem-acol.md) – Grundsystem ACOL: åbning, svar, åbners og svarers 2. melding; Frank 28. dec 2026.
 - [SPEC-grundsystem-sayc.md](SPEC-grundsystem-sayc.md) – Grundsystem SAYC: åbning, svar, åbners og svarers 2. melding; Frank 28. dec 2026.
 - [SPEC-walsh-bart.md](SPEC-walsh-bart.md) – Walsh og BART, trænere og kort.
+- [SPEC-meldetrae.md](SPEC-meldetrae.md) – meldetræet og "Træn denne gren" i Konventionsbyggeren (1. januar 2027).

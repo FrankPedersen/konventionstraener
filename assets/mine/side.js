@@ -7,6 +7,7 @@ import { valider, budVaerdi, naesteForloeb, foelger, FARVER, KONVENTION, SYSTEM 
 import { forudsaetning as arvetForudsaetning } from './regler.js';
 import { afproev, afproevSystem } from './huljaeger.js';
 import { hvisFraFelter, felterFraHul, hulFraHaand, lavOpgaver, OPGAVER } from './byg.js';
+import { skifterHtml, traeHtml, grenHtml, traeHandling, traeSoeg, traeEscape } from './trae-side.js';
 
 export const LAGER = 'mine-konventioner:v1';
 export const INFO = 'mine-konventioner:info';
@@ -15,8 +16,8 @@ export const SKABELONER = ['stayman', 'multi-2ru'];
 
 const G = globalThis;
 const erEn = () => G.LANG === 'en';
-const T = (da, eng) => (erEn() ? eng : da);
-const W = (w) => (typeof G.W === 'function' ? G.W(w) : w);
+export const T = (da, eng) => (erEn() ? eng : da);
+export const W = (w) => (typeof G.W === 'function' ? G.W(w) : w);
 const SYM = { S: '♠', H: '♥', D: '♦', C: '♣' };
 const BENAEVNELSER = ['♣', '♦', '♥', '♠', 'NT'];
 // Spillerne regnes bagfra fra "?", hvor Dig melder: den sidste melding er modpartens, den før makkers og så videre.
@@ -66,7 +67,7 @@ export function meldingHtml(bud, ekstra = '') {
 
 export const forloebTekst = (auction) => (auction || []).map(([, m]) => (m === '?' ? '?' : W(m))).join(' – ');
 
-function auctionHtml(auction) {
+export function auctionHtml(auction) {
   return (auction || []).map(([p, m]) => `<div class="slot"><span class="who">${esc(W(p))}</span>${meldingHtml(m, p === 'Modstander' && m !== 'Pas' && m !== '?' ? ' them' : '')}</div>`).join('');
 }
 
@@ -388,12 +389,14 @@ const sysHash = (s) => fnv(S([s, ...(s.konventioner || []).map((id) => data.konv
 
 function rute() {
   const h = new URLSearchParams(location.hash.replace(/^#/, ''));
-  if (h.get('k') != null) return { visning: 'konvention', id: h.get('k'), sit: h.get('s') };
-  if (h.get('sys') != null) return { visning: 'system', id: h.get('sys') };
+  const trae = h.get('v') === 'trae';
+  const gren = trae ? h.get('t') : null;
+  if (h.get('k') != null) return { visning: 'konvention', id: h.get('k'), sit: h.get('s'), trae, gren };
+  if (h.get('sys') != null) return { visning: 'system', id: h.get('sys'), trae, gren };
   return { visning: 'oversigt' };
 }
-const konvLink = (id, sid) => `#k=${encodeURIComponent(id)}${sid ? `&s=${encodeURIComponent(sid)}` : ''}`;
-const sysLink = (id) => `#sys=${encodeURIComponent(id)}`;
+export const konvLink = (id, sid) => `#k=${encodeURIComponent(id)}${sid ? `&s=${encodeURIComponent(sid)}` : ''}`;
+export const sysLink = (id) => `#sys=${encodeURIComponent(id)}`;
 function gaaTil(hash) {
   if ((location.hash || '#') === (hash || '#')) tegn();
   else location.hash = hash;
@@ -929,7 +932,7 @@ function editorHtml(k, i) {
     </div>
     <div class="knapper"><button type="button" class="knap lille tertiaer" id="gemFilKonvention" data-handling="gem-fil-konvention">${T('Gem som fil', 'Save as file')}</button>
       <button type="button" class="knap lille" id="gemAfproev" data-handling="gem-afproev">${T('Gem og afprøv', 'Save and test')}</button></div></div>
-    ${lagerBesked()}${beskedHtml()}
+    ${lagerBesked()}${beskedHtml()}${skifterHtml({ system: false, id: k.id }, false)}
     <details class="info lille" id="infoEditor" data-husk="infoEditor"${detailsAaben('infoEditor', false) ? ' open' : ''}>
       <summary>ⓘ ${T('Sådan bruges editoren', 'How to use the editor')}</summary>
       <p>${T('Reglerne prøves oppefra, og den første, der passer, gælder. En regel får betingelser med knapperne + hp, + længde osv.; <strong>+ enten … eller</strong> giver flere håndtyper til samme melding. <strong>+ Næste runde</strong> laver makkers situation efter meldingen. <strong>Gem og afprøv</strong> viser bagefter hullerne og overlappene under editoren.',
@@ -1056,7 +1059,7 @@ function systemHtml(sys) {
       <p class="under">${T('Et system lægger situationer med samme meldeforløb sammen. Den øverste konvention vinder.', 'A system combines situations with the same auction. The convention at the top wins.')}</p>
     </div>
     <div class="knapper"><button type="button" class="knap lille" id="afproevSystem" data-handling="afproev-system"${ids.length ? '' : ' disabled'}>${T('Afprøv systemet', 'Test the system')}</button></div></div>
-    ${lagerBesked()}${beskedHtml()}
+    ${lagerBesked()}${beskedHtml()}${skifterHtml({ system: true, id: sys.id }, false)}
     <div class="sys-grid">
       <section class="panel sys-venstre" aria-labelledby="kvTitel">
         <div class="felter" style="margin:0"><label>${T('Navn', 'Name')}<input type="text" data-felt="sys-navn" value="${esc(sys.navn ?? '')}" data-noegle="sys-navn"></label></div>
@@ -1090,11 +1093,11 @@ function tegn() {
   let titel = T('Konventionsbygger', 'Convention builder');
   if (r.visning === 'konvention') {
     const { k, i } = aktuel();
-    html = k ? editorHtml(k, i) : ikkeFundet(T('Konventionen findes ikke i denne browser.', 'The convention does not exist in this browser.'));
+    html = k ? (r.trae ? traeSideHtml(ejerAf(r), r) : editorHtml(k, i)) : ikkeFundet(T('Konventionen findes ikke i denne browser.', 'The convention does not exist in this browser.'));
     if (k) titel = `${k.navn || k.id} — ${titel}`;
   } else if (r.visning === 'system') {
     const s = data.systemer.find((x) => x.id === r.id);
-    html = s ? systemHtml(s) : ikkeFundet(T('Systemet findes ikke i denne browser.', 'The system does not exist in this browser.'));
+    html = s ? (r.trae ? traeSideHtml(ejerAf(r), r) : systemHtml(s)) : ikkeFundet(T('Systemet findes ikke i denne browser.', 'The system does not exist in this browser.'));
     if (s) titel = `${s.navn || s.id} — ${titel}`;
   } else html = oversigtHtml();
   v.innerHTML = html;
@@ -1105,6 +1108,25 @@ function tegn() {
     if (el) el.focus({ preventScroll: true });
   }
   document.documentElement.dataset.mine = 'klar';
+}
+
+/** Konventionen eller systemet, som træet viser, med konventionerne i rækkefølge. */
+function ejerAf(r) {
+  if (r.visning === 'konvention') {
+    const k = data.konventioner.find((x) => x.id === r.id);
+    return k ? { system: false, id: k.id, navn: k.navn || k.id, konventioner: [k] } : null;
+  }
+  const s = data.systemer.find((x) => x.id === r.id);
+  return s ? { system: true, id: s.id, navn: s.navn || s.id, konventioner: (s.konventioner || []).map((id) => data.konventioner.find((k) => k.id === id)).filter(Boolean) } : null;
+}
+
+function traeSideHtml(ejer, r) {
+  if (r.gren != null) return grenHtml(ejer, ejer.konventioner, r.gren);
+  return `<div class="editor"><div class="mk-hoved"><div class="mk-titel">
+      <p class="eyebrow"><a href="#">${T('← Tilbage til Konventionsbygger', '← Back to the Convention builder')}</a></p>
+      <h1>${suits(ejer.navn)}</h1>
+      <p class="under">${ejer.system ? `${T('System', 'System')} · ${ejer.konventioner.length ? suits(ejer.konventioner.map((k) => k.navn || k.id).join(T(' over ', ' over '))) : T('Ingen konventioner endnu', 'No conventions yet')}` : T('Konvention', 'Convention')}</p>
+    </div></div>${lagerBesked()}${skifterHtml(ejer, true)}${traeHtml(ejer, ejer.konventioner)}</div>`;
 }
 
 function ikkeFundet(tekst) {
@@ -1468,6 +1490,10 @@ function startTraening(k, s) {
 
 async function handling(h, el) {
   const r = rute();
+  if (r.trae) {
+    const ejer = ejerAf(r);
+    if (ejer && traeHandling(h, el, { ejer, tegn, gaaTil })) return;
+  }
   const { k, i, s } = aktuel();
   const regel = el.dataset.regel !== undefined ? Number(el.dataset.regel) : null;
   switch (h) {
@@ -1946,9 +1972,12 @@ export function start() {
   // Info-boksen er åben ved første besøg og derefter lukket; brugerens eget valg huskes (Franks valg 13).
   ui.infoAaben = info == null ? true : info === 'aaben';
   if (info == null) lagerSaet(INFO, 'lukket');
-  ui.rute = `${r0.visning}|${r0.id ?? ''}|${r0.sit ?? ''}`;
+  ui.rute = `${r0.visning}|${r0.id ?? ''}|${r0.sit ?? ''}|${r0.trae ? `t${r0.gren ?? ''}` : ''}`;
 
   visning.addEventListener('click', (e) => {
+    // "Ret reglen" i træet: reglen står åben, når editoren vises.
+    const regelLink = e.target.closest('[data-regel-link]');
+    if (regelLink) ui.aabnEfter = regelLink.dataset.regelLink;
     if (e.target.closest('summary')?.parentElement?.id === 'info') ui.infoRoert = true;
     const el = e.target.closest('[data-handling]');
     if (!el || el.disabled) return;
@@ -1966,7 +1995,9 @@ export function start() {
     if (k === 'bud') tegn();
     else { const f = document.getElementById('bygFejl'); if (f) f.textContent = ''; }
   };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && rute().trae) traeEscape(tegn); });
   visning.addEventListener('input', (e) => {
+    if (e.target.id === 'traeSoeg') { const ejer = ejerAf(rute()); if (ejer) traeSoeg(e.target.value, ejer.konventioner); return; }
     if (e.target.dataset?.byg !== undefined) { if (e.target.tagName !== 'SELECT' && e.target.type !== 'checkbox') bygFelt(e.target); return; }
     const el = e.target;
     if (!el.dataset.felt || el.type === 'checkbox' || el.tagName === 'SELECT') return;
@@ -1998,7 +2029,7 @@ export function start() {
   });
   window.addEventListener('hashchange', () => {
     const r = rute();
-    const ny = `${r.visning}|${r.id ?? ''}|${r.sit ?? ''}`;
+    const ny = `${r.visning}|${r.id ?? ''}|${r.sit ?? ''}|${r.trae ? `t${r.gren ?? ''}` : ''}`;
     if (ny !== ui.rute) {
       const [gv, gid] = ui.rute.split('|');
       if (gv !== r.visning || gid !== (r.id ?? '')) {
@@ -2011,7 +2042,15 @@ export function start() {
       ui.rute = ny;
     }
     if (ui.nyForloeb) { ui.forloeb = true; ui.nyForloeb = false; }
+    if (ui.aabnEfter) ui.aabne.add(ui.aabnEfter);
     tegn();
+    if (ui.aabnEfter) {
+      ui.aabnEfter = null;
+      document.querySelector('#visning .regel.aaben')?.scrollIntoView({ block: 'center' });
+    } else if (r.trae) {
+      window.scrollTo(0, 0);
+      document.querySelector('#visning .node.valgt')?.scrollIntoView({ block: 'start' });
+    }
   });
   tegn();
 }

@@ -40,6 +40,8 @@ SPRING_OVER = re.compile(r'^(data/kort/|kort/|data/sitets-konventioner\.json$|po
 UNDTAGELSER = [
     'Træn 8 →', 'Læs reglerne bag →', 'Sælg ikke ud for billigt (20-20)',
     # Knapper og links
+    'Tilføj betingelser i editoren for at træne denne gren', 'Træn denne gren', 'Træn hele træet', 'Ret reglen',
+    'Vis kun denne gren', 'Se i træet', 'Skriv en forudsætning',
     'Udskriv det lille kort',
     'Udskriv det store kort', 'Udskriv WBF-kortet på engelsk',
     re.compile(r'^Fortsæt:?$'),
