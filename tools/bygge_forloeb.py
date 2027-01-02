@@ -74,8 +74,15 @@ def fordelinger(ns, rng):
     return ud
 
 
-def dom(hs, niveau, farve, spilfoerer, tabeller, faktisk):
-    """Systemets kontrakt og den bedste Nord–Syd-kontrakt i gennemsnit over fordelingerne (ingen i zonen)."""
+def kan_meldes(lv, s, p, aabner, op):
+    """Kan kontrakten nås efter åbningen op fra plads aabner? Åbningens farve spilles altid af åbneren."""
+    op_lv, op_s = A.parse(op)
+    trin, start = (lv - 1) * 5 + 'CDHSN'.index(s), (op_lv - 1) * 5 + 'CDHSN'.index(op_s)
+    return trin >= start and (p == aabner or (trin > start and s != op_s))
+
+
+def dom(hs, niveau, farve, spilfoerer, tabeller, faktisk, aabner, op):
+    """Systemets kontrakt og den bedste Nord–Syd-kontrakt, der kan meldes, i gennemsnit over fordelingerne (ingen i zonen)."""
     def snit(lv, s, p):
         return sum(M.score(lv, s, t[(s, p)]) for t in tabeller) / len(tabeller)
 
@@ -83,7 +90,7 @@ def dom(hs, niveau, farve, spilfoerer, tabeller, faktisk):
         return sum(t[(s, p)] >= lv + 6 for t in tabeller)
 
     vores = snit(niveau, farve, spilfoerer)
-    bedst = max(((snit(lv, s, p), -lv, s, p, lv) for s in 'CDHSN' for p in (0, 2) for lv in range(1, 8)), key=lambda x: x[:2])
+    bedst = max(((snit(lv, s, p), -lv, s, p, lv) for s in 'CDHSN' for p in (0, 2) for lv in range(1, 8) if kan_meldes(lv, s, p, aabner, op)), key=lambda x: x[:2])
     ud = {'stik': faktisk[(farve, spilfoerer)], 'hjem': hjem(niveau, farve, spilfoerer)}
     score, _, s, p, lv = bedst
     if score - vores >= MARGIN and (lv, s) != (niveau, farve):
@@ -154,18 +161,19 @@ def byg():
         niveau, farve, sp = kontrakt(seq)
         seq, forkl = luk(seq, forkl)
         spil.append({'rolle': rolle, 'haender': [M.pbn(h) for h in hs], 'meld': seq, 'forkl': forkl,
-                     'slut': {'bud': A_bud(niveau, farve), 'melder': PLADS[(giver + sp) % 4]}, '_hs': hs, '_k': (niveau, farve, (giver + sp) % 4)})
+                     'slut': {'bud': A_bud(niveau, farve), 'melder': PLADS[(giver + sp) % 4]}, '_hs': hs, '_k': (niveau, farve, (giver + sp) % 4), '_aab': (giver, op)})
 
     # dobbeltdummy for det rigtige giv og de tilfældige fordelinger (spilføreren er Nord eller Syd)
     for n, s in enumerate(spil):
         hs, (niveau, farve, sp) = s.pop('_hs'), s.pop('_k')
+        aabner, op = s.pop('_aab')
         alle = [hs] + fordelinger(hs, random.Random(SEED * 1000 + n))
         tabs = []
         deals = [Deal('N:' + ' '.join(M.pbn(x) for x in h)) for h in alle]
         for i in range(0, len(deals), 10):
             tabs += calc_all_tables(deals[i:i + 10])
         tal = [A.dds_tal(t) for t in tabs]
-        s['slut'].update(dom(hs, niveau, farve, sp, tal[1:], tal[0]))
+        s['slut'].update(dom(hs, niveau, farve, sp, tal[1:], tal[0], aabner, op))
         s['id'] = n + 1
     return {'system': SYSTEM, 'regler': regel_hash(), 'fordelinger': FORDELINGER, 'spil': spil}
 
