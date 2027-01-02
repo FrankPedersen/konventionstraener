@@ -65,3 +65,14 @@ test('en runde har otte spil, fire i hver rolle, og de usete først', () => {
   assert.equal(r.filter((s) => s.rolle === 'svarer').length, F.PR_RUNDE / 2);
   assert.ok(r.every((s) => !set.includes(s.id)));
 });
+
+test('den bedre kontrakt kan meldes efter åbningen', () => {
+  for (const s of data.spil.filter((x) => x.slut.bedre)) {
+    const { bud, melder } = s.slut.bedre;
+    const aabning = s.meld[0];
+    const aabner = s.rolle === 'aabner' ? 'S' : 'N';
+    assert.ok(F.vaerdi(bud) >= F.vaerdi(aabning), 'spil ' + s.id + ': ' + bud + ' efter ' + aabning);
+    // åbningens farve spilles altid af åbneren, og selve åbningsmeldingen kun af ham
+    if (bud.slice(1) === aabning.slice(1)) assert.equal(melder, aabner, 'spil ' + s.id);
+  }
+});

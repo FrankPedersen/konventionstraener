@@ -15,7 +15,7 @@ Brugeren sidder Syd som svarer eller åbner, åbningen i 1♥ eller 1♠ står d
   systemets vej. "Prøv hånden igen" tæller ikke med.
 - Grænsehånd (ét hp mere eller mindre giver en anden melding): det står på siden, og en fejl gemmes ikke.
 - Til sidst alle fire hænder og to adskilte domme: "Dine meldinger" og "Systemets kontrakt" (hjem i antal
-  ud af 20 fordelinger af Øst og Vests kort). En kontrakt, der i snit giver mindst 50 point mere, nævnes
+  ud af 20 fordelinger af Øst og Vests kort). En kontrakt, der kan meldes efter åbningen og i snit giver mindst 50 point mere, nævnes
   neutralt.
 - En runde er 8 spil, 4 i hver rolle, usete først. Fejl gemmes i "Dine fejl" under 2/1-træneren.
 
