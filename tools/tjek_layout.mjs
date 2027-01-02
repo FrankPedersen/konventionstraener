@@ -175,7 +175,7 @@ async function fane(bredde, højde = 800) {
 
 const BREDDER = [320, 390, 768, 1280];
 const SIDER = ['', '404.html', 'multi-svar-traener.html', 'modspilsaftaler.html', 'makkeraftaler.html', 'mine-konventioner.html',
-  'grundsystemer/', 'meldebord/', 'systembygger/'];
+  'grundsystemer/', 'grundsystemer/forloeb.html', 'meldebord/', 'systembygger/'];
 const data = JSON.parse(readFileSync(join(ROD, 'data/konventioner.json')));
 const trænere = (Array.isArray(data) ? data : data.konventioner)
   .filter((k) => k.status === 'klar' && k.side !== 'modspilsaftaler.html' && (!KUN.length || KUN.includes(k.id)));

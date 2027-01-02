@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://kontraktbridge-tal.azurewebsites.net; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meld hele forløbet i 2 over 1 — Konventionstræner</title>
+<link rel="canonical" href="https://www.kontraktbridge.dk/konventionstraener/grundsystemer/forloeb.html">
+<meta name="description" content="Øvelse i bridge: den samme hånd meldes i 2 over 1 hele vejen til slutkontrakten, med forklaring til hver melding.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="da_DK">
+<meta property="og:site_name" content="Kontraktbridge">
+<meta property="og:title" content="Meld hele forløbet i 2 over 1 — Konventionstræner">
+<meta property="og:description" content="Øvelse i bridge: den samme hånd meldes i 2 over 1 hele vejen til slutkontrakten, med forklaring til hver melding.">
+<meta property="og:url" content="https://www.kontraktbridge.dk/konventionstraener/grundsystemer/forloeb.html">
+<meta property="og:image" content="https://www.kontraktbridge.dk/assets/og-kontraktbridge.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="7NT-logoet og teksten Kontraktbridge: gratis bridgetræning">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/fonts/tekst.css">
+<link rel="stylesheet" href="../assets/fonts/symboler.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/markering-bord.css">
+<link rel="stylesheet" href="../assets/topbjaelke.css">
+<script src="../assets/lang.js"></script>
+<script src="../assets/fejl.js"></script>
+<style>
+  .hero{ padding:var(--sg-space-2xl) 0 var(--sg-space-lg); margin-bottom:0; }
+  .hero h1{ font-size:var(--sg-h1-size); line-height:var(--sg-h1-line); margin:0 0 var(--sg-space-sm); }
+  .daekning{ background:var(--sg-primary-pale); border-radius:var(--sg-radius-md); padding:var(--sg-space-md) var(--sg-space-lg); margin:0 0 var(--sg-space-lg); line-height:1.5; font-size:.9375rem; }
+  .board{ display:grid; gap:var(--sg-space-lg); margin-bottom:var(--sg-space-3xl); }
+  @media (min-width:860px){ .board{ grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); align-items:start; } }
+  .felt{ background:var(--sg-canvas); border-radius:var(--sg-radius-xl); padding:var(--sg-space-xl); min-width:0; }
+  @media (max-width:600px){ .felt{ padding:var(--sg-space-lg); } }
+  [hidden]{ display:none !important; }
+  .chips{ display:flex; flex-wrap:wrap; gap:var(--sg-space-xs); margin:0 0 var(--sg-space-lg); }
+  .chips span{ font-size:.875rem; font-weight:600; background:var(--sg-canvas-soft); border-radius:var(--sg-radius-pill); padding:var(--sg-space-xs) var(--sg-space-md); }
+  table.auc{ border-collapse:collapse; font-size:1rem; margin-bottom:var(--sg-space-lg); }
+  table.auc th{ font-size:.75rem; font-weight:600; color:var(--sg-body); border-bottom:1px solid var(--sg-hairline); padding:var(--sg-space-xs) var(--sg-space-lg) var(--sg-space-xs) var(--sg-space-xs); text-align:left; }
+  table.auc td{ padding:var(--sg-space-xs) var(--sg-space-lg) var(--sg-space-xs) var(--sg-space-xs); border-bottom:1px solid var(--sg-canvas-soft); min-width:2.4rem; white-space:nowrap; }
+  table.auc .pas{ color:var(--sg-body); }
+  table.auc .me, table.auc .ask{ font-weight:600; }
+  table.auc s, .svar s{ color:var(--sg-negative-deep); font-weight:400; }
+  .makker{ font-size:.9375rem; line-height:1.5; background:var(--sg-canvas-soft); border-radius:var(--sg-radius-md); padding:var(--sg-space-sm) var(--sg-space-lg); margin:0 0 var(--sg-space-lg); }
+  .haand{ font-size:1.25rem; font-weight:600; }
+  .haand .bt-hand{ display:grid; gap:var(--sg-space-xxs); }
+  .haand .bt-line{ display:flex; gap:var(--sg-space-md); }
+  .haand .hp{ font-size:.875rem; color:var(--sg-body); margin:var(--sg-space-sm) 0 0; }
+  .spm{ font-weight:600; font-size:1.125rem; margin:0 0 var(--sg-space-md); }
+  .boks{ display:grid; grid-template-columns:repeat(5,1fr); gap:var(--sg-space-xs); margin-bottom:var(--sg-space-xs); }
+  .pasrk{ display:grid; }
+  .cell{ font:600 .9375rem/1.2 var(--sg-sans); min-height:44px; min-width:0; background:var(--sg-canvas-soft); color:var(--sg-ink); border:0; border-radius:var(--sg-radius-md); padding:var(--sg-space-xs); cursor:pointer; }
+  .cell.pas{ background:var(--bid-pas); color:#fff; }
+  .cell:hover:not(:disabled){ box-shadow:inset 0 0 0 1px var(--sg-ink); }
+  .cell:disabled{ opacity:.35; cursor:default; }
+  .cell.correct, .cell.incorrect{ opacity:1; }
+  .cell.correct:not(.pas){ background:var(--sg-primary-pale); box-shadow:inset 0 0 0 2px var(--sg-positive-deep); }
+  .cell.incorrect:not(.pas){ background:var(--sg-canvas); box-shadow:inset 0 0 0 2px var(--sg-negative-deep); }
+  .cell.pas.correct{ box-shadow:0 0 0 2px var(--sg-canvas), 0 0 0 4px var(--sg-positive-deep); }
+  .cell.pas.incorrect{ box-shadow:0 0 0 2px var(--sg-canvas), 0 0 0 4px var(--sg-negative-deep); }
+  .cell:focus-visible, .knap:focus-visible{ outline:2px solid var(--sg-ink); outline-offset:3px; }
+  .svar{ display:none; margin-top:var(--sg-space-lg); padding:var(--sg-space-lg); border-radius:var(--sg-radius-lg); font-size:.9375rem; line-height:1.5; background:var(--sg-canvas-soft); }
+  .svar.show{ display:block; }
+  .svar.ok{ background:var(--sg-primary-pale); }
+  .svar b{ display:block; }
+  .svar.ok b{ color:var(--sg-positive-deep); }
+  .svar p{ margin:var(--sg-space-xs) 0 0; }
+  .knap{ display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 var(--sg-space-xl); border:0; border-radius:var(--sg-radius-xl); font:600 1rem/1.5 var(--sg-sans); background:var(--sg-canvas-soft); color:var(--sg-ink); cursor:pointer; text-decoration:none; }
+  .knap.pri{ background:var(--sg-primary); color:var(--sg-on-primary); }
+  .knapper{ display:flex; flex-wrap:wrap; gap:var(--sg-space-sm); margin-top:var(--sg-space-lg); }
+  .bt-grid .bt-hp{ display:block; font-weight:400; }
+  .facit h2{ font-size:1.125rem; margin:var(--sg-space-xl) 0 var(--sg-space-sm); }
+  .facit p{ margin:0 0 var(--sg-space-sm); line-height:1.5; }
+  .slutkort{ text-align:center; margin-bottom:var(--sg-space-3xl); }
+  .slutkort .score{ font-family:var(--sg-display); font-weight:800; font-size:3rem; line-height:1; margin:0 0 var(--sg-space-md); }
+  .slutkort .knapper{ justify-content:center; }
+</style>
+</head>
+<body>
+<header id="topbjaelke" data-sektion="grundsystemer" data-under data-side="Meld hele forløbet" data-side-en="Bid the whole auction" data-sprog></header>
+<script src="../assets/topbjaelke.js"></script>
+<div class="wrap">
+  <section class="hero">
+    <p class="eyebrow" data-en="2 over 1">2 over 1</p>
+    <h1 data-en="Bid the whole auction">Meld hele forløbet</h1>
+    <p class="deck" data-en="The same hand is bid all the way to the final contract. East and West always pass.">Den samme hånd meldes hele vejen til slutkontrakten. Øst og Vest passer altid.</p>
+  </section>
+  <p class="daekning" data-en="The trainer covers natural 2/1 bidding without Jacoby 2NT, Bergen and splinters; tasks with strong support hands have been left out.">Træneren dækker naturlige 2/1-meldinger uden Jacoby 2NT, Bergen og splinter – opgaver med stærke støttehænder er sorteret fra.</p>
+  <p class="daekning" id="fejl" hidden data-en="The boards could not be loaded. Reload the page to try again.">Spillene kunne ikke hentes. Siden kan indlæses igen for at prøve på ny.</p>
+
+  <div class="board" id="bord" hidden>
+    <section class="felt">
+      <div class="chips"><span id="rolle"></span><span id="nr"></span></div>
+      <div id="forloeb"></div>
+      <p class="makker" id="makker" hidden></p>
+      <div class="haand" id="haand"></div>
+    </section>
+    <section class="felt">
+      <p class="spm" id="spm"></p>
+      <div class="boks" id="boks"></div>
+      <div class="pasrk" id="pasrk"></div>
+      <div class="svar" id="svar" aria-live="polite"></div>
+      <div class="knapper"><button type="button" class="knap pri" id="videre" hidden></button></div>
+    </section>
+  </div>
+
+  <div class="board facit" id="facit" hidden>
+    <section class="felt">
+      <div class="bt"><div class="bt-grid" id="bordet"></div></div>
+    </section>
+    <section class="felt">
+      <div id="helt"></div>
+      <h2 data-en="Your calls">Dine meldinger</h2>
+      <p id="domMeld"></p>
+      <h2 data-en="The system’s contract">Systemets kontrakt</h2>
+      <div id="domKontrakt"></div>
+      <div class="knapper">
+        <button type="button" class="knap pri" id="naeste"></button>
+        <button type="button" class="knap" id="igen" data-en="Try the hand again">Prøv hånden igen</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="felt slutkort" id="slutkort" hidden>
+    <p class="score" id="score"></p>
+    <p id="scoretekst"></p>
+    <div class="knapper">
+      <button type="button" class="knap pri" id="ny" data-en="New round">Ny runde</button>
+      <a class="knap" id="fejllink" href="../traener.html?k=fejl" hidden data-en="Your mistakes">Dine fejl</a>
+      <a class="knap" href="./#2-over-1" data-en="Basic systems">Grundsystemer</a>
+    </div>
+  </section>
+</div>
+<footer id="sidefod"></footer>
+<script src="../assets/footer.js"></script>
+<script src="forloeb-logik.js"></script>
+<script src="forloeb.js"></script>
+</body>
+</html>
