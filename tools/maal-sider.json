@@ -2,6 +2,7 @@
   "godkendtRoed": ["#ff6b6b"],
   "ekstra": ["kort/bergen.html", "kort/crowhurst.html", "kort/ff-flannery.html", "kort/ms-kald.html", "traener.html?k=bergen"],
   "tilstande": [
+    {"navn": "Meld hele forløbet efter et svar", "sti": "grundsystemer/forloeb.html", "klik": ["#pasrk .cell"], "vent": "#videre"},
     {"navn": "Konventionsbygger, meldetræet med en valgt melding", "sti": "mine-konventioner.html", "klik": ["#kopierSkabelon", "#skabelonKopier", {"klik": ".skift a", "tekst": "Meldetræ"}, {"klik": ".node-knap", "tekst": "2♣"}], "vent": "#detalje"},
     {"navn": "Konventionsbygger, træning af en gren efter et svar", "sti": "mine-konventioner.html", "klik": ["#kopierSkabelon", "#skabelonKopier", {"klik": ".skift a", "tekst": "Meldetræ"}, {"klik": ".t-top a.knap"}, ".svarknap"], "vent": ".svarknap.rigtig"},
     {"navn": "træneren efter et svar", "sti": "traener.html?k=bergen", "klik": ["button.bopt"], "vent": "button.bopt.correct"},
